@@ -732,15 +732,22 @@ def fix_bare():
         rec = pokedex.load(data.ROOT, sp) or {}
         types = {t.title() for t in rec.get("types", [])}
         chain = _chain(sp)
+        # Its later stages only when it and its earlier ones have no good
+        # move at all: Fletchinder's line has none before Talonflame's Flare
+        # Blitz, so without them it would stay bare.
+        later = [s for ln in oxide_lines() if sp in ln for s in ln[ln.index(sp) + 1:]]
         pool = {}
-        for s in chain:
-            for lv, c in PROPOSED.get(s, []):
-                m = _oxide_moves()[c]
-                kind, power = ls.strength(ls.oxide_move(m))
-                if kind == "damage" and (power >= GOOD_ANY or
-                                         (m["type"].title() in types and power >= GOOD_STAB)):
-                    t = target_level(m) or lv
-                    pool[c] = min(pool.get(c, 999), t)
+        for stages in (chain, later):
+            for s in stages:
+                for lv, c in PROPOSED.get(s, []):
+                    m = _oxide_moves()[c]
+                    kind, power = ls.strength(ls.oxide_move(m))
+                    if kind == "damage" and (power >= GOOD_ANY or
+                                             (m["type"].title() in types and power >= GOOD_STAB)):
+                        t = target_level(m) or lv
+                        pool[c] = min(pool.get(c, 999), t)
+            if pool:
+                break
         if not pool:
             continue
         const, t = min(pool.items(), key=lambda kv: (kv[1], kv[0]))
@@ -812,7 +819,7 @@ def proposal_report(out=sys.stdout):
 
 def show(name, out=sys.stdout):
     """One line's lists now and as proposed, stage by stage."""
-    want = "SPECIES_" + name.upper()
+    want = name.upper() if name.upper().startswith("SPECIES_") else "SPECIES_" + name.upper()
     line = next((ln for ln in oxide_lines() if want in ln), [want])
     for sp in line:
         now = (pokedex.load(data.ROOT, sp) or {}).get("learnset", [])
