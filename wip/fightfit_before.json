@@ -1,0 +1,1488 @@
+{
+ "story:roark": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.159,
+  "teams": [
+   [
+    "Nosepass",
+    "Raboot",
+    "Vullaby",
+    "Servine",
+    "Onix",
+    "Clodsire"
+   ]
+  ]
+ },
+ "story:barry_2": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.0,
+  "teams": [
+   [
+    "Raboot",
+    "Dustox",
+    "Nidorina",
+    "Frogadier",
+    "Kadabra",
+    "Corvisquire"
+   ],
+   [
+    "Ponyta",
+    "Buneary",
+    "Surskit",
+    "Gligar",
+    "Nidorina",
+    "Beautifly"
+   ],
+   [
+    "Beautifly",
+    "Dustox",
+    "Kadabra",
+    "Murkrow",
+    "Frogadier",
+    "Pachirisu"
+   ]
+  ]
+ },
+ "tr:323": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.001,
+  "teams": [
+   [
+    "Beautifly",
+    "Kricketune",
+    "Gligar",
+    "Magby",
+    "Buneary",
+    "Frogadier"
+   ]
+  ]
+ },
+ "tr:245": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.007,
+  "teams": [
+   [
+    "Dustox",
+    "Luxio",
+    "Bibarel",
+    "Marshtomp",
+    "Nidorino",
+    "Raboot"
+   ]
+  ]
+ },
+ "story:gardenia": {
+  "losses": 0.81,
+  "three_plus": 0.06,
+  "wipe": 0.02,
+  "won": 0.98,
+  "hp_lost": 0.393,
+  "teams": [
+   [
+    "Golbat",
+    "Houndoom",
+    "Steelix",
+    "Mightyena",
+    "Furret",
+    "Bibarel"
+   ]
+  ]
+ },
+ "story:mars_1": {
+  "losses": 0.015,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.066,
+  "teams": [
+   [
+    "Liepard",
+    "Grotle",
+    "Torracat",
+    "Ponyta",
+    "Dartrix",
+    "Heracross"
+   ]
+  ]
+ },
+ "tr:299": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.006,
+  "teams": [
+   [
+    "Masquerain",
+    "Brionne",
+    "Gligar",
+    "Braixen",
+    "Plusle",
+    "Shiftry"
+   ]
+  ]
+ },
+ "tr:326": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.032,
+  "teams": [
+   [
+    "Clodsire",
+    "Houndoom",
+    "Torracat",
+    "Minun",
+    "Dubwool",
+    "Carbink"
+   ]
+  ]
+ },
+ "tr:78": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.0,
+  "teams": [
+   [
+    "Octillery",
+    "Surskit",
+    "Masquerain",
+    "Delcatty",
+    "Gorebyss",
+    "Brionne"
+   ]
+  ]
+ },
+ "tr:203": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.009,
+  "teams": [
+   [
+    "Steelix",
+    "Pachirisu",
+    "Dubwool",
+    "Dartrix",
+    "Donphan",
+    "Onix"
+   ]
+  ]
+ },
+ "story:fantina": {
+  "losses": 2.36,
+  "three_plus": 0.35,
+  "wipe": 0.135,
+  "won": 0.865,
+  "hp_lost": 0.656,
+  "teams": [
+   [
+    "Heracross",
+    "Honchkrow",
+    "Umbreon",
+    "Probopass",
+    "Gligar",
+    "Mismagius"
+   ]
+  ]
+ },
+ "story:lucas_dawn_2": {
+  "losses": 0.033,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.118,
+  "teams": [
+   [
+    "Probopass",
+    "Sylveon",
+    "Gastrodon",
+    "Luxray",
+    "Toucannon",
+    "Tsareena"
+   ],
+   [
+    "Delcatty",
+    "Gardevoir",
+    "Umbreon",
+    "Misdreavus",
+    "Lanturn",
+    "Luxray"
+   ],
+   [
+    "Golduck",
+    "Seaking",
+    "Orbeetle",
+    "Breloom",
+    "Froslass",
+    "Piloswine"
+   ],
+   [
+    "Luxray",
+    "Jumpluff",
+    "Umbreon",
+    "Wailmer",
+    "Sinistcha",
+    "Galvantula"
+   ],
+   [
+    "Froslass",
+    "Lanturn",
+    "Golduck",
+    "Nidoking",
+    "Breloom",
+    "Crawdaunt"
+   ],
+   [
+    "Glaceon",
+    "Tentacruel",
+    "Honchkrow",
+    "Ampharos",
+    "Heracross",
+    "Shiftry"
+   ]
+  ]
+ },
+ "tr:266": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.0,
+  "teams": [
+   [
+    "Heracross",
+    "Clefable",
+    "Tsareena",
+    "Floatzel",
+    "Breloom",
+    "Ninetales-Alola"
+   ]
+  ]
+ },
+ "tr:36": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.0,
+  "teams": [
+   [
+    "Orbeetle",
+    "Whiscash",
+    "Carnivine",
+    "Glaceon",
+    "Nidoqueen",
+    "Breloom"
+   ]
+  ]
+ },
+ "tr:423": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.0,
+  "teams": [
+   [
+    "Mismagius",
+    "Gligar",
+    "Froslass",
+    "Emolga",
+    "Huntail",
+    "Lopunny"
+   ]
+  ]
+ },
+ "story:jupiter_1": {
+  "losses": 0.065,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.147,
+  "teams": [
+   [
+    "Orbeetle",
+    "Whiscash",
+    "Carnivine",
+    "Glaceon",
+    "Nidoqueen",
+    "Breloom"
+   ]
+  ]
+ },
+ "story:maylene": {
+  "losses": 2.945,
+  "three_plus": 0.445,
+  "wipe": 0.125,
+  "won": 0.875,
+  "hp_lost": 0.704,
+  "teams": [
+   [
+    "Mienshao",
+    "Scizor",
+    "Ludicolo",
+    "Scyther",
+    "Starmie",
+    "Frosmoth"
+   ]
+  ]
+ },
+ "story:barry_3": {
+  "losses": 0.043,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.185,
+  "teams": [
+   [
+    "Honchkrow",
+    "Lumineon",
+    "Raichu",
+    "Carbink",
+    "Vespiquen",
+    "Toxapex"
+   ],
+   [
+    "Toxapex",
+    "Heracross",
+    "Empoleon",
+    "Castform",
+    "Vikavolt",
+    "Lickilicky"
+   ],
+   [
+    "Blastoise",
+    "Talonflame",
+    "Kleavor",
+    "Incineroar",
+    "Greninja",
+    "Ceruledge"
+   ]
+  ]
+ },
+ "tr:294": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.021,
+  "teams": [
+   [
+    "Lurantis",
+    "Serperior",
+    "Nidoking",
+    "Noctowl",
+    "Leavanny",
+    "Ludicolo"
+   ]
+  ]
+ },
+ "tr:127": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.0,
+  "teams": [
+   [
+    "Ludicolo",
+    "Ampharos",
+    "Delphox",
+    "Electivire",
+    "Incineroar",
+    "Frosmoth"
+   ]
+  ]
+ },
+ "tr:532": {
+  "losses": 0.005,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.041,
+  "teams": [
+   [
+    "Primarina",
+    "Leavanny",
+    "Electabuzz",
+    "Lumineon",
+    "Arboliva",
+    "Scizor"
+   ]
+  ]
+ },
+ "tr:310": {
+  "losses": 0.055,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.108,
+  "teams": [
+   [
+    "Honchkrow",
+    "Delphox",
+    "Skuntank",
+    "Lickilicky",
+    "Heracross",
+    "Probopass"
+   ]
+  ]
+ },
+ "tr:65": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.0,
+  "teams": [
+   [
+    "Nidoking",
+    "Shiftry",
+    "Delcatty",
+    "Electivire",
+    "Tropius",
+    "Incineroar"
+   ]
+  ]
+ },
+ "tr:290": {
+  "losses": 0.005,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.021,
+  "teams": [
+   [
+    "Electabuzz",
+    "Serperior",
+    "Primeape",
+    "Primarina",
+    "Golduck",
+    "Ninetales-Alola"
+   ]
+  ]
+ },
+ "story:wake": {
+  "losses": 4.2,
+  "three_plus": 0.94,
+  "wipe": 0.27,
+  "won": 0.73,
+  "hp_lost": 0.889,
+  "teams": [
+   [
+    "Hippowdon",
+    "Roserade",
+    "Qwilfish",
+    "Donphan",
+    "Froslass",
+    "Mr. Rime"
+   ]
+  ]
+ },
+ "story:barry_4": {
+  "losses": 0.45,
+  "three_plus": 0.02,
+  "wipe": 0.003,
+  "won": 0.997,
+  "hp_lost": 0.39,
+  "teams": [
+   [
+    "Florges",
+    "Delcatty",
+    "Gengar",
+    "Weezing",
+    "Meowscarada",
+    "Glimmora"
+   ],
+   [
+    "Drifblim",
+    "Hippowdon",
+    "Mantine",
+    "Ferrothorn",
+    "Lickilicky",
+    "Mr. Rime"
+   ],
+   [
+    "Dhelmise",
+    "Wailord",
+    "Altaria",
+    "Donphan",
+    "Mamoswine",
+    "Incineroar"
+   ]
+  ]
+ },
+ "tr:795": {
+  "losses": 1.1,
+  "three_plus": 0.06,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.465,
+  "teams": [
+   [
+    "Toxapex",
+    "Steelix",
+    "Mr. Mime",
+    "Gliscor",
+    "Manaphy",
+    "Electivire"
+   ]
+  ]
+ },
+ "tr:293": {
+  "losses": 0.12,
+  "three_plus": 0.02,
+  "wipe": 0.01,
+  "won": 0.99,
+  "hp_lost": 0.106,
+  "teams": [
+   [
+    "Girafarig",
+    "Froslass",
+    "Glaceon",
+    "Spiritomb",
+    "Liepard",
+    "Drapion"
+   ]
+  ]
+ },
+ "tr:382": {
+  "losses": 0.035,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.124,
+  "teams": [
+   [
+    "Probopass",
+    "Empoleon",
+    "Floatzel",
+    "Arboliva",
+    "Crobat",
+    "Florges"
+   ]
+  ]
+ },
+ "tr:105": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.0,
+  "teams": [
+   [
+    "Garganacl",
+    "Tropius",
+    "Roserade",
+    "Drifblim",
+    "Houndoom",
+    "Sinistcha"
+   ]
+  ]
+ },
+ "story:byron": {
+  "losses": 2.17,
+  "three_plus": 0.44,
+  "wipe": 0.005,
+  "won": 0.995,
+  "hp_lost": 0.554,
+  "teams": [
+   [
+    "Metagross",
+    "Chandelure",
+    "Flygon",
+    "Slowking",
+    "Annihilape",
+    "Torterra"
+   ]
+  ]
+ },
+ "story:cyrus_1": {
+  "losses": 0.69,
+  "three_plus": 0.035,
+  "wipe": 0.005,
+  "won": 0.995,
+  "hp_lost": 0.438,
+  "teams": [
+   [
+    "Ninetales-Alola",
+    "Incineroar",
+    "Garchomp",
+    "Orbeetle",
+    "Vaporeon",
+    "Glalie"
+   ]
+  ]
+ },
+ "tr:283": {
+  "losses": 0.03,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.072,
+  "teams": [
+   [
+    "Serperior",
+    "Jolteon",
+    "Gliscor",
+    "Annihilape",
+    "Nidoqueen",
+    "Sinistcha"
+   ]
+  ]
+ },
+ "tr:392": {
+  "losses": 0.075,
+  "three_plus": 0.005,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.136,
+  "teams": [
+   [
+    "Chandelure",
+    "Glimmora",
+    "Slowking",
+    "Orbeetle",
+    "Altaria",
+    "Donphan"
+   ]
+  ]
+ },
+ "story:barry_5": {
+  "losses": 0.408,
+  "three_plus": 0.062,
+  "wipe": 0.012,
+  "won": 0.988,
+  "hp_lost": 0.35,
+  "teams": [
+   [
+    "Garchomp",
+    "Honchkrow",
+    "Milotic",
+    "Golem",
+    "Weavile",
+    "Nidoqueen"
+   ],
+   [
+    "Swampert",
+    "Tsareena",
+    "Corviknight",
+    "Mantine",
+    "Greninja",
+    "Nidoking"
+   ],
+   [
+    "Chandelure",
+    "Honchkrow",
+    "Politoed",
+    "Lopunny",
+    "Vikavolt",
+    "Garchomp"
+   ]
+  ]
+ },
+ "tr:416": {
+  "losses": 0.065,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.245,
+  "teams": [
+   [
+    "Slowking",
+    "Feraligatr",
+    "Leavanny",
+    "Corviknight",
+    "Houndoom",
+    "Mamoswine"
+   ]
+  ]
+ },
+ "tr:68": {
+  "losses": 0.055,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.126,
+  "teams": [
+   [
+    "Orbeetle",
+    "Gardevoir",
+    "Slowbro",
+    "Kommo-o",
+    "Togekiss",
+    "Weavile"
+   ]
+  ]
+ },
+ "tr:505": {
+  "losses": 0.005,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.044,
+  "teams": [
+   [
+    "Chandelure",
+    "Torterra",
+    "Mismagius",
+    "Swampert",
+    "Electivire",
+    "Sylveon"
+   ]
+  ]
+ },
+ "story:candice": {
+  "losses": 4.965,
+  "three_plus": 0.935,
+  "wipe": 0.59,
+  "won": 0.41,
+  "hp_lost": 0.906,
+  "teams": [
+   [
+    "Delphox",
+    "Dusclops",
+    "Froslass",
+    "Ninetales",
+    "Decidueye",
+    "Ninetales-Alola"
+   ]
+  ]
+ },
+ "story:mars_2": {
+  "losses": 0.3,
+  "three_plus": 0.025,
+  "wipe": 0.01,
+  "won": 0.99,
+  "hp_lost": 0.236,
+  "teams": [
+   [
+    "Steelix",
+    "Ninetales-Alola",
+    "Snorlax",
+    "Heracross",
+    "Tentacruel",
+    "Drapion"
+   ]
+  ]
+ },
+ "tr:141": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.033,
+  "teams": [
+   [
+    "Metagross",
+    "Cherrim",
+    "Garchomp",
+    "Spiritomb",
+    "Goodra",
+    "Gothitelle"
+   ]
+  ]
+ },
+ "tr:138": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.0,
+  "teams": [
+   [
+    "Ninetales-Alola",
+    "Dhelmise",
+    "Skuntank",
+    "Primeape",
+    "Carbink",
+    "Froslass"
+   ]
+  ]
+ },
+ "story:saturn_1": {
+  "losses": 3.215,
+  "three_plus": 0.565,
+  "wipe": 0.195,
+  "won": 0.805,
+  "hp_lost": 0.789,
+  "teams": [
+   [
+    "Polteageist",
+    "Armarouge",
+    "Annihilape",
+    "Luxray",
+    "Dusclops",
+    "Delphox"
+   ]
+  ]
+ },
+ "tr:418": {
+  "losses": 0.105,
+  "three_plus": 0.005,
+  "wipe": 0.005,
+  "won": 0.995,
+  "hp_lost": 0.344,
+  "teams": [
+   [
+    "Gallade",
+    "Starmie",
+    "Vespiquen",
+    "Cloyster",
+    "Girafarig",
+    "Tyranitar"
+   ]
+  ]
+ },
+ "tr:420": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.0,
+  "teams": [
+   [
+    "Armarouge",
+    "Cinderace",
+    "Lapras",
+    "Lickilicky",
+    "Absol",
+    "Arboliva"
+   ]
+  ]
+ },
+ "tr:419": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.0,
+  "teams": [
+   [
+    "Starmie",
+    "Empoleon",
+    "Raichu",
+    "Espeon",
+    "Walrein",
+    "Jolteon"
+   ]
+  ]
+ },
+ "story:cyrus_2": {
+  "losses": 0.67,
+  "three_plus": 0.005,
+  "wipe": 0.005,
+  "won": 0.995,
+  "hp_lost": 0.42,
+  "teams": [
+   [
+    "Primarina",
+    "Manaphy",
+    "Espeon",
+    "Rapidash",
+    "Sylveon",
+    "Poliwrath"
+   ]
+  ]
+ },
+ "story:saturn_2": {
+  "losses": 1.145,
+  "three_plus": 0.115,
+  "wipe": 0.05,
+  "won": 0.95,
+  "hp_lost": 0.525,
+  "teams": [
+   [
+    "Florges",
+    "Glimmora",
+    "Snorlax",
+    "Armarouge",
+    "Vaporeon",
+    "Donphan"
+   ]
+  ]
+ },
+ "tr:830": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.008,
+  "teams": [
+   [
+    "Ceruledge",
+    "Flygon",
+    "Charizard",
+    "Mr. Rime",
+    "Swampert",
+    "Magmortar"
+   ]
+  ]
+ },
+ "tr:509": {
+  "losses": 0.01,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.042,
+  "teams": [
+   [
+    "Corviknight",
+    "Blissey",
+    "Castform",
+    "Luxray",
+    "Volcarona",
+    "Floatzel"
+   ]
+  ]
+ },
+ "tr:525": {
+  "losses": 0.25,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.153,
+  "teams": [
+   [
+    "Delcatty",
+    "Tyranitar",
+    "Sceptile",
+    "Gardevoir",
+    "Drifblim",
+    "Florges"
+   ]
+  ]
+ },
+ "tr:507": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.0,
+  "teams": [
+   [
+    "Talonflame",
+    "Rapidash",
+    "Walrein",
+    "Pawmot",
+    "Jynx",
+    "Feraligatr"
+   ]
+  ]
+ },
+ "story:mars_jupiter": {
+  "losses": 1.93,
+  "three_plus": 0.245,
+  "wipe": 0.095,
+  "won": 0.905,
+  "hp_lost": 0.597,
+  "teams": [
+   [
+    "Walrein",
+    "Electivire",
+    "Golduck",
+    "Yanmega",
+    "Chandelure",
+    "Rhyperior"
+   ]
+  ]
+ },
+ "story:cyrus_3": {
+  "losses": 2.75,
+  "three_plus": 0.49,
+  "wipe": 0.115,
+  "won": 0.885,
+  "hp_lost": 0.72,
+  "teams": [
+   [
+    "Alakazam",
+    "Magnezone",
+    "Suicune",
+    "Mamoswine",
+    "Giratina",
+    "Feraligatr"
+   ]
+  ]
+ },
+ "tr:561": {
+  "losses": 0.005,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.057,
+  "teams": [
+   [
+    "Tangrowth",
+    "Primarina",
+    "Feraligatr",
+    "Purugly",
+    "Volcarona",
+    "Mr. Rime"
+   ]
+  ]
+ },
+ "tr:584": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.0,
+  "teams": [
+   [
+    "Poliwrath",
+    "Hawlucha",
+    "Girafarig",
+    "Weavile",
+    "Nidoqueen",
+    "Froslass"
+   ]
+  ]
+ },
+ "tr:520": {
+  "losses": 0.175,
+  "three_plus": 0.005,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.181,
+  "teams": [
+   [
+    "Gardevoir",
+    "Purugly",
+    "Kleavor",
+    "Mantine",
+    "Froslass",
+    "Tangrowth"
+   ]
+  ]
+ },
+ "tr:526": {
+  "losses": 0.005,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.151,
+  "teams": [
+   [
+    "Golem",
+    "Magnezone",
+    "Dusknoir",
+    "Feraligatr",
+    "Cherrim",
+    "Toxapex"
+   ]
+  ]
+ },
+ "tr:578": {
+  "losses": 0.03,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.126,
+  "teams": [
+   [
+    "Orbeetle",
+    "Gengar",
+    "Ampharos",
+    "Heracross",
+    "Golduck",
+    "Flygon"
+   ]
+  ]
+ },
+ "tr:565": {
+  "losses": 0.12,
+  "three_plus": 0.005,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.178,
+  "teams": [
+   [
+    "Vespiquen",
+    "Charizard",
+    "Leafeon",
+    "Kingdra",
+    "Sylveon",
+    "Sceptile"
+   ]
+  ]
+ },
+ "tr:926": {
+  "losses": 0.005,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.167,
+  "teams": [
+   [
+    "Garchomp",
+    "Arboliva",
+    "Vespiquen",
+    "Scizor",
+    "Starmie",
+    "Magmortar"
+   ]
+  ]
+ },
+ "tr:927": {
+  "losses": 0.02,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.156,
+  "teams": [
+   [
+    "Donphan",
+    "Golem",
+    "Purugly",
+    "Gothitelle",
+    "Cherrim",
+    "Drifblim"
+   ]
+  ]
+ },
+ "story:volkner": {
+  "losses": 1.295,
+  "three_plus": 0.185,
+  "wipe": 0.01,
+  "won": 0.99,
+  "hp_lost": 0.493,
+  "teams": [
+   [
+    "Steelix",
+    "Giratina",
+    "Drapion",
+    "Probopass",
+    "Annihilape",
+    "Heracross"
+   ]
+  ]
+ },
+ "tr:281": {
+  "losses": 0.005,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.049,
+  "teams": [
+   [
+    "Garchomp",
+    "Crobat",
+    "Nidoking",
+    "Carbink",
+    "Espeon",
+    "Garganacl"
+   ]
+  ]
+ },
+ "tr:331": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.033,
+  "teams": [
+   [
+    "Sceptile",
+    "Qwilfish",
+    "Sinistcha",
+    "Blissey",
+    "Leafeon",
+    "Garchomp"
+   ]
+  ]
+ },
+ "tr:341": {
+  "losses": 0.005,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.007,
+  "teams": [
+   [
+    "Mienshao",
+    "Espeon",
+    "Purugly",
+    "Volcarona",
+    "Flygon",
+    "Primarina"
+   ]
+  ]
+ },
+ "story:cynthia": {
+  "losses": 3.95,
+  "three_plus": 0.715,
+  "wipe": 0.355,
+  "won": 0.645,
+  "hp_lost": 0.734,
+  "teams": [
+   [
+    "Froslass",
+    "Dubwool",
+    "Suicune",
+    "Polteageist",
+    "Dusclops",
+    "Mienshao"
+   ]
+  ]
+ },
+ "story:lucian": {
+  "losses": 3.67,
+  "three_plus": 0.56,
+  "wipe": 0.41,
+  "won": 0.59,
+  "hp_lost": 0.751,
+  "teams": [
+   [
+    "Toxapex",
+    "Ninetales",
+    "Goodra-Hisui",
+    "Glaceon",
+    "Corviknight",
+    "Dusclops"
+   ]
+  ]
+ },
+ "story:flint_volkner": {
+  "losses": 4.615,
+  "three_plus": 0.725,
+  "wipe": 0.685,
+  "won": 0.315,
+  "hp_lost": 0.858,
+  "teams": [
+   [
+    "Floatzel",
+    "Flareon",
+    "Gliscor",
+    "Talonflame",
+    "Rhyperior",
+    "Tsareena"
+   ]
+  ]
+ },
+ "story:lucas_dawn_3": {
+  "losses": 2.245,
+  "three_plus": 0.323,
+  "wipe": 0.069,
+  "won": 0.931,
+  "hp_lost": 0.616,
+  "teams": [
+   [
+    "Abomasnow",
+    "Milotic",
+    "Primeape",
+    "Delphox",
+    "Houndoom",
+    "Kommo-o"
+   ],
+   [
+    "Giratina",
+    "Blissey",
+    "Glalie",
+    "Jolteon",
+    "Gardevoir",
+    "Lopunny"
+   ],
+   [
+    "Flygon",
+    "Donphan",
+    "Orbeetle",
+    "Glimmora",
+    "Purugly",
+    "Garchomp"
+   ],
+   [
+    "Incineroar",
+    "Snorlax",
+    "Glimmora",
+    "Armarouge",
+    "Arboliva",
+    "Mantine"
+   ],
+   [
+    "Volcarona",
+    "Lucario",
+    "Gardevoir",
+    "Polteageist",
+    "Tyranitar",
+    "Cherrim"
+   ],
+   [
+    "Skuntank",
+    "Goodra",
+    "Lucario",
+    "Toxapex",
+    "Glimmora",
+    "Armarouge"
+   ]
+  ]
+ },
+ "story:bertha": {
+  "losses": 3.655,
+  "three_plus": 0.76,
+  "wipe": 0.185,
+  "won": 0.815,
+  "hp_lost": 0.761,
+  "teams": [
+   [
+    "Wailord",
+    "Swampert",
+    "Rhyperior",
+    "Serperior",
+    "Empoleon",
+    "Meowscarada"
+   ]
+  ]
+ },
+ "story:aaron": {
+  "losses": 4.095,
+  "three_plus": 0.92,
+  "wipe": 0.275,
+  "won": 0.725,
+  "hp_lost": 0.818,
+  "teams": [
+   [
+    "Magmar",
+    "Alakazam",
+    "Walrein",
+    "Castform",
+    "Delphox",
+    "Blastoise"
+   ]
+  ]
+ },
+ "story:flint": {
+  "losses": 3.315,
+  "three_plus": 0.985,
+  "wipe": 0.09,
+  "won": 0.91,
+  "hp_lost": 0.627,
+  "teams": [
+   [
+    "Sylveon",
+    "Swampert",
+    "Florges",
+    "Corviknight",
+    "Floatzel",
+    "Arboliva"
+   ]
+  ]
+ },
+ "tr:230": {
+  "losses": 0,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.034,
+  "teams": [
+   [
+    "Liepard",
+    "Armarouge",
+    "Carnivine",
+    "Cinderace",
+    "Tentacruel",
+    "Primarina"
+   ]
+  ]
+ },
+ "tr:228": {
+  "losses": 0.015,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.183,
+  "teams": [
+   [
+    "Yanmega",
+    "Garganacl",
+    "Wailord",
+    "Mr. Mime",
+    "Togekiss",
+    "Glalie"
+   ]
+  ]
+ },
+ "tr:236": {
+  "losses": 0.025,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.116,
+  "teams": [
+   [
+    "Poliwrath",
+    "Blastoise",
+    "Steelix",
+    "Spiritomb",
+    "Delcatty",
+    "Floatzel"
+   ]
+  ]
+ },
+ "tr:234": {
+  "losses": 0.035,
+  "three_plus": 0.0,
+  "wipe": 0.0,
+  "won": 1.0,
+  "hp_lost": 0.086,
+  "teams": [
+   [
+    "Meowscarada",
+    "Primarina",
+    "Magmortar",
+    "Flygon",
+    "Raichu",
+    "Swampert"
+   ]
+  ]
+ },
+ "story:barry_6": {
+  "losses": 4.185,
+  "three_plus": 0.928,
+  "wipe": 0.27,
+  "won": 0.73,
+  "hp_lost": 0.825,
+  "teams": [
+   [
+    "Poliwrath",
+    "Carbink",
+    "Garchomp",
+    "Golem",
+    "Giratina",
+    "Kingdra"
+   ],
+   [
+    "Dusclops",
+    "Nidoking",
+    "Primarina",
+    "Hawlucha",
+    "Swampert",
+    "Garganacl"
+   ],
+   [
+    "Sylveon",
+    "Electabuzz",
+    "Meowscarada",
+    "Lickilicky",
+    "Flareon",
+    "Armarouge"
+   ]
+  ]
+ }
+}
