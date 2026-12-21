@@ -5,7 +5,7 @@ from Oxide's lists as they were before the rewrite (learncheck.BASE_REF).
 
     PYTHONPATH=. python3 -m tools.oxide.balance.test_learncheck
 
-Reads the tree, the base ref and, for v3, origin/balance-learngen-v2
+Reads the tree, the base ref and, for v3, the tag archive/balance-learngen-v2
 through git (fetch it first). Nothing is written.
 """
 import collections

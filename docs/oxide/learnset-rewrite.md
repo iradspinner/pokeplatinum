@@ -346,7 +346,7 @@ evolution needs is learnable, with no look at Eevee in particular.
 
 `PYTHONPATH=. python3 -m tools.oxide.balance.learncheck rules` prints every
 failure by name, `summary` checks 1, 4 and 5, and `sheets` writes the
-split sheets in `docs/oxide/learnset-sheets/`, which now set the rewrite
+split sheets in `docs/oxide/archive/learnset-sheets/`, which now set the rewrite
 beside Oxide's lists for reading by split.
 
 ## How the generator works

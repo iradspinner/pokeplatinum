@@ -39,7 +39,7 @@ branch at 787c581c8 (2026-10-07; `alpha-readiness.md`, steps 6 to 10):
   (step 8, this track's part).
 
 The reports are `docs/oxide/reward-table.md` and
-`docs/oxide/early-kits-read.md`.
+`docs/oxide/archive/early-kits-read.md`.
 
 The track's status notes of 2026-10-07 (where it stopped, the state
 before landing, its next steps) are history; the fixes they record live
@@ -118,7 +118,7 @@ deleted on 2026-10-13 with the dead experiments; the rewrite's generator is
 The status notes of 2026-09-27 and 2026-09-29 (the rescores of the
 combined, retypes and buffs branches, and the B1 to B6 milestones) are
 history; the last copy is at cb8a751d01, and the buff review's decisions
-are in `reviews/buff-review/`.
+are in `archive/reviews/buff-review/`.
 
 ## The target
 

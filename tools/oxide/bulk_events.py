@@ -179,7 +179,7 @@ DIVERGED["events_veilstone_city"] += (
     "; then the north warehouse grunt, Officer Tyche, given the female grunt's sprite "
     "(Ian, 2026-10-29)")
 # The same day Ian asked for 8 in Roark's split and 12 or more in Gardenia's
-# (docs/oxide/mandatory-fights-early.md). Fishermen Andrew and Joseph left
+# (docs/oxide/archive/splits/mandatory-fights-early.md). Fishermen Andrew and Joseph left
 # Route 205 North's piers for the banks at both ends of Route 205 South's
 # bridge, so the one map loses them and the other gains them.
 _why = "trainers moved onto the story path to make them mandatory (Ian, 2026-10-29)"
@@ -188,7 +188,7 @@ for _m in ("route_203", "oreburgh_gate_1f", "oreburgh_mine_b2f", "route_204_sout
     DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; then " + _why
                                 if f"events_{_m}" in DIVERGED else _why)
 
-# Wake's split (docs/oxide/wake-split.md): three of Route 213's land trainers
+# Wake's split (docs/oxide/archive/splits/wake-split.md): three of Route 213's land trainers
 # stand at its chokepoints, Fisherman Travis leaves Route 212 South's bridge for
 # Route 213's neck by the grass, and Gentleman Jeremy and Socialite Reina leave
 # Route 212 North for Valor Lakefront's two narrows, so those maps lose them and
@@ -199,7 +199,7 @@ for _m in ("route_213", "valor_lakefront", "route_212_north", "route_212_south",
     DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; then " + _why
                                 if f"events_{_m}" in DIVERGED else _why)
 
-# Byron's split (docs/oxide/byron-split.md), with Ian's yes of 2026-10-31: trainers on
+# Byron's split (docs/oxide/archive/splits/byron-split.md), with Ian's yes of 2026-10-31: trainers on
 # Routes 210 South, 210 North, 218 and 221 and on Iron Island B1F and B2F
 # stand at the path's chokepoints, each looking one fixed way, and two of
 # Iron Island B2F's pairs face each other across a corridor (2026-10-31).
@@ -218,7 +218,7 @@ DIVERGED["events_iron_island_b2f_left_room"] += (
     "; then the grunts are Officers Boreas and Laverna, Laverna in the female grunt's "
     "sprite (Ian, 2026-11-01)")
 
-# Candice's split (docs/oxide/candice-split.md), with Ian's answers of
+# Candice's split (docs/oxide/archive/splits/candice-split.md), with Ian's answers of
 # 2026-11-01: Lake Valor's Grunt 1 stands at the drained lake's one-tile neck,
 # Skier Edward at Route 216's west neck, and Skier Shawn and Ninja Boy Ethan
 # at Route 217's south and north necks, each looking one fixed way; Black

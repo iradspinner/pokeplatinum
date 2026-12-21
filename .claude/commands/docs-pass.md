@@ -1,6 +1,6 @@
 ---
 description: Review, cull and realign the Platinum Oxide docs, skills and CLAUDE.md against the tree at HEAD
-allowed-tools: Bash(git *), Bash(bash tools/oxide/sync-docs.sh), Bash(python3 tools/oxide/*), Read, Edit, Write, Grep, Glob
+allowed-tools: Bash(git *), Bash(python3 tools/oxide/*), Read, Edit, Write, Grep, Glob
 ---
 
 Audit every file under `docs/oxide/`, the skills in `.claude/skills/`, the commands in `.claude/commands/`, the rules in `.claude/rules/` and `CLAUDE.md` against the tree at `HEAD` on `oxide`. The point is that a fresh agent reads only what changes what it does, and reads nothing false.
@@ -43,10 +43,10 @@ Before committing, run `git merge-tree --write-tree oxide <branch>` against ever
 
 ## 5. Commit and report
 
-Run `bash tools/oxide/sync-docs.sh`, and map any new file it complains about. A doc the pass deletes loses its `copy` line too, since the script runs under `set -e` and stops at a line whose file is gone. It runs only on `oxide`; on a branch, add the mapping and leave the run to the merge. The commit message lists, per file:
+A finished doc moves to `docs/oxide/archive/` with every citation of it fixed in the same commit. The commit message lists, per file:
 
 - What went, and where its lesson now lives.
 - What was corrected, and the evidence.
 - What was deliberately left, and why.
 
-Then give Ian a short report: what the pass changed, what it could not settle, and which files it left alone because a track was live. Do not integrate as part of this pass. That is `/integrate`, once Ian says the other agents have stopped.
+Then give Ian a short report: what the pass changed, what it could not settle, and which files it left alone because a track was live. A thread on the PC lands the branch (`land-branch`).

@@ -47,7 +47,7 @@ All rows are percent won, then average faints, at real odds, one trial on the re
 | Barry 5, T1 Charcoal on Infernape | 1 | 100 | 0.95 | 100, 1.80 | 99, 0.95 | too easy |
 | Barry 5, T2 Snorlax Immunity | 1 | 97 | 1.49 | 88, 2.40 | 99, 0.95 | too easy |
 
-Byron's target was 88 percent won and Barry 5's was 95. Ian's Byron redraft and the Vikavolt version were run for `docs/oxide/byron-ian.md`: the redraft pools to 87 percent won with 2.78 faints, a reading for the full scorer to settle, and Vikavolt reads easier than the redraft on boxes 1 and 2, which led Ian to take Galvantula back. Barry 5's dials are in `docs/oxide/barry5-dials.md`: no dial brought a version under the ceiling, since the reading's own six still wins 97 to 100 percent of its fights. In several Barry runs the player's faints rose a long way (0.05 to 1.11 on the Scorbunny box) with the win rate unchanged, which is a harder fight in a way the check's verdict does not show.
+Byron's target was 88 percent won and Barry 5's was 95. Ian's Byron redraft and the Vikavolt version were run for `docs/oxide/archive/splits/byron-ian.md`: the redraft pools to 87 percent won with 2.78 faints, a reading for the full scorer to settle, and Vikavolt reads easier than the redraft on boxes 1 and 2, which led Ian to take Galvantula back. Barry 5's dials are in `docs/oxide/archive/splits/barry5-dials.md`: no dial brought a version under the ceiling, since the reading's own six still wins 97 to 100 percent of its fights. In several Barry runs the player's faints rose a long way (0.05 to 1.11 on the Scorbunny box) with the win rate unchanged, which is a harder fight in a way the check's verdict does not show.
 
 ## How to run it
 

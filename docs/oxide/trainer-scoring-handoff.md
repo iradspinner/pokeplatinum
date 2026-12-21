@@ -175,8 +175,8 @@ worktree as its root.
 The rest of this document is the track's working record. Its latest
 readings are in its sections dated 2026-10-03 and 2026-10-06, from "Goal 2's
 readings" to "Learnset checks 2 and 3"; the readings of Roark's and
-Gardenia's redesigns since are in `roark-redesign.md` and
-`gardenia-redesign.md`.
+Gardenia's redesigns since are in `archive/splits/roark-redesign.md` and
+`archive/splits/gardenia-redesign.md`.
 
 ## The brief
 

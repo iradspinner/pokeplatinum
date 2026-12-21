@@ -27,10 +27,7 @@ hand edits:
   wild         the zone's encounter tables and scripted captures
   checks       the in-game checklist's items that belong to the zone
 
-The two TSVs are the balance track's. Until `balance-tm-pass` lands they
-exist only there, so they are read from that branch; once on `oxide`, the
-working tree's copy wins and the fallback goes unused. Read-only: nothing
-here writes the tree.
+Read-only: nothing here writes the tree.
 """
 import argparse
 import collections
@@ -40,7 +37,6 @@ import io
 import json
 import os
 import re
-import subprocess
 
 from . import dex, locations, model, scripted, trainers
 from ..balance import splits as bsplits
@@ -49,7 +45,6 @@ SPLITS = list(bsplits.SPLITS)
 TABLES = {"roles": "docs/oxide/trainer-roles.tsv",
           "rewards": "docs/oxide/reward-placements.tsv",
           "tms": "docs/oxide/tm-list.tsv"}
-FALLBACK_REF = "origin/balance-tm-pass"
 CHECKLIST = os.path.join("docs", "oxide", "ingame-checklist.md")
 CHECK_ZONES = os.path.join("docs", "oxide", "encounters", "alpha-check-zones.json")
 FIGHTS = os.path.join("tools", "oxide", "balance", "fights.json")
@@ -98,16 +93,12 @@ ZONE_AFTER = {
 # ---- sources -------------------------------------------------------------
 
 def _tsv_text(root, rel):
-    """(text, where): the working tree's copy, else the fallback branch's,
-    else None."""
+    """(text, where): the working tree's copy, or (None, None)."""
     path = os.path.join(root, rel)
     if os.path.exists(path):
         with open(path, encoding="utf-8") as f:
             return f.read(), "working tree"
-    try:
-        return model._read(rel, ref=FALLBACK_REF), FALLBACK_REF
-    except subprocess.CalledProcessError:
-        return None, None
+    return None, None
 
 
 @functools.lru_cache(maxsize=None)

@@ -28,11 +28,11 @@ Commit messages carry numbers: counts, "0 disagree", "byte-identical", "N of N p
 
 ## 4. Run the gate
 
-Run `bash tools/oxide/integrate.sh --verify-only`, which builds the ROM. Without `--since` it runs every check, without merging anything. Off `oxide` the docs mirror fails by design.
+Run `bash tools/oxide/integrate.sh --verify-only`, which builds the ROM. Without `--since` it runs every check, without merging anything.
 
 ## 5. Write it up
 
-Write `docs/oxide/qa-review-<today>.md` and map it in `tools/oxide/sync-docs.sh`. The file covers:
+Write `docs/oxide/qa-review-<today>.md`. The file covers:
 
 - What was reviewed: the range, a table of its commits, and anything left out.
 - The findings, most serious first. Each gets its evidence (a `file:line`, or the command and its output) and a status: fixed in a named commit, open, Ian's call, or out of scope.

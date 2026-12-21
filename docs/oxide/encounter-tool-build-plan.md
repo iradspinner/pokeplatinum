@@ -124,7 +124,7 @@ water and scripted source from the pick-list, and the tree builds with every tab
 matching its JSON. Open work is in the tracker; "What was open" below is the
 list as this doc last kept it, for its history. The finished
 milestones and steps, with what each one found, moved verbatim to
-`docs/oxide/encounter-tool-build-plan-archive.md`, and a one-line pointer stands
+`docs/oxide/archive/encounter-tool-build-plan-archive.md`, and a one-line pointer stands
 where each used to be. The rules still in force from them are in the `author-table`
 skill and in "Standing rules" below. The pass's own plan and decisions are
 `docs/oxide/encounter-authoring-plan.md`.
@@ -1262,7 +1262,7 @@ Pokemon has a nature of its own (Ian, 2026-10-12, the standing rulings).
    one split with the same top pair (R15's "same" groups exempt), R23
    non-Water over 30% outside a cave, and R24 a water table under five
    lines. The biome of every area is a draft for Ian, with today's counts
-   beside it in `water-lint-draft.md` (854 warnings, 395 of them R19); he
+   beside it in `archive/water-lint-draft.md` (854 warnings, 395 of them R19); he
    decides it as one question. `test_m3` checks each rule on made-up tables.
 
 46. **The layout redesign, one tab at a time (Ian approved it on
@@ -1379,7 +1379,7 @@ Pokemon has a nature of its own (Ian, 2026-10-12, the standing rulings).
    Charizard (Fire/Flying in the list, Fire/Dragon in the game).
 50. **The regional dex order for the 51 lines appended on 2026-09-26,
    proposed to Ian (2026-09-30):**
-   `docs/oxide/encounters/regional-dex-proposal.md`. It places each line by
+   `docs/oxide/archive/regional-dex-proposal.md`. It places each line by
    the rule the curated 360 already follow (lines together, in national dex
    order of their earliest member), and names a Sinnoh-style order as the
    alternative. Waiting on Ian; the choice goes in a new column, since
@@ -1482,7 +1482,7 @@ itself.
 
 ## The milestones
 
-All seven are done. Each one's section, with its gate and what it found, is in `encounter-tool-build-plan-archive.md` under the same heading.
+All seven are done. Each one's section, with its gate and what it found, is in `archive/encounter-tool-build-plan-archive.md` under the same heading.
 
 - M1, round-trip I/O: done 2026-09-20.
 - M2, analysis engine: done 2026-09-20.
@@ -1497,7 +1497,7 @@ All seven are done. Each one's section, with its gate and what it found, is in `
 Status for `docs/oxide/encounter-authoring-plan.md`, gate by gate. The plan
 says what each step is; this says what happened.
 
-Steps 0 to 8 are done, and each step's entry is in `encounter-tool-build-plan-archive.md` under the same heading:
+Steps 0 to 8 are done, and each step's entry is in `archive/encounter-tool-build-plan-archive.md` under the same heading:
 
 - Step 0, tooling: done 2026-09-20.
 - Step 1, order and tiers: done 2026-09-20.
@@ -1527,16 +1527,16 @@ engine has capped Maylene's split at 39 (`sLevelCaps` in `src/system_vars.c`),
 the cap redesign was moved to after alpha 1 (Ian, 2026-10-06), and the
 sidecar still says 38; the tracker's Encounters entry carries the rerun.
 
-Two later entries are done and archived in `encounter-tool-build-plan-archive.md`: Ian's notes on the Tables view (2026-09-22) and the QA pass before the merge (2026-09-22).
+Two later entries are done and archived in `archive/encounter-tool-build-plan-archive.md`: Ian's notes on the Tables view (2026-09-22) and the QA pass before the merge (2026-09-22).
 
 ## M8, the dex and the damage calculator: **done 2026-09-22, one in-game roll to check**
 
-Done except for what follows. The survey, D1 to D5, the trainer teams in the calculator, trainer natures, and the decisions and risks recorded before starting are in `encounter-tool-build-plan-archive.md` under the same headings.
+Done except for what follows. The survey, D1 to D5, the trainer teams in the calculator, trainer natures, and the decisions and risks recorded before starting are in `archive/encounter-tool-build-plan-archive.md` under the same headings.
 
 ### What is open in M8
 
 **The QA pass before the merge** (2026-09-22,
-`docs/oxide/qa-review-2026-09-22-encounter-d4d5.md`; none of it blocked the
+`docs/oxide/archive/qa-review-2026-09-22-encounter-d4d5.md`; none of it blocked the
 merge) is closed but for the importer's report line in item 3. The packer
 refused no nature until 2026-09-26 and now refuses all but the 25. The
 calculator took the game's chart order for a dual type (**Ian's ruling of
@@ -1550,4 +1550,4 @@ melonDS, note an attacker's and a defender's level, stats and the damage a
 move does. Enter the same two in the calculator, then check the damage falls
 in its range.
 
-The visual design (palette B, built and signed off by Ian on 2026-09-22) and the original "Suggested order, and what to cut" are archived in `encounter-tool-build-plan-archive.md`.
+The visual design (palette B, built and signed off by Ian on 2026-09-22) and the original "Suggested order, and what to cut" are archived in `archive/encounter-tool-build-plan-archive.md`.

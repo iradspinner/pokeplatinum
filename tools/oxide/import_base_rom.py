@@ -1879,7 +1879,7 @@ def main():
         144: "Articuno's Sp. Atk 110 and Sp. Def 120 (Ian, 2026-09-29)",
         245: "Suicune's HP is 110 (Ian, 2026-09-29)",
         # The variants Ian took from their scores (2026-09-29;
-        # docs/oxide/reviews/buff-review/scores.md).
+        # docs/oxide/archive/reviews/buff-review/scores.md).
         67: "Machoke to 90/100/80/50/70/45 (Ian, 2026-09-29)",
         87: "Dewgong to Odyssey's 100/70/90/70/100/70 (Ian, 2026-09-29)",
         93: "Haunter to Kaizo's 60/50/60/115/75/110 (Ian, 2026-09-29)",

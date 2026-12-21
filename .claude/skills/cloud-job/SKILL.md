@@ -78,14 +78,13 @@ Rules that bite:
   on Ian". Tick the job's own tracker item. Keep the tracker under 9,000
   words by moving finished blocks to the archive verbatim.
 
-Gate with `bash tools/oxide/integrate.sh --verify-only`. The sync-docs
-failure is expected off `oxide`; the base-ROM and balance checks are skipped
+Gate with `bash tools/oxide/integrate.sh --verify-only`. The base-ROM and balance checks are skipped
 by Ian's ruling.
 
 The last commit is the report, and its message says, in this order: failures
 and anything unverified first; each commit and what it does; how each was
 checked, with ROM hashes; what the landing must run (the skipped checks and
-their expected counts, sync-docs); what waits on Ian. Nothing has been seen
+their expected counts); what waits on Ian. Nothing has been seen
 in game from a cloud session, and the report says so.
 
 ## 3. The review and merge (a thread on Ian's PC)

@@ -144,7 +144,7 @@ FIXED_ACES = {"aaron": 72, "bertha": 73, "flint": 74, "lucian": 75, "cynthia": 7
               "tyche_hermes_1": 41,
               # Officers Phobos and Deimos (Ian, 2026-10-31): no caps of their
               # own, their aces two under Mars 1's 20 and two under Barry
-              # 5's 50 (docs/oxide/phobos-deimos.md).
+              # 5's 50 (docs/oxide/archive/splits/phobos-deimos.md).
               "phobos_deimos_1": 18, "pal_park_double": 48,
               # Officers Argo 1 and Hesperid 1, no caps of their own: Argo's
               # ace at 44 under Cyrus 1's 47 (cyrus-argo-check.md), and

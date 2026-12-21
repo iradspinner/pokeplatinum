@@ -6,7 +6,7 @@ level-up lists side by side.
     PYTHONPATH=. python3 -m tools.oxide.balance.learncheck summary   # headline numbers
     PYTHONPATH=. python3 -m tools.oxide.balance.learncheck report    # checks 1, 4 and 5, Markdown
     PYTHONPATH=. python3 -m tools.oxide.balance.learncheck rules     # checks 7 to 22, Markdown
-    PYTHONPATH=. python3 -m tools.oxide.balance.learncheck sheets    # writes docs/oxide/learnset-sheets/
+    PYTHONPATH=. python3 -m tools.oxide.balance.learncheck sheets    # writes docs/oxide/archive/learnset-sheets/
     PYTHONPATH=. python3 -m tools.oxide.balance.learncheck lines     # the 20 insight lines, five held out
 
 It writes no game data. Only the level-up lists differ between the
@@ -14,7 +14,7 @@ versions. "oxide" is the lists as they were when the learnset rewrite began,
 read with git from BASE_REF (the commit balance-learnset-rewrite was cut
 from; OXIDE_LEARNSET_BASE overrides it), so the column stays put while the
 rewrite changes the tree. "rewrite" is the tree's (res/pokemon/<species>/
-data.json). "v3" is the old proposal's entries on origin/balance-learngen-v2
+data.json). "v3" is the old proposal's entries at the tag archive/balance-learngen-v2
 (docs/oxide/learnset-proposal.tsv), kept readable for the baseline's record.
 Everything else, the catches, evolutions, moves, TMs and tutors, is the
 tree's, so a difference between two columns is the lists' doing.
@@ -55,10 +55,11 @@ LABELS = {"oxide": "Oxide", "rewrite": "Rewrite", "v3": "v3"}
 # The commit balance-learnset-rewrite was cut from (2026-10-06): Oxide's lists
 # before step 4 touched them.
 BASE_REF = os.environ.get("OXIDE_LEARNSET_BASE", "da6b92496c")
-V3_REF = "origin/balance-learngen-v2"
+# A tag since the branch was archived (2026-12-21); `git fetch --tags` brings it.
+V3_REF = "archive/balance-learngen-v2"
 V3_TSV = "docs/oxide/learnset-proposal.tsv"
 V3_TM_SET = "docs/oxide/tm-pass-set.tsv"
-SHEETS = os.path.join(data.ROOT, "docs", "oxide", "learnset-sheets")
+SHEETS = os.path.join(data.ROOT, "docs", "oxide", "archive", "learnset-sheets")
 
 
 @functools.lru_cache(maxsize=None)
@@ -272,7 +273,7 @@ def _git_show(rel):
                          capture_output=True, text=True)
     if out.returncode != 0:
         raise SystemExit(f"cannot read {rel} on {V3_REF}: {out.stderr.strip()}"
-                         f" (run git fetch origin balance-learngen-v2)")
+                         f" (run git fetch --tags origin)")
     return out.stdout
 
 

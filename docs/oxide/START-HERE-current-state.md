@@ -5,8 +5,8 @@ Written 2026-09-15, rewritten 2026-09-20. This file deliberately carries **no
 status**: status moves faster than any snapshot, and a stale snapshot is worse
 than none. For where things stand, read the first page of `docs/oxide/tracker.md`
 on branch `oxide` of `iradspinner/pokeplatinum`, the one home of open work
-since 2026-10-13. The G: folder holds mirrors of the docs, refreshed by
-`tools/oxide/sync-docs.sh`, and the mirror can lag the repo by a session.
+since 2026-10-13. The G: folder holds the
+ROMs and spreadsheets, and no current docs.
 
 ## What the project is
 

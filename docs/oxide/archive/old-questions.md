@@ -181,7 +181,7 @@ Question: do the drafts stand?
 
 ### 6. The regional dex order
 
-On 2026-09-26 the pick-list grew by 51 lines, appended at its end, and their place in the regional dex was left to Ian (`docs/oxide/encounters/regional-dex-proposal.md`, 2026-09-30). The proposal places each by the curated dex's own rule, lines together in national dex order of their first member. Since then the game shows the national dex always (element 8), the in-game Sinnoh dex is still vanilla's 210, and nothing in the game or the tools reads this order.
+On 2026-09-26 the pick-list grew by 51 lines, appended at its end, and their place in the regional dex was left to Ian (`docs/oxide/archive/regional-dex-proposal.md`, 2026-09-30). The proposal places each by the curated dex's own rule, lines together in national dex order of their first member. Since then the game shows the national dex always (element 8), the in-game Sinnoh dex is still vanilla's 210, and nothing in the game or the tools reads this order.
 
 Question: what happens to the regional order?
 
@@ -193,7 +193,7 @@ Question: what happens to the regional order?
 
 ### 7. The water biome draft and the zone-by-zone land pass
 
-The blind encounter review of 2026-09-29 led Ian to two pieces of encounter work that never ran. The land tables were to come to him zone by zone, with the late game's few new lines, Fairy in Wake's and Byron's land, Starly's line evolving in the wild, Delibird earlier, and Grimer and Muk on Fuego Ironworks' water and Bibarel on Routes 205 south and 218. The water was to be re-authored afterwards, once he had read the biome draft (`docs/oxide/encounters/water-lint-draft.md`), which asks one decision: each capture area's water biome. The lint carries 854 water warnings, none acted on. The tables have hardly changed since 2026-09-30, and every boss from Roark to Candice has since been designed and checked against boxes rolled from today's tables, so changing a worked zone's catches now reopens those checks.
+The blind encounter review of 2026-09-29 led Ian to two pieces of encounter work that never ran. The land tables were to come to him zone by zone, with the late game's few new lines, Fairy in Wake's and Byron's land, Starly's line evolving in the wild, Delibird earlier, and Grimer and Muk on Fuego Ironworks' water and Bibarel on Routes 205 south and 218. The water was to be re-authored afterwards, once he had read the biome draft (`docs/oxide/archive/water-lint-draft.md`), which asks one decision: each capture area's water biome. The lint carries 854 water warnings, none acted on. The tables have hardly changed since 2026-09-30, and every boss from Roark to Candice has since been designed and checked against boxes rolled from today's tables, so changing a worked zone's catches now reopens those checks.
 
 Question: when is the encounter work done?
 

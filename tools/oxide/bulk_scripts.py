@@ -315,7 +315,7 @@ DIVERGED["scripts_canalave_city_gym"] += (
 
 # Riley's door battle on Iron Island moves to a free slot (trainer 87), so
 # that his team there and his partner team on B2F, which keeps his own slot,
-# can differ (a draft for Ian, 2026-10-31, docs/oxide/barry5-riley.md).
+# can differ (a draft for Ian, 2026-10-31, docs/oxide/archive/splits/barry5-riley.md).
 DIVERGED["scripts_iron_island"] += (
     "; Riley's door battle fights trainer 87, a free slot, so his partner team on B2F can "
     "differ from it (2026-10-31)")
@@ -333,32 +333,32 @@ DIVERGED["scripts_route_207"] += (
     "; then the Lucky Egg after Lucas or Dawn's battle dropped, with its hand menu (Ian, 2026-10-31)")
 
 # Eterna's Oak gives the Upgrade and sets the Kanto birds roaming only after
-# the Hall of Fame (Ian, 2026-10-31; docs/oxide/byron-scripts.md). The base
+# the Hall of Fame (Ian, 2026-10-31; docs/oxide/archive/splits/byron-scripts.md). The base
 # ROM leaves Oak's house as vanilla's, so the dry run never reaches it; the
 # entry says why it differs from both.
 DIVERGED["scripts_eterna_city_south_house"] = (
     "Oak's Upgrade and the roaming Kanto birds wait for the Hall of Fame (Ian, 2026-10-31)")
 # Pal Park's lobby gains the partner double, the player and Lucas or Dawn
 # against two Galactic officers once Oak's first-entry scene is over (Ian,
-# 2026-10-31; docs/oxide/byron-scripts.md). The base ROM leaves the lobby as
+# 2026-10-31; docs/oxide/archive/splits/byron-scripts.md). The base ROM leaves the lobby as
 # vanilla's, so the dry run never reaches it.
 DIVERGED["scripts_pal_park_lobby"] = (
     "the partner double against two Galactic officers after Oak's first-entry scene "
     "(Ian, 2026-10-31)")
 # The officers are Phobos and Deimos, the Jubilife pair (Ian, 2026-10-31;
-# docs/oxide/phobos-deimos.md), so their local ids and movements carry the names.
+# docs/oxide/archive/splits/phobos-deimos.md), so their local ids and movements carry the names.
 DIVERGED["scripts_pal_park_lobby"] += "; then the officers named Phobos and Deimos (Ian, 2026-10-31)"
 DIVERGED["scripts_init_pal_park_lobby"] = (
     "the frame table runs the partner double while the lobby's state is 1 (Ian, 2026-10-31)")
 # Argenta, the Hall Matron, a fourth Frontier Brain (Ian, 2026-11-01;
-# docs/oxide/argenta-place.md), stands in the lobby's north gallery once the
+# docs/oxide/archive/splits/argenta-place.md), stands in the lobby's north gallery once the
 # partner double is won and asks before her fight. Her win gives a bundle of
 # items once, under FLAG_UNUSED_0x054D.
 DIVERGED["scripts_pal_park_lobby"] += (
     "; then Argenta, the Hall Matron, added with her fight and her item bundle "
-    "(Ian, 2026-11-01; docs/oxide/argenta-place.md)")
+    "(Ian, 2026-11-01; docs/oxide/archive/splits/argenta-place.md)")
 # Barry on Canalave's bridge sends the player to Pal Park until its partner
-# double is won (Ian, 2026-10-31; docs/oxide/byron-scripts.md).
+# double is won (Ian, 2026-10-31; docs/oxide/archive/splits/byron-scripts.md).
 DIVERGED["scripts_canalave_city"] += (
     "; then Barry fights on the bridge only once the Pal Park partner double is won, and "
     "sends the player there before it (Ian, 2026-10-31)")

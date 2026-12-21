@@ -585,7 +585,7 @@ DIVERGED = {
             "offsets": (0, 1, 2, 3, 4, 5),
             "members": BUFF_REVIEW_VARIANT_STATS,
             "why": "the buff review's variants Ian took from their scores (2026-09-29; "
-                   "docs/oxide/reviews/buff-review/scores.md)",
+                   "docs/oxide/archive/reviews/buff-review/scores.md)",
         },
         {
             "offsets": (6, 7),  # type1, type2

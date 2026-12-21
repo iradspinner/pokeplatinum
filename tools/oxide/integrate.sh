@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Collect every parallel track into `oxide`, verify the result, mirror the docs.
+# Collect every parallel track into `oxide`, and verify the result.
 #
 # Platinum Oxide project. Run this when all other agents are stopped and the
 # question is "is everything on one branch, and does it all still check out".
 # The mechanical part lives here so it needs one command and one approval; the
-# judgment part (reading the status docs against what actually landed) is the
-# /integrate slash command in .claude/commands/integrate.md, which calls this.
+# judgment part (reading the status docs against what actually landed) belongs
+# to whoever ran it. Day to day only the gate is used, through --verify-only
+# and merge-branch.sh, which lands one branch at a time.
 #
 # What it does, in order, stopping at the first thing it cannot do safely:
 #   1. Preconditions: on `oxide`, main checkout clean, every worktree clean.
@@ -21,7 +22,6 @@
 #   4. Verification: the restart check-list from the tracker plus the encounter
 #      tool's tests. Each check reports pass or fail; the script keeps going so
 #      the summary is complete, and exits non-zero if any failed.
-#   5. tools/oxide/sync-docs.sh.
 #
 # With --since REF, step 4 runs only the checks the changes since REF can
 # reach (Ian, 2026-10-13: most of the gate's time went to tool suites that
@@ -39,7 +39,7 @@
 #   tools/oxide/integrate.sh --dry-run    # preconditions and what would merge, nothing changes
 #   tools/oxide/integrate.sh --no-build   # skip `make rom` and the checks that need the built ROM
 #   tools/oxide/integrate.sh --no-push    # do not push oxide at the end
-#   tools/oxide/integrate.sh --verify-only  # steps 4 and 5 on the tree as it is:
+#   tools/oxide/integrate.sh --verify-only  # step 4 on the tree as it is:
 #                                           # no fetch, no merge, no push (the QA pass)
 #   tools/oxide/integrate.sh --since REF  # step 4 runs only what the changes since REF reach
 #   tools/oxide/integrate.sh --full       # every check, whatever --since says
@@ -554,11 +554,7 @@ fi
 # reason, one past due, or a dated deferral anywhere else fails here.
 check "deferred instructions (deferred_check.py)" "$PY" tools/oxide/deferred_check.py
 
-# ---------------------------------------------------------------- 5. docs mirror
-say "docs"
-check "sync-docs" bash tools/oxide/sync-docs.sh
-
-# ---------------------------------------------------------------- 6. push, summary
+# ---------------------------------------------------------------- 5. push, summary
 if [ $PUSH -eq 1 ] && [ ${#FAIL[@]} -eq 0 ]; then
     say "push"
     if git push -q origin oxide; then ok "push origin oxide"; else bad "push origin oxide"; fi

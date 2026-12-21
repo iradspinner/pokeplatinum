@@ -143,7 +143,7 @@ with M4 for 53 areas: surf and old rod roll 60/30/5/4/1, good and super rod 40/4
 and a water slot carries a level range rolled uniformly, so a repel admits a fraction of a
 slot. They are read, analysed and editable. The linter's rules here are land-only because
 each was calibrated on land tables; the water principles came in later as aspirational
-warnings of their own, R19 to R24 (2026-09-29, `docs/oxide/encounters/water-lint-draft.md`).
+warnings of their own, R19 to R24 (2026-09-29, `docs/oxide/archive/water-lint-draft.md`).
 
 ---
 

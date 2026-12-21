@@ -53,8 +53,8 @@ At the end, or every few checks if the session is long:
   out apart.
 - Answers Ian gives along the way are rulings: record them with the `ruling`
   skill.
-- Commit the checklist and tracker by name, push `oxide`, and run
-  `tools/oxide/sync-docs.sh`.
+- Commit the checklist and tracker by name and push
+  your branch.
 
 Report to Ian: what passed, what failed and where each failure is filed,
 and what is left for next time.

@@ -74,9 +74,7 @@ Tell the project chat, and any thread the ruling affects, in one message: the
 ruling, its date, what it changes for that thread, and where it is written. For a cloud job in flight, fold the ruling into the paste-back
 text Ian gives that session.
 
-## 5. Commit and mirror
+## 5. Commit
 
 Commit the tracker, rules and docs changes by name, with the ruling in the
-subject, and push. On `oxide` also run `tools/oxide/sync-docs.sh`; any other
-branch leaves that to its landing. Memory
-needs no commit.
+subject, and push. Memory needs no commit.

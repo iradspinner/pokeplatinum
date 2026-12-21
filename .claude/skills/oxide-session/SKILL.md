@@ -86,12 +86,7 @@ Run these in order; skipping one is how the next session starts confused.
    "Waiting on Ian" list, and anything only he can test in
    `docs/oxide/ingame-checklist.md`. A commit message that says "blocked on
    Ian" without an entry is a gap.
-4. **Mirror.** `bash tools/oxide/sync-docs.sh` if any file under `docs/oxide/`
-   changed. A new file it has no mapping for goes to `notes/` with a gate
-   warning; add a mapping when it belongs elsewhere.
-   It runs only on `oxide` and refuses on any other branch, so a track branch
-   adds the mapping and leaves the run to `merge-branch.sh`.
-5. **Commit and push** your branch, files staged by name (only a landing pushes
+4. **Commit and push** your branch, files staged by name (only a landing pushes
    `oxide`). Commit messages explain why and record what was verified.
 6. **Report** to Ian in a few sentences: what landed, what was verified and how,
    what is waiting on him. Lead with anything that failed. A report doc, a
