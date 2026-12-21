@@ -107,9 +107,13 @@ standing rulings).
 A hook in `.claude/settings.json` refuses `git add -A` or `.`, launching an
 emulator, and committing a file that carries the scratch marker
 (`.claude/hooks/oxide_guard.py`); each refusal says which rule applies and
-what to do instead. `.githooks/pre-commit` runs the encounter linter on any
-commit that touches the encounter tables or tool; a clone enables it once with
-`git config core.hooksPath .githooks`.
+what to do instead. Cloud threads do not run that file's hooks, so git runs
+the commit rules itself, everywhere: `.githooks/` refuses a commit that adds
+the scratch marker, or a dash or banned phrase in Markdown or the message
+(`commit_checks.py`), and runs the encounter linter on any commit that
+touches the encounter tables or tool. A clone enables it once with
+`git config core.hooksPath .githooks`; check that `git config core.hooksPath`
+prints `.githooks` before the first commit of a cloud thread.
 
 ## Build
 

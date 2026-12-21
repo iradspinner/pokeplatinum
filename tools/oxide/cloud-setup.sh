@@ -40,3 +40,9 @@ apt-get install -y --no-install-recommends \
 
 # ndspy reads NDS files and NARCs; openpyxl reads Ian's design spreadsheets.
 pip3 install --break-system-packages ndspy openpyxl
+
+# Git runs the repo's own commit guards (.githooks) in every session. Cloud
+# threads do not run the hooks in .claude/settings.json (2026-12-21), so this
+# is what refuses a dash or the scratch marker there. The path is relative, so
+# git looks for it inside whichever checkout it is run in.
+git config --system core.hooksPath .githooks

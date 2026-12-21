@@ -11,6 +11,14 @@
 # about. Lint reads the working tree, so a commit of part of a change is
 # checked against the whole change.
 # Skip it for one commit with `git commit --no-verify`.
+#
+# Every commit also gets the scratch marker and writing checks
+# (commit_checks.py). A merge is left out, because it carries other branches'
+# lines that were checked when they were written.
+
+if [ ! -e "$(git rev-parse --git-dir)/MERGE_HEAD" ]; then
+    python3 "$(dirname "$0")/commit_checks.py" staged || exit 1
+fi
 
 if git diff --cached --name-only | grep -qE '^(res/field/encounters/|tools/oxide/encounters/|docs/oxide/encounters/)'; then
     out=$(python3 -m tools.oxide.encounters.cli lint --fail-on error 2>&1)
