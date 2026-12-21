@@ -49,7 +49,7 @@ Then say in one or two sentences what this session will do, and do it.
   If any `docs/oxide/*.md` file changed this session, also run
   `tools/oxide/sync-docs.sh` to mirror it to the project folder on the G:
   drive, which a separate chat surface works from. It runs only on `oxide`,
-  so on a track's branch the Overseer's merge runs it.
+  so on any other branch the landing runs it.
 - Never delete, move, or overwrite a base ROM in the project folder. Since
   2026-09-26 the base ROM is Ian's `Test.nds` of 2026-08-31, copied there as
   `Platinum Oxide base ROM 2026-08-31 (from Example ROM Test.nds).nds`; the
@@ -66,11 +66,13 @@ Then say in one or two sentences what this session will do, and do it.
   the alpha and what waits on Ian (Ian, 2026-10-13). The old track status
   homes (`balance-plan.md`, `encounter-tool-build-plan.md`,
   `trainer-scoring-handoff.md`) and `alpha-readiness.md` are reference now,
-  and no session owns files: the Oxide Overseer is the one standing session,
-  and Ian starts any other (the Kaizo study, a cloud job) himself. The fight
+  and no session owns files. Ian runs the project from its project chat,
+  which plans and keeps track (Ian, 2026-12-21, retiring the Oxide Overseer).
+  Each piece of work has its own thread and its own branch, in a worktree when
+  another session may be using the checkout. A thread on Ian's PC lands each
+  branch on `oxide` with `tools/oxide/merge-branch.sh`, one at a time; the full
+  gate, the base-ROM checks and the scorer's readings run there too. The fight
   simulator, its AI and the scorer still change only with Ian's approval.
-  Every session works on its own branch or worktree, and the Overseer merges
-  each into `oxide` with `tools/oxide/merge-branch.sh`.
 - Do not "improve" a carried-over map, script or table while a faithful
   carry-over is being verified; `checkmap.py` compares against the base ROM.
   Cleanups (re-humanising generated scripts, unifying the clown gifts) are
@@ -91,7 +93,7 @@ checks from `docs/oxide/ingame-checklist.md`), `doc-links` (a clickable,
 rendered link for any doc Ian is pointed at), `balance-rules` (Ian's
 rulebook for any learnset, trainer, item or fight-scoring work),
 `save-change` (anything that moves what the save stores) and `land-branch`
-(the Overseer's landings). In
+(landing a finished branch). In
 `.claude/commands/`, `/integrate` merges every track into `oxide` and runs the
 full verification gate, `/qa-pass <base>` reviews and re-checks a range of
 commits and writes up the findings, and `/docs-pass` audits the docs, skills and
@@ -166,10 +168,10 @@ the base ROM is checked locally after the work merges.
 
 A cloud session works on its own branch, named `cloud/<track>-<topic>`, and
 never pushes to `oxide`. It gates that branch with `bash tools/oxide/integrate.sh
---verify-only`, which checks any branch; `sync-docs.sh` stays the Overseer's. It cannot message the Overseer, so it reports
-through the branch: its last commit message says what was done and checked,
-failures first, and anything waiting on Ian. The Overseer, a local session,
-reviews the branch, runs the base-ROM checks, and merges it. The `cloud-job`
+--verify-only`, which checks any branch; `sync-docs.sh` runs with the landing.
+It reports through the branch: its last commit message says what was done and
+checked, failures first, and anything waiting on Ian. A thread on Ian's PC
+reviews the branch, runs the base-ROM checks, and lands it. The `cloud-job`
 skill holds the rules of a job from both ends, so a prompt can be short.
 
 ## Tools

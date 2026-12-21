@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Land one finished branch on `oxide`: merge it, build the merged tree here,
 # run the gate on that ROM, and push only if the gate passes. Platinum Oxide
-# project. The Overseer runs it for each track or cloud branch it merges,
+# project. A thread on Ian's PC runs it for each branch it lands, one at a time,
 # after reading the branch's report (the `cloud-job` skill has the review that
 # comes first).
 #

@@ -1,6 +1,6 @@
 # Platinum Oxide: Hardlove Gold engine-expansion integration into Pokemon Platinum
 
-Design document, v0.65 (2026-10-29). This file is written for Claude to work from. Read it in full at the start of every session, then read `docs/oxide/tracker.md`, then act. Facts and rules live here; status lives in the tracker, the one home of open work since 2026-10-13, and the former status homes (`encounter-tool-build-plan.md`, `balance-plan.md`, `trainer-scoring-handoff.md`) are reference.
+Design document, v0.66 (2026-12-21). This file is written for Claude to work from. Read it in full at the start of every session, then read `docs/oxide/tracker.md`, then act. Facts and rules live here; status lives in the tracker, the one home of open work since 2026-10-13, and the former status homes (`encounter-tool-build-plan.md`, `balance-plan.md`, `trainer-scoring-handoff.md`) are reference.
 
 ## 1. What this project is
 
@@ -119,7 +119,7 @@ These are standing instructions. Follow them every session.
 8. Ian's writing rules are in `~/.claude/CLAUDE.md`, which every local session and subagent loads, and in `.claude/rules/writing.md` for cloud sessions, which have no `~/.claude/`. Follow them.
 9. Ask up front when a task branches on something only Ian can answer. He would rather be asked than watch a wrong guess get built.
 10. Update the tracker at the end of every session. Update this document when a fact in section 2 changes or a decision in section 3 or 4 is made, and bump the version and date at the top. If any file under `docs/oxide/` changed this session, run `tools/oxide/sync-docs.sh`.
-11. One home for open work, the tracker (Ian, 2026-10-13). It holds open work only, finished blocks moving verbatim to `docs/oxide/tracker-archive.md`; the former status homes (`encounter-tool-build-plan.md`, `balance-plan.md` and the scoring track's docs) are reference, for how their tools work and why, and no session owns files. A fact is written in one place and pointed at from the others. A session other than the Overseer works on its own branch or worktree, and the Oxide Overseer merges it into `oxide` with `tools/oxide/merge-branch.sh` once the gate passes.
+11. One home for open work, the tracker (Ian, 2026-10-13). It holds open work only, finished blocks moving verbatim to `docs/oxide/tracker-archive.md`; the former status homes (`encounter-tool-build-plan.md`, `balance-plan.md` and the scoring track's docs) are reference, for how their tools work and why, and no session owns files. A fact is written in one place and pointed at from the others. Ian runs the project from its project chat, which plans and keeps track (Ian, 2026-12-21). Each piece of work has its own thread and branch, and a thread on Ian's PC lands it on `oxide` with `tools/oxide/merge-branch.sh`, which pushes only when the gate passes.
 12. Do not "improve" a carried-over map, script or table while a faithful carry-over is being verified; `checkmap.py` and the bulk tools compare against the base ROM. Cleanups are backlog items done afterwards as their own commits, so the faithful copy and the improvement are separable in the history.
 
 ## 6. Session protocol

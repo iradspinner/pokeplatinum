@@ -1,11 +1,13 @@
 ---
 name: land-branch
-description: The Oxide Overseer's routine for landing a finished branch on `oxide`. Covers the merge pre-check, tools/oxide/merge-branch.sh and what to do when it stops, and the steps after a landing (the OxiDex's ian-saves branch, restarting Ian's server, telling the sessions), plus getting an OxiDex change to Ian early and cutting a branch small enough for a cloud review. Use this whenever a track or cloud branch is ready to land, or an OxiDex change should reach Ian, even if the user only says "land it" or "merge that".
+description: How a thread on Ian's PC lands a finished branch on `oxide`. Covers the merge pre-check, tools/oxide/merge-branch.sh and what to do when it stops, and the steps after a landing (the OxiDex's ian-saves branch, restarting Ian's server, reporting it), plus getting an OxiDex change to Ian early and cutting a branch small enough for a cloud review. Use this whenever a thread's or cloud branch is ready to land, or an OxiDex change should reach Ian, even if the user only says "land it" or "merge that".
 ---
 
 # Landing a branch
 
-Tracks never push `oxide`; the Overseer lands every branch. Each landing
+Nothing is pushed to `oxide` by hand: `merge-branch.sh` lands every branch, run
+by a thread on Ian's PC (in `~/pokeplatinum` inside WSL), one landing at a
+time. A cloud thread cannot land, since the base ROM is only here. Each landing
 merges, builds the merged tree here (under a minute), runs the gate on that
 ROM, copies the ROM to `~/oxide-playtest` for Ian, and pushes only on a pass.
 The gate runs only the checks the landing can reach (Ian, 2026-10-13):
@@ -28,8 +30,9 @@ asks.
 3. Several small branches can land as one. Cut a landing branch from
    `origin/oxide`, merge each in, push it, and land it once, for one gate
    instead of several.
-4. Tell the sessions when the gate will start, since it reads the main
-   checkout and nobody should edit there while it runs.
+4. Check that nothing else is using the main checkout, since the gate reads it
+   and nobody should edit there while it runs: `git status` is clean, and
+   `ps -C bash -o pid,args | grep merge-branch` shows no other landing.
 
 ## Running it
 
@@ -72,7 +75,7 @@ worktree.
    `bash tools/oxide/encounters/restart_server.sh` (Ian's allow rule matches
    that command). The page's files update on a reload, but the Python
    process does not, and a new page against an old server fails.
-3. Tell the sessions the new head and the pass count.
+3. Report the new head and the pass count in the thread.
 4. Update the tracker's first page, and move a finished block to the
    archive.
 

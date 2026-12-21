@@ -61,7 +61,7 @@ read, so they are written here too. Each is a standing instruction.
   (`docs/oxide/simulator-gaps.md`) names, so that fights are not rescored
   again and again: "fix everything except the Z and Max moves." Each fix
   still matches Oxide's engine, gets a test that fails before it, and lands
-  through the Overseer; a new behaviour outside the list still needs his
+  with `merge-branch.sh`; a new behaviour outside the list still needs his
   approval. The Z-moves and Max moves are not fixed and no player or
   trainer gets them; they were added by accident and are to be removed.
 - A big review (a `/docs-pass`, a `/qa-pass`, a risky merge's review) goes to a
@@ -93,11 +93,16 @@ read, so they are written here too. Each is a standing instruction.
   absolute (Ian, 2026-09-27): no Life Orb and no Choice item is ever
   obtainable, and the best offensive items the player gets are the
   type-boosting ones (Charcoal, Mystic Water and the like).
-- The local session named "Oxide Overseer" is the one standing session (Ian,
-  2026-10-13): it keeps the tracker, the one home of open work, lands every
-  branch on `oxide`, and coordinates in-game testing. Any other session Ian
-  starts messages it with `SendMessage`; a cloud session cannot, so it reports
-  through its branch instead (CLAUDE.md, "Cloud sessions").
+- Ian runs the project from its project chat (Ian, 2026-12-21, relayed by that
+  chat, retiring the "Oxide Overseer", the one standing session from
+  2026-10-13). The project chat plans and keeps track, and each piece of work
+  gets its own thread and its own branch. `docs/oxide/tracker.md` stays the
+  one home of open work. Landings, the full gate, the base-ROM checks and the
+  scorer's readings run on Ian's PC, in `~/pokeplatinum` inside WSL, from a
+  thread that runs there; a cloud thread pushes its branch and a thread on the
+  PC lands it. One landing runs at a time. Dated records that name the
+  Overseer are history, and an instruction that still names it now means the
+  thread doing that job.
 - The player has no way to set, change or end weather for the whole game (Ian,
   2026-09-26): no weather move in any player learnset, TM, tutor or egg list,
   and no weather-setting or weather-cancelling ability in an obtainable

@@ -23,16 +23,19 @@ is the actual engine port, one element at a time, and is done but for small
 leftovers. Beside it are the **Platinum OxiDex** (OxiDex for short), the
 encounter tool that designs the wild encounter tables and shows Ian the game's
 data, and the balance work, which analyses and tunes the whole game's balance
-with a fight simulator and scorer. Since 2026-10-13 one standing session, the
-Oxide Overseer, keeps the tracker and lands every branch.
+with a fight simulator and scorer. Since 2026-12-21 Ian runs the project from
+its project chat, which plans and keeps track, and each piece of work has its
+own thread and branch. Before that, from 2026-10-13, one standing session, the
+Oxide Overseer, did both.
 
 ## The surfaces and who owns what
 
 | Surface | Owns |
 |---|---|
-| Claude Code in WSL2, `~/pokeplatinum`, branch `oxide` | Source edits, commits, pushes and merges. The Oxide Overseer is the one standing session; any other session Ian starts works on its own branch or worktree, and the Overseer merges it. Builds are local (gotcha 7). `docs/oxide/` in the repo is the live design doc, tracker and notes. |
-| Claude Code cloud sessions (claude.ai/code) | Jobs on their own `cloud/<track>-<topic>` branches, built on a healthy VM; they report through the branch and the Overseer merges them (`CLAUDE.md`, "Cloud sessions"). |
-| A chat in this project (this file's audience) | Design questions, Hardlove donor analysis, base-ROM archaeology, anything that needs a second opinion before it becomes code. Produces notes, not commits. Notes it writes land in the G: folder and are brought into `docs/oxide/` when they matter. |
+| The project chat | Ian's requests and decisions, planning, and starting a thread for each piece of work. It writes no code. |
+| A thread on Ian's PC (Claude Code reaching WSL2, `~/pokeplatinum`) | Source edits on its own branch, and everything that needs this machine: landings on `oxide`, the full gate, the base-ROM checks, the scorer's readings and live debugging. Builds are local (gotcha 7). `docs/oxide/` in the repo is the live design doc, tracker and notes. |
+| A cloud thread, or a cloud session Ian starts (claude.ai/code) | Jobs on their own `cloud/<track>-<topic>` branches, built on a healthy VM; they report through the branch and a thread on the PC lands them (`CLAUDE.md`, "Cloud sessions"). |
+| An ordinary chat with these docs (this file's audience) | Design questions, Hardlove donor analysis, base-ROM archaeology, anything that needs a second opinion before it becomes code. Produces notes, not commits. Notes it writes land in the G: folder and are brought into `docs/oxide/` when they matter. |
 | The project folder `G:\...\Hardlove Gold-Platinum Oxide Integration Project` | Both ROMs, both DSPRE extractions, and mirror copies of the docs. |
 
 The `claude/platinum-oxide-*.md` docs in this project's knowledge are a snapshot

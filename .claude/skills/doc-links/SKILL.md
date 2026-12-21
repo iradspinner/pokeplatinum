@@ -73,6 +73,7 @@ code until it is restarted with `bash tools/oxide/encounters/restart_server.sh`
 
 ## 4. Other sessions
 
-A session that reports to Ian directly follows this skill. A session that
-reports to the Overseer can name the path; the Overseer turns it into a link
-when it relays.
+A thread replies to Ian directly, so it follows this skill. A helper that
+reports to a thread can name the path; the thread turns it into a link when it
+relays. The viewer's links open only on Ian's PC, so give the GitHub form as
+well when he may be reading on his phone.

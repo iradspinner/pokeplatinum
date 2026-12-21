@@ -1,18 +1,19 @@
 ---
 name: cloud-job
-description: How Platinum Oxide runs a job in a Claude Code cloud session, from both ends. For the Overseer, how to write the short prompt Ian pastes into claude.ai/code and how to review and merge the branch that comes back. For the cloud session itself, the rules of the job, from branch name to the report commit. Use this whenever a session is about to hand work to the cloud, is itself a cloud session (OXIDE_CLOUD=1) starting a job, or has a cloud/* branch to review or merge, even if the user just says "give me the cloud prompt" or "the cloud branch is back".
+description: How Platinum Oxide runs a job in a Claude Code cloud session, from both ends. For the project chat, how to write the short brief that starts the job; for a thread on Ian's PC, how to review and merge the branch that comes back. For the cloud session itself, the rules of the job, from branch name to the report commit. Use this whenever a session is about to hand work to the cloud, is itself a cloud session (OXIDE_CLOUD=1) starting a job, or has a cloud/* branch to review or merge, even if the user just says "give me the cloud prompt" or "the cloud branch is back".
 ---
 
 # A cloud job, end to end
 
 Cloud sessions run on four-core VMs apart from this machine, so they take long
 jobs (engine changes that need many builds) without tying it up. They cannot see the base
-ROM, the vanilla ROM, the donor ROM or the balance references, and they cannot
-message the Overseer. So the job has three parts: a short prompt the Overseer
-writes and Ian pastes, the job itself under the rules below, and the
-Overseer's review and merge, which runs the checks the cloud skipped.
+ROM, the vanilla ROM, the donor ROM or the balance references, so they cannot
+land their own work. The job has three parts: a short brief the project chat
+writes (Ian can also paste it into claude.ai/code himself), the job itself
+under the rules below, and the review and merge by a thread on Ian's PC, which
+runs the checks the cloud skipped.
 
-## 1. The prompt (Overseer)
+## 1. The brief (project chat)
 
 The prompt stays short because this skill carries the rules:
 
@@ -45,7 +46,7 @@ Setup: read CLAUDE.md, `docs/oxide/design-doc.md` and `docs/oxide/tracker.md`;
 run `git fetch --depth=1 origin main:main` before the encounter tests; the
 first `make rom` fetches the compiler. Build `origin/oxide` once before
 changing anything and note its SHA-1: it should match the SHA-1 the
-Overseer's landing printed for that commit, which the cloud prompt carries
+last landing printed for that commit, which the brief carries
 (GitHub's build is retired, 2026-10-28), and a match shows the VM's
 toolchain is sound. If it does not, move `build/` aside and build clean
 once more before looking for a cause: a VM's first build has differed in
@@ -64,7 +65,7 @@ Rules that bite:
   before it grows past that.
 - Register every intended difference from the base ROM in the tool that
   checks it (the `oxide-session` skill lists the registers), so the
-  Overseer's base-ROM checks stay green. Say in the report the counts those
+  landing's base-ROM checks stay green. Say in the report the counts those
   checks should now show.
 - Engine work follows the `port-element` skill's battle engine traps: new
   battle state goes in spare bits or padding, never a new field (it lists
@@ -73,7 +74,7 @@ Rules that bite:
   "VANILLA FIX" in the subject.
 - No session owns files (Ian, 2026-10-13), but the fight simulator, its AI
   and the scorer change only with Ian's approval: a job that needs to change
-  them stops and asks in the report. Ian answers through the Overseer.
+  them stops and asks in the report. Ian answers in the project.
 - In-game checks go in `docs/oxide/ingame-checklist.md`, in the section
   where a playtest day meets them. Questions go under the tracker's "Waiting
   on Ian". Tick the job's own tracker item. Keep the tracker under 9,000
@@ -85,11 +86,11 @@ by Ian's ruling.
 
 The last commit is the report, and its message says, in this order: failures
 and anything unverified first; each commit and what it does; how each was
-checked, with ROM hashes; what the Overseer must run (the skipped checks and
+checked, with ROM hashes; what the landing must run (the skipped checks and
 their expected counts, sync-docs); what waits on Ian. Nothing has been seen
 in game from a cloud session, and the report says so.
 
-## 3. The review and merge (Overseer)
+## 3. The review and merge (a thread on Ian's PC)
 
 1. Read the report and the diff. Check each claim the merge depends on: the
    bits and padding used, the divergence registrations, anything touched
