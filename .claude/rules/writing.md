@@ -1,5 +1,5 @@
-<!-- A copy of ~/.claude/CLAUDE.md, Ian's writing rules, for cloud sessions, which do not read
-     ~/.claude/. Keep it in step with that file; a local session loads both, and they agree. -->
+<!-- The master copy of Ian's writing rules for this repo; every session here loads it. Ian's
+     ~/.claude/CLAUDE.md carries the same text for his other projects. -->
 
 # Writing for Ian, in every project and every agent
 

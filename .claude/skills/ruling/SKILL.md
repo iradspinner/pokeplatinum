@@ -51,10 +51,16 @@ make a ruling.
 |---|---|
 | The tracker entry for the work, or a new Phase 5 entry | every design decision; delete the question from "Waiting on Ian" |
 | A reference doc the ruling changes (`balance-plan.md`, `encounter-tool-build-plan.md` and the like) | when it states the old fact; open work goes in the tracker, never there (Ian, 2026-10-13) |
-| `.claude/rules/standing-rulings.md` | every standing rule, because cloud sessions cannot read memory |
-| Memory (`~/.claude/projects/-home-ian-pokeplatinum/memory/`) | every standing rule, as a project memory with its reason, plus a line in `MEMORY.md` |
+| `.claude/rules/` | every standing rule: `fights.md`, `moves-and-learnsets.md` or `encounters-and-items.md` when it is about one of those, `standing-rulings.md` when it binds every session |
+| Project memory | only what a thread needs before it can read the repo; never a second copy of a rule |
 | The design doc | only if it changes a fact or a working rule the design doc states |
 | `docs/oxide/staples-survey.md` and other decision docs | when the ruling answers a question that doc asked |
+
+In the rules files, state the ruling as it now holds, replacing the sentence it
+changes instead of adding a later one beside it. The commit message carries
+the date, Ian's words and what the old rule was. Quote him in the file only
+where the quote settles how to read the rule. Keep `standing-rulings.md` under
+about 1,500 words; it loads in every session.
 
 Then search the docs, skills and rules for the old statement (`grep -rn` for
 the old number or name) and mark each one superseded or correct it. Do the

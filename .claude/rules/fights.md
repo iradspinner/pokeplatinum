@@ -1,0 +1,150 @@
+---
+paths:
+  - "res/trainers/**"
+  - "tools/oxide/balance/**"
+  - "docs/oxide/battle-ai/**"
+  - "docs/oxide/boss-*.md"
+  - "docs/oxide/*-redesign.md"
+  - "docs/oxide/*-build.md"
+  - "docs/oxide/*-check.md"
+  - "docs/oxide/*-split*.md"
+  - "docs/oxide/gauntlets.md"
+  - "docs/oxide/mandatory-fights.md"
+  - "docs/oxide/trainer-scoring-handoff.md"
+  - "docs/oxide/simulator-gaps.md"
+---
+# Rulings on fights, trainers and the scorer
+
+Ian's standing rulings, as they hold today. The full trainer, level-cap and
+scorer rulings are in `docs/oxide/rulings-detail.md`: read its "Trainer design"
+before designing a team, and "How the fight scorer reads a fight" before
+running or changing the scorer.
+
+## Kinds of fight
+
+- **Bosses**: the Frontier Brains, the rivals (Lucas or Dawn, and Barry), the
+  Galactic commanders, Cyrus, the gym leaders, the Elite Four and the Champion.
+- **Mini-bosses**, where difficulty may spike: Ace Trainers, solo or in a pair,
+  the named Galactic officers, and the gauntlet sections.
+- **Everything else is an ordinary trainer.** The partner fights of Riley,
+  Mira, Buck and Marley are not yet placed in a kind. The Battle Zone's fights
+  are not classed either: map the zone for Ian when its split is worked.
+
+## Designing a team
+
+- Difficulty sits at about 6/10 of Platinum Kaizo. Bosses keep Kaizo's
+  structure at reduced lethality. An ordinary trainer carries one idea, is
+  genuinely dangerous, and has 3 to 5 Pokemon, sizes varying: up to 6 from
+  Gardenia's split on, fewer on Route 202.
+- Every team in the finished ROM is set by hand. No trainer keeps default
+  moves, so default movesets carry no weight in any argument.
+- Every enemy Pokemon holds its own item and has its own nature, with no
+  repeats in a team. Ordinary trainers favour variety over the optimal: less
+  common natures, items that are not the textbook pick.
+- No one-hit KO move goes on any trainer. Evasion and trapping are rare, except
+  that Candice's hail team may stack evasion freely.
+- Trade moves (Explosion, Self-Destruct, Destiny Bond): a boss carries at most
+  one, and none before Fantina. An ordinary trainer carries none before Wake's
+  split, one (or a trap) now and then from Wake's, and from Byron's split on more
+  freely, other gimmicks included. Ian does not call these forced trades, since a KO
+  from outside Custap range, status, Counter and Mirror Coat all play around
+  them.
+- Choice items are nearly gone from trainers. A Choice-locked boss is weaker in
+  play than its score, because the player chooses the lock and switches to
+  something immune. Trainers keep their weather.
+- Trainers may use TM and tutor moves freely, and from Cyrus 3's split on any
+  move. A move Ian puts on a team that its species cannot have at that level
+  goes on the egg list of the line's first stage without asking him. A level-up
+  list never moves for it.
+- AI flags are chosen on purpose for each team, from what they do
+  (`docs/oxide/battle-ai/flags-guide.md`): Check HP against Explosion and
+  Self-Destruct, Weather against a lead's weather move, Harassment against a
+  status-heavy team, Risky against high-critical-hit moves.
+- Any boss may carry two or three legendaries, Ultra Beasts and mythicals
+  counted with them. Each is weighed by its base stat total and role like any
+  other member.
+- The named Galactic fights are mostly anything goes, so long as each is fun
+  and thematic.
+- Ian plans a boss by baiting matchups in the order he wants. A lead may be
+  wholly countered by one Pokemon or type when that answer draws in a member
+  that beats it with a setup move, since the player's switch hands it a free
+  turn.
+- A team's mix of types and covers is judged member by member, with no hard
+  rules unless Ian asks for one.
+
+## Counting and placing fights
+
+- A split carries 10 to 15 mandatory fights that are not bosses, mini-bosses
+  included and gym trainers left out (Byron's long split about 20). A majority
+  of the game's trainers should be mandatory.
+- Two trainers fought together in one double count as one fight. A trainer who
+  turns, spins or walks counts as optional and may be harder than normal. Lake
+  Verity's grunts 3 and 4 count as mandatory by Ian's honour rule, though Surf
+  can pass them.
+- Two trainers the player fights alone together field six Pokemon between them
+  at most, barring Ian's explicit permission.
+- **Attrition lives in gauntlets.** The Pocket PC heals and works everywhere
+  else, so a proposal that rests on route attrition belongs in a gauntlet. A
+  gauntlet is 2 to 5 mandatory trainers on the easier side of average, counted
+  without optional ones. Bag items may heal between its fights; the danger is
+  deaths snowballing. Bosses and the named Galactic officers stay outside, with
+  gauntlets leading up to them.
+- Only the way back out of a gauntlet is blocked, by a one-way ledge at the
+  entrance where the map allows, so the player cannot retreat to heal but may
+  push on past a trainer. While a section is open the Pocket PC, the Escape
+  Rope and Dig refuse.
+
+## Levels
+
+- Level caps are soft. Experience and Rare Candies pass the cap, and the
+  player's honour keeps an over-cap Pokemon out of fights: it may finish the
+  fight it went over in, then is boxed until a later cap covers it, and inside
+  a gauntlet section it sits out the rest. The OxiDex flags over-cap party
+  members, the game shows nothing, and the Day Care is not considered.
+- Leaders, rivals, Cyrus and the League keep their aces at the cap. Officers
+  and other mini-bosses sit 2 to 4 under it, unless they have an honour cap of
+  their own, in which case the ace sits at that. The Elite Four's aces run from
+  72 to 78.
+- Ordinary trainers climb in level through a split, never reaching the cap and
+  very rarely one under it, with harder sets at lower levels, split by split as
+  each is worked. Once Ian approves the scorer's method, the box for a
+  mid-split ordinary fight rides the line of the cap less the split's
+  experience still to come.
+
+## Checking a fight
+
+- Check a team change by the speed tiers against the boxes' likely answers, the
+  matchup screen, and the probe that the trainer AI uses each move. Ian's
+  judgement decides. These checks underrate status and stall teams in long
+  fights, so give those a margin, or a spot check when a box looks thin.
+- The scorer reads a fight only when Ian names it, or when it looks clearly
+  off or trivial (under about one faint a fight). No full reading is planned. A
+  boss reading takes two and a half to four hours. Its chief use is as a backup
+  when a fight feels too hard in his testing, to show a line he is missing, and
+  after a fight to show what the line could have been.
+- The scorer's job is to order every fight by difficulty, and close enough is
+  good enough while the order is broadly right. A fight is judged on win rate,
+  average faints and clean rate together, win rate first. Its one difficulty
+  number is average faints plus 40 times its losing rate.
+- Fights are played at the game's real odds, beside a very unlucky stress test.
+  A boss gets a six the scorer chooses over a spread of goal 3's boxes, and an
+  ordinary trainer is read blind from the box's stronger half.
+- Targets, for a perfect player: an ordinary trainer won cleanly 80 to 85
+  percent of the time; no boss above 95 percent won, the hardest near 80. The
+  Galactic officers may near 100 while their death rate is not trivial, and
+  none reads harder than its commander, Hesperid likely excepted. These no
+  longer gate a fight: the scorer knows the AI exactly and plays the best six,
+  so it is a ceiling. A boss need only be clearly harder than before, and the
+  playtest decides.
+- The scorer's good play must arise from search over the real simulator, never
+  from named rules.
+
+## Changing the simulator, its AI or the scorer
+
+`fightsim.py`, `fightai.py`, `perfectline.py` and the `pl*.py` modules change
+only with Ian's approval of each fix, and a scorer gap is fixed only when it
+would change a decision. Ian has approved every fix the verified gaps list
+(`docs/oxide/simulator-gaps.md`) names, except the Z-moves and Max moves, which
+were added by accident: they are not fixed, no player or trainer gets them, and
+they are to be removed. Each fix matches Oxide's engine, gets a test that fails
+before it, and lands with `merge-branch.sh`.

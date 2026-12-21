@@ -1,0 +1,72 @@
+---
+paths:
+  - "res/moves/**"
+  - "res/pokemon/**"
+  - "res/battle/scripts/**"
+  - "docs/oxide/learnset-*.md"
+  - "docs/oxide/kaizo-comparison.md"
+  - "docs/oxide/signature-moves.md"
+  - "docs/oxide/stranded-moves.md"
+  - "docs/oxide/status-move-tiers.md"
+  - "tools/oxide/balance/learn*.py"
+---
+# Rulings on moves, learnsets and abilities
+
+Ian's standing rulings, as they hold today. `docs/oxide/rulings-detail.md`
+lists every move rework ("Move numbers and the move reworks") and the learnset
+rulings ("Level-up lists") in full: read the one that applies before changing a
+move or a list.
+
+## Moves
+
+- Move numbers follow the later games, priority included, and the base ROM's
+  own values stay. Kaizo's changes come in only as
+  `docs/oxide/kaizo-comparison.md` lists.
+- Setup stays expensive, for moves added later too: every stat-raising setup
+  move at 1 to 3 PP, the stat-lowering status moves at 3 to 6.
+- Sleep moves, powders, Thunder Wave, Dark Void and Swagger keep their
+  Generation 4 accuracy.
+- The reworks of 2026-10-06 stand: the rampage moves last one turn with recoil,
+  the recharge moves have no recharge, each type has one two-to-five-hit move
+  at 25 a hit, and the rest as the detail page lists.
+
+## The player never controls weather
+
+The player cannot set, change or end weather at any point in the game. No
+weather move is in any player learnset, TM, tutor or egg list, and no
+weather-setting or weather-cancelling ability is in an obtainable Pokemon's
+regular slots. The two exceptions are the game's single Ability Patch, which
+may give a weather ability as a hidden ability, and Defog, which still clears
+fog. A weather ability found in an obtainable line's regular slot moves to its
+hidden slot, so trainers keep their weather teams.
+
+## Learnsets
+
+- **What a move is worth** to the player is what the Pokemon knows at capture
+  (the last four moves its list gives by its level, which can include moves
+  below the catch level) plus what it learns by level-up afterwards.
+  Relearner-only moves, an evolved form's level-1 moves among them, count for
+  almost nothing: the relearner is in Pastoria, each move costs a scarce Heart
+  Scale, and each use competes with the whole box. Level-1 lists matter as the
+  relearner's menu and the legal palette for trainer teams.
+- **A level-up list may take any working move that fits the line.** Later
+  games' lists are inspiration, never pick lists.
+- A move meant only for trainers never lands in a wild catch's four. A strong
+  move below a line's catch level moves to or after it. Two branches of one
+  line are close in worth where the player chooses between them. Eevee's
+  evolutions each learn a full moveset from 20.
+- **Fill a gap from the type's move ladder** (every working move of the type,
+  by power and effect), at the rung that fits the point in the game and the
+  Pokemon, climbing a rung or two a split. Never take the strongest move a
+  ceiling allows: Giga Drain is far too strong for Roark's split.
+- Pivoting moves (Flip Turn, U-turn, Volt Switch) are high rungs, never early
+  first moves. A line's ability can set its side of the ladder: Huge Power
+  makes Marill a physical attacker.
+- **Judge each Pokemon over global rules** (Ian: "keeping it to hard rules
+  destroys the variability between pokemon"). A rule that flattens the
+  differences between lines is a defect.
+- Egg lists serve only as the trainers' palette, since a nuzlocke has no
+  breeding.
+- Every Pokemon should have an important niche when the player has it. Garchomp
+  outvalues Furret, but only one of them can carry Gardenia's split; Mamoswine
+  outvalues Aggron late, yet Aggron is one of the best physical walls.

@@ -25,7 +25,7 @@ Check each of these and fix what you find, editing only the one place the fact l
 - Every commit since the previous integration is reflected somewhere: a ticked item, a new backlog line, a findings-log entry, or a milestone outcome. A commit with no doc trace is a gap; add the trace.
 - "Waiting on Ian" lists nothing that git shows as answered, and everything a new commit message says it is blocked on.
 - The tracker does not contradict git or the docs it points at on any count, status, or path. Paths are repo paths (`docs/oxide/...`), never `notes\`.
-- Any commit message that records a new fact worth keeping (a correction, a defect, a measurement) has a findings-log entry in `docs/oxide/design-doc.md` section 8. Bump the design doc's version and date if you add one.
+- Any commit message that records a new fact worth keeping (a correction, a defect, a measurement) has a findings-log entry in `docs/oxide/findings-log.md`. Bump the design doc's version and date if you add one.
 - A new file under `docs/oxide/` is mapped in `tools/oxide/sync-docs.sh` (the script complains if not).
 
 Do not reformat anything you are not changing.

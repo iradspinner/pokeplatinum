@@ -1,6 +1,6 @@
 # Platinum Oxide: Tracker
 
-The one home of open work (Ian, 2026-10-13). Every session adds its items here and ticks them here; no other doc keeps a work list. The former status homes (`balance-plan.md`, `encounter-tool-build-plan.md`, `trainer-scoring-handoff.md`, `scorer-speed-plan.md`), `alpha-readiness.md` and `qa-plan.md` are reference now, for how their tools work and why. When an item finishes, tick it, then move the block to `docs/oxide/tracker-archive.md` under the same heading and leave a one-line pointer (`integrate.sh` warns past 9,000 words). Durable facts live in the design doc's findings log (section 8). The consolidation of 2026-10-13 is `docs/oxide/consolidation-2026-10-13.md`.
+The one home of open work (Ian, 2026-10-13). Every session adds its items here and ticks them here; no other doc keeps a work list. The former status homes (`balance-plan.md`, `encounter-tool-build-plan.md`, `trainer-scoring-handoff.md`, `scorer-speed-plan.md`), `alpha-readiness.md` and `qa-plan.md` are reference now, for how their tools work and why. When an item finishes, tick it, then move the block to `docs/oxide/tracker-archive.md` under the same heading and leave a one-line pointer (`integrate.sh` warns past 9,000 words). Durable facts live in `findings-log.md`. The consolidation of 2026-10-13 is `docs/oxide/consolidation-2026-10-13.md`.
 
 ## The first page (2026-10-13)
 
@@ -51,6 +51,14 @@ Before alpha 1, Ian decides which bosses besides Roark get the full redesign; th
 - **Once the move list has mostly settled**: clean up the cut and empty move slots (Ian, 2026-09-27, with the move pool's first cut, which is applied: the archive, Finished on 2026-10-21). Why: Ian put it after the list settles, so the slots are not cleaned while moves are still being cut and given homes; the Z-moves and Max moves are still to leave the game data (the scorer's list). Unneeded if: Ian drops the cleanup, or folds it into the Z-move and Max move removal.
 - **Once in-game checks 81 to 83 pass** (test-kit sets 81 to 83: Upper Hand, Shell Trap and Burning Jealousy; `ingame-checklist.md`): for each move whose check passes, take it out of `learncheck.UNCHECKED` and give it its home, Shell Trap by landing `overseer-shell-trap-hold` (efb14c21a, Turtonator at 40) and Upper Hand and Burning Jealousy as `stranded-moves.md` places them. Why: Ian held each home until the move is seen working in the game (2026-10-14 for the stranded homes, 2026-10-20 for Shell Trap, `signature-moves.md` answer 2); the engine has run all three only since the move reworks of 2026-10-07. Unneeded if: Ian drops a home, or rules a check unnecessary.
 - **Once every split is worked (step 1 of Ian's timeline)**: put the legendary gate back to Ian, whether Valor Cavern and Stark Mountain get their legendaries. Why: Ian, 2026-09-27, kept both empty because nothing had yet moved the game's difficulty (`balance-plan.md`, the legendary gate); the split passes are the trainer work that might. Unneeded if: Ian decides the gate sooner.
+
+## The cleanup of 2026-12-21
+
+Ian approved the plan whole on 2026-12-21, to finish before game work resumes: <https://claude.ai/artifact/3pTYPcVy7b2UdQ4e4Y99jX>. Stages: threads work on their own (default branch, git hooks, the PC served), shorter rules, docs and branches cleared, the project refreshed.
+
+Two items the tracker lacked:
+- [ ] **The sprite pass, after alpha 1** (Ian, asked for in September and placed on 2026-12-21): shiny palettes, a cleanup of the imported species, and per species the better of Hardlove's and Platinum's sprites, any new art from community resources, starting with a pilot batch.
+- [ ] **The OxiDex's type coverage tables** are on `overseer-trainer-coverage`, merged into `ian-saves` and never landed on `oxide`: land the branch or drop it, with Ian's word.
 
 ## Open work by area (carried in on 2026-10-13)
 

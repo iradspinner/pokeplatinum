@@ -41,7 +41,7 @@ Then put a trace in the tracker, editing only the tracker:
 
 - One line under "Waiting on Ian", or under the element or backlog item the range belongs to, points at the file.
 - Each open finding goes under the element it belongs to.
-- A finding that corrects a durable fact also gets an entry in the design doc's findings log.
+- A finding that corrects a durable fact also gets an entry in `docs/oxide/findings-log.md`.
 
 ## 6. Fix what is plainly a defect
 

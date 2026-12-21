@@ -19,7 +19,7 @@ and the reading.
    there and nowhere else. A fixed bug's
    entry moves to `docs/oxide/tracker-archive.md`, which also keeps the fuller
    wording of the bug entries as they stood on 2026-09-23.
-2. Read the design doc's findings log for the area. The whiteout hang
+2. Search `docs/oxide/findings-log.md` for the area. The whiteout hang
    (2026-09-21) is the worked example of this whole method: a misaligned
    movement block in a generated script, found by breaking on the script
    commands.
@@ -101,5 +101,5 @@ Struct offsets are quickest offline, with no emulator at all:
   the message what the cause was and how the stub showed it.
 - Ask Ian to confirm the fix in melonDS, on a ROM whose hash you gave him.
   Until he confirms, the bug entry stays open with "fixed, awaiting Ian".
-- Record the cause in the design doc's findings log when it teaches something
+- Record the cause in `docs/oxide/findings-log.md` when it teaches something
   beyond this one bug, the way the alignment rule did. Tick the Phase 5 entry.

@@ -5,17 +5,14 @@ description: Start-of-session and end-of-session protocol for the Platinum Oxide
 
 # Oxide session protocol
 
-This project runs several Claude sessions in parallel on one branch, and the
-docs drifted apart badly the first day that happened: a resume hash fifteen
-commits stale, three files disagreeing on status, three merge conflicts in one
-tracker. The rules below exist so that does not recur. They are short because
-the facts they point at live in the docs, not here.
+Several threads work on this project at once, so each fact has one home and each
+thread its own branch. CLAUDE.md has the reading list and the working rules;
+this skill has the steps around them.
 
 ## Starting
 
-1. Read `docs/oxide/design-doc.md` in full, then `docs/oxide/tracker.md`. The
-   design doc is facts and rules; the tracker is status. Neither carries a commit
-   hash on purpose.
+1. Do CLAUDE.md's start-of-session reading. The design doc is facts and rules,
+   the tracker is status, and neither carries a commit hash on purpose.
 2. Run `git status` and `git log -1`. The tree should be clean and `HEAD` is the
    resume point. If the tree is dirty, another session is mid-work in this
    checkout: do not touch its files and say so. Then run
@@ -25,11 +22,10 @@ the facts they point at live in the docs, not here.
    ask Ian instead of acting. A date is not an order; on 2026-10-01 a dated
    note had two workflows switched back on that the new CPU had made
    unnecessary.
-3. All open work lives in `docs/oxide/tracker.md` (Ian, 2026-10-13): read
-   its first page, add your items there and tick them there. The old track
-   docs (`encounter-tool-build-plan.md`, `balance-plan.md`,
-   `trainer-scoring-handoff.md`) are reference for how those tools work, and
-   no session owns files.
+3. All open work lives in `docs/oxide/tracker.md`: add your items there and tick
+   them there. The old track docs (`encounter-tool-build-plan.md`,
+   `balance-plan.md`, `trainer-scoring-handoff.md`) are reference for how those
+   tools work.
 4. On a worktree branch, run `git merge oxide` before anything else, resolve
    any conflict in your own files, and run your own suites. A branch cut before
    a change on `oxide` otherwise finds out only at the integration gate: the
@@ -44,12 +40,6 @@ the facts they point at live in the docs, not here.
 
 ## While working
 
-- Never reformat a whole `res/` JSON file. Edit it through
-  `tools/oxide/jsonstyle.py`, the tool that owns it (the OxiDex for encounter
-  tables), or by hand in the file's own style. Upstream merges depend on it.
-- Never delete, move or overwrite a base ROM (the pins in `~/roms/` and the
-  originals on G:) or the pinned vanilla build (`~/roms/vanilla.nds`). Every
-  verify tool compares against them.
 - A change to any table the base ROM also has must be declared as intended
   divergence in the register of the tool that checks it, or the integration
   gate fails. The registers: in `tools/oxide/verify_narcs.py`, `DIVERGED`
@@ -65,16 +55,6 @@ the facts they point at live in the docs, not here.
   struct" but "does anything sized by a constant I changed end up in the save":
   the dex flags grow with `NATIONAL_DEX_COUNT`, and Easy Chat word ids (stored
   in mail) shift whenever a text bank of names grows. Both have been missed.
-- Do not "improve" something while a faithful carry-over of it is being
-  verified. Cleanups are their own commits afterwards.
-- Ian's writing rules are in `~/.claude/CLAUDE.md`, which every session and
-  subagent loads. A hook refuses a dash or a banned phrase in Markdown and in
-  commit messages; the rest is on you.
-- Run any heavy or parallel job (a planner reading, a rescore, a worker pool)
-  under `tools/oxide/capped`, which stops the job at a memory cap instead of
-  letting it run WSL out of memory. On 2026-10-02 a 30-process planner run did
-  that, WSL crashed, and every session on the machine died. Size a worker pool
-  by the memory each worker needs, not only by the core count.
 - In a session started inside a worktree, edit files with the Edit and Write
   tools and run plain commands; do not feed a script to Python or the shell as
   inline text (a heredoc or `python3 -c`). Claude Code's worktree guard refuses
@@ -99,8 +79,8 @@ Run these in order; skipping one is how the next session starts confused.
    an entry rests on (hardware, a ruling, a dropped feature), update every
    entry, doc and memory resting on it in the same commit.
 2. **Findings.** A durable fact learned this session (a correction, a defect, a
-   measurement, a format detail) goes in the design doc's section 8 findings log,
-   dated, and the design doc's version and date at the top are bumped. Status
+   measurement, a format detail) goes in `docs/oxide/findings-log.md`, dated.
+   A changed fact in the design doc itself bumps its version and date. Status
    does not go there.
 3. **Waiting on Ian.** Anything only he can answer goes in the tracker's
    "Waiting on Ian" list, and anything only he can test in
@@ -111,11 +91,8 @@ Run these in order; skipping one is how the next session starts confused.
    warning; add a mapping when it belongs elsewhere.
    It runs only on `oxide` and refuses on any other branch, so a track branch
    adds the mapping and leaves the run to `merge-branch.sh`.
-5. **Commit and push** your branch (only a landing pushes `oxide`). Stage
-   files by name, never `git add -A` or `git add .`: sessions share this checkout, and a sweep
-   commits another session's half-written files under your message (it has
-   happened). Commit messages explain why and record what was verified; the
-   attribution trailer is in the session's system reminder.
+5. **Commit and push** your branch, files staged by name (only a landing pushes
+   `oxide`). Commit messages explain why and record what was verified.
 6. **Report** to Ian in a few sentences: what landed, what was verified and how,
    what is waiting on him. Lead with anything that failed. A report doc, a
    reading or a plan meant for him opens with a one-page summary: the outcome,
@@ -136,22 +113,17 @@ own emulator.
 
 ## Handing a task to a subagent
 
-Delegate a task to a background general-purpose agent when it can run in
-parallel with other work, or when it is a long read (a catalogue, a survey, a
-batch of tables) whose detail this session does not need to hold; Ian has made
-that a standing preference. Do the rest inline. A subagent runs on the same
-model as this session unless its agent type in `.claude/agents` says
-otherwise (`big-review` at xhigh effort for a docs pass, a QA pass or a risky
-merge's review, and `lookup` on Haiku for read-only lookups; Ian,
-2026-10-21), and it starts cold. Keep here anything that needs judgment
-across the project and the report itself, since a subagent's report never
-reaches Ian. The brief has to carry everything:
+Delegate when a job can run beside other work, or is a long read whose detail
+this session does not need to hold; Ian has made that a standing preference.
+Use one of the types in `.claude/agents` (the standing rulings say which),
+never the general-purpose one. Keep here anything that needs judgement across
+the project, and the report itself, since a helper's report never reaches Ian.
+A helper starts cold, so the brief carries everything:
 
 ```
 Repo ~/pokeplatinum, branch <oxide, or the worktree to work in>. Invoke the
 <skill> skill first. Skip CLAUDE.md's start-of-session reading list (the
-design doc and the tracker, about 20,000 words) unless this brief names a
-part of them: everything the task needs is here.
+design doc and the tracker) unless this brief names a part of them: everything the task needs is here.
 
 Task: <what to produce and why, in a paragraph>.
 
@@ -168,11 +140,11 @@ Done means: <the check that must pass, and its command>.
 Report: failures and anything unverified first, then what changed with paths,
 then what was checked and how. Under <N> words.
 
-<paste the "Hard rules" section of ~/.claude/CLAUDE.md here>
+<paste the "Hard rules" section of .claude/rules/writing.md here>
 
 Each change is judged for its effect on difficulty, by judgement: a change
 that doesn't materially move a fight stales nothing and waits on no rescore
-(the standing rulings' first entry).
+(the standing rulings).
 ```
 
 Read the result before relaying it: rerun its check, look at the diff, and

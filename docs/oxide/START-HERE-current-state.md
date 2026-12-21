@@ -43,7 +43,7 @@ frozen 2026-09-15. Treat them as background, not current status.
 
 ## Reading order in the repo
 
-1. `docs/oxide/design-doc.md`: what the project is, ground truth, scope, working rules, findings log.
+1. `docs/oxide/design-doc.md`: what the project is, ground truth, scope, working rules. `findings-log.md` beside it is searched, not read.
 2. `docs/oxide/tracker.md`: open work, next steps, what is waiting on Ian. Finished work is in `tracker-archive.md`, read when the tracker points there.
 3. Only as the tracker points you there: `phase1-hg-engine-survey.md` (what hg-engine is and its feature menu), `phase3-base-rom-inventory.md` (what the base ROM changed, with its corrections at the top) and `phase3-answers-and-trainer-format.md` (the base ROM's trainer format), `phase4-engine-change-answers.md` (what Phase 4 ports beyond the four expansions, and why), `species-pick-list.md`, `pokemon-sources.md` (every non-land source of a Pokemon in the tree).
 4. For the OxiDex: its open work is in the tracker; for how it works, `encounter-tool-build-plan.md` first, then `encounter-tool-design.md` sections 1, 2 and 6, then `encounter-design-survey.md` only for a number's provenance. For the pass that writes the tables: `encounter-authoring-plan.md`.
@@ -51,7 +51,7 @@ frozen 2026-09-15. Treat them as background, not current status.
 ## Decided, do not relitigate without reason
 
 Ian's standing rulings, which every session follows, are in
-`.claude/rules/standing-rulings.md`; this list keeps the older structural ones.
+`.claude/rules/` (`standing-rulings.md` names the rest); this list keeps the older structural ones.
 
 - Build from the decomp (approach C). Patching a ROM and DSPRE-only editing are
   both ruled out, for reasons in the design doc, section 4.

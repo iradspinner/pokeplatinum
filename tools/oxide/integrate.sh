@@ -264,13 +264,16 @@ resolve_tracker() {
     mv "$1.resolved" "$1"
 }
 
-# The design doc conflicts in two routine ways. Both tracks append to the
-# findings log (section 8), and the right answer is to keep both entries in
-# order. Both tracks also bump the version line at the top, and there keeping
-# both would leave two version lines, so the higher version wins. Any other
-# block fails with the block printed. $1 is the conflicted file, $2 the branch.
+# The findings log and the design doc each conflict in one routine way. Two
+# branches append to the findings log, and the right answer is to keep both
+# entries in order. Two branches bump the version line at the top of the design
+# doc, and there keeping both would leave two version lines, so the higher
+# version wins. Any other block fails with the block printed. $1 is the
+# conflicted file, $2 the branch.
 resolve_design_doc() {
-    awk -v branch="$2" '
+    local inlog=0
+    case "$1" in *findings-log.md) inlog=1 ;; esac
+    awk -v branch="$2" -v inlog="$inlog" -v name="$(basename "$1")" '
         # The version on a "Design document, vMAJOR.MINOR (date)" line as one
         # comparable number, so v0.33 beats v0.4; -1 if the side is anything else.
         function version(side,   n, i, line, v, num, part) {
@@ -286,7 +289,6 @@ resolve_design_doc() {
             }
             return v
         }
-        /^## 8\. / { inlog = 1 }
         !inblock && /^<<<<<<< / { inblock = 1; side = "ours"; ours = theirs = ""; block = $0 "\n"; next }
         inblock {
             block = block $0 "\n"
@@ -297,7 +299,7 @@ resolve_design_doc() {
                 vo = version(ours); vt = version(theirs)
                 if (vo >= 0 && vt >= 0) { printf "%s", (vo >= vt ? ours : theirs); next }
                 if (inlog) { printf "%s%s", ours, theirs; next }
-                printf "design-doc.md: a conflict block this script will not resolve, merging %s:\n%s", branch, block > "/dev/stderr"
+                printf "%s: a conflict block this script will not resolve, merging %s:\n%s", name, branch, block > "/dev/stderr"
                 failed = 1
                 next
             }
@@ -330,9 +332,9 @@ for b in "${TRACK_BRANCHES[@]:-}"; do
         git merge --abort 2>/dev/null
         die "merging $b failed without a content conflict:"$'\n'"$merge_out"
     fi
-    # Two files conflict routinely. The tracker is resolved one conflict block
-    # at a time by resolve_tracker, above. Track agents only append to the
-    # design doc's findings log, so a conflict there is both tracks appending
+    # Three files conflict routinely. The tracker is resolved one conflict block
+    # at a time by resolve_tracker, above. Branches only append to the findings
+    # log, so a conflict there is both of them appending
     # entries and the answer is to keep both, in order. Deletions from the log
     # happen only in a docs pass with every track paused, precisely so this
     # never resurrects a deleted entry.
@@ -342,9 +344,9 @@ for b in "${TRACK_BRANCHES[@]:-}"; do
             docs/oxide/tracker.md)
                 resolve_tracker "$f" "$b" || { git merge --abort; die "tracker.md conflict in $b needs a hand merge; the block is printed above"; }
                 git add "$f" && resolved+=("$f: took $b's side of the encounter paragraph") ;;
-            docs/oxide/design-doc.md)
-                resolve_design_doc "$f" "$b" || { git merge --abort; die "design-doc.md conflict in $b needs a hand merge; the block is printed above"; }
-                git add "$f" && resolved+=("$f: kept both sides of the findings log, and the higher version") ;;
+            docs/oxide/design-doc.md|docs/oxide/findings-log.md)
+                resolve_design_doc "$f" "$b" || { git merge --abort; die "$f conflict in $b needs a hand merge; the block is printed above"; }
+                git add "$f" && resolved+=("$f: kept both sides of the log, or the higher version") ;;
             *)
                 git merge --abort
                 die "merging $b conflicts in a file this script does not resolve, aborted:"$'\n'"$conflicts" ;;
