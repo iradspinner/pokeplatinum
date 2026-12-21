@@ -3572,7 +3572,7 @@ function drawBtMid() {
     <p class="sub">Warnings only: nothing is blocked.</p></div>`;
   if (!v.finished) h += btEditCard(v);
   h += `<div class="card"><details><summary>The game did something else here</summary>
-    <p class="sub">Saves this position, the path to it and your note under ~/oxide-lines/mismatches/, for the Overseer.</p>
+    <p class="sub">Saves this position, the path to it and your note under ~/oxide-lines/mismatches/, for Claude to turn into a fix.</p>
     <textarea id="btnote" rows="3" style="width:100%" placeholder="What the game did"></textarea>
     <div class="row"><button id="btmismatch">Save the note</button></div></details></div>`;
   $("#btmid").innerHTML = h;

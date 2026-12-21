@@ -97,7 +97,7 @@ Struct offsets are quickest offline, with no emulator at all:
 
 ## When the cause is found
 
-- Fix it as its own commit on your branch, for the Overseer to land. Say in
+- Fix it as its own commit on your branch, and land it (`land-branch`). Say in
   the message what the cause was and how the stub showed it.
 - Ask Ian to confirm the fix in melonDS, on a ROM whose hash you gave him.
   Until he confirms, the bug entry stays open with "fixed, awaiting Ian".

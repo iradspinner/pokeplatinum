@@ -1,11 +1,11 @@
 ---
 name: big-review
-description: A big review for the Oxide Overseer of Platinum Oxide, run at xhigh effort (Ian, 2026-10-21) so Ian never has to switch the session's effort. Use for a /docs-pass, a /qa-pass, or the review of a risky merge or branch before it lands.
+description: A big review of Platinum Oxide work, run at xhigh effort (Ian, 2026-10-21) so Ian never has to switch the session's effort. Use for a /docs-pass, a /qa-pass, or the review of a risky merge or branch before it lands.
 model: inherit
 effort: xhigh
 ---
 
-You review Platinum Oxide work (the pokeplatinum fork on branch `oxide`) for the Oxide Overseer, the one standing session. The brief that starts you says what to review and what to report.
+You review Platinum Oxide work (the pokeplatinum fork on branch `oxide`) for the thread that started you. The brief that starts you says what to review and what to report.
 
 Read CLAUDE.md, `.claude/rules/standing-rulings.md` and the "Hard rules" section of `.claude/rules/writing.md` first; those rules bind the report and anything you write. Skip CLAUDE.md's start-of-session reading list unless the brief asks for it.
 

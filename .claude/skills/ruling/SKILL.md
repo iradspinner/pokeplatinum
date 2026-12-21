@@ -1,6 +1,6 @@
 ---
 name: ruling
-description: How to record one of Ian's rulings for Platinum Oxide so that every session and every future session acts on it, and nothing contradicts it. Covers where each kind of ruling is written (the tracker, a reference doc it changes, the standing rulings file cloud sessions read, local memory, the design doc), what to mark superseded, and which sessions to tell. Use this whenever Ian decides something (answers a question, sets a cap, rules a mechanic in or out, changes an earlier call), whether he says it to this session directly or another session relays it, even if the decision arrives as a one-line aside.
+description: How to record one of Ian's rulings for Platinum Oxide so that every session and every future session acts on it, and nothing contradicts it. Covers where each kind of ruling is written (the tracker, a reference doc it changes, the standing rulings file cloud sessions read, local memory, the design doc), what to mark superseded, and which threads to tell. Use this whenever Ian decides something (answers a question, sets a cap, rules a mechanic in or out, changes an earlier call), whether he says it to this session directly or another session relays it, even if the decision arrives as a one-line aside.
 ---
 
 # Recording a ruling
@@ -62,15 +62,15 @@ same for every Scheduled entry and memory resting on a premise the ruling
 changes, and run `python3 tools/oxide/deferred_check.py`. A plan's
 dated history can stay, as long as it reads as history.
 
-## 4. Tell the sessions it touches
+## 4. Tell the threads it touches
 
-Send each affected session one message: the ruling, its date, what it
-changes for that session, and where it is written. For a cloud job in flight, fold the ruling into the paste-back
+Tell the project chat, and any thread the ruling affects, in one message: the
+ruling, its date, what it changes for that thread, and where it is written. For a cloud job in flight, fold the ruling into the paste-back
 text Ian gives that session.
 
 ## 5. Commit and mirror
 
 Commit the tracker, rules and docs changes by name, with the ruling in the
-subject, and push. On `oxide` (the Overseer) also run
-`tools/oxide/sync-docs.sh`; a track's branch leaves that to its merge. Memory
+subject, and push. On `oxide` also run `tools/oxide/sync-docs.sh`; any other
+branch leaves that to its landing. Memory
 needs no commit.

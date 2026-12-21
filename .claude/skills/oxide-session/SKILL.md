@@ -35,11 +35,12 @@ the facts they point at live in the docs, not here.
    a change on `oxide` otherwise finds out only at the integration gate: the
    encounter branch's `test_m8` still expected 468 moves when `oxide` had 923.
 5. Say in one or two sentences what this session will do, then do it.
-6. Unless you are the Overseer, do the work on a worktree branch
-   (`EnterWorktree` or `git worktree add`) and push that branch when its tests
-   are green. The Oxide Overseer lands it on `oxide` with
-   `tools/oxide/merge-branch.sh`, which builds the merged tree here and runs
-   the gate on that ROM.
+6. Do the work on a branch of your own, in a worktree (`EnterWorktree` or `git
+   worktree add`) whenever another session may be using the checkout, and push
+   it when its tests are green. A thread on Ian's PC lands it on `oxide` with
+   `tools/oxide/merge-branch.sh`, which builds the merged tree there and runs
+   the gate on that ROM (the `land-branch` skill). That can be this thread, if
+   it runs on the PC.
 
 ## While working
 
@@ -80,7 +81,7 @@ the facts they point at live in the docs, not here.
   any command it cannot prove keeps git inside the worktree, and inline text
   that merely mentions git, or is long enough to be "too complex", trips it.
   The guard stays: it keeps a worktree session's git off the shared main
-  checkout, where the Overseer lands every branch (Ian, 2026-10-02).
+  checkout, where every branch lands (Ian, 2026-10-02).
 
 ## Ending
 
@@ -110,7 +111,7 @@ Run these in order; skipping one is how the next session starts confused.
    warning; add a mapping when it belongs elsewhere.
    It runs only on `oxide` and refuses on any other branch, so a track branch
    adds the mapping and leaves the run to `merge-branch.sh`.
-5. **Commit and push** your branch (only the Overseer pushes `oxide`). Stage
+5. **Commit and push** your branch (only a landing pushes `oxide`). Stage
    files by name, never `git add -A` or `git add .`: sessions share this checkout, and a sweep
    commits another session's half-written files under your message (it has
    happened). Commit messages explain why and record what was verified; the

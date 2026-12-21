@@ -191,8 +191,8 @@ simulator's state, and Ian's answers on how the work is to be run.
 ## The track
 
 Ian gave this work to a dedicated session, the **Scoring Agent**, on
-2026-09-30. Since 2026-10-13 no session owns files and the Overseer is the
-one standing session; the scorer's open work is in the tracker. The fight
+2026-09-30. Since 2026-10-13 no session owns files; the scorer's open work is
+in the tracker, and its readings run from a thread on Ian's PC. The fight
 simulator, its trainer AI and the scorer are these files in
 `tools/oxide/balance/`; the standing rulings hold `fightsim.py`,
 `fightai.py`, `perfectline.py` and the `pl*.py` modules to Ian's approval
