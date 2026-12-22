@@ -37,13 +37,6 @@
   --warn: light-dark(#B35E17, #E89250);
   --error: light-dark(#A02433, #F06B78);
 
-  /* The repel ladder alternates teal and pink so neighbouring species
-     separate at a glance, without either hue taking on a new meaning. */
-  --seg-1: light-dark(#1C7C7D, #4CC3C0);
-  --seg-2: light-dark(#E48AAE, #F29CBE);
-  --seg-3: light-dark(#5AB0AE, #2A9290);
-  --seg-4: light-dark(#F2B8CE, #F7C3D6);
-  --seg-5: light-dark(#12605F, #7ED8D5);
 
   /* Stat bands run warm to cool, low to high. The type-matchup grid reuses
      them, so warm always means bad for the species and cool good for it. */
