@@ -60,6 +60,14 @@ readings ("without_holds", Ian, 2026-10-15: to measure what holds change;
 narrowed on 2026-10-21 from wherever the screen's top sixes held one). An Ace Trainer's blind reading is offered no holds
 and chooses no six, so it records nothing for later fights.
 
+Stones, held items, TMs and tutors (Ian, 2026-12-22): a line also evolves
+by the items the run can have by the fight's split (items_at), and its
+moves include the TMs, HMs and tutors in reach (taught). A six never needs
+more copies than the run has (copies, plteam.overspent): where a TM is in
+dispute, each member that wants it also comes without it (with_spares).
+Each fight is read as though the run had saved its items for it. Readings
+from before this were on weaker boxes.
+
 The planned-box sample (Ian, 2026-10-15): with --planned, Mars 1,
 Gardenia, Maylene and Wake are also read on a fourth box, the Box sim's
 planning player's (its best catches and its encounter waits, planned to
@@ -97,6 +105,7 @@ a run stopped early has read the early game on every box.
 """
 import argparse
 import collections
+import collections
 import datetime
 import functools
 import json
@@ -107,8 +116,8 @@ import sys
 import time
 
 from . import plthreads  # noqa: F401  (one numpy thread per process, before anything loads numpy)
-from ..encounters import alpha, model as encounter_model
-from . import data, fightsim as fs, pboxes, pldifficulty, plniche, plscore, plstudy, plteam, pool
+from ..encounters import alpha, calc_trainers as encounter_items, model as encounter_model, pokedex
+from . import data, fightsim as fs, pboxes, pldifficulty, plniche, plscore, plstudy, plteam, pool, splits
 
 # The reading runs from an extracted copy of a commit, which is not a git
 # checkout. The encounter tool finds its tree by asking git, which fails
@@ -421,6 +430,120 @@ def places(f):
             or (here == pool.split_index(s) and (closes(f) or (at is not None and at >= order)))}
 
 
+# ---- what the run has by a fight: stones, TMs, tutors (Ian, 2026-12-22) ----------------------------
+
+@functools.lru_cache(maxsize=None)
+def copies(split):
+    """{item constant: copies the player can have by the split's end}: balls,
+    hidden items, gifts, trainers' rewards with their "x2", and a TM a
+    counter sells once; anything else a mart sells counts 99."""
+    out = collections.Counter()
+
+    def upto(s):
+        return s in pool.SPLITS and pool.split_index(s) <= pool.split_index(split)
+    for s, _m, it, _how in splits.items():
+        out[it] += upto(s)
+    for s, _m, it in splits.gifts():
+        out[it] += upto(s)
+    # trainer_rewards drops the count, so it is read again from the same
+    # comment lines, which it lists in the same order.
+    block = splits._between(splits._read("res", "field", "scripts", "scripts_battles.s"),
+                             "@ place_rewards.py: trainer rewards (begin)", "@ place_rewards.py: trainer rewards (end)")
+    counts = [int((part.strip().split(" x") + ["1"])[1]) for _t, items, _f in splits._REWARD.findall(block)
+              for part in items.split(",")]
+    for (s, _t, it), n in zip(splits.trainer_rewards(), counts):
+        out[it] += n * upto(s)
+    once = splits.sold_once()
+    for s, _t, it in splits.marts():
+        if upto(s):
+            out[it] += 1 if it in once else 99
+    return out
+
+
+@functools.lru_cache(maxsize=None)
+def items_at(split):
+    """{evolution item: the level the run has it from}: those in reach by
+    this split, each from the cap of the split before the one it is first in
+    reach in, since it is found on the way to that split's end."""
+    out = {}
+    for it, first in pool.evolution_items_first().items():
+        if pool.reachable(0, it, split):
+            i = pool.split_index(first)
+            out[it] = pool.caps()[pool.SPLITS[i - 1]] if i else 5
+    return out
+
+
+def taught(path, split):
+    """{move name: the TM or HM item it takes, None for a tutor's}: what the
+    stages of this path can be taught by the split's end. Like the stones,
+    each fight is read as though the run had kept its TMs for it."""
+    names, have = plteam.move_names(), copies(split)
+    machines, tutors = pokedex.machines(data.ROOT), pool._tutor_splits()
+    out = {}
+    for sp, _l in path:
+        rec = pokedex.load(data.ROOT, sp) or {}
+        for mv in rec.get("by_tutor") or []:
+            if mv in names and mv in tutors and pool.split_index(tutors[mv]) <= pool.split_index(split):
+                out[names[mv]] = None
+        for m in rec.get("by_tm") or []:
+            if have.get("ITEM_" + m) and machines.get(m) in names:
+                out.setdefault(names[machines[m]], "ITEM_" + m)
+    return out
+
+
+def takes(path_of, items, gender, fixed):
+    """[(take, path)]: every way the player can use the stones and held items
+    on this line, the way it goes by itself first, then each other choice
+    (chain's `take`). `fixed` is the choice an earlier fight already made."""
+    out, todo, seen = [], [dict(fixed)], set()
+    while todo:
+        take = todo.pop(0)
+        path = path_of(take)
+        if str(path) not in seen:
+            seen.add(str(path))
+            out.append((take, path))
+        for stage, _l in path:
+            if stage not in take:
+                for target in [t for t, _it in plteam.item_steps(stage, items, gender)] + [None]:
+                    todo.append(dict(take, **{stage: target}))
+    return out
+
+
+def with_spares(st, keys, boss_keys, recs):
+    """The box with a second version of each member whose picks need a TM too
+    few to go round: the same Pokemon without the TMs in dispute. So the
+    team search can give a single TM to one member and still field the
+    others. The picks are the screen's own (plteam.pick_moves), worked out
+    again without each TM found in dispute until none is."""
+    have = st["copies"]
+    mine, _theirs, _speed = plteam.matchups(st, keys, boss_keys)
+    tm = {k: r["by_machine"] for k, r in zip(keys, recs)}
+    out = set()             # the TMs in dispute
+
+    def picks(k, bar=()):
+        left = [m for m in st["moves"][k] if tm[k].get(m) not in bar]
+        sub = dict(st, moves=dict(st["moves"], **{k: left}))
+        return plteam.pick_moves(sub, k, boss_keys, {kk: s for kk, s in mine.items() if kk[0] == k and kk[1] in left})
+    first = {k: picks(k) for k in keys}
+    while True:
+        wants = collections.defaultdict(set)
+        for k, r in zip(keys, recs):
+            for m in first[k] + (picks(k, out) if out else []):
+                if m in tm[k]:
+                    wants[tm[k][m]].add(r["catch"])
+        more = {it for it, who in wants.items() if len(who) > have.get(it, 0)} - out
+        if not more:
+            break
+        out |= more
+    spare = []
+    for k, r in zip(keys, recs):
+        if r["held"] or not any(tm[k].get(m) in out for m in first[k]):
+            continue
+        spare.append(dict(r, moves=[m for m in r["moves"] if tm[k].get(m) not in out], spare=True,
+                          label=f"{r['label']} (spare TMs)"))
+    return list(recs) + spare
+
+
 def box(caught, f, lvl, seed, hist=None, holds=True):
     """The box's members as the fight reads them, at this level, and the
     holds rule A leaves out: {"records": [record], "ruled_out": [hold]}.
@@ -450,51 +573,91 @@ def box(caught, f, lvl, seed, hist=None, holds=True):
     the moves its hold brings ("gained") and of those the moves the hold is
     for, learned at the hold's level ("hold_for", which the play-off puts
     in first), and its path of evolutions at this level ("path", what rule
-    A compares)."""
+    A compares).
+
+    Since 2026-12-22 (Ian's yes) a line also evolves by the stones and held
+    items the run has by the fight, and its moves include the TMs, HMs and
+    tutors in reach. With `holds`, a catch that can use an item two ways
+    (Gardevoir or Gallade) comes as each, and as itself with no item used
+    where too few copies go round. A use of the catch at an earlier fight
+    binds its later ones as a hold does, except that a member that had not
+    used its item yet still can."""
     hist = hist or {}
+    items = items_at(f["split"])
+    have = copies(f["split"])
     blob = fs.calc.blob()["poks"]
     reached = sorted(places(f))
-    recs, ruled = [], []
+    recs, ruled, others = [], [], []
     for c in caught:
         caught_level = 5 if c.split is None else plniche.catch_level(c.species, c.split)
         tag = f"goal 3 / box {seed} / {c.area}"
         gender = fs.rolled_gender(c.species, tag)
         coin = random.Random(f"evolution / {tag}").randrange(1 << 16)
 
-        def path(hold, at=lvl, where=reached):
+        def path(hold, at=lvl, where=reached, take=None, its=items):
             return [list(p) for p in plteam.chain(c.species, min(caught_level, at), at, hold, places=where,
-                                                  gender=gender, coin=coin)]
+                                                  gender=gender, coin=coin, items=its, take=take)]
 
-        def member(hold, held, gained=()):
+        def member(hold, held, gained=(), take=None):
             final, pool_ = plteam.move_pool(c.species, min(caught_level, lvl), lvl, hold, places=reached,
-                                            gender=gender, coin=coin)
-            name = plteam.species_name(final)
+                                            gender=gender, coin=coin, items=items, take=take)
+            name, way = plteam.species_name(final), path(hold, take=take)
+            learned = taught(way, f["split"])
+            tm = {m: it for m, it in learned.items() if it and m not in pool_}
+            pool_ = pool_ + [m for m in learned if m not in pool_]
             ability = (blob.get(name) or {}).get("abilities", {}).get("0")
             return plteam.record(final, lvl, "Hardy", ability, 15, pool_, label=plteam.hold_label(name, hold),
                                  gender=gender, line=plniche.line_of(c.species), caught=c.species,
                                  caught_level=caught_level, area=c.area, catch=c.area, hold=dict(hold),
                                  held=held, gained=list(gained), hold_for=plteam.hold_moves(base, hold, gained),
-                                 path=path(hold))
+                                 path=way, take=dict(take or {}), by_machine=tm,
+                                 evolved_with=plteam.path_items(way, items, gender))
+
+        def fits(u, hold, take):
+            """Whether the catch as `u` used it can still become this."""
+            then = path(hold, u["level"], u["places"], take, items_at(u["split"]) if u.get("split") else {})
+            n = len(u["path"])
+            return then == u["path"] or (then[:n] == u["path"] and bool(plteam.path_items(then[n - 1:n + 1], items, gender)))
 
         uses = [u for u in hist.get(c.area, []) if u["caught"] == c.species]
         base = dict(uses[-1]["hold"]) if uses else {}
-        recs.append(member(base, False))
+        fixed = {s: t for s, t in (uses[-1].get("take") or {}).items() if t} if uses else {}
+        recs.append(member(base, False, take=fixed))
         if not holds:
             continue
+        ways = takes(lambda t: path(base, take=t), items, gender, fixed)
+        for take, way in ways[1:]:
+            if all(fits(u, base, take) for u in uses):
+                others.append(member(base, False, take=take))
         offered, out = [], []
         for hold, gained, wait in plteam.holds_open(c.species, min(caught_level, lvl), lvl, base, places=reached,
-                                                    gender=gender, coin=coin):
+                                                    gender=gender, coin=coin, items=items, take=fixed):
             if any(set(g) >= set(gained) for g in offered):
                 continue            # an offered hold held no longer brings these moves already
-            against = next((u for u in uses if path(hold, u["level"], u["places"]) != u["path"]), None)
+            against = next((u for u in uses if not fits(u, hold, fixed)), None)
             if against is None:
                 offered.append(gained)
-                recs.append(member(hold, True, gained))
+                recs.append(member(hold, True, gained, fixed))
             elif not any(set(o["gained"]) >= set(gained) for o in out):
-                stage = plteam.species_name(path(hold)[-1][0])
+                stage = plteam.species_name(path(hold, take=fixed)[-1][0])
                 out.append({"area": c.area, "label": plteam.hold_label(stage, hold), "hold": hold,
                             "gained": gained, "used_at": against["fight"], "used_as": against["label"]})
         ruled += [o for o in out if not any(set(g) >= set(o["gained"]) for g in offered)]
+    # A line left as it was, an item in reach unused, is offered only where
+    # more catches want the item than the run has copies of.
+    wants = collections.defaultdict(set)
+    for r in recs + others:
+        for it in r["evolved_with"]:
+            wants[it].add(r["catch"])
+    few = {it for it, who in wants.items() if 0 < have.get(it, 0) < len(who)}
+    ends = {}
+    for r in recs + others:
+        ends.setdefault(r["catch"], []).append(r)
+    for r in others:
+        rest = [x for x in ends[r["catch"]] if x is not r and len(x["path"]) > len(r["path"])
+                and x["path"][:len(r["path"])] == r["path"]]
+        if not rest or any(set(x["evolved_with"]) & few for x in rest):
+            recs.append(r)
     return {"records": recs, "ruled_out": ruled}
 
 
@@ -534,7 +697,7 @@ def uses(st, team, f, lvl):
         r = st["pokemon"][k]
         out.append({"fight": f["slug"], "area": r["area"], "caught": r["caught"], "species": r["constant"],
                     "label": r["label"], "hold": r.get("hold") or {}, "held": bool(r.get("held")), "level": lvl,
-                    "places": sorted(places(f)), "path": r["path"]})
+                    "split": f["split"], "take": r.get("take") or {}, "places": sorted(places(f)), "path": r["path"]})
     return out
 
 
@@ -557,14 +720,21 @@ def first_box_model(run, slug, seed):
         return json.load(fh).get("model")
 
 
-def fight_state(key, recs, stock, v, slug):
+def fight_state(key, recs, stock, v, slug, split=None):
     """(st, keys, boss_keys, flags): the fight against this box, every member
-    with its whole move pool, and the run's items by then."""
+    with its whole move pool, and the run's items by then. With `split`, the
+    copies the run has of each stone and TM too (plteam.overspent)."""
     prep = plscore.prepare(plscore.parse_fight(key), given_side=recs)
     if prep.get("doubles"):
         raise SystemExit(f"{slug}: a double battle, which goal 3 leaves to the doubles planner")
     st = prep["st"]
     st["item_stock"] = dict(stock)
+    if split:
+        named = {encounter_items._item_name(it): n for it, n in copies(split).items()}
+        st["item_stock"]["copies"] = {i: named[i] for i in {i for v in fs.TYPE_BOOSTERS.values() for i in v} & set(named)}
+        # None counted means only wild Pokemon hold it: one for each catch.
+        st["copies"] = {it: copies(split).get(it) or 99 for r in recs
+                        for it in [*r["evolved_with"], *r["by_machine"].values()]}
     boss_keys, flags, _s = prep["variants"][v]
     return st, [f"p{i}" for i in range(len(recs))], boss_keys, flags
 
@@ -582,8 +752,12 @@ def setup(run, slug, seed):
     # An Ace Trainer's blind reading chooses no six, so it is offered no
     # holds (it still sees each line as the seed's holds left it).
     built = box(caught, f, lvl, seed, hist, holds=f["kind"] != ACE)
+    stock = fs.player_items(f["split"])
+    if f["kind"] != ACE:
+        st, keys, boss_keys, _flags = fight_state(key, built["records"], stock, v, slug, f["split"])
+        built["records"] = with_spares(st, keys, boss_keys, built["records"])
     return dict(f=f, whole=whole, caught=caught, key=key, v=v, trainer=trainer, lvl=lvl, hist_from=hist_from,
-                built=built, stock=fs.player_items(f["split"]))
+                built=built, stock=stock)
 
 
 def read_box(run, slug, seed, procs):
@@ -600,7 +774,7 @@ def read_box(run, slug, seed, procs):
     s = setup(run, slug, seed)
     f, whole, key, v, trainer, lvl, stock = s["f"], s["whole"], s["key"], s["v"], s["trainer"], s["lvl"], s["stock"]
     split, recs = f["split"], s["built"]["records"]
-    st, keys, boss_keys, flags = fight_state(key, recs, stock, v, slug)
+    st, keys, boss_keys, flags = fight_state(key, recs, stock, v, slug, split)
     result = {"fight": f["name"], "slug": slug, "kind": f["kind"], "split": split, "seed": seed, "run": run,
               "starter": whole[0].species, "trainer": trainer["constant"], "key": key, "level": lvl,
               "place": place(slug), "box": [f"{r['label']} ({r['area']})" for r in recs],
@@ -707,7 +881,7 @@ def without_holds(run, slug, seed, s, model, procs, out_dir):
     the holds on offer is the box's reading."""
     t0 = time.time()
     base = [r for r in s["built"]["records"] if not r["held"]]
-    st, keys, boss_keys, flags = fight_state(s["key"], base, s["stock"], s["v"], slug)
+    st, keys, boss_keys, flags = fight_state(s["key"], base, s["stock"], s["v"], slug, s["f"]["split"])
     summary = plteam.search(f"g3-{run}-{slug}-b{seed}-without-holds", s["key"], base, s["stock"],
                             os.path.join(out_dir, "search-without-holds"), procs=procs,
                             prepared=(st, keys, boss_keys, flags), model=model)
@@ -1021,7 +1195,7 @@ def dry(run, slug, seed, screen=False):
               f"used it as {h['used_as']}")
     if not screen:
         return
-    st, keys, boss_keys, _flags = fight_state(s["key"], recs, s["stock"], s["v"], slug)
+    st, keys, boss_keys, _flags = fight_state(s["key"], recs, s["stock"], s["v"], slug, s["f"]["split"])
     sixes, scores, _M, _moves = plteam.screen(st, keys, boss_keys)
     held = {k for k in keys if st["pokemon"][k]["held"]}
     for six, score in zip(sixes, scores):
