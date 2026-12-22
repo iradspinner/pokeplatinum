@@ -34,8 +34,8 @@
         "EGG_GROUP_GRASS"
     ],
     "abilities": [
-        "ABILITY_SEED_SOWER",
-        "ABILITY_SEED_SOWER",
+        "ABILITY_THICK_FAT",
+        "ABILITY_THICK_FAT",
         "ABILITY_HARVEST"
     ],
     "safari_flee_rate": 0,

@@ -419,8 +419,9 @@ void FieldBattleDTO_InitWithPartyOrderFromSave(FieldBattleDTO *dto, const FieldS
 // with an item, gets that item back: a Berry it ate, a Focus Sash, a Weakness
 // Policy or a seed it spent, and an item it lost to Knock Off, Thief, Covet,
 // Bug Bite, Pluck, Fling or a Trick onto a foe holding nothing. A Pokemon that
-// comes out holding a different item (a Trick or Switcheroo swap, Thief into
-// an empty hand, Pickup) keeps what it has, as before. Each Pokemon is matched
+// comes out holding a different item (a Trick or Switcheroo swap with a wild
+// Pokemon, Thief into an empty hand from one, Pickup) keeps what it has, as
+// before; a trainer's item cannot be taken (BattleSystem_IsTrainersItem). Each Pokemon is matched
 // by its personality, not its slot.
 typedef struct HeldItemsBeforeBattle {
     int count;

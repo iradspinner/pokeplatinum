@@ -1342,6 +1342,18 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   the Collector at the edge stands once and stays. Route 210 South's four
   Psyduck still clear the road, Wayward Cave's Mira still follows and leaves,
   and Stark Mountain's scenes with Buck and the Commanders still play.
+- [ ] **Trainers cannot be stolen from** (`claude/project-thread-7ymnto`, Ian,
+  2026-12-22). A Pokemon holding nothing that uses Thief or Covet on a
+  trainer's Pokemon does its damage and takes no item, with no message, and
+  Trick on one fails. Thief on a wild Pokemon with an item still takes it, and
+  it is still held after the battle.
+- [ ] **The Battle Frontier's two exchange counters** (the same branch). The
+  right one sells nine battle items (White Herb to Razor Fang) and no TM; the
+  left one sells the six Power items, the two Orbs and Rare Candy. Neither has
+  a Choice item, and every item shows a price above 0 BP.
+- [ ] **Pickup and Arboliva** (the same branch). A Phanpy with Pickup and an
+  empty hand comes out of some battles holding a Berry, a ball or a medicine.
+  Arboliva's summary shows Thick Fat.
 ## 5. The ordinary ROM, after the League
 
 On a save with the National Dex and the game beaten:
