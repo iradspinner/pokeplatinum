@@ -21,23 +21,12 @@ _023:
     CheckAbility CHECK_HAVE, BTLSCR_SIDE_EFFECT_MON, ABILITY_LEAF_GUARD, _248
 
 _045:
-    CompareMonDataToValue OPCODE_FLAG_SET, BTLSCR_SIDE_EFFECT_MON, BATTLEMON_STATUS, MON_CONDITION_POISON, _248
-    CompareMonDataToValue OPCODE_FLAG_SET, BTLSCR_SIDE_EFFECT_MON, BATTLEMON_STATUS, MON_CONDITION_TOXIC, _248
-    // Oxide: a poison its holder inflicts with a move reaches Poison and
-    // Steel types when the holder has Corrosion.
-    CompareVarToValue OPCODE_EQU, BTLVAR_SIDE_EFFECT_TYPE, SIDE_EFFECT_TYPE_DIRECT, _corrosion_1_check
-    CompareVarToValue OPCODE_NEQ, BTLVAR_SIDE_EFFECT_TYPE, SIDE_EFFECT_TYPE_INDIRECT, _corrosion_1_types
-
-_corrosion_1_check:
-    CheckAbility CHECK_HAVE, BTLSCR_ATTACKER, ABILITY_CORROSION, _corrosion_1_done
-
-_corrosion_1_types:
+    // Oxide: only a held item's poison comes this way, so Corrosion never
+    // applies. Any status at all stops it, which the check after the types sees.
     CompareMonDataToValue OPCODE_EQU, BTLSCR_SIDE_EFFECT_MON, BATTLEMON_TYPE_1, TYPE_POISON, _248
     CompareMonDataToValue OPCODE_EQU, BTLSCR_SIDE_EFFECT_MON, BATTLEMON_TYPE_2, TYPE_POISON, _248
     CompareMonDataToValue OPCODE_EQU, BTLSCR_SIDE_EFFECT_MON, BATTLEMON_TYPE_1, TYPE_STEEL, _248
     CompareMonDataToValue OPCODE_EQU, BTLSCR_SIDE_EFFECT_MON, BATTLEMON_TYPE_2, TYPE_STEEL, _248
-
-_corrosion_1_done:
     CompareMonDataToValue OPCODE_NEQ, BTLSCR_SIDE_EFFECT_MON, BATTLEMON_STATUS, MON_CONDITION_NONE, _248
     CheckSafeguard BTLSCR_SIDE_EFFECT_MON, _248 // Oxide: Infiltrator passes it
     GoTo _191
