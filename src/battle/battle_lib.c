@@ -5012,6 +5012,7 @@ int BattleSystem_TriggerEffectOnSwitch(BattleSystem *battleSys, BattleContext *b
                     && Battler_HeldItemEffect(battleCtx, battler) == HOLD_EFFECT_AIR_BALLOON) {
                     battleCtx->battleMons[battler].airBalloonAnnounced = TRUE;
                     battleCtx->msgBattlerTemp = battler;
+                    battleCtx->msgItemTemp = Battler_HeldItem(battleCtx, battler);
                     subscript = subscript_air_balloon_float;
                     result = SWITCH_IN_CHECK_RESULT_BREAK;
                     break;
@@ -6724,6 +6725,7 @@ BOOL BattleSystem_TriggerSwitchItem(BattleSystem *battleSys, BattleContext *batt
     switch (Battler_HeldItemEffect(battleCtx, holder)) {
     case HOLD_EFFECT_EJECT_BUTTON:
         battleCtx->msgBattlerTemp = holder;
+        battleCtx->msgItemTemp = Battler_HeldItem(battleCtx, holder);
         *subscript = subscript_eject_button;
         return TRUE;
 
@@ -6812,6 +6814,7 @@ BOOL BattleSystem_TriggerMirrorHerb(BattleSystem *battleSys, BattleContext *batt
 
     if (copied) {
         battleCtx->msgBattlerTemp = holder;
+        battleCtx->msgItemTemp = Battler_HeldItem(battleCtx, holder);
         *subscript = subscript_mirror_herb;
     }
 

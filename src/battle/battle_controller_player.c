@@ -44,6 +44,10 @@
 #include "sound_playback.h"
 #include "trainer_info.h"
 
+#ifdef OXIDE_SELFTEST
+#include "self_test.h"
+#endif
+
 #include "res/battle/scripts/sub_seq.naix"
 
 enum BattleControllerState {
@@ -1994,6 +1998,11 @@ static void BattleControllerPlayer_TurnEnd(BattleSystem *battleSys, BattleContex
     }
 
     battleCtx->totalTurns++;
+
+#ifdef OXIDE_SELFTEST
+    SelfTest_LogTurn(battleSys);
+#endif
+
     battleCtx->meFirstTurnOrder++;
 
     BattleContext_Init(battleCtx);
@@ -3489,6 +3498,10 @@ static BOOL BattleControllerPlayer_MoveStolen(BattleSystem *battleSys, BattleCon
         battleCtx->battleStatusMask |= SYSCTL_REUSE_LAST_MOVE;
 
         if (magicBounce) {
+            // Oxide: its message does not name the ability, and naming one is how the AI
+            // learns it, so the trainer is told here. Without this it aimed status moves
+            // at a Magic Bounce it had just seen.
+            battleCtx->aiContext.battlerAbilities[battleCtx->defender] = ABILITY_MAGIC_BOUNCE;
             LOAD_SUBSEQ(subscript_magic_bounce);
         } else {
             LOAD_SUBSEQ(subscript_magic_coat);

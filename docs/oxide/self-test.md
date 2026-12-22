@@ -1,0 +1,61 @@
+# The self-playing test kit
+
+Ian kept it on 2026-12-22, after a trial: a cloud thread may run it whenever a
+battle change needs checking. It is the only emulator a thread may launch.
+
+`make selftest` builds a separate ROM that boots into an empty screen, waits
+for a battle to be described to it, and fights it. A Python script describes
+the battles, plays them in an emulator with no window, and reads back every
+message, every hit, the trainer AI's move scores and the party at the end. The
+ordinary ROM has none of this: it is all behind `OXIDE_SELFTEST`.
+
+It answers what a battle does. It does not look at the screen, so graphics,
+menus, maps and saves stay with Ian or with other tools.
+
+## Running it
+
+```
+pip install py-desmume==0.0.9
+make selftest
+python3 tools/oxide/selftest/run.py            # everything, about 5 minutes on 4 cores
+python3 tools/oxide/selftest/run.py 29 80      # some checks
+python3 tools/oxide/selftest/run.py -v 80      # with what the game said
+```
+
+`--failed` prints the transcript of the failures alone. `SELFTEST_JIT=0` turns
+off the emulator's faster mode, which gives the same transcripts.
+
+A check's number is its place among the open entries of `ingame-checklist.md`
+at a2708c02. A named check, such as `party moves`, holds a fault the kit found.
+
+## Writing a check
+
+`tools/oxide/selftest/harness.py` has the pieces and `checks/` has examples:
+
+```python
+@check("80", "A trainer's hidden ability: the Eterna building's Snover")
+def hidden_ability(t):
+    r = t.fight(mew("splash", level=60), [], [1], ai_foe=True,
+                trainer="TRAINER_GALACTIC_GRUNT_TEAM_GALACTIC_ETERNA_BUILDING_3F")
+    t.said(r, "whipped up a snowstorm!")
+```
+
+The third argument is the player's turns, by move slot. The foe repeats its
+first move, or plays its own AI with `ai_foe`. An empty foe party takes the
+named trainer's real team. Every fight starts from the same point with a fixed
+seed, so a failure repeats. A check fails by itself if one of the game's own
+assertions fails.
+
+## What to know before trusting a result
+
+- Read the transcript of a failure before calling it a bug. Most first
+  failures were mistakes in the check: a foe that fainted, a message worded
+  differently, a poison that landed first.
+- A Pokemon's own move clears the engine's record of what last hit it. To see
+  the AI switch to an absorber, the player must be the slower one.
+- An effect with a chance is measured over many hits, and its limits are wide.
+- The emulator is DeSmuME, not Ian's melonDS.
+- The battles use the plain background, an empty bag and no badges.
+
+`tools/oxide/check_battle_scripts.py` is a separate check that needs no
+emulator: it fails when a battle script is too long for its buffer.
