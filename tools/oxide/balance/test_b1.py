@@ -246,6 +246,11 @@ REMOVED_BY_BASE = {"collector_brady"}
 # knockout's other closer, which ends with Lady Celeste every time (Ian,
 # 2026-10-31; docs/oxide/maid-knockout.md).
 REMOVED_BY_BASE |= {"rich_boy_liam"}
+# Eight of the Seven Stars Restaurant's eighteen diners left with its redesign,
+# which seats five pairs and the chef's (Ian, 2026-12-22;
+# docs/oxide/restaurant.md).
+REMOVED_BY_BASE |= {"artist_ismael", "beauty_harley", "school_kid_esteban", "pokefan_meredith",
+                    "cameraman_darryl", "reporter_valerie", "pi_kendrick", "beauty_gabriella"}
 
 
 def check_split_map(results):
@@ -427,7 +432,6 @@ REACH_ANCHORS = [("LAKE_VERITY", "ITEM_LUM_BERRY", "Byron", "Surf"),
                  ("ETERNA_CITY", "ITEM_TM83", "Fantina", "Cut"),
                  ("OREBURGH_GATE_B1F", "ITEM_TM20", "Candice", "Strength"),
                  ("VALOR_LAKEFRONT", "ITEM_SUN_STONE", "HQ", "Rock Climb"),
-                 ("ROUTE_208", "ITEM_BOTTLE_CAP", "Barry", "Waterfall"),
                  ("SOLACEON_TOWN", "ITEM_PP_UP", "Maylene", "foot"),
                  # Behind a door or an edge that itself needs the move, which
                  # the flood of one map cannot see (walk.py, 2026-12-22).
