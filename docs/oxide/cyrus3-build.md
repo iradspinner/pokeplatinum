@@ -77,3 +77,7 @@ Moves no Oxide list gave went on the first stage's egg list and into `learnrewri
 | Self-playing test kit, `cyrus3/blades` and `cyrus3/minds` | each team brings its own six and none of the other's; the AI used every setup and status move |
 | Trainer lint, and every move against the OxiDex's lists | no findings |
 | test_companion, test_alpha, test_trainers | 47 of 47, 29 of 29, 45 of 45 |
+| The gate, `integrate.sh --verify-only` | everything passed but the commit guard test, which fails the same way on `oxide` in this cloud container |
+| test_b1's boss levels, test_learnrewrite's egg list check | passed, run on their own |
+| The rest of test_b1 and test_learnrewrite, test_plfixes, the base-ROM checks | need the PC's reference files; they run at the landing |
+| The once-per-save pick | read in the code and built, not played: the test kit starts battles without the map script |
