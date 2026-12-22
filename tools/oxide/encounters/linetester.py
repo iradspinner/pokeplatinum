@@ -1035,9 +1035,11 @@ _BOXES = {}
 
 
 def reading_fights():
-    """Goal 3's single battles, the fights a reading reads."""
-    return [{"slug": f["slug"], "name": f["name"], "split": f["split"], "kind": f["kind"]}
-            for f in plgoal3.fights()]
+    """Goal 3's single battles, the fights a reading reads, each with its
+    trainers' files so the Trainers tab can open one."""
+    stems = {t["tr_id"]: t["stem"] for t in bdata.oxide_trainers().values()}
+    return [{"slug": f["slug"], "name": f["name"], "split": f["split"], "kind": f["kind"],
+             "stems": [stems[i] for i in f["ids"] if i in stems]} for f in plgoal3.fights()]
 
 
 def latest_reading(slug, seed, labels):
@@ -1154,6 +1156,112 @@ def every_path(rec, split, cap, places, coin):
             out.append(path)
     walk([(rec["caught"], min(rec["caught_level"], cap), None)])
     return out
+
+
+# ---- what the setup screen shows ----------------------------------------------------------------------
+
+NATURE_ORDER = ("at", "df", "sp", "sa", "sd")      # the game's own order, for a nature's two stats
+
+
+def stats_at(species, level, nature, ivs, evs=None):
+    """The six stats the summary screen would show, by the game's formula,
+    from the calculator blob's base stats; None for a species it lacks."""
+    bs = (fs.calc.blob()["poks"].get(species) or {}).get("bs")
+    if not bs:
+        return None
+    n = calc_trainers.NATURES.index(nature) if nature in calc_trainers.NATURES else 0
+    up, down = NATURE_ORDER[n // 5], NATURE_ORDER[n % 5]
+    out = {}
+    for k in ("hp", "at", "df", "sa", "sd", "sp"):
+        core = (2 * bs[k] + ivs.get(k, 0) + (evs or {}).get(k, 0) // 4) * level // 100
+        if k == "hp":
+            out[k] = 1 if species == "Shedinja" else core + level + 10
+        else:
+            v = core + 5
+            out[k] = v if up == down else v * 110 // 100 if k == up else v * 90 // 100 if k == down else v
+    return out
+
+
+@functools.lru_cache(maxsize=None)
+def _descriptions():
+    """{move constant: the game's own description}."""
+    return {c: re.sub(r"\s+", " ", " ".join(r["description"]) if isinstance(r.get("description"), list)
+                      else r.get("description") or "") for c, r in pokedex.moves(bdata.ROOT).items()}
+
+
+@functools.lru_cache(maxsize=None)
+def move_info(name):
+    mv = fs.Move(name)
+    return {"name": name, "type": mv.type, "cat": mv.cat, "power": mv.power, "acc": mv.acc, "pp": mv.pp,
+            "pri": mv.pri, "text": _descriptions().get(mv.const, "")}
+
+
+def box_view(box):
+    """A box as the setup screen draws it: its members with their types and
+    stats, and every move any of them could take, once each."""
+    poks = fs.calc.blob()["poks"]
+    members = []
+    for m, r in zip(box["members"], box["records"]):
+        members.append(dict(m, catch=r["catch"], nature=r["nature"], ivs=r["ivs"], evs=r["evs"],
+                            types=(poks.get(r["species"]) or {}).get("types") or [],
+                            stats=stats_at(r["species"], r["level"], r["nature"], r["ivs"], r["evs"])))
+    names = {n for m in members for n in m["pool"]}
+    return dict({k: v for k, v in box.items() if k != "records"}, members=members,
+                moves={n: move_info(n) for n in names})
+
+
+def other_teams(stem):
+    """The branches whose file for this trainer differs from the tree's: the
+    newest branch for each different version, newest first."""
+    rel = f"res/trainers/data/{stem}.json"
+
+    def git(*a):
+        return subprocess.run(["git", "-C", bdata.ROOT, *a], capture_output=True, text=True).stdout.strip()
+    seen, out = {git("hash-object", rel)}, []
+    refs = git("for-each-ref", "--sort=-committerdate", "--format=%(refname:short)%09%(committerdate:short)",
+               "refs/heads", "refs/remotes").splitlines()[:60]
+    for ref, date in (r.split("\t") for r in refs if "\t" in r):
+        if ref.split("/")[-1] in ("main", "HEAD"):         # main is vanilla Platinum
+            continue
+        blob = git("rev-parse", "--verify", "--quiet", f"{ref}:{rel}")
+        if blob and blob not in seen:
+            seen.add(blob)
+            out.append({"branch": ref, "date": date})
+    return out[:6]
+
+
+def team_view(slug, seed, branch=None):
+    """The team a fight's box meets, from this tree or from `branch`, as the
+    battle will field it: what the Trainers tab shows, with each stat."""
+    box = reading_box(slug, seed)
+    t = fight_trainers(box["fight"])[1][box["variant"]]
+    try:
+        data = calc_trainers.branch_file(bdata.ROOT, branch, t["stem"]) if branch else None
+    except ValueError as exc:
+        raise Refused(str(exc))
+    if data is None:
+        with open(os.path.join(bdata.ROOT, "res", "trainers", "data", t["stem"] + ".json"), encoding="utf-8") as fh:
+            data = json.load(fh)
+    poks, foes = fs.calc.blob()["poks"], []
+    for (species, s), raw in zip(calc_trainers.build_trainer(bdata.ROOT, t["stem"], data), data["party"]):
+        foes.append({"species": species, "constant": raw["species"], "level": s["level"], "nature": s["nature"],
+                     "ability": s["ability"], "item": s.get("item"), "gender": s["gender"],
+                     "types": (poks.get(species) or {}).get("types") or [],
+                     "stats": stats_at(species, s["level"], s["nature"], s["ivs"], s["evs"]),
+                     "moves": [move_info(m) for m in s["moves"]]})
+    return {"slug": slug, "seed": int(seed), "branch": branch or None, "trainer": t.get("name"), "stem": t["stem"],
+            "tr_id": t["tr_id"], "foes": foes, "others": other_teams(t["stem"])}
+
+
+def party_check(req):
+    """What a party would be refused or warned for, before the fight starts."""
+    if not req.get("six"):
+        return {"refused": None, "warnings": []}
+    try:
+        setup = setup_from_reading(req)
+    except Refused as exc:
+        return {"refused": str(exc), "warnings": []}
+    return {"refused": None, "warnings": setup["party_warnings"]}
 
 
 _FULL = {}
@@ -1452,10 +1560,12 @@ def _constant_of(b, m):
     c = (b.st["pokemon"].get(m.key) or {}).get("constant")
     if c:
         return c
-    try:
-        return species_constant(m.species)
-    except Refused:
-        return None
+    for name in (m.species, m.species.split("-")[0]):          # Deoxys-Attack draws as Deoxys
+        try:
+            return species_constant(name)
+        except Refused:
+            continue
+    return None
 
 
 def mon_view(b, m, side, i):
@@ -1501,6 +1611,8 @@ def mon_view(b, m, side, i):
     if m.protecting:
         vol.append("protected")
     out["volatile"] = vol
+    rec = b.st["pokemon"].get(m.key) or {}
+    out.update({k: rec[k] for k in ("nature", "ivs", "evs") if k in rec})      # for "Open in Calc"
     if i == side.active:
         out["speed"] = b.speed(m)
     return out
@@ -1758,6 +1870,8 @@ class Line:
         self.blind = bool(setup.get("blind"))
         self.pending = None
         self.fight_level = setup.get("level")
+        t = fight_trainers(setup["fight"])[1][setup.get("variant") or 0]
+        self.trainer = {"stem": t["stem"], "tr_id": t["tr_id"]}
         self.warnings = {"gaps": gap_warnings(b), "rules": (setup.get("party_warnings") or [])
                          + rule_warnings(setup, b, split, self.fight_level)}
 
@@ -1943,7 +2057,7 @@ class Line:
         b = n.b
         out = {"line": self.name, "node": n.id, "kind": n.kind, "fight": self.setup["fight"],
                "label": self.setup.get("label") or fight_label(self.setup["fight"]),
-               "split": self.split, "branch": self.setup.get("branch"),
+               "split": self.split, "branch": self.setup.get("branch"), "trainer_file": self.trainer,
                "player": side_view(b, b.p), "trainer": side_view(b, b.b), "field": field_view(b),
                "finished": finished(b), "warnings": self.warnings, "path": self.path(n.id),
                "checks": n.checks, "dropped": n.dropped, "chance": n.chance, "path_chance": self.path_chance(n.id),
@@ -2535,7 +2649,11 @@ class Worker:
             return {"fights": reading_fights()}
         if op == "box":
             box = (full_box if req.get("blind") else reading_box)(req["slug"], req["seed"])
-            return {k: v for k, v in box.items() if k != "records"}
+            return box_view(box)
+        if op == "team":
+            return team_view(req["slug"], req["seed"], (req.get("branch") or "").strip() or None)
+        if op == "party":
+            return party_check(req)
         if op == "new":
             setup = setup_from_reading(req) if req.get("source") == "reading" else setup_from_calc(req)
             line = Line(setup)
