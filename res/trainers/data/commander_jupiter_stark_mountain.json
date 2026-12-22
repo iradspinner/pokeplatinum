@@ -5,71 +5,55 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT"
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_SETUP_FIRST_TURN"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_POLITOED",
+            "species": "SPECIES_DRAPION",
             "form": 0,
-            "level": 59,
-            "item": "ITEM_LEFTOVERS",
+            "level": 63,
+            "item": "ITEM_FOCUS_SASH",
             "moves": [
-                "MOVE_SCALD",
-                "MOVE_ICE_BEAM",
-                "MOVE_HYPNOSIS",
-                "MOVE_ENCORE"
+                "MOVE_TOXIC_SPIKES",
+                "MOVE_CROSS_POISON",
+                "MOVE_CRUNCH",
+                "MOVE_EARTHQUAKE"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_CALM",
+            "nature": "NATURE_JOLLY",
             "ball_seal": 0,
-            "ability": 3,
+            "ability": 2,
             "gender": "female"
         },
         {
-            "species": "SPECIES_AMPHAROS",
+            "species": "SPECIES_LUNATONE",
             "form": 0,
-            "level": 60,
-            "item": "ITEM_MAGNET",
+            "level": 63,
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_THUNDER",
-                "MOVE_DRAGON_PULSE",
-                "MOVE_FOCUS_BLAST",
-                "MOVE_VOLT_SWITCH"
+                "MOVE_STEALTH_ROCK",
+                "MOVE_PSYCHIC",
+                "MOVE_EARTH_POWER",
+                "MOVE_ICE_BEAM"
             ],
             "iv_scale": 255,
             "nature": "NATURE_MODEST",
             "ball_seal": 0,
-            "ability": 1,
-            "gender": "female"
-        },
-        {
-            "species": "SPECIES_KINGDRA",
-            "form": 0,
-            "level": 60,
-            "item": "ITEM_MYSTIC_WATER",
-            "moves": [
-                "MOVE_HYDRO_PUMP",
-                "MOVE_DRACO_METEOR",
-                "MOVE_HURRICANE",
-                "MOVE_ICE_BEAM"
-            ],
-            "iv_scale": 255,
-            "nature": "NATURE_RASH",
-            "ball_seal": 0,
-            "ability": 1,
-            "gender": "female"
+            "ability": 0,
+            "gender": null
         },
         {
             "species": "SPECIES_TANGROWTH",
             "form": 0,
-            "level": 60,
-            "item": "ITEM_ROCKY_HELMET",
+            "level": 64,
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_GIGA_DRAIN",
-                "MOVE_SLEEP_POWDER",
+                "MOVE_SEED_BOMB",
+                "MOVE_EARTHQUAKE",
                 "MOVE_KNOCK_OFF",
-                "MOVE_EARTHQUAKE"
+                "MOVE_SLEEP_POWDER"
             ],
             "iv_scale": 255,
             "nature": "NATURE_RELAXED",
@@ -78,35 +62,52 @@
             "gender": "female"
         },
         {
-            "species": "SPECIES_MUK",
+            "species": "SPECIES_SPIRITOMB",
             "form": 0,
-            "level": 60,
-            "item": "ITEM_BLACK_SLUDGE",
+            "level": 64,
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_GUNK_SHOT",
-                "MOVE_KNOCK_OFF",
-                "MOVE_SHADOW_SNEAK",
-                "MOVE_DRAIN_PUNCH"
+                "MOVE_SHADOW_BALL",
+                "MOVE_SUCKER_PUNCH",
+                "MOVE_WILL_O_WISP",
+                "MOVE_PAIN_SPLIT"
             ],
             "iv_scale": 255,
             "nature": "NATURE_CAREFUL",
             "ball_seal": 0,
-            "ability": 3,
+            "ability": 0,
+            "gender": "female"
+        },
+        {
+            "species": "SPECIES_CROBAT",
+            "form": 0,
+            "level": 64,
+            "item": "ITEM_SHARP_BEAK",
+            "moves": [
+                "MOVE_BRAVE_BIRD",
+                "MOVE_CROSS_POISON",
+                "MOVE_U_TURN",
+                "MOVE_ROOST"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_JOLLY",
+            "ball_seal": 0,
+            "ability": 0,
             "gender": "female"
         },
         {
             "species": "SPECIES_SKUNTANK",
             "form": 0,
-            "level": 61,
-            "item": "ITEM_LIFE_ORB",
+            "level": 65,
+            "item": "ITEM_DREAD_PLATE",
             "moves": [
-                "MOVE_SUCKER_PUNCH",
-                "MOVE_GUNK_SHOT",
+                "MOVE_CRUNCH",
+                "MOVE_POISON_JAB",
                 "MOVE_FIRE_BLAST",
-                "MOVE_TAUNT"
+                "MOVE_SUCKER_PUNCH"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_NAUGHTY",
+            "nature": "NATURE_ADAMANT",
             "ball_seal": 0,
             "ability": 1,
             "gender": "female"
