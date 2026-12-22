@@ -1257,6 +1257,42 @@ def check_dex_page(results):
                     and "data-tab" not in lists, ""))
 
 
+def check_line_moves(results):
+    """The tags on a species' moves (Ian, 2026-12-22): what only this stage
+    learns, and what it learns sooner than the next. Read back against the
+    learnsets themselves, so a learnset pass never makes this stale."""
+    root = model.repo_root()
+    levels = lambda s: {mv: min(l for l, m in pokedex.load(root, s)["learnset"] if m == mv)
+                        for _lv, mv in pokedex.load(root, s)["learnset"]}
+
+    def learns(s):
+        r = pokedex.load(root, s)
+        return ({m for _l, m in r["learnset"]} | set(r["by_tutor"]) | set(r["egg_moves"])
+                | {mv for tm, mv in pokedex.machines(root).items() if tm in r["by_tm"]})
+    wrong, seen = [], set()
+    for path in (("SQUIRTLE", "WARTORTLE", "BLASTOISE"), ("LOTAD", "LOMBRE", "LUDICOLO"),
+                 ("PIDGEY", "PIDGEOTTO", "PIDGEOT")):
+        path = ["SPECIES_" + s for s in path]
+        for i, s in enumerate(path):
+            own, notes = levels(s), pokedex.line_moves(root, s)
+            for mv, n in notes.items():
+                seen.add(n["kind"])
+                later = [levels(x)[mv] for x in path[i + 1:] if mv in levels(x)]
+                if n["kind"] == "early" and n["by"] != min(later) - (own[mv] or min(later) - n["by"]):
+                    wrong.append((s, mv))
+                if n["kind"] == "exclusive" and any(mv in learns(x) for x in path[i + 1:]):
+                    wrong.append((s, mv))
+            missed = [mv for mv in learns(s) - set(pokedex.load(root, s)["egg_moves"])
+                      if not any(mv in learns(x) for x in path if x != s) and mv not in notes]
+            wrong += [(s, mv) for mv in missed]
+    results.append(("a species' exclusive and early moves agree with its line's learnsets",
+                    not wrong and {"exclusive", "early", "sooner"} <= seen, f"{wrong[:3]}; kinds {sorted(seen)}"))
+    eevee = pokedex.line_moves(root, "SPECIES_EEVEE")
+    results.append(("a species alone in its line has no tags, and one that evolves by stone always holds off",
+                    pokedex.line_moves(root, "SPECIES_MEW") == {} and eevee
+                    and all(n["hold"] for n in eevee.values() if n["kind"] != "taught"), f"Eevee {len(eevee)}"))
+
+
 def check_borrowed_box(results):
     """Patch 23 (the Battle tab's Open in Calc, 2026-12-22): a calculator
     opened with borrow=1 keeps its box in memory, so a reading's box never
@@ -1283,7 +1319,8 @@ def main():
                   check_captures, check_endpoints, check_canon, check_page,
                   check_weather_flag, check_qa_findings, check_moves_view, check_calculator,
                   check_calc_mechanics, check_trainer_sets, check_fight_button,
-                  check_borrowed_box, check_dex_page):
+                  check_borrowed_box, check_dex_page,
+                  check_line_moves):
         check(results)
     width = max(len(l) for l, _, _ in results)
     failed = 0
