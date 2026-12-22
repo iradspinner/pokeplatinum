@@ -977,8 +977,8 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   Slaking and Jupiter leads Galarian Weezing, six each. Slaking never loafs
   while Weezing stands. Barry brings Dragonite and Volcarona first.
 - [ ] **The Coronet climb's levels** (the same branch). The grunts are at 57 to
-  59, the officers at 60 and 61, and Tyche and Hermes at 61. The OxiDex's save
-  bar shows an honour cap of 61 until Jupiter falls at Stark Mountain, then 65.
+  59, the officers at 60 and 61, and Tyche and Hermes at 61. Stark
+  Mountain has no honour cap, so the OxiDex's save bar shows 65 throughout.
 ## 5. The ordinary ROM, after the League
 
 On a save with the National Dex and the game beaten:

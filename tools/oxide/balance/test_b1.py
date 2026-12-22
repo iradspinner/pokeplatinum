@@ -131,7 +131,7 @@ UNDER_CAP = ("saturn_1", "mars_2", "somnu_moira", "mars_jupiter", "lucas_dawn_3"
 # no cap of their own); at Spear Pillar their aces are at 61 (2026-12-22).
 # Barry 4 in Pastoria keeps his ace at his honour cap of 42 (Ian, 2026-10-31).
 # The mini-bosses' honour caps (Barry 2 11, Mars 1 20, Jupiter 1 29, Lucas
-# and Dawn 2 31, Barry 3 36, Barry 4 42, Cyrus 1 47, Barry 5 50, Jupiter 2 61) are read from
+# and Dawn 2 31, Barry 3 36, Barry 4 42, Cyrus 1 47, Barry 5 50) are read from
 # fights.json's honour_cap, the one table the OxiDex's over-cap flag reads too.
 # Cyrus 1 and Barry 5 took their caps of 47 and 50 on 2026-10-31 (Ian, Byron's
 # split in three stretches), before their teams were redesigned; until then
@@ -155,11 +155,11 @@ FIXED_ACES = {"aaron": 72, "bertha": 73, "flint": 74, "lucian": 75, "cynthia": 7
               # aces 2 to 3 under the cap of 60, as drafted for Ian.
               "cyrus_2": 59, "phobos_deimos_3": 57, "boreas_laverna_2": 57,
               "argo_hq": 58, "hesperid_hq": 58,
-              # Mars and Jupiter at Stark Mountain are one stretch, both aces at
-              # the honour cap of 61 that Jupiter's entry carries, and the climb
+              # Mars and Jupiter at Stark Mountain, fought back to back, both aces
+              # at 61 under the split's 65 with no honour cap, and the climb
               # after them starts lower (Ian, 2026-12-22;
-              # docs/oxide/galactic-split-plan.md).
-              "mars_3": 61, "tyche_hermes_2": 61,
+              # docs/oxide/galactic-build.md).
+              "mars_3": 61, "jupiter_2": 61, "tyche_hermes_2": 61,
               **{f["key"]: f["honour_cap"] for f in data.fights()["fights"] if "honour_cap" in f}}
 MINI_BOSS_UNDER = range(2, 5)
 

@@ -222,7 +222,7 @@ The Toxic Orbs, the Flame Orb and the Focus Sash cannot be taken: trainers' item
 |---|---:|---:|
 | Dwayne, Rodolfo, Graham | 55, 64, 64 | 57, 58, 58 |
 | Buck, Griffin | 60, 58 | 59, 59 |
-| Mars and Jupiter, Stark Mountain (honour cap 61) | 65, 65 | 61, 61 |
+| Mars and Jupiter, Stark Mountain (no honour cap) | 65, 65 | 61, 61 |
 | Tunnel, 3F and 4F grunts | 54 to 55 | 58 to 59 |
 | Officers Somnu and Moira | 64, 62 | 60, 60 |
 | Officers Hesperid and Argo | 65, 62 | 61, 61 |
