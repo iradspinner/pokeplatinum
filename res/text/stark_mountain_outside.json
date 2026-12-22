@@ -6,26 +6,27 @@
       "en_US": [
         "Grunt 1: This is it!\n",
         "Stark Mountain!\r",
-        "Now we need to get deep inside.\n",
-        "Let’s do this!\r"
+        "The second Red Chain is almost ready.\n",
+        "Let’s get in there!\r"
       ]
     },
     {
       "id": "StarkMountainOutside_Text_CanHeReplaceCyrus",
       "en_US": [
         "Grunt 2: Yeah, but...\n",
-        "Can that old guy really take over?\f",
-        "Can he replace Master Cyrus?\r"
+        "Can that old guy really do it?\f",
+        "Forge a Red Chain in a volcano?\r"
       ]
     },
     {
       "id": "StarkMountainOutside_Text_GoodTimeToBeDone",
       "en_US": [
-        "Grunt 1: Yeah, I hear you...\r",
-        "That elder Charon is a Commander,\n",
-        "but he can’t replace Master Cyrus.\r",
-        "...Maybe this is a good time for me to\n",
-        "be done with this Team Galactic thing...\r"
+        "Grunt 1: The first one took crystals\n",
+        "from the Pokémon of the three lakes.\r",
+        "That elder Charon says he can copy it\n",
+        "with the heat of the Magma Stone.\r",
+        "Two Red Chains!\n",
+        "Nothing on Mt. Coronet can stop us!\r"
       ]
     },
     {
@@ -67,16 +68,17 @@
         "energy, yes?\r",
         "{STRVAR_1 3, 0, 0}, I should tell you why\n",
         "I have arrived here.\r",
-        "After we parted at the Mt. Coronet,\n",
-        "I investigated their hideout.\r",
+        "After you freed the Pokémon of the\n",
+        "lakes, I investigated their hideout.\r",
         "I uncovered Charon’s plot, which led\n",
         "me to a stakeout of this place.\r",
         "That Charon is now securely within our\n",
-        "custody.\r",
-        "It is safe to say the Team Galactic is\n",
-        "a threat no longer.\r",
-        "That being said, it looks like my work\n",
-        "here is finally finished.\r"
+        "custody. And he has talked!\r",
+        "The second Red Chain, it is already in\n",
+        "the hands of Cyrus.\r",
+        "With it he has shattered a wall in\n",
+        "Mt. Coronet, the one with the painting.\r",
+        "The way to the summit, it is open!\r"
       ]
     },
     {
@@ -88,7 +90,8 @@
         "HEATRAN won’t wake up. Probably.\r",
         "But, hey, {STRVAR_1 3, 0, 0}!\n",
         "You’re an amazing Trainer!\r",
-        "Swing by my place later.\n",
+        "Go and take on the Pokémon League!\n",
+        "Then swing by my place.\r",
         "It’s in the Survival Area.\r",
         "Be seeing you, stranger, {STRVAR_1 3, 0, 0}!\n",
         "Bye-bye!\r"
@@ -98,14 +101,12 @@
       "id": "StarkMountainOutside_Text_FarewellMyFriend",
       "en_US": [
         "Looker: I, also, will take my leave.\r",
-        "“The more wonderful the meeting, the\n",
-        "sadder the parting.”\r",
-        "That is a quote I have heard many years\n",
-        "ago in a foreign land.\r",
-        "Its meaning...\n",
-        "I understand it better now.\r",
-        "Farewell, {STRVAR_1 3, 0, 0}, my friend!\n",
-        "Long may you cherish Pokémon!\r"
+        "That broken wall, I must observe it\n",
+        "with my own eyes.\r",
+        "It stands inside Mt. Coronet, above\n",
+        "Route 207.\r",
+        "{STRVAR_1 3, 0, 0}, my friend!\n",
+        "Make haste, and meet me there!\r"
       ]
     },
     {

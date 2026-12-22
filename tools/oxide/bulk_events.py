@@ -130,6 +130,12 @@ DIVERGED["events_oreburgh_mine_b2f"] += (
 DIVERGED["events_stark_mountain_room_2"] += (
     "; then its Root Fossil ball removed, the Root Fossil being Oreburgh Mine B2F's "
     "(Ian, 2026-09-27)")
+# Four trainers on the way to Stark Mountain stand still and face the path, so
+# the player must fight them before the climb (Ian, 2026-12-22).
+for _m, _who in (("route_225", "Rodolfo and Dwayne"), ("route_226", "Graham"), ("route_227", "Griffin")):
+    _why = f"{_who} fixed in place on the way to Stark Mountain (Ian, 2026-12-22)"
+    _m = f"events_{_m}"
+    DIVERGED[_m] = f"{DIVERGED[_m]}; then {_why}" if _m in DIVERGED else _why
 # The Game Corner's challenger, an optional trainer beside the coins clerk
 # whose win gives the TM she gave for ten straight bonus rounds (Ian,
 # 2026-10-06).

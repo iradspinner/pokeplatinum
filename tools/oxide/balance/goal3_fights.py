@@ -32,15 +32,15 @@ PLAYER_CLASS = ("TRAINER_CLASS_PLAYER_MALE", "TRAINER_CLASS_PLAYER_FEMALE")   # 
 STARTERS = ("_piplup", "_turtwig", "_chimchar")
 
 # Areas the docs call optional, by the location name the map carries. The
-# Battle Zone is optional before the League (balance plan, "the zone is
-# optional"; battle-zone-plan.md), its Fight Area tag fight excepted, which
+# Battle Zone's way to Stark Mountain is mandatory since 2026-12-22 (Ian), so
+# required.py's crossings judge its trainers; the rest of the zone is optional
+# (battle-zone-plan.md), its Fight Area tag fight excepted, which
 # fights.json makes a story fight. Iron Island is an optional gauntlet with
 # the Riolu egg at its end (balance plan, the gauntlet table).
 OPTIONAL_LOCATIONS = {
-    "Route 225": "the Battle Zone, optional", "Route 226": "the Battle Zone, optional",
-    "Route 227": "the Battle Zone, optional", "Route 228": "the Battle Zone, optional",
+    "Route 228": "the Battle Zone, optional",
     "Route 229": "the Battle Zone, optional", "Route 230": "the Battle Zone, optional",
-    "Stark Mountain": "the Battle Zone, optional", "Survival Area": "the Battle Zone, optional",
+    "Survival Area": "the Battle Zone, optional",
     "Resort Area": "the Battle Zone, optional",
     "Iron Island": "Iron Island, an optional gauntlet",
 }

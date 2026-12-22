@@ -152,10 +152,17 @@ StarkMountainRoom3_Entry4:
     SetFlag FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_LOOKER
     SetVarFromValue VAR_STARK_MOUNTAIN_ROOM_3_STATE, 1
     SetFlag FLAG_ARRESTED_CHARON_STARK_MOUNTAIN
-    ClearFlag FLAG_HIDE_GAME_CORNER_LOOKER
+    @ Oxide: the arrest opens the Mt. Coronet climb (Ian, 2026-12-22), which
+    @ vanilla opened in the Galactic HQ's control room. Cyrus has the second
+    @ Red Chain and shatters the cave painting with it.
+    SetFlag FLAG_HIDE_MT_CORONET_2F_CAVE_PAINTING
+    ClearFlag FLAG_HIDE_MT_CORONET_2F_CAVE_PAINTING_SHARDS
+    SetVarFromValue VAR_MT_CORONET_2F_STATE, 1
+    @ Looker goes to Mt. Coronet next, so the Game Corner gets him after the
+    @ Distortion World (scripts_sendoff_spring.s), and Buck waits outside his
+    @ place only after the League (scripts_pokemon_league_hall_of_fame.s).
     ClearFlag FLAG_HIDE_SURVIVAL_AREA_RIVAL
     ClearFlag FLAG_HIDE_BATTLEGROUND_BUCK
-    ClearFlag FLAG_HIDE_SURVIVAL_AREA_BUCK
     ClearFlag FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_BUCK
     ClearFlag FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_LOOKER
     FadeScreen 6, 1, 0, 0
