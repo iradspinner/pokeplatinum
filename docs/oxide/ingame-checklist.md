@@ -101,6 +101,14 @@ how many of your Pokemon faint in each.
   turn. `http://127.0.0.1:31124/status` should report `"turnData":true`.
   Note any turn missing from the list. Nothing of this shows during the
   fight itself.
+- [ ] **The live view reads your game** (2026-12-22, the melonDS fork's
+  `live-view` build). With any current ROM running and an agent on the PC
+  running `livegame.py --screen`: the map, tile and facing match what you see
+  after a few steps and through a door; the picture shows both screens the
+  right way up in the right colours; in a trainer battle the party's HP and
+  the trainer's id are right while you fight; and with it read once a second
+  for ten minutes, battles open as smoothly as before (one hung on
+  2026-09-30 while the feed was being read).
 
 ## 2. The test kit ROM
 

@@ -80,6 +80,7 @@ PYTHONPATH=. python3 -m tools.oxide.encounters.test_saves      # expect 5/5
 PYTHONPATH=. python3 -m tools.oxide.encounters.test_savefile   # expect 18/18
 PYTHONPATH=. python3 -m tools.oxide.encounters.test_savewatch  # expect 8/8
 PYTHONPATH=. python3 -m tools.oxide.encounters.test_battlelog  # expect 26/26
+PYTHONPATH=. python3 -m tools.oxide.encounters.test_livegame   # expect 11/11, the running game's reader
 PYTHONPATH=. python3 -m tools.oxide.encounters.test_docview    # expect 16/16
 PYTHONPATH=. python3 -m tools.oxide.encounters.test_alpha      # expect 27/27, the Alpha tab
 PYTHONPATH=. python3 -m tools.oxide.encounters.test_areaitems  # expect 11/11, the Tables tab's items, ~30 s
