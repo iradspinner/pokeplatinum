@@ -117,7 +117,7 @@ Each direction played 80 battles a player type on each box read, by two simple c
 | Saturn 2, for scale | 34% | 13% | 11.6, 11.3 |
 | Mars A, big cats | 86% | 85% | 18.2, 18.6 |
 | Mars B, Fake Out | 76% | 41% | 17.8, 16.8 |
-| Mars C, cat and mouse (box 1) | 98% | 100% | 23.3 |
+| Mars C, cat and mouse (box 1) | 99% | 100% | 23.3 |
 | Jupiter A, storm | 80% | 52% | 21.3, 21.3 |
 | Jupiter B, poison | 99% | 97% | 19.6, 19.6 |
 | Cyrus A, Gravity | 24% | 37% | 14.0, 13.3 |
