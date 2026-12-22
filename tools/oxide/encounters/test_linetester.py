@@ -514,6 +514,19 @@ def check_full_box(results):
                     bool(warned) and not both and not lt.party_warnings(recs[:1], [[]], split), f"{warned}; {two} refused: {not both}"))
 
 
+def check_rising_damage(results):
+    """A rising move's damage row is all three of its hits: Triple Axel read
+    33 to 39 for Ian on 2026-12-22, its first kick alone."""
+    s = setup()
+    s["records"][0]["moves"] = s["moves"][0] = ["Triple Axel", "Taunt"]
+    b = lt.Line(s).nodes[0].b
+    me, foe = b.p.cur(), b.b.cur()
+    row = lt.damage_rows(b, me, foe)[0]
+    whole = b.rolls(me, foe, me.moves[0])
+    results.append(("a rising move's damage row adds all three hits", row["rolls"] == [int(x) for x in whole]
+                    and row["note"] == "all 3 hits", f"{row['rolls'][0]}-{row['rolls'][-1]}, {row['note']}"))
+
+
 def refused(worker, req):
     try:
         worker.handle(req)
@@ -588,6 +601,7 @@ def main():
         check_branch(results)
         check_blind(results)
         check_full_box(results)
+        check_rising_damage(results)
     finally:
         shutil.rmtree(folder, ignore_errors=True)
     width = max(len(label) for label, _ok, _note in results)
