@@ -29,7 +29,7 @@
 # the code: a check runs when the landing changes its module, a tool module
 # its imports reach, or a file one of those modules names. A change to the
 # game's data or engine, to the build or to the gate itself runs everything.
-# The build, the docs mirror, the tracker's size, the scheduled items and the
+# The build, the tracker's size, the scheduled items and the
 # doc viewer's test run on every landing. merge-branch.sh passes --since
 # origin/oxide; without --since, or with --full, every check runs, which is
 # the gate for step 15's reading, the alpha ROM and a cloud session.
