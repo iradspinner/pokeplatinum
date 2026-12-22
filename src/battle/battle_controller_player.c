@@ -3489,6 +3489,10 @@ static BOOL BattleControllerPlayer_MoveStolen(BattleSystem *battleSys, BattleCon
         battleCtx->battleStatusMask |= SYSCTL_REUSE_LAST_MOVE;
 
         if (magicBounce) {
+            // Oxide: its message does not name the ability, and naming one is how the AI
+            // learns it, so the trainer is told here. Without this it aimed status moves
+            // at a Magic Bounce it had just seen.
+            battleCtx->aiContext.battlerAbilities[battleCtx->defender] = ABILITY_MAGIC_BOUNCE;
             LOAD_SUBSEQ(subscript_magic_bounce);
         } else {
             LOAD_SUBSEQ(subscript_magic_coat);

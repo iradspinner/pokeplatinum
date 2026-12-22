@@ -5,6 +5,7 @@
 
 #include "constants/battle.h"
 #include "constants/battle/battle_script.h"
+#include "constants/charcode.h"
 #include "constants/forms.h"
 #include "constants/game_options.h"
 #include "constants/heap.h"
@@ -15,6 +16,7 @@
 #include "generated/species.h"
 #include "generated/trainer_message_types.h"
 #include "generated/trainer_score_events.h"
+#include "generated/trainers.h"
 
 #include "struct_decls/battle_system.h"
 #include "struct_defs/battle_system.h"
@@ -2291,6 +2293,13 @@ static void BattleMessage_SetTrainerClassName(BattleSystem *battleSys, u32 idx, 
 static void BattleMessage_SetTrainerName(BattleSystem *battleSys, u32 idx, int battler)
 {
     Trainer *trainer = BattleSystem_GetTrainer(battleSys, battler);
+
+    // Oxide: a name too long for the field was left empty by Trainer_Encounter.
+    if (trainer->name[0] == CHAR_EOS && Battler_GetTrainerID(battleSys, battler) != TRAINER_NONE) {
+        StringTemplate_SetTrainerName(battleSys->strFormatter, idx, Battler_GetTrainerID(battleSys, battler));
+        return;
+    }
+
     StringTemplate_SetTrainerNameBattle(battleSys->strFormatter, idx, trainer);
 }
 
