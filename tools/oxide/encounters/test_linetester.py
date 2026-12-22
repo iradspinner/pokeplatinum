@@ -543,6 +543,37 @@ def check_weights(results):
                     f"{was} to {now}; warned {warned}"))
 
 
+def check_hidden_and_level(results):
+    """A boss with two hidden teams is offered once for each, and the battle
+    fields the one picked. A boss that sets no cap of its own is met at the
+    split's, though the scorer still reads it at its ace."""
+    listed = {f["slug"]: f for f in lt.reading_fights() if f["slug"].startswith("cyrus_3")}
+    met = {}
+    for slug in listed:
+        box = lt.full_box(slug, 1)
+        six = [box["records"][0]["label"]]
+        b = lt.Line(lt.setup_from_reading({"slug": slug, "seed": 1, "six": six, "blind": True}),
+                    name=f"hidden-{len(met)}").node(0).b
+        met[slug] = ({m.species for m in b.b.mons}, {f["species"] for f in lt.team_view(slug, 1)["foes"]})
+    try:
+        lt.reading_box("cyrus_3:neither", 1)
+        unknown = True
+    except lt.Refused:
+        unknown = False
+    results.append(("each of Cyrus 3's hidden teams is a fight of its own, and the battle fields the one picked",
+                    list(listed) == ["cyrus_3", "cyrus_3:minds"] and len({f["stems"][0] for f in listed.values()}) == 2
+                    and all(a == b for a, b in met.values())
+                    and "Dialga" in met["cyrus_3"][0] and "Palkia" in met["cyrus_3:minds"][0] and not unknown,
+                    ", ".join(f["name"] for f in listed.values())))
+    at = {s: lt.reading_box(s, 1)["level"] for s in ("mars_3", "jupiter_2", "saturn_2")}
+    row = next(f for f in lt.plgoal3.fights() if f["slug"] == "mars_3")
+    scorer = lt.plgoal3.level(row, lt.plgoal3.trainers_of(row)[0])
+    caps = lt.bpool.caps()
+    results.append(("Mars 3 and Jupiter 2 are met at the split's cap, and other bosses and the scorer keep their level",
+                    at["mars_3"] == at["jupiter_2"] == caps["Galactic"] and at["saturn_2"] == caps["HQ"]
+                    and scorer < caps["Galactic"], f"{at}; the scorer reads Mars 3 at {scorer}"))
+
+
 def check_setup_screen(results):
     """What choosing a team shows is what the battle then plays: the stats on
     both sides are the simulator's own, every move offered has its facts, a
@@ -669,6 +700,7 @@ def main():
         check_blind(results)
         check_full_box(results)
         check_weights(results)
+        check_hidden_and_level(results)
         check_setup_screen(results)
         check_rising_damage(results)
         check_spent_item(results)

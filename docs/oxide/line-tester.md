@@ -4,6 +4,8 @@ All six checks pass: Ian passed checks 1 and 4 by eye on 2026-11-02, the calcula
 
 A Battle tab for the OxiDex, planned on 2026-10-14; version 1 landed at 5b14152df on 2026-10-21. Ian sets up a party, presses Fight against a trainer's team, and plays his hand-made line turn by turn on the same simulator and trainer AI the readings use, seeing the AI's odds for every move and every way each turn can go. Checks 1 and 4 wait on Ian (the tracker's line tester item).
 
+A boss with hidden teams (Cyrus 3) is listed once for each team, since the save file picks the team and the starter does not. The box stands at the scorer's level for the fight, except against a boss marked `no_own_cap` in `fights.json` (Mars 3 and Jupiter 2, Ian, 2026-12-22), where it stands at the split's cap. The scorer still reads those two at their ace, 61, so a reading and a battle here differ by four levels.
+
 ## Summary
 
 Ian asked for it on 2026-10-14, the day after the Gardenia testing, when each question about his box 3 line needed a script of its own:
