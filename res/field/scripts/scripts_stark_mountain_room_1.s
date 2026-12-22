@@ -32,6 +32,14 @@ StarkMountainRoom1_Entry1:
     ApplyMovement 4, StarkMountainRoom1_Movement_01D8
     WaitMovement
     Message 2
+    Message 14
+    CloseMessage
+    @ Jupiter follows Mars at once with the same six, so the party is healed
+    @ here, but a Pokemon that fell to Mars stays down (Ian, 2026-12-22).
+    PlayFanfare SEQ_ASA_sseq
+    WaitFanfare
+    HealLivingParty
+    Message 15
     CloseMessage
     ApplyMovement 4, StarkMountainRoom1_Movement_01E8
     WaitMovement

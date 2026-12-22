@@ -15,7 +15,7 @@
         {
             "species": "SPECIES_CROBAT",
             "form": 0,
-            "level": 55,
+            "level": 60,
             "item": "ITEM_LIFE_ORB",
             "moves": [
                 "MOVE_PROTECT",
@@ -31,7 +31,7 @@
         {
             "species": "SPECIES_TENTACRUEL",
             "form": 0,
-            "level": 55,
+            "level": 60,
             "item": "ITEM_LEFTOVERS",
             "moves": [
                 "MOVE_PROTECT",
@@ -47,7 +47,7 @@
         {
             "species": "SPECIES_GENGAR",
             "form": 0,
-            "level": 56,
+            "level": 61,
             "item": "ITEM_FOCUS_SASH",
             "moves": [
                 "MOVE_SHADOW_BALL",

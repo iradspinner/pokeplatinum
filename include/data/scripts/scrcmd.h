@@ -859,6 +859,7 @@ ScriptCommand(SCRCMD_MARKSOLDTMBOUGHT,                                     ScrCm
 ScriptCommand(SCRCMD_GAUNTLETSTEPONLINE,                                    ScrCmd_GauntletStepOnLine)
 ScriptCommand(SCRCMD_GAUNTLETISOPEN,                                         ScrCmd_GauntletIsOpen)
 ScriptCommand(SCRCMD_GETHIDDENTEAM,                                        ScrCmd_GetHiddenTeam)
+ScriptCommand(SCRCMD_HEALLIVINGPARTY,                                      ScrCmd_HealLivingParty)
 
 #ifdef OXIDE_TESTKIT
 // The test kit's own commands, built only by `make testkit` (docs/oxide/test-kit.md).

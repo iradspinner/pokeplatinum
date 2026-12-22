@@ -5,23 +5,61 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT"
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_HARRASSMENT"
     ],
     "double_battle": false,
     "party": [
         {
+            "species": "SPECIES_TALONFLAME",
+            "form": 0,
+            "level": 57,
+            "item": "ITEM_SHARP_BEAK",
+            "moves": [
+                "MOVE_WILL_O_WISP",
+                "MOVE_DUAL_WINGBEAT",
+                "MOVE_FLARE_BLITZ",
+                "MOVE_U_TURN"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_LONELY",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": "male"
+        },
+        {
+            "species": "SPECIES_BANETTE",
+            "form": 0,
+            "level": 57,
+            "item": "ITEM_EXPERT_BELT",
+            "moves": [
+                "MOVE_POLTERGEIST",
+                "MOVE_WILL_O_WISP",
+                "MOVE_KNOCK_OFF",
+                "MOVE_SHADOW_SNEAK"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_BRAVE",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": "male"
+        },
+        {
             "species": "SPECIES_MISMAGIUS",
             "form": 0,
-            "level": 55,
-            "item": null,
+            "level": 58,
+            "item": "ITEM_SPELL_TAG",
             "moves": [
-                "MOVE_SHADOW_BALL",
-                "MOVE_THUNDERBOLT",
-                "MOVE_ENERGY_BALL",
-                "MOVE_WILL_O_WISP"
+                "MOVE_HEX",
+                "MOVE_WILL_O_WISP",
+                "MOVE_DAZZLING_GLEAM",
+                "MOVE_MYSTICAL_FIRE"
             ],
-            "iv_scale": 203,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_SERIOUS",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": "male"
         }
     ],
     "messages": [

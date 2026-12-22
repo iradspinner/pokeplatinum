@@ -608,9 +608,9 @@ static u8 UpdatePokemonFriendship(Pokemon *mon, s32 current, s32 change, u16 loc
     return TRUE;
 }
 
-void Party_HealAllMembers(Party *party)
+static void Party_HealMembers(Party *party, BOOL reviveFainted)
 {
-    int j; // forward declaration required to match
+    int j;
 
     int monCount = Party_GetCurrentCount(party);
 
@@ -618,6 +618,11 @@ void Party_HealAllMembers(Party *party)
         Pokemon *mon = Party_GetPokemonBySlotIndex(party, i);
 
         if (Pokemon_GetValue(mon, MON_DATA_SPECIES_EXISTS, NULL) == FALSE) {
+            continue;
+        }
+
+        // Oxide: a fainted Pokemon stays down when only the living are healed.
+        if (reviveFainted == FALSE && Pokemon_GetValue(mon, MON_DATA_HP, NULL) == 0) {
             continue;
         }
 
@@ -633,4 +638,14 @@ void Party_HealAllMembers(Party *party)
             }
         }
     }
+}
+
+void Party_HealAllMembers(Party *party)
+{
+    Party_HealMembers(party, TRUE);
+}
+
+void Party_HealLivingMembers(Party *party)
+{
+    Party_HealMembers(party, FALSE);
 }

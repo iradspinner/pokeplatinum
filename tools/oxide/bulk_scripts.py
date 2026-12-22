@@ -112,6 +112,13 @@ DIVERGED["scripts_sandgem_town_counterpart_house_1f"] = (
     "the swarm announcement removed; swarms are off in the engine "
     "(src/overlay006/wild_encounters.c)")
 
+# Mars and Jupiter fight back to back in Stark Mountain's first room (Ian,
+# 2026-12-22). Between them the script heals the Pokemon still standing with
+# HealLivingParty and Jupiter has two new lines; the base ROM does neither.
+DIVERGED["scripts_stark_mountain_room_1"] = (
+    "the party is healed between Mars and Jupiter, and fainted Pokemon stay down "
+    "(Ian, 2026-12-22, docs/oxide/galactic-build.md)")
+
 # The level caps (Phase 4 element 8): each split's closing fight raises the
 # cap with RaiseLevelCap once it is won, the eight gym leaders just before
 # their badge. Regenerating any of these would leave the cap stuck.
