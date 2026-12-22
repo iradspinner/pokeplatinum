@@ -27,6 +27,11 @@ all this on `main-scripts`, merged: the ferry tests
 lines are in (3a3472432); Stark Mountain's last room hides Heatran on every
 load (ba09950fa). The tracker archive's Battle Zone entry has each sub-item.
 
+Since 2026-12-22 part of the zone is mandatory: Ian ruled that Mars and
+Jupiter at Stark Mountain come before the Mt. Coronet climb and must be beaten
+to start it. The way there (Routes 225 to 227 and Buck) is on the route, and
+the rest of the zone stays optional (`story-route.md`, Galactic's split).
+
 ## Ian's rulings (2026-09-25)
 
 1. **A new split, Galactic, straight after Lake Acuity.** It holds the whole
