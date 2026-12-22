@@ -375,7 +375,10 @@ BOOL WildEncounters_TryFishingEncounter(FieldSystem *fieldSystem, enum Encounter
     Party *party = SaveData_GetParty(fieldSystem->saveData);
     Pokemon *firstPartyMon = Party_GetPokemonBySlotIndex(party, 0);
     WildEncounters_FieldParams encounterFieldParams;
-    InitEncounterFieldParams(fieldSystem, firstPartyMon, NULL, &encounterFieldParams);
+    // Platinum Oxide: the map's own table, where vanilla passed NULL and left a
+    // fished Shellos or Gastrodon's sea to whatever was on the stack.
+    WildEncounters *encounterData = MapHeaderData_GetWildEncounters(fieldSystem);
+    InitEncounterFieldParams(fieldSystem, firstPartyMon, encounterData, &encounterFieldParams);
     encounterRate = ModifyEncounterRateWithFieldParams(TRUE, encounterRate, &encounterFieldParams, FieldOverworldState_GetWeather(SaveData_GetFieldOverworldState(fieldSystem->saveData)), firstPartyMon);
 
     if (LCRNG_RandMod(100) >= encounterRate) {
@@ -403,7 +406,6 @@ BOOL WildEncounters_TryFishingEncounter(FieldSystem *fieldSystem, enum Encounter
         }
     } else {
         WaterEncounter *fishingEncounters;
-        WildEncounters *encounterData = MapHeaderData_GetWildEncounters(fieldSystem);
 
         switch (fishingRodType) {
         case FISHING_TYPE_OLD_ROD:
@@ -1537,6 +1539,12 @@ static void InitEncounterFieldParams(FieldSystem *fieldSystem, Pokemon *firstPar
         } else {
             encounterFieldParams->unownTableID = 0;
         }
+    } else {
+        // Platinum Oxide: a honey tree's or a script's Pokemon has no table, so
+        // it takes the first form of each. Vanilla left these unset.
+        encounterFieldParams->encounterRatesForms[0] = 0;
+        encounterFieldParams->encounterRatesForms[1] = 0;
+        encounterFieldParams->unownTableID = 0;
     }
 
     encounterFieldParams->trainerID = TrainerInfo_ID(SaveData_GetTrainerInfo(fieldSystem->saveData));
