@@ -62,21 +62,6 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_POTION",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_OREBURGH_MINE_B2F_POTION",
-            "script": 7017,
-            "initial_dir": 0,
-            "data": [  ],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 26,
-            "z": 24,
-            "y": 0
-        },
-        {
             "id": "LOCALID_WORKER_COLIN",
             "graphics_id": "OBJ_EVENT_GFX_WORKER",
             "movement_type": "MOVEMENT_TYPE_LOOK_NORTH",

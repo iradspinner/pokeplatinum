@@ -17,14 +17,6 @@
             "player_facing_dir": "BG_EVENT_DIR_NORTH"
         },
         {
-            "script": 8087,
-            "type": 2,
-            "x": 291,
-            "z": 772,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
             "script": 8257,
             "type": 2,
             "x": 294,
@@ -378,21 +370,6 @@
             "x": 311,
             "z": 792,
             "y": 1
-        },
-        {
-            "id": "LOCALID_ITEM_DIRE_HIT",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_OREBURGH_CITY_DIRE_HIT",
-            "script": 7056,
-            "initial_dir": 0,
-            "data": [  ],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 295,
-            "z": 774,
-            "y": 0
         },
         {
             "id": "LOCALID_ITEM_YELLOW_SHARD",

@@ -1,30 +1,5 @@
 {
-    "bg_events": [
-        {
-            "script": 8181,
-            "type": 2,
-            "x": 614,
-            "z": 582,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8182,
-            "type": 2,
-            "x": 659,
-            "z": 583,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8183,
-            "type": 2,
-            "x": 643,
-            "z": 591,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        }
-    ],
+    "bg_events": [],
     "object_events": [
         {
             "id": "LOCALID_BLACK_BELT_DEREK",
@@ -312,27 +287,12 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_HYPER_POTION",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_ROUTE_215_HYPER_POTION",
-            "script": 7025,
-            "initial_dir": 0,
-            "data": [  ],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 626,
-            "z": 599,
-            "y": 0
-        },
-        {
-            "id": "LOCALID_ITEM_FULL_HEAL",
+            "id": "LOCALID_ITEM_DAMP_ROCK",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_ROUTE_215_FULL_HEAL",
-            "script": 7027,
+            "script": 7285,
             "initial_dir": 0,
             "data": [  ],
             "movement_range_x": 0,
@@ -447,12 +407,12 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_HP_UP",
+            "id": "LOCALID_ITEM_BOTTLE_CAP",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_ROUTE_215_HP_UP",
-            "script": 7045,
+            "script": 7478,
             "initial_dir": 0,
             "data": [  ],
             "movement_range_x": 0,

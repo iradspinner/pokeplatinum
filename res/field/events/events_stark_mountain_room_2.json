@@ -1,22 +1,6 @@
 {
     "bg_events": [
         {
-            "script": 8140,
-            "type": 2,
-            "x": 85,
-            "z": 49,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8141,
-            "type": 2,
-            "x": 73,
-            "z": 15,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
             "script": 8139,
             "type": 2,
             "x": 5,
@@ -25,26 +9,10 @@
             "player_facing_dir": "BG_EVENT_DIR_ALL"
         },
         {
-            "script": 8175,
-            "type": 2,
-            "x": 51,
-            "z": 77,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
             "script": 8176,
             "type": 2,
             "x": 53,
             "z": 39,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8177,
-            "type": 2,
-            "x": 18,
-            "z": 73,
             "y": 0,
             "player_facing_dir": "BG_EVENT_DIR_ALL"
         }
@@ -156,12 +124,12 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_CALCIUM",
+            "id": "LOCALID_ITEM_PETAYA_BERRY",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_CALCIUM",
-            "script": 7049,
+            "script": 7204,
             "initial_dir": 0,
             "data": [  ],
             "movement_range_x": 0,
@@ -171,27 +139,28 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_MAX_REVIVE",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
+            "id": "LOCALID_OBJECT_31",
+            "graphics_id": "OBJ_EVENT_GFX_DUMMY_075",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_MAX_REVIVE",
-            "script": 7029,
-            "initial_dir": 0,
+            "hidden_flag": "FLAG_HIDE_TELEPORT_ABRA",
+            "script": 7,
+            "initial_dir": 1,
             "data": [  ],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 54,
-            "z": 3,
-            "y": 0
+            "x": 45,
+            "z": 2,
+            "y": 0,
+            "clone_id": 31
         },
         {
-            "id": "LOCALID_ITEM_RARE_CANDY",
+            "id": "LOCALID_ITEM_HEAT_ROCK",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_RARE_CANDY",
-            "script": 7050,
+            "script": 7284,
             "initial_dir": 0,
             "data": [  ],
             "movement_range_x": 0,
@@ -231,12 +200,12 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_NUGGET",
+            "id": "LOCALID_ITEM_BOTTLE_CAP",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_NUGGET",
-            "script": 7092,
+            "script": 7478,
             "initial_dir": 0,
             "data": [  ],
             "movement_range_x": 0,
@@ -246,19 +215,20 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_ULTRA_BALL",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_ULTRA_BALL",
-            "script": 7002,
+            "id": "LOCALID_DRAGON_TAMER_KENNY",
+            "graphics_id": "OBJ_EVENT_GFX_ACE_TRAINER_M",
+            "movement_type": "MOVEMENT_TYPE_LOOK_NORTH",
+            "trainer_type": "TRAINER_TYPE_NORMAL",
+            "hidden_flag": "0",
+            "script": "TRAINER_DRAGON_TAMER_KENNY",
             "initial_dir": 0,
-            "data": [  ],
+            "data": [ 2 ],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 38,
-            "z": 44,
-            "y": 0
+            "x": 67,
+            "z": 12,
+            "y": 0,
+            "clone_id": 30
         },
         {
             "id": "LOCALID_BUCK",
@@ -498,36 +468,6 @@
             "movement_range_z": 0,
             "x": 62,
             "z": 10,
-            "y": 0
-        },
-        {
-            "id": "LOCALID_DRAGON_TAMER_KENNY",
-            "graphics_id": "OBJ_EVENT_GFX_ACE_TRAINER_M",
-            "movement_type": "MOVEMENT_TYPE_LOOK_NORTH",
-            "trainer_type": "TRAINER_TYPE_NORMAL",
-            "hidden_flag": "0",
-            "script": "TRAINER_DRAGON_TAMER_KENNY",
-            "initial_dir": 0,
-            "data": [ 2 ],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 67,
-            "z": 12,
-            "y": 0
-        },
-        {
-            "id": "LOCALID_OBJECT_31",
-            "graphics_id": "OBJ_EVENT_GFX_DUMMY_075",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_HIDE_TELEPORT_ABRA",
-            "script": 7,
-            "initial_dir": 1,
-            "data": [  ],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 45,
-            "z": 2,
             "y": 0
         }
     ],
