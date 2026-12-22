@@ -610,31 +610,31 @@ table.facts td { padding: 1px 0; }
 .dexnum { font: 600 18.5px/1 var(--pixel); color: var(--faint); }
 .species-name { font: 650 24.5px/1.2 var(--sans); margin: 4px 0 8px; }
 
-/* Damage taken: the eighteen types, six by three. Weaknesses take the warm end
-   of the stat bands and resistances the cool end, so this grid and the stat
-   bars agree on what warm and cool mean. An immunity is drawn as absence. */
-.mxgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
-.mxcell { display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: 4px 0; border: 1px solid transparent; border-radius: 3px; }
-.mxcell .m { font: 600 14px/1 var(--mono); }
-.mxcell.x4 { background: color-mix(in srgb, var(--stat-0) 45%, var(--panel)); }
-.mxcell.x2 { background: color-mix(in srgb, var(--stat-0) 24%, var(--panel)); }
-.mxcell.x1 .m { color: var(--faint); font-weight: 400; }
-.mxcell.x05 { background: color-mix(in srgb, var(--stat-4) 24%, var(--panel)); }
-.mxcell.x025 { background: color-mix(in srgb, var(--stat-4) 45%, var(--panel)); }
-.mxcell.x0 { border: 1px dashed var(--rule); }
+/* Damage taken: only the types that do more or less than usual, a row for
+   each multiplier. Weaknesses take the warm end of the stat bands and
+   resistances the cool end, so these rows and the stat bars agree on what
+   warm and cool mean. An immunity is drawn as absence. */
+.dmg { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: center; }
+.dmg .m { font: 600 16px/1 var(--mono); text-align: center; border-radius: 6px; padding: 7px 8px;
+  border: 1px solid transparent; min-width: 34px; }
+.dmg .x4 { background: color-mix(in srgb, var(--stat-0) 45%, var(--panel)); }
+.dmg .x2 { background: color-mix(in srgb, var(--stat-0) 24%, var(--panel)); }
+.dmg .x05 { background: color-mix(in srgb, var(--stat-4) 24%, var(--panel)); }
+.dmg .x025 { background: color-mix(in srgb, var(--stat-4) 45%, var(--panel)); }
+.dmg .x0 { border: 1px dashed var(--rule); }
+.dmg .ts { display: flex; flex-wrap: wrap; gap: 4px; }
 
 .dexsec { margin-top: 18px; }
 .dexsec > h4 { margin: 0 0 8px; font-size: 15px; font-weight: 600;
   color: var(--dim); letter-spacing: .03em; }
-/* The Dex tab as Ian approved it (2026-09-29, the redesign's Main board): a
-   narrow list, the species in cards down the centre, and its moves in a
-   rail of their own on the right. */
-#dexmain { grid-template-columns: 300px minmax(560px, 1fr) 400px; }
+/* The Dex tab (Ian, 2026-12-22: the space goes to what matters, and every
+   move is in view without a click): a narrow list, then the species with its
+   abilities first, then all four move lists side by side. */
+#dexmain { grid-template-columns: 300px minmax(420px, 3fr) minmax(0, 7fr); }
+@media (max-width: 1700px) { #dexmain { grid-template-columns: 264px minmax(380px, 4fr) minmax(0, 6fr); } }
 #dexfilter { width: 100%; box-sizing: border-box; }
-.prevo-head { margin: 14px 0 2px; }
-#dexmid { display: flex; flex-direction: column; gap: 16px; padding: 20px 24px 40px;
-  font-size: 16px; }
+#dexmid { display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 40px;
+  font-size: 16px; container-type: inline-size; }
 /* The column scrolls, so a card keeps its height rather than shrinking to
    fit the window and clipping what it holds. */
 #dexmid > *, #dexright > * { flex-shrink: 0; }
@@ -644,56 +644,79 @@ table.facts td { padding: 1px 0; }
 #dexmid .card, #movemid .card { background: var(--panel); border: 1px solid var(--rule);
   border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column;
   gap: 10px; min-width: 0; overflow: visible; }
+#dexmid .card { padding: 12px 16px; }
 #dexmid .card h2, #dexright h2, #movemid .card h2 { margin: 0; font-size: 17px; }
-#dexmid .cardrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 #dexmid .cardhead, #movemid .cardhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 #dexmid .cardhead .total { color: var(--dim); font-family: var(--mono); }
 #dexmid .cardhead .total .num { color: var(--ink); font-weight: 600; }
 #dexmid .vdelta { font-family: var(--sans); font-size: 13px; margin-left: 6px; }
 #dexmid table.stats { max-width: none; }
-#dexmid table.facts { margin-top: 2px; }
-#dexmid .card.dexhero { flex-direction: row; align-items: flex-start; gap: 20px; }
+#dexmid .card.dexhero { flex-direction: row; align-items: center; gap: 16px; }
 .dexhero .who { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .dexhero .species-name { margin: 0; font-size: 32px; line-height: 1.1; }
 .dexhero .tl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.dexhero .entry { margin: 0; max-width: 60ch; line-height: 1.5; color: var(--dim); }
 .dexhero .tocalc { color: var(--place-ink); }
-.dmgwords { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 15px; }
-.dmgwords .weak { color: var(--stat-0); }
-.dmgwords .resist { color: var(--stat-4); }
-#dexmid .mxgrid { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; }
-#dexmid .mxcell { border-radius: 8px; padding: 6px 2px; }
-/* The line across the page: each stage a column, an arrow between stages
-   carrying how the next is reached when a stage has one way in, and a
-   branch's siblings stacked in their column, each saying how it is reached. */
-.lineflow { display: flex; align-items: stretch; gap: 10px; }
-.lineflow .stagecol { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.lineflow .evoarrow { width: 60px; flex: none; display: flex; flex-direction: column;
-  justify-content: center; align-items: center; color: var(--dim); font-size: 13px;
-  text-align: center; }
-.lineflow .evoarrow b { font-size: 20px; font-weight: 400; }
+.dexhero .stage { width: 128px; height: 128px; }
+.dexhero .stage::before { left: 14px; bottom: 6px; width: 100px; height: 20px; }
+.dexhero .stage .spr { left: -16px; top: -20px; }
+/* An ability is what a species is chosen for: its name is the largest text
+   after the species' own, with what it does beside it. */
+.abil { display: grid; grid-template-columns: minmax(150px, 2fr) 5fr; gap: 2px 16px; align-items: baseline; }
+.abil + .abil { border-top: 1px solid var(--rule); padding-top: 9px; }
+.abil .an { font-size: 21px; font-weight: 700; line-height: 1.2; }
+.abil .an .chip { vertical-align: 3px; margin: 0 0 0 4px; }
+.abil .an.warn { color: var(--warn); }
+.dexmore { color: var(--dim); font-size: 14.5px; padding: 0 4px; }
+.dexmore summary { cursor: pointer; }
+.dexmore p { margin: 6px 0; max-width: 60ch; }
+/* Where each member of the line is met. */
+.metcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px;
+  align-items: start; margin-top: 8px; }
+.nomet { margin: 8px 0 0; color: var(--dim); }
+.nomet a { white-space: nowrap; }
 .linecard { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px;
   background: var(--sunken); }
 .linecard.here { border-color: var(--place-ink); }
+@container (max-width: 560px) { .abil { grid-template-columns: 1fr; } }
 .linecard .head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px;
   font-size: 16px; font-weight: 700; }
-.linecard .way { font-size: 13px; color: var(--dim); margin-bottom: 4px; }
 .linecard .met { font-size: 14px; padding: 2px 4px; border-radius: 3px; line-height: 1.35; }
-.linecard .none { font-size: 14px; color: var(--dim); }
-/* The moves rail: four tabs over one table (the redesign, 2026-09-29). */
-#dexright { display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 40px; }
-.segtabs { display: flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
-.segtabs button { flex: 1; border: 0; padding: 8px 4px; font-size: 14px; background: transparent;
-  color: var(--dim); cursor: pointer; }
-.segtabs button + button { border-left: 1px solid var(--rule); }
-.segtabs button.on { background: var(--place-bg); color: var(--place-ink); font-weight: 700; }
-.segtabs button:disabled { color: var(--faint); cursor: default; }
-.segtabs .n { font-family: var(--mono); }
+/* Every way it learns a move, side by side. The two wrappers matter only when
+   there is room for two columns: then each holds a long list and a short one. */
+#dexright { background: none; padding: 16px 16px 40px; container-type: inline-size; }
+.dexlists { display: grid; grid-template-columns: 11fr 12fr 10fr 10fr; gap: 10px; align-items: start; }
+.dexlists .pair { display: contents; }
+.dexlists .card, #dexright > .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px;
+  padding: 10px 10px 12px; min-width: 0; overflow: visible; }
+.dexlists .card h2 .num { color: var(--dim); font-weight: 400; margin-left: 4px; }
+.dexlists h3 { margin: 12px 0 4px; font-size: 14.5px; color: var(--dim); }
+.dexlists [data-list=level] { order: 1; }
+.dexlists [data-list=machine] { order: 2; }
+.dexlists [data-list=tutor] { order: 3; }
+.dexlists [data-list=egg] { order: 4; }
+@container (max-width: 1180px) {
+  .dexlists { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dexlists .pair { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+}
+#dexright > .card { padding: 10px 14px 12px; }
+/* The places run across a member's card, so a common species stays short. */
+.linecard .mets { columns: 185px; column-gap: 16px; }
+.linecard .mets .met { break-inside: avoid; }
+/* One move's details, over the page's corner so the lists stay in view. */
+#dexmove { position: fixed; right: 20px; bottom: 20px; width: 400px; max-height: 70vh; overflow-y: auto;
+  z-index: 20; background: var(--panel); border: 1px solid var(--place-ink); border-radius: 12px;
+  padding: 14px 16px; box-shadow: 0 6px 20px var(--shadow); }
+#dexmove .close { float: right; }
 .movetab { width: 100%; }
 .movetab tbody tr:nth-child(odd) td { background: var(--sunken); }
-.movetab td { padding: 5px 6px; }
-.movetab th { padding: 0 6px 4px; }
-#dexright .dexsec:first-child { margin-top: 0; }
+.movetab td { padding: 2px 5px; white-space: nowrap; }
+.movetab th { padding: 0 5px 4px; white-space: nowrap; }
+.movetab td.mv { width: 100%; max-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.movetab .own a { font-weight: 700; }
+.movetab .kind { color: var(--dim); font-size: 13.5px; }
+.movetab .at { font-size: 13.5px; }
+.dexhero .evoline { font-size: 14.5px; }
+.dexhero .evoline .how { color: var(--dim); font-size: 13px; }
 .evoline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .evoline .arrow { color: var(--faint); font-size: 16.5px; }
 /* One group per stage: a branch such as Eevee's is siblings in one group,
@@ -1602,6 +1625,8 @@ function evoText(e) {
   return tidy(e.method);
 }
 
+let DEXMORE = false;          // whether the species page's small print is open
+
 function drawDexDetail() {
   const d = DEXDETAIL;
   if (!d) return;
@@ -1613,38 +1638,26 @@ function drawDexDetail() {
   // number for the 493 natives and this project's own for the rest. The list
   // is in that order already, so no field is added to the API for it.
   const number = POKEDEX.findIndex(r => r.species === d.species) + 1;
-  const canonNote = d.canon && d.canon.bst
-    ? `<span class="delta${d.canon.bst < 0 ? " down" : ""}">${signed(d.canon.bst)}</span>
-       from ${esc(d.canon_name)} as it really is`
-    : `Matches ${esc(d.canon_name || "")} as it really is`;
-  // Every type, in the games' order, with what it does to this species. The
-  // server sends only the multipliers that are not 1, so the rest are 1.
-  const cellClass = { 4: "x4", 2: "x2", 1: "x1", 0.5: "x05", 0.25: "x025", 0: "x0" };
-  const multLabel = v => v === 0.5 ? "½" : v === 0.25 ? "¼" : String(v);
-  const mx = `<div class="mxgrid">${TYPES.map(t => {
-    const v = (d.matchups || {})[t] ?? 1;
-    return `<div class="mxcell ${cellClass[v] || "x1"}" title="${esc(tidy(t))} does ×${v}">
-      ${typeChip(t, "mini")}<span class="m">×${multLabel(v)}</span></div>`;
-  }).join("")}</div>`;
+  // What each type does to it, the strongest first, leaving out the types that
+  // do the usual damage. The server sends only the multipliers that are not 1.
+  const dmg = [[4, "x4", "×4"], [2, "x2", "×2"], [0.5, "x05", "×½"], [0.25, "x025", "×¼"], [0, "x0", "×0"]]
+    .map(([v, cls, label]) => [TYPES.filter(t => (d.matchups || {})[t] === v), cls, label])
+    .filter(([types]) => types.length)
+    .map(([types, cls, label]) => `<span class="m ${cls}">${label}</span><span class="ts">${
+      types.map(t => typeChip(t)).join("")}</span>`).join("");
+  const ability = (a, hidden) => { const wx = !hidden && (d.weather || []).includes(a);
+    return `<div class="abil"><span class="an${wx ? " warn" : ""}">${esc(titled(a))}${
+      hidden ? ` <span class="chip place mini">hidden</span>` : ""}</span>
+      <span>${esc((d.ability_text || {})[a] || "")}</span></div>`; };
   // Where one member of the line is met, under that member (Ian, 2026-09-27):
-  // each place opens its table. A member met nowhere says so in Ian's words
-  // (the redesign, 2026-09-29).
-  const metList = caps => (caps || []).length ? caps.map(c => `<div class="met go"
+  // each place opens its table.
+  const metList = caps => caps.map(c => `<div class="met go"
       data-area="${esc(c.area)}" data-kind="${esc(c.kind)}" title="Open this table">
       <b>${esc(c.location || c.area)}</b> ${splitTag(c.split)}<span class="arrow">&rsaquo;</span><br>
       <span class="sub">${esc(KINDS[c.kind] || c.kind)} &middot; ${c.share
         ? `<span class="share">${pct(c.share)}</span>` : "one of five slots"} &middot;
         level ${c.level_min}${c.level_max !== c.level_min ? "&ndash;" + c.level_max : ""}</span>
-    </div>`).join("") : `<div class="none">No Wild Encounters</div>`;
-
-  // Damage taken in words above the grid: the weaknesses, the resistances and
-  // the immunities, the strongest first.
-  const byMult = v => TYPES.filter(t => ((d.matchups || {})[t] ?? 1) === v).map(tidy);
-  const bucket = (v, sign) => byMult(v).length ? `${byMult(v).join(", ")} ${sign}` : "";
-  const said = (...parts) => parts.filter(Boolean).join(" &middot; ");
-  const weak = said(bucket(4, "×4"), bucket(2, "×2"));
-  const resist = said(bucket(0.25, "×¼"), bucket(0.5, "×½"));
-  const immune = byMult(0).join(", ");
+    </div>`).join("");
 
   // The line across the page, stage by stage, with how each member is reached
   // from the one before it: over the arrow when a stage has one way in, on
@@ -1662,137 +1675,133 @@ function drawDexDetail() {
     return [lv, EVO_WORDS[m] || (lv ? "" : tidy(m))].filter(Boolean).join(", ");
   };
   const stages = stagesOf(line);
-  const lineHtml = stages.map((group, i) => {
-    const ways = group.map(m => how(into(m.species)));
-    const one = new Set(ways).size === 1 ? ways[0] : "";
-    return `${i ? `<div class="evoarrow"><span>${esc(one)}</span><b>&rarr;</b></div>` : ""}
-      <div class="stagecol">${group.map((m, j) => `
-        <div class="linecard${m.species === d.species ? " here" : ""}">
-          <div class="head"><span class="ico"><img src="${sprite(m.folder, "icon")}" alt=""></span>
-            <a href="#" data-sp="${m.species}" class="${m.species === d.species ? "here" : ""}">${esc(m.label)}</a></div>
-          ${i && !one && ways[j] ? `<div class="way">${esc(ways[j])}</div>` : ""}
-          ${metList(m.captures)}
-        </div>`).join("")}</div>`;
-  }).join("");
+  // Where each is met: a card for each member with a place, the page's own
+  // species first, and one line for the rest.
+  const met = line.filter(m => (m.captures || []).length)
+    .sort((a, b) => (b.species === d.species) - (a.species === d.species));
+  const unmet = line.filter(m => !(m.captures || []).length);
+  const link = m => { const w = how(into(m.species));
+    return `<a href="#" data-sp="${m.species}">${esc(m.label)}</a>${w ? ` (${esc(w)})` : ""}`; };
+  const metHtml = `${met.length ? `<div class="metcards">${met.map(m => `
+      <div class="linecard${m.species === d.species ? " here" : ""}">
+        <div class="head"><span class="ico"><img src="${sprite(m.folder, "icon")}" alt=""></span>
+          <a href="#" data-sp="${m.species}">${esc(m.label)}</a></div>
+        <div class="mets">${metList(m.captures)}</div></div>`).join("")}</div>` : ""}
+    ${unmet.length ? `<p class="nomet"><b>No Wild Encounters:</b> ${unmet.map(link).join(", ")}</p>` : ""}`;
+
+  const lineCard = `<section class="card">
+      <h2>Where the line is met</h2>
+      ${metHtml}
+      ${(d.formes || []).length ? `<div class="sub">
+        Formes: ${d.formes.map(e => `<a href="#" data-sp="${e.into}">${esc(e.label || "")}</a>
+          <span class="sub">(${esc(evoText(e))}, day or night)</span>`).join("; ")}</div>` : ""}
+    </section>`;
+  // The same line in the header, icons and levels only.
+  const chain = stages.length < 2 ? "" : `<div class="evoline">${stages.map((group, i) => {
+    const ways = [...new Set(group.map(m => how(into(m.species))))];
+    return `${i ? `<span class="how">${esc(ways.length === 1 ? ways[0] : "")} &rarr;</span>` : ""}
+      <span class="evostage">${group.map(m => `<a href="#" data-sp="${m.species}"
+        class="member${m.species === d.species ? " here" : ""}" title="${esc([m.label, how(into(m.species))].filter(Boolean).join(", "))}">
+        <span class="ico"><img src="${sprite(m.folder, "icon")}" alt=""></span>${group.length > 2 ? "" : esc(m.label)}</a>`).join("")}</span>`;
+  }).join("")}</div>`;
 
   $("#dexmid").innerHTML = `
     <section class="card dexhero">
-      <div class="stage">${front ? `<span class="spr"><img src="${sprite(d.folder, front)}" alt=""></span>` : ""}</div>
+      <div class="stage">${front ? `<span class="spr"><img src="${sprite(d.folder, front)}" alt="" fetchpriority="high"></span>` : ""}</div>
       <div class="who">
         ${number ? `<span class="dexnum">#${String(number).padStart(3, "0")}</span>` : ""}
         <h1 class="species-name">${esc(d.name)}
           ${d.delta && d.delta.new ? `<span class="chip place mini">new</span>` : ""}</h1>
         <div class="tl">${d.types.map(t => typeChip(t)).join("")}
-             <span class="sub">${esc(d.category || "")}</span>
              ${d.canon_name ? `<a href="#" class="tocalc" id="tocalc"
                title="Open the calculator with this species as the attacker">Open in Calc</a>` : ""}</div>
-        <p class="entry">${esc(d.entry || "")}</p>
-        <div class="sub">${canonNote}${d.canon && d.canon.types ? `; typed
-          ${d.canon.types.now.join(" / ")} here, ${d.canon.types.was.join(" / ")} really` : ""}</div>
+        ${chain}
       </div>
     </section>
 
-    <div class="cardrow">
-      <section class="card">
-        <div class="cardhead"><h2>Base stats</h2>
-          <span class="total">total <span class="num">${d.bst}</span>${bstDelta
-            ? ` <span class="chip plain vdelta">${signed(bstDelta)} from vanilla</span>` : ""}</span></div>
-        <table class="stats">${statRows(d)}</table>
-      </section>
-      <section class="card">
-        <h2>Abilities and the rest</h2>
-        <div>
-          ${d.abilities.map(a => `<span class="chip plain${(d.weather || []).includes(a) ? " warn" : ""}">${esc(tidy(a))}</span>`).join("")}
-          ${d.hidden_ability ? `<span class="chip place">${esc(tidy(d.hidden_ability))} &middot; hidden</span>` : ""}
-        </div>
-        ${d.delta && d.delta.abilities
-          ? `<div class="sub">Vanilla had
-             ${d.delta.abilities.was.map(tidy).join(", ") || "none"}</div>` : ""}
-        ${(d.weather || []).length ? `<div class="stubnote">${esc(d.weather.map(tidy).join(" and "))}
-          sets or cancels weather, which the player never does in Oxide. It stays in the
-          pool, and the main track's ability pass moves it out of the regular slot.</div>` : ""}
-        ${facts(d)}
-      </section>
-    </div>
+    <section class="card">
+      <h2>Abilities</h2>
+      ${d.abilities.map(a => ability(a, false)).join("")}${d.hidden_ability ? ability(d.hidden_ability, true) : ""}
+      ${d.delta && d.delta.abilities
+        ? `<div class="sub">Vanilla had ${d.delta.abilities.was.map(titled).join(", ") || "none"}</div>` : ""}
+      ${(d.weather || []).length ? `<div class="stubnote">${esc(d.weather.map(titled).join(" and "))}
+        sets or cancels weather, which the player never does in Oxide. It stays in the
+        pool, and the main track's ability pass moves it out of the regular slot.</div>` : ""}
+    </section>
+
+    <section class="card">
+      <div class="cardhead"><h2>Base stats</h2>
+        <span class="total">total <span class="num">${d.bst}</span>${bstDelta
+          ? ` <span class="chip plain vdelta">${signed(bstDelta)} from vanilla</span>`
+          : d.canon && d.canon.bst ? ` <span class="chip plain vdelta">${signed(d.canon.bst)} from the real one</span>` : ""}</span></div>
+      <table class="stats">${statRows(d)}</table>
+    </section>
 
     <section class="card">
       <h2>Damage taken</h2>
-      <div class="dmgwords">
-        ${weak ? `<span><b class="weak">Weak</b> <span class="sub">${weak}</span></span>` : ""}
-        ${resist ? `<span><b class="resist">Resists</b> <span class="sub">${resist}</span></span>` : ""}
-        ${immune ? `<span><b>Immune</b> <span class="sub">${esc(immune)}</span></span>` : ""}
-      </div>
-      ${mx}
+      ${dmg ? `<div class="dmg">${dmg}</div>` : `<p class="sub">The usual from every type.</p>`}
     </section>
 
-    <section class="card">
-      <h2>The line, and where each is met</h2>
-      <div class="lineflow">${lineHtml}</div>
-      ${(d.formes || []).length ? `<div class="sub">
-        Formes: ${d.formes.map(e => `<a href="#" data-sp="${e.into}">${esc(e.label || "")}</a>
-          <span class="sub">(${esc(evoText(e))}, day or night)</span>`).join("; ")}</div>` : ""}
-    </section>`;
-  $("#dexmid").querySelectorAll("a[data-sp]").forEach(a =>
+    <details class="dexmore"${DEXMORE ? " open" : ""}><summary>Weight, gender, held item and Pokedex entry</summary>
+      ${facts(d)}
+      <p>${esc(d.category || "")}. ${esc(d.entry || "")}</p>
+      ${d.canon && d.canon.types ? `<p>Typed ${d.canon.types.now.join(" / ")} here,
+        ${d.canon.types.was.join(" / ")} really.</p>` : ""}
+    </details>`;
+  $("#dexmid .dexmore").ontoggle = ev => { DEXMORE = ev.target.open; };
+  drawDexMoves(d, lineCard);
+  document.querySelectorAll("#dexmid a[data-sp], #dexright a[data-sp]").forEach(a =>
     a.onclick = ev => { ev.preventDefault(); selectSpecies(a.dataset.sp); });
   const toCalc = $("#tocalc");
   if (toCalc) toCalc.onclick = ev => { ev.preventDefault(); openCalc(d.canon_name); };
   // Where it is met is the one thing this dex knows that a general one cannot,
   // so each place opens its table rather than just naming it.
-  $("#dexmid").querySelectorAll(".met.go").forEach(el =>
+  $("#dexright").querySelectorAll(".met.go").forEach(el =>
     el.onclick = () => openTable(el.dataset.area, el.dataset.kind));
-
-  drawDexMoves(d);
 }
 
-// What a species can learn, in the page's right column and nowhere else (Ian,
-// 2026-09-27): its four lists, or one move's details with a way back to them.
-// The four ways in one table each, behind tabs (the redesign, 2026-09-29):
-// level-up first, and the tab chosen stays chosen from species to species.
-let DEXMOVETAB = "level";
-const DEX_MOVE_TABS = [
+// Everything a species can learn, all in view at once (Ian, 2026-12-22): a
+// list for each way it learns, and a clicked move's details in the corner.
+const DEX_MOVE_LISTS = [
   ["level", "Level-up", d => d.learnset, m => lvText(m.level), "Lv"],
-  ["machine", "Machines", d => d.machine_moves, m => esc(m.machine || ""), "TM"],
-  ["tutor", "Tutor", d => d.tutor_moves, () => "", ""],
-  // An evolved species shows its earlier stages' egg moves too, each credited
-  // to the stage it comes from (Ian, 2026-10-15); the column shows only then.
-  ["egg", "Egg", d => d.egg_moves, m => esc(m.stage || ""), list => list.some(m => m.stage) ? "From" : ""],
+  ["machine", "TMs and HMs", d => d.machine_moves, m => esc(m.machine || ""), "TM"],
+  ["tutor", "Tutor", d => d.tutor_moves, null, ""],
+  // An evolved species shows its earlier stages' egg moves too, each under the
+  // stage it comes from (Ian, 2026-10-15).
+  ["egg", "Egg", d => d.egg_moves, null, ""],
 ];
+const MOVE_KIND = { PHYSICAL: "Phys", SPECIAL: "Spec", STATUS: "Status" };
 
-function drawDexMoves(d) {
-  const tab = DEX_MOVE_TABS.find(t => t[0] === DEXMOVETAB) || DEX_MOVE_TABS[0];
-  const list = tab[2](d) || [];
+function drawDexMoves(d, lineCard) {
   const dot = v => v ? v : `<span class="sub">&middot;</span>`;
-  $("#dexright").innerHTML = `
-    <h2>Moves</h2>
-    <div class="segtabs">${DEX_MOVE_TABS.map(([k, label, get]) => {
-      const n = (get(d) || []).length;
-      return `<button data-tab="${k}" class="${k === tab[0] ? "on" : ""}"${n ? "" : " disabled"}>${label}${
-        n ? ` <span class="n">${n}</span>` : ""}</button>`;
-    }).join("")}</div>
-    ${list.length ? `<table class="learn movetab">
-      <thead><tr><th>${typeof tab[4] === "function" ? tab[4](list) : tab[4]}</th><th>Move</th><th>Type</th>
-        <th class="num">Pow</th><th class="num">Acc</th></tr></thead>
-      <tbody>${list.map(m => `<tr>
-        <td class="num">${tab[3](m)}</td><td><a href="#" data-mv="${m.move}">${esc(m.label)}</a></td>
-        <td>${m.type ? typeChip(m.type, "mini") : ""}</td>
-        <td class="num">${dot(m.power)}</td><td class="num">${dot(m.accuracy)}</td>
-      </tr>`).join("")}</tbody>
-    </table>` : `<p class="sub">None.</p>`}
-    ${tab[0] === "level" && (d.prevo_moves || []).length ? `
-    <h4 class="prevo-head">Only from an earlier stage</h4>
-    <p class="sub">Learnt by level-up before evolving, and on none of this species' own lists.</p>
-    <table class="learn movetab">
-      <thead><tr><th>Stage</th><th>Move</th><th>Type</th>
-        <th class="num">Pow</th><th class="num">Acc</th></tr></thead>
-      <tbody>${d.prevo_moves.map(m => `<tr>
-        <td>${esc(m.stage || "")} ${lvText(m.level)}</td><td><a href="#" data-mv="${m.move}">${esc(m.label)}</a></td>
-        <td>${m.type ? typeChip(m.type, "mini") : ""}</td>
-        <td class="num">${dot(m.power)}</td><td class="num">${dot(m.accuracy)}</td>
-      </tr>`).join("")}</tbody>
-    </table>` : ""}
-    <p class="sub">Click a move to read it here; the lists come back with one click.</p>`;
-  $("#dexright").querySelectorAll(".segtabs button").forEach(b =>
-    b.onclick = () => { DEXMOVETAB = b.dataset.tab; drawDexMoves(d); });
+  // A power of 1 is one the battle works out (Return, Grass Knot).
+  const power = v => v === 1 ? `<span class="sub" title="Worked out in battle">var</span>` : dot(v);
+  const table = (list, from, head) => `<table class="learn movetab">
+    <thead><tr>${from ? `<th>${head}</th>` : ""}<th>Move</th><th>Type</th><th>Kind</th>
+      <th class="num">Pow</th><th class="num">Acc</th></tr></thead>
+    <tbody>${list.map(m => `<tr class="${m.class !== "STATUS" && d.types.includes(m.type) ? "own" : ""}">
+      ${from ? `<td class="num at">${from(m)}</td>` : ""}
+      <td class="mv"><a href="#" data-mv="${m.move}" title="${esc(m.label)}">${esc(m.label)}</a></td>
+      <td>${m.type ? typeChip(m.type, "mini") : ""}</td><td class="kind">${MOVE_KIND[m.class] || ""}</td>
+      <td class="num">${power(m.power)}</td><td class="num">${dot(m.accuracy)}</td></tr>`).join("")}</tbody></table>`;
+  // Each earlier stage's moves under its own heading, nearest stage first.
+  const byStage = (list, from, head, note) => [...new Set(list.map(m => m.stage))].map(st =>
+    `<h3 title="${note}">Only from ${esc(st)}</h3>${table(list.filter(m => m.stage === st), from, head)}`).join("");
+  const card = ([key, label, get, from, head]) => {
+    const all = get(d) || [], list = all.filter(m => !m.stage);
+    const early = key === "level" ? byStage(d.prevo_moves || [], from, head,
+      "Learnt by level-up before evolving, and on none of this species' own lists")
+      : byStage(all.filter(m => m.stage), from, head, "An egg move of the earlier stage, kept through evolving");
+    return `<section class="card" data-list="${key}"><h2>${label}<span class="num">${all.length}</span></h2>
+      ${list.length ? table(list, from, head) : early ? "" : `<p class="sub">None.</p>`}${early}</section>`;
+  };
+  const [level, machine, tutor, egg] = DEX_MOVE_LISTS.map(card);
+  $("#dexright").innerHTML = `<div class="dexlists"><div class="pair">${level}${egg}</div>
+    <div class="pair">${machine}${tutor}</div></div>
+    <p class="sub">Bold moves share a type with ${esc(d.name)}. Click a move for its details.</p>
+    ${lineCard}
+    <aside id="dexmove" hidden></aside>`;
+  $("#dexright").scrollTop = 0;
   $("#dexright").querySelectorAll("a[data-mv]").forEach(a =>
     a.onclick = ev => { ev.preventDefault(); showDexMove(a.dataset.mv); });
 }
@@ -1800,24 +1809,29 @@ function drawDexMoves(d) {
 async function showDexMove(move) {
   let m;
   try { m = await api("/api/move/" + move); } catch (e) { return toast(e.message, true); }
-  const ways = {};
+  const box = $("#dexmove"), ways = {};
+  if (!box) return;
   (m.learners || []).forEach(l => { ways[l.how] = (ways[l.how] || 0) + 1; });
-  $("#dexright").innerHTML = `
-    <button class="linkish" id="dexmoveback">Back to the moves</button>
-    <div class="species-name" style="margin-top:6px">${esc(m.name)}
+  box.innerHTML = `
+    <button class="close" id="dexmoveclose" title="Close (Esc)">Close</button>
+    <div class="species-name" style="margin-top:0">${esc(m.name)}
       ${m.delta && m.delta.new ? `<span class="chip place mini">new</span>` : ""}</div>
     <div>${typeChip(m.type)} <span class="sub">${tidy(m.class)}</span></div>
-    <div class="sub" style="margin-top:8px">${esc(m.description || "")}</div>
+    <div style="margin-top:8px">${esc(m.description || "")}</div>
     ${moveStub(m)}
-    <div class="dexsec"><h4>The numbers</h4>${moveNumbers(m)}</div>
+    <div class="dexsec">${moveNumbers(m)}</div>
     <div class="dexsec"><h4>Flags</h4>${(m.flags || []).map(f =>
       `<span class="chip plain">${esc(tidy(f))}</span>`).join("") || `<span class="sub">none</span>`}</div>
     <div class="dexsec"><h4>Who learns it</h4>${Object.keys(HOW).filter(h => ways[h]).map(h =>
       `<div>${HOW[h]}: <span class="num">${ways[h]}</span></div>`).join("")
       || `<p class="sub">No species learns it.</p>`}</div>`;
-  $("#dexright").scrollTop = 0;
-  $("#dexmoveback").onclick = () => DEXDETAIL && drawDexMoves(DEXDETAIL);
+  box.hidden = false;
+  box.scrollTop = 0;
+  $("#dexmoveclose").onclick = () => { box.hidden = true; };
 }
+document.addEventListener("keydown", ev => {
+  if (ev.key === "Escape" && VIEW === "dex" && $("#dexmove")) $("#dexmove").hidden = true;
+});
 
 // ---- the moves ----------------------------------------------------------
 // Every move in res/moves, what changed from vanilla, whether its effect is

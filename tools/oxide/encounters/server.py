@@ -643,6 +643,9 @@ def dex_detail(species):
             "power": m.get("power"), "accuracy": m.get("accuracy"),
             "pp": m.get("pp"),
         })
+    # What each ability does, in the game's own words, beside its name.
+    says = pokedex.ability_descriptions(root)
+    out["ability_text"] = {a: says.get(a) for a in rec["abilities"] + [rec["hidden_ability"]] if a}
     # The other three ways a species learns a move, with the numbers the
     # moves column's tabs show beside the level-up list's (the redesign,
     # 2026-09-29); each opens its move.

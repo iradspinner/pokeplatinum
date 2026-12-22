@@ -1240,6 +1240,23 @@ def check_fight_button(results):
                     bool(sets) and len({e["tr_id"] for _sp, e in sets}) == 1, f"{len(sets)} sets"))
 
 
+def check_dex_page(results):
+    """The Dex page (Ian, 2026-12-22): each ability with what it does, and
+    every move list drawn at once rather than behind tabs."""
+    ludicolo = server.dex_detail("SPECIES_LUDICOLO")
+    named = ludicolo["abilities"] + [ludicolo["hidden_ability"]]
+    results.append(("a species' page says what each of its abilities does, the hidden one included",
+                    set(ludicolo["ability_text"]) == set(named) and all(ludicolo["ability_text"].values()),
+                    str(ludicolo["ability_text"])[:80]))
+    page = open(os.path.join(model.repo_root(), "tools", "oxide", "encounters", "ui", "index.html"),
+                encoding="utf-8").read()
+    lists = page[page.index("const DEX_MOVE_LISTS"):page.index("async function showDexMove")]
+    results.append(("the Dex draws all four move lists together",
+                    all(k in lists for k in ("d.learnset", "d.machine_moves", "d.tutor_moves", "d.egg_moves",
+                                             "d.prevo_moves", "DEX_MOVE_LISTS.map(card)"))
+                    and "data-tab" not in lists, ""))
+
+
 def check_borrowed_box(results):
     """Patch 23 (the Battle tab's Open in Calc, 2026-12-22): a calculator
     opened with borrow=1 keeps its box in memory, so a reading's box never
@@ -1266,7 +1283,7 @@ def main():
                   check_captures, check_endpoints, check_canon, check_page,
                   check_weather_flag, check_qa_findings, check_moves_view, check_calculator,
                   check_calc_mechanics, check_trainer_sets, check_fight_button,
-                  check_borrowed_box):
+                  check_borrowed_box, check_dex_page):
         check(results)
     width = max(len(l) for l, _, _ in results)
     failed = 0
