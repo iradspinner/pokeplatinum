@@ -987,6 +987,13 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
 - [ ] **The Coronet climb's levels** (the same branch). The grunts are at 57 to
   59, the officers at 60 and 61, and Tyche and Hermes at 61. Stark
   Mountain has no honour cap, so the OxiDex's save bar shows 65 throughout.
+- [ ] **Cyrus in the Distortion World** (`claude/project-thread-go9b5x`, Ian,
+  2026-12-22). He leads Dusknoir, and the next Pokemon shows which team the
+  save has: Dialga, Tapu Bulu, Ceruledge and Nidoking, or Palkia, Tapu Fini,
+  Armarouge and Nidoqueen, with Gyarados at 65 on both. Reset before the fight
+  and talk to him again: it is the same team. After the win his scene and
+  Cynthia's play as before. OxiDex Live shows both teams until the second
+  Pokemon is out, then the real one.
 ## 5. The ordinary ROM, after the League
 
 On a save with the National Dex and the game beaten:

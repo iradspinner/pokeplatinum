@@ -1,11 +1,10 @@
 # The last Galactic split, built
 
-Built on 2026-12-22 to Ian's picks from [the plan](galactic-split-plan.md): Mars at Stark Mountain, Jupiter at Stark Mountain, the two at Spear Pillar with Barry, the ordinary trainers and the levels. It is on a branch and not landed. The ROM builds, and the self-playing kit shows the leads and the gas working. Ian has fought Mars and Jupiter at Stark Mountain in the OxiDex; nobody has played any of it in the game. Cyrus 3 is worked out in its own thread.
+Built on 2026-12-22 to Ian's picks from [the plan](galactic-split-plan.md): Mars at Stark Mountain, Jupiter at Stark Mountain, the two at Spear Pillar with Barry, the ordinary trainers and the levels. The ROM builds, and the self-playing kit shows the leads and the gas working. Ian has fought Mars and Jupiter at Stark Mountain in the OxiDex; nobody has played any of it in the game. Cyrus 3 has its own page, [cyrus3-build.md](cyrus3-build.md).
 
-## What Ian decides
+## What Ian decided
 
-1. **Land it, or fight it first?** The four boss teams can be fought blind in the OxiDex, as Saturn 2 was. The heal between the two Stark Mountain fights can only be seen in the game.
-2. **Jupiter's new lines** at the heal, a draft: "Patch up what you have left. I won't have it said that I only beat Mars's leftovers. But whatever she put down stays down. I'm not that generous." Then the game says "The Pokémon still standing were restored to full health."
+Ian fought Mars and Jupiter blind in the OxiDex on 2026-12-22, picked a new six for Jupiter, approved their sets, and chose to land the whole branch. That takes in Jupiter's two new lines at the heal: "Patch up what you have left. I won't have it said that I only beat Mars's leftovers. But whatever she put down stays down. I'm not that generous." Then the game says "The Pokémon still standing were restored to full health." The heal can only be seen in the game.
 
 Four choices went past the picks:
 

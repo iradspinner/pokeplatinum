@@ -314,7 +314,7 @@ From Cyrus 3's split on a trainer's move need not be legal. Each row is one carr
 |---|---|---|---|
 | V-create | Fire, physical 180, 95%; the user's Defense, Sp. Def and Speed fall | Flint's Infernape | does not run (no drops) |
 | Searing Shot | Fire, special 100, both foes and the partner; 30% burn | Flint's Magmortar | runs |
-| Blue Flare | Fire, special 130, 90%; 20% burn | Cyrus 3's Heatran | runs |
+| Blue Flare | Fire, special 130, 90%; 20% burn | open: Cyrus 3's Heatran left on 2026-12-22 | runs |
 | Bolt Strike | Electric, special 130 in Oxide, 90%; 20% paralysis | Volkner's Jolteon | runs |
 | Steam Eruption | Water, special 110, 100%; 30% burn | Cynthia's Milotic, in place of Scald | runs |
 | Hyperspace Fury | Dark, physical 100, never misses, through Protect; the user's Defense falls | Aaron's Drapion | the Defense drop does not run |

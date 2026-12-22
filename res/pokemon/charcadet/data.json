@@ -100,7 +100,10 @@
         ],
         "by_tutor": [],
         "egg_moves": [
-            "MOVE_SCORCHING_SANDS"
+            "MOVE_SCORCHING_SANDS",
+            "MOVE_POLTERGEIST",
+            "MOVE_AURA_SPHERE",
+            "MOVE_NASTY_PLOT"
         ]
     },
     "evolutions": [

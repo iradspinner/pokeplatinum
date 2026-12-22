@@ -19246,11 +19246,12 @@
   {
    "entries": {
     "trainers": [
-     {"command": "StartTrainerBattle", "file": "scripts_distortion_world_b7f", "how": "StartTrainerBattle", "line": 56, "origin": "vanilla", "reached": false, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_GALACTIC_BOSS_CYRUS_DISTORTION_WORLD", "value": 404, "when": ""}]}]}
+     {"command": "StartTrainerBattle", "file": "scripts_distortion_world_b7f", "how": "StartTrainerBattle", "line": 60, "origin": "vanilla", "reached": false, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_GALACTIC_BOSS_CYRUS_DISTORTION_WORLD", "value": 404, "when": ""}]}]},
+     {"command": "StartTrainerBattle", "file": "scripts_distortion_world_b7f", "how": "StartTrainerBattle", "line": 64, "origin": "added", "reached": false, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_GALACTIC_BOSS_CYRUS_DISTORTION_WORLD_MINDS", "value": 833, "when": ""}]}], "source": "unclear"}
     ],
     "vars": [
-     {"at": ["scripts_distortion_world_b7f:130", "scripts_init_distortion_world_b7f:9"], "name": "VAR_DISTORTION_WORLD_PROGRESS", "op": "check", "origin": "vanilla", "reached": true, "var": 16469},
-     {"at": ["scripts_distortion_world_b7f:33", "scripts_distortion_world_b7f:59", "scripts_distortion_world_b7f:122"], "name": "VAR_DISTORTION_WORLD_PROGRESS", "op": "set", "origin": "vanilla", "reached": true, "var": 16469}
+     {"at": ["scripts_distortion_world_b7f:139", "scripts_init_distortion_world_b7f:9"], "name": "VAR_DISTORTION_WORLD_PROGRESS", "op": "check", "origin": "vanilla", "reached": true, "var": 16469},
+     {"at": ["scripts_distortion_world_b7f:33", "scripts_distortion_world_b7f:68", "scripts_distortion_world_b7f:131"], "name": "VAR_DISTORTION_WORLD_PROGRESS", "op": "set", "origin": "vanilla", "reached": true, "var": 16469}
     ]
    },
    "events": "events_empty",
@@ -19286,7 +19287,7 @@
     {
      "engine": "src/overlay009/ov9_02249960.c",
      "label": "DistortionWorldB7F_Cynthia",
-     "line": 127,
+     "line": 136,
      "number": 6
     }
    ]
@@ -19762,7 +19763,8 @@
    "Oxide": 37,
    "base ROM": 70,
    "gone": 15,
-   "total": 613,
+   "total": 614,
+   "unclear": 1,
    "vanilla": 506
   },
   "vars": {

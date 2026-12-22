@@ -128,7 +128,8 @@ IAN_EGG_MOVES = {
                        ("MOVE_NIGHTMARE", "Ian, 2026-10-31: Officer Somnu 1's Gastly at 17"),
                        ("MOVE_SLUDGE", "Ian, 2026-10-31: Officer Somnu 1's Gastly at 17")],
     "SPECIES_DUSKULL": [("MOVE_LAST_RESPECTS", "Ian, 2026-10-21, on signature-moves.md: Houndstone's, for "
-                                               "trainers' Dusknoir, which guides spirits")],
+                                               "trainers' Dusknoir, which guides spirits"),
+                        ("MOVE_POLTERGEIST", "the egg-list rule (Ian, 2026-10-29): Cyrus 3's Dusknoir")],
     # Two more of the page's homes for trainers: lines the player cannot
     # obtain, whose later-game owners Oxide lacks.
     "SPECIES_STANTLER": [("MOVE_PSYSHIELD_BASH", "Ian, 2026-10-21, on signature-moves.md: Wyrdeer's, and "
@@ -298,7 +299,11 @@ IAN_EGG_MOVES = {
     "SPECIES_SINISTEA": [("MOVE_PROTECT", "Ian, 2026-10-31: Darach's Sinistcha"),
                          ("MOVE_SHELL_SMASH", "the egg-list rule (Ian, 2026-10-29): Officer Argo 1's "
                                               "Polteageist at 44, which learns it at 60, a draft")],
-    "SPECIES_CHARCADET": [("MOVE_SCORCHING_SANDS", "Ian, 2026-10-31: Darach's Armarouge")],
+    "SPECIES_CHARCADET": [("MOVE_SCORCHING_SANDS", "Ian, 2026-10-31: Darach's Armarouge"),
+                          ("MOVE_POLTERGEIST", "the egg-list rule (Ian, 2026-10-29): Cyrus 3's Ceruledge"),
+                          ("MOVE_AURA_SPHERE", "the egg-list rule (Ian, 2026-10-29): Cyrus 3's Armarouge"),
+                          ("MOVE_NASTY_PLOT", "the egg-list rule (Ian, 2026-10-29): Cyrus 3's Armarouge, "
+                                              "kept by Ian on 2026-12-22")],
     "SPECIES_GALARIAN_ARTICUNO": [("MOVE_FREEZING_GLARE", "Ian, 2026-10-31: Darach's Galarian Articuno at 44")],
     "SPECIES_ENTEI": [("MOVE_SACRED_FIRE", "Ian, 2026-10-31: Darach's Entei"),
                       ("MOVE_CRUNCH", "Ian, 2026-10-31: Darach's Entei"),
@@ -440,6 +445,17 @@ IAN_EGG_MOVES = {
     # Beast Boost raises for it.
     "SPECIES_STAKATAKA": [("MOVE_BODY_PRESS", "the egg-list rule (Ian, 2026-10-29): Saturn 2's Stakataka "
                                               "at 59, a build by Claude")],
+    # Cyrus 3's two hidden teams (docs/oxide/cyrus3-build.md).
+    "SPECIES_TAPU_BULU": [("MOVE_CLOSE_COMBAT", "the egg-list rule (Ian, 2026-10-29): Cyrus 3's "
+                                                "Tapu Bulu")],
+    "SPECIES_PALKIA": [("MOVE_ROAR", "the egg-list rule (Ian, 2026-10-29): Cyrus 3's "
+                                     "Palkia")],
+    "SPECIES_TAPU_FINI": [("MOVE_SCALD", "the egg-list rule (Ian, 2026-10-29): Cyrus 3's "
+                                         "Tapu Fini"),
+                          ("MOVE_DRAINING_KISS", "the egg-list rule (Ian, 2026-10-29): Cyrus 3's "
+                                                 "Tapu Fini"),
+                          ("MOVE_LEECH_SEED", "the egg-list rule (Ian, 2026-10-29): Cyrus 3's "
+                                              "Tapu Fini, kept by Ian on 2026-12-22")],
 }
 # Damage that needs a condition the user rarely has, or comes out random:
 # never added (learnstudy's conditional moves, and Natural Gift, which Ian

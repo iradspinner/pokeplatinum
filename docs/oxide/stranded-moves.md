@@ -349,7 +349,7 @@ Special, 100, 100%, 10 PP, hits both foes; suppresses the ability of a target th
 |---|---|---|---|---|
 | Goodra | 64, Galactic | climbs | A late Dragon move between Dragon Pulse (58) and Draco Meteor (70), without Draco Meteor's drop | player |
 | Kingdra | 62, Galactic | climbs | Between Dragon Pulse (57) and Draco Meteor (67) | player |
-| Cyrus 3's Salamence | | | Ability suppression as a last-boss tool. Material for Cyrus 3 | trainer |
+| Open | | | Ability suppression as a last-boss tool. It was for Cyrus 3's Salamence, who left on 2026-12-22 | trainer |
 
 ### Grass
 
