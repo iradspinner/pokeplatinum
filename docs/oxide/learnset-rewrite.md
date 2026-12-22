@@ -95,8 +95,8 @@ instruction to it said. Each verdict became a rule over every list:
    palette, never a wild catch's four moves. 29 egg lists changed.
 5. **Working moves only.** Upper Hand, Shell Trap and Burning Jealousy are
    off the lists until the rework job builds their conditions. (It built
-   them at 787c581c8; each waits for its in-game check before it joins a
-   list, `signature-moves.md` question 2.)
+   them at 787c581c8; all three joined the lists on 2026-12-22, once the
+   self-playing kit had seen them work.)
 6. **Fit.** At most two recovery moves a list, and one added only where
    the line has none. An attack uses the line's better attacking stat; an
    off-stat one fills only an early gap (a type with no attack, or no

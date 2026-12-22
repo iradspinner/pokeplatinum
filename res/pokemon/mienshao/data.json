@@ -81,6 +81,10 @@
                 "MOVE_LOW_SWEEP"
             ],
             [
+                42,
+                "MOVE_UPPER_HAND"
+            ],
+            [
                 45,
                 "MOVE_JUMP_KICK"
             ],

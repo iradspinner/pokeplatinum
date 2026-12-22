@@ -186,12 +186,11 @@ REMOVED = {"MOVE_FURY_ATTACK", "MOVE_FEINT", "MOVE_TELEKINESIS", "MOVE_ALLY_SWIT
            "MOVE_STEEL_ROLLER", "MOVE_ICE_SPINNER", "MOVE_PSYWAVE"} | MULTI_HIT_CUT
 # A removed move whose lines get another in its place, at the same level.
 REPLACED = {"MOVE_PSYWAVE": "MOVE_PSYBEAM"}
-# Moves whose effect the engine does not run as designed, found after the
-# move-pool survey of 2026-09-27 (the exam's regressions, 2026-10-06): Upper
-# Hand is an unconditional +3 hit of 65, Shell Trap an unconditional -3 hit
-# of 150, Burning Jealousy always burns. They stay off player lists until the
-# move rework's cloud job fixes them (Ian approved that job taking them).
-UNCHECKED = {"MOVE_UPPER_HAND", "MOVE_SHELL_TRAP", "MOVE_BURNING_JEALOUSY"}
+# Moves whose effect the engine does not run as designed, which stay off
+# player lists. Empty since 2026-12-22: Upper Hand, Shell Trap and Burning
+# Jealousy were reworked on 2026-10-07, and the self-playing kit saw each work
+# (in-game checks 81 to 83).
+UNCHECKED = set()
 # R26: moves for building a trainer's fight, bad for a player in a permadeath
 # run: Destiny Bond and every move that knocks its own user out.
 TRAINER_ONLY = SELF_KO | {"MOVE_DESTINY_BOND"}
