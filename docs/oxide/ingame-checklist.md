@@ -976,6 +976,13 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   empty hand comes out of some battles holding a Berry, a ball or a medicine.
   Arboliva's summary shows Harvest, and a Sitrus Berry it eats in battle grows
   back at the end of some turns.
+- [ ] **Cyrus in the Distortion World** (`claude/project-thread-go9b5x`, Ian,
+  2026-12-22). He leads Dusknoir, and the next Pokemon shows which team the
+  save has: Dialga, Tapu Bulu, Ceruledge and Nidoking, or Palkia, Tapu Fini,
+  Armarouge and Nidoqueen, with Gyarados at 65 on both. Reset before the fight
+  and talk to him again: it is the same team. After the win his scene and
+  Cynthia's play as before. OxiDex Live shows both teams until the second
+  Pokemon is out, then the real one.
 ## 5. The ordinary ROM, after the League
 
 On a save with the National Dex and the game beaten:
