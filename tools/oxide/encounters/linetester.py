@@ -1751,11 +1751,14 @@ def damage_rows(b, att, dfn):
             hits = ", ".join(f"{h} hits {w / tot:.0%}" for h, w in odds)
             note = f"the row counts {rh} hits; {hits}"
         else:
+            # A rising move (Triple Kick, Triple Axel) counts one hit in
+            # row_hits, for the AI's sake, but its row adds all three.
+            rh = 3 if mv.effect in fs.RISING else rh
             plain = [fs.use_damage(att, mv, d, rh) for d in plain]
             crit = [fs.use_damage(att, mv, d, rh) for d in crit]
             ko = sum(1 for d in plain if d >= dfn.hp) / n
             ko_crit = sum(1 for d in crit if d >= dfn.hp) / n
-            note = f"{rh} hits" if rh > 1 else ""
+            note = f"all {rh} hits" if rh > 1 else ""
         holds = dfn.hp == dfn.maxhp and (dfn.item == "Focus Sash" or (dfn.ability == "Sturdy"
                                                                        and att.ability != "Mold Breaker"))
         rows.append({"move": mv.name, "type": mv.type, "cat": mv.cat, "rolls": plain, "crit_rolls": crit,

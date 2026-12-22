@@ -413,7 +413,6 @@ tr.got .spname { font-weight: 600; }
    fight again; a fight never read says so. */
 .trscore.stale, .scorenum.stale { color: var(--faint); text-decoration: line-through;
   text-decoration-thickness: 1px; }
-.trrow .notread { font-size: 13px; }
 /* A study reading (the Kaizo study's rewrite, not the file's team) is italic. */
 .trscore.study { font-style: italic; }
 .stalenote { color: var(--warn); margin: 2px 0 0; }
@@ -510,6 +509,7 @@ button.linkish { background: none; border: 0; padding: 0; color: var(--dim); cur
 .finding.error { color: var(--error); }
 .finding.warn { color: var(--warn); }
 /* The cards under the sheet. */
+.trbottom .card:only-child { grid-column: 1 / -1; }
 .trbottom { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 14px;
   align-items: start; }
 /* The difficulty is the one number worth acting on here, so it is gold. */
@@ -1318,8 +1318,8 @@ table.btpool .how { color: var(--dim); font-size: 13px; }
   <section id="trainlist">
     <div class="listhead">
       <input id="trainfilter" placeholder="Find a trainer, a class or a species">
-      <div class="sortbar"><button data-k="score" class="on" title="The difficulty number, hardest first: average faints plus 40 times the losing rate; fights not read yet after">By difficulty</button>
-        <button data-k="order">Play order</button>
+      <div class="sortbar"><button data-k="order" class="on">Play order</button>
+        <button data-k="score" title="The difficulty number, hardest first: average faints plus 40 times the losing rate; fights without a reading after">By difficulty</button>
         <select id="trainsplit"><option value="">Every split</option></select></div>
     </div>
     <div id="trainrows"></div>
@@ -2792,12 +2792,12 @@ function drawSim() {
 // rebuilds and lints it without writing, and Save writes it in the file's own
 // style (trainers.py). The page works out nothing itself.
 let TRAINERS = null, TRSEL = null, TRDETAIL = null, TRMEMBER = null, TRLISTS = null;
-// The list's order: "score" puts the hardest difficulty first (Ian,
-// 2026-09-27; the scorer's number since 2026-10-07), "order" is play order.
-// A trainer not read yet follows the read ones in play order.
-// The list opens in the order it was last read in.
-let TRSORT = "score";
-try { TRSORT = localStorage.getItem("oxidex-trainer-order") === "order" ? "order" : "score"; } catch (e) { /* a private window */ }
+// The list's order: "order" is play order, and "score" puts the hardest
+// difficulty first (the scorer's number since 2026-10-07), with the trainers
+// that have no reading after, in play order. It opens in play order (Ian,
+// 2026-12-22, since few trainers have a reading), then as it was last left.
+let TRSORT = "order";
+try { TRSORT = localStorage.getItem("oxidex-trainer-order") === "score" ? "score" : "order"; } catch (e) { /* a private window */ }
 // Whether a member's move lists show under the sheet ("moves") or not.
 let TRPANE = "trainer";
 // A move constant's type, for its colour.
@@ -2899,7 +2899,7 @@ const hardTitle = d => `Difficulty: average faints ${d.faints.toFixed(2)} plus 4
 const hardNum = d => d
   ? ` <b class="num trscore${d.stale ? " stale" : ""}${d.team === "study" ? " study" : ""}" title="${
       esc(hardTitle(d))}">${fmtHard(d.difficulty)}</b>`
-  : ` <span class="sub notread" title="The scorer has not read this fight yet">not read</span>`;
+  : "";
 
 function trainerMatch(r) {
   const q = ($("#trainfilter").value || "").trim().toLowerCase();
@@ -3082,8 +3082,7 @@ function hardBlock() {
   const row = TRAINERS && (TRPAIR ? TRAINERS.items.find(r => r.key === TRPAIR.key)
     : TRAINERS.rows.find(r => r.stem === TRSEL));
   const d = row && row.difficulty;
-  if (!d) return `<h2>Difficulty</h2><p class="sub">Not read yet: the scorer has no reading of this
-    fight. Goal 3 reads every fight; until then only the fights already read have a number.</p>`;
+  if (!d) return "";
   const pc = v => Math.round(v * 100) + "%";
   return `<h2>Difficulty</h2><div class="scorebig"><b class="scorenum big${d.stale ? " stale" : ""}">${
       fmtHard(d.difficulty)}</b><span class="sub">average faints plus 40 times the losing rate, at real odds</span></div>
@@ -3554,8 +3553,9 @@ function drawTrainerRight() {
     <button id="trsave"${!dirty || errors ? " disabled" : ""}>Save${TRPAIR ? " both" : ""}</button>`;
   const bottom = $("#trbottom");
   if (!bottom) return;
+  const hard = hardBlock();                    // nothing for a trainer without a reading (Ian, 2026-12-22)
   bottom.innerHTML = `
-    <section class="card">${hardBlock()}</section>
+    ${hard ? `<section class="card">${hard}</section>` : ""}
     <section class="card">${battleCard()}</section>`;
   drawCoverage();
 }
