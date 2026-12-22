@@ -49,6 +49,10 @@ Ian's standing rulings, as they hold today.
   reward for an optional trainer, a spinner the player can choose to walk into,
   or another optional fight. The balance census counts each from its fight's
   split.
+- **Mints and Bottle Caps come from optional bosses only**, because they make
+  every run's Pokemon the same: one random Mint from Dahlia, one from the
+  restaurant's meal, and three Bottle Caps from Argenta. No Gold Bottle Cap is
+  obtainable. Placing another needs Ian's word.
 - A trainer's reward, held item or TM, is given automatically straight after
   the win, not on talking to the trainer again.
 - The Game Corner sells its gated TMs and what else it sold before, with no

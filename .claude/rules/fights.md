@@ -78,7 +78,8 @@ running or changing the scorer.
 - A team Ian designed or has seen changes only through a question to him.
 - A team report shows every Pokemon's level, item, ability, nature and four
   moves. A check page lists each box's catches and the six that played.
-- The restaurant's 18 trainers fight as nine doubles.
+- The restaurant holds six late optional doubles, the five meals (of which a run
+  gets one) and the chef's special (`docs/oxide/restaurant.md`).
 
 ## Counting and placing fights
 
