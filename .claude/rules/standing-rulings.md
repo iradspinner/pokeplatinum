@@ -88,6 +88,11 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
   change that is not material stales nothing and sets off no re-read. A
   material one marks only the fights it names. Scores never block a landing.
   The rule exists because Roark's split was re-read more than 65 times.
+- **The Battle Frontier is out of scope** (Ian, 2026-12-22), with every currency
+  tied to it, such as Battle Points. Nobody changes it, and whatever it gives
+  counts as unobtainable: no item, TM or Pokemon is placed, priced, scored or
+  called available because the Frontier has it. The Frontier Brains Ian placed
+  elsewhere as optional bosses are not part of this.
 - **Teams are designed by judgement with cheap checks**, and the playtest is
   the real measure of difficulty. The scorer reads only fights Ian names or
   ones that look clearly off. The simulator, its AI and the scorer change only

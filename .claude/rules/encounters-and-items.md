@@ -38,6 +38,8 @@ Ian's standing rulings, as they hold today.
 - **No Life Orb and no Choice item is ever obtainable by the player.** The best
   offensive items the player gets are the type-boosting ones, such as Charcoal
   and Mystic Water.
+- **Trainers cannot be stolen from.** Thief, Covet, Magician, Pickpocket, Trick
+  and Switcheroo take items only from wild Pokemon.
 - **Evolution stones are deliberately scarce.** Two lines competing for one
   stone is intended, because it makes the player choose. Do not add a stone to
   settle a contest; the balance track's stone census sets the counts.
