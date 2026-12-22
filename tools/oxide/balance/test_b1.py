@@ -429,6 +429,12 @@ REACH_ANCHORS = [("LAKE_VERITY", "ITEM_LUM_BERRY", "Byron", "Surf"),
                  ("VALOR_LAKEFRONT", "ITEM_SUN_STONE", "HQ", "Rock Climb"),
                  ("ROUTE_208", "ITEM_CARBOS", "Barry", "Waterfall"),
                  ("SOLACEON_TOWN", "ITEM_PP_UP", "Maylene", "foot"),
+                 # Behind a door or an edge that itself needs the move, which
+                 # the flood of one map cannot see (walk.py, 2026-12-22).
+                 ("FLOAROMA_MEADOW", "ITEM_LEAF_STONE", "Byron", "Surf"),
+                 ("ACUITY_LAKEFRONT", "ITEM_REAPER_CLOTH", "HQ", "Rock Climb"),
+                 ("MT_CORONET_1F_NORTH_ROOM_1", "ITEM_TM76", "Candice", "Strength"),
+                 ("MT_CORONET_4F_ROOMS_1_AND_2", "ITEM_ADAMANT_ORB", "Barry", "Waterfall"),
                  ("WAYWARD_CAVE_B1F", "ITEM_RARE_CANDY", "Fantina", "Bicycle"),
                  ("VICTORY_ROAD_B1F", "ITEM_SITRUS_BERRY", "Barry", "Waterfall"),
                  ("AMITY_SQUARE", "ITEM_SPOOKY_PLATE", "Fantina", "foot"),
