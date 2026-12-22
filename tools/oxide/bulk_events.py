@@ -292,6 +292,13 @@ for _m, _why in (("galactic_hq_1f", "Fredrick at his room's neck; Officers Phobo
     DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; then " + _why
                                 if f"events_{_m}" in DIVERGED else _why)
 
+# Six neighbour copies pointed at the wrong object once trainers were taken off
+# Routes 205 and 212, so a copy could stand in for an item ball or a trainer.
+for _m in ("eterna_city", "pastoria_city", "route_212_south"):
+    DIVERGED[f"events_{_m}"] += (
+        "; then its copies of the next map's objects given that map's ids again (2026-12-22)")
+
+
 def render(record, existing, index):
     """One object event as the repo spells it, keeping the existing id."""
     out = {}

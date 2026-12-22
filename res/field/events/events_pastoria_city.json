@@ -324,7 +324,7 @@
             "x": 570,
             "z": 845,
             "y": 0,
-            "clone_id": 9
+            "clone_id": 8
         },
         {
             "id": "LOCALID_GRUNT_M",
@@ -355,7 +355,7 @@
             "x": 570,
             "z": 852,
             "y": 0,
-            "clone_id": 39
+            "clone_id": 38
         },
         {
             "id": "LOCALID_PARASOL_LADY",
