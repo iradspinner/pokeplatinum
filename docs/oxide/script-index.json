@@ -12696,7 +12696,7 @@
    "entries": {
     "flags": [
      {"at": ["scripts_route_210_south:42"], "daily": false, "flag": 199, "name": "FLAG_RECEIVED_ROUTE_210_SOUTH_TM51", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_210_south:93"], "commit": "81d02e28e", "daily": false, "flag": 203, "name": "FLAG_RECEIVED_SURVIVAL_AREA_SOUTH_HOUSE_TM42", "op": "check", "origin": "added", "reached": false, "source": "base ROM"},
+     {"at": ["scripts_route_210_south:93"], "commit": "246da78a9", "daily": false, "flag": 974, "name": "FLAG_UNUSED_0x03CE", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["scripts_route_210_south:172"], "daily": false, "flag": 433, "name": "FLAG_HIDE_ROUTE_210_SOUTH_CYNTHIA", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_route_210_south:128"], "daily": false, "flag": 624, "name": "FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT_NO_BATTLE", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_route_210_south:124"], "daily": false, "flag": 625, "name": "FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT", "op": "clear", "origin": "vanilla", "reached": true},
@@ -12706,14 +12706,14 @@
      {"at": ["events_route_210_south:178"], "daily": false, "flag": 624, "name": "FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT_NO_BATTLE", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_210_south:87"], "daily": false, "flag": 625, "name": "FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["scripts_route_210_south:51"], "daily": false, "flag": 199, "name": "FLAG_RECEIVED_ROUTE_210_SOUTH_TM51", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_210_south:102"], "commit": "81d02e28e", "daily": false, "flag": 203, "name": "FLAG_RECEIVED_SURVIVAL_AREA_SOUTH_HOUSE_TM42", "op": "set", "origin": "added", "reached": false, "source": "base ROM"},
      {"at": ["scripts_route_210_south:216"], "daily": false, "flag": 263, "name": "FLAG_USED_SECRETPOTION", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_route_210_south:125"], "daily": false, "flag": 624, "name": "FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT_NO_BATTLE", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_210_south:129"], "daily": false, "flag": 625, "name": "FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT", "op": "set", "origin": "vanilla", "reached": true}
+     {"at": ["scripts_route_210_south:129"], "daily": false, "flag": 625, "name": "FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_210_south:102"], "commit": "246da78a9", "daily": false, "flag": 974, "name": "FLAG_UNUSED_0x03CE", "op": "set", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "items": [
      {"command": "CallCommonScript", "commit": "2f5fc736c", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_route_210_south", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM16", "value": 343, "when": ""}], "line": 50, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "CallCommonScript", "commit": "2f5fc736c", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_route_210_south", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM55", "value": 382, "when": ""}], "line": 101, "mode": "variable", "origin": "added", "reached": false, "source": "Oxide"},
+     {"command": "CallCommonScript", "commit": "2f5fc736c", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_route_210_south", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM55", "value": 382, "when": ""}], "line": 101, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
      {"command": "CallCommonScript", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_210_south", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_OLD_CHARM", "value": 439, "when": ""}], "line": 189, "mode": "variable", "origin": "vanilla", "reached": true}
     ],
     "trainers": [
@@ -12763,17 +12763,7 @@
    "header": "MAP_HEADER_ROUTE_210_SOUTH",
    "init": "scripts_init_route_210_south",
    "location": "Route 210",
-   "missing": [
-    {
-     "event": "object_events",
-     "file": "events_route_210_south",
-     "has": 8,
-     "id": "LOCALID_BLACK_BELT",
-     "line": 195,
-     "origin": "added",
-     "script": 13
-    }
-   ],
+   "missing": [],
    "scripts": "scripts_route_210_south",
    "split": "Maylene",
    "split_basis": "its encounter table",
@@ -12784,11 +12774,6 @@
      "label": "Route210South_Entry1",
      "line": 29,
      "number": 2
-    },
-    {
-     "label": "Route210South_Entry7",
-     "line": 89,
-     "number": 8
     }
    ]
   },
@@ -19714,8 +19699,8 @@
    "vanilla": 1
   },
   "flags": {
-   "Oxide": 176,
-   "base ROM": 213,
+   "Oxide": 178,
+   "base ROM": 211,
    "gone": 194,
    "total": 3264,
    "vanilla": 2875

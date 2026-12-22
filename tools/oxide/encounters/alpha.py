@@ -48,6 +48,8 @@ TABLES = {"roles": "docs/oxide/trainer-roles.tsv",
 CHECKLIST = os.path.join("docs", "oxide", "ingame-checklist.md")
 CHECK_ZONES = os.path.join("docs", "oxide", "encounters", "alpha-check-zones.json")
 FIGHTS = os.path.join("tools", "oxide", "balance", "fights.json")
+# The story fights in play order, each with what the game sets on its win.
+RUN_ORDER = "docs/oxide/encounters/run-order.json"
 HIDDEN_ITEM_SCRIPT = 8000
 
 # Places the encounter sidecar gives no walking position, since they hold no
@@ -618,14 +620,26 @@ def tick_targets(root):
     return {"trainers": out, "pickups": pickups}
 
 
+def win_markers(root):
+    """{row key: what the game sets on the win}, from run-order.json, for the
+    battles a map's script starts: the game sets a trainer's own flag only
+    when the player walked into their sight, so a gym leader's never is
+    (findings log, 2026-12-22)."""
+    with open(os.path.join(root, RUN_ORDER), encoding="utf-8") as f:
+        fights = [x for s in json.load(f)["splits"] for x in s["fights"]]
+    return {key: x["won"] for x in fights if x.get("won")
+            for key in ([x["boss"]] if "boss" in x else x["trainers"])}
+
+
 def ticks(root, data):
     """{"trainers": {row key: beaten}, "pickups": {flag id: picked up}} from
-    a save's bytes."""
+    a save's bytes. A trainer is beaten by their own flag or by the sign
+    their fight's script leaves."""
     from . import savefile
     want = tick_targets(root)
     every = {n for nums in want["trainers"].values() for n in nums} | set(want["pickups"])
-    got = savefile.flags_set(data, every)
-    return {"trainers": {k: any(n in got for n in nums) for k, nums in want["trainers"].items()},
+    got, won = savefile.flags_set(data, every), savefile.markers_set(data, win_markers(root))
+    return {"trainers": {k: k in won or any(n in got for n in nums) for k, nums in want["trainers"].items()},
             "pickups": {str(n): n in got for n in want["pickups"]}}
 
 

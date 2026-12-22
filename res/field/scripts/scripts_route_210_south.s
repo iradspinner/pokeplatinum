@@ -90,7 +90,7 @@ Route210South_Entry7:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    CheckFlag FLAG_RECEIVED_SURVIVAL_AREA_SOUTH_HOUSE_TM42
+    CheckFlag FLAG_UNUSED_0x03CE
     GoToIf 1, Route210South_0343
     Message 12
     SetVarFromValue VAR_0x8004, ITEM_TM55
@@ -99,7 +99,7 @@ Route210South_Entry7:
     CompareVarToValue VAR_0x800C, 0
     GoToIf 1, Route210South_034E
     CallCommonScript 2044
-    SetFlag FLAG_RECEIVED_SURVIVAL_AREA_SOUTH_HOUSE_TM42
+    SetFlag FLAG_UNUSED_0x03CE
     GoTo Route210South_0343
 Route210South_016F:
     Message 1

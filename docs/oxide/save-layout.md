@@ -456,6 +456,14 @@ reads them. They keep their names, so the reward placer does not count them
 as spare; the base ROM's script still uses both, so a later change that
 claims one says so here.
 
+## Route 210 South's TM55 takes a spare flag (2026-12-22)
+
+Nothing moves. The Black Belt's two TM55 set `FLAG_UNUSED_0x03CE`, the next
+spare story flag, where the base ROM's script shared
+`FLAG_RECEIVED_SURVIVAL_AREA_SOUTH_HOUSE_TM42` with the Survival Area's TM25.
+It keeps its pret name, so the reward placer counts it as taken. No save has
+taken this TM55, because his event ran a script the file does not have.
+
 ## Not yet moved, but expected to
 
 Listed so the next change can be planned rather than discovered:

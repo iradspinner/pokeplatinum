@@ -267,6 +267,10 @@ for _stem in ("scripts_canalave_city_gym", "scripts_canalave_city_southeast_hous
               "scripts_veilstone_city", "scripts_veilstone_city_gym"):
     DIVERGED[_stem] = DIVERGED[_stem] + "; " + _why if _stem in DIVERGED else _why
 
+# Route 210 South's TM55 shared the Survival Area's TM25 flag in the base ROM,
+# so taking one gift closed the other.
+DIVERGED["scripts_route_210_south"] += "; then TM55 keeps its own flag, FLAG_UNUSED_0x03CE (Ian, 2026-12-22)"
+
 # Solaceon's "Utility Stop" (Ian, 2026-10-07): the base ROM's three vendors in
 # the north house, selling Berries, evolution items, Heart Scales, herbs and
 # shards, undid stone and Heart Scale scarcity and the held items behind
