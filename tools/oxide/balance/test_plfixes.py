@@ -3278,10 +3278,10 @@ def bind_checks():
 
 def steal_item_checks():
     """Thief in the readings' battle on the calculator's real rows
-    (approved 2026-10-14): the player's empty-handed Frogadier takes a
-    trainer's Breloom's Coba Berry, and a Frogadier holding a Mystic Water
-    takes nothing. A trainer's Honchkrow's Thief leaves the player's
-    Leftovers where they are."""
+    (approved 2026-10-14): the player's Frogadier takes nothing from a
+    trainer's Breloom, empty-handed or not (Ian, 2026-12-22), and a
+    trainer's Honchkrow's Thief leaves the player's Leftovers where they
+    are."""
     from .test_fightai import battle
     out = {}
     for label, item in (("empty-handed", None), ("holding Mystic Water", "Mystic Water")):
@@ -3297,18 +3297,17 @@ def steal_item_checks():
     honch, bib = b.b.cur(), b.p.cur()
     pl.use_move(b, honch, fs.move("Thief"), bib, True)
     out["a trainer's Thief"] = (honch.item, bib.item, bib.hp < bib.maxhp)
-    ok = out == {"empty-handed": ("Coba Berry", None), "holding Mystic Water": ("Mystic Water", "Coba Berry"),
+    ok = out == {"empty-handed": (None, "Coba Berry"), "holding Mystic Water": ("Mystic Water", "Coba Berry"),
                  "a trainer's Thief": (None, "Leftovers", True)}
-    return [("the readings' Thief steals for the player's empty-handed Pokemon only", ok,
+    return [("the readings' Thief takes nothing in a trainer battle", ok,
              f"(thief's item, target's item[, hit]) {out}")]
 
 
 def swap_items_checks():
     """Trick in the readings' battle on the calculator's real rows
-    (approved 2026-10-14): the player's Alakazam's Trick gives its Charcoal
-    to a trainer's Rotom and takes the Rotom's Leftovers, which then heal
-    the Alakazam at the turn's end; the Rotom's own Trick on the Alakazam
-    swaps nothing."""
+    (approved 2026-10-14): neither a trainer's Rotom's Trick nor the
+    player's Alakazam's swaps the Leftovers and the Charcoal they hold
+    (Ian, 2026-12-22)."""
     from .test_fightai import battle
     b = battle([("Rotom", 40, "Levitate", ["Trick", "Thunderbolt"], "Leftovers")],
                [("Alakazam", 40, "Synchronize", ["Trick", "Psychic"], "Charcoal")])
@@ -3318,14 +3317,9 @@ def swap_items_checks():
     pl.use_move(b, rot, fs.move("Trick"), zam, True)
     after_trainer = (zam.item, rot.item)
     pl.use_move(b, zam, fs.move("Trick"), rot, False)
-    after_player = (zam.item, rot.item)
-    zam.hp = zam.maxhp // 2
-    hp = zam.hp
-    fs.end_of_turn(b)
-    got = (after_trainer, after_player, zam.hp - hp)
-    ok = got == (("Charcoal", "Leftovers"), ("Leftovers", "Charcoal"), zam.maxhp // 16)
-    return [("the readings' Trick swaps for the player and not for the trainer", ok,
-             f"(items after the Rotom's Trick, after the Alakazam's, HP the Leftovers gave back) {got}")]
+    got = (after_trainer, (zam.item, rot.item))
+    return [("the readings' Trick swaps nothing in a trainer battle", got == (("Charcoal", "Leftovers"),) * 2,
+             f"(items after the Rotom's Trick, after the Alakazam's) {got}")]
 
 
 def pluck_checks():
@@ -5113,16 +5107,16 @@ def gooey_checks():
 def pickpocket_checks():
     """Pickpocket on the calculator's real rows (approved 2026-10-14): a
     trainer's Machop holding a Black Belt Karate Chops the player's
-    Weavile, which takes the Belt, and the Machop's next Karate Chop does
-    less, by its item twin's row."""
+    Weavile, which takes nothing (Ian, 2026-12-22), so the Machop's next
+    Karate Chop does as much."""
     b, mach, wea = b8_battle([("Machop", 30, "Guts", ["Karate Chop"], "Black Belt")],
                              [("Weavile", 30, "Pickpocket", ["Ice Shard"])])
     wea.hp = wea.maxhp = 10 ** 6
     belted = b.damage(mach, wea, fs.move("Karate Chop"), roll=15)
     pl.use_move(b, mach, fs.move("Karate Chop"), wea, True)
     bare = b.damage(mach, wea, fs.move("Karate Chop"), roll=15)
-    ok = wea.item == "Black Belt" and mach.item is None and bare < belted
-    return [("the readings' Pickpocket takes a contact attacker's item", ok,
+    ok = wea.item is None and mach.item == "Black Belt" and bare == belted
+    return [("the readings' Pickpocket takes nothing from a trainer", ok,
              f"Weavile holds {wea.item}, Machop {mach.item}; Karate Chop with the Belt {belted}, after {bare}")]
 
 
@@ -5144,16 +5138,16 @@ def long_reach_checks():
 @b11
 def magician_checks():
     """Magician on the calculator's real rows (approved 2026-10-14): the
-    player's Delphox's Ember takes a trainer's Machop's Black Belt, and the
-    Machop's Karate Chop then does less, by its item twin's row."""
+    player's Delphox's Ember leaves a trainer's Machop its Black Belt (Ian,
+    2026-12-22), so the Machop's Karate Chop still does as much."""
     b, mach, delph = b8_battle([("Machop", 30, "Guts", ["Karate Chop"], "Black Belt")],
                                [("Delphox", 30, "Magician", ["Ember"])])
     mach.hp = mach.maxhp = 10 ** 6
     belted = b.damage(mach, delph, fs.move("Karate Chop"), roll=15)
     pl.use_move(b, delph, fs.move("Ember"), mach, True)
     bare = b.damage(mach, delph, fs.move("Karate Chop"), roll=15)
-    ok = delph.item == "Black Belt" and mach.item is None and bare < belted
-    return [("the readings' Magician takes the target's item", ok,
+    ok = delph.item is None and mach.item == "Black Belt" and bare == belted
+    return [("the readings' Magician takes nothing from a trainer", ok,
              f"Delphox holds {delph.item}, Machop {mach.item}; Karate Chop with the Belt {belted}, after {bare}")]
 
 

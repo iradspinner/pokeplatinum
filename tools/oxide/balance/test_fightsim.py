@@ -2157,11 +2157,9 @@ def check_bind(results):
 
 def check_steal_item(results):
     """Thief and Covet (approved 2026-10-14; effect script 105,
-    BtlCmd_TryStealItem): the player's Pokemon takes the target's item when
-    it holds none, on a knockout too; it takes nothing while holding an
-    item, through a Substitute, from Sticky Hold (unless Mold Breaker) or
-    when its own item was knocked off. A trainer's Thief takes nothing: the
-    player's Pokemon keeps its item."""
+    BtlCmd_TryStealItem) take nothing in a trainer battle, from either side
+    and in every case that once stole (Ian, 2026-12-22: trainers cannot be
+    stolen from)."""
     def thief(user_item=None, foe_item="Leftovers", foe_ability=None, ability=None, sub=0, foe_hp=None,
               knocked=False, trainer=False):
         if trainer:
@@ -2180,20 +2178,16 @@ def check_steal_item(results):
            "through a Substitute": thief(sub=30), "Sticky Hold": thief(foe_ability="Sticky Hold"),
            "Sticky Hold, Mold Breaker": thief(foe_ability="Sticky Hold", ability="Mold Breaker"),
            "its own item knocked off": thief(knocked=True), "a trainer's Thief": thief(trainer=True)}
-    want = {"empty-handed": ("Leftovers", None), "on a knockout": ("Leftovers", None),
-            "holding an item": ("Charcoal", "Leftovers"), "through a Substitute": (None, "Leftovers"),
-            "Sticky Hold": (None, "Leftovers"), "Sticky Hold, Mold Breaker": ("Leftovers", None),
-            "its own item knocked off": (None, "Leftovers"), "a trainer's Thief": (None, "Leftovers")}
-    results.append(("Thief takes an item for the player's empty-handed Pokemon only", got == want,
+    want = {case: (None, "Leftovers") for case in got}
+    want["holding an item"] = ("Charcoal", "Leftovers")
+    results.append(("Thief takes nothing in a trainer battle, from either side", got == want,
                     f"(thief's item, target's item) {got}"))
 
 
 def check_swap_items(results):
     """Trick and Switcheroo (approved 2026-10-14; effect script 177,
-    BtlCmd_TrySwapItems): the player's swaps its item with its target's, an
-    empty hand too; nothing swaps when neither holds an item, through a
-    Substitute, into Sticky Hold (unless Mold Breaker) or once either's item
-    was knocked off. A trainer's Trick swaps nothing."""
+    BtlCmd_TrySwapItems) swap nothing in a trainer battle, from either side
+    and in every case that once swapped (Ian, 2026-12-22)."""
     def trick(user_item="Charcoal", foe_item="Leftovers", foe_ability=None, ability=None, sub=0,
               knocked=False, trainer=False, name="Trick"):
         if trainer:
@@ -2211,12 +2205,10 @@ def check_swap_items(results):
            "Sticky Hold": trick(foe_ability="Sticky Hold"),
            "Sticky Hold, Mold Breaker": trick(foe_ability="Sticky Hold", ability="Mold Breaker"),
            "the target's item knocked off": trick(foe_item=None, knocked=True), "a trainer's Trick": trick(trainer=True)}
-    want = {"Trick": ("Leftovers", "Charcoal"), "Switcheroo": ("Leftovers", "Charcoal"),
-            "an empty hand": ("Leftovers", None), "neither holds one": (None, None),
-            "through a Substitute": ("Charcoal", "Leftovers"), "Sticky Hold": ("Charcoal", "Leftovers"),
-            "Sticky Hold, Mold Breaker": ("Leftovers", "Charcoal"), "the target's item knocked off": ("Charcoal", None),
-            "a trainer's Trick": ("Charcoal", "Leftovers")}
-    results.append(("Trick and Switcheroo swap items for the player's side only", got == want,
+    want = {case: ("Charcoal", "Leftovers") for case in got}
+    want.update({"an empty hand": (None, "Leftovers"), "neither holds one": (None, None),
+                 "the target's item knocked off": ("Charcoal", None)})
+    results.append(("Trick and Switcheroo swap nothing in a trainer battle, from either side", got == want,
                     f"(user's item, target's item) {got}"))
 
 
@@ -6123,28 +6115,34 @@ def check_gooey(results):
 def check_pickpocket(results):
     """Pickpocket (approved 2026-10-14; BattleSystem_TriggerAbilityOnHit,
     subscript_pickpocket and TryPickpocket): a contact hit hands the
-    attacker's item to an empty-handed holder; not from a hit without
-    contact, not to a holder with an item, not from a Sticky Hold user, and
-    not on a Dragon Tail that will drag the holder out (Ian, 2026-10-15),
-    though with no one to drag in it steals."""
+    attacker's item to a trainer's empty-handed holder; not from a hit
+    without contact, not to a holder with an item, not from a Sticky Hold
+    user, and not on a Dragon Tail that will drag the holder out (Ian,
+    2026-10-15), though with no one to drag in it steals. The player's
+    holder takes nothing from a trainer (Ian, 2026-12-22)."""
     from . import perfectline as pl
     out = {}
-    for case, name, held, ab, bench in (("Tackle", "Tackle", None, None, True), ("Swift", "Swift", None, None, True),
-                                        ("holding", "Tackle", "Oran Berry", None, True),
-                                        ("Sticky Hold", "Tackle", None, "Sticky Hold", True),
-                                        ("Dragon Tail", "Dragon Tail", None, None, True),
-                                        ("Dragon Tail, no bench", "Dragon Tail", None, None, False)):
-        b, p, foe = b11_battle(["Tackle"], [name], {("b", name): [10] * 16})
+    for case, name, held, ab, bench, holder in (
+            ("Tackle", "Tackle", None, None, True, "b"), ("Swift", "Swift", None, None, True, "b"),
+            ("holding", "Tackle", "Oran Berry", None, True, "b"),
+            ("Sticky Hold", "Tackle", None, "Sticky Hold", True, "b"),
+            ("Dragon Tail", "Dragon Tail", None, None, True, "b"),
+            ("Dragon Tail, no bench", "Dragon Tail", None, None, False, "b"),
+            ("the player's holder", "Tackle", None, None, True, "p")):
+        b, p, foe = b11_battle([name], [name], {(s, name): [10] * 16 for s in "pb"})
+        dfn, att, side = (foe, p, b.b) if holder == "b" else (p, foe, b.p)
         if bench:
-            b.p.mons.append(fs.Mon("p1", b.st["pokemon"]["p0"], b.st["info"]["p0"], ["Tackle"], "p"))
-        p.ability, p.item, foe.ability, foe.item = "Pickpocket", held, ab, "Sitrus Berry"
-        foe.stages["acc"] = 6                # Dragon Tail sure to land
-        pl.use_move(b, foe, fs.move(name), p, True)
-        out[case] = (p.item, foe.item)
+            key = dfn.key
+            side.mons.append(fs.Mon(holder + "1", b.st["pokemon"][key], b.st["info"][key], ["Tackle"], holder))
+        dfn.ability, dfn.item, att.ability, att.item = "Pickpocket", held, ab, "Sitrus Berry"
+        att.stages["acc"] = 6                # Dragon Tail sure to land
+        pl.use_move(b, att, fs.move(name), dfn, True)
+        out[case] = (dfn.item, att.item)
     want = {"Tackle": ("Sitrus Berry", None), "Swift": (None, "Sitrus Berry"),
             "holding": ("Oran Berry", "Sitrus Berry"), "Sticky Hold": (None, "Sitrus Berry"),
-            "Dragon Tail": (None, "Sitrus Berry"), "Dragon Tail, no bench": ("Sitrus Berry", None)}
-    results.append(("Pickpocket takes a contact attacker's item", out == want, str(out)))
+            "Dragon Tail": (None, "Sitrus Berry"), "Dragon Tail, no bench": ("Sitrus Berry", None),
+            "the player's holder": (None, "Sitrus Berry")}
+    results.append(("Pickpocket takes a contact attacker's item, for a trainer only", out == want, str(out)))
 
 
 @b11
@@ -6168,11 +6166,8 @@ def check_long_reach(results):
 
 @b11
 def check_magician(results):
-    """Magician (approved 2026-10-14; BattleSystem_TriggerAbilityOnHit after
-    its switch, subscript_magician): the player's empty-handed holder's hit,
-    contact or not, takes the target's item; not with an item in hand, not
-    through Sticky Hold, not when the target's own on-hit ability answered
-    (Rough Skin), and never for a trainer's holder (TryStealItem)."""
+    """Magician (approved 2026-10-14; subscript_magician) takes nothing in a
+    trainer battle, for either side (TryStealItem; Ian, 2026-12-22)."""
     from . import perfectline as pl
     out = {}
     rolls = {(s, m): [10] * 16 for s in "pb" for m in ("Swift", "Tackle")}
@@ -6186,10 +6181,10 @@ def check_magician(results):
         att.ability, att.item, dfn.ability, dfn.item = "Magician", held, ab, "Sitrus Berry"
         pl.use_move(b, att, fs.move(name), dfn, True)
         out[case] = (att.item, dfn.item)
-    want = {"Swift": ("Sitrus Berry", None), "Tackle": ("Sitrus Berry", None),
+    want = {"Swift": (None, "Sitrus Berry"), "Tackle": (None, "Sitrus Berry"),
             "holding": ("Oran Berry", "Sitrus Berry"), "Sticky Hold": (None, "Sitrus Berry"),
             "Rough Skin": (None, "Sitrus Berry"), "trainer's": (None, "Sitrus Berry")}
-    results.append(("Magician takes the target's item after a hit", out == want, str(out)))
+    results.append(("Magician takes nothing in a trainer battle", out == want, str(out)))
 
 
 @b11

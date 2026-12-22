@@ -34,7 +34,8 @@ type 2, whose script is 8000 plus the item's obtained-flag offset in
 gHiddenItems), NPC gifts (the item set into VAR_0x8004 before a give
 script), and shops: marts (a common stock gated by badge count, and each
 city's specialties) and the Veilstone Game Corner's prize counter. The
-Battle Frontier's prize counters are not read.
+Battle Frontier's prize counters are not read: the Frontier and its
+currencies are out of scope and count as unobtainable (Ian, 2026-12-22).
 """
 import collections
 import functools
