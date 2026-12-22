@@ -1,30 +1,5 @@
 {
-    "bg_events": [
-        {
-            "script": 8130,
-            "type": 2,
-            "x": 627,
-            "z": 370,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8173,
-            "type": 2,
-            "x": 636,
-            "z": 389,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8204,
-            "type": 2,
-            "x": 621,
-            "z": 331,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        }
-    ],
+    "bg_events": [],
     "object_events": [
         {
             "id": "LOCALID_ARROW_SIGNPOST_FIGHT_AREA",
@@ -76,27 +51,12 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_RARE_CANDY",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_ROUTE_225_RARE_CANDY",
-            "script": 7050,
-            "initial_dir": 0,
-            "data": [],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 637,
-            "z": 394,
-            "y": 0
-        },
-        {
-            "id": "LOCALID_ITEM_HP_UP",
+            "id": "LOCALID_ITEM_BOTTLE_CAP",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_ROUTE_225_HP_UP",
-            "script": 7045,
+            "script": 7478,
             "initial_dir": 0,
             "data": [],
             "movement_range_x": 0,
@@ -204,12 +164,12 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_REVIVE",
+            "id": "LOCALID_ITEM_CHOPLE_BERRY",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_ROUTE_225_REVIVE",
-            "script": 7028,
+            "script": 7189,
             "initial_dir": 0,
             "data": [],
             "movement_range_x": 0,

@@ -33,14 +33,6 @@
             "player_facing_dir": "BG_EVENT_DIR_ALL"
         },
         {
-            "script": 8208,
-            "type": 2,
-            "x": 55,
-            "z": 41,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
             "script": 8209,
             "type": 2,
             "x": 92,
@@ -96,19 +88,20 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_ESCAPE_ROPE",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
+            "id": "LOCALID_ROCK_SMASH_11",
+            "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_WAYWARD_CAVE_1F_ESCAPE_ROPE",
-            "script": 7078,
+            "hidden_flag": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_11",
+            "script": 10001,
             "initial_dir": 0,
             "data": [  ],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 44,
-            "z": 15,
-            "y": 0
+            "x": 88,
+            "z": 27,
+            "y": 0,
+            "clone_id": 25
         },
         {
             "id": "LOCALID_MIRA",
@@ -423,21 +416,6 @@
             "movement_range_z": 0,
             "x": 66,
             "z": 52,
-            "y": 0
-        },
-        {
-            "id": "LOCALID_ROCK_SMASH_11",
-            "graphics_id": "OBJ_EVENT_GFX_ROCK_SMASH",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_11",
-            "script": 10001,
-            "initial_dir": 0,
-            "data": [  ],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 88,
-            "z": 27,
             "y": 0
         }
     ],

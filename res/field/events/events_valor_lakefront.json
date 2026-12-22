@@ -15,22 +15,6 @@
             "z": 773,
             "y": 0,
             "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8166,
-            "type": 2,
-            "x": 692,
-            "z": 801,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8180,
-            "type": 2,
-            "x": 716,
-            "z": 745,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
         }
     ],
     "object_events": [
@@ -92,21 +76,6 @@
             "movement_range_z": 0,
             "x": 712,
             "z": 783,
-            "y": 0
-        },
-        {
-            "id": "LOCALID_ITEM_ULTRA_BALL",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_VALOR_LAKEFRONT_ULTRA_BALL",
-            "script": 7002,
-            "initial_dir": 0,
-            "data": [],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 717,
-            "z": 748,
             "y": 0
         },
         {
@@ -201,12 +170,12 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_IRON",
+            "id": "LOCALID_ITEM_GANLON_BERRY",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_VALOR_LAKEFRONT_IRON",
-            "script": 7047,
+            "script": 7202,
             "initial_dir": 0,
             "data": [],
             "movement_range_x": 0,

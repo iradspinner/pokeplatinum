@@ -1,30 +1,5 @@
 {
-    "bg_events": [
-        {
-            "script": 8013,
-            "type": 2,
-            "x": 13,
-            "z": 18,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8271,
-            "type": 2,
-            "x": 4,
-            "z": 5,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8272,
-            "type": 2,
-            "x": 7,
-            "z": 26,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        }
-    ],
+    "bg_events": [],
     "object_events": [
         {
             "id": "LOCALID_ROCK_SMASH_1",
@@ -87,12 +62,12 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_PROTEIN",
+            "id": "LOCALID_ITEM_ADAMANT_MINT",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_MT_CORONET_1F_SOUTH_PROTEIN",
-            "script": 7046,
+            "script": 7482,
             "initial_dir": 0,
             "data": [],
             "movement_range_x": 0,

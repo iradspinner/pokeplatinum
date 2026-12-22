@@ -298,6 +298,53 @@ for _m, _why in (("galactic_hq_1f", "Fredrick at his room's neck; Officers Phobo
     DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; then " + _why
                                 if f"events_{_m}" in DIVERGED else _why)
 
+# Six neighbour copies pointed at the wrong object once trainers were taken off
+# Routes 205 and 212, so a copy could stand in for an item ball or a trainer.
+for _m in ("eterna_city", "pastoria_city", "route_212_south"):
+    DIVERGED[f"events_{_m}"] += (
+        "; then its copies of the next map's objects given that map's ids again (2026-12-22)")
+
+
+# Vitamins leave the game (Ian, 2026-12-22), Veilstone's counter with them.
+DIVERGED["events_veilstone_store_2f"] = "the vitamin counter's clerk removed (Ian, 2026-12-22)"
+
+
+# Finds that gave the player nothing (Rare Candies, Revives, X items, vitamins,
+# things that only sell, and shop goods the shops already stock) either hold
+# something useful or are gone (Ian, 2026-12-22: "fewer, better finds"). Where a
+# script or a neighbour's copy names objects by number, the last object fills
+# the removed ball's place and keeps its old number in clone_id.
+_why = "useless item balls and hidden items replaced or removed (Ian, 2026-12-22)"
+for _m in ("acuity_lakefront", "amity_square", "canalave_city", "eterna_city",
+          "eterna_forest", "floaroma_meadow", "fuego_ironworks_building",
+          "fuego_ironworks_outside", "galactic_hq_2f", "galactic_hq_3f", "galactic_hq_b2f",
+          "great_marsh_1", "great_marsh_3", "great_marsh_4", "great_marsh_5",
+          "great_marsh_6", "hearthome_city", "iron_island_b1f_right_room",
+          "iron_island_b2f_left_room", "jubilife_city", "lake_valor_drained",
+          "mt_coronet_1f_north_room_1", "mt_coronet_1f_south", "mt_coronet_1f_tunnel_room",
+          "mt_coronet_2f", "mt_coronet_3f", "mt_coronet_4f_rooms_1_and_2", "mt_coronet_5f",
+          "mt_coronet_b1f", "mt_coronet_outside_north", "mt_coronet_outside_south",
+          "old_chateau_dining_area", "oreburgh_city", "oreburgh_gate_b1f",
+          "oreburgh_mine_b1f", "oreburgh_mine_b2f", "pastoria_city",
+          "pokemon_mansion_maids_room", "ravaged_path", "resort_area", "route_202",
+          "route_203", "route_204_north", "route_204_south", "route_205_north",
+          "route_205_south", "route_206", "route_207", "route_208", "route_209",
+          "route_209_lost_tower_3f", "route_209_lost_tower_4f", "route_210_north",
+          "route_210_south", "route_211_east", "route_212_north", "route_212_south",
+          "route_213", "route_214", "route_215", "route_216", "route_217", "route_218",
+          "route_219", "route_220", "route_221", "route_222", "route_223", "route_224",
+          "route_225", "route_226", "route_227", "route_228", "route_229", "route_230",
+          "snowpoint_city", "snowpoint_temple_b1f", "solaceon_ruins_room_7",
+          "solaceon_town", "stark_mountain_room_1", "stark_mountain_room_2",
+          "sunyshore_city", "survival_area", "team_galactic_eterna_building_2f",
+          "team_galactic_eterna_building_3f", "team_galactic_eterna_building_4f",
+          "trainers_school", "valley_windworks_outside", "valor_lakefront",
+          "veilstone_city", "verity_lakefront", "victory_road_1f", "victory_road_1f_room_2",
+          "victory_road_2f", "victory_road_b1f", "wayward_cave_1f", "wayward_cave_b1f"):
+    DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; then " + _why
+                                if f"events_{_m}" in DIVERGED else _why)
+
+
 def render(record, existing, index):
     """One object event as the repo spells it, keeping the existing id."""
     out = {}

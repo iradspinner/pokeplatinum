@@ -1,22 +1,6 @@
 {
     "bg_events": [
         {
-            "script": 8033,
-            "type": 2,
-            "x": 565,
-            "z": 694,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8032,
-            "type": 2,
-            "x": 522,
-            "z": 714,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
             "script": 2,
             "type": 0,
             "x": 566,
@@ -45,22 +29,6 @@
             "type": 0,
             "x": 567,
             "z": 713,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8035,
-            "type": 2,
-            "x": 550,
-            "z": 710,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8153,
-            "type": 2,
-            "x": 539,
-            "z": 722,
             "y": 0,
             "player_facing_dir": "BG_EVENT_DIR_ALL"
         }
@@ -248,36 +216,6 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_GREAT_BALL",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_ROUTE_209_GREAT_BALL",
-            "script": 7003,
-            "initial_dir": 0,
-            "data": [  ],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 527,
-            "z": 708,
-            "y": 0
-        },
-        {
-            "id": "LOCALID_ITEM_HYPER_POTION",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_ROUTE_209_HYPER_POTION",
-            "script": 7025,
-            "initial_dir": 0,
-            "data": [  ],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 557,
-            "z": 720,
-            "y": 0
-        },
-        {
             "id": "LOCALID_ITEM_TM47",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
@@ -293,12 +231,12 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_CALCIUM",
+            "id": "LOCALID_ITEM_MODEST_MINT",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_ROUTE_209_CALCIUM",
-            "script": 7049,
+            "script": 7476,
             "initial_dir": 0,
             "data": [  ],
             "movement_range_x": 0,

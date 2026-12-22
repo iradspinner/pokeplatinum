@@ -149,7 +149,7 @@ BOOL ScrCmd_PokeMartSpecialties(ScriptContext *ctx)
     shopItems[count] = SHOP_ITEM_END;
 
     if ((martID == MART_SPECIALTIES_ID_VEILSTONE_1F_RIGHT) || (martID == MART_SPECIALTIES_ID_VEILSTONE_1F_LEFT)
-        || (martID == MART_SPECIALTIES_ID_VEILSTONE_2F_UP) || (martID == MART_SPECIALTIES_ID_VEILSTONE_2F_MID)
+        || (martID == MART_SPECIALTIES_ID_VEILSTONE_2F_UP)
         || (martID == MART_SPECIALTIES_ID_VEILSTONE_3F_UP) || (martID == MART_SPECIALTIES_ID_VEILSTONE_3F_DOWN)
         || (martID == MART_SPECIALTIES_ID_VEILSTONE_B1F)) {
         incBuyCount = TRUE;

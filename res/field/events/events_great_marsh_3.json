@@ -11,12 +11,12 @@
     ],
     "object_events": [
         {
-            "id": "LOCALID_ITEM_GREAT_BALL",
+            "id": "LOCALID_ITEM_RINDO_BERRY",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_GREAT_MARSH_3_GREAT_BALL",
-            "script": 7003,
+            "script": 7187,
             "initial_dir": 0,
             "data": [],
             "movement_range_x": 0,

@@ -788,7 +788,13 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
     (they walk in from the west and leave the same way).
   - Aroma Lady Hannah, Route 208, in the grass just east of where the
     mountain path opens into the flower field; she looks west at the opening.
-
+- [ ] **Fewer, better finds, early** (`claude/project-thread-vgbzge`, Ian,
+  2026-12-22). Route 203's far ball gives a Chilan Berry and the Trainers'
+  School's a Naughty Mint; Route 202 has no ball. In Eterna City the Super
+  Potion ball is gone, and the city's people and its scenes still move as
+  before. Walk from Eterna City west onto Route 205 and back: the signpost and
+  the four berry plots at the edge stay as they are. The Dowsing Machine finds
+  nothing where an item is gone.
 - [ ] **Abilities that act outside battle** (2026-12-22, Ian's pick to add
   seven). Each needs the Pokemon in the first slot, fainted or not. Flash Fire
   (Vulpix, or some Ponyta and Houndour, Route 207): about half of Oreburgh
@@ -1336,7 +1342,16 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   Capsule once, and the TM ball there still gives its TM. Hiker Alexander
   (Route 208) and Dragon Tamer Patrick (Route 210 North) are still behind
   their Rock Climb walls, now at 56 and 57.
-
+- [ ] **The vitamin counter is gone** (`claude/project-thread-vgbzge`, Ian,
+  2026-12-22). On the Veilstone Dept. Store's 2F, one clerk is left at each
+  side counter and the middle one is empty; the floor's sign and its people no
+  longer offer vitamins, and the two remaining clerks sell what they sold.
+- [ ] **Fewer, better finds, mid-game** (the same branch). On Route 212 South,
+  the balls give a Calm Mint and a Kebia Berry, and the hidden spots a Black
+  Sludge and a Heart Scale. Walk from Route 212 South into Pastoria and back:
+  the Collector at the edge stands once and stays. Route 210 South's four
+  Psyduck still clear the road, Wayward Cave's Mira still follows and leaves,
+  and Stark Mountain's scenes with Buck and the Commanders still play.
 ## 5. The ordinary ROM, after the League
 
 On a save with the National Dex and the game beaten:
@@ -1365,7 +1380,10 @@ On a save with the National Dex and the game beaten:
 - [ ] With the lookout's daily Pokemon cut (2026-09-30, `oxidex-bugs-0930`): a Safari Game in any Great Marsh area meets only that area's own table, and the lookout's binoculars show a species from it.
 - [ ] If a GBA game can be put in melonDS's second slot, no route gains its
   species.
-
+- [ ] **The Battleground's gifts** (`claude/project-thread-vgbzge`, Ian,
+  2026-12-22): Buck gives five Impish Mints, Riley five Adamant, Marley five
+  Jolly, Mira five Modest and Dahlia five Calm, and Cheryl five Bottle Caps,
+  each line naming what it gives.
 ## Passed
 
 Ticked checks move here with the date they passed.

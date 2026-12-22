@@ -212,12 +212,12 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_AMULET_COIN",
+            "id": "LOCALID_ITEM_LIGHT_BALL",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_AMITY_SQUARE_AMULET_COIN",
-            "script": 7223,
+            "script": 7236,
             "initial_dir": 0,
             "data": [],
             "movement_range_x": 0,

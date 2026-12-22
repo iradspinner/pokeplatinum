@@ -139,12 +139,12 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_PROTEIN",
+            "id": "LOCALID_ITEM_ROSELI_BERRY",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_ROUTE_229_PROTEIN",
-            "script": 7046,
+            "script": 7487,
             "initial_dir": 0,
             "data": [],
             "movement_range_x": 0,
