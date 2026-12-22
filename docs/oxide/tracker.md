@@ -20,6 +20,7 @@ Before alpha 1, Ian decides which bosses besides Roark get the full redesign; th
 
 **Waiting on Ian**, each with its entry below:
 - The in-game checks (`ingame-checklist.md`): from 2026-11-01, Barry 5, Riley's door fight and the B2F tag battle with Boreas and Laverna, Argenta at Pal Park, Jubilife at four a side and the walk of Candice's split's mandatory fights; from the split pass of 2026-10-29, the moved trainers, Route 210 South's way in from Solaceon among them, where Rancher Marco and Teri and Tia now stand within four rows; from 2026-11-03, set 45's Crunch into Skarmory (Steel's chart) and the Ice levers' three checks, with Byron's and Candice's new teams met in play.
+- Volkner through the League: twelve choices in [league-plan.md](league-plan.md) (2026-12-22), a plan only, with the bosses, Palmer, the Regis, the orb guards, levels and mandatory fights. Nothing is built.
 - HQ's officers: Ian's redrafts of Hesperid and Argo landed at 1db1f8b31 (2026-11-04, `hq-officers-check.md`), Argo's Rampardos Lonely with Check HP and Risky added to his flags; the HQ pass's other helper drafts wait for his redraft too (`hq-split.md`).
 - The last Galactic split in play, landed 2026-12-22: Mars, the heal and Jupiter at Stark Mountain, Spear Pillar beside Barry, the climb and its ordinary trainers ([galactic-build.md](galactic-build.md)), and Cyrus 3's two hidden teams ([cyrus3-build.md](cyrus3-build.md)). The checks are in `ingame-checklist.md`.
 - QA itself, and the in-game checks (`ingame-checklist.md`; add new ones there).
