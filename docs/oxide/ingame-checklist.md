@@ -803,6 +803,16 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   before. Walk from Eterna City west onto Route 205 and back: the signpost and
   the four berry plots at the edge stay as they are. The Dowsing Machine finds
   nothing where an item is gone.
+- [ ] **Abilities that act outside battle** (2026-12-22, Ian's pick to add
+  seven). Each needs the Pokemon in the first slot, fainted or not. Flash Fire
+  (Vulpix, or some Ponyta and Houndour, Route 207): about half of Oreburgh
+  Mine's encounters are Magby, against 1 in 100 without it. Lightning Rod
+  (some Rhyhorn, Oreburgh Mine): about half of Route 203's are Shinx, against 1
+  in 10. Suction Cups (some Octillery, from Remoraid at 25): the Old Rod bites
+  about twice as often where bites are scarce. Cute Charm (Skitty, Jubilife
+  City): most catches are the opposite gender. Fished Shellos match the sea of
+  their map: pink in the west (Route 218), blue in the east (Route 222).
+
 ## 4. The ordinary ROM, mid-game
 
 - [ ] **Solaceon's north house** (2026-10-07, `main-tm-items`): only the old
