@@ -964,6 +964,10 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   distorted!", the slower Pokemon moves first all fight, "The twisted dimensions
   returned to normal!" never appears, a Trick Room from either side fails, and
   Saturn's AI never chooses it.
+  Then, for his new team: Wailord, Rhyperior, Stakataka and Dhelmise each move
+  before your whole team unless you hold the Macho Brace; Uxie is hit by a
+  Ground move (its Iron Ball grounds it); Wailord uses Water Spout at full
+  health; Stakataka's Defense rises after it knocks a Pokemon out.
 - [ ] **(live)** Element 6's Phase 4 catch-up (`docs/oxide/battle-ai/README.md`),
   in Volkner's battle: lead with a Lightning Rod Pokemon (Electrike's line or
   Rhyhorn's), break at the end of `TrainerAI_MainSingles` and read
