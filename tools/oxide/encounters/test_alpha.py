@@ -189,7 +189,7 @@ def check_ticks(results, data, root):
     hidden = next(p["flag"] for _s, _z, p in _all(data, "pickups") if p["how"] == "hidden")
     set_ = [start + ids["TRAINER_RIVAL_ROUTE_201_TURTWIG"], start + ids["TRAINER_YOUNGSTER_TRISTAN"],
             ball, hidden]
-    save = T.make_save([], {}, box_size=T.BOX_SIZE_30, flags=set_)
+    save = T.make_save([], {}, box_size=T.BOX_SIZE_30, badges=0, flags=set_)
     got = alpha.ticks(root, save)
     beaten = sorted(k for k, v in got["trainers"].items() if v)
     taken = sorted(int(k) for k, v in got["pickups"].items() if v)
@@ -198,7 +198,17 @@ def check_ticks(results, data, root):
                     and taken == sorted([ball, hidden])
                     and len(got["trainers"]) == len(targets["trainers"]),
                     f"beaten {beaten}, taken {taken}"))
-    empty = alpha.ticks(root, T.make_save([], {}, box_size=T.BOX_SIZE_30))
+    # The game sets no beaten flag for a battle a script starts: the badge, or
+    # the variable or flag the script sets next, ticks it.
+    scripted_ = alpha.ticks(root, T.make_save([], {}, box_size=T.BOX_SIZE_30, badges=1,
+                                              variables={"VAR_ROUTE_203_RIVAL_STATE": 1}))
+    won = sorted(k for k, v in scripted_["trainers"].items() if v)
+    results.append(("a boss whose battle a script starts is ticked by what the script leaves",
+                    won == ["barry_2", "roark"], f"{won}"))
+    markers, bosses = alpha.win_markers(root), [k for k in targets["trainers"] if not k.startswith("TRAINER_")]
+    bare = [k for k in bosses if k not in markers]
+    results.append(("the signs name bosses the page has", len(set(markers) & set(bosses)) > 30, f"no sign: {bare}"))
+    empty = alpha.ticks(root, T.make_save([], {}, box_size=T.BOX_SIZE_30, badges=0))
     # A planned trainer (the Game Corner challenger before step 10) has no id
     # yet, so nothing in the save can tick it.
     page_keys = {t["key"] for _s, _z, t in _all(data, "trainers") if not t.get("planned")}

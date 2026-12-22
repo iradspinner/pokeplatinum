@@ -60,7 +60,7 @@ from ..balance import splits as bsplits
 from ..balance import walk
 from ..balance import world
 
-ORDER_FILE = "docs/oxide/encounters/run-order.json"
+ORDER_FILE = alpha.RUN_ORDER
 RUN_FILE = "docs/oxide/encounters/companion-run.json"
 URL = "http://127.0.0.1:8765/api/live"
 SPLITS = required.SPLITS
@@ -119,11 +119,7 @@ class Save:
 
     def marker(self, m):
         """Whether what a win sets is set: a badge, a flag or a variable."""
-        if "all" in m:
-            return all(self.marker(x) for x in m["all"])
-        if "badge" in m:
-            return bool(self.badge_mask >> m["badge"] & 1)
-        return savefile._marker_set(self.data, self.n0, self.lay, m)
+        return savefile.marker_in(self.data, self.n0, self.lay, m)
 
     def flags(self, numbers):
         """The flags among these that are set, from the block already found."""

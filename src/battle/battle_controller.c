@@ -25,6 +25,10 @@
 #include "move_table.h"
 #include "party.h"
 #include "pokemon.h"
+
+#ifdef OXIDE_SELFTEST
+#include "self_test.h"
+#endif
 #include "unk_0202F1D4.h"
 #include "unk_0207A6DC.h"
 
@@ -1080,6 +1084,10 @@ void BattleController_EmitUpdateHPGauge(BattleSystem *battleSys, BattleContext *
     Pokemon *pokemon = BattleSystem_GetPartyPokemon(battleSys, battler, battleCtx->selectedPartySlot[battler]);
     int species = Pokemon_GetValue(pokemon, MON_DATA_SPECIES, NULL);
     int level = Pokemon_GetValue(pokemon, MON_DATA_LEVEL, NULL);
+
+#ifdef OXIDE_SELFTEST
+    SelfTest_LogHP(battleSys, battler, battleCtx->hpCalcTemp);
+#endif
 
     message.command = BATTLE_COMMAND_UPDATE_HP_GAUGE;
     message.level = battleCtx->battleMons[battler].level;

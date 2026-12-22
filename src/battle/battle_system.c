@@ -5,6 +5,7 @@
 
 #include "constants/battle.h"
 #include "constants/battle/battle_script.h"
+#include "constants/charcode.h"
 #include "constants/forms.h"
 #include "constants/game_options.h"
 #include "constants/heap.h"
@@ -15,6 +16,7 @@
 #include "generated/species.h"
 #include "generated/trainer_message_types.h"
 #include "generated/trainer_score_events.h"
+#include "generated/trainers.h"
 
 #include "struct_decls/battle_system.h"
 #include "struct_defs/battle_system.h"
@@ -69,6 +71,10 @@
 #include "trainer_data.h"
 #include "trainer_info.h"
 #include "tv_segment.h"
+
+#ifdef OXIDE_SELFTEST
+#include "self_test.h"
+#endif
 #include "unk_0202F1D4.h"
 
 static void BattleMessage_CheckSide(BattleSystem *battleSys, BattleMessage *battleMsg);
@@ -1357,6 +1363,10 @@ void BattleSystem_Record(BattleSystem *battleSys, int battler, u8 action)
 
 BOOL BattleSystem_ReadNextRecordedInput(BattleSystem *battleSys, int battler, u8 *outInput)
 {
+#ifdef OXIDE_SELFTEST
+    *outInput = SelfTest_NextInput(battleSys, battler);
+    return FALSE;
+#else
     BOOL result;
 
     *outInput = 0xFF;
@@ -1370,6 +1380,7 @@ BOOL BattleSystem_ReadNextRecordedInput(BattleSystem *battleSys, int battler, u8
     }
 
     return result;
+#endif
 }
 
 u8 BattleSystem_CollectNewRecordedInputs(BattleSystem *battleSys, u8 *outBuffer)
@@ -2291,6 +2302,13 @@ static void BattleMessage_SetTrainerClassName(BattleSystem *battleSys, u32 idx, 
 static void BattleMessage_SetTrainerName(BattleSystem *battleSys, u32 idx, int battler)
 {
     Trainer *trainer = BattleSystem_GetTrainer(battleSys, battler);
+
+    // Oxide: a name too long for the field was left empty by Trainer_Encounter.
+    if (trainer->name[0] == CHAR_EOS && Battler_GetTrainerID(battleSys, battler) != TRAINER_NONE) {
+        StringTemplate_SetTrainerName(battleSys->strFormatter, idx, Battler_GetTrainerID(battleSys, battler));
+        return;
+    }
+
     StringTemplate_SetTrainerNameBattle(battleSys->strFormatter, idx, trainer);
 }
 
@@ -2311,6 +2329,10 @@ static void BattleMessage_Format(BattleSystem *battleSys, MessageLoader *msgLoad
     String *string = MessageLoader_GetNewString(msgLoader, battleMsg->id);
     StringTemplate_Format(battleSys->strFormatter, battleSys->msgBuffer, string);
     String_Free(string);
+
+#ifdef OXIDE_SELFTEST
+    SelfTest_LogMessage(battleSys, String_GetData(battleSys->msgBuffer));
+#endif
 }
 
 static BOOL BattleMessage_Callback(TextPrinterTemplate *unused, u16 soundCommand)

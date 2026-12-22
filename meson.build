@@ -89,6 +89,11 @@ if get_option('oxide_testkit')
     pokeplatinum_args += '-DOXIDE_TESTKIT'
 endif
 
+# Platinum Oxide: the self-playing test build, compiled only into `make selftest`.
+if get_option('oxide_selftest')
+    pokeplatinum_args += '-DOXIDE_SELFTEST'
+endif
+
 asm_args = [
     '-proc', 'arm5TE',
     '-16',

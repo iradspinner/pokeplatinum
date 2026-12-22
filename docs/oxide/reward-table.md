@@ -79,7 +79,7 @@ Every number from TM01, then the HMs: the move vanilla teaches by it, the move i
 | TM52 | Focus Blast | Focus Blast | Barry |  |
 | TM53 | Energy Ball | Energy Ball | Byron |  |
 | TM54 | False Swipe | False Swipe | Barry |  |
-| TM55 | Brine | Brine | Maylene |  |
+| TM55 | Brine | Brine | Byron |  |
 | TM56 | Fling | Hex | HQ | Fling left (hangs on a held item); new: 26 lines gain it that cannot learn it by level-up, 6 of them lines no boss takes |
 | TM57 | Charge Beam | Charge Beam | Gardenia |  |
 | TM58 | Endure | Triple Axel | Galactic | Endure left (a status move Ian rates under pretty solid); new: 19 lines gain it that cannot learn it by level-up, 5 of them lines no boss takes |
@@ -139,9 +139,9 @@ TMs by the split they first come in, against each split's share by its length (t
 | Roark | 3.8 | 4 | 3 |
 | Gardenia | 8.7 | 8 | 13 |
 | Fantina | 10.4 | 10 | 14 |
-| Maylene | 8.7 | 9 | 17 |
+| Maylene | 8.7 | 8 | 17 |
 | Wake | 14.9 | 17 | 9 |
-| Byron | 16.0 | 14 | 17 |
+| Byron | 16.0 | 15 | 17 |
 | Candice | 5.9 | 7 | 6 |
 | HQ | 5.2 | 2 | 8 |
 | Galactic | 15.3 | 17 | 5 |
@@ -189,7 +189,7 @@ The TMs whose split or source changed from the first draft:
 | TM32 | Zen Headbutt | Wake, ball | Maylene, reward trainer |
 | TM34 | Shock Wave | Maylene, reward trainer | Maylene, reward trainer |
 | TM40 | Aerial Ace | Maylene, reward trainer | Maylene, reward trainer |
-| TM55 | Brine | Wake, gift | Maylene, gift |
+| TM55 | Brine | Wake, gift | Byron, gift |
 | TM02 | Dragon Claw | Maylene, gift | Wake, Game Corner prize, once |
 | TM05 | Dazzling Gleam | Fantina, ball | Wake, Game Corner prize, once |
 | TM30 | Shadow Ball | Byron, ball | Wake, gift |
@@ -295,7 +295,7 @@ One row per TM, by the split it first comes in. A number past 92 is new; a numbe
 | TM32 | Zen Headbutt | Psychic | Physical | 80 | 100 | utility | 2 | Maylene | reward trainer |
 | TM34 | Shock Wave | Electric | Special | 60 | never misses | weak | 1 | Maylene | reward trainer |
 | TM40 | Aerial Ace | Flying | Physical | 60 | never misses | weak | 1 | Maylene | reward trainer |
-| TM55 | Brine | Water | Special | 65 | 100 | utility | 2 | Maylene | gift, Route 210 South |
+| TM55 | Brine | Water | Special | 65 | 100 | utility | 2 | Byron | gift, Route 210 North |
 | TM02 | Dragon Claw | Dragon | Physical | 80 | 100 | utility | 2 | Wake | Game Corner prize, once, Veilstone City Prize Exchange |
 | TM05 | Dazzling Gleam | Fairy | Special | 80 | 100 | utility | 2 | Wake | Game Corner prize, once, Veilstone City Prize Exchange |
 | TM30 | Shadow Ball | Ghost | Special | 80 | 100 | utility | 2 | Wake | gift, Grand Lake Route 213 Northwest House |
@@ -457,9 +457,7 @@ Each is optional (the census reads it as avoidable or off the story path) and gi
 | Punching Glove | Maylene | Waitress Kati | Cafe | 2.3 |
 | Assault Vest | Maylene | Young Couple Ty & Sue | Route 209 | 2.5 |
 | Silk Scarf | Maylene | Jogger Raul | Route 209 | 2.3 |
-| Toxic Orb | Maylene | Jogger Richard | Route 209 | 2.3 |
 | Safety Goggles | Maylene | Pkmn Breeder Kahlil | Route 210 South | 2.4 |
-| Flame Orb | Maylene | Black Belt Rafael | Veilstone City Gym | 2.3 |
 | Weakness Policy | Wake | Scientist Shaun | Route 212 South | 3.2 |
 | Wide Lens | Wake | Fisherman Josh | Route 212 South | 3.4 |
 | Covert Cloak | Wake | Fisherman Kenneth | Route 213 | 3.2 |
@@ -472,7 +470,9 @@ Each is optional (the census reads it as avoidable or off the story path) and gi
 | Ring Target | Candice | Ace Trainer Blake | Route 216 | 2.4 |
 | Ability Shield | Candice | Skier Lexie | Route 217 | 2.4 |
 | Ability Patch | Galactic | Ace Trainer Jose | Route 228 | the game's one Ability Patch, a second reward from a six-Pokemon optional fight (Ian, 2026-10-13: in the Battle Zone) |
+| Flame Orb | Volkner | Rich Boy Trey | Route 222 | held item, for his Luxray's line, which has Guts (Ian, 2026-12-22: late game) |
 | Pixie Plate | Volkner | Beauty Nicola | Route 222 | 2.3 |
+| Toxic Orb | Barry | Veteran Clayton | Victory Road 2F | held item, for his Lickilicky's line, which has Poison Heal (Ian, 2026-12-22: late game) |
 | TM88 Pluck | Gardenia | Fisherman Zachary | Route 205 North | 2.3 |
 | TM57 Charge Beam | Gardenia | Picnicker Karina | Route 205 South | 2.3 |
 | TM62 Silver Wind | Gardenia | Camper Zackary | Route 205 South | 2.3 |

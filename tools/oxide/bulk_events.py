@@ -217,6 +217,12 @@ for _m in ("route_210_south", "route_210_north", "route_218", "route_221",
     DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; then " + _why
                                 if f"events_{_m}" in DIVERGED else _why)
 
+# The Black Belt on Route 210 South is a copy of Route 210 North's, as in
+# vanilla: his tile is on the North's side of the border. The base ROM made him
+# a person of his own running script 13 of a file with 8, whom nobody can reach.
+DIVERGED["events_route_210_south"] += (
+    "; then the Black Belt is Route 210 North's copy again, not the base ROM's missing script 13 (2026-12-22)")
+
 # Iron Island B2F's two grunts are Officers Boreas and Laverna (Ian,
 # 2026-11-01): the east one, Laverna, wears the female grunt's sprite, and
 # both objects' local ids take their names.

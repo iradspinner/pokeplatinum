@@ -267,6 +267,13 @@ for _stem in ("scripts_canalave_city_gym", "scripts_canalave_city_southeast_hous
               "scripts_veilstone_city", "scripts_veilstone_city_gym"):
     DIVERGED[_stem] = DIVERGED[_stem] + "; " + _why if _stem in DIVERGED else _why
 
+# Route 210's TM55 is handed over by the Black Belt the player can reach, on
+# Route 210 North, under its own flag. The base ROM's gift was a Route 210
+# South script nobody reached, sharing the Survival Area's TM25 flag.
+_why = "TM55 comes from Route 210 North's Black Belt, on its own flag FLAG_UNUSED_0x03CE (2026-12-22)"
+for _stem in ("scripts_route_210_south", "scripts_route_210_north"):
+    DIVERGED[_stem] = DIVERGED[_stem] + "; then " + _why if _stem in DIVERGED else _why
+
 # Solaceon's "Utility Stop" (Ian, 2026-10-07): the base ROM's three vendors in
 # the north house, selling Berries, evolution items, Heart Scales, herbs and
 # shards, undid stone and Heart Scale scarcity and the held items behind

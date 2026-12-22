@@ -12695,26 +12695,24 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_route_210_south:42"], "daily": false, "flag": 199, "name": "FLAG_RECEIVED_ROUTE_210_SOUTH_TM51", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_210_south:93"], "commit": "81d02e28e", "daily": false, "flag": 203, "name": "FLAG_RECEIVED_SURVIVAL_AREA_SOUTH_HOUSE_TM42", "op": "check", "origin": "added", "reached": false, "source": "base ROM"},
-     {"at": ["scripts_route_210_south:172"], "daily": false, "flag": 433, "name": "FLAG_HIDE_ROUTE_210_SOUTH_CYNTHIA", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_210_south:128"], "daily": false, "flag": 624, "name": "FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT_NO_BATTLE", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_210_south:124"], "daily": false, "flag": 625, "name": "FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_210_south:41"], "daily": false, "flag": 199, "name": "FLAG_RECEIVED_ROUTE_210_SOUTH_TM51", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_210_south:156"], "daily": false, "flag": 433, "name": "FLAG_HIDE_ROUTE_210_SOUTH_CYNTHIA", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_210_south:112"], "daily": false, "flag": 624, "name": "FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT_NO_BATTLE", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_210_south:108"], "daily": false, "flag": 625, "name": "FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["events_route_210_south:194"], "daily": false, "flag": 363, "name": "FLAG_UNUSED_0x016B", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_210_south:393"], "daily": false, "flag": 382, "name": "FLAG_HIDE_ROUTE_212_BLOCKADE", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_210_south:225", "events_route_210_south:301", "events_route_210_south:346", "events_route_210_south:409"], "daily": false, "flag": 432, "name": "FLAG_HIDE_ROUTE_210_SOUTH_PSYDUCK", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_210_south:316", "events_route_210_south:362"], "daily": false, "flag": 433, "name": "FLAG_HIDE_ROUTE_210_SOUTH_CYNTHIA", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_210_south:178"], "daily": false, "flag": 624, "name": "FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT_NO_BATTLE", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_210_south:87"], "daily": false, "flag": 625, "name": "FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_210_south:51"], "daily": false, "flag": 199, "name": "FLAG_RECEIVED_ROUTE_210_SOUTH_TM51", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_210_south:102"], "commit": "81d02e28e", "daily": false, "flag": 203, "name": "FLAG_RECEIVED_SURVIVAL_AREA_SOUTH_HOUSE_TM42", "op": "set", "origin": "added", "reached": false, "source": "base ROM"},
-     {"at": ["scripts_route_210_south:216"], "daily": false, "flag": 263, "name": "FLAG_USED_SECRETPOTION", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_210_south:125"], "daily": false, "flag": 624, "name": "FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT_NO_BATTLE", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_210_south:129"], "daily": false, "flag": 625, "name": "FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT", "op": "set", "origin": "vanilla", "reached": true}
+     {"at": ["scripts_route_210_south:50"], "daily": false, "flag": 199, "name": "FLAG_RECEIVED_ROUTE_210_SOUTH_TM51", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_210_south:200"], "daily": false, "flag": 263, "name": "FLAG_USED_SECRETPOTION", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_210_south:109"], "daily": false, "flag": 624, "name": "FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT_NO_BATTLE", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_210_south:113"], "daily": false, "flag": 625, "name": "FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT", "op": "set", "origin": "vanilla", "reached": true}
     ],
     "items": [
-     {"command": "CallCommonScript", "commit": "2f5fc736c", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_route_210_south", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM16", "value": 343, "when": ""}], "line": 50, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "CallCommonScript", "commit": "2f5fc736c", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_route_210_south", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM55", "value": 382, "when": ""}], "line": 101, "mode": "variable", "origin": "added", "reached": false, "source": "Oxide"},
-     {"command": "CallCommonScript", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_210_south", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_OLD_CHARM", "value": 439, "when": ""}], "line": 189, "mode": "variable", "origin": "vanilla", "reached": true}
+     {"command": "CallCommonScript", "commit": "2f5fc736c", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_route_210_south", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM16", "value": 343, "when": ""}], "line": 49, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "CallCommonScript", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_210_south", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_OLD_CHARM", "value": 439, "when": ""}], "line": 173, "mode": "variable", "origin": "vanilla", "reached": true}
     ],
     "trainers": [
      {"event": "object_events", "file": "events_route_210_south", "how": "sees the player", "line": 10, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_NINJA_BOY_FABIAN", "value": 488, "when": ""}]}]},
@@ -12730,14 +12728,13 @@
      {"event": "object_events", "file": "events_route_210_south", "how": "sees the player", "line": 379, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_RANCHER_MARCO", "value": 292, "when": ""}]}]}
     ],
     "vars": [
-     {"at": ["scripts_route_210_south:78", "scripts_route_210_south:80", "scripts_route_210_south:82", "scripts_route_210_south:84", "scripts_route_210_south:86"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
-     {"at": ["scripts_route_210_south:77"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384}
+     {"at": ["scripts_route_210_south:77", "scripts_route_210_south:79", "scripts_route_210_south:81", "scripts_route_210_south:83", "scripts_route_210_south:85"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
+     {"at": ["scripts_route_210_south:76"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384}
     ]
    },
    "events": "events_route_210_south",
    "gone_from_vanilla": {
     "flags": [
-     {"at": ["events_route_210_south:536"], "daily": false, "flag": 363, "name": "FLAG_UNUSED_0x016B", "op": "hides", "origin": null, "reached": true},
      {"at": ["events_route_210_south:256"], "daily": false, "flag": 1113, "name": "FLAG_OBTAINED_ROUTE_210_SOUTH_SUPER_REPEL", "op": "hides", "origin": null, "reached": true},
      {"at": ["events_route_210_south:241"], "daily": false, "flag": 1114, "name": "FLAG_OBTAINED_ROUTE_210_SOUTH_MAX_REPEL", "op": "hides", "origin": null, "reached": true},
      {"at": ["events_route_210_south:286"], "daily": false, "flag": 1116, "name": "FLAG_OBTAINED_ROUTE_210_SOUTH_NEST_BALL", "op": "hides", "origin": null, "reached": true},
@@ -12763,17 +12760,7 @@
    "header": "MAP_HEADER_ROUTE_210_SOUTH",
    "init": "scripts_init_route_210_south",
    "location": "Route 210",
-   "missing": [
-    {
-     "event": "object_events",
-     "file": "events_route_210_south",
-     "has": 8,
-     "id": "LOCALID_BLACK_BELT",
-     "line": 195,
-     "origin": "added",
-     "script": 13
-    }
-   ],
+   "missing": [],
    "scripts": "scripts_route_210_south",
    "split": "Maylene",
    "split_basis": "its encounter table",
@@ -12782,19 +12769,15 @@
    "unreached": [
     {
      "label": "Route210South_Entry1",
-     "line": 29,
+     "line": 28,
      "number": 2
-    },
-    {
-     "label": "Route210South_Entry7",
-     "line": 89,
-     "number": 8
     }
    ]
   },
   {
    "entries": {
     "flags": [
+     {"at": ["scripts_route_210_north:14"], "commit": "13d9eb4bb", "daily": false, "flag": 974, "name": "FLAG_UNUSED_0x03CE", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["events_route_210_north:252"], "daily": false, "flag": 32, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_1", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_210_north:237"], "daily": false, "flag": 33, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_2", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_210_north:380"], "daily": false, "flag": 34, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_3", "op": "hides", "origin": "vanilla", "reached": true},
@@ -12802,7 +12785,8 @@
      {"at": ["events_route_210_north:282"], "daily": false, "flag": 1132, "name": "FLAG_OBTAINED_ROUTE_210_NORTH_WAVE_INCENSE", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_210_north:297"], "daily": false, "flag": 1133, "name": "FLAG_OBTAINED_ROUTE_210_NORTH_TM30", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_210_north:425"], "daily": false, "flag": 1293, "name": "FLAG_OBTAINED_ROUTE_210_NORTH_RED_SHARD", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_route_210_north:410"], "daily": false, "flag": 1294, "name": "FLAG_OBTAINED_ROUTE_210_NORTH_ZINC", "op": "hides", "origin": "vanilla", "reached": true}
+     {"at": ["events_route_210_north:410"], "daily": false, "flag": 1294, "name": "FLAG_OBTAINED_ROUTE_210_NORTH_ZINC", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_210_north:20"], "commit": "13d9eb4bb", "daily": false, "flag": 974, "name": "FLAG_UNUSED_0x03CE", "op": "set", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "hidden_items": [
      {"count": 1, "daily": false, "event": "bg_events", "file": "events_route_210_north", "flag": 774, "flag_name": "FLAG_OBTAINED_HIDDEN_ROUTE_210_NORTH_MEADOW_PLATE", "item": "ITEM_MEADOW_PLATE", "item_id": 301, "line": 4, "origin": "vanilla", "reached": true}
@@ -12813,6 +12797,9 @@
      {"commit": "9cf282b53", "count": 1, "daily": false, "event": "object_events", "file": "events_route_210_north", "flag": 1133, "flag_name": "FLAG_OBTAINED_ROUTE_210_NORTH_TM30", "item": "ITEM_SITRUS_BERRY", "item_id": 158, "line": 298, "origin": "added", "reached": true, "replaces": "ITEM_TM30 x1, one time, flag FLAG_OBTAINED_ROUTE_210_NORTH_TM30", "source": "base ROM"},
      {"commit": "be5a05bed", "count": 1, "daily": false, "event": "object_events", "file": "events_route_210_north", "flag": 1294, "flag_name": "FLAG_OBTAINED_ROUTE_210_NORTH_ZINC", "item": "ITEM_SHARP_BEAK", "item_id": 244, "line": 411, "origin": "added", "reached": true, "replaces": "ITEM_ZINC x1, one time, flag FLAG_OBTAINED_ROUTE_210_NORTH_ZINC", "source": "Oxide"},
      {"count": 1, "daily": false, "event": "object_events", "file": "events_route_210_north", "flag": 1293, "flag_name": "FLAG_OBTAINED_ROUTE_210_NORTH_RED_SHARD", "item": "ITEM_RED_SHARD", "item_id": 72, "line": 426, "origin": "vanilla", "reached": true}
+    ],
+    "items": [
+     {"command": "Common_GiveItemQuantity", "commit": "13d9eb4bb", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_route_210_north", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM55", "value": 382, "when": ""}], "line": 19, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "trainers": [
      {"event": "object_events", "file": "events_route_210_north", "how": "sees the player", "line": 19, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_ERNEST", "value": 66, "when": ""}]}]},
@@ -19714,11 +19701,11 @@
    "vanilla": 1
   },
   "flags": {
-   "Oxide": 176,
-   "base ROM": 213,
-   "gone": 194,
-   "total": 3264,
-   "vanilla": 2875
+   "Oxide": 178,
+   "base ROM": 211,
+   "gone": 193,
+   "total": 3265,
+   "vanilla": 2876
   },
   "hidden_items": {
    "Oxide": 8,

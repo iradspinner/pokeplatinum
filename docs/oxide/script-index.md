@@ -18,13 +18,12 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 | Items given | 214 | 102 | 24 | 88 | 0 | 34 |
 | Item balls | 259 | 125 | 62 | 72 | 0 | 204 |
 | Hidden items | 113 | 105 | 0 | 8 | 0 | 157 |
-| Flags | 3264 | 2875 | 213 | 176 | 0 | 194 |
+| Flags | 3265 | 2876 | 211 | 178 | 0 | 193 |
 | Variables | 1125 | 1075 | 26 | 24 | 0 | 39 |
 
 Events or init scripts that name a script number past the end of their map's script file; if one runs, the engine reads its script's address from beyond the file's table:
 
 - [Oreburgh City](#oreburgh-city): bg_events runs script 45, the file has 24; vanilla.
-- [Route 210 South](#route-210-south): object_events LOCALID_BLACK_BELT runs script 13, the file has 8; added.
 
 What the tool could not read, counted rather than guessed:
 
@@ -35,7 +34,7 @@ What the tool could not read, counted rather than guessed:
 | numbers no table holds | 0 | 0 |
 | variables set elsewhere | 29 | 8 |
 
-Scripts nothing reaches (no event, header, other script or `SCRIPT_ID()` in `src/` starts them): 241 numbered scripts and 66 stretches of code, listed in each section. The Villa's furniture and the Distortion World are started by the engine by number and are marked so; a few other map scripts are too (the Union Room's script 5), which the tool does not see. The shared files indexed by trainer, item or hidden item are not checked this way.
+Scripts nothing reaches (no event, header, other script or `SCRIPT_ID()` in `src/` starts them): 240 numbered scripts and 66 stretches of code, listed in each section. The Villa's furniture and the Distortion World are started by the engine by number and are marked so; a few other map scripts are too (the Union Room's script 5), which the tool does not see. The shared files indexed by trainer, item or hidden item are not checked this way.
 
 ### Maps by split
 
@@ -2578,27 +2577,24 @@ Trainer battles:
 
 Items given:
 
-- ITEM_TM16 x2. Added by Oxide (2f5fc736c). `scripts_route_210_south.s:50`
-- ITEM_TM55 x2. Unreached. Added by Oxide (2f5fc736c). `scripts_route_210_south.s:101`
-- ITEM_OLD_CHARM x1. Vanilla. `scripts_route_210_south.s:189`
+- ITEM_TM16 x2. Added by Oxide (2f5fc736c). `scripts_route_210_south.s:49`
+- ITEM_OLD_CHARM x1. Vanilla. `scripts_route_210_south.s:173`
 
 Flags:
 
-- Set: FLAG_RECEIVED_ROUTE_210_SOUTH_TM51, FLAG_RECEIVED_SURVIVAL_AREA_SOUTH_HOUSE_TM42 (added, base ROM) (unreached), FLAG_USED_SECRETPOTION, FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT_NO_BATTLE, FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT.
+- Set: FLAG_RECEIVED_ROUTE_210_SOUTH_TM51, FLAG_USED_SECRETPOTION, FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT_NO_BATTLE, FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT.
 - Cleared: FLAG_HIDE_ROUTE_210_SOUTH_CYNTHIA, FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT_NO_BATTLE, FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT.
-- Checked: FLAG_RECEIVED_ROUTE_210_SOUTH_TM51, FLAG_RECEIVED_SURVIVAL_AREA_SOUTH_HOUSE_TM42 (added, base ROM) (unreached).
-- Hide an object: FLAG_HIDE_ROUTE_212_BLOCKADE, FLAG_HIDE_ROUTE_210_SOUTH_PSYDUCK, FLAG_HIDE_ROUTE_210_SOUTH_CYNTHIA, FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT_NO_BATTLE, FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT.
+- Checked: FLAG_RECEIVED_ROUTE_210_SOUTH_TM51.
+- Hide an object: FLAG_UNUSED_0x016B, FLAG_HIDE_ROUTE_212_BLOCKADE, FLAG_HIDE_ROUTE_210_SOUTH_PSYDUCK, FLAG_HIDE_ROUTE_210_SOUTH_CYNTHIA, FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT_NO_BATTLE, FLAG_HIDE_ROUTE_210_SOUTH_JOGGER_WYATT.
 
 Variables:
 
 - Set: VAR_MAP_LOCAL_0x00.
 - Checked: VAR_MAP_LOCAL_0x00.
 
-Gone from vanilla: ITEM_TM51 x1; ITEM_MAX_REPEL x1, one time, flag FLAG_OBTAINED_ROUTE_210_SOUTH_MAX_REPEL; ITEM_SUPER_REPEL x1, one time, flag FLAG_OBTAINED_ROUTE_210_SOUTH_SUPER_REPEL; ITEM_NEST_BALL x1, one time, flag FLAG_OBTAINED_ROUTE_210_SOUTH_NEST_BALL; ITEM_HYPER_POTION x1, one time, flag FLAG_OBTAINED_ROUTE_210_SOUTH_HYPER_POTION; ITEM_FULL_HEAL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_210_SOUTH_FULL_HEAL; ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_210_SOUTH_ULTRA_BALL_1; ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_210_SOUTH_RARE_CANDY; ITEM_HYPER_POTION x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_210_SOUTH_HYPER_POTION; ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_210_SOUTH_ULTRA_BALL_2; flag FLAG_OBTAINED_ROUTE_210_SOUTH_MAX_REPEL (hides); flag FLAG_OBTAINED_ROUTE_210_SOUTH_SUPER_REPEL (hides); flag FLAG_OBTAINED_ROUTE_210_SOUTH_NEST_BALL (hides); flag FLAG_OBTAINED_ROUTE_210_SOUTH_HYPER_POTION (hides); flag FLAG_UNUSED_0x016B (hides).
+Gone from vanilla: ITEM_TM51 x1; ITEM_MAX_REPEL x1, one time, flag FLAG_OBTAINED_ROUTE_210_SOUTH_MAX_REPEL; ITEM_SUPER_REPEL x1, one time, flag FLAG_OBTAINED_ROUTE_210_SOUTH_SUPER_REPEL; ITEM_NEST_BALL x1, one time, flag FLAG_OBTAINED_ROUTE_210_SOUTH_NEST_BALL; ITEM_HYPER_POTION x1, one time, flag FLAG_OBTAINED_ROUTE_210_SOUTH_HYPER_POTION; ITEM_FULL_HEAL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_210_SOUTH_FULL_HEAL; ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_210_SOUTH_ULTRA_BALL_1; ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_210_SOUTH_RARE_CANDY; ITEM_HYPER_POTION x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_210_SOUTH_HYPER_POTION; ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_210_SOUTH_ULTRA_BALL_2; flag FLAG_OBTAINED_ROUTE_210_SOUTH_MAX_REPEL (hides); flag FLAG_OBTAINED_ROUTE_210_SOUTH_SUPER_REPEL (hides); flag FLAG_OBTAINED_ROUTE_210_SOUTH_NEST_BALL (hides); flag FLAG_OBTAINED_ROUTE_210_SOUTH_HYPER_POTION (hides).
 
-Names a script the file does not have: object_event LOCALID_BLACK_BELT runs script 13, and `scripts_route_210_south` has 8. Added. `events_route_210_south.json:195`
-
-Scripts nothing reaches: script 2 `Route210South_Entry1` (line 29), script 8 `Route210South_Entry7` (line 89).
+Scripts nothing reaches: script 2 `Route210South_Entry1` (line 28).
 
 ### Route 215
 
@@ -3285,6 +3281,10 @@ Trainer battles:
 - TRAINER_VETERAN_BRIAN (Brian, level 45, 4 Pokemon), sees the player. Vanilla. `events_route_210_north.json:172`
 - TRAINER_BLACK_BELT_ADAM (Adam, level 44, 4 Pokemon), sees the player. Vanilla. `events_route_210_north.json:189`
 
+Items given:
+
+- ITEM_TM55 x2. Added by Oxide (13d9eb4bb). `scripts_route_210_north.s:19`
+
 Item balls:
 
 - ITEM_SMOKE_BALL x1, one time, flag FLAG_OBTAINED_ROUTE_210_NORTH_SMOKE_BALL. Vanilla. `events_route_210_north.json:268`
@@ -3299,6 +3299,8 @@ Hidden items:
 
 Flags:
 
+- Set: FLAG_UNUSED_0x03CE (added, Oxide).
+- Checked: FLAG_UNUSED_0x03CE (added, Oxide).
 - Hide an object: FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_OBTAINED_ROUTE_210_NORTH_SMOKE_BALL, FLAG_OBTAINED_ROUTE_210_NORTH_WAVE_INCENSE, FLAG_OBTAINED_ROUTE_210_NORTH_TM30, FLAG_OBTAINED_ROUTE_210_NORTH_RED_SHARD, FLAG_OBTAINED_ROUTE_210_NORTH_ZINC.
 
 Gone from vanilla: ITEM_TM30 x1, one time, flag FLAG_OBTAINED_ROUTE_210_NORTH_TM30; ITEM_ZINC x1, one time, flag FLAG_OBTAINED_ROUTE_210_NORTH_ZINC; ITEM_SHINY_STONE x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_210_NORTH_SHINY_STONE.

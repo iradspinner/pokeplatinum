@@ -1,0 +1,160 @@
+"""Checks 45 to 53, 73, 74, 80, 106 to 120 and 155: the trainer AI, read from its scores and choices.
+
+Where the checklist names a trainer whose team has changed since, the check
+builds the matchup it described, with that trainer's AI flags.
+"""
+from checks.abilities import foe, user
+from engine import mon
+from harness import check, mew, wall
+
+BASIC, EVAL, EXPERT, SETUP, RISKY, EXTREMES, CHECK_HP, WEATHER = 1, 2, 4, 8, 16, 32, 256, 512
+USUAL = BASIC | EVAL | EXPERT
+
+
+def scores(t, player, foes, script=(1,), ai=USUAL, seeds=6, turn=1, **kw):
+    """The AI's four move scores on a turn, one row a seed."""
+    rows = [t.fight(player, foes, list(script), trainer=True, ai_foe=True, ai=ai, seed=s, **kw).ai_scores(turn) for s in range(1, seeds + 1)]
+    return [row for row in rows if row]
+
+
+def mean(rows, move):
+    return sum(row[move - 1] for row in rows) / len(rows)
+
+
+BULKY = dict(level=100, ability="battle armor")
+
+
+@check("45", "A Corrosion holder uses Toxic on a Steel type")
+def corrosion_toxic(t):
+    steel = mon("skarmory", ["splash"], **BULKY)
+    a = scores(t, steel, user("salazzle", "corrosion", "toxic", "splash"))
+    b = scores(t, steel, user("salazzle", "oblivious", "toxic", "splash"))
+    t.ok(mean(a, 1) >= mean(b, 1) + 8, f"Toxic scores {mean(a, 1):.1f} with Corrosion and {mean(b, 1):.1f} without")
+
+
+@check("46", "Knock Off on the first turn out")
+def knock_off(t):
+    foes = foe("knock off", "shadow claw", species="sableye", ability="keen eye")
+    a = scores(t, mew("splash", item="leftovers", **BULKY), foes, ai=EXPERT, seeds=12)
+    b = scores(t, mew("splash", **BULKY), foes, ai=EXPERT, seeds=12)
+    raised = sum(row[0] > 100 for row in a)
+    t.ok(raised >= 5, f"favoured on {raised} of {len(a)} first turns against a held item")
+    t.ok(not any(row[0] > 100 for row in b), "never against a Pokemon holding nothing")
+
+
+def prefers(number, title, player, foes, wanted, turns=4, seeds=4, least=.7, **kw):
+    @check(number, title)
+    def run(t):
+        used = asked = 0
+        for s in range(1, seeds + 1):
+            r = t.fight(player, foes, [1] * turns, trainer=True, ai_foe=True, ai=USUAL, seed=s, **kw)
+            used += r.count(f"used {wanted}")
+            asked += len(r.turns)
+        t.ok(used >= least * asked, f"{wanted} on {used} of {asked} turns")
+
+
+prefers("49", "The AI counts a multi-hit move's expected hits", mon("snorlax", ["splash"], **BULKY),
+        foe("razor leaf", "bullet seed", species="breloom", ability="effect spore"), "Bullet Seed")
+# Barry's Chimchar also has Leer, which ties with its best attack while nothing can be knocked out.
+prefers("50", "The AI counts both hits of Double Kick", mon("snorlax", ["splash"], **BULKY),
+        foe("ember", "double kick", "scratch", species="chimchar", ability="blaze", level=11), "Double Kick")
+prefers("50/ambipom", "The AI counts both hits of Double Hit", mon("snorlax", ["splash"], **BULKY),
+        foe("swift", "double hit", species="ambipom", ability="run away"), "Double Hit")
+
+
+@check("53", "The new moves in Setup First Turn and Check HP")
+def other_flags(t):
+    for name in ("hone claws", "coil", "cotton guard", "autotomize", "noble roar", "tearful look", "aurora veil"):
+        rows = scores(t, wall(), foe(name, "tackle", species="snorlax", ability="own tempo"), ai=SETUP, seeds=8)
+        up = sum(row[0] == row[1] + 2 for row in rows)
+        t.ok(2 <= up <= 8, f"{name} gets +2 on {up} of {len(rows)} first turns")
+    hurt = {**foe("coil", "tackle", species="snorlax", ability="own tempo", level=60), "hp": 100}
+    rows = scores(t, wall(), hurt, ai=CHECK_HP, seeds=8)
+    down = sum(row[0] == row[1] - 2 for row in rows)
+    t.ok(down >= 4, f"Coil loses 2 on {down} of {len(rows)} turns at low HP")
+
+
+def switches(number, title, player, foes, bench, low, high):
+    """How often the AI brings in a teammate that absorbs the attack it just took."""
+    @check(number, title)
+    def run(t):
+        n = 10
+        seen = sum(t.fight(player, foes, [1, 1], trainer=True, ai_foe=True, ai=USUAL, seed=s).said(f"sent out {bench}", 2) for s in range(1, n + 1))
+        t.ok(low <= seen <= high, f"switches to {bench} in {seen} of {n}")
+
+
+switches("73", "The absorber switch to Lightning Rod", user("snorlax", "thick fat", "thunder shock", level=20),
+         [foe("spark", "quick attack", species="plusle", ability="plus", level=40), foe("spark", species="electrike", ability="lightning rod", level=40)], "ELECTRIKE", 2, 9)
+switches("119", "The absorber switch to Dry Skin (VANILLA FIX)", user("clamperl", "shell armor", "water gun", level=80),
+         [foe("headbutt", "bite", species="kangaskhan", ability="scrappy", level=40), foe("spore", species="parasect", ability="dry skin", level=40)], "PARASECT", 2, 9)
+# In both, the player is the slower one: a Pokemon's own move clears the record of what last hit it.
+
+
+@check("74", "Rapid Spin scores 2 higher while seeded")
+def rapid_spin_seeded(t):
+    # The faster Pineco spins before the seed lands, so it is still seeded when it next chooses.
+    pineco = foe("rapid spin", "tackle", species="pineco", ability="overcoat", level=100)
+    seeder = mon("snorlax", ["leech seed", "splash"], ability="battle armor", level=60)
+    a = scores(t, seeder, pineco, (1, 2, 2), ai=EXPERT, seeds=8, turn=2)
+    b = scores(t, seeder, pineco, (2, 2, 2), ai=EXPERT, seeds=8, turn=2)
+    t.ok(1.2 <= mean(a, 1) - mean(b, 1) <= 2.8, f"{mean(a, 1):.1f} seeded, {mean(b, 1):.1f} not")
+
+
+@check("80", "A trainer's hidden ability: the Eterna building's Snover")
+def hidden_ability(t):
+    r = t.fight(mew("splash", level=60), [], [1], trainer="TRAINER_GALACTIC_GRUNT_TEAM_GALACTIC_ETERNA_BUILDING_3F", ai_foe=True)
+    t.said(r, "SNOVER")
+    t.said(r, "whipped up a snowstorm!")
+
+
+@check("106", "The Weather flag raises Sunny Day alone")
+def weather_flag(t):
+    rows = scores(t, wall(), foe("sunny day", "solar beam", "sludge bomb", "sleep powder", species="victreebel", ability="chlorophyll"), ai=WEATHER, seeds=4)
+    t.ok(all(row[0] == 105 and row[1:] == (100, 100, 100) for row in rows), f"scores {rows[0]}")
+
+
+@check("108", "The AI's fixes of 2026-09-30")
+def ai_fixes(t):
+    bounce = user("espeon", "magic bounce", "splash", level=100)
+    r = [t.fight(bounce, foe("toxic", "thunder wave", species="snorlax", ability="immunity", level=60), [1, 1], trainer=True, ai_foe=True, ai=USUAL, seed=s) for s in range(1, 5)]
+    t.ok(all(x.ai_scores(2)[1] <= x.ai_scores(1)[1] - 8 for x in r if x.said("bounced", 1)), f"status moves drop once Magic Bounce shows: {r[0].ai_scores(1)} then {r[0].ai_scores(2)}")
+    for ability, open_ in (("infiltrator", True), ("inner focus", False)):
+        # An Infiltrator's Toxic can land on turn 1, and a poisoned target is refused for that instead: the Lum Berry cures it.
+        fights = [t.fight(mew("safeguard", "splash", ability="pressure", item="lum berry", level=100), foe("toxic", "tackle", species="crobat", ability=ability, level=60), [1, 2], trainer=True, ai_foe=True, ai=BASIC, seed=s) for s in range(1, 7)]
+        rows = [x.ai_scores(2) for x in fights]
+        t.ok(rows and all((row[0] >= 98) == open_ for row in rows), f"Toxic into Safeguard scores {[row[0] for row in rows]} with {ability}")
+    for item, open_ in (("ability shield", False), (0, True)):
+        rows = [x.ai_scores(2) for x in (t.fight(mon("bronzong", ["splash"], ability="levitate", item=item, level=100), foe("earthquake", "tackle", species="rampardos", ability="mold breaker"), [1, 1], trainer=True, ai_foe=True, ai=BASIC, seed=s) for s in (1, 2))]
+        t.ok((rows[0][0] >= 98) == open_, f"Mold Breaker's Earthquake into Levitate holding {item or 'nothing'} scores {rows[0][0]}")
+
+
+def trick_room(number, title, trainer):
+    @check(number, title)
+    def run(t):
+        r = t.fight(mew("splash", "trick room", level=100), [], [1, 1, 1, 1, 2, 1, 1], trainer=trainer, ai_foe=True)
+        t.said(r, "The dimensions became distorted!")
+        t.silent(r, "returned to normal")
+        t.said(r, "But it failed", 5)
+        slow = t.runner and [r.before("foe's", "MEW used", n) for n in range(1, 5)]
+        t.ok(any(slow), "a slower foe moves before Mew")
+
+
+trick_room("117", "Saturn at Galactic HQ: a Trick Room that never ends", "TRAINER_COMMANDER_SATURN_GALACTIC_HQ")
+trick_room("155", "Thorton: a Trick Room that never ends", "TRAINER_DUMMY_077")
+
+
+@check("118", "The AI avoids Electric moves into Lightning Rod")
+def lightning_rod(t):
+    foes = foe("thunderbolt", "thunder wave", "shadow ball", species="jolteon", ability="volt absorb")
+    a = scores(t, user("rhyhorn", "rock head", "splash", level=100), foe("thunderbolt", "thunder wave", species="jolteon", ability="volt absorb"), ai=BASIC, seeds=1)
+    r = t.fight(user("raichu", "lightning rod", "splash", level=100), foes, [1] * 6, trainer=True, ai_foe=True, ai=BASIC)
+    rows = [r.ai_scores(n) for n in range(1, 7)]
+    t.ok(any(row[0] <= 90 for row in rows), f"Thunderbolt, turn by turn: {[row[0] for row in rows]}")
+    t.ok(any(row[1] <= 90 for row in rows), f"Thunder Wave: {[row[1] for row in rows]}")
+
+
+@check("120", "Hyper Voice is never aimed at Soundproof (VANILLA FIX)")
+def soundproof(t):
+    exploud = foe("hyper voice", "flamethrower", "focus blast", "ice beam", species="exploud", ability="scrappy")
+    r = t.fight(user("loudred", "soundproof", "splash", level=100), exploud, [1] * 8, trainer=True, ai_foe=True, ai=USUAL)
+    t.ok(r.count("used Hyper Voice") <= 1, f"Hyper Voice {r.count('used Hyper Voice')} times in {len(r.turns)} turns into Soundproof")

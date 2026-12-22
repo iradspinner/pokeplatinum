@@ -24,9 +24,9 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
 - **Landings run on Ian's PC**, in `~/pokeplatinum` inside WSL, one at a time,
   as do the full gate, the base-ROM checks and the scorer's readings. A cloud
   thread pushes its branch and a thread on the PC lands it.
-- **Threads run on Opus 5.6 at medium effort**, at high for engine and
-  save-format work, and at xhigh only when medium or high has failed (Ian,
-  2026-12-21).
+- **Threads run on Opus 5.6 at medium effort**, at high for design work (such
+  as a boss's team), engine work and save-format work, and at xhigh only when
+  medium or high has failed (Ian, 2026-12-22).
 - **Helpers run as one of the types in `.claude/agents`**, never the
   general-purpose one: `big-review` (xhigh) for a docs pass, a QA pass or a
   risky merge, `worker` for the engine, the AI, the simulator and game data,
@@ -38,9 +38,12 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
 - **When the permission check refuses an action a task needs**, stop the task
   and tell Ian what was refused and why it was needed. Never work around it. A
   cloud session he started by hand says so in its branch's last commit.
-- **Never launch an emulator.** Ian runs melonDS and drives it. A thread on the
-  PC may attach over the GDB stub (`debug-live`); a cloud thread writes its
-  in-game checks into `docs/oxide/ingame-checklist.md`.
+- **Never launch an emulator, with one exception.** Ian runs melonDS and drives
+  it. A thread on the PC may attach over the GDB stub (`debug-live`). The
+  exception (Ian, 2026-12-22): a cloud thread may run the self-playing test
+  kit, and the emulator inside it, whenever a battle change needs checking
+  (`docs/oxide/self-test.md`). What the kit cannot show goes into
+  `docs/oxide/ingame-checklist.md`.
 - **No GitHub Actions, for good**, in any of Ian's repos. Every ROM is built
   locally and goes to Ian as soon as the local gate passes. A build that looks
   wrong is rebuilt clean.

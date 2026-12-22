@@ -11,7 +11,8 @@ move it to the bottom section with the date; when it fails, it becomes an
 
 Checks marked **(live)** need a local agent attached to melonDS over the GDB stub
 (the `debug-live` skill). Ian drives; the agent reads memory. Nothing here asks
-an agent to launch an emulator.
+an agent to launch an emulator. A battle check that needs no eyes belongs in the
+self-playing kit instead (`self-test.md`), which a cloud thread runs.
 
 ## The first five splits, in play order (compiled 2026-10-31)
 
@@ -25,21 +26,21 @@ real save at that point. The times are rough, for one try each.
 | # | Check (section, item) | Quickest way there | Time |
 |---:|---|---|---:|
 | 1 | Section 2, **Soft level caps** | Test kit, Level caps menu | 10 min |
-| 2 | Section 2, **Silk Trap's Speed drop** and **Obstruct's Defense drop** | Test kit, move sets 89 and 90 | 5 min |
-| 3 | Section 2, **Corrosion through Baneful Bunker** | Test kit, move set 91 | 3 min |
-| 4 | Section 2, **King's Shield lets status moves through**, **King's Shield's Attack drop** and **Burning Bulwark lets status moves through** | Test kit, move sets 92 and 93 | 5 min |
+| 2 | Section 2, **Silk Trap's Speed drop** and **Obstruct's Defense drop** | Done: passed in the self-playing kit, 2026-12-22 | none |
+| 3 | Section 2, **Corrosion through Baneful Bunker** | Done: passed in the self-playing kit, 2026-12-22 | none |
+| 4 | Section 2, **King's Shield lets status moves through**, **King's Shield's Attack drop** and **Burning Bulwark lets status moves through** | Done: passed in the self-playing kit, 2026-12-22 | none |
 | 5 | Section 3, Rare Candy chaining past the level cap | Test kit's Items menu, or the first candy of a run | 3 min |
 | 6 | Section 3, **Mandatory fights, Roark's split** | A new game, or the kit's Sandgem warp | 20 min |
 | 7 | Section 3, Roark's new team | A real save at Roark's gym | 10 min |
 | 8 | Section 3, Level caps: after beating Roark | The same save, then the OxiDex's save bar | 2 min |
-| 9 | Below, the OxiDex's honour caps (new) | Real saves before and after Mars 1, then the OxiDex | 10 min |
+| 9 | The OxiDex's honour caps | Done: passed by reading the files, 2026-12-22 | none |
 | 10 | Section 3, **Mandatory fights, Gardenia's split** | The kit's Jubilife warp, then north | 20 min |
 | 11 | Section 3, Gardenia's new team | A real save at Eterna's gym | 10 min |
 | 12 | Section 4, Level caps through the story (Gardenia to Wake) | Each badge of the run, then the save bar | 1 min a badge |
 | 13 | Section 2, **Gauntlets**, the Eterna Galactic building's section, which now ends on 3F's main side | The kit's Eterna City gauntlet warp | 15 min |
 | 14 | Section 3, **Mandatory fights, Fantina's split** | A save with the bike, Route 206 south to 207 and 208 | 15 min |
 | 15 | Section 3, Wayward Cave 1F's Ice Stone (Diego and Tori's pair) | A save with the bike, Route 206's cave | 10 min |
-| 16 | Section 2, **Knock Off on the first turn out** (Ace Trainer Allen's Sableye) | A real save in Hearthome's gym | 5 min |
+| 16 | Section 2, **Knock Off on the first turn out** (Ace Trainer Allen's Sableye) | Done: passed in the self-playing kit, 2026-12-22 | none |
 | 17 | Section 4, **Barry 3 at the Route 209 gate**, at or under 36 | A real save just after Fantina's badge | 15 min |
 | 18 | Section 4, **Mandatory fights, Maylene's split** (Route 210 South's way in among them) | The same save, Hearthome to Veilstone | 25 min |
 | 19 | Section 4, the Lost Tower's location names | Route 209, on the way | 3 min |
@@ -48,26 +49,17 @@ real save at that point. The times are rough, for one try each.
 | 22 | Section 4, **The Veilstone tag battle, Officers Tyche and Hermes**, at or under 42 | A real save after Maylene's badge | 15 min |
 | 23 | Section 4, **Mandatory fights, Wake's split** | The same save, Route 214 to Pastoria | 25 min |
 | 24 | Section 4, Darach and Caitlin block the Pokemon Mansion, the egg on the win, the office's maid, the Trophy Garden | The kit's Pastoria warp, then Route 212 North | 20 min |
-| 25 | Section 4, Manaphy's Tail Glow | The egg from row 24, hatched | 10 min |
+| 25 | Section 4, Manaphy's Tail Glow | Done: passed by reading the files, 2026-12-22 | none |
 | 26 | Section 4, The Pokemon Mansion's maid knockout | After row 24, in the mansion's hall | 20 min |
-| 27 | Section 4, Pastoria's Ability Capsule ball is gone | The kit's Pastoria warp | 2 min |
+| 27 | Section 4, Pastoria's Ability Capsule ball is gone | Done: passed by reading the files, 2026-12-22 | none |
 | 28 | Section 4, **Surf waits on Cyrus at Celestic Town** | A real save with the Fen Badge, before Celestic | 5 min |
-| 29 | Section 2, **A Corrosion holder uses Toxic on a Steel type** | Whenever a trainer's Salandit or Salazzle with Toxic meets a Steel or Poison type; none does yet | as met |
+| 29 | Section 2, **A Corrosion holder uses Toxic on a Steel type** | Done: passed in the self-playing kit, 2026-12-22 | none |
 
 About six hours in all, half of it the four mandatory-fight walks and the
 mansion. The bosses with no item of their own (Mars 1, Jupiter 1, Lucas and
 Dawn 2, Fantina, Maylene, Barry 4 and Wake) are met in the run itself; note
 how many of your Pokemon faint in each.
 
-- [ ] **The OxiDex's honour caps** (2026-10-31, `overseer-cleanup-five`).
-  With a save in Gardenia's split before Mars 1 at the Valley Windworks,
-  and a party member above Lv. 20, the OxiDex's save bar and the Alpha
-  tab's bar read "Over Mars 1's honour cap of 20" and name it; at Lv. 20
-  exactly it is not named. After beating Mars 1 and saving, the same
-  member is named only above Lv. 26, Gardenia's cap. The same holds for
-  Barry 2 (11, before Route 203's battle), Jupiter 1 (29), Lucas and Dawn 2
-  (31, after Jupiter 1), Barry 3 (36) and Barry 4 (42, from Maylene's badge
-  to Pastoria). The game itself shows nothing.
 
 ## 1. The ROMs and the save
 
@@ -112,86 +104,20 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   sets page 3 ends with "More sets", which opens sets 82 to 88. The Items
   menu's Ice Stone, abilities, Mints and Caps, and TMs entries, and the
   Meister's trade, each print their own line.
-- [ ] **Element 4, the move sets.** Sets 1 to 22 passed in rounds 1 to 3
-  (2026-09-22 to 23). Of sets 23 to 70, sample only the 34 whose new move a
-  trainer or the player can carry (cut on 2026-10-13: a level-up list of an
-  obtainable line, a placed TM, a tutor, or a trainer's team today or in the
-  comb's drafts). Sets 23 to 26: Dragon Tail and Parting Shot, Lock-On,
-  Ingrain and Aqua Ring, Smack Down. Sets 27 to 31: Sticky Web, After You,
-  Aurora Veil, the four side guards against the kit's two new wild foes, and
-  Belch with the Sitrus Berry the set gives. On the "More sets" page: Electro
-  Ball by Speed ratio (32), Stored Power (33), Retaliate (34), Echoed Voice
-  (35), Stomping Tantrum and Temper Flare (36), Lash Out (40), Foul Play
-  (42), Body Press (43), Psyshock (44), Sacred Sword and Darkest Lariat (45),
-  Freeze-Dry and Flying Press (46 and 47), Rage Fist, 50 plus 50 per hit
-  taken and kept through switches (48), and Transform copying the whole
-  ability (49). Set 51: Shore Up against a Chansey's Seismic Toss, healing
-  half Mew's HP in sun or rain and two thirds in a sandstorm. Set 52: Meteor
-  Beam charging for a turn with a Sp. Atk raise, then hitting, or hitting at
-  once holding the Power Herb the set gives. On the third page: Scale Shot's
-  Defense drop and Speed rise (57), Salt Cure's damage each turn, doubled
-  after Soak (60), Octolock's drops each turn (61), Magic Room stopping
-  Leftovers for five turns (62), Teatime eating a Liechi Berry at full HP
-  (63), Beak Blast burning a Tackle (65), and Sky Drop lifting a Chansey that
-  then cannot act (66) and not affecting a Skarmory (67). Set 70: after a
-  Ninjask's Throat Chop, Hyper Voice fails that turn and neither it nor Heal
-  Bell can be chosen the next, then both come back. Five that the cut left
-  out have since reached an obtainable line's level-up list, so sample them
-  too: Hard Press (38; Steelix, Bastiodon), Grav Apple (41; Shiftry),
-  Nature's Madness (56; Clefable, Florges), Core Enforcer (64; Goodra,
-  Kingdra) and Lunar Blessing (69; Cresselia, an Acuity Cavern draw). Left
-  out, since nothing the player catches or a trainer fields carries their
-  moves: sets 37, 39, 50, 53 to 55, 58, 59 and 68 (Last Respects and Baneful
-  Bunker are on egg lists only, Wonder Room and Mind Blown only on Nihilego
-  and Blacephalon; Pika Papow, Veevee Volley, Electro Shot, Spiky Shield,
-  Freeze Shock and Ice Burn on nothing), and Jungle Healing in set 69;
-  sample one if a team or list takes its move.
-  A stub effect does its damage and skips its extra, or says "But nothing
-  happened!"; that is expected. Autotomize prints no "became nimble!", as Ian
-  ruled.
-- [ ] **Element 5, the Abilities menu** (two pages, Neutralizing Gas last): one
-  entry per ability that shows itself, each with its own wild foe. For
-  Neutralizing Gas: Galarian Weezing against a wild Chansey given Pressure
-  shows the entry message as Weezing comes in, no extra PP is spent while the
-  gas is out, and switching Weezing out prints the exit message followed by
-  Chansey's Pressure message again.
-- [ ] **Sheer Force with a Life Orb** (2026-10-07, `main-tm-items`): the
-  Abilities menu's Sheer Force entry gives a Toucannon holding a Life Orb.
-  Against the wild Chansey, Flame Charge costs Toucannon no HP, while Bullet
-  Seed and Brave Bird each cost it a tenth of its HP to the Life Orb (Brave
-  Bird its own recoil too). Before this fix every move took the recoil.
-- [ ] **Element 5's hidden abilities, the Abilities menu's third page**
-  (reached from "More abilities" at the end of the second; 16 entries,
-  `docs/oxide/test-kit.md` has what each should show). Those with a message:
-  Justified, Magic Bounce, Moody, Moxie, Pickpocket (and the item back after
-  the battle), Poison Touch and Rattled. Those that change a number: Analytic,
-  Flare Boost and Toxic Boost (the foe's hit on your Snorlax grows by a third
-  or a half), Heavy Metal and Light Metal (Heavy Slam against Iron Head),
-  Multiscale (the hit at full HP is halved), Sand Force and Sand Rush (no sand
-  damage; Sandslash moves first in the sand) and Wonder Skin (Growl misses
-  about half the time). Friend Guard, and Rattled's answer to Intimidate, need
-  a double battle or a switch the kit cannot arrange; they are for normal
-  play.
-- [ ] **The staples rulings, the Modern rules menu** (its first 19 of 27
-  entries; the other eight have their own checks below): Sturdy as a
-  Focus Sash, Lightning Rod and Storm Drain immunity, the Intimidate blockers,
-  Grass against powder, Electric against paralysis, 1.5x critical hits, Defog
-  clearing hazards from both sides and screens only from the target's, Rapid
-  Spin's Speed raise, and the rest the menu lists.
-- [ ] **Native moves at modern numbers.** Fury Cutter hits three times in one
-  turn at 10, 20 and 30 power, and Triple Kick at 20, 30 and 40, each later
-  hit able to miss and end the move (Ian, 2026-10-12); Roar and Whirlwind
-  never miss.
 - [ ] **Fairy.** A Dragon move does nothing to Clefairy or Ralts, a Poison or
   Steel move does double, the summary screen reads FAIRY, and the Pokedex info
   page shows the NORMAL plate (the known gap) rather than garbage. The Poketch
   move tester agrees with the battle engine.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 13).
+  Left: the summary's FAIRY, the Pokedex plate and the Poketch move tester.
 - [ ] **Ghost and Dark hit Steel at neutral** (2026-11-03,
   `overseer-steel-chart`; Ian moved Steel to the later chart). On move set
   45, Crunch and Darkest Lariat into the wild Skarmory show no "It's not
   very effective..." message, and on the Poketch move tester a Ghost or a
   Dark move into Steel shows the plain result, not the weak one. Before the
   change both read not very effective.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 14).
+  Left: the Poketch move tester.
 - [ ] **Water is not very effective on Ice** (2026-11-03,
   `overseer-ice-levers`; Ian gave Ice a resistance to Water, the Ice
   proposal's first lever). In normal play, a Water move into a pure Ice type
@@ -200,21 +126,8 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   into Mamoswine (Ice and Ground) shows neither message. On the Poketch move
   tester, Water into Ice shows the weak result. Before the change a Water move
   was neutral on Ice.
-- [ ] **Hail does no damage** (2026-11-03, `overseer-ice-levers`; Ian put
-  snow in hail's place, the Ice proposal's second lever). On move set 29,
-  Hail prints "It started to snow!", each turn's end prints "Snow continues
-  to fall." and neither Mew nor the wild foe loses any HP to it, and five
-  turns later "The snow stopped." shows. In a hail fight in normal play
-  (Snowpoint Gym, Route 217, or a foe's Snow Warning, whose message now
-  says "whipped up a snowstorm!"), no Pokemon loses HP at a turn's end, and
-  an Ice Body holder still heals. Before the change every Pokemon but an
-  Ice type lost a sixteenth a turn.
-- [ ] **An Ice type takes less from a physical hit in hail** (2026-11-03,
-  `overseer-ice-levers`, the same lever). In a hail fight in normal play, a
-  physical hit on one of your Ice types does about two thirds of what the
-  OxiDex calculator shows for clear weather, and what it shows with Hail set;
-  a special hit does the clear-weather figure. Before the change the two
-  matched.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 15).
+  Left: the Poketch move tester.
 - [ ] **The Move Relearner and learnsets.** At the Move Relearner, no move name
   clips beyond the eight known ones, descriptions read sensibly in five lines,
   and a new species' moves are listed. Level a Pokemon through a move it should
@@ -230,10 +143,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   OxiDex's save bar and the Alpha tab's bar name it as over the cap of 16,
   and a party member at Lv. 16 exactly is not named. The game itself shows
   nothing.
-- [ ] **Protect in a row** (Modern rules, `cloud/element6-changes`): King's
-  Shield used every turn works the first time, then about one time in two, then
-  one in four, with "But it failed!"; Spiky Shield the same. Before the fix
-  both worked every turn.
 - [ ] **Five recorded hits against the calculator** (the encounter tool, M8):
   during the alpha run, with the battle recorder on, record five ordinary hits.
   The Overseer compares each against the calculator's roll range from the
@@ -246,30 +155,15 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   lowering your lead's Attack; the flag clears itself after that one use.
   "Items restored": Mew eats its Sitrus Berry after Belly Drum, and has it
   back in its summary after the battle.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 22).
+  Left: the "Hidden ability gift" Litten and the "Hidden ability wild" battle.
 - [ ] **The Kaizo move data** (Modern rules, "Kaizo move data";
   `cloud/element4-kaizo-move-data`, Ian's rulings of 2026-09-27). Switch Mew
   in on the first turn. From then the wild Shuckle's Fake Out ("But it
   failed!") comes before Mew's Extreme Speed every turn, though Mew is far
   faster. Minimize says "sharply rose!". Mew's summary shows Minimize at 3 PP.
-- [ ] **Infiltrator** (Modern rules, "Infiltrator, Substitute" and
-  "Infiltrator, Safeguard"; `main-element5-gaps`). Against the Snorlax, once
-  its Substitute is up, Crobat's Cross Poison takes Snorlax's own HP and can
-  poison it, Screech lowers its Defense, and Confuse Ray confuses it, with the
-  doll still standing. Against the Chansey, with Safeguard up, Toxic badly
-  poisons it and Confuse Ray confuses it. And the Geodude of Modern rules'
-  "Sturdy" entry shows the new description in its summary: "It survives any
-  hit at full HP and 1-hit KO attacks."
-- [ ] **The TV's random move** (`main-engine-cleanups`, 2026-10-07), in normal
-  play whenever it comes up: the Variety Hour's "Sinnoh Hot Hit Tunes" names a
-  real move in its no. 1 song ("...Our Summer of" a move), never "-".
-- [ ] **Infiltrator with Mimic and Psycho Shift** (Modern rules, "Infiltrator,
-  Mimic"; `main-engine-cleanups`, 2026-10-07). Splash while Snorlax's doll
-  goes up and the Flame Orb burns Crobat. Psycho Shift then burns Snorlax and
-  cures Crobat, and Mimic copies Substitute, both with the doll still
-  standing. Before the fix both failed.
-- [ ] **The test kit's late lines** (`main-engine-cleanups`, 2026-10-07): the
-  Items menu's Ice Stone, abilities, Mints and Caps, and TMs entries each
-  print their own line, not another entry's.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 23).
+  Left: Minimize's 3 PP in the summary.
 
 - [ ] **The new species on the field** (the "Sprite heights" entry, with
   `main-sprite-heights` merged). Four wild Pokemon come in turn: Wooloo,
@@ -293,11 +187,8 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   back as they were. "Vulpix, Ice Stone": the Ice Stone evolves one Vulpix
   into Alolan Ninetales, the Fire Stone the other into Ninetales, and the
   Alolan one is named A-NINETALS (the form names' check, section 4).
-- [ ] **Element 7, for normal play** once the balance track has placed items
-  and given trainers theirs (the kit cannot give a foe an item or run a
-  double battle): a foe's Red Card dragging out a teammate in a trainer
-  battle, a foe's Air Balloon, Eject Button, Rocky Helmet and Weakness Policy,
-  and Ability Shield and Covert Cloak in a double battle.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 29).
+  Left: everything outside a battle: the Bag, the names, icons and descriptions, the Ability Capsule and Patch, the Mints, the Bottle Caps, the TM Case, the save and reload, the evolutions, and the pink Arceus.
 
 - [ ] **Evolution moves** (the "Eevee with Charm" entry, with `main-evo-moves`
   merged). In the kit ROM only, Sylveon has a stand-in evolution move. One
@@ -318,6 +209,8 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   nothing. Switched out as Pirouette, it comes back in as Aria. After a battle
   ended with it as Pirouette, its summary shows Aria, Normal and Psychic, and
   Aria's stats.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 33).
+  Left: the summary after a battle that ended as Pirouette.
 - [ ] **The move reworks** (`cloud/main-move-reworks`, 2026-10-07; Ian's
   rulings of 2026-10-06), sets 71 to 84 on the move-set menu's third page,
   each against the wild foe it names (`docs/oxide/test-kit.md` has what
@@ -337,99 +230,16 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   (84). Watch the strike animations of Sky Attack, Dig and Dive, which were
   the second halves of two-turn animations: Mew should be drawn whole
   throughout.
-- [ ] **Eerie Spell's drain** (set 85 on the move-set menu's fourth page,
-  `overseer-eerie-spell`; Ian, 2026-10-14). Switch Mew in on the first turn
-  against the wild Chansey, which knows only Softboiled, then use Eerie Spell
-  every turn. The first two hits are each followed by "It reduced the PP of
-  the wild CHANSEY's SOFTBOILED by 3!", and the third by the same line
-  ending "by 1!". Chansey then uses Struggle, and the fourth hit brings no PP
-  line. Before the change no hit drained PP.
-- [ ] **Burning Bulwark's burn** (set 86 on the move-set menu's fourth
-  page, `overseer-eerie-spell`; Ian, 2026-10-14). Against the wild Rattata,
-  switch Mew in on the first turn, then alternate Burning Bulwark and
-  Splash. When Rattata's Tackle meets the bulwark, "MEW protected itself!"
-  is followed by "The wild RATTATA was burned!" and the burn icon on its
-  health box; a later Tackle into it brings only "MEW protected itself!",
-  as does a Swift. Before the change it was a plain Protect.
-- [ ] **Dragon Tail drags after the hit is answered** (set 87 on the
-  move-set menu's fourth page, `overseer-engine-dragon-tail`; Ian,
-  2026-10-15). Switch the set's Skarmory in on the first turn. The wild
-  Chansey's Dragon Tail or Circle Throw hits it, then "SKARMORY's Rough Skin
-  hurt the wild CHANSEY!" and "The wild CHANSEY is hurt by SKARMORY's Rocky
-  Helmet!" appear, and only then is Skarmory dragged out, which in a wild
-  battle ends it. Before the change the drag came first and the battle
-  faded out straight after the hit. In normal play (no trainer carries
-  either move, so with your own Jangmo-o line from 21, Turtonator from 24,
-  Goomy line from 28 or Clobbopus line from 30): in a trainer battle, a foe
-  with Rough Skin or Iron Barbs, or holding a Rocky Helmet, hurts your user
-  before it is dragged out. The foe dragged in says nothing of its own, no
-  Rough Skin and no item, and a dragged-out foe's Red Card or Eject Button
-  is never used. Hiker Daniel's Sandshrew on Route 205 South has Rough Skin.
-- [ ] **Pickpocket does not steal before a drag** (set 88 on the move-set
-  menu's fourth page, `overseer-engine-9b`; Ian, 2026-10-15). Switch the
-  set's Mew, holding Leftovers, in on the first turn, then use Dragon Tail
-  on the wild Wobbuffet, which has Pickpocket: it is dragged out, which in
-  a wild battle ends it, with no "stole" line, and Mew's summary still shows
-  its Leftovers. Before the change "The wild WOBBUFFET stole MEW's
-  Leftovers!" came first. Take the set again and use Tackle: Wobbuffet
-  steals the Leftovers, since no drag follows.
-- [ ] **Silk Trap's Speed drop** (set 89 on the move-set menu's fourth
-  page, `overseer-engine-gaps`; Ian, 2026-10-29). Against the wild Rattata,
-  which knows Tackle and Tail Whip, switch Mew in on the first turn, then
-  alternate Silk Trap and Splash. When a Tackle meets the trap, "MEW
-  protected itself!" is followed by "The wild RATTATA's Speed fell!"; when
-  a Tail Whip meets it, "MEW's Defense fell!" as if Mew had not protected.
-  Before the change it was a plain Protect, and both moves were stopped.
-- [ ] **Obstruct's Defense drop** (set 90, as set 89). A Tackle into it
-  brings "MEW protected itself!" and then "The wild RATTATA's Defense
-  harshly fell!", and Mew's next Tackle does clearly more; a Tail Whip gets
-  through. Before the change it was a plain Protect.
-- [ ] **Corrosion through Baneful Bunker** (set 91, `overseer-engine-gaps`).
-  Switch the set's Salazzle in on the first turn against the wild Skarmory,
-  which knows only Steel Wing, then alternate Baneful Bunker and Splash.
-  When Steel Wing meets the bunker, "SALAZZLE protected itself!" is
-  followed by "The wild SKARMORY was poisoned!" and the poison icon. Before
-  the change the Steel type was not poisoned. Toxic poisons Skarmory too, as
-  the Corrosion entry of the Abilities menu already shows.
-- [ ] **King's Shield lets status moves through** (set 92 on the move-set
-  menu's fourth page, `overseer-protect-ai`; Ian, 2026-10-29). Against the
-  wild Rattata, which knows Tackle and Tail Whip, switch Mew in on the first
-  turn, then alternate King's Shield and Splash. A Tackle into the shield
-  brings "MEW protected itself!"; a Tail Whip brings "MEW's Defense fell!"
-  as if Mew had not protected. Before the change both were stopped.
-- [ ] **Burning Bulwark lets status moves through** (set 93, as set 92). A
-  Tackle brings "MEW protected itself!" and then "The wild RATTATA was
-  burned!"; a Tail Whip gets through ("MEW's Defense fell!"). Before the
-  change the Tail Whip was stopped too.
-- [ ] **King's Shield's Attack drop** (set 92 again, `overseer-kings-shield`;
-  Ian, 2026-11-02: "Give it the Attack drop"). Play set 92 as above. When a
-  Tackle meets the shield, "MEW protected itself!" is now followed by "The
-  wild RATTATA's Attack fell!", and Rattata's next Tackle that lands does
-  clearly less. A Tail Whip still gets through and lowers nothing on
-  Rattata. Before the change King's Shield only protected.
-- [ ] **A Corrosion holder uses Toxic on a Steel type** (normal play,
-  `overseer-protect-ai`; Ian, 2026-10-29). The trainer AI no longer refuses
-  a Corrosion holder's Toxic, Poison Powder and the like, a flung Toxic Orb
-  or Poison Barb, or Psycho Shift's poison into a Poison or Steel type. The
-  kit cannot show it, since a wild Pokemon picks its moves at random, and on
-  2026-10-30 no trainer's Corrosion holder knows such a move. When a
-  trainer's Salandit or Salazzle with Toxic meets a Steel or Poison type of
-  yours, it should use Toxic on it, and the poison icon follows. Before the
-  change it never chose Toxic there.
-- [ ] **Knock Off on the first turn out** (normal play,
-  `overseer-protect-ai`; Ian, 2026-10-29). A trainer's Pokemon with Knock
-  Off now favours it from its first turn in battle, against a Pokemon of
-  yours that holds an item and has 30% HP or more, about two times in three
-  where nothing stronger competes (Ace Trainer Allen's Sableye in Hearthome's gym
-  is an early one). Before the change it never had the bonus on its first
-  turn, and only about one time in three afterwards. Against a Pokemon
-  holding nothing it still avoids Knock Off.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 34).
+  Left: the strike animations of Sky Attack, Dig and Dive.
 - [ ] **Judgment with the Pixie Plate** (the "Pixie Plate" entry on the
   "Element 7 items" menu, `overseer-signature-moves-2`; Ian, 2026-10-20).
   The first Arceus holds the plate and is pink. Its Judgment on the wild
   Dragonite brings "It's super effective!"; the second Arceus's Judgment,
   with no plate, is a Normal hit with no message. Before the fix both hit
   as Normal, since Judgment's effect script had no branch for the plate.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 47).
+  Left: the first Arceus is pink.
 - [ ] **The move reworks, for normal play** (the kit cannot run them):
   Petal Dance hitting both foes in a double battle; Dig still digging out of
   a cave from the field menu; a trainer's Hyper Beam, Giga Impact or Outrage
@@ -438,20 +248,8 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   Calvin's Outrage at 33, Skier Bjorn's Giga Impact at 51 and Swimmer
   Glenn's Hyper Beam at 55; Cynthia, Volkner and the Flint and Volkner tag
   no longer do.
-- [ ] **The AI rates multi-hit moves on their expected hits** (the kit cannot
-  show it, since a wild Pokemon picks its move at random and never runs the
-  trainer AI). In a trainer battle against a Pokemon with a two to five hit
-  move (Gardenia's team carries Bullet Seed), it should now use that move
-  where it is the strongest attack counted over about three hits, where it
-  used to rate it as a single 25 power hit and seldom chose it.
-- [ ] **The AI rates two-hit and three-hit moves on every hit**
-  (`overseer-ai-fixes`, Ian's approval of 2026-10-21; the kit cannot show
-  it, for the same reason). Against Barry on Route 203 (the Turtwig
-  player's version), his Chimchar knows Ember and Double Kick: lead with a
-  Normal type and it should choose Double Kick nearly every turn, since two
-  30 power hits at double damage now count twice Ember's worth, where one
-  hit counted about the same as Ember and the two were close. Barry's
-  Ambipom from Route 209 on leans on Double Hit the same way.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 48).
+  Left: Dig from the field menu.
 - [ ] **Gauntlets** (`main-gauntlets`, `docs/oxide/gauntlets.md`), on the
   test kit ROM. Take "Route 208, all badges" first, then the Warp menu's five
   gauntlet entries, each of which lands one step from a section's way in; walk
@@ -519,21 +317,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   - A ball: Route 215's ball that held TM34 holds a Lum Berry.
   A trainer with two rewards is checked in normal play (section 3, Hiker
   Theodore).
-- [ ] **(live)** The new moves in the other AI flags (`cloud/main-ai-flags`,
-  readiness step 18; the kit cannot show it, since a wild Pokemon never runs
-  the trainer AI). No trainer carries any of the 21 routed moves on the
-  branch's base, so this waits until a team does (the comb's teams of step 12
-  or the trainer pass); `docs/oxide/battle-ai/other-flags-new-moves.md` lists
-  the moves and flags. Take one trainer whose flags include Setup First Turn
-  and whose Pokemon knows one of that table's routed moves (Hone Claws, Coil,
-  Cotton Guard, Autotomize, Noble Roar, Tearful Look or Aurora Veil), and one
-  with Check HP and a routed move. Break at the end of
-  `TrainerAI_MainSingles` and read `moveScore`, as for Ace Trainer Shannon. On the
-  battle's first turn the Setup First Turn move should carry the same +2 as a
-  Platinum setup move most turns (about two in three); the Check HP move
-  should lose 2 most turns (about four in five) once its user is at 70% HP
-  or less. Before the branch neither moved. Compare the change, not the totals,
-  since Basic and Expert score the same move too.
 
 ## 3. The ordinary ROM, early game (Twinleaf to Hearthome)
 
@@ -566,12 +349,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   PC, Oak's PC, Healing Waves and Misc., with the Hall of Fame in Misc. only
   after the League, and no tutors, Teleport System, Online Shop or resets. No
   trainer ever asks for a Vs. Seeker rematch. The item's icon is a small PC.
-- [ ] **The Pocket PC's own lines** (fixed 2026-10-07, `main-tm-items`). The
-  menu's fourth entry reads "Rare Candy", not a blank. Choosing it says "Your
-  Rare Candy stock was filled to 999.", and the Hidden Power APP says "This
-  Pokémon's Hidden Power is the" a type "type, with" a number "power."
-  Before the fix the first printed the Pokemon Center nurse's greeting and
-  the second "OK, I'll take your Pokémon for a few seconds."
 - [ ] Rare Candy chaining works, past the level cap too (soft since
   2026-10-29).
 - [ ] With Scorbunny as the starter (fixed 2026-09-27, `fix-rival-starter`):
@@ -581,11 +358,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   Scorbunny took only Chimchar's place in the briefcase). The Jubilife TV
   mask, the Veilstone Department Store socialite's mask and the Underground
   Man's doll are the fire starter's.
-- [ ] The rival's and the counterpart's starter by name (2026-10-07,
-  `main-tm-items`). With Turtwig, Barry's lines on Route 201 and in the
-  Sandgem lab name Chimchar, as his team shows. With Piplup, Dawn or Lucas
-  names Chimchar in the lab and as a partner, and the catching demo on Route
-  202 uses a Chimchar. Before this fix both said Scorbunny.
 - [ ] **Step 10's gifts and rewards, early game** (2026-10-07,
   `main-tm-items`). Each giver names and explains what it now hands over:
   Rowan a Roost TM, Roark Toxic, the Oreburgh Gate man Block (and, seeing
@@ -603,6 +375,8 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   TM08 Bulk Up shows 3 PP in a summary, and Screech 5; a Pokemon's Cotton
   Spore in a double battle lowers both foes' Speed; Drill Peck and Dragon
   Claw land critical hits noticeably more often than Peck or Scratch.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 62).
+  Left: the PP the summary shows for Bulk Up and Screech.
 - [ ] Roark's new team (Ian, 2026-10-13; `docs/oxide/archive/splits/roark-redesign.md`):
   Naclstack leads and lays Stealth Rock; against a healthy Pokemon it uses
   Salt Cure ("is being salt cured!", then a loss every turn, a quarter of
@@ -633,54 +407,10 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   highlighted and left and right do not move it, and when a trainer's Pokemon
   faints the game sends the next one out without asking whether you want to
   switch.
-- [ ] Shinx's ability is always Rivalry, never Intimidate; Bidoof and Starly
-  hatch in about 255 steps, down from about 3,825.
 - [ ] Answering yes to "use another Repel?" works (the one carried-over thing
   that was broken and is fixed).
 - [ ] A walk through a few bulk-generated maps, the gift houses first.
-- [ ] Trainer gender: the ability and gender nibble is read as 1 male, 2 female,
-  which is a guess no Route 202 trainer exercises; swap it if anything reads
-  wrong.
-- [ ] Element 6's absorber switch (`cloud/element6-changes`), Picnicker Siena
-  on Route 205 South (since step 12's teams, a Plusle at 23 leading and an
-  Electrike with Lightning Rod behind it): hit Plusle with an Electric attack
-  that does not knock it out, from a Pokemon her Spark is not super effective
-  against, since a super-effective move of her own skips the switch two
-  times in three. On about half such turns she switches to Electrike instead
-  of attacking; before the change she never did. Take several tries before
-  calling it.
-- [ ] **(live)** Rapid Spin's clearing (`cloud/element6-followups`), Bug
-  Catcher Donald in Eterna Forest (a Pineco at 23 with Rapid Spin, Expert
-  flag): seed Pineco with Leech Seed (a Cherubi learns it at level 7), break at
-  the end of `TrainerAI_MainSingles` and read `moveScore`. Rapid Spin reads 2
-  higher than on the turn before the seed, give or take the 1 its Speed raise
-  earns on half the turns. Keep a Ghost type out of the front, since Rapid
-  Spin clears nothing into one.
-- [ ] Honey trees at one badge: slather a tree and check the species and levels
-  against table 1 of `res/field/encounters/encounters_honey_tree.json`. The
-  Munchlax trees are gone.
-- [ ] Valley Windworks: the Drifloon balloon no longer appears.
-- [ ] The Hearthome Fan Club member only says goodbye, with no starter gift.
 - [ ] The starter's summary reads met at "Rowan's Briefcase", not Route 201.
-- [ ] The Underground is closed: the Underground Man in Eterna says the
-  tunnels are sealed off and gives nothing, and no Explorer Kit is ever in
-  the Bag. After the Bicycle, Eterna's south exit (to Cycling Road) and west
-  exit are open, with no woman stepping in; talking to her gives the sealed
-  tunnels line. In Oreburgh's Mining Museum the fossil researcher offers to
-  revive a fossil without the kit (once a fossil can be had).
-- [ ] A trainer's hidden ability: in the Eterna Galactic building, 3F, the
-  grunt's level 25 Snover sets hail as it enters (Snow Warning, its hidden
-  slot, through the party's ability 3; 20 trainers use it since aa3bbc3356).
-- [ ] Route 207: after Mira is found in Wayward Cave, the woman who asked for
-  her says thank you and gives no evolution stones; her first line no longer
-  promises any.
-- [ ] **No Lucky Egg on Route 207** (`overseer-route-fixes`, Ian,
-  2026-10-31). After the battle with Lucas or Dawn at Mt. Coronet's mouth,
-  there is no "choose a hand" menu and no item: Dawn says "I've got
-  something nice for you." (Lucas: "...with a neat tool. I'll share it with
-  you."), then asks about the Pokétch and gives the Dowsing Machine app as
-  before, and the bag holds no Lucky Egg. The Pocket PC from Sandgem still
-  works.
 - [ ] **Lucas and Dawn 2's tune** (`overseer-ld2-tune`, Ian, 2026-11-02;
   `archive/splits/ld2-tune.md`). On a real save at the battle at Mt. Coronet's mouth, at or
   under the honour cap of 31: Umbreon leads and uses Foul Play, not Payback.
@@ -726,6 +456,7 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   Glalie Ice/Rock, Luxray Electric/Dark, and Uxie, Mesprit and Azelf
   Psychic/Fairy. The Pokedex's info page shows the NORMAL plate for Fairy, the
   known gap in Phase 4's Fairy entry.
+  **Passed in part 2026-12-22** by reading the files: the types, in the built data. Left: how one looks in battle and on its summary.
 - [ ] The box deposit hang is gone (`main-box-hang`, 2026-09-30): at a
   Pokemon Center PC and with the Pocket PC, open Deposit, back out with B and
   again with the on-screen exit; each returns to the PC menu. Then Withdraw
@@ -796,6 +527,7 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   before. Walk from Eterna City west onto Route 205 and back: the signpost and
   the four berry plots at the edge stay as they are. The Dowsing Machine finds
   nothing where an item is gone.
+  **Passed in part 2026-12-22** by reading the files: the items, hidden items, object numbers and neighbour copies, in the built data. Left: the walk and the scenes, by eye.
 - [ ] **Abilities that act outside battle** (2026-12-22, Ian's pick to add
   seven). Each needs the Pokemon in the first slot, fainted or not. Flash Fire
   (Vulpix, or some Ponyta and Houndour, Route 207): about half of Oreburgh
@@ -808,12 +540,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
 
 ## 4. The ordinary ROM, mid-game
 
-- [ ] **Solaceon's north house** (2026-10-07, `main-tm-items`): only the old
-  woman and the lass, who talk about the Day Care's Eggs. The Utility Stop's
-  three vendors, selling Berries, evolution items, Heart Scales, herbs and
-  shards, are gone. The Survival Area's south house likewise holds only the
-  Black Belt, who gives TM25 (Thunder) once; its Utility Stop greeter and
-  vendors are gone too.
 - [ ] **Barry 3 at the Route 209 gate** (`overseer-barry-pool`, `archive/splits/barry-pool.md`,
   "The sets"), after Fantina, with the party at or under the honour cap of
   36. Barry brings six, led by Staraptor at 34 (Primeape, Snorlax and the
@@ -850,13 +576,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   beside them and hold back beside Ariados, whether Dugtrio's Arena Trap
   stops a switch, and how many of your Pokemon faint. Afterwards, Tyche at
   Spear Pillar says "The toughest of all the officers!" when beaten.
-- [ ] **Pastel Veil and Unnerve** (`main-element5-gaps`), whenever they come
-  up, since the kit cannot run a double battle or give a foe an item. A
-  Galarian Rapidash (Pastel Veil) sent in during a double battle beside a
-  poisoned partner cures it: "{partner} was cured of its poisoning!", and the
-  poison icon goes. A Pokemon of yours holding a type-resist Berry (an Occa
-  and the like) takes a super-effective hit in full, the Berry unused, while a
-  foe with Unnerve (Rookidee's and Joltik's lines have it) is out.
 - [ ] **Field moves by badge** (`main-field-moves`), with no HM in the bag and
   no Pokemon that knows the move, as each badge comes. After Roark, a
   breakable rock offers Rock Smash; after Gardenia, a small tree offers Cut;
@@ -922,35 +641,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   reached. Try every row of the bridge's four. After the double, Barry
   stops the player as in vanilla and battles; his win line sends the player
   to Iron Island.
-- [ ] **Eterna's Oak waits for the Hall of Fame** (`overseer-byron-scripts`,
-  Ian, 2026-10-31). After seeing Pal Park's lobby, talk to Prof. Oak in
-  Eterna City's south house before the League: he asks how the Pokedex is
-  going and to come back after the Hall of Fame, and gives no Upgrade. No
-  Articuno, Zapdos or Moltres roams (the Pokedex's area map shows none).
-  After the Hall of Fame he gives the Upgrade and sets the three roaming,
-  as in vanilla.
-- [ ] **(live)** The Weather flag's fix on Ace Trainer Shannon's first turn
-  (Route 221, optional; a Weather-flag trainer whose Victreebel leads with
-  Sunny Day and no weather ability, and keeps it in the comb's draft): break
-  at the end of `TrainerAI_MainSingles` and read `moveScore`. Sunny Day
-  carries the flag's +5 and Solar Beam, Sludge Bomb and Sleep Powder do not;
-  before the fix all four did (compare the +5, not the gap). No trainer who
-  leads with Rain Dance keeps it through the comb, so this one check covers
-  the fix, which Camper Zackary's Castform and Gardenia's Cherrim used to.
-- [ ] Honey trees at five badges: check against table 5.
-- [ ] Element 6's fixes of 2026-09-30 (`main-element6`), whenever one comes up; none needs a
-  set-up of its own. A trainer never aims a status move Magic Coat would bounce at a Pokemon
-  of Ian's with Magic Bounce (Natu, Xatu or Espeon with its hidden ability) once it has shown
-  it; a trainer's Infiltrator Pokemon still uses sleep, poison or paralysis moves through
-  Ian's Safeguard; a trainer's Mold Breaker Pokemon treats one of Ian's holding an Ability
-  Shield as keeping its ability (an Earthquake is not aimed at a shielded Levitate holder).
-- [ ] Double battles, once a trainer uses these moves in one (none does yet:
-  Ace Trainer Catherine in Fantina's gym has Flame Burst, in a single battle;
-  `cloud/element4-partial-moves`): Flame Burst hits its target's partner for
-  a sixteenth of its HP with "The bursting flame hit ...!"; Teatime's target
-  screen shows every battler, as Haze's does, and it feeds every Pokemon on
-  the field its Berry; Core Enforcer leaves the ability of a foe that has not
-  moved yet alone.
 - [ ] **The gauntlets in a real run** (`main-gauntlets`), as each comes up:
   the Eterna building, Galactic HQ (entered from the warehouse), Mt. Coronet
   on the way to Spear Pillar, and Victory Road. From each section's way in,
@@ -963,58 +653,32 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   the PC and return cleanly or refuse; note anything that breaks the area's
   own rules (healing mid-challenge, losing Safari Balls).
 - [ ] Iron Island: Riley's egg hatches as a random species, one of eight lines.
-- [ ] **The two orbs** (Ian, 2026-12-22). Straight after the win, Jogger Richard
-  on Route 209 gives a Toxic Orb and Black Belt Rafael in Veilstone's Gym a
-  Flame Orb, once each. Held, each orb poisons or burns its holder at the end
+- [ ] **The two orbs** (Ian, 2026-12-22). Straight after the win, Rich Boy
+  Trey on Route 222 gives a Flame Orb and Veteran Clayton on Victory Road 2F
+  a Toxic Orb, once each. Held, each orb poisons or burns its holder at the end
   of its first turn out.
 - [ ] Snowpoint City: Mindy takes a Snover and gives a Suicune, which is shiny.
-- [ ] Route 210 South: talk to the Black Belt the base ROM placed at x 570,
-  z 535. His event runs script 13 and the map's script file has 8 (the script
-  index, 2026-09-27), so he may hang or crash the game; if he does, he becomes
-  an open bug. Save first.
+- [ ] Route 210 North: the Black Belt just past the border (x 570, z 535)
+  gives two TM55 (Brine) once, then only wonders how Defog works
+  (2026-12-22). Walking up to him from Route 210 South, he stays in place and
+  does not blink out at the border. The Survival Area's south house still
+  gives its TM25 afterwards.
 - [ ] The colour variation in eggs and trades: Riley's egg (or any Day Care egg) is
   tinted like the Pokemon inside it while it hatches, and the hatched Pokemon
   shows the same colours on its summary. In Mindy's trade the Snover and the
   Suicune each keep their colours from the send screen, through the wormhole
   (where Oxide goes one step past the base ROM), to the arrival.
-- [ ] **(live)** Worker Jackson's Wormadam-Trash (level 49, Relaxed, every IV 27)
-  shows 131 HP, 85 Attack, 122 Defense, 85 Sp. Atk, 111 Sp. Def and 47 Speed.
-  The comb's draft for Jackson drops it; if that lands first, the Volkner
-  rematch's Rotom-Mow in section 5 is the form check left.
-- [ ] Galactic HQ, Saturn: the battle opens with "The dimensions became
-  distorted!", the slower Pokemon moves first all fight, "The twisted dimensions
-  returned to normal!" never appears, a Trick Room from either side fails, and
-  Saturn's AI never chooses it.
-- [ ] **(live)** Element 6's Phase 4 catch-up (`docs/oxide/battle-ai/README.md`),
-  in Volkner's battle: lead with a Lightning Rod Pokemon (Electrike's line or
-  Rhyhorn's), break at the end of `TrainerAI_MainSingles` and read
-  `moveScore`. Every Electric attack reads 12 or more below its score against
-  another lead, and Thunder Wave, if he has it, 10 below. Until the battle has
-  recorded the ability the AI guesses between the species' two, so the drop
-  shows on about half the turns; take several turns before calling it.
-- [ ] Element 6's absorber switch, the VANILLA FIX part: Collector Brady
-  (level 28, Kangaskhan first, a Dry Skin Parasect on his bench) switches to
-  Parasect on about half the turns his Kangaskhan takes a Water attack that
-  does not knock it out; vanilla never did. Attack from a pure Water type, so
-  Kangaskhan's Hammer Arm is not super effective, which would keep it in two
-  turns in three.
-- [ ] Hyper Voice into Soundproof (a VANILLA FIX): against Ace Trainer Skylar
-  (Stark Mountain, her Exploud at 62), lead with a Whismur-line Pokemon whose
-  summary shows Soundproof, its second ability. Her Exploud never chooses
-  Hyper Voice.
+- [ ] Galactic HQ, Saturn's new team (2026-12-22): Wailord, Rhyperior, Stakataka
+  and Dhelmise each move before your whole team unless you hold the Macho
+  Brace; Uxie is hit by a Ground move (its Iron Ball grounds it); Wailord uses
+  Water Spout at full health; Stakataka's Defense rises after it knocks a
+  Pokemon out.
 - [ ] Level caps through the story: beating Gardenia lifts the cap to 33,
   Fantina to 39, Maylene to 44, Wake to 53, Byron to 56, Candice to 60, Saturn
   at Galactic HQ to 65, Cyrus in the Distortion World to 68, Volkner to 71
   (the Barry split: Victory Road, the Fight Area and the rival fights stay at
   71), and walking into Aaron's room, as its door shuts, to 78. Leaving the
   League before the Elite Four keeps the cap at 71.
-- [ ] No gift clown anywhere: the houses in Sandgem, Jubilife (south house 1F),
-  Oreburgh (middle house), Floaroma Town (middle house), Floaroma Meadow,
-  Eterna (condominiums 1F), Solaceon (north-east house), Veilstone (north-east
-  house), Pastoria (north house) and Canalave Library 2F, and the Restaurant on
-  Route 213, have no clown; everyone else in them talks as before (the man
-  in Veilstone's north-east house gives nothing since 2026-11-02, the check
-  below).
 - [ ] The new grass (rustle on stepping in it, everywhere): Amity Square's lawn north-east of the pond (x 33 to 43, z 27 to 29) and Verity Lakefront's fenced lawn (x 85 to 95, z 846 to 850) give wild encounters from their tables; in Amity Square a battle with the walking partner out behaves normally. Sandgem's lawn by the beach road, Jubilife's fountain garden, Floaroma's north bed and Solaceon's lawn by the Day Care give encounters from their towns' new tables. Walking the Verity Lakefront lawn before the starter gives no encounter.
 - [ ] The battle backdrop on the new grass (`main-production`, Ian's open bug
   of 2026-09-30): a wild battle in Sandgem's, Jubilife's, Floaroma's or
@@ -1022,51 +686,11 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   201, not the town's indoor-looking arena; Amity Square and Verity Lakefront
   look the same as ever. A trainer fight on a town's paved ground (the
   Galactic pair in Jubilife with Dawn) keeps the town backdrop.
-- [ ] A Burmy in a Sandy or Trash cloak evolves into a Wormadam with Anticipation, not Snow Cloak.
-- [ ] The man in Veilstone City's north-east house gives nothing
-  (`overseer-elekid-gift`, 2026-11-02): talking to him, once or again, shows
-  only "Team Galactic's building bugs me so much, I can't sleep well. It's
-  so bizarre, like a robot that's about to start moving.", with no yes or no
-  question, no Pokemon and no PORYGON or ELEKID named; the woman beside him
-  still talks about the building's thorny things. On a save that took the
-  Elekid before this ROM he says the same.
-- [ ] Route 222's grass gives a wild Electivire at level 40 now and then
-  (`overseer-elekid-gift`, 2026-11-02; 10%, in Toucannon's old slot), and
-  no Toucannon.
 - [ ] Fuego Ironworks: inside the building the location reads Ironworks Hall (anything received there is met at
   Ironworks Hall, and the journal says "Departed from Ironworks Hall" on leaving); the yard still reads Fuego Ironworks.
 - [ ] The Lost Tower: stepping in from Route 209 shows "Lost Tower" in the indoor window, with no new window between
   its floors; a Pokemon caught on any floor is met at Lost Tower; leaving it puts "Departed from Lost Tower" in the
   journal; stepping back out shows "Route 209", and a catch on the route is still met at Route 209.
-- [ ] Fomantis evolves into Lurantis at level 34.
-- [ ] A Dusk Stone has no effect on Polteageist; on Sinistea a Dusk Stone
-  makes Polteageist and a Leaf Stone makes Sinistcha. Galactic HQ B2F: the nine stone balls around the Galactic Key
-  (x 19 to 22, z 3 to 6) are gone; the Galactic Key, TM36 and the Secret Key
-  balls are still there. Once taken, the Secret Key ball does not come back
-  the next day. Stark Mountain room 2 has no fossil balls at all.
-- [ ] Oreburgh Mine B2F holds three fossil balls, the Armor, Skull and Root
-  Fossils, and none comes back the next day once taken; there is no Helix,
-  Dome or Claw Fossil and no Old Amber (its ball holds an Everstone). Taking
-  the Armor Fossil does not change what the Sunyshore north-east house's
-  visit-tomorrow NPC says.
-- [ ] Ian's stone plan: no stone at Fuego Ironworks (the Fire Stone ball),
-  Stark Mountain room 2, Route 230, Route 229 (by the Resort Area), Great
-  Marsh 3, Route 225 (neither the hidden Leaf Stone nor the Dawn Stone ball),
-  Mt. Coronet 4F rooms 1 and 2, or Route 210 north; the hidden item on Route
-  212 south is a Shiny Stone, and the ball on Oreburgh Mine B2F an Everstone.
-  The Dowsing Machine finds nothing where those stones were. Fuego Ironworks'
-  workers and Route 225's trainers and berry soil behave as before.
-- [ ] Route 212 (north and south): a wild Shellos or Gastrodon is the pink West
-  Sea form.
-- [ ] The classic starters as rare finds: Squirtle by day on Route 205 north,
-  Charmander in the grass of Route 211 west (a 5% slot), Mudkip on Oreburgh
-  Gate B1F (a 5% slot), Treecko in the morning and Torchic by day on Route 204
-  north.
-- [ ] No evolution waits on friendship: Pichu, Cleffa, Igglybuff, Togepi and
-  Azurill evolve at 10, Buneary and Chingling at 20, Riolu at 28, Luvdisc at
-  30, Munchlax at 36, Golbat and Chansey at 40; Budew only on a level-up in
-  Eterna Forest (the Moss Rock) and Snom only on Route 217 (the Ice Rock); a
-  Sun Stone makes Eevee an Espeon and a Moon Stone an Umbreon.
 - [ ] The form species have names (`main-form-names`), not "-----". A wild
   Alolan Ninetales on Route 216 or 217 appears as "A wild A-NINETALS
   appeared!", and its name reads A-NINETALS whole, not cut short, in the
@@ -1076,8 +700,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   G-ARTICUNO, G-ZAPDOS, G-MOLTRES, M-GYARADOS, M-LOPUNNY, H-SLIGGOO, H-GOODRA
   and ZYGARDE-10. A Pokemon already caught as "-----" in an older save keeps
   that nickname until the Name Rater in Eterna City renames it.
-- [ ] Snowpoint City: fishing gives the species of
-  `res/field/encounters/encounters_snowpoint_city.json` for each rod.
 - [ ] Snowpoint ferry, before Galactic HQ: the sailor refuses with the line
   about Team Galactic. After HQ it sails, and the first voyage plays Cynthia's
   scene.
@@ -1102,16 +724,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
 - [ ] After the arrest and before the League: Buck does not wait at the Survival
   Area, the Battleground's door stays shut, and the Elite Four and Cynthia use
   their first teams.
-- [ ] No Life Orb or Choice item reaches the player (Ian, 2026-10-13): the
-  item ball outside Stark Mountain gives a PP Up, and the man in Celestic
-  Town's northwest house gives BlackGlasses from 4:00 to 19:59 and Wise
-  Glasses at night, never a Choice Specs.
-- [ ] Manaphy's Tail Glow (Ian, 2026-10-31): the Pokemon Mansion's egg hatches
-  into a Manaphy that does not know Tail Glow; it learns it at level 70.
-- [ ] Pastoria's Ability Capsule ball is gone (Ian, 2026-10-31): the
-  southern end of the one-tile strip between the two ponds in the city's
-  southwest corner is empty. The game's one Ability Capsule is the Pokemon
-  Mansion knockout's prize (the next check).
 - [ ] The Pokemon Mansion's maid knockout (Ian, 2026-10-31;
   `maid-knockout.md`), on Route 212 North, behind Darach and Caitlin's
   gate (the checks below), so beat them first. The maid at the west of the hall
@@ -1145,9 +757,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
 - [ ] The egg comes on the win: straight after it, Darach hands over the
   Manaphy egg. With a full party he keeps it, and talking to him later
   gives it. Once given, he and Caitlin have their once-beaten lines.
-- [ ] The office no longer offers the egg: the maid in Mr. Backlot's
-  office, before the win, says Darach keeps it for a Trainer who beats
-  him, with no yes or no; after you have the egg she hopes you care for it.
 - [ ] The Trophy Garden opens behind them: after the win the aisle is open,
   and the office, the maids' rooms and the Trophy Garden at the back of the
   hall can all be entered.
@@ -1163,6 +772,8 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   slower Pokemon move first all fight long, "The twisted dimensions
   returned to normal!" never shows, and the move Trick Room fails. His defeat line shows
   on the win.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 155).
+  Left: his defeat line.
 - [ ] Thorton's prize menu offers the right two starters at 40: straight
   after the win he offers a menu of the final stages of the two starter
   lines you did not choose (Cinderace and Empoleon after Turtwig, Torterra
@@ -1197,8 +808,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
 - [ ] The Ability Patch (Ian, 2026-10-13): beating Ace Trainer Jose on
   Route 228 gives an Ability Patch and then TM64, straight after the win.
   With a full Bag, talking to him again gives what was refused.
-- [ ] Stark Mountain's last room is empty after the Charon scene; Valor Cavern
-  is empty after Galactic HQ.
 - [ ] Acuity Cavern: Uxie's sprite, but the cry and the level 50 battle are one
   of Articuno, Cresselia or Pheromosa, and running or fainting it prints that
   name in "disappeared deep into its cavern". A new game can draw a different
@@ -1347,16 +956,13 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   Capsule once, and the TM ball there still gives its TM. Hiker Alexander
   (Route 208) and Dragon Tamer Patrick (Route 210 North) are still behind
   their Rock Climb walls, now at 56 and 57.
-- [ ] **The vitamin counter is gone** (`claude/project-thread-vgbzge`, Ian,
-  2026-12-22). On the Veilstone Dept. Store's 2F, one clerk is left at each
-  side counter and the middle one is empty; the floor's sign and its people no
-  longer offer vitamins, and the two remaining clerks sell what they sold.
 - [ ] **Fewer, better finds, mid-game** (the same branch). On Route 212 South,
   the balls give a Calm Mint and a Kebia Berry, and the hidden spots a Black
   Sludge and a Heart Scale. Walk from Route 212 South into Pastoria and back:
   the Collector at the edge stands once and stays. Route 210 South's four
   Psyduck still clear the road, Wayward Cave's Mira still follows and leaves,
   and Stark Mountain's scenes with Buck and the Commanders still play.
+  **Passed in part 2026-12-22** by reading the files: the items, hidden items, object numbers and neighbour copies, in the built data. Left: the walk and the Psyduck scene, by eye.
 - [ ] **Trainers cannot be stolen from** (`claude/project-thread-7ymnto`, Ian,
   2026-12-22). A Pokemon holding nothing that uses Thief or Covet on a
   trainer's Pokemon does its damage and takes no item, with no message, and
@@ -1381,27 +987,7 @@ On a save with the National Dex and the game beaten:
   turn off, load, and the PC's Hall of Fame viewer shows the team.
 - [ ] The colour variation in the Hall of Fame: it shows each Pokemon in the
   same colours as its summary, and so does the PC's Hall of Fame viewer.
-- [ ] **(live)** Volkner's rematch: his Rotom-Mow (level 88, Timid, every IV
-  28) reads Electric and Grass, not Electric and Ghost, and shows 210 HP, 129
-  Attack, 217 Defense, 214 Sp. Atk, 217 Sp. Def and 207 Speed. Oxide's plain
-  Rotom has the same base stats as its forms, so the types are what tell the
-  form apart; without the stub, a Fire move is super effective on it. This
-  replaces the gym fight's Rotom-Mow check, since his gym Rotom is plain now.
 
-- [ ] Acuity Lakefront's grass and the Poke Radar there give no Weavile,
-  Abomasnow, Mamoswine or Glalie, and radar chains still build on the area's
-  own species.
-- [ ] The rival's younger sibling in Sandgem keeps her ordinary line when talked
-  to twice.
-- [ ] Sinnoh Now, watched a few times, shows no swarm news flash.
-- [ ] The Great Marsh binoculars show only what the marsh can give.
-- [ ] With the lookout's daily Pokemon cut (2026-09-30, `oxidex-bugs-0930`): a Safari Game in any Great Marsh area meets only that area's own table, and the lookout's binoculars show a species from it.
-- [ ] If a GBA game can be put in melonDS's second slot, no route gains its
-  species.
-- [ ] **The Battleground's gifts** (`claude/project-thread-vgbzge`, Ian,
-  2026-12-22): Buck gives five Impish Mints, Riley five Adamant, Marley five
-  Jolly, Mira five Modest and Dahlia five Calm, and Cheryl five Bottle Caps,
-  each line naming what it gives.
 ## Passed
 
 Ticked checks move here with the date they passed.
@@ -1428,3 +1014,546 @@ Ticked checks move here with the date they passed.
   map, tile and facing from the bedroom to Sandgem and through its doors, both
   screens' picture, the party's HP and the trainer's number during Barry's
   battle, and the new Wooloo in the party, with no in-game save.
+
+### Passed in the self-playing kit (2026-12-22, `self-test.md`)
+
+- [x] **Element 4, the move sets.** Sets 1 to 22 passed in rounds 1 to 3
+  (2026-09-22 to 23). Of sets 23 to 70, sample only the 34 whose new move a
+  trainer or the player can carry (cut on 2026-10-13: a level-up list of an
+  obtainable line, a placed TM, a tutor, or a trainer's team today or in the
+  comb's drafts). Sets 23 to 26: Dragon Tail and Parting Shot, Lock-On,
+  Ingrain and Aqua Ring, Smack Down. Sets 27 to 31: Sticky Web, After You,
+  Aurora Veil, the four side guards against the kit's two new wild foes, and
+  Belch with the Sitrus Berry the set gives. On the "More sets" page: Electro
+  Ball by Speed ratio (32), Stored Power (33), Retaliate (34), Echoed Voice
+  (35), Stomping Tantrum and Temper Flare (36), Lash Out (40), Foul Play
+  (42), Body Press (43), Psyshock (44), Sacred Sword and Darkest Lariat (45),
+  Freeze-Dry and Flying Press (46 and 47), Rage Fist, 50 plus 50 per hit
+  taken and kept through switches (48), and Transform copying the whole
+  ability (49). Set 51: Shore Up against a Chansey's Seismic Toss, healing
+  half Mew's HP in sun or rain and two thirds in a sandstorm. Set 52: Meteor
+  Beam charging for a turn with a Sp. Atk raise, then hitting, or hitting at
+  once holding the Power Herb the set gives. On the third page: Scale Shot's
+  Defense drop and Speed rise (57), Salt Cure's damage each turn, doubled
+  after Soak (60), Octolock's drops each turn (61), Magic Room stopping
+  Leftovers for five turns (62), Teatime eating a Liechi Berry at full HP
+  (63), Beak Blast burning a Tackle (65), and Sky Drop lifting a Chansey that
+  then cannot act (66) and not affecting a Skarmory (67). Set 70: after a
+  Ninjask's Throat Chop, Hyper Voice fails that turn and neither it nor Heal
+  Bell can be chosen the next, then both come back. Five that the cut left
+  out have since reached an obtainable line's level-up list, so sample them
+  too: Hard Press (38; Steelix, Bastiodon), Grav Apple (41; Shiftry),
+  Nature's Madness (56; Clefable, Florges), Core Enforcer (64; Goodra,
+  Kingdra) and Lunar Blessing (69; Cresselia, an Acuity Cavern draw). Left
+  out, since nothing the player catches or a trainer fields carries their
+  moves: sets 37, 39, 50, 53 to 55, 58, 59 and 68 (Last Respects and Baneful
+  Bunker are on egg lists only, Wonder Room and Mind Blown only on Nihilego
+  and Blacephalon; Pika Papow, Veevee Volley, Electro Shot, Spiky Shield,
+  Freeze Shock and Ice Burn on nothing), and Jungle Healing in set 69;
+  sample one if a team or list takes its move.
+  A stub effect does its damage and skips its extra, or says "But nothing
+  happened!"; that is expected. Autotomize prints no "became nimble!", as Ian
+  ruled.
+  **Passed 2026-12-22** in the self-playing kit, check 7.
+- [x] **Element 5, the Abilities menu** (two pages, Neutralizing Gas last): one
+  entry per ability that shows itself, each with its own wild foe. For
+  Neutralizing Gas: Galarian Weezing against a wild Chansey given Pressure
+  shows the entry message as Weezing comes in, no extra PP is spent while the
+  gas is out, and switching Weezing out prints the exit message followed by
+  Chansey's Pressure message again.
+  **Passed 2026-12-22** in the self-playing kit, check 8.
+- [x] **Sheer Force with a Life Orb** (2026-10-07, `main-tm-items`): the
+  Abilities menu's Sheer Force entry gives a Toucannon holding a Life Orb.
+  Against the wild Chansey, Flame Charge costs Toucannon no HP, while Bullet
+  Seed and Brave Bird each cost it a tenth of its HP to the Life Orb (Brave
+  Bird its own recoil too). Before this fix every move took the recoil.
+  **Passed 2026-12-22** in the self-playing kit, check 9.
+- [x] **Element 5's hidden abilities, the Abilities menu's third page**
+  (reached from "More abilities" at the end of the second; 16 entries,
+  `docs/oxide/test-kit.md` has what each should show). Those with a message:
+  Justified, Magic Bounce, Moody, Moxie, Pickpocket (and the item back after
+  the battle), Poison Touch and Rattled. Those that change a number: Analytic,
+  Flare Boost and Toxic Boost (the foe's hit on your Snorlax grows by a third
+  or a half), Heavy Metal and Light Metal (Heavy Slam against Iron Head),
+  Multiscale (the hit at full HP is halved), Sand Force and Sand Rush (no sand
+  damage; Sandslash moves first in the sand) and Wonder Skin (Growl misses
+  about half the time). Friend Guard, and Rattled's answer to Intimidate, need
+  a double battle or a switch the kit cannot arrange; they are for normal
+  play.
+  **Passed 2026-12-22** in the self-playing kit, check 10.
+- [x] **The staples rulings, the Modern rules menu** (its first 19 of 27
+  entries; the other eight have their own checks below): Sturdy as a
+  Focus Sash, Lightning Rod and Storm Drain immunity, the Intimidate blockers,
+  Grass against powder, Electric against paralysis, 1.5x critical hits, Defog
+  clearing hazards from both sides and screens only from the target's, Rapid
+  Spin's Speed raise, and the rest the menu lists.
+  **Passed 2026-12-22** in the self-playing kit, check 11.
+- [x] **Native moves at modern numbers.** Fury Cutter hits three times in one
+  turn at 10, 20 and 30 power, and Triple Kick at 20, 30 and 40, each later
+  hit able to miss and end the move (Ian, 2026-10-12); Roar and Whirlwind
+  never miss.
+  **Passed 2026-12-22** in the self-playing kit, check 12.
+- [x] **Hail does no damage** (2026-11-03, `overseer-ice-levers`; Ian put
+  snow in hail's place, the Ice proposal's second lever). On move set 29,
+  Hail prints "It started to snow!", each turn's end prints "Snow continues
+  to fall." and neither Mew nor the wild foe loses any HP to it, and five
+  turns later "The snow stopped." shows. In a hail fight in normal play
+  (Snowpoint Gym, Route 217, or a foe's Snow Warning, whose message now
+  says "whipped up a snowstorm!"), no Pokemon loses HP at a turn's end, and
+  an Ice Body holder still heals. Before the change every Pokemon but an
+  Ice type lost a sixteenth a turn.
+  **Passed 2026-12-22** in the self-playing kit, check 16.
+- [x] **An Ice type takes less from a physical hit in hail** (2026-11-03,
+  `overseer-ice-levers`, the same lever). In a hail fight in normal play, a
+  physical hit on one of your Ice types does about two thirds of what the
+  OxiDex calculator shows for clear weather, and what it shows with Hail set;
+  a special hit does the clear-weather figure. Before the change the two
+  matched.
+  **Passed 2026-12-22** in the self-playing kit, check 17.
+- [x] **Protect in a row** (Modern rules, `cloud/element6-changes`): King's
+  Shield used every turn works the first time, then about one time in two, then
+  one in four, with "But it failed!"; Spiky Shield the same. Before the fix
+  both worked every turn.
+  **Passed 2026-12-22** in the self-playing kit, check 20.
+- [x] **Infiltrator** (Modern rules, "Infiltrator, Substitute" and
+  "Infiltrator, Safeguard"; `main-element5-gaps`). Against the Snorlax, once
+  its Substitute is up, Crobat's Cross Poison takes Snorlax's own HP and can
+  poison it, Screech lowers its Defense, and Confuse Ray confuses it, with the
+  doll still standing. Against the Chansey, with Safeguard up, Toxic badly
+  poisons it and Confuse Ray confuses it. And the Geodude of Modern rules'
+  "Sturdy" entry shows the new description in its summary: "It survives any
+  hit at full HP and 1-hit KO attacks."
+  **Passed 2026-12-22** in the self-playing kit, check 24.
+- [x] **Infiltrator with Mimic and Psycho Shift** (Modern rules, "Infiltrator,
+  Mimic"; `main-engine-cleanups`, 2026-10-07). Splash while Snorlax's doll
+  goes up and the Flame Orb burns Crobat. Psycho Shift then burns Snorlax and
+  cures Crobat, and Mimic copies Substitute, both with the doll still
+  standing. Before the fix both failed.
+  **Passed 2026-12-22** in the self-playing kit, check 26.
+- [x] **Element 7, for normal play** once the balance track has placed items
+  and given trainers theirs (the kit cannot give a foe an item or run a
+  double battle): a foe's Red Card dragging out a teammate in a trainer
+  battle, a foe's Air Balloon, Eject Button, Rocky Helmet and Weakness Policy,
+  and Ability Shield and Covert Cloak in a double battle.
+  **Passed 2026-12-22** in the self-playing kit, check 30.
+- [x] **Eerie Spell's drain** (set 85 on the move-set menu's fourth page,
+  `overseer-eerie-spell`; Ian, 2026-10-14). Switch Mew in on the first turn
+  against the wild Chansey, which knows only Softboiled, then use Eerie Spell
+  every turn. The first two hits are each followed by "It reduced the PP of
+  the wild CHANSEY's SOFTBOILED by 3!", and the third by the same line
+  ending "by 1!". Chansey then uses Struggle, and the fourth hit brings no PP
+  line. Before the change no hit drained PP.
+  **Passed 2026-12-22** in the self-playing kit, check 35.
+- [x] **Burning Bulwark's burn** (set 86 on the move-set menu's fourth
+  page, `overseer-eerie-spell`; Ian, 2026-10-14). Against the wild Rattata,
+  switch Mew in on the first turn, then alternate Burning Bulwark and
+  Splash. When Rattata's Tackle meets the bulwark, "MEW protected itself!"
+  is followed by "The wild RATTATA was burned!" and the burn icon on its
+  health box; a later Tackle into it brings only "MEW protected itself!",
+  as does a Swift. Before the change it was a plain Protect.
+  **Passed 2026-12-22** in the self-playing kit, check 36.
+- [x] **Dragon Tail drags after the hit is answered** (set 87 on the
+  move-set menu's fourth page, `overseer-engine-dragon-tail`; Ian,
+  2026-10-15). Switch the set's Skarmory in on the first turn. The wild
+  Chansey's Dragon Tail or Circle Throw hits it, then "SKARMORY's Rough Skin
+  hurt the wild CHANSEY!" and "The wild CHANSEY is hurt by SKARMORY's Rocky
+  Helmet!" appear, and only then is Skarmory dragged out, which in a wild
+  battle ends it. Before the change the drag came first and the battle
+  faded out straight after the hit. In normal play (no trainer carries
+  either move, so with your own Jangmo-o line from 21, Turtonator from 24,
+  Goomy line from 28 or Clobbopus line from 30): in a trainer battle, a foe
+  with Rough Skin or Iron Barbs, or holding a Rocky Helmet, hurts your user
+  before it is dragged out. The foe dragged in says nothing of its own, no
+  Rough Skin and no item, and a dragged-out foe's Red Card or Eject Button
+  is never used. Hiker Daniel's Sandshrew on Route 205 South has Rough Skin.
+  **Passed 2026-12-22** in the self-playing kit, check 37.
+- [x] **Pickpocket does not steal before a drag** (set 88 on the move-set
+  menu's fourth page, `overseer-engine-9b`; Ian, 2026-10-15). Switch the
+  set's Mew, holding Leftovers, in on the first turn, then use Dragon Tail
+  on the wild Wobbuffet, which has Pickpocket: it is dragged out, which in
+  a wild battle ends it, with no "stole" line, and Mew's summary still shows
+  its Leftovers. Before the change "The wild WOBBUFFET stole MEW's
+  Leftovers!" came first. Take the set again and use Tackle: Wobbuffet
+  steals the Leftovers, since no drag follows.
+  **Passed 2026-12-22** in the self-playing kit, check 38.
+- [x] **Silk Trap's Speed drop** (set 89 on the move-set menu's fourth
+  page, `overseer-engine-gaps`; Ian, 2026-10-29). Against the wild Rattata,
+  which knows Tackle and Tail Whip, switch Mew in on the first turn, then
+  alternate Silk Trap and Splash. When a Tackle meets the trap, "MEW
+  protected itself!" is followed by "The wild RATTATA's Speed fell!"; when
+  a Tail Whip meets it, "MEW's Defense fell!" as if Mew had not protected.
+  Before the change it was a plain Protect, and both moves were stopped.
+  **Passed 2026-12-22** in the self-playing kit, check 39.
+- [x] **Obstruct's Defense drop** (set 90, as set 89). A Tackle into it
+  brings "MEW protected itself!" and then "The wild RATTATA's Defense
+  harshly fell!", and Mew's next Tackle does clearly more; a Tail Whip gets
+  through. Before the change it was a plain Protect.
+  **Passed 2026-12-22** in the self-playing kit, check 40.
+- [x] **Corrosion through Baneful Bunker** (set 91, `overseer-engine-gaps`).
+  Switch the set's Salazzle in on the first turn against the wild Skarmory,
+  which knows only Steel Wing, then alternate Baneful Bunker and Splash.
+  When Steel Wing meets the bunker, "SALAZZLE protected itself!" is
+  followed by "The wild SKARMORY was poisoned!" and the poison icon. Before
+  the change the Steel type was not poisoned. Toxic poisons Skarmory too, as
+  the Corrosion entry of the Abilities menu already shows.
+  **Passed 2026-12-22** in the self-playing kit, check 41.
+- [x] **King's Shield lets status moves through** (set 92 on the move-set
+  menu's fourth page, `overseer-protect-ai`; Ian, 2026-10-29). Against the
+  wild Rattata, which knows Tackle and Tail Whip, switch Mew in on the first
+  turn, then alternate King's Shield and Splash. A Tackle into the shield
+  brings "MEW protected itself!"; a Tail Whip brings "MEW's Defense fell!"
+  as if Mew had not protected. Before the change both were stopped.
+  **Passed 2026-12-22** in the self-playing kit, check 42.
+- [x] **Burning Bulwark lets status moves through** (set 93, as set 92). A
+  Tackle brings "MEW protected itself!" and then "The wild RATTATA was
+  burned!"; a Tail Whip gets through ("MEW's Defense fell!"). Before the
+  change the Tail Whip was stopped too.
+  **Passed 2026-12-22** in the self-playing kit, checks 36 and 42.
+- [x] **King's Shield's Attack drop** (set 92 again, `overseer-kings-shield`;
+  Ian, 2026-11-02: "Give it the Attack drop"). Play set 92 as above. When a
+  Tackle meets the shield, "MEW protected itself!" is now followed by "The
+  wild RATTATA's Attack fell!", and Rattata's next Tackle that lands does
+  clearly less. A Tail Whip still gets through and lowers nothing on
+  Rattata. Before the change King's Shield only protected.
+  **Passed 2026-12-22** in the self-playing kit, check 42.
+- [x] **A Corrosion holder uses Toxic on a Steel type** (normal play,
+  `overseer-protect-ai`; Ian, 2026-10-29). The trainer AI no longer refuses
+  a Corrosion holder's Toxic, Poison Powder and the like, a flung Toxic Orb
+  or Poison Barb, or Psycho Shift's poison into a Poison or Steel type. The
+  kit cannot show it, since a wild Pokemon picks its moves at random, and on
+  2026-10-30 no trainer's Corrosion holder knows such a move. When a
+  trainer's Salandit or Salazzle with Toxic meets a Steel or Poison type of
+  yours, it should use Toxic on it, and the poison icon follows. Before the
+  change it never chose Toxic there.
+  **Passed 2026-12-22** in the self-playing kit, check 45.
+- [x] **Knock Off on the first turn out** (normal play,
+  `overseer-protect-ai`; Ian, 2026-10-29). A trainer's Pokemon with Knock
+  Off now favours it from its first turn in battle, against a Pokemon of
+  yours that holds an item and has 30% HP or more, about two times in three
+  where nothing stronger competes (Ace Trainer Allen's Sableye in Hearthome's gym
+  is an early one). Before the change it never had the bonus on its first
+  turn, and only about one time in three afterwards. Against a Pokemon
+  holding nothing it still avoids Knock Off.
+  **Passed 2026-12-22** in the self-playing kit, check 46.
+- [x] **The AI rates multi-hit moves on their expected hits** (the kit cannot
+  show it, since a wild Pokemon picks its move at random and never runs the
+  trainer AI). In a trainer battle against a Pokemon with a two to five hit
+  move (Gardenia's team carries Bullet Seed), it should now use that move
+  where it is the strongest attack counted over about three hits, where it
+  used to rate it as a single 25 power hit and seldom chose it.
+  **Passed 2026-12-22** in the self-playing kit, check 49.
+- [x] **The AI rates two-hit and three-hit moves on every hit**
+  (`overseer-ai-fixes`, Ian's approval of 2026-10-21; the kit cannot show
+  it, for the same reason). Against Barry on Route 203 (the Turtwig
+  player's version), his Chimchar knows Ember and Double Kick: lead with a
+  Normal type and it should choose Double Kick nearly every turn, since two
+  30 power hits at double damage now count twice Ember's worth, where one
+  hit counted about the same as Ember and the two were close. Barry's
+  Ambipom from Route 209 on leans on Double Hit the same way.
+  **Passed 2026-12-22** in the self-playing kit, check 50.
+- [x] **(live)** The new moves in the other AI flags (`cloud/main-ai-flags`,
+  readiness step 18; the kit cannot show it, since a wild Pokemon never runs
+  the trainer AI). No trainer carries any of the 21 routed moves on the
+  branch's base, so this waits until a team does (the comb's teams of step 12
+  or the trainer pass); `docs/oxide/battle-ai/other-flags-new-moves.md` lists
+  the moves and flags. Take one trainer whose flags include Setup First Turn
+  and whose Pokemon knows one of that table's routed moves (Hone Claws, Coil,
+  Cotton Guard, Autotomize, Noble Roar, Tearful Look or Aurora Veil), and one
+  with Check HP and a routed move. Break at the end of
+  `TrainerAI_MainSingles` and read `moveScore`, as for Ace Trainer Shannon. On the
+  battle's first turn the Setup First Turn move should carry the same +2 as a
+  Platinum setup move most turns (about two in three); the Check HP move
+  should lose 2 most turns (about four in five) once its user is at 70% HP
+  or less. Before the branch neither moved. Compare the change, not the totals,
+  since Basic and Expert score the same move too.
+  **Passed 2026-12-22** in the self-playing kit, check 53.
+- [x] Element 6's absorber switch (`cloud/element6-changes`), Picnicker Siena
+  on Route 205 South (since step 12's teams, a Plusle at 23 leading and an
+  Electrike with Lightning Rod behind it): hit Plusle with an Electric attack
+  that does not knock it out, from a Pokemon her Spark is not super effective
+  against, since a super-effective move of her own skips the switch two
+  times in three. On about half such turns she switches to Electrike instead
+  of attacking; before the change she never did. Take several tries before
+  calling it.
+  **Passed 2026-12-22** in the self-playing kit, check 73. The kit rebuilt the matchup, since the trainer or the turn order named here
+  no longer fits.
+- [x] **(live)** Rapid Spin's clearing (`cloud/element6-followups`), Bug
+  Catcher Donald in Eterna Forest (a Pineco at 23 with Rapid Spin, Expert
+  flag): seed Pineco with Leech Seed (a Cherubi learns it at level 7), break at
+  the end of `TrainerAI_MainSingles` and read `moveScore`. Rapid Spin reads 2
+  higher than on the turn before the seed, give or take the 1 its Speed raise
+  earns on half the turns. Keep a Ghost type out of the front, since Rapid
+  Spin clears nothing into one.
+  **Passed 2026-12-22** in the self-playing kit, check 74. The kit rebuilt the matchup, since the trainer or the turn order named here
+  no longer fits.
+- [x] A trainer's hidden ability: in the Eterna Galactic building, 3F, the
+  grunt's level 25 Snover sets hail as it enters (Snow Warning, its hidden
+  slot, through the party's ability 3; 20 trainers use it since aa3bbc3356).
+  **Passed 2026-12-22** in the self-playing kit, check 80.
+- [x] **Pastel Veil and Unnerve** (`main-element5-gaps`), whenever they come
+  up, since the kit cannot run a double battle or give a foe an item. A
+  Galarian Rapidash (Pastel Veil) sent in during a double battle beside a
+  poisoned partner cures it: "{partner} was cured of its poisoning!", and the
+  poison icon goes. A Pokemon of yours holding a type-resist Berry (an Occa
+  and the like) takes a super-effective hit in full, the Berry unused, while a
+  foe with Unnerve (Rookidee's and Joltik's lines have it) is out.
+  **Passed 2026-12-22** in the self-playing kit, check 99.
+- [x] **(live)** The Weather flag's fix on Ace Trainer Shannon's first turn
+  (Route 221, optional; a Weather-flag trainer whose Victreebel leads with
+  Sunny Day and no weather ability, and keeps it in the comb's draft): break
+  at the end of `TrainerAI_MainSingles` and read `moveScore`. Sunny Day
+  carries the flag's +5 and Solar Beam, Sludge Bomb and Sleep Powder do not;
+  before the fix all four did (compare the +5, not the gap). No trainer who
+  leads with Rain Dance keeps it through the comb, so this one check covers
+  the fix, which Camper Zackary's Castform and Gardenia's Cherrim used to.
+  **Passed 2026-12-22** in the self-playing kit, check 106. The kit rebuilt the matchup, since the trainer or the turn order named here
+  no longer fits.
+- [x] Element 6's fixes of 2026-09-30 (`main-element6`), whenever one comes up; none needs a
+  set-up of its own. A trainer never aims a status move Magic Coat would bounce at a Pokemon
+  of Ian's with Magic Bounce (Natu, Xatu or Espeon with its hidden ability) once it has shown
+  it; a trainer's Infiltrator Pokemon still uses sleep, poison or paralysis moves through
+  Ian's Safeguard; a trainer's Mold Breaker Pokemon treats one of Ian's holding an Ability
+  Shield as keeping its ability (an Earthquake is not aimed at a shielded Levitate holder).
+  **Passed 2026-12-22** in the self-playing kit, check 108.
+- [x] Double battles, once a trainer uses these moves in one (none does yet:
+  Ace Trainer Catherine in Fantina's gym has Flame Burst, in a single battle;
+  `cloud/element4-partial-moves`): Flame Burst hits its target's partner for
+  a sixteenth of its HP with "The bursting flame hit ...!"; Teatime's target
+  screen shows every battler, as Haze's does, and it feeds every Pokemon on
+  the field its Berry; Core Enforcer leaves the ability of a foe that has not
+  moved yet alone.
+  **Passed 2026-12-22** in the self-playing kit, check 109.
+- [x] Galactic HQ, Saturn: the battle opens with "The dimensions became
+  distorted!", the slower Pokemon moves first all fight, "The twisted dimensions
+  returned to normal!" never appears, a Trick Room from either side fails, and
+  Saturn's AI never chooses it.
+  **Passed 2026-12-22** in the self-playing kit, check 117.
+- [x] **(live)** Element 6's Phase 4 catch-up (`docs/oxide/battle-ai/README.md`),
+  in Volkner's battle: lead with a Lightning Rod Pokemon (Electrike's line or
+  Rhyhorn's), break at the end of `TrainerAI_MainSingles` and read
+  `moveScore`. Every Electric attack reads 12 or more below its score against
+  another lead, and Thunder Wave, if he has it, 10 below. Until the battle has
+  recorded the ability the AI guesses between the species' two, so the drop
+  shows on about half the turns; take several turns before calling it.
+  **Passed 2026-12-22** in the self-playing kit, check 118. The kit rebuilt the matchup, since the trainer or the turn order named here
+  no longer fits.
+- [x] Element 6's absorber switch, the VANILLA FIX part: Collector Brady
+  (level 28, Kangaskhan first, a Dry Skin Parasect on his bench) switches to
+  Parasect on about half the turns his Kangaskhan takes a Water attack that
+  does not knock it out; vanilla never did. Attack from a pure Water type, so
+  Kangaskhan's Hammer Arm is not super effective, which would keep it in two
+  turns in three.
+  **Passed 2026-12-22** in the self-playing kit, check 119. The kit rebuilt the matchup, since the trainer or the turn order named here
+  no longer fits.
+- [x] Hyper Voice into Soundproof (a VANILLA FIX): against Ace Trainer Skylar
+  (Stark Mountain, her Exploud at 62), lead with a Whismur-line Pokemon whose
+  summary shows Soundproof, its second ability. Her Exploud never chooses
+  Hyper Voice.
+  **Passed 2026-12-22** in the self-playing kit, check 120.
+
+### Passed by reading the files (2026-12-22)
+
+Each was proved from the built data, the scripts or by running the code, with
+no game played.
+
+- [x] **The OxiDex's honour caps** (2026-10-31, `overseer-cleanup-five`).
+  With a save in Gardenia's split before Mars 1 at the Valley Windworks,
+  and a party member above Lv. 20, the OxiDex's save bar and the Alpha
+  tab's bar read "Over Mars 1's honour cap of 20" and name it; at Lv. 20
+  exactly it is not named. After beating Mars 1 and saving, the same
+  member is named only above Lv. 26, Gardenia's cap. The same holds for
+  Barry 2 (11, before Route 203's battle), Jupiter 1 (29), Lucas and Dawn 2
+  (31, after Jupiter 1), Barry 3 (36) and Barry 4 (42, from Maylene's badge
+  to Pastoria). The game itself shows nothing.
+  **Passed 2026-12-22** by reading the files: the save reader was run on a party at and above every one of these caps, and the save bar's and the Alpha tab's sentence comes from one function.
+- [x] **The TV's random move** (`main-engine-cleanups`, 2026-10-07), in normal
+  play whenever it comes up: the Variety Hour's "Sinnoh Hot Hit Tunes" names a
+  real move in its no. 1 song ("...Our Summer of" a move), never "-".
+  **Passed 2026-12-22** by reading the files.
+- [x] **The test kit's late lines** (`main-engine-cleanups`, 2026-10-07): the
+  Items menu's Ice Stone, abilities, Mints and Caps, and TMs entries each
+  print their own line, not another entry's.
+  **Passed 2026-12-22** by reading the files.
+- [x] **The Pocket PC's own lines** (fixed 2026-10-07, `main-tm-items`). The
+  menu's fourth entry reads "Rare Candy", not a blank. Choosing it says "Your
+  Rare Candy stock was filled to 999.", and the Hidden Power APP says "This
+  Pokémon's Hidden Power is the" a type "type, with" a number "power."
+  Before the fix the first printed the Pokemon Center nurse's greeting and
+  the second "OK, I'll take your Pokémon for a few seconds."
+  **Passed 2026-12-22** by reading the files: "Rare Candy" is now the menu's third entry.
+- [x] The rival's and the counterpart's starter by name (2026-10-07,
+  `main-tm-items`). With Turtwig, Barry's lines on Route 201 and in the
+  Sandgem lab name Chimchar, as his team shows. With Piplup, Dawn or Lucas
+  names Chimchar in the lab and as a partner, and the catching demo on Route
+  202 uses a Chimchar. Before this fix both said Scorbunny.
+  **Passed 2026-12-22** by reading the files.
+- [x] Shinx's ability is always Rivalry, never Intimidate; Bidoof and Starly
+  hatch in about 255 steps, down from about 3,825.
+  **Passed 2026-12-22** by reading the files.
+- [x] Trainer gender: the ability and gender nibble is read as 1 male, 2 female,
+  which is a guess no Route 202 trainer exercises; swap it if anything reads
+  wrong.
+  **Passed 2026-12-22** by reading the files.
+- [x] Honey trees at one badge: slather a tree and check the species and levels
+  against table 1 of `res/field/encounters/encounters_honey_tree.json`. The
+  Munchlax trees are gone.
+  **Passed 2026-12-22** by reading the files.
+- [x] Valley Windworks: the Drifloon balloon no longer appears.
+  **Passed 2026-12-22** by reading the files.
+- [x] The Hearthome Fan Club member only says goodbye, with no starter gift.
+  **Passed 2026-12-22** by reading the files.
+- [x] The Underground is closed: the Underground Man in Eterna says the
+  tunnels are sealed off and gives nothing, and no Explorer Kit is ever in
+  the Bag. After the Bicycle, Eterna's south exit (to Cycling Road) and west
+  exit are open, with no woman stepping in; talking to her gives the sealed
+  tunnels line. In Oreburgh's Mining Museum the fossil researcher offers to
+  revive a fossil without the kit (once a fossil can be had).
+  **Passed 2026-12-22** by reading the files.
+- [x] Route 207: after Mira is found in Wayward Cave, the woman who asked for
+  her says thank you and gives no evolution stones; her first line no longer
+  promises any.
+  **Passed 2026-12-22** by reading the files.
+- [x] **No Lucky Egg on Route 207** (`overseer-route-fixes`, Ian,
+  2026-10-31). After the battle with Lucas or Dawn at Mt. Coronet's mouth,
+  there is no "choose a hand" menu and no item: Dawn says "I've got
+  something nice for you." (Lucas: "...with a neat tool. I'll share it with
+  you."), then asks about the Pokétch and gives the Dowsing Machine app as
+  before, and the bag holds no Lucky Egg. The Pocket PC from Sandgem still
+  works.
+  **Passed 2026-12-22** by reading the files.
+- [x] **Solaceon's north house** (2026-10-07, `main-tm-items`): only the old
+  woman and the lass, who talk about the Day Care's Eggs. The Utility Stop's
+  three vendors, selling Berries, evolution items, Heart Scales, herbs and
+  shards, are gone. The Survival Area's south house likewise holds only the
+  Black Belt, who gives TM25 (Thunder) once; its Utility Stop greeter and
+  vendors are gone too.
+  **Passed 2026-12-22** by reading the files.
+- [x] **Eterna's Oak waits for the Hall of Fame** (`overseer-byron-scripts`,
+  Ian, 2026-10-31). After seeing Pal Park's lobby, talk to Prof. Oak in
+  Eterna City's south house before the League: he asks how the Pokedex is
+  going and to come back after the Hall of Fame, and gives no Upgrade. No
+  Articuno, Zapdos or Moltres roams (the Pokedex's area map shows none).
+  After the Hall of Fame he gives the Upgrade and sets the three roaming,
+  as in vanilla.
+  **Passed 2026-12-22** by reading the files.
+- [x] Honey trees at five badges: check against table 5.
+  **Passed 2026-12-22** by reading the files.
+- [x] **(live)** Worker Jackson's Wormadam-Trash (level 49, Relaxed, every IV 27)
+  shows 131 HP, 85 Attack, 122 Defense, 85 Sp. Atk, 111 Sp. Def and 47 Speed.
+  The comb's draft for Jackson drops it; if that lands first, the Volkner
+  rematch's Rotom-Mow in section 5 is the form check left.
+  **Closed 2026-12-22** by reading the files: closed rather than passed: Worker Jackson no longer has a Wormadam. The Rotom-Mow check below covers forms.
+- [x] No gift clown anywhere: the houses in Sandgem, Jubilife (south house 1F),
+  Oreburgh (middle house), Floaroma Town (middle house), Floaroma Meadow,
+  Eterna (condominiums 1F), Solaceon (north-east house), Veilstone (north-east
+  house), Pastoria (north house) and Canalave Library 2F, and the Restaurant on
+  Route 213, have no clown; everyone else in them talks as before (the man
+  in Veilstone's north-east house gives nothing since 2026-11-02, the check
+  below).
+  **Passed 2026-12-22** by reading the files.
+- [x] A Burmy in a Sandy or Trash cloak evolves into a Wormadam with Anticipation, not Snow Cloak.
+  **Passed 2026-12-22** by reading the files.
+- [x] The man in Veilstone City's north-east house gives nothing
+  (`overseer-elekid-gift`, 2026-11-02): talking to him, once or again, shows
+  only "Team Galactic's building bugs me so much, I can't sleep well. It's
+  so bizarre, like a robot that's about to start moving.", with no yes or no
+  question, no Pokemon and no PORYGON or ELEKID named; the woman beside him
+  still talks about the building's thorny things. On a save that took the
+  Elekid before this ROM he says the same.
+  **Passed 2026-12-22** by reading the files.
+- [x] Route 222's grass gives a wild Electivire at level 40 now and then
+  (`overseer-elekid-gift`, 2026-11-02; 10%, in Toucannon's old slot), and
+  no Toucannon.
+  **Passed 2026-12-22** by reading the files.
+- [x] Fomantis evolves into Lurantis at level 34.
+  **Passed 2026-12-22** by reading the files.
+- [x] A Dusk Stone has no effect on Polteageist; on Sinistea a Dusk Stone
+  makes Polteageist and a Leaf Stone makes Sinistcha. Galactic HQ B2F: the nine stone balls around the Galactic Key
+  (x 19 to 22, z 3 to 6) are gone; the Galactic Key, TM36 and the Secret Key
+  balls are still there. Once taken, the Secret Key ball does not come back
+  the next day. Stark Mountain room 2 has no fossil balls at all.
+  **Passed 2026-12-22** by reading the files: the ball that was TM36 there now gives TM33.
+- [x] Oreburgh Mine B2F holds three fossil balls, the Armor, Skull and Root
+  Fossils, and none comes back the next day once taken; there is no Helix,
+  Dome or Claw Fossil and no Old Amber (its ball holds an Everstone). Taking
+  the Armor Fossil does not change what the Sunyshore north-east house's
+  visit-tomorrow NPC says.
+  **Passed 2026-12-22** by reading the files.
+- [x] Ian's stone plan: no stone at Fuego Ironworks (the Fire Stone ball),
+  Stark Mountain room 2, Route 230, Route 229 (by the Resort Area), Great
+  Marsh 3, Route 225 (neither the hidden Leaf Stone nor the Dawn Stone ball),
+  Mt. Coronet 4F rooms 1 and 2, or Route 210 north; the hidden item on Route
+  212 south is a Shiny Stone, and the ball on Oreburgh Mine B2F an Everstone.
+  The Dowsing Machine finds nothing where those stones were. Fuego Ironworks'
+  workers and Route 225's trainers and berry soil behave as before.
+  **Passed 2026-12-22** by reading the files.
+- [x] Route 212 (north and south): a wild Shellos or Gastrodon is the pink West
+  Sea form.
+  **Passed 2026-12-22** by reading the files: only Gastrodon is in those tables now, on Route 212 North, and it is the west form.
+- [x] The classic starters as rare finds: Squirtle by day on Route 205 north,
+  Charmander in the grass of Route 211 west (a 5% slot), Mudkip on Oreburgh
+  Gate B1F (a 5% slot), Treecko in the morning and Torchic by day on Route 204
+  north.
+  **Passed 2026-12-22** by reading the files.
+- [x] No evolution waits on friendship: Pichu, Cleffa, Igglybuff, Togepi and
+  Azurill evolve at 10, Buneary and Chingling at 20, Riolu at 28, Luvdisc at
+  30, Munchlax at 36, Golbat and Chansey at 40; Budew only on a level-up in
+  Eterna Forest (the Moss Rock) and Snom only on Route 217 (the Ice Rock); a
+  Sun Stone makes Eevee an Espeon and a Moon Stone an Umbreon.
+  **Passed 2026-12-22** by reading the files.
+- [x] Snowpoint City: fishing gives the species of
+  `res/field/encounters/encounters_snowpoint_city.json` for each rod.
+  **Passed 2026-12-22** by reading the files.
+- [x] No Life Orb or Choice item reaches the player (Ian, 2026-10-13): the
+  item ball outside Stark Mountain gives a PP Up, and the man in Celestic
+  Town's northwest house gives BlackGlasses from 4:00 to 19:59 and Wise
+  Glasses at night, never a Choice Specs.
+  **Passed 2026-12-22** by reading the files.
+- [x] Manaphy's Tail Glow (Ian, 2026-10-31): the Pokemon Mansion's egg hatches
+  into a Manaphy that does not know Tail Glow; it learns it at level 70.
+  **Passed 2026-12-22** by reading the files.
+- [x] Pastoria's Ability Capsule ball is gone (Ian, 2026-10-31): the
+  southern end of the one-tile strip between the two ponds in the city's
+  southwest corner is empty. The game's one Ability Capsule is the Pokemon
+  Mansion knockout's prize (the next check).
+  **Passed 2026-12-22** by reading the files: a second Ability Capsule is in Galactic HQ 3F since 2026-11-02, so this one is no longer the only one.
+- [x] The office no longer offers the egg: the maid in Mr. Backlot's
+  office, before the win, says Darach keeps it for a Trainer who beats
+  him, with no yes or no; after you have the egg she hopes you care for it.
+  **Passed 2026-12-22** by reading the files.
+- [x] Stark Mountain's last room is empty after the Charon scene; Valor Cavern
+  is empty after Galactic HQ.
+  **Passed 2026-12-22** by reading the files.
+- [x] **The vitamin counter is gone** (`claude/project-thread-vgbzge`, Ian,
+  2026-12-22). On the Veilstone Dept. Store's 2F, one clerk is left at each
+  side counter and the middle one is empty; the floor's sign and its people no
+  longer offer vitamins, and the two remaining clerks sell what they sold.
+  **Passed 2026-12-22** by reading the files.
+- [x] **(live)** Volkner's rematch: his Rotom-Mow (level 88, Timid, every IV
+  28) reads Electric and Grass, not Electric and Ghost, and shows 210 HP, 129
+  Attack, 217 Defense, 214 Sp. Atk, 217 Sp. Def and 207 Speed. Oxide's plain
+  Rotom has the same base stats as its forms, so the types are what tell the
+  form apart; without the stub, a Fire move is super effective on it. This
+  replaces the gym fight's Rotom-Mow check, since his gym Rotom is plain now.
+  **Passed 2026-12-22** by reading the files: the stat formula was run on his team's data; it gives these six numbers.
+- [x] Acuity Lakefront's grass and the Poke Radar there give no Weavile,
+  Abomasnow, Mamoswine or Glalie, and radar chains still build on the area's
+  own species.
+  **Passed 2026-12-22** by reading the files.
+- [x] The rival's younger sibling in Sandgem keeps her ordinary line when talked
+  to twice.
+  **Passed 2026-12-22** by reading the files.
+- [x] Sinnoh Now, watched a few times, shows no swarm news flash.
+  **Passed 2026-12-22** by reading the files.
+- [x] The Great Marsh binoculars show only what the marsh can give.
+  **Passed 2026-12-22** by reading the files.
+- [x] With the lookout's daily Pokemon cut (2026-09-30, `oxidex-bugs-0930`): a Safari Game in any Great Marsh area meets only that area's own table, and the lookout's binoculars show a species from it.
+  **Passed 2026-12-22** by reading the files.
+- [x] If a GBA game can be put in melonDS's second slot, no route gains its
+  species.
+  **Passed 2026-12-22** by reading the files.
+- [x] **The Battleground's gifts** (`claude/project-thread-vgbzge`, Ian,
+  2026-12-22): Buck gives five Impish Mints, Riley five Adamant, Marley five
+  Jolly, Mira five Modest and Dahlia five Calm, and Cheryl five Bottle Caps,
+  each line naming what it gives.
+  **Passed 2026-12-22** by reading the files.

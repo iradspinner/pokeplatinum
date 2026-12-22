@@ -1,6 +1,7 @@
 # Build directory
 /build/
 /build-testkit/
+/build-selftest/
 
 # Metroskrew artifacts
 /metroskrew-*.tar.xz

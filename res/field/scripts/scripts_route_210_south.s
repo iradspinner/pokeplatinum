@@ -11,7 +11,6 @@
     ScriptEntry Route210South_Entry4
     ScriptEntry Route210South_Entry5
     ScriptEntry Route210South_Entry6
-    ScriptEntry Route210South_Entry7
     ScriptEntryEnd
 
 Route210South_Entry0:
@@ -86,21 +85,6 @@ Route210South_Entry6:
     CompareVarToValue VARS_START, 4
     GoToIf 1, Route210South_01B1
     End
-Route210South_Entry7:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    CheckFlag FLAG_RECEIVED_SURVIVAL_AREA_SOUTH_HOUSE_TM42
-    GoToIf 1, Route210South_0343
-    Message 12
-    SetVarFromValue VAR_0x8004, ITEM_TM55
-    SetVarFromValue VAR_0x8005, 2
-    CanFitItem 32772, 32773, VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, Route210South_034E
-    CallCommonScript 2044
-    SetFlag FLAG_RECEIVED_SURVIVAL_AREA_SOUTH_HOUSE_TM42
-    GoTo Route210South_0343
 Route210South_016F:
     Message 1
     ShowYesNoMenu VAR_0x800C
@@ -214,17 +198,6 @@ Route210South_0327:
 Route210South_0337:
     RemoveObject 20
     SetFlag FLAG_USED_SECRETPOTION
-    ReleaseAll
-    End
-Route210South_0343:
-    Message 13
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-Route210South_034E:
-    CallCommonScript 2017
-    CloseMessage
     ReleaseAll
     End
 Route210South_Movement_0358:
