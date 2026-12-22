@@ -92,6 +92,12 @@ how many of your Pokemon faint in each.
   every battle opens as smoothly as before (one hung on 2026-09-30 while the
   feed was being read), and a trainer with several Pokemon and a double
   battle read right. The first five minutes and five battles passed.
+- [ ] **OxiDex Live follows your run** (2026-12-22). With the page open while
+  you play: the next fight changes a second or two after a win, for an
+  ordinary trainer and for a gym leader; a picked-up ball leaves the item
+  list; a purchase ticks; a faint marks the Pokemon dead and names what did
+  it; in a double battle both teams show; and the place changes as you cross
+  to the next map.
 
 ## 2. The test kit ROM
 
