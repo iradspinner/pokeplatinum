@@ -11,7 +11,7 @@
 CelesticTownCave_Painting:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
-    GoToIfSet FLAG_ARRESTED_CHARON_STARK_MOUNTAIN, CelesticTownCave_PaintingCynthia
+    GoToIfSet FLAG_GAME_COMPLETED, CelesticTownCave_PaintingCynthia
     GoTo CelesticTownCave_ExaminePainting
     End
 

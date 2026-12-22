@@ -74,7 +74,7 @@ TurnbackCaveGiratinaRoom_Entry6:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    CheckFlag FLAG_ARRESTED_CHARON_STARK_MOUNTAIN
+    CheckFlag FLAG_GAME_COMPLETED
     GoToIf 0, TurnbackCaveGiratinaRoom_0213
     CheckFlag FLAG_UNK_0x0956
     GoToIf 1, TurnbackCaveGiratinaRoom_0213

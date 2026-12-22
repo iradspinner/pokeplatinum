@@ -112,6 +112,13 @@ PokemonLeagueHallOfFame_0121:
     ClearFlag FLAG_HIDE_CANALAVE_LIBRARY_1F_LUCIAN
     ClearFlag FLAG_TALKED_TO_CELESTIC_TOWN_CAVE_CYNTHIA
     SetFlag FLAG_HIDE_SENDOFF_SPRING_CYNTHIA
+    @ Oxide: Buck shows the player his place after the first League win, not
+    @ after Charon's arrest, which now comes before the League.
+    CheckFlag FLAG_GAME_COMPLETED
+    CallIf 0, PokemonLeagueHallOfFame_ShowSurvivalAreaBuck
+    Return
+PokemonLeagueHallOfFame_ShowSurvivalAreaBuck:
+    ClearFlag FLAG_HIDE_SURVIVAL_AREA_BUCK
     Return
 PokemonLeagueHallOfFame_01E1:
     SetVarFromValue VAR_SPEAR_PILLAR_DIALGA_STATE, 0
@@ -167,6 +174,7 @@ PokemonLeagueHallOfFame_0270:
     Return
 PokemonLeagueHallOfFame_0272:
     Return
+    .balign 4, 0
 PokemonLeagueHallOfFame_Movement_0274:
     WalkNormalNorth 8
     EndMovement

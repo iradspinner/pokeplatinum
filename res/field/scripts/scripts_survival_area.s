@@ -92,7 +92,7 @@ SurvivalArea_Entry6:
 SurvivalArea_Entry7:
     GoTo SurvivalArea_0181
 SurvivalArea_Entry8:
-    CheckFlag FLAG_ARRESTED_CHARON_STARK_MOUNTAIN
+    CheckFlag FLAG_GAME_COMPLETED
     GoToIf 0, SurvivalArea_0194
     End
 SurvivalArea_Entry9:
@@ -126,7 +126,7 @@ SurvivalArea_0176:
     End
 SurvivalArea_0181:
     GetRandom VAR_RANDOM_SURVIVAL_AREA_RIVAL_MESSAGE, 3
-    CheckFlag FLAG_ARRESTED_CHARON_STARK_MOUNTAIN
+    CheckFlag FLAG_GAME_COMPLETED
     GoToIf 0, SurvivalArea_0194
     End
 SurvivalArea_0194:
