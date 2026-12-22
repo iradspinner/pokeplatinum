@@ -79,7 +79,7 @@ Every number from TM01, then the HMs: the move vanilla teaches by it, the move i
 | TM52 | Focus Blast | Focus Blast | Barry |  |
 | TM53 | Energy Ball | Energy Ball | Byron |  |
 | TM54 | False Swipe | False Swipe | Barry |  |
-| TM55 | Brine | Brine | Maylene |  |
+| TM55 | Brine | Brine | Byron |  |
 | TM56 | Fling | Hex | HQ | Fling left (hangs on a held item); new: 26 lines gain it that cannot learn it by level-up, 6 of them lines no boss takes |
 | TM57 | Charge Beam | Charge Beam | Gardenia |  |
 | TM58 | Endure | Triple Axel | Galactic | Endure left (a status move Ian rates under pretty solid); new: 19 lines gain it that cannot learn it by level-up, 5 of them lines no boss takes |
@@ -139,9 +139,9 @@ TMs by the split they first come in, against each split's share by its length (t
 | Roark | 3.8 | 4 | 3 |
 | Gardenia | 8.7 | 8 | 13 |
 | Fantina | 10.4 | 10 | 14 |
-| Maylene | 8.7 | 9 | 17 |
+| Maylene | 8.7 | 8 | 17 |
 | Wake | 14.9 | 17 | 9 |
-| Byron | 16.0 | 14 | 17 |
+| Byron | 16.0 | 15 | 17 |
 | Candice | 5.9 | 7 | 6 |
 | HQ | 5.2 | 2 | 8 |
 | Galactic | 15.3 | 17 | 5 |
@@ -189,7 +189,7 @@ The TMs whose split or source changed from the first draft:
 | TM32 | Zen Headbutt | Wake, ball | Maylene, reward trainer |
 | TM34 | Shock Wave | Maylene, reward trainer | Maylene, reward trainer |
 | TM40 | Aerial Ace | Maylene, reward trainer | Maylene, reward trainer |
-| TM55 | Brine | Wake, gift | Maylene, gift |
+| TM55 | Brine | Wake, gift | Byron, gift |
 | TM02 | Dragon Claw | Maylene, gift | Wake, Game Corner prize, once |
 | TM05 | Dazzling Gleam | Fantina, ball | Wake, Game Corner prize, once |
 | TM30 | Shadow Ball | Byron, ball | Wake, gift |
@@ -295,7 +295,7 @@ One row per TM, by the split it first comes in. A number past 92 is new; a numbe
 | TM32 | Zen Headbutt | Psychic | Physical | 80 | 100 | utility | 2 | Maylene | reward trainer |
 | TM34 | Shock Wave | Electric | Special | 60 | never misses | weak | 1 | Maylene | reward trainer |
 | TM40 | Aerial Ace | Flying | Physical | 60 | never misses | weak | 1 | Maylene | reward trainer |
-| TM55 | Brine | Water | Special | 65 | 100 | utility | 2 | Maylene | gift, Route 210 South |
+| TM55 | Brine | Water | Special | 65 | 100 | utility | 2 | Byron | gift, Route 210 North |
 | TM02 | Dragon Claw | Dragon | Physical | 80 | 100 | utility | 2 | Wake | Game Corner prize, once, Veilstone City Prize Exchange |
 | TM05 | Dazzling Gleam | Fairy | Special | 80 | 100 | utility | 2 | Wake | Game Corner prize, once, Veilstone City Prize Exchange |
 | TM30 | Shadow Ball | Ghost | Special | 80 | 100 | utility | 2 | Wake | gift, Grand Lake Route 213 Northwest House |

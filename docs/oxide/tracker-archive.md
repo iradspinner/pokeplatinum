@@ -6,6 +6,8 @@ A block that mixed finished and open items is kept whole, so each finished item 
 
 ## From the top of the tracker
 
+- [x] Fixed on `overseer-items` (Ian, 2026-10-13), waiting on its in-game check (`ingame-checklist.md`, section 4): the Life Orb ball outside Stark Mountain gives a PP Up, and the Celestic Town northwest house's morning Choice Specs is gone (BlackGlasses from 4 to 20). Passed on 2026-12-22 by reading the files.
+
 - [x] **The Tables tab's items** (Ian, 2026-12-22) are built on `claude/project-thread-l7vijk`: what each area holds, with ticks that follow his save and the field moves each item needs (`encounter-tool-visual-design.md`, section 6). The rest of the right column and the header's metrics came out the same day at his word. Landed on 2026-12-22 by his word.
 
 - [x] **The OxiDex design pass** (Ian, 2026-12-22: too little room to see the box, its moves and the enemy team while choosing a team) is built on `claude/project-thread-l7vijk`, on top of the blind trial's branch `claude/project-thread-3u0t3x`. The Battle tab's team screen fills the page, Open in Calc lends a box to a second calculator (patch 23), and a trainer's page leads to choosing a team for the fight (`line-tester.md`, The party). Live on Ian's OxiDex since 2026-12-22 (`ian-saves` at bcdb3a8efd6), with trainers' empty difficulty scores hidden by his choice. The Dex tab was reworked the same day at his word (`encounter-tool-visual-design.md`, section 7). The Dex tab then got tags for the moves only one stage learns or learns early (his last change to it). He chose to land it on 2026-12-22, together with the blind trial it is built on.
