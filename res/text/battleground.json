@@ -459,7 +459,7 @@
     },
     {
       "id": "Battleground_Text_WakeIntro2",
-      "en_US": "You got 50 Zincs!"
+      "en_US": "You got 5 Calm Mints!"
     },
     {
       "id": "Battleground_Text_WakeDeclinedBattle2",
@@ -467,23 +467,23 @@
     },
     {
       "id": "Battleground_Text_WakeAskBattleAgain2",
-      "en_US": "You got 50 HP Ups!"
+      "en_US": "You got 5 Bottle Caps!"
     },
     {
       "id": "Battleground_Text_WakeDefeat2",
-      "en_US": "You got 50 Proteins!"
+      "en_US": "You got 5 Adamant Mints!"
     },
     {
       "id": "Battleground_Text_ByronAskBattle",
-      "en_US": "You got 50 Irons!"
+      "en_US": "You got 5 Impish Mints!"
     },
     {
       "id": "Battleground_Text_ByronIntro",
-      "en_US": "You got 50 Calciums!"
+      "en_US": "You got 5 Modest Mints!"
     },
     {
       "id": "Battleground_Text_ByronDeclinedBattle",
-      "en_US": "You got 50 Carbos!"
+      "en_US": "You got 5 Jolly Mints!"
     }
   ]
 }
