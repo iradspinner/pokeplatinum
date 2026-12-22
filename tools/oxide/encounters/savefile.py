@@ -396,6 +396,23 @@ def flags_set(data, numbers):
             if 0 <= n < lay["num_flags"] and data[base + n // 8] >> (n % 8) & 1}
 
 
+def bag(data):
+    """{item constant: how many} for every pocket of a save's bag, which sits
+    between the party and the variables. None on a save of an older layout."""
+    found = blocks(data)
+    if BLOCK_NORMAL not in found or found[BLOCK_NORMAL]["size"] != CURRENT_LAYOUT[0]:
+        return None
+    start = found[BLOCK_NORMAL]["start"] + PARTY_AT + _entry_body(8 + 6 * PARTY_RECORD)
+    end = found[BLOCK_NORMAL]["start"] + _vars_layout()["at"]
+    names, out = _tables()["items"], {}
+    # Its last 12 bytes are the registered item and _entry_body's padding.
+    for at in range(start, end - 12, 4):
+        item, count = struct.unpack_from("<HH", data, at)
+        if 0 < item < len(names) and count:
+            out[names[item]] = out.get(names[item], 0) + count
+    return out
+
+
 PLAYER_GENDER_AT = 0x80     # TrainerInfo: name, id, money, then gender
 
 

@@ -42,7 +42,8 @@ header .title .ox { color: var(--place-ink); }
    pushed right. The table metrics that had a second row went on 2026-12-22
    (Ian); the command line still prints them. */
 header > nav#views { margin-right: auto; }
-header > nav, header > .title, header > button, header > .themeseg { flex: none; }
+header > nav, header > .title, header > button, header > .themeseg, #golive { flex: none; }
+#golive { color: var(--place-ink); }
 @media (max-width: 1500px) {
   /* "Commit my edits" reads "Commit" and its count, so the first row still
      holds the theme switch when the button shows (on Ian's server, always). */
@@ -1218,6 +1219,7 @@ table.btpool .how { color: var(--dim); font-size: 13px; }
     <button data-view="sim">Box sim</button>
     <button data-view="alpha" title="Every zone in walking order, with what to check there in the alpha run">Alpha</button>
   </nav>
+  <a id="golive" href="/live.html" title="The run companion: the running game's team, the next fight, this place's items">Live</a>
   <button id="commit-edits" hidden disabled><span id="edits-label">Commit<span class="wide-only"> my edits</span></span>
     <b id="edits-n" class="num">0</b></button>
   <div class="themeseg" role="group" aria-label="Colour scheme">

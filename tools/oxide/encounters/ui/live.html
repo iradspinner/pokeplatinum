@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OxiDex Live</title>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<!-- The run companion (companion.py): the running game's team, the next
+     mandatory fight, the place's items and encounters, and the run's box,
+     knock-outs and battles. It asks /api/live once a second and redraws only
+     the parts whose data changed, so nothing moves under the pointer. Every
+     colour is a theme.css token. -->
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.4 var(--sans); }
+button { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+button:hover { background: var(--sunken); }
+:focus-visible { outline: 2px solid var(--place-ink); outline-offset: 1px; }
+a { color: var(--place-ink); }
+h2 { font-size: 19px; margin: 0; }
+h3 { font-size: 15px; margin: 12px 0 4px; color: var(--dim); font-weight: 700; }
+.dim { color: var(--dim); }
+.num { font-family: var(--mono); }
+
+header { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center;
+  gap: 6px 22px; padding: 8px 16px; background: var(--panel); border-bottom: 1px solid var(--rule); }
+header .title { font: 600 18.5px/1 var(--pixel); white-space: nowrap; }
+header .title b { color: var(--place-ink); font-weight: 600; }
+header .where { font-size: 21px; font-weight: 700; color: var(--place-ink); }
+header .cap b { font: 600 24px/1 var(--mono); color: var(--act); }
+header .right { margin-left: auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.state::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%;
+  margin-right: 7px; background: var(--faint); }
+.state.game::before { background: var(--mass); }
+.state.bad { color: var(--error); }
+.seg { display: flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; font-size: 14.5px; color: var(--dim); background: transparent; }
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button.on { background: var(--place-bg); color: var(--place-ink); font-weight: 700; }
+
+main { padding: 14px 16px; }
+#run-view, .pair, #place-view { display: grid; gap: 14px; align-items: start; }
+.pair { grid-template-columns: minmax(0, 1fr) clamp(340px, 27vw, 560px); }
+#place-view { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+[hidden] { display: none !important; }
+section { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; }
+.shead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 10px; }
+.shead .end { margin-left: auto; }
+
+/* One Pokemon: his team over theirs, the same card and the same columns. */
+.six { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.mon { background: var(--sunken); border: 1px solid var(--rule); border-radius: 8px; padding: 8px;
+  min-width: 0; display: flex; flex-direction: column; gap: 3px; font-size: 14.5px; container-type: inline-size; }
+.mon .top { display: flex; gap: 8px; align-items: center; }
+.mon .nm { font-weight: 700; font-size: 16.5px; line-height: 1.15; }
+.mon .lv { font: 600 15px var(--mono); }
+@container (max-width: 190px) { .mon .top { flex-direction: column; gap: 2px; text-align: center; } .types { justify-content: center; } }
+.mon.over .lv { color: var(--warn); }
+.mon.dead { filter: grayscale(1); opacity: .6; }
+.mon.out { outline: 3px solid var(--place-ink); }
+.spr { width: 80px; height: 80px; overflow: hidden; flex: none; }
+.spr img { width: 160px; height: 80px; display: block; image-rendering: pixelated; }
+.ico { width: 32px; height: 32px; overflow: hidden; flex: none; display: inline-block; }
+.ico img { width: 32px; display: block; image-rendering: pixelated; }
+.hp { height: 8px; border-radius: 4px; background: var(--rule); overflow: hidden; }
+.hp i { display: block; height: 100%; background: var(--mass); }
+.hp i.mid { background: var(--act); } .hp i.low { background: var(--error); }
+.facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 8px; }
+.facts span:nth-child(odd) { color: var(--dim); }
+.moves { display: grid; gap: 3px; margin-top: 3px; }
+.type { --t: var(--type-normal); border-radius: 4px; padding: 0 6px; font-size: 14px; color: var(--ink);
+  background: light-dark(color-mix(in srgb, var(--t) 24%, var(--panel)), color-mix(in srgb, var(--t) 34%, var(--panel)));
+  border: 1px solid color-mix(in srgb, var(--t) 60%, var(--panel)); }
+:root[data-theme="dim"] .type { background: color-mix(in srgb, var(--t) 25%, var(--panel)); }
+.types { display: flex; gap: 3px; flex-wrap: wrap; }
+.types .type { font-size: 12.5px; padding: 0 4px; }
+.warnline { color: var(--warn); font-weight: 700; }
+
+.foe { display: flex; gap: 12px; align-items: center; margin: 4px 0 8px; }
+.foe .tr { width: 64px; height: 64px; overflow: hidden; }
+.foe .tr img { width: 64px; display: block; image-rendering: pixelated; }
+.after { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: baseline; }
+.pill { border: 1px solid var(--rule); border-radius: 14px; padding: 1px 10px; font-size: 14.5px; }
+.pill.boss { border-color: var(--place-ink); }
+
+ul.items { list-style: none; margin: 0; padding: 0; }
+ul.items li { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 8px; padding: 3px 0;
+  align-items: baseline; border-top: 1px solid var(--rule); }
+ul.items li:first-child { border-top: 0; }
+ul.items .why { grid-column: 2 / -1; font-size: 14.5px; }
+ul.items li.shut .lb { color: var(--faint); }
+ul.items li.shut .why { color: var(--dim); }
+ul.items li.shut .why b { color: var(--ink); }
+ul.items li.had .lb { color: var(--faint); text-decoration: line-through; }
+.dexrow { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.sp { display: flex; align-items: center; gap: 3px; background: var(--sunken); border-radius: 6px; padding: 0 7px 0 2px;
+  font-size: 14px; }
+.sp .num { color: var(--mass); font-size: 13px; }
+.sp.owned { opacity: .5; filter: grayscale(1); }
+.shut > .dexrow { opacity: .55; }
+.trn { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; border-top: 1px solid var(--rule); padding: 3px 0; }
+.trn .team { margin-left: auto; display: flex; }
+.tag { font-size: 13px; border-radius: 4px; padding: 0 6px; background: var(--place-bg); color: var(--place-ink); }
+
+.boxgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+.bm { background: var(--sunken); border-radius: 8px; padding: 6px 8px; font-size: 14.5px; position: relative; }
+.bm .top { display: flex; align-items: center; gap: 6px; }
+.bm.dead { filter: grayscale(1); opacity: .65; }
+.bm button { font-size: 13px; padding: 0 6px; margin-left: auto; color: var(--dim); }
+table { border-collapse: collapse; width: 100%; }
+th { text-align: left; color: var(--dim); font-size: 14px; }
+td, th { padding: 4px 10px 4px 0; border-bottom: 1px solid var(--rule); vertical-align: middle; }
+tr.dead td { color: var(--faint); } tr.dead .ico { filter: grayscale(1); }
+td.k { font: 600 19px var(--mono); color: var(--act); }
+.bt { border-top: 1px solid var(--rule); padding: 8px 0; }
+.bt p { margin: 2px 0; font-size: 15px; }
+.res { font-weight: 700; } .res.lost { color: var(--error); }
+#empty { padding: 60px 20px; text-align: center; font-size: 18px; }
+
+@media (max-width: 1150px) { .pair, #place-view { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .six { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .six { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+</head>
+<body>
+<header>
+  <div class="title">Oxi<b>Dex</b> Live</div>
+  <!-- Two sub-tabs, with the place and the caps in view on both (Ian, 2026-12-22). -->
+  <div class="seg" id="views" role="group" aria-label="View"><button data-view="run">Team and fights</button><button
+    data-view="place">Items and encounters <span id="ready" class="num"></span></button></div>
+  <div id="bar" style="display:contents"></div>
+  <div class="right">
+    <span id="state" class="state" role="status">Starting</span>
+    <a href="/">The OxiDex</a>
+    <div class="seg" role="group" aria-label="Colour scheme"><button data-theme-set="dark">Dark</button><button
+      data-theme-set="dim">Dim</button><button data-theme-set="light">Light</button><button
+      data-theme-set="auto" title="Follow Windows">Auto</button></div>
+  </div>
+</header>
+<div id="empty" hidden></div>
+<main id="page" hidden>
+  <div id="run-view">
+    <section id="team"></section>
+    <section id="fight"></section>
+    <div class="pair">
+      <section>
+        <div class="shead"><div class="seg" id="tabs" role="group" aria-label="The run"><button
+          data-tab="box">Box</button><button data-tab="frags">Fragsheet</button><button
+          data-tab="battles">Battle log</button></div></div>
+        <div id="run"></div>
+      </section>
+      <section id="foes"></section>
+    </div>
+  </div>
+  <div id="place-view">
+    <section id="items"></section>
+    <section id="wild"></section>
+  </div>
+</main>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+let V = null, tab = "box", view = "run";
+try {
+  tab = localStorage.getItem("oxide-live-tab") || tab;
+  view = localStorage.getItem("oxide-live-view") || view;
+} catch (e) { /* private window */ }
+function showView() {
+  $("#run-view").hidden = view !== "run"; $("#place-view").hidden = view !== "place";
+  for (const b of document.querySelectorAll("#views [data-view]")) {
+    b.classList.toggle("on", b.dataset.view === view);
+    b.setAttribute("aria-pressed", b.dataset.view === view);
+  }
+}
+showView();
+
+// A part is redrawn only when what it says has changed.
+const drawn = {};
+function put(id, html) {
+  if (drawn[id] === html) return;
+  drawn[id] = html;
+  const was = Object.fromEntries([...document.querySelectorAll(`#${id} details`)].map(d => [d.dataset.k, d.open]));
+  $("#" + id).innerHTML = html;
+  for (const d of document.querySelectorAll(`#${id} details`)) if (d.dataset.k in was) d.open = was[d.dataset.k];
+}
+
+const front = (folder, form) => folder ? `<span class="spr"><img alt="" src="/api/sprite/${esc(folder)}/male_front${form ? "?form=" + esc(form) : ""}"></span>` : "";
+const icon = (folder, title = "") => folder ? `<span class="ico" title="${esc(title)}"><img alt="" src="/api/sprite/${esc(folder)}/icon"></span>` : "";
+const type = (t, words) => `<span class="type"${t ? ` style="--t: var(--type-${esc(t.toLowerCase())})"` : ""}>${esc(words ?? t.charAt(0) + t.slice(1).toLowerCase())}</span>`;
+
+function mon(m, cls = "", hp = m.hp) {
+  if (m.egg) return `<div class="mon"><div class="top"><span class="nm">Egg</span></div></div>`;
+  const part = hp && hp[1] ? hp[0] / hp[1] : null;
+  return `<div class="mon ${cls} ${m.dead ? "dead" : ""} ${m.over ? "over" : ""}">
+    <div class="top">${front(m.folder, m.form_folder)}<div><div class="nm">${esc(m.name)}</div>
+      <div class="lv">Lv ${m.level}${m.over ? " over" : ""}</div><div class="types">${m.types.map(t => type(t)).join("")}</div></div></div>
+    ${part === null ? "" : `<div class="hp"><i class="${part <= .2 ? "low" : part <= .5 ? "mid" : ""}" style="width:${part * 100}%"></i></div>
+      <div class="num">${hp[0]} / ${hp[1]}</div>`}
+    ${m.dead ? `<div>Dead</div>` : ""}
+    <div class="facts"><span>Ability</span><span>${esc(m.ability)}</span><span>Item</span><span>${esc(m.item || "none")}</span>
+      <span>Nature</span><span>${esc(m.nature)}</span><span>Speed</span><span class="num">${m.speed ?? "?"}</span></div>
+    <div class="moves">${m.moves.map(x => type(x.type, x.name)).join("")}</div></div>`;
+}
+
+function bar(v) {
+  const {now, next} = v.caps, p = v.place;
+  put("bar", `<span class="where">${esc(p ? p.name : "Place not known yet")}</span>
+    <span class="cap">Level cap <b>${now.cap}</b> <span class="dim">${esc(now.for)}</span></span>
+    ${next ? `<span class="cap dim">then <b>${next.cap}</b> ${esc(next.for)}</span>` : ""}
+    <span class="dim">${esc(v.split)}'s split, ${plural(v.badges, "badge")}</span>`);
+}
+
+function teamPart(v) {
+  const over = v.team.filter(m => m.over).map(m => m.name);
+  put("team", `<div class="shead"><h2>Your team</h2>${over.length
+    ? `<span class="warnline">${esc(over.join(", "))} over the cap of ${v.caps.now.cap}</span>` : ""}</div>
+    <div class="six">${v.team.map(m => mon(m)).join("") || "No Pokémon yet."}</div>`);
+}
+
+function fightPart(v) {
+  const b = v.battle, f = b && !b.wild ? b : v.next;
+  if (!f) return put("fight", `<h2>No mandatory fight is left.</h2>`);
+  const foes = b ? b.foes : [];
+  const cards = (f.teams || []).map(t => `<div class="foe"><span class="tr"><img alt="" src="/api/trainer-sprite/${esc(t.sprite)}"></span>
+      <b>${esc(t.label)}</b></div>
+    <div class="six">${t.members.map(m => {
+      const out = f === b && foes.find(x => x.name === m.name && x.level === m.level);
+      return mon(m, out ? "out" : "", out ? out.hp : null);
+    }).join("")}</div>`).join("");
+  const about = f === b ? `Turn ${b.turn ?? "?"}` : [f.place, `${plural(f.size, "Pokémon").replace("Pokémons", "Pokémon")}, up to level ${f.ace}`,
+    f.double ? "a double battle" : ""].filter(Boolean).join(" · ");
+  put("fight", `<div class="shead"><h2>${f === b ? "Fighting now" : "Next mandatory fight"}: ${esc(f.label)}</h2>
+      <span class="dim">${esc(about)}</span></div>${b && b.wild ? `<p class="dim">In a wild battle: ${foes.map(x => `Lv ${x.level} ${esc(x.name)}`).join(", ")}</p>` : ""}
+    ${cards}
+    <div class="after"><span class="dim">Then</span>${v.after.map(x =>
+      `<span class="pill ${x.kind === "boss" ? "boss" : ""}" title="${esc(x.place || "")}">${esc(x.label)} <span class="num dim">${x.ace}</span></span>`).join("") || "nothing"}
+    ${v.optional.length ? `<span class="dim">Optional this split</span>${v.optional.map(x =>
+      `<span class="pill">${esc(x.label)} <span class="num dim">${x.ace}</span></span>`).join("")}` : ""}</div>`);
+}
+
+// A species that is always female has no male sheet. Any other picture that
+// fails was dropped by a busy server, so it is asked for again, twice at most:
+// the page stays open all run and would otherwise keep the gap.
+document.addEventListener("error", e => {
+  const img = e.target, src = img.src || "", tries = Number(img.dataset.tries || 0);
+  if (src.includes("/male_front")) img.src = src.replace("/male_front", "/female_front");
+  else if (src && tries < 2) {
+    img.dataset.tries = tries + 1;
+    setTimeout(() => { img.src = src; }, 1000 * (tries + 1));
+  }
+}, true);
+
+const listed = (xs, word) => xs.map(x => `<b>${esc(x)}</b>`).join(` ${word} `);
+function why(i) {
+  return [
+    ...i.needs.map(n => `Needs <b>${esc(n.move)}</b>${n.badge ? ` (the ${esc(n.badge)})` : ""}`),
+    i.beat.length ? `Beat ${listed(i.beat, "and")}` : "", i.beat_one.length ? `Beat ${listed(i.beat_one, "or")}` : "",
+    i.opens ? `Opens in ${esc(i.opens)}'s split` : "", i.badges ? `Sold from ${plural(i.badges, "badge")}` : "",
+  ].filter(Boolean).join(" · ");
+}
+const HOW = {ball: "ball", hidden: "hidden", gift: "gift", trainer: "from a trainer", shop: "shop"};
+const itemRow = i => `<li class="${i.had ? "had" : i.ready ? "" : "shut"}"><input type="checkbox" data-item="${esc(i.id)}"
+    ${i.had ? "checked" : ""} aria-label="Taken: ${esc(i.label)}"><span class="lb">${esc(i.label)}${i.copies > 1 ? ` ×${i.copies}` : ""}</span>
+    <span class="dim">${esc([HOW[i.how], i.here ? "" : i.where].filter(Boolean).join(", "))}</span>
+    ${!i.had && !i.ready ? `<span class="why">${why(i)}</span>` : ""}</li>`;
+
+function placePart(v) {
+  const p = v.place, near = p && p.items ? p.items.filter(i => i.ready).length : 0;
+  $("#ready").textContent = near || "";
+  $("#ready").title = near ? "items within reach here" : "";
+  if (!p) {
+    put("items", `<h2>Items here</h2><p class="dim">Shown once the game is running.</p>`);
+    put("wild", ""); put("foes", "");
+    $("#wild").hidden = $("#foes").hidden = true;
+    return;
+  }
+  const seen = p.live ? "" : `<span class="dim">where the game was last seen</span>`;
+  if (!p.items) put("items", `<div class="shead"><h2>Items in ${esc(p.zone)}</h2></div><p class="dim">Working out the items, about half a minute after the OxiDex starts.</p>`);
+  else {
+    const left = p.items.filter(i => !i.had), had = p.items.filter(i => i.had);
+    const here = left.filter(i => i.here), far = left.filter(i => !i.here);
+    put("items", `<div class="shead"><h2>Items in ${esc(p.zone)}</h2><span class="dim">${left.length} left, ${left.filter(i => i.ready).length} within reach</span>${seen}</div>
+      ${here.length ? `<ul class="items">${here.map(itemRow).join("")}</ul>` : `<p class="dim">Nothing left on this map.</p>`}
+      ${far.length ? `<h3>Elsewhere in ${esc(p.zone)}</h3><ul class="items">${far.map(itemRow).join("")}</ul>` : ""}
+      ${had.length ? `<details data-k="had"><summary class="dim">${had.length} taken</summary><ul class="items">${had.map(itemRow).join("")}</ul></details>` : ""}`);
+  }
+  $("#wild").hidden = !p.encounters.length;
+  put("wild", `<div class="shead"><h2>Encounter</h2></div>` + p.encounters.map((e, n) => `<details data-k="${esc(e.area)}${n}" open>
+    <summary><b>${esc([e.area, e.label].filter(Boolean).join(", "))}</b> ${e.spent.length ? `<span class="tag">used: ${esc(e.spent.join("; "))}</span>`
+      : `<span class="warnline">still open</span>`}</summary>
+    ${e.kinds.map(k => `<div class="${k.can ? "" : "shut"}"><h3>${esc(k.label)}${k.can ? "" : " (not yet)"}</h3><div class="dexrow">${k.species.map(s =>
+      `<span class="sp ${s.owned ? "owned" : ""}" title="${s.owned ? "You have this line" : ""}">${icon(s.folder)}${esc(s.name)} <span class="num">${Math.round(s.share * 100)}%</span></span>`).join("")}</div></div>`).join("")}
+    </details>`).join(""));
+  $("#foes").hidden = !p.trainers.length;
+  put("foes", `<div class="shead"><h2>Trainers left</h2></div>` + p.trainers.map(t => `<div class="trn"><span>${esc(t.name)}</span>
+    ${t.must ? `<span class="tag">mandatory</span>` : ""}<span class="dim">${esc(t.here ? "" : t.where)}</span>
+    <span class="team">${t.team.map(m => icon(m.folder, `Lv ${m.level} ${m.name}`)).join("")}</span></div>`).join(""));
+}
+
+const boxed = m => `<div class="bm ${m.dead ? "dead" : ""}"><div class="top">${icon(m.folder)}<b>${esc(m.name)}</b>${m.egg ? "" :
+    `<span class="num">Lv ${m.level}</span><button data-mark="${m.personality}" data-alive="${m.dead ? 1 : 0}">${m.dead ? "Not dead" : "Mark dead"}</button>`}</div>
+  ${m.egg ? "" : `<div>${esc(m.ability)}, ${esc(m.nature)}${m.item ? ", " + esc(m.item) : ""}</div>
+  <div>${esc(m.moves.map(x => x.name).join(", "))}</div><div class="dim">${esc(m.met)}</div>`}</div>`;
+
+function runPart(v) {
+  for (const b of document.querySelectorAll("[data-tab]")) {
+    b.classList.toggle("on", b.dataset.tab === tab);
+    b.setAttribute("aria-pressed", b.dataset.tab === tab);
+  }
+  if (tab === "box") {
+    const all = [...v.team, ...v.box], live = v.box.filter(m => !m.dead).sort((a, b) => (b.level || 0) - (a.level || 0));
+    const dead = all.filter(m => m.dead);
+    put("run", `<p class="dim">${plural(live.length, "Pokémon").replace("Pokémons", "Pokémon")} in the boxes, ${dead.length} dead.</p>
+      <div class="boxgrid">${live.map(boxed).join("")}</div>${dead.length ? `<h3>Dead</h3><div class="boxgrid">${dead.map(boxed).join("")}</div>` : ""}`);
+  } else if (tab === "frags") {
+    put("run", `<table><thead><tr><th></th><th>Pokémon</th><th>KOs</th><th>Battles</th><th>Knocked out</th><th>Fell to</th></tr></thead><tbody>${v.frags.map(r =>
+      `<tr class="${r.dead ? "dead" : ""}"><td>${icon(r.folder)}</td><td><b>${esc(r.name)}</b> <span class="num">Lv ${r.level ?? "?"}</span></td>
+       <td class="k">${r.kos}</td><td class="num">${r.battles}</td><td>${r.victims.length ? `<details data-k="${esc(r.personality ?? r.name)}"><summary>${esc(r.victims[r.victims.length - 1])}</summary>${r.victims.slice(0, -1).reverse().map(esc).join("<br>")}</details>` : ""}</td>
+       <td>${r.fell ? esc([r.fell.by || "not seen", r.fell.against].filter(Boolean).join(", ")) + (r.fell.counts ? "" : " (does not count)") : ""}</td></tr>`).join("")}</tbody></table>`);
+  } else {
+    const by = (b, k) => k.by === null ? k.how : null;
+    put("run", v.battles.map(b => `<div class="bt"><div><b>${esc(b.who)}</b> <span class="res ${esc(b.result)}">${esc(b.result || "no result")}</span>
+        <span class="dim">in ${plural(b.turns, "turn")}${b.split ? `, ${esc(b.split)}'s split` : ""}</span></div>
+      ${b.opponents.map(o => `<p>Lv ${o.level} ${esc(o.species)}: ${o.ko_by.how ? `knocked out by ${esc(by(b, o.ko_by) ?? b.player[o.ko_by.by].species)}` : "stood"}</p>`).join("")}
+      ${b.player.filter(p => p.ko_by.how).map(p => `<p class="warnline">Your ${esc(p.species)} fell to ${esc(by(b, p.ko_by) ?? b.opponents[p.ko_by.by].species)}</p>`).join("")}</div>`).join("")
+      || `<p class="dim">No trainer battle logged yet.</p>`);
+  }
+}
+
+function draw(v) {
+  V = v;
+  const state = $("#state");
+  state.className = "state " + (v.error ? "bad" : v.source || "");
+  state.textContent = v.error ? "Reading failed: " + v.error : v.source === "game" ? "Live" : v.source === "closed"
+    ? "Game closed, showing its last moment" : v.source === "save"
+    ? "Game not running, showing the last save" : "Waiting for the game";
+  $("#page").hidden = !v.ready; $("#empty").hidden = v.ready;
+  if (!v.ready) { $("#empty").textContent = "Start the game in melonDS and this page fills itself in."; return; }
+  bar(v); teamPart(v); fightPart(v); placePart(v); runPart(v);
+}
+
+async function poll() {
+  try {
+    const r = await fetch("/api/live"), v = await r.json();
+    if (!r.ok) throw new Error(v.error);
+    draw(v);
+  } catch (e) {
+    $("#state").className = "state bad";
+    $("#state").textContent = "The OxiDex is not answering: " + e.message;
+  }
+  setTimeout(poll, 1000);
+}
+
+const post = (url, body) => fetch(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+document.addEventListener("click", async e => {
+  const w = e.target.closest("[data-view]"), t = e.target.closest("[data-tab]"), m = e.target.closest("[data-mark]");
+  if (w) {
+    view = w.dataset.view;
+    try { localStorage.setItem("oxide-live-view", view); } catch (err) { /* private window */ }
+    showView();
+  }
+  if (t) {
+    tab = t.dataset.tab;
+    try { localStorage.setItem("oxide-live-tab", tab); } catch (err) { /* private window */ }
+    if (V && V.ready) runPart(V);
+  }
+  if (m) {
+    const r = await post("/api/live/mark", {personality: +m.dataset.mark, alive: m.dataset.alive === "1"});
+    if (r.ok) draw(await r.json());
+  }
+});
+document.addEventListener("change", e => {
+  if (e.target.dataset.item) post("/api/items", {id: e.target.dataset.item, had: e.target.checked});
+});
+poll();
+</script>
+</body>
+</html>

@@ -87,20 +87,17 @@ how many of your Pokemon faint in each.
   post-game, May, Steven, Red and Gold showing their own battle sprites.
   Shadow Force's animation carries one changed byte nobody has explained;
   note anything odd about it.
-- [ ] **The battle recorder logs your moves** (alpha readiness step 11; the
-  game side landed at 0a27a2b0d, beside the melonDS fork's `beacon-moves`
-  build). With any ROM since, and that melonDS build swapped into your
-  playing folder while melonDS is closed, start `record.py` in
-  `~/oxide-playtest/battle-recordings/`. Fight one wild battle and one
-  trainer; in each, use one attacking move, one stat move such as Growl or
-  Leer if a Pokemon has one, and one switch. Afterwards, the recorder's file
-  for each battle, read with `analyze.py`, should show each Pokemon's four
-  moves, the PP of the move you used falling by one, a stat stage after the
-  stat move (Atk-1 on the target of Growl, Def-1 for Leer), and under
-  "actions by turn" your move, your switch, and the foe's move for every
-  turn. `http://127.0.0.1:31124/status` should report `"turnData":true`.
-  Note any turn missing from the list. Nothing of this shows during the
-  fight itself.
+- [ ] **The live view holds up in a long session** (2026-12-22, the melonDS
+  fork's `live-view` build). Read once a second through an hour of play,
+  every battle opens as smoothly as before (one hung on 2026-09-30 while the
+  feed was being read), and a trainer with several Pokemon and a double
+  battle read right. The first five minutes and five battles passed.
+- [ ] **OxiDex Live follows your run** (2026-12-22). With the page open while
+  you play: the next fight changes a second or two after a win, for an
+  ordinary trainer and for a gym leader; a picked-up ball leaves the item
+  list; a purchase ticks; a faint marks the Pokemon dead and names what did
+  it; in a double battle both teams show; and the place changes as you cross
+  to the next map.
 
 ## 2. The test kit ROM
 
@@ -1390,8 +1387,8 @@ Ticked checks move here with the date they passed.
 
 - [x] **The battle log**: done 2026-09-28, three wins on Route 202 on
   51fa6cdaa; the OxiDex's Battle Log listed all three, and Sync and the log
-  also work on melonDS-oxide's live feed. Still unseen: a lost fight logging
-  as lost.
+  also work on melonDS-oxide's live feed. A lost fight logs as lost: Barry's
+  first battle on a2708c024, 2026-12-22.
 - [x] **The new CPU** (2026-09-29): the old chip's workarounds came out, the
   BIOS went back to Intel Default Settings, the parallel check passed 0 of 960
   on Windows and 0 of 1,760 in WSL, and two clean local builds matched
@@ -1402,3 +1399,11 @@ Ticked checks move here with the date they passed.
   Amity Square's Spooky Plate by the ruins' teleporters, Victory Road's three
   by its waterfall, Strength and the bike's short jump), and the census
   models each.
+- [x] **The battle recorder logs your moves** (2026-12-22, a2708c024 on the
+  melonDS fork's `live-view` build): Barry's 19 turns and four wild battles,
+  with every turn's choice on both sides, PP, Growl's Attack drops, a ball
+  thrown, two runs and a switch from Scorbunny to Wooloo.
+- [x] **The live view reads your game** (2026-12-22, the same session): the
+  map, tile and facing from the bedroom to Sandgem and through its doors, both
+  screens' picture, the party's HP and the trainer's number during Barry's
+  battle, and the new Wooloo in the party, with no in-game save.
