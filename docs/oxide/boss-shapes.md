@@ -53,6 +53,27 @@ A shape is written when a boss's redesign passes its evidence and diagnosis stag
 
 **Ian's six** (2026-10-13; faints made over the three boxes): Exeggutor's Zen Headbutt, Egg Bomb and a Fire Natural Gift that Harvest regrows (216), Cherrim's Weather Ball and Rock Tomb (210), Roserade's Weather Ball and Sludge Bomb (199), Breloom's Rock Tomb and Mach Punch (162), Lumineon (120), Solrock (92). The two Weather Balls, Fire in a sun that never ends, landed a quarter of all the player's faints. Five of the six carry a super-effective move on each counterpiece, and the trainer AI's replacement rule sends them at it in turn.
 
+## Cyrus 2 (Galactic HQ, his ace at 59)
+
+**Status:** the hard build of 2026-11-04 is the game's team (Ian, 2026-12-22: "Option B", land him as built), after Ian beat him blind on boxes 2 and 3 with two faints and one ([cyrus2-build.md](cyrus2-build.md)). The scorer read him at 84 percent won with 3.17 faints, on boxes without stones, held-item evolutions, TMs or tutor moves.
+
+**What was hard to plan around, in Ian's words** (2026-12-22, for building later teams): "the hardest parts of planning that fight for both boxes centered around three things: a) a fake out lead that can deal with deoxys safely, b) Xerkitree as the main issue, and c) ideally a safe way to kill the weavile, but otherwise sac to it. The other 3 mons were pretty fine to deal with (even yveltal, surprisingly)."
+
+**The boss's core**, from those words:
+- Deoxys's Attack Forme as the lead: faster than every catch, with a Focus Sash that Magic Guard keeps whole. It settles who the player may lead with.
+- Xurkitree, the main problem. It also made the most knockouts in the reading on boxes 2 and 3.
+- Weavile, the ace. With no safe answer to it, Ian planned to give up a Pokemon (Kingler, on box 3) and knock it out with the next one in.
+- Tyranitar, Houndoom and Yveltal asked little of his plan, Yveltal against his expectation. It has the highest base stat total of the six, so a big total did not make the hard part of this fight.
+
+**The player's core counterpieces** (from Ian's two sixes):
+- **Lopunny-Mega**, his lead both times: Fake Out breaks the Sash before Deoxys moves. On box 3, Quick Attack then finished it. On box 2 he switched Absol in and used Sucker Punch.
+- **Gastrodon** and **Florges**, in both sixes. On box 3 Florges beat Yveltal alone with Draining Kiss.
+
+**Material for this fight:**
+- Lopunny-Mega's availability before Cyrus 2 (it evolves with the Fist Plate from Route 215), its Fake Out and its priority moves.
+- Gastrodon's and Florges's availability, typing and moves.
+- The moves, abilities, items or speed of Deoxys, Xurkitree and Weavile.
+
 ## The named Galactic fights: Ian's themes (2026-10-13)
 
 The balance pass of step 12 erased most of these themes, and Ian restated them on 2026-10-13. The named Galactic fights are mostly anything goes, so long as each is fun, interesting and thematic: their designs may break the trainer-design limits on purpose. Each keeps its theme across its fights, rising in power. Each team is a full redesign, worked in play order (Ian, 2026-10-13), and no comb landing overwrites one (the tracker's comb entry lists the files).
