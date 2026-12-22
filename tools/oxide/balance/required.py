@@ -196,12 +196,14 @@ def abilities(split):
 
 
 class Field:
-    """One map as the player crosses it in one split."""
+    """One map as the player crosses it in one split. `can` is the field
+    abilities in hand, when they are known and not the split's (the run
+    companion's, from the badges)."""
 
-    def __init__(self, header, split):
+    def __init__(self, header, split, can=None):
         self.header, self.split = header, split
         self.tiles = world.tiles(header)
-        self.can = abilities(split)
+        self.can = abilities(split) if can is None else set(can)
         self.objects = {}      # tile -> object record, for everything that blocks
         self.trainers = []     # trainer object records
         boulders = {}          # tile -> boulder, for the ones Strength may move

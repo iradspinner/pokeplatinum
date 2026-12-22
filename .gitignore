@@ -129,6 +129,9 @@ compile_commands.json
 # Encounter tool: per-playthrough caught state, not design intent
 docs/oxide/encounters/caught.json
 docs/oxide/encounters/items-picked.json
+# The run companion's notes: each run's faints, claims and battles
+docs/oxide/encounters/companion-run.json
+docs/oxide/encounters/companion-run.json.tmp
 # The alpha checklist's notes for the current run, and runs set aside; the
 # export, alpha-notes.json and .md, is what reaches the repo.
 docs/oxide/encounters/alpha-feedback*.json
