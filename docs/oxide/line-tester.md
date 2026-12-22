@@ -74,6 +74,12 @@ From a reading, Ian picks the fight and box 1, 2 or 3, and the tester loads that
 
 The warnings flag, without blocking, a nature other than the reading's (Hardy), IVs other than 15, an ability other than the reading's slot, a move outside the member's pool at that level, an item the split's stock lacks (`fightsim.player_items`) or more copies than it holds, and a level above the reading's. A calc party gets the level and item warnings against the fight's split, and the move warning against its line's pool from the line's earliest catch in that split.
 
+## A blind trial
+
+Ian chose this on 2026-12-22, to compare his own play of Cyrus 2 with the reading before that fight lands. Blind trial, a tick box in the New battle card, starts a line that shows what a player would know and nothing of the scorer's. The box opens with no six ticked and each Pokemon's last four moves. The position still shows the speeds, damage and field, but the AI's odds and scores, the chance checks, the overview, the hand-set position and the tree's chances are gone. Each turn is rolled at real odds from the newest position, with no going back, and the only thing it asks is who comes in after a faint. The worker leaves the odds out of what it sends and refuses the rest, so the page cannot show them by mistake. The transcript opens once the fight is over.
+
+The line's file records `blind` in its setup beside every turn's action and checks, so each choice can be graded afterwards by loading the line and weighing its options with the planner. Fight again makes a new line, so the first attempt stays on file. The box's list of the trainer's team is this tree's, even when a branch is named; the battle itself plays the branch's team.
+
 ## The trainer
 
 Any trainer the readings can parse (`plscore.parse_fight`), with the variant that follows the player's starter. The trainer's file may come from any branch, read with `git show`, so a draft such as the Galactic study branch's can be tested before it lands; everything else comes from the current tree.
