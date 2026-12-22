@@ -338,7 +338,7 @@ function draw(v) {
   state.className = "state " + (v.error ? "bad" : v.source || "");
   state.textContent = v.error ? "Reading failed: " + v.error : v.source === "game" ? "Live" : v.source === "closed"
     ? "Game closed, showing its last moment" : v.source === "save"
-    ? "Game not running, showing the last save" : "Waiting for the game";
+    ? "Game not running, showing the last save" + (v.at ? `, ${new Date(v.at).toLocaleString([], {dateStyle: "medium", timeStyle: "short"})}` : "") : "Waiting for the game";
   $("#page").hidden = !v.ready; $("#empty").hidden = v.ready;
   if (!v.ready) { $("#empty").textContent = "Start the game in melonDS and this page fills itself in."; return; }
   bar(v); teamPart(v); fightPart(v); placePart(v); runPart(v);

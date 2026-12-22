@@ -5,6 +5,7 @@
 Every reading is test_savefile's save handed over as the game's, and the run
 file is a temporary one (OXIDEX_COMPANION), so nothing touches a real run.
 """
+import datetime
 import http.client
 import json
 import os
@@ -236,6 +237,18 @@ def main():
     text = C.text(v)
     check("the words hold the team, the next fight and the place",
           all(w in text for w in ("TEAM", "NEXT: Barry 1", "PLACE: Route 201", "KNOCK-OUTS", "BOX")))
+
+    # With no game, the save file is read, and dated by when it was written.
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "run.sav")
+        with open(path, "wb") as f:
+            f.write(save())
+        os.utime(path, (1_700_000_000, 1_700_000_000))
+        kept = C.Companion(game=lambda: None, saved=lambda: (save(), None, 1, path))
+        kept.tick()
+        v = kept.view({})
+        check("a save read from its file carries the time it was saved", v["source"] == "save" and v["ready"]
+              and datetime.datetime.fromisoformat(v["at"]).timestamp() == 1_700_000_000)
 
     # The page and its route.
     with open(os.path.join(server.UI, "live.html"), encoding="utf-8") as f:

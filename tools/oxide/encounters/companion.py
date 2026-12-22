@@ -87,6 +87,15 @@ def _now():
     return datetime.datetime.now().isoformat(timespec="seconds")
 
 
+def _saved_at(path):
+    """When a save file was written, which is when Ian last saved in the game;
+    None if the file has gone."""
+    try:
+        return datetime.datetime.fromtimestamp(os.path.getmtime(path)).isoformat(timespec="seconds")
+    except (OSError, TypeError):
+        return None
+
+
 def _bare(header):
     return header.replace("MAP_HEADER_", "")
 
@@ -688,7 +697,8 @@ class Companion:
         played = self.source in ("game", "closed")
         # A game that has closed leaves its last reading up: the save file is
         # older than that. It is read only until a game first answers.
-        data = live["save_bytes"] if live else None if played else (self.saved() or (None,))[0]
+        kept = None if live or played else self.saved()
+        data = live["save_bytes"] if live else kept[0] if kept else None
         with self._lock:
             self.live, self.source = live, "game" if live else "closed" if played else "save" if data else None
             if live and live.get("map"):
@@ -697,7 +707,7 @@ class Companion:
                 self._hp = {}
             if data is None or live and live["torn"]:
                 return bool(live)
-            self.at = (live or {}).get("at") or _now()
+            self.at = live.get("at") or _now() if live else _saved_at(kept[3])
             key = hashlib.sha1(data).digest()
             try:
                 changed = False
