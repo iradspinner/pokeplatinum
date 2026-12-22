@@ -44,7 +44,7 @@ ITEM_TM17	2	ball	Maylene	MAP_HEADER_ROUTE_209_LOST_TOWER_4F		ITEM_TM27			Stompin
 ITEM_LUM_BERRY	1	ball	Maylene	MAP_HEADER_ROUTE_215		ITEM_TM34			a TM place the spread leaves to another item
 ITEM_LUM_BERRY	1	ball	Maylene	MAP_HEADER_SOLACEON_RUINS_ROOM_7		ITEM_HM05			a TM place the spread leaves to another item
 ITEM_TM16	2	gift	Maylene	MAP_HEADER_ROUTE_210_SOUTH		ITEM_TM51			Light Screen, utility; a TM place today (ITEM_TM51)
-ITEM_TM55	2	gift	Maylene	MAP_HEADER_ROUTE_210_SOUTH		ITEM_TM42			Brine, utility; a TM place today (ITEM_TM42)
+ITEM_TM55	2	gift	Byron	MAP_HEADER_ROUTE_210_NORTH		ITEM_TM42			Brine, utility; a TM place today (ITEM_TM42)
 ITEM_SITRUS_BERRY	1	gift	Maylene	MAP_HEADER_ROUTE_215		ITEM_TM66			a TM place the spread leaves to another item
 ITEM_SITRUS_BERRY	1	gift	Maylene	MAP_HEADER_VEILSTONE_CITY		ITEM_TM63			a TM place the spread leaves to another item
 ITEM_LUM_BERRY	1	gift	Maylene	MAP_HEADER_VEILSTONE_CITY_GYM		ITEM_TM60			a TM place the spread leaves to another item
