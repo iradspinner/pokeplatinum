@@ -38,6 +38,77 @@ def use_of(rec, f, lvl):
     return g.uses({"pokemon": {"p0": rec}}, ["p0"], f, lvl)[0]
 
 
+def real_box_checks(by):
+    """The box a player really has (Ian, 2026-12-22): stones, held items, TMs
+    and tutors in reach by the split, a use of the catch binding its later
+    ones, and no six that needs more copies than the run has."""
+    out, pt = [], g.plteam
+    hq, wake, byron, fan = by["cyrus_2"], by["wake"], by["byron"], by["fantina"]
+    catch = lambda sp, area="A": g.Catch(sp, None, None, area)
+    ends = lambda recs: sorted(r["species"] for r in recs)
+    one = lambda sp, f, lvl, hist=None: g.box([catch(sp)], f, lvl, 1, hist)["records"]
+    plain = lambda recs: [r for r in recs if not r["held"]]
+
+    # A held item and a stone, each only once the run can have it.
+    lop = {f["slug"]: plain(one("SPECIES_BUNEARY", f, lvl)) for f, lvl in ((fan, 33), (hq, 60))}
+    out.append(("a Buneary evolves twice by HQ, the Fist Plate used up, and its moves name their TMs",
+                ends(lop["cyrus_2"]) == ["Lopunny-Mega"] and lop["cyrus_2"][0]["evolved_with"] == ["ITEM_FIST_PLATE"]
+                and all(it.startswith(("ITEM_TM", "ITEM_HM")) for it in lop["cyrus_2"][0]["by_machine"].values())
+                and lop["cyrus_2"][0]["by_machine"] and ends(lop["fantina"]) != ["Lopunny-Mega"],
+                f"{ends(lop['fantina'])} at Fantina, {ends(lop['cyrus_2'])} at Cyrus 2"))
+    leaf = [ends(plain(one("SPECIES_SEEDOT", f, lvl))) for f, lvl in ((wake, 44), (byron, 50))]
+    out.append(("Floaroma Meadow's Leaf Stone makes a Shiftry from Byron's split, when Surf opens, not before",
+                leaf == [["Nuzleaf"], ["Shiftry"]], str(leaf)))
+
+    # Two ways to evolve are two versions, and an earlier fight's use binds.
+    keep, fs_gender = g.fs.rolled_gender, "M"
+    g.fs.rolled_gender = lambda sp, tag: fs_gender
+    try:
+        two = plain(one("SPECIES_RALTS", hq, 60))
+        gal = next((r for r in two if r["species"] == "Gallade"), None)
+        used = lambda r, f, lvl: {"fight": f["slug"], "area": "A", "caught": r["caught"], "species": r["constant"],
+                                  "label": r["label"], "hold": {}, "held": False, "level": lvl, "split": f["split"],
+                                  "take": r["take"], "places": sorted(g.places(f)), "path": r["path"]}
+        later = plain(one("SPECIES_RALTS", hq, 60, {"A": [used(next(
+            r for r in plain(one("SPECIES_RALTS", byron, 50)) if r["species"] == "Gallade"), byron, 50)]})) if gal else []
+    finally:
+        g.fs.rolled_gender = keep
+    out.append(("a Ralts comes as Gardevoir and as Gallade, one catch", ends(two) == ["Gallade", "Gardevoir"]
+                and len({r["catch"] for r in two}) == 1, str(ends(two))))
+    out.append(("a Ralts used as Gallade at Byron is Gallade at Cyrus 2", ends(later) == ["Gallade"], str(ends(later))))
+    was = plain(one("SPECIES_BUNEARY", fan, 33))[0]
+    now = plain(one("SPECIES_BUNEARY", hq, 60, {"A": [used(was, fan, 33)]}))
+    out.append(("a Lopunny used before the Fist Plate can still use it later", ends(now) == ["Lopunny-Mega"], str(ends(now))))
+
+    # Two catches that want one Fist Plate: a six takes it once.
+    pair = g.box([catch("SPECIES_BUNEARY", "A"), catch("SPECIES_BUNEARY", "B")], hq, 60, 1)["records"]
+    pair = [r for r in pair if not r["held"]]
+    st = {"pokemon": {f"p{i}": r for i, r in enumerate(pair)}, "copies": {"ITEM_FIST_PLATE": 1},
+          "moves": {f"p{i}": ["Dizzy Punch"] for i in range(len(pair))}}
+    ks = list(st["pokemon"])
+    M = np.array([[3.0, 3.0] if r["evolved_with"] else [1.0, 1.0] for r in pair])
+    six = pt.Slots(st, ks, M).team(ks)
+    out.append(("two catches that want the one Fist Plate share it out, one evolved and one not",
+                ends(st["pokemon"][k] for k in six) == ["Lopunny", "Lopunny-Mega"], str(ends(st["pokemon"][k] for k in six))))
+
+    # And one TM: the second member plays without it.
+    a = {"species": "A", "catch": "A", "by_machine": {"Earthquake": "ITEM_TM26"}}
+    tm = {"pokemon": {"a": a, "b": dict(a, species="B", catch="B"), "b2": dict(a, species="B", catch="B", spare=True, label="B2")},
+          "copies": {"ITEM_TM26": 1}, "moves": {"a": ["Earthquake"], "b": ["Earthquake"], "b2": ["Tackle"]}}
+    got = pt.Slots(tm, ["a", "b", "b2"], np.array([[3.0], [3.0], [2.0]])).team(["a", "b"])
+    out.append(("a TM the run has once goes to one member of a six", got == ("a", "b2"), str(got)))
+
+    # The plate an evolution took is not held as well.
+    tb = {"boosters": {"Fighting": "Fist Plate"}, "Leftovers": 0, "Sitrus Berry": 0, "copies": {"Fist Plate": 1}}
+    held = {"item_stock": tb, "info": {"p": {"stats": {"hp": 1}, "types": ["Fighting"]}}, "moves": {"p": ["Close Combat"]},
+            "pokemon": {"p": {"evolved_with": ["ITEM_FIST_PLATE"]}}}
+    kept = {"evolved": g.fs.assign_items(held, ["p"])["p"],
+            "not": g.fs.assign_items(dict(held, pokemon={"p": {}}), ["p"])["p"]}
+    out.append(("an item an evolution used up is not handed out to hold", kept == {"evolved": None, "not": "Fist Plate"},
+                str(kept)))
+    return out
+
+
 def hold_rule_checks(by):
     """Which holds count (Ian, 2026-10-21): by the Pokemon and the move, never
     a power threshold. His three examples are offered, a status move, a
@@ -49,8 +120,9 @@ def hold_rule_checks(by):
         return [(r["label"], r["moves"]) for r in b["records"] if r["held"]]
 
     def offers(b, label, move):
-        on_time = b["records"][0]
-        return any(lab == label and move in mv for lab, mv in held(b)) and move not in on_time["moves"]
+        # "gained": what the line evolved on time never learns by level (a
+        # tutor or a TM may still teach it, since 2026-12-22).
+        return any(r["held"] and r["label"] == label and move in r["gained"] for r in b["records"])
 
     for sp, split, area, fight, lvl, label, move in (
             ("SPECIES_FLETCHLING", "Roark", "Route 202", "gardenia", 26, "Fletchinder (Fletchling held to 25)",
@@ -393,7 +465,7 @@ def planned_checks():
                 f"{len(plan)} catches, {len(waited)} waited for: {', '.join(c.area for c in waited)}"))
     r, calls = stubbed_read("t", "mars_1", g.PLANNED, False, False)
     out.append(("a planned box reads as any box does", r["seed"] == g.PLANNED and len(calls) == 1
-                and len(r["box"]) - len(r["offered"]) == len(mars) and r["chosen"],
+                and len({x.rsplit(" (", 1)[1] for x in r["box"]}) == len(mars) and r["chosen"],
                 f"{len(r['box'])} members, starter {r['starter']}"))
     with tempfile.TemporaryDirectory() as tmp:
         keep, g.OUT = g.OUT, tmp
@@ -857,6 +929,7 @@ def main():
            for k in want}
     results.append(("one run per seed keeps the box sizes over 20 seeds", got == want, str(got)))
 
+    results += real_box_checks(by)
     results += hold_rule_checks(by)
     results += holds_checks(by)
     results += search_checks()

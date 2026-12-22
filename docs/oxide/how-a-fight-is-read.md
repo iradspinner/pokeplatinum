@@ -49,7 +49,12 @@ capture area rolled once at the run's first visit. A boss's box also offers
 each pre-evolution held back wherever holding it reaches a move sooner than
 its evolution does, or one its evolution never gets, and a catch's versions
 share one place in a six. Since 2026-10-21 each finalist is also played with
-every held version of its members, keeping whichever wins more. The rules are
+every held version of its members, keeping whichever wins more. Since
+2026-12-22 a line also evolves by the stones and held items the run can have by
+the fight's split, and its moves include the TMs, HMs and tutors in reach
+(Ian). Most TMs exist once, so a six never uses more copies than there are: a
+member that would need a TM another has taken plays a version without it. Each
+fight is read as though the run had saved its stones and TMs for it. The rules are
 in the standing rulings, and the machinery in `plgoal3.py` and `plteam.py`.
 
 **The reading.** A fight is read on 100 simulated fights: 75 at real odds and
