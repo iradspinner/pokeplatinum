@@ -1002,6 +1002,23 @@ def fight_label(key):
         return key
 
 
+# The items that halve their holder's Speed (sSpeedHalvingItemEffects in
+# src/battle/battle_lib.c).
+SPEED_HALVING = frozenset({"Iron Ball", "Macho Brace", "Power Weight", "Power Bracer", "Power Belt", "Power Lens",
+                           "Power Band", "Power Anklet"})
+
+
+def weigh_down(st):
+    """Halve the Speed of each party Pokemon holding a Speed-halving item,
+    as the game does. A trainer's Speeds come from the calculator with the
+    item in them, but the party's are made before it is handed its items,
+    so a Macho Brace did nothing in Saturn 2's Trick Room (found on
+    2026-12-22). The twins of a Pokemon ("<key>#...") slow with it."""
+    slow = {k for k, it in (st.get("held") or {}).items() if it in SPEED_HALVING}
+    st["speed"] = {(weather, key): max(1, n // 2) if key.split("#")[0] in slow else n
+                   for (weather, key), n in st["speed"].items()}
+
+
 def build(setup):
     """The battle a setup describes: (st, team keys, boss keys, flags, root
     battle, the fight's split)."""
@@ -1023,6 +1040,7 @@ def build(setup):
             st["moves"][k] = list(mv)[:4]
     if setup.get("held") is not None:
         st["held"] = {k: it or None for k, it in zip(team, setup["held"])}
+        weigh_down(st)
     lead = setup.get("lead") or 0
     b = plplan.make_battle(st, team, boss_keys, flags, lead)
     b.dice = b.rng = None
@@ -1319,7 +1337,7 @@ def full_box(slug, seed):
                 label=name if seen[name] == 1 else f"{name} ({old['area']})", gender=old["gender"], line=old["line"],
                 caught=old["caught"], caught_level=old["caught_level"], area=old["area"], catch=old["catch"],
                 how_moves=how, own=own, evolved_with=[it for _s, _l, it in path if it]))
-    out = dict(box, records=recs, reading=None, blind=True,
+    out = dict(box, records=recs, reading=None, blind=True, items=dict(box["items"], **weights(split)),
                members=[{"label": r["label"], "species": r["species"], "constant": r["constant"], "level": r["level"],
                          "ability": r["ability"], "pool": r["moves"], "area": r["area"], "gender": r["gender"],
                          "how": r["how_moves"], "own": r["own"],
@@ -1327,6 +1345,15 @@ def full_box(slug, seed):
                                           for it in r["evolved_with"]]} for r in recs])
     _FULL[k] = out
     return out
+
+
+def weights(split):
+    """{item: copies} of the Speed-halving items a blind party can hold: the
+    Macho Brace, once its giver in Pastoria is in reach. The census also
+    counts the Day Care's six Power items, but no one on that map runs the
+    script that gives them."""
+    have = copies(split)["ITEM_MACHO_BRACE"]
+    return {"Macho Brace": have} if have else {}
 
 
 def n_left(have, item):
@@ -1477,6 +1504,8 @@ def rule_warnings(setup, b, split, fight_level):
     out = []
     reading = setup.get("source") in ("reading", "records")
     stock = stock_items(fs.player_items(split))
+    if setup.get("blind"):
+        stock.update(weights(split))
     used = collections.Counter()
     for i, (rec, m) in enumerate(zip(setup["records"], b.p.mons)):
         name = rec.get("label") or m.species
