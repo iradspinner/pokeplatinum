@@ -2017,6 +2017,10 @@ static BOOL BtlCmd_WaitButtonABTime(BattleSystem *battleSys, BattleContext *batt
         inc = 1;
     }
 
+#ifdef OXIDE_SELFTEST
+    inc = frames; // nobody is reading the message
+#endif
+
     // Go back through this command until the specified number of frames have elapsed
     if (frames > battleCtx->waitCounter) {
         BattleScript_Iter(battleCtx, -2); // jump back to the instruction

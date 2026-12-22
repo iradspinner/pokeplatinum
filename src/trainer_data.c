@@ -1,6 +1,7 @@
 #include "trainer_data.h"
 
 #include "constants/battle.h"
+#include "constants/charcode.h"
 #include "constants/pokemon.h"
 #include "generated/genders.h"
 #include "generated/natures.h"
@@ -42,7 +43,17 @@ void Trainer_Encounter(FieldBattleDTO *dto, const SaveData *saveData, enum HeapI
             CharCode_Copy(dto->trainer[i].name, rivalName);
         } else {
             String *trainerName = MessageLoader_GetNewString(msgLoader, dto->trainerIDs[i]);
-            String_ToChars(trainerName, dto->trainer[i].name, TRAINER_NAME_LEN + 1);
+
+            // Oxide: the officers' names ("Officer Moira") do not fit in the field, which the
+            // link battles and the saved battle recordings keep at its size. The copy used to
+            // fail and leave whatever was in memory there as the name. An empty name now tells
+            // BattleMessage_SetTrainerName to read it from the text bank.
+            if (String_Length(trainerName) > TRAINER_NAME_LEN) {
+                dto->trainer[i].name[0] = CHAR_EOS;
+            } else {
+                String_ToChars(trainerName, dto->trainer[i].name, TRAINER_NAME_LEN + 1);
+            }
+
             String_Free(trainerName);
         }
 

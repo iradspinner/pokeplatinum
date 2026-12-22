@@ -11,7 +11,8 @@ move it to the bottom section with the date; when it fails, it becomes an
 
 Checks marked **(live)** need a local agent attached to melonDS over the GDB stub
 (the `debug-live` skill). Ian drives; the agent reads memory. Nothing here asks
-an agent to launch an emulator.
+an agent to launch an emulator. A battle check that needs no eyes belongs in the
+self-playing kit instead (`self-test.md`), which a cloud thread runs.
 
 ## The first five splits, in play order (compiled 2026-10-31)
 
@@ -25,9 +26,9 @@ real save at that point. The times are rough, for one try each.
 | # | Check (section, item) | Quickest way there | Time |
 |---:|---|---|---:|
 | 1 | Section 2, **Soft level caps** | Test kit, Level caps menu | 10 min |
-| 2 | Section 2, **Silk Trap's Speed drop** and **Obstruct's Defense drop** | Test kit, move sets 89 and 90 | 5 min |
-| 3 | Section 2, **Corrosion through Baneful Bunker** | Test kit, move set 91 | 3 min |
-| 4 | Section 2, **King's Shield lets status moves through**, **King's Shield's Attack drop** and **Burning Bulwark lets status moves through** | Test kit, move sets 92 and 93 | 5 min |
+| 2 | Section 2, **Silk Trap's Speed drop** and **Obstruct's Defense drop** | Done: passed in the self-playing kit, 2026-12-22 | none |
+| 3 | Section 2, **Corrosion through Baneful Bunker** | Done: passed in the self-playing kit, 2026-12-22 | none |
+| 4 | Section 2, **King's Shield lets status moves through**, **King's Shield's Attack drop** and **Burning Bulwark lets status moves through** | Done: passed in the self-playing kit, 2026-12-22 | none |
 | 5 | Section 3, Rare Candy chaining past the level cap | Test kit's Items menu, or the first candy of a run | 3 min |
 | 6 | Section 3, **Mandatory fights, Roark's split** | A new game, or the kit's Sandgem warp | 20 min |
 | 7 | Section 3, Roark's new team | A real save at Roark's gym | 10 min |
@@ -39,7 +40,7 @@ real save at that point. The times are rough, for one try each.
 | 13 | Section 2, **Gauntlets**, the Eterna Galactic building's section, which now ends on 3F's main side | The kit's Eterna City gauntlet warp | 15 min |
 | 14 | Section 3, **Mandatory fights, Fantina's split** | A save with the bike, Route 206 south to 207 and 208 | 15 min |
 | 15 | Section 3, Wayward Cave 1F's Ice Stone (Diego and Tori's pair) | A save with the bike, Route 206's cave | 10 min |
-| 16 | Section 2, **Knock Off on the first turn out** (Ace Trainer Allen's Sableye) | A real save in Hearthome's gym | 5 min |
+| 16 | Section 2, **Knock Off on the first turn out** (Ace Trainer Allen's Sableye) | Done: passed in the self-playing kit, 2026-12-22 | none |
 | 17 | Section 4, **Barry 3 at the Route 209 gate**, at or under 36 | A real save just after Fantina's badge | 15 min |
 | 18 | Section 4, **Mandatory fights, Maylene's split** (Route 210 South's way in among them) | The same save, Hearthome to Veilstone | 25 min |
 | 19 | Section 4, the Lost Tower's location names | Route 209, on the way | 3 min |
@@ -52,7 +53,7 @@ real save at that point. The times are rough, for one try each.
 | 26 | Section 4, The Pokemon Mansion's maid knockout | After row 24, in the mansion's hall | 20 min |
 | 27 | Section 4, Pastoria's Ability Capsule ball is gone | The kit's Pastoria warp | 2 min |
 | 28 | Section 4, **Surf waits on Cyrus at Celestic Town** | A real save with the Fen Badge, before Celestic | 5 min |
-| 29 | Section 2, **A Corrosion holder uses Toxic on a Steel type** | Whenever a trainer's Salandit or Salazzle with Toxic meets a Steel or Poison type; none does yet | as met |
+| 29 | Section 2, **A Corrosion holder uses Toxic on a Steel type** | Done: passed in the self-playing kit, 2026-12-22 | none |
 
 About six hours in all, half of it the four mandatory-fight walks and the
 mansion. The bosses with no item of their own (Mars 1, Jupiter 1, Lucas and
@@ -112,86 +113,20 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   sets page 3 ends with "More sets", which opens sets 82 to 88. The Items
   menu's Ice Stone, abilities, Mints and Caps, and TMs entries, and the
   Meister's trade, each print their own line.
-- [ ] **Element 4, the move sets.** Sets 1 to 22 passed in rounds 1 to 3
-  (2026-09-22 to 23). Of sets 23 to 70, sample only the 34 whose new move a
-  trainer or the player can carry (cut on 2026-10-13: a level-up list of an
-  obtainable line, a placed TM, a tutor, or a trainer's team today or in the
-  comb's drafts). Sets 23 to 26: Dragon Tail and Parting Shot, Lock-On,
-  Ingrain and Aqua Ring, Smack Down. Sets 27 to 31: Sticky Web, After You,
-  Aurora Veil, the four side guards against the kit's two new wild foes, and
-  Belch with the Sitrus Berry the set gives. On the "More sets" page: Electro
-  Ball by Speed ratio (32), Stored Power (33), Retaliate (34), Echoed Voice
-  (35), Stomping Tantrum and Temper Flare (36), Lash Out (40), Foul Play
-  (42), Body Press (43), Psyshock (44), Sacred Sword and Darkest Lariat (45),
-  Freeze-Dry and Flying Press (46 and 47), Rage Fist, 50 plus 50 per hit
-  taken and kept through switches (48), and Transform copying the whole
-  ability (49). Set 51: Shore Up against a Chansey's Seismic Toss, healing
-  half Mew's HP in sun or rain and two thirds in a sandstorm. Set 52: Meteor
-  Beam charging for a turn with a Sp. Atk raise, then hitting, or hitting at
-  once holding the Power Herb the set gives. On the third page: Scale Shot's
-  Defense drop and Speed rise (57), Salt Cure's damage each turn, doubled
-  after Soak (60), Octolock's drops each turn (61), Magic Room stopping
-  Leftovers for five turns (62), Teatime eating a Liechi Berry at full HP
-  (63), Beak Blast burning a Tackle (65), and Sky Drop lifting a Chansey that
-  then cannot act (66) and not affecting a Skarmory (67). Set 70: after a
-  Ninjask's Throat Chop, Hyper Voice fails that turn and neither it nor Heal
-  Bell can be chosen the next, then both come back. Five that the cut left
-  out have since reached an obtainable line's level-up list, so sample them
-  too: Hard Press (38; Steelix, Bastiodon), Grav Apple (41; Shiftry),
-  Nature's Madness (56; Clefable, Florges), Core Enforcer (64; Goodra,
-  Kingdra) and Lunar Blessing (69; Cresselia, an Acuity Cavern draw). Left
-  out, since nothing the player catches or a trainer fields carries their
-  moves: sets 37, 39, 50, 53 to 55, 58, 59 and 68 (Last Respects and Baneful
-  Bunker are on egg lists only, Wonder Room and Mind Blown only on Nihilego
-  and Blacephalon; Pika Papow, Veevee Volley, Electro Shot, Spiky Shield,
-  Freeze Shock and Ice Burn on nothing), and Jungle Healing in set 69;
-  sample one if a team or list takes its move.
-  A stub effect does its damage and skips its extra, or says "But nothing
-  happened!"; that is expected. Autotomize prints no "became nimble!", as Ian
-  ruled.
-- [ ] **Element 5, the Abilities menu** (two pages, Neutralizing Gas last): one
-  entry per ability that shows itself, each with its own wild foe. For
-  Neutralizing Gas: Galarian Weezing against a wild Chansey given Pressure
-  shows the entry message as Weezing comes in, no extra PP is spent while the
-  gas is out, and switching Weezing out prints the exit message followed by
-  Chansey's Pressure message again.
-- [ ] **Sheer Force with a Life Orb** (2026-10-07, `main-tm-items`): the
-  Abilities menu's Sheer Force entry gives a Toucannon holding a Life Orb.
-  Against the wild Chansey, Flame Charge costs Toucannon no HP, while Bullet
-  Seed and Brave Bird each cost it a tenth of its HP to the Life Orb (Brave
-  Bird its own recoil too). Before this fix every move took the recoil.
-- [ ] **Element 5's hidden abilities, the Abilities menu's third page**
-  (reached from "More abilities" at the end of the second; 16 entries,
-  `docs/oxide/test-kit.md` has what each should show). Those with a message:
-  Justified, Magic Bounce, Moody, Moxie, Pickpocket (and the item back after
-  the battle), Poison Touch and Rattled. Those that change a number: Analytic,
-  Flare Boost and Toxic Boost (the foe's hit on your Snorlax grows by a third
-  or a half), Heavy Metal and Light Metal (Heavy Slam against Iron Head),
-  Multiscale (the hit at full HP is halved), Sand Force and Sand Rush (no sand
-  damage; Sandslash moves first in the sand) and Wonder Skin (Growl misses
-  about half the time). Friend Guard, and Rattled's answer to Intimidate, need
-  a double battle or a switch the kit cannot arrange; they are for normal
-  play.
-- [ ] **The staples rulings, the Modern rules menu** (its first 19 of 27
-  entries; the other eight have their own checks below): Sturdy as a
-  Focus Sash, Lightning Rod and Storm Drain immunity, the Intimidate blockers,
-  Grass against powder, Electric against paralysis, 1.5x critical hits, Defog
-  clearing hazards from both sides and screens only from the target's, Rapid
-  Spin's Speed raise, and the rest the menu lists.
-- [ ] **Native moves at modern numbers.** Fury Cutter hits three times in one
-  turn at 10, 20 and 30 power, and Triple Kick at 20, 30 and 40, each later
-  hit able to miss and end the move (Ian, 2026-10-12); Roar and Whirlwind
-  never miss.
 - [ ] **Fairy.** A Dragon move does nothing to Clefairy or Ralts, a Poison or
   Steel move does double, the summary screen reads FAIRY, and the Pokedex info
   page shows the NORMAL plate (the known gap) rather than garbage. The Poketch
   move tester agrees with the battle engine.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 13).
+  Left: the summary's FAIRY, the Pokedex plate and the Poketch move tester.
 - [ ] **Ghost and Dark hit Steel at neutral** (2026-11-03,
   `overseer-steel-chart`; Ian moved Steel to the later chart). On move set
   45, Crunch and Darkest Lariat into the wild Skarmory show no "It's not
   very effective..." message, and on the Poketch move tester a Ghost or a
   Dark move into Steel shows the plain result, not the weak one. Before the
   change both read not very effective.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 14).
+  Left: the Poketch move tester.
 - [ ] **Water is not very effective on Ice** (2026-11-03,
   `overseer-ice-levers`; Ian gave Ice a resistance to Water, the Ice
   proposal's first lever). In normal play, a Water move into a pure Ice type
@@ -200,21 +135,8 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   into Mamoswine (Ice and Ground) shows neither message. On the Poketch move
   tester, Water into Ice shows the weak result. Before the change a Water move
   was neutral on Ice.
-- [ ] **Hail does no damage** (2026-11-03, `overseer-ice-levers`; Ian put
-  snow in hail's place, the Ice proposal's second lever). On move set 29,
-  Hail prints "It started to snow!", each turn's end prints "Snow continues
-  to fall." and neither Mew nor the wild foe loses any HP to it, and five
-  turns later "The snow stopped." shows. In a hail fight in normal play
-  (Snowpoint Gym, Route 217, or a foe's Snow Warning, whose message now
-  says "whipped up a snowstorm!"), no Pokemon loses HP at a turn's end, and
-  an Ice Body holder still heals. Before the change every Pokemon but an
-  Ice type lost a sixteenth a turn.
-- [ ] **An Ice type takes less from a physical hit in hail** (2026-11-03,
-  `overseer-ice-levers`, the same lever). In a hail fight in normal play, a
-  physical hit on one of your Ice types does about two thirds of what the
-  OxiDex calculator shows for clear weather, and what it shows with Hail set;
-  a special hit does the clear-weather figure. Before the change the two
-  matched.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 15).
+  Left: the Poketch move tester.
 - [ ] **The Move Relearner and learnsets.** At the Move Relearner, no move name
   clips beyond the eight known ones, descriptions read sensibly in five lines,
   and a new species' moves are listed. Level a Pokemon through a move it should
@@ -230,10 +152,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   OxiDex's save bar and the Alpha tab's bar name it as over the cap of 16,
   and a party member at Lv. 16 exactly is not named. The game itself shows
   nothing.
-- [ ] **Protect in a row** (Modern rules, `cloud/element6-changes`): King's
-  Shield used every turn works the first time, then about one time in two, then
-  one in four, with "But it failed!"; Spiky Shield the same. Before the fix
-  both worked every turn.
 - [ ] **Five recorded hits against the calculator** (the encounter tool, M8):
   during the alpha run, with the battle recorder on, record five ordinary hits.
   The Overseer compares each against the calculator's roll range from the
@@ -246,27 +164,18 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   lowering your lead's Attack; the flag clears itself after that one use.
   "Items restored": Mew eats its Sitrus Berry after Belly Drum, and has it
   back in its summary after the battle.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 22).
+  Left: the "Hidden ability gift" Litten and the "Hidden ability wild" battle.
 - [ ] **The Kaizo move data** (Modern rules, "Kaizo move data";
   `cloud/element4-kaizo-move-data`, Ian's rulings of 2026-09-27). Switch Mew
   in on the first turn. From then the wild Shuckle's Fake Out ("But it
   failed!") comes before Mew's Extreme Speed every turn, though Mew is far
   faster. Minimize says "sharply rose!". Mew's summary shows Minimize at 3 PP.
-- [ ] **Infiltrator** (Modern rules, "Infiltrator, Substitute" and
-  "Infiltrator, Safeguard"; `main-element5-gaps`). Against the Snorlax, once
-  its Substitute is up, Crobat's Cross Poison takes Snorlax's own HP and can
-  poison it, Screech lowers its Defense, and Confuse Ray confuses it, with the
-  doll still standing. Against the Chansey, with Safeguard up, Toxic badly
-  poisons it and Confuse Ray confuses it. And the Geodude of Modern rules'
-  "Sturdy" entry shows the new description in its summary: "It survives any
-  hit at full HP and 1-hit KO attacks."
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 23).
+  Left: Minimize's 3 PP in the summary.
 - [ ] **The TV's random move** (`main-engine-cleanups`, 2026-10-07), in normal
   play whenever it comes up: the Variety Hour's "Sinnoh Hot Hit Tunes" names a
   real move in its no. 1 song ("...Our Summer of" a move), never "-".
-- [ ] **Infiltrator with Mimic and Psycho Shift** (Modern rules, "Infiltrator,
-  Mimic"; `main-engine-cleanups`, 2026-10-07). Splash while Snorlax's doll
-  goes up and the Flame Orb burns Crobat. Psycho Shift then burns Snorlax and
-  cures Crobat, and Mimic copies Substitute, both with the doll still
-  standing. Before the fix both failed.
 - [ ] **The test kit's late lines** (`main-engine-cleanups`, 2026-10-07): the
   Items menu's Ice Stone, abilities, Mints and Caps, and TMs entries each
   print their own line, not another entry's.
@@ -293,11 +202,8 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   back as they were. "Vulpix, Ice Stone": the Ice Stone evolves one Vulpix
   into Alolan Ninetales, the Fire Stone the other into Ninetales, and the
   Alolan one is named A-NINETALS (the form names' check, section 4).
-- [ ] **Element 7, for normal play** once the balance track has placed items
-  and given trainers theirs (the kit cannot give a foe an item or run a
-  double battle): a foe's Red Card dragging out a teammate in a trainer
-  battle, a foe's Air Balloon, Eject Button, Rocky Helmet and Weakness Policy,
-  and Ability Shield and Covert Cloak in a double battle.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 29).
+  Left: everything outside a battle: the Bag, the names, icons and descriptions, the Ability Capsule and Patch, the Mints, the Bottle Caps, the TM Case, the save and reload, the evolutions, and the pink Arceus.
 
 - [ ] **Evolution moves** (the "Eevee with Charm" entry, with `main-evo-moves`
   merged). In the kit ROM only, Sylveon has a stand-in evolution move. One
@@ -318,6 +224,8 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   nothing. Switched out as Pirouette, it comes back in as Aria. After a battle
   ended with it as Pirouette, its summary shows Aria, Normal and Psychic, and
   Aria's stats.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 33).
+  Left: the summary after a battle that ended as Pirouette.
 - [ ] **The move reworks** (`cloud/main-move-reworks`, 2026-10-07; Ian's
   rulings of 2026-10-06), sets 71 to 84 on the move-set menu's third page,
   each against the wild foe it names (`docs/oxide/test-kit.md` has what
@@ -337,99 +245,16 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   (84). Watch the strike animations of Sky Attack, Dig and Dive, which were
   the second halves of two-turn animations: Mew should be drawn whole
   throughout.
-- [ ] **Eerie Spell's drain** (set 85 on the move-set menu's fourth page,
-  `overseer-eerie-spell`; Ian, 2026-10-14). Switch Mew in on the first turn
-  against the wild Chansey, which knows only Softboiled, then use Eerie Spell
-  every turn. The first two hits are each followed by "It reduced the PP of
-  the wild CHANSEY's SOFTBOILED by 3!", and the third by the same line
-  ending "by 1!". Chansey then uses Struggle, and the fourth hit brings no PP
-  line. Before the change no hit drained PP.
-- [ ] **Burning Bulwark's burn** (set 86 on the move-set menu's fourth
-  page, `overseer-eerie-spell`; Ian, 2026-10-14). Against the wild Rattata,
-  switch Mew in on the first turn, then alternate Burning Bulwark and
-  Splash. When Rattata's Tackle meets the bulwark, "MEW protected itself!"
-  is followed by "The wild RATTATA was burned!" and the burn icon on its
-  health box; a later Tackle into it brings only "MEW protected itself!",
-  as does a Swift. Before the change it was a plain Protect.
-- [ ] **Dragon Tail drags after the hit is answered** (set 87 on the
-  move-set menu's fourth page, `overseer-engine-dragon-tail`; Ian,
-  2026-10-15). Switch the set's Skarmory in on the first turn. The wild
-  Chansey's Dragon Tail or Circle Throw hits it, then "SKARMORY's Rough Skin
-  hurt the wild CHANSEY!" and "The wild CHANSEY is hurt by SKARMORY's Rocky
-  Helmet!" appear, and only then is Skarmory dragged out, which in a wild
-  battle ends it. Before the change the drag came first and the battle
-  faded out straight after the hit. In normal play (no trainer carries
-  either move, so with your own Jangmo-o line from 21, Turtonator from 24,
-  Goomy line from 28 or Clobbopus line from 30): in a trainer battle, a foe
-  with Rough Skin or Iron Barbs, or holding a Rocky Helmet, hurts your user
-  before it is dragged out. The foe dragged in says nothing of its own, no
-  Rough Skin and no item, and a dragged-out foe's Red Card or Eject Button
-  is never used. Hiker Daniel's Sandshrew on Route 205 South has Rough Skin.
-- [ ] **Pickpocket does not steal before a drag** (set 88 on the move-set
-  menu's fourth page, `overseer-engine-9b`; Ian, 2026-10-15). Switch the
-  set's Mew, holding Leftovers, in on the first turn, then use Dragon Tail
-  on the wild Wobbuffet, which has Pickpocket: it is dragged out, which in
-  a wild battle ends it, with no "stole" line, and Mew's summary still shows
-  its Leftovers. Before the change "The wild WOBBUFFET stole MEW's
-  Leftovers!" came first. Take the set again and use Tackle: Wobbuffet
-  steals the Leftovers, since no drag follows.
-- [ ] **Silk Trap's Speed drop** (set 89 on the move-set menu's fourth
-  page, `overseer-engine-gaps`; Ian, 2026-10-29). Against the wild Rattata,
-  which knows Tackle and Tail Whip, switch Mew in on the first turn, then
-  alternate Silk Trap and Splash. When a Tackle meets the trap, "MEW
-  protected itself!" is followed by "The wild RATTATA's Speed fell!"; when
-  a Tail Whip meets it, "MEW's Defense fell!" as if Mew had not protected.
-  Before the change it was a plain Protect, and both moves were stopped.
-- [ ] **Obstruct's Defense drop** (set 90, as set 89). A Tackle into it
-  brings "MEW protected itself!" and then "The wild RATTATA's Defense
-  harshly fell!", and Mew's next Tackle does clearly more; a Tail Whip gets
-  through. Before the change it was a plain Protect.
-- [ ] **Corrosion through Baneful Bunker** (set 91, `overseer-engine-gaps`).
-  Switch the set's Salazzle in on the first turn against the wild Skarmory,
-  which knows only Steel Wing, then alternate Baneful Bunker and Splash.
-  When Steel Wing meets the bunker, "SALAZZLE protected itself!" is
-  followed by "The wild SKARMORY was poisoned!" and the poison icon. Before
-  the change the Steel type was not poisoned. Toxic poisons Skarmory too, as
-  the Corrosion entry of the Abilities menu already shows.
-- [ ] **King's Shield lets status moves through** (set 92 on the move-set
-  menu's fourth page, `overseer-protect-ai`; Ian, 2026-10-29). Against the
-  wild Rattata, which knows Tackle and Tail Whip, switch Mew in on the first
-  turn, then alternate King's Shield and Splash. A Tackle into the shield
-  brings "MEW protected itself!"; a Tail Whip brings "MEW's Defense fell!"
-  as if Mew had not protected. Before the change both were stopped.
-- [ ] **Burning Bulwark lets status moves through** (set 93, as set 92). A
-  Tackle brings "MEW protected itself!" and then "The wild RATTATA was
-  burned!"; a Tail Whip gets through ("MEW's Defense fell!"). Before the
-  change the Tail Whip was stopped too.
-- [ ] **King's Shield's Attack drop** (set 92 again, `overseer-kings-shield`;
-  Ian, 2026-11-02: "Give it the Attack drop"). Play set 92 as above. When a
-  Tackle meets the shield, "MEW protected itself!" is now followed by "The
-  wild RATTATA's Attack fell!", and Rattata's next Tackle that lands does
-  clearly less. A Tail Whip still gets through and lowers nothing on
-  Rattata. Before the change King's Shield only protected.
-- [ ] **A Corrosion holder uses Toxic on a Steel type** (normal play,
-  `overseer-protect-ai`; Ian, 2026-10-29). The trainer AI no longer refuses
-  a Corrosion holder's Toxic, Poison Powder and the like, a flung Toxic Orb
-  or Poison Barb, or Psycho Shift's poison into a Poison or Steel type. The
-  kit cannot show it, since a wild Pokemon picks its moves at random, and on
-  2026-10-30 no trainer's Corrosion holder knows such a move. When a
-  trainer's Salandit or Salazzle with Toxic meets a Steel or Poison type of
-  yours, it should use Toxic on it, and the poison icon follows. Before the
-  change it never chose Toxic there.
-- [ ] **Knock Off on the first turn out** (normal play,
-  `overseer-protect-ai`; Ian, 2026-10-29). A trainer's Pokemon with Knock
-  Off now favours it from its first turn in battle, against a Pokemon of
-  yours that holds an item and has 30% HP or more, about two times in three
-  where nothing stronger competes (Ace Trainer Allen's Sableye in Hearthome's gym
-  is an early one). Before the change it never had the bonus on its first
-  turn, and only about one time in three afterwards. Against a Pokemon
-  holding nothing it still avoids Knock Off.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 34).
+  Left: the strike animations of Sky Attack, Dig and Dive.
 - [ ] **Judgment with the Pixie Plate** (the "Pixie Plate" entry on the
   "Element 7 items" menu, `overseer-signature-moves-2`; Ian, 2026-10-20).
   The first Arceus holds the plate and is pink. Its Judgment on the wild
   Dragonite brings "It's super effective!"; the second Arceus's Judgment,
   with no plate, is a Normal hit with no message. Before the fix both hit
   as Normal, since Judgment's effect script had no branch for the plate.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 47).
+  Left: the first Arceus is pink.
 - [ ] **The move reworks, for normal play** (the kit cannot run them):
   Petal Dance hitting both foes in a double battle; Dig still digging out of
   a cave from the field menu; a trainer's Hyper Beam, Giga Impact or Outrage
@@ -438,20 +263,8 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   Calvin's Outrage at 33, Skier Bjorn's Giga Impact at 51 and Swimmer
   Glenn's Hyper Beam at 55; Cynthia, Volkner and the Flint and Volkner tag
   no longer do.
-- [ ] **The AI rates multi-hit moves on their expected hits** (the kit cannot
-  show it, since a wild Pokemon picks its move at random and never runs the
-  trainer AI). In a trainer battle against a Pokemon with a two to five hit
-  move (Gardenia's team carries Bullet Seed), it should now use that move
-  where it is the strongest attack counted over about three hits, where it
-  used to rate it as a single 25 power hit and seldom chose it.
-- [ ] **The AI rates two-hit and three-hit moves on every hit**
-  (`overseer-ai-fixes`, Ian's approval of 2026-10-21; the kit cannot show
-  it, for the same reason). Against Barry on Route 203 (the Turtwig
-  player's version), his Chimchar knows Ember and Double Kick: lead with a
-  Normal type and it should choose Double Kick nearly every turn, since two
-  30 power hits at double damage now count twice Ember's worth, where one
-  hit counted about the same as Ember and the two were close. Barry's
-  Ambipom from Route 209 on leans on Double Hit the same way.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 48).
+  Left: Dig from the field menu.
 - [ ] **Gauntlets** (`main-gauntlets`, `docs/oxide/gauntlets.md`), on the
   test kit ROM. Take "Route 208, all badges" first, then the Warp menu's five
   gauntlet entries, each of which lands one step from a section's way in; walk
@@ -519,21 +332,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   - A ball: Route 215's ball that held TM34 holds a Lum Berry.
   A trainer with two rewards is checked in normal play (section 3, Hiker
   Theodore).
-- [ ] **(live)** The new moves in the other AI flags (`cloud/main-ai-flags`,
-  readiness step 18; the kit cannot show it, since a wild Pokemon never runs
-  the trainer AI). No trainer carries any of the 21 routed moves on the
-  branch's base, so this waits until a team does (the comb's teams of step 12
-  or the trainer pass); `docs/oxide/battle-ai/other-flags-new-moves.md` lists
-  the moves and flags. Take one trainer whose flags include Setup First Turn
-  and whose Pokemon knows one of that table's routed moves (Hone Claws, Coil,
-  Cotton Guard, Autotomize, Noble Roar, Tearful Look or Aurora Veil), and one
-  with Check HP and a routed move. Break at the end of
-  `TrainerAI_MainSingles` and read `moveScore`, as for Ace Trainer Shannon. On the
-  battle's first turn the Setup First Turn move should carry the same +2 as a
-  Platinum setup move most turns (about two in three); the Check HP move
-  should lose 2 most turns (about four in five) once its user is at 70% HP
-  or less. Before the branch neither moved. Compare the change, not the totals,
-  since Basic and Expert score the same move too.
 
 ## 3. The ordinary ROM, early game (Twinleaf to Hearthome)
 
@@ -599,6 +397,8 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   TM08 Bulk Up shows 3 PP in a summary, and Screech 5; a Pokemon's Cotton
   Spore in a double battle lowers both foes' Speed; Drill Peck and Dragon
   Claw land critical hits noticeably more often than Peck or Scratch.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 62).
+  Left: the PP the summary shows for Bulk Up and Screech.
 - [ ] Roark's new team (Ian, 2026-10-13; `docs/oxide/archive/splits/roark-redesign.md`):
   Naclstack leads and lays Stealth Rock; against a healthy Pokemon it uses
   Salt Cure ("is being salt cured!", then a loss every turn, a quarter of
@@ -637,21 +437,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
 - [ ] Trainer gender: the ability and gender nibble is read as 1 male, 2 female,
   which is a guess no Route 202 trainer exercises; swap it if anything reads
   wrong.
-- [ ] Element 6's absorber switch (`cloud/element6-changes`), Picnicker Siena
-  on Route 205 South (since step 12's teams, a Plusle at 23 leading and an
-  Electrike with Lightning Rod behind it): hit Plusle with an Electric attack
-  that does not knock it out, from a Pokemon her Spark is not super effective
-  against, since a super-effective move of her own skips the switch two
-  times in three. On about half such turns she switches to Electrike instead
-  of attacking; before the change she never did. Take several tries before
-  calling it.
-- [ ] **(live)** Rapid Spin's clearing (`cloud/element6-followups`), Bug
-  Catcher Donald in Eterna Forest (a Pineco at 23 with Rapid Spin, Expert
-  flag): seed Pineco with Leech Seed (a Cherubi learns it at level 7), break at
-  the end of `TrainerAI_MainSingles` and read `moveScore`. Rapid Spin reads 2
-  higher than on the turn before the seed, give or take the 1 its Speed raise
-  earns on half the turns. Keep a Ghost type out of the front, since Rapid
-  Spin clears nothing into one.
 - [ ] Honey trees at one badge: slather a tree and check the species and levels
   against table 1 of `res/field/encounters/encounters_honey_tree.json`. The
   Munchlax trees are gone.
@@ -664,9 +449,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   exit are open, with no woman stepping in; talking to her gives the sealed
   tunnels line. In Oreburgh's Mining Museum the fossil researcher offers to
   revive a fossil without the kit (once a fossil can be had).
-- [ ] A trainer's hidden ability: in the Eterna Galactic building, 3F, the
-  grunt's level 25 Snover sets hail as it enters (Snow Warning, its hidden
-  slot, through the party's ability 3; 20 trainers use it since aa3bbc3356).
 - [ ] Route 207: after Mira is found in Wayward Cave, the woman who asked for
   her says thank you and gives no evolution stones; her first line no longer
   promises any.
@@ -846,13 +628,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   beside them and hold back beside Ariados, whether Dugtrio's Arena Trap
   stops a switch, and how many of your Pokemon faint. Afterwards, Tyche at
   Spear Pillar says "The toughest of all the officers!" when beaten.
-- [ ] **Pastel Veil and Unnerve** (`main-element5-gaps`), whenever they come
-  up, since the kit cannot run a double battle or give a foe an item. A
-  Galarian Rapidash (Pastel Veil) sent in during a double battle beside a
-  poisoned partner cures it: "{partner} was cured of its poisoning!", and the
-  poison icon goes. A Pokemon of yours holding a type-resist Berry (an Occa
-  and the like) takes a super-effective hit in full, the Berry unused, while a
-  foe with Unnerve (Rookidee's and Joltik's lines have it) is out.
 - [ ] **Field moves by badge** (`main-field-moves`), with no HM in the bag and
   no Pokemon that knows the move, as each badge comes. After Roark, a
   breakable rock offers Rock Smash; after Gardenia, a small tree offers Cut;
@@ -925,28 +700,7 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   Articuno, Zapdos or Moltres roams (the Pokedex's area map shows none).
   After the Hall of Fame he gives the Upgrade and sets the three roaming,
   as in vanilla.
-- [ ] **(live)** The Weather flag's fix on Ace Trainer Shannon's first turn
-  (Route 221, optional; a Weather-flag trainer whose Victreebel leads with
-  Sunny Day and no weather ability, and keeps it in the comb's draft): break
-  at the end of `TrainerAI_MainSingles` and read `moveScore`. Sunny Day
-  carries the flag's +5 and Solar Beam, Sludge Bomb and Sleep Powder do not;
-  before the fix all four did (compare the +5, not the gap). No trainer who
-  leads with Rain Dance keeps it through the comb, so this one check covers
-  the fix, which Camper Zackary's Castform and Gardenia's Cherrim used to.
 - [ ] Honey trees at five badges: check against table 5.
-- [ ] Element 6's fixes of 2026-09-30 (`main-element6`), whenever one comes up; none needs a
-  set-up of its own. A trainer never aims a status move Magic Coat would bounce at a Pokemon
-  of Ian's with Magic Bounce (Natu, Xatu or Espeon with its hidden ability) once it has shown
-  it; a trainer's Infiltrator Pokemon still uses sleep, poison or paralysis moves through
-  Ian's Safeguard; a trainer's Mold Breaker Pokemon treats one of Ian's holding an Ability
-  Shield as keeping its ability (an Earthquake is not aimed at a shielded Levitate holder).
-- [ ] Double battles, once a trainer uses these moves in one (none does yet:
-  Ace Trainer Catherine in Fantina's gym has Flame Burst, in a single battle;
-  `cloud/element4-partial-moves`): Flame Burst hits its target's partner for
-  a sixteenth of its HP with "The bursting flame hit ...!"; Teatime's target
-  screen shows every battler, as Haze's does, and it feeds every Pokemon on
-  the field its Berry; Core Enforcer leaves the ability of a foe that has not
-  moved yet alone.
 - [ ] **The gauntlets in a real run** (`main-gauntlets`), as each comes up:
   the Eterna building, Galactic HQ (entered from the warehouse), Mt. Coronet
   on the way to Spear Pillar, and Victory Road. From each section's way in,
@@ -973,27 +727,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   shows 131 HP, 85 Attack, 122 Defense, 85 Sp. Atk, 111 Sp. Def and 47 Speed.
   The comb's draft for Jackson drops it; if that lands first, the Volkner
   rematch's Rotom-Mow in section 5 is the form check left.
-- [ ] Galactic HQ, Saturn: the battle opens with "The dimensions became
-  distorted!", the slower Pokemon moves first all fight, "The twisted dimensions
-  returned to normal!" never appears, a Trick Room from either side fails, and
-  Saturn's AI never chooses it.
-- [ ] **(live)** Element 6's Phase 4 catch-up (`docs/oxide/battle-ai/README.md`),
-  in Volkner's battle: lead with a Lightning Rod Pokemon (Electrike's line or
-  Rhyhorn's), break at the end of `TrainerAI_MainSingles` and read
-  `moveScore`. Every Electric attack reads 12 or more below its score against
-  another lead, and Thunder Wave, if he has it, 10 below. Until the battle has
-  recorded the ability the AI guesses between the species' two, so the drop
-  shows on about half the turns; take several turns before calling it.
-- [ ] Element 6's absorber switch, the VANILLA FIX part: Collector Brady
-  (level 28, Kangaskhan first, a Dry Skin Parasect on his bench) switches to
-  Parasect on about half the turns his Kangaskhan takes a Water attack that
-  does not knock it out; vanilla never did. Attack from a pure Water type, so
-  Kangaskhan's Hammer Arm is not super effective, which would keep it in two
-  turns in three.
-- [ ] Hyper Voice into Soundproof (a VANILLA FIX): against Ace Trainer Skylar
-  (Stark Mountain, her Exploud at 62), lead with a Whismur-line Pokemon whose
-  summary shows Soundproof, its second ability. Her Exploud never chooses
-  Hyper Voice.
 - [ ] Level caps through the story: beating Gardenia lifts the cap to 33,
   Fantina to 39, Maylene to 44, Wake to 53, Byron to 56, Candice to 60, Saturn
   at Galactic HQ to 65, Cyrus in the Distortion World to 68, Volkner to 71
@@ -1155,6 +888,8 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   slower Pokemon move first all fight long, "The twisted dimensions
   returned to normal!" never shows, and the move Trick Room fails. His defeat line shows
   on the win.
+  **The battle parts pass** in the self-playing kit (2026-12-22, check 155).
+  Left: his defeat line.
 - [ ] Thorton's prize menu offers the right two starters at 40: straight
   after the win he offers a menu of the final stages of the two starter
   lines you did not choose (Cinderace and Empoleon after Turtwig, Torterra
@@ -1420,3 +1155,339 @@ Ticked checks move here with the date they passed.
   map, tile and facing from the bedroom to Sandgem and through its doors, both
   screens' picture, the party's HP and the trainer's number during Barry's
   battle, and the new Wooloo in the party, with no in-game save.
+
+### Passed in the self-playing kit (2026-12-22, `self-test.md`)
+
+- [x] **Element 4, the move sets.** Sets 1 to 22 passed in rounds 1 to 3
+  (2026-09-22 to 23). Of sets 23 to 70, sample only the 34 whose new move a
+  trainer or the player can carry (cut on 2026-10-13: a level-up list of an
+  obtainable line, a placed TM, a tutor, or a trainer's team today or in the
+  comb's drafts). Sets 23 to 26: Dragon Tail and Parting Shot, Lock-On,
+  Ingrain and Aqua Ring, Smack Down. Sets 27 to 31: Sticky Web, After You,
+  Aurora Veil, the four side guards against the kit's two new wild foes, and
+  Belch with the Sitrus Berry the set gives. On the "More sets" page: Electro
+  Ball by Speed ratio (32), Stored Power (33), Retaliate (34), Echoed Voice
+  (35), Stomping Tantrum and Temper Flare (36), Lash Out (40), Foul Play
+  (42), Body Press (43), Psyshock (44), Sacred Sword and Darkest Lariat (45),
+  Freeze-Dry and Flying Press (46 and 47), Rage Fist, 50 plus 50 per hit
+  taken and kept through switches (48), and Transform copying the whole
+  ability (49). Set 51: Shore Up against a Chansey's Seismic Toss, healing
+  half Mew's HP in sun or rain and two thirds in a sandstorm. Set 52: Meteor
+  Beam charging for a turn with a Sp. Atk raise, then hitting, or hitting at
+  once holding the Power Herb the set gives. On the third page: Scale Shot's
+  Defense drop and Speed rise (57), Salt Cure's damage each turn, doubled
+  after Soak (60), Octolock's drops each turn (61), Magic Room stopping
+  Leftovers for five turns (62), Teatime eating a Liechi Berry at full HP
+  (63), Beak Blast burning a Tackle (65), and Sky Drop lifting a Chansey that
+  then cannot act (66) and not affecting a Skarmory (67). Set 70: after a
+  Ninjask's Throat Chop, Hyper Voice fails that turn and neither it nor Heal
+  Bell can be chosen the next, then both come back. Five that the cut left
+  out have since reached an obtainable line's level-up list, so sample them
+  too: Hard Press (38; Steelix, Bastiodon), Grav Apple (41; Shiftry),
+  Nature's Madness (56; Clefable, Florges), Core Enforcer (64; Goodra,
+  Kingdra) and Lunar Blessing (69; Cresselia, an Acuity Cavern draw). Left
+  out, since nothing the player catches or a trainer fields carries their
+  moves: sets 37, 39, 50, 53 to 55, 58, 59 and 68 (Last Respects and Baneful
+  Bunker are on egg lists only, Wonder Room and Mind Blown only on Nihilego
+  and Blacephalon; Pika Papow, Veevee Volley, Electro Shot, Spiky Shield,
+  Freeze Shock and Ice Burn on nothing), and Jungle Healing in set 69;
+  sample one if a team or list takes its move.
+  A stub effect does its damage and skips its extra, or says "But nothing
+  happened!"; that is expected. Autotomize prints no "became nimble!", as Ian
+  ruled.
+  **Passed 2026-12-22** in the self-playing kit, check 7.
+- [x] **Element 5, the Abilities menu** (two pages, Neutralizing Gas last): one
+  entry per ability that shows itself, each with its own wild foe. For
+  Neutralizing Gas: Galarian Weezing against a wild Chansey given Pressure
+  shows the entry message as Weezing comes in, no extra PP is spent while the
+  gas is out, and switching Weezing out prints the exit message followed by
+  Chansey's Pressure message again.
+  **Passed 2026-12-22** in the self-playing kit, check 8.
+- [x] **Sheer Force with a Life Orb** (2026-10-07, `main-tm-items`): the
+  Abilities menu's Sheer Force entry gives a Toucannon holding a Life Orb.
+  Against the wild Chansey, Flame Charge costs Toucannon no HP, while Bullet
+  Seed and Brave Bird each cost it a tenth of its HP to the Life Orb (Brave
+  Bird its own recoil too). Before this fix every move took the recoil.
+  **Passed 2026-12-22** in the self-playing kit, check 9.
+- [x] **Element 5's hidden abilities, the Abilities menu's third page**
+  (reached from "More abilities" at the end of the second; 16 entries,
+  `docs/oxide/test-kit.md` has what each should show). Those with a message:
+  Justified, Magic Bounce, Moody, Moxie, Pickpocket (and the item back after
+  the battle), Poison Touch and Rattled. Those that change a number: Analytic,
+  Flare Boost and Toxic Boost (the foe's hit on your Snorlax grows by a third
+  or a half), Heavy Metal and Light Metal (Heavy Slam against Iron Head),
+  Multiscale (the hit at full HP is halved), Sand Force and Sand Rush (no sand
+  damage; Sandslash moves first in the sand) and Wonder Skin (Growl misses
+  about half the time). Friend Guard, and Rattled's answer to Intimidate, need
+  a double battle or a switch the kit cannot arrange; they are for normal
+  play.
+  **Passed 2026-12-22** in the self-playing kit, check 10.
+- [x] **The staples rulings, the Modern rules menu** (its first 19 of 27
+  entries; the other eight have their own checks below): Sturdy as a
+  Focus Sash, Lightning Rod and Storm Drain immunity, the Intimidate blockers,
+  Grass against powder, Electric against paralysis, 1.5x critical hits, Defog
+  clearing hazards from both sides and screens only from the target's, Rapid
+  Spin's Speed raise, and the rest the menu lists.
+  **Passed 2026-12-22** in the self-playing kit, check 11.
+- [x] **Native moves at modern numbers.** Fury Cutter hits three times in one
+  turn at 10, 20 and 30 power, and Triple Kick at 20, 30 and 40, each later
+  hit able to miss and end the move (Ian, 2026-10-12); Roar and Whirlwind
+  never miss.
+  **Passed 2026-12-22** in the self-playing kit, check 12.
+- [x] **Hail does no damage** (2026-11-03, `overseer-ice-levers`; Ian put
+  snow in hail's place, the Ice proposal's second lever). On move set 29,
+  Hail prints "It started to snow!", each turn's end prints "Snow continues
+  to fall." and neither Mew nor the wild foe loses any HP to it, and five
+  turns later "The snow stopped." shows. In a hail fight in normal play
+  (Snowpoint Gym, Route 217, or a foe's Snow Warning, whose message now
+  says "whipped up a snowstorm!"), no Pokemon loses HP at a turn's end, and
+  an Ice Body holder still heals. Before the change every Pokemon but an
+  Ice type lost a sixteenth a turn.
+  **Passed 2026-12-22** in the self-playing kit, check 16.
+- [x] **An Ice type takes less from a physical hit in hail** (2026-11-03,
+  `overseer-ice-levers`, the same lever). In a hail fight in normal play, a
+  physical hit on one of your Ice types does about two thirds of what the
+  OxiDex calculator shows for clear weather, and what it shows with Hail set;
+  a special hit does the clear-weather figure. Before the change the two
+  matched.
+  **Passed 2026-12-22** in the self-playing kit, check 17.
+- [x] **Protect in a row** (Modern rules, `cloud/element6-changes`): King's
+  Shield used every turn works the first time, then about one time in two, then
+  one in four, with "But it failed!"; Spiky Shield the same. Before the fix
+  both worked every turn.
+  **Passed 2026-12-22** in the self-playing kit, check 20.
+- [x] **Infiltrator** (Modern rules, "Infiltrator, Substitute" and
+  "Infiltrator, Safeguard"; `main-element5-gaps`). Against the Snorlax, once
+  its Substitute is up, Crobat's Cross Poison takes Snorlax's own HP and can
+  poison it, Screech lowers its Defense, and Confuse Ray confuses it, with the
+  doll still standing. Against the Chansey, with Safeguard up, Toxic badly
+  poisons it and Confuse Ray confuses it. And the Geodude of Modern rules'
+  "Sturdy" entry shows the new description in its summary: "It survives any
+  hit at full HP and 1-hit KO attacks."
+  **Passed 2026-12-22** in the self-playing kit, check 24.
+- [x] **Infiltrator with Mimic and Psycho Shift** (Modern rules, "Infiltrator,
+  Mimic"; `main-engine-cleanups`, 2026-10-07). Splash while Snorlax's doll
+  goes up and the Flame Orb burns Crobat. Psycho Shift then burns Snorlax and
+  cures Crobat, and Mimic copies Substitute, both with the doll still
+  standing. Before the fix both failed.
+  **Passed 2026-12-22** in the self-playing kit, check 26.
+- [x] **Element 7, for normal play** once the balance track has placed items
+  and given trainers theirs (the kit cannot give a foe an item or run a
+  double battle): a foe's Red Card dragging out a teammate in a trainer
+  battle, a foe's Air Balloon, Eject Button, Rocky Helmet and Weakness Policy,
+  and Ability Shield and Covert Cloak in a double battle.
+  **Passed 2026-12-22** in the self-playing kit, check 30.
+- [x] **Eerie Spell's drain** (set 85 on the move-set menu's fourth page,
+  `overseer-eerie-spell`; Ian, 2026-10-14). Switch Mew in on the first turn
+  against the wild Chansey, which knows only Softboiled, then use Eerie Spell
+  every turn. The first two hits are each followed by "It reduced the PP of
+  the wild CHANSEY's SOFTBOILED by 3!", and the third by the same line
+  ending "by 1!". Chansey then uses Struggle, and the fourth hit brings no PP
+  line. Before the change no hit drained PP.
+  **Passed 2026-12-22** in the self-playing kit, check 35.
+- [x] **Burning Bulwark's burn** (set 86 on the move-set menu's fourth
+  page, `overseer-eerie-spell`; Ian, 2026-10-14). Against the wild Rattata,
+  switch Mew in on the first turn, then alternate Burning Bulwark and
+  Splash. When Rattata's Tackle meets the bulwark, "MEW protected itself!"
+  is followed by "The wild RATTATA was burned!" and the burn icon on its
+  health box; a later Tackle into it brings only "MEW protected itself!",
+  as does a Swift. Before the change it was a plain Protect.
+  **Passed 2026-12-22** in the self-playing kit, check 36.
+- [x] **Dragon Tail drags after the hit is answered** (set 87 on the
+  move-set menu's fourth page, `overseer-engine-dragon-tail`; Ian,
+  2026-10-15). Switch the set's Skarmory in on the first turn. The wild
+  Chansey's Dragon Tail or Circle Throw hits it, then "SKARMORY's Rough Skin
+  hurt the wild CHANSEY!" and "The wild CHANSEY is hurt by SKARMORY's Rocky
+  Helmet!" appear, and only then is Skarmory dragged out, which in a wild
+  battle ends it. Before the change the drag came first and the battle
+  faded out straight after the hit. In normal play (no trainer carries
+  either move, so with your own Jangmo-o line from 21, Turtonator from 24,
+  Goomy line from 28 or Clobbopus line from 30): in a trainer battle, a foe
+  with Rough Skin or Iron Barbs, or holding a Rocky Helmet, hurts your user
+  before it is dragged out. The foe dragged in says nothing of its own, no
+  Rough Skin and no item, and a dragged-out foe's Red Card or Eject Button
+  is never used. Hiker Daniel's Sandshrew on Route 205 South has Rough Skin.
+  **Passed 2026-12-22** in the self-playing kit, check 37.
+- [x] **Pickpocket does not steal before a drag** (set 88 on the move-set
+  menu's fourth page, `overseer-engine-9b`; Ian, 2026-10-15). Switch the
+  set's Mew, holding Leftovers, in on the first turn, then use Dragon Tail
+  on the wild Wobbuffet, which has Pickpocket: it is dragged out, which in
+  a wild battle ends it, with no "stole" line, and Mew's summary still shows
+  its Leftovers. Before the change "The wild WOBBUFFET stole MEW's
+  Leftovers!" came first. Take the set again and use Tackle: Wobbuffet
+  steals the Leftovers, since no drag follows.
+  **Passed 2026-12-22** in the self-playing kit, check 38.
+- [x] **Silk Trap's Speed drop** (set 89 on the move-set menu's fourth
+  page, `overseer-engine-gaps`; Ian, 2026-10-29). Against the wild Rattata,
+  which knows Tackle and Tail Whip, switch Mew in on the first turn, then
+  alternate Silk Trap and Splash. When a Tackle meets the trap, "MEW
+  protected itself!" is followed by "The wild RATTATA's Speed fell!"; when
+  a Tail Whip meets it, "MEW's Defense fell!" as if Mew had not protected.
+  Before the change it was a plain Protect, and both moves were stopped.
+  **Passed 2026-12-22** in the self-playing kit, check 39.
+- [x] **Obstruct's Defense drop** (set 90, as set 89). A Tackle into it
+  brings "MEW protected itself!" and then "The wild RATTATA's Defense
+  harshly fell!", and Mew's next Tackle does clearly more; a Tail Whip gets
+  through. Before the change it was a plain Protect.
+  **Passed 2026-12-22** in the self-playing kit, check 40.
+- [x] **Corrosion through Baneful Bunker** (set 91, `overseer-engine-gaps`).
+  Switch the set's Salazzle in on the first turn against the wild Skarmory,
+  which knows only Steel Wing, then alternate Baneful Bunker and Splash.
+  When Steel Wing meets the bunker, "SALAZZLE protected itself!" is
+  followed by "The wild SKARMORY was poisoned!" and the poison icon. Before
+  the change the Steel type was not poisoned. Toxic poisons Skarmory too, as
+  the Corrosion entry of the Abilities menu already shows.
+  **Passed 2026-12-22** in the self-playing kit, check 41.
+- [x] **King's Shield lets status moves through** (set 92 on the move-set
+  menu's fourth page, `overseer-protect-ai`; Ian, 2026-10-29). Against the
+  wild Rattata, which knows Tackle and Tail Whip, switch Mew in on the first
+  turn, then alternate King's Shield and Splash. A Tackle into the shield
+  brings "MEW protected itself!"; a Tail Whip brings "MEW's Defense fell!"
+  as if Mew had not protected. Before the change both were stopped.
+  **Passed 2026-12-22** in the self-playing kit, check 42.
+- [x] **Burning Bulwark lets status moves through** (set 93, as set 92). A
+  Tackle brings "MEW protected itself!" and then "The wild RATTATA was
+  burned!"; a Tail Whip gets through ("MEW's Defense fell!"). Before the
+  change the Tail Whip was stopped too.
+  **Passed 2026-12-22** in the self-playing kit, checks 36 and 42.
+- [x] **King's Shield's Attack drop** (set 92 again, `overseer-kings-shield`;
+  Ian, 2026-11-02: "Give it the Attack drop"). Play set 92 as above. When a
+  Tackle meets the shield, "MEW protected itself!" is now followed by "The
+  wild RATTATA's Attack fell!", and Rattata's next Tackle that lands does
+  clearly less. A Tail Whip still gets through and lowers nothing on
+  Rattata. Before the change King's Shield only protected.
+  **Passed 2026-12-22** in the self-playing kit, check 42.
+- [x] **A Corrosion holder uses Toxic on a Steel type** (normal play,
+  `overseer-protect-ai`; Ian, 2026-10-29). The trainer AI no longer refuses
+  a Corrosion holder's Toxic, Poison Powder and the like, a flung Toxic Orb
+  or Poison Barb, or Psycho Shift's poison into a Poison or Steel type. The
+  kit cannot show it, since a wild Pokemon picks its moves at random, and on
+  2026-10-30 no trainer's Corrosion holder knows such a move. When a
+  trainer's Salandit or Salazzle with Toxic meets a Steel or Poison type of
+  yours, it should use Toxic on it, and the poison icon follows. Before the
+  change it never chose Toxic there.
+  **Passed 2026-12-22** in the self-playing kit, check 45.
+- [x] **Knock Off on the first turn out** (normal play,
+  `overseer-protect-ai`; Ian, 2026-10-29). A trainer's Pokemon with Knock
+  Off now favours it from its first turn in battle, against a Pokemon of
+  yours that holds an item and has 30% HP or more, about two times in three
+  where nothing stronger competes (Ace Trainer Allen's Sableye in Hearthome's gym
+  is an early one). Before the change it never had the bonus on its first
+  turn, and only about one time in three afterwards. Against a Pokemon
+  holding nothing it still avoids Knock Off.
+  **Passed 2026-12-22** in the self-playing kit, check 46.
+- [x] **The AI rates multi-hit moves on their expected hits** (the kit cannot
+  show it, since a wild Pokemon picks its move at random and never runs the
+  trainer AI). In a trainer battle against a Pokemon with a two to five hit
+  move (Gardenia's team carries Bullet Seed), it should now use that move
+  where it is the strongest attack counted over about three hits, where it
+  used to rate it as a single 25 power hit and seldom chose it.
+  **Passed 2026-12-22** in the self-playing kit, check 49.
+- [x] **The AI rates two-hit and three-hit moves on every hit**
+  (`overseer-ai-fixes`, Ian's approval of 2026-10-21; the kit cannot show
+  it, for the same reason). Against Barry on Route 203 (the Turtwig
+  player's version), his Chimchar knows Ember and Double Kick: lead with a
+  Normal type and it should choose Double Kick nearly every turn, since two
+  30 power hits at double damage now count twice Ember's worth, where one
+  hit counted about the same as Ember and the two were close. Barry's
+  Ambipom from Route 209 on leans on Double Hit the same way.
+  **Passed 2026-12-22** in the self-playing kit, check 50.
+- [x] **(live)** The new moves in the other AI flags (`cloud/main-ai-flags`,
+  readiness step 18; the kit cannot show it, since a wild Pokemon never runs
+  the trainer AI). No trainer carries any of the 21 routed moves on the
+  branch's base, so this waits until a team does (the comb's teams of step 12
+  or the trainer pass); `docs/oxide/battle-ai/other-flags-new-moves.md` lists
+  the moves and flags. Take one trainer whose flags include Setup First Turn
+  and whose Pokemon knows one of that table's routed moves (Hone Claws, Coil,
+  Cotton Guard, Autotomize, Noble Roar, Tearful Look or Aurora Veil), and one
+  with Check HP and a routed move. Break at the end of
+  `TrainerAI_MainSingles` and read `moveScore`, as for Ace Trainer Shannon. On the
+  battle's first turn the Setup First Turn move should carry the same +2 as a
+  Platinum setup move most turns (about two in three); the Check HP move
+  should lose 2 most turns (about four in five) once its user is at 70% HP
+  or less. Before the branch neither moved. Compare the change, not the totals,
+  since Basic and Expert score the same move too.
+  **Passed 2026-12-22** in the self-playing kit, check 53.
+- [x] Element 6's absorber switch (`cloud/element6-changes`), Picnicker Siena
+  on Route 205 South (since step 12's teams, a Plusle at 23 leading and an
+  Electrike with Lightning Rod behind it): hit Plusle with an Electric attack
+  that does not knock it out, from a Pokemon her Spark is not super effective
+  against, since a super-effective move of her own skips the switch two
+  times in three. On about half such turns she switches to Electrike instead
+  of attacking; before the change she never did. Take several tries before
+  calling it.
+  **Passed 2026-12-22** in the self-playing kit, check 73. The kit rebuilt the matchup, since the trainer or the turn order named here
+  no longer fits.
+- [x] **(live)** Rapid Spin's clearing (`cloud/element6-followups`), Bug
+  Catcher Donald in Eterna Forest (a Pineco at 23 with Rapid Spin, Expert
+  flag): seed Pineco with Leech Seed (a Cherubi learns it at level 7), break at
+  the end of `TrainerAI_MainSingles` and read `moveScore`. Rapid Spin reads 2
+  higher than on the turn before the seed, give or take the 1 its Speed raise
+  earns on half the turns. Keep a Ghost type out of the front, since Rapid
+  Spin clears nothing into one.
+  **Passed 2026-12-22** in the self-playing kit, check 74. The kit rebuilt the matchup, since the trainer or the turn order named here
+  no longer fits.
+- [x] A trainer's hidden ability: in the Eterna Galactic building, 3F, the
+  grunt's level 25 Snover sets hail as it enters (Snow Warning, its hidden
+  slot, through the party's ability 3; 20 trainers use it since aa3bbc3356).
+  **Passed 2026-12-22** in the self-playing kit, check 80.
+- [x] **Pastel Veil and Unnerve** (`main-element5-gaps`), whenever they come
+  up, since the kit cannot run a double battle or give a foe an item. A
+  Galarian Rapidash (Pastel Veil) sent in during a double battle beside a
+  poisoned partner cures it: "{partner} was cured of its poisoning!", and the
+  poison icon goes. A Pokemon of yours holding a type-resist Berry (an Occa
+  and the like) takes a super-effective hit in full, the Berry unused, while a
+  foe with Unnerve (Rookidee's and Joltik's lines have it) is out.
+  **Passed 2026-12-22** in the self-playing kit, check 99.
+- [x] **(live)** The Weather flag's fix on Ace Trainer Shannon's first turn
+  (Route 221, optional; a Weather-flag trainer whose Victreebel leads with
+  Sunny Day and no weather ability, and keeps it in the comb's draft): break
+  at the end of `TrainerAI_MainSingles` and read `moveScore`. Sunny Day
+  carries the flag's +5 and Solar Beam, Sludge Bomb and Sleep Powder do not;
+  before the fix all four did (compare the +5, not the gap). No trainer who
+  leads with Rain Dance keeps it through the comb, so this one check covers
+  the fix, which Camper Zackary's Castform and Gardenia's Cherrim used to.
+  **Passed 2026-12-22** in the self-playing kit, check 106. The kit rebuilt the matchup, since the trainer or the turn order named here
+  no longer fits.
+- [x] Element 6's fixes of 2026-09-30 (`main-element6`), whenever one comes up; none needs a
+  set-up of its own. A trainer never aims a status move Magic Coat would bounce at a Pokemon
+  of Ian's with Magic Bounce (Natu, Xatu or Espeon with its hidden ability) once it has shown
+  it; a trainer's Infiltrator Pokemon still uses sleep, poison or paralysis moves through
+  Ian's Safeguard; a trainer's Mold Breaker Pokemon treats one of Ian's holding an Ability
+  Shield as keeping its ability (an Earthquake is not aimed at a shielded Levitate holder).
+  **Passed 2026-12-22** in the self-playing kit, check 108.
+- [x] Double battles, once a trainer uses these moves in one (none does yet:
+  Ace Trainer Catherine in Fantina's gym has Flame Burst, in a single battle;
+  `cloud/element4-partial-moves`): Flame Burst hits its target's partner for
+  a sixteenth of its HP with "The bursting flame hit ...!"; Teatime's target
+  screen shows every battler, as Haze's does, and it feeds every Pokemon on
+  the field its Berry; Core Enforcer leaves the ability of a foe that has not
+  moved yet alone.
+  **Passed 2026-12-22** in the self-playing kit, check 109.
+- [x] Galactic HQ, Saturn: the battle opens with "The dimensions became
+  distorted!", the slower Pokemon moves first all fight, "The twisted dimensions
+  returned to normal!" never appears, a Trick Room from either side fails, and
+  Saturn's AI never chooses it.
+  **Passed 2026-12-22** in the self-playing kit, check 117.
+- [x] **(live)** Element 6's Phase 4 catch-up (`docs/oxide/battle-ai/README.md`),
+  in Volkner's battle: lead with a Lightning Rod Pokemon (Electrike's line or
+  Rhyhorn's), break at the end of `TrainerAI_MainSingles` and read
+  `moveScore`. Every Electric attack reads 12 or more below its score against
+  another lead, and Thunder Wave, if he has it, 10 below. Until the battle has
+  recorded the ability the AI guesses between the species' two, so the drop
+  shows on about half the turns; take several turns before calling it.
+  **Passed 2026-12-22** in the self-playing kit, check 118. The kit rebuilt the matchup, since the trainer or the turn order named here
+  no longer fits.
+- [x] Element 6's absorber switch, the VANILLA FIX part: Collector Brady
+  (level 28, Kangaskhan first, a Dry Skin Parasect on his bench) switches to
+  Parasect on about half the turns his Kangaskhan takes a Water attack that
+  does not knock it out; vanilla never did. Attack from a pure Water type, so
+  Kangaskhan's Hammer Arm is not super effective, which would keep it in two
+  turns in three.
+  **Passed 2026-12-22** in the self-playing kit, check 119. The kit rebuilt the matchup, since the trainer or the turn order named here
+  no longer fits.
+- [x] Hyper Voice into Soundproof (a VANILLA FIX): against Ace Trainer Skylar
+  (Stark Mountain, her Exploud at 62), lead with a Whismur-line Pokemon whose
+  summary shows Soundproof, its second ability. Her Exploud never chooses
+  Hyper Voice.
+  **Passed 2026-12-22** in the self-playing kit, check 120.

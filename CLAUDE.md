@@ -89,6 +89,8 @@ own branch. It never pushes to `oxide`.
 - It has no base ROM, vanilla ROM, donor ROM or balance reference data, and
   skips the checks that need them (Ian, 2026-09-25). They run when the PC lands
   the branch.
+- After a battle change, play it with the self-playing test kit
+  (`docs/oxide/self-test.md`), the one emulator a cloud thread may run.
 - Gate a branch with `bash tools/oxide/integrate.sh --verify-only`, which lists
   what it skipped.
 - Report failures first, then what was done and checked, then what waits on
