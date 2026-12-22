@@ -87,7 +87,7 @@ static BOOL ShouldGetRandomEncounter(FieldSystem *fieldSystem, const u32 encount
 static u8 GetTileEncounterRateAndType(FieldSystem *fieldSystem, u8 tileBehavior, u8 *encounterType);
 static BOOL GracePeriodStepsUsed(FieldSystem *fieldSystem, u32 param1);
 static BOOL CheckEncounterRateSuccess(FieldSystem *fieldSystem, u32 encounterRate);
-static BOOL TryGetSlotForTypeMatchAbility(Pokemon *unused, const WildEncounters_FieldParams *encParams, const EncounterSlot *encTable, const u8 maxEncounters, const u8 type, const u16 ability, u8 *encSlot);
+static BOOL TryGetSlotForLeadAbility(const WildEncounters_FieldParams *encParams, const EncounterSlot *encTable, const u8 maxEncounters, u8 *encSlot);
 static BOOL FirstMonAbilityPreventsEncounter(const WildEncounters_FieldParams *encParams, Pokemon *firstMon, const u8 wildLevel);
 static int GetGrassEncounterRate(FieldSystem *fieldSystem);
 static int GetSurfEncounterRate(FieldSystem *fieldSystem);
@@ -375,7 +375,10 @@ BOOL WildEncounters_TryFishingEncounter(FieldSystem *fieldSystem, enum Encounter
     Party *party = SaveData_GetParty(fieldSystem->saveData);
     Pokemon *firstPartyMon = Party_GetPokemonBySlotIndex(party, 0);
     WildEncounters_FieldParams encounterFieldParams;
-    InitEncounterFieldParams(fieldSystem, firstPartyMon, NULL, &encounterFieldParams);
+    // Platinum Oxide: the map's own table, where vanilla passed NULL and left a
+    // fished Shellos or Gastrodon's sea to whatever was on the stack.
+    WildEncounters *encounterData = MapHeaderData_GetWildEncounters(fieldSystem);
+    InitEncounterFieldParams(fieldSystem, firstPartyMon, encounterData, &encounterFieldParams);
     encounterRate = ModifyEncounterRateWithFieldParams(TRUE, encounterRate, &encounterFieldParams, FieldOverworldState_GetWeather(SaveData_GetFieldOverworldState(fieldSystem->saveData)), firstPartyMon);
 
     if (LCRNG_RandMod(100) >= encounterRate) {
@@ -403,7 +406,6 @@ BOOL WildEncounters_TryFishingEncounter(FieldSystem *fieldSystem, enum Encounter
         }
     } else {
         WaterEncounter *fishingEncounters;
-        WildEncounters *encounterData = MapHeaderData_GetWildEncounters(fieldSystem);
 
         switch (fishingRodType) {
         case FISHING_TYPE_OLD_ROD:
@@ -1079,23 +1081,17 @@ static BOOL TryGenerateWildMon(Pokemon *firstPartyMon, const int fishingRodType,
 
     switch (encounterType) {
     case ENCOUNTER_TYPE_GRASS:
-        forcedSlot = TryGetSlotForTypeMatchAbility(firstPartyMon, encounterFieldParams, encounterTable, MAX_GRASS_ENCOUNTERS, TYPE_STEEL, ABILITY_MAGNET_PULL, &encounterSlot);
+        forcedSlot = TryGetSlotForLeadAbility(encounterFieldParams, encounterTable, MAX_GRASS_ENCOUNTERS, &encounterSlot);
 
         if (!forcedSlot) {
-            forcedSlot = TryGetSlotForTypeMatchAbility(firstPartyMon, encounterFieldParams, encounterTable, MAX_GRASS_ENCOUNTERS, TYPE_ELECTRIC, ABILITY_STATIC, &encounterSlot);
-
-            if (!forcedSlot) {
-                encounterSlot = GetGroundEncounterSlot();
-            }
+            encounterSlot = GetGroundEncounterSlot();
         }
 
         encounterSlot = TryFindHigherLevelSlot(encounterTable, encounterFieldParams, encounterSlot);
         level = encounterTable[encounterSlot].maxLevel;
         break;
     case ENCOUNTER_TYPE_SURF:
-        // BUG: Magnet Pull doesn't function in water because its encounter slot gets overwritten when the Static check returns FALSE.
-        forcedSlot = TryGetSlotForTypeMatchAbility(firstPartyMon, encounterFieldParams, encounterTable, MAX_WATER_ENCOUNTERS, TYPE_STEEL, ABILITY_MAGNET_PULL, &encounterSlot);
-        forcedSlot = TryGetSlotForTypeMatchAbility(firstPartyMon, encounterFieldParams, encounterTable, MAX_WATER_ENCOUNTERS, TYPE_ELECTRIC, ABILITY_STATIC, &encounterSlot);
+        forcedSlot = TryGetSlotForLeadAbility(encounterFieldParams, encounterTable, MAX_WATER_ENCOUNTERS, &encounterSlot);
 
         if (!forcedSlot) {
             encounterSlot = GetWaterEncounterSlot();
@@ -1104,9 +1100,7 @@ static BOOL TryGenerateWildMon(Pokemon *firstPartyMon, const int fishingRodType,
         level = GetWildMonLevel(&encounterTable[encounterSlot], encounterFieldParams);
         break;
     case ENCOUNTER_TYPE_FISHING:
-        // BUG: Magnet Pull doesn't function in water because its encounter slot gets overwritten when the Static check returns FALSE.
-        forcedSlot = TryGetSlotForTypeMatchAbility(firstPartyMon, encounterFieldParams, encounterTable, MAX_WATER_ENCOUNTERS, TYPE_STEEL, ABILITY_MAGNET_PULL, &encounterSlot);
-        forcedSlot = TryGetSlotForTypeMatchAbility(firstPartyMon, encounterFieldParams, encounterTable, MAX_WATER_ENCOUNTERS, TYPE_ELECTRIC, ABILITY_STATIC, &encounterSlot);
+        forcedSlot = TryGetSlotForLeadAbility(encounterFieldParams, encounterTable, MAX_WATER_ENCOUNTERS, &encounterSlot);
 
         if (!forcedSlot) {
             encounterSlot = GetRodEncounterSlot(fishingRodType);
@@ -1150,14 +1144,10 @@ static BOOL CreateWildMon_FromRadarNoChain(FieldSystem *fieldSystem, Pokemon *mo
 {
     u8 encounterSlot = 0;
 
-    u8 forcedSlot = TryGetSlotForTypeMatchAbility(mon, encounterFieldParams, encounterTable, MAX_GRASS_ENCOUNTERS, TYPE_STEEL, ABILITY_MAGNET_PULL, &encounterSlot);
+    BOOL forcedSlot = TryGetSlotForLeadAbility(encounterFieldParams, encounterTable, MAX_GRASS_ENCOUNTERS, &encounterSlot);
 
-    if (forcedSlot == 0) {
-        forcedSlot = TryGetSlotForTypeMatchAbility(mon, encounterFieldParams, encounterTable, MAX_GRASS_ENCOUNTERS, TYPE_ELECTRIC, ABILITY_STATIC, &encounterSlot);
-
-        if (forcedSlot == 0) {
-            encounterSlot = GetGroundEncounterSlot();
-        }
+    if (!forcedSlot) {
+        encounterSlot = GetGroundEncounterSlot();
     }
 
     u8 newLevel = encounterTable[encounterSlot].maxLevel;
@@ -1309,11 +1299,33 @@ static BOOL ForceMatchingTypeEncounterSlot(const EncounterSlot *encounterTable, 
     return TRUE;
 }
 
-// 50% chance to force encounterSlot to correspond to a mon of type if one exists and the lead mon has ability
-static BOOL TryGetSlotForTypeMatchAbility(Pokemon *unused, const WildEncounters_FieldParams *encounterFieldParams, const EncounterSlot *encounterTable, const u8 maxEncounters, const u8 type, const u16 ability, u8 *encounterSlot)
+// The lead abilities that draw a type out of the encounter table. Platinum
+// Oxide (Ian, 2026-12-22): Magnet Pull and Static are vanilla's, and the rest
+// have done the same since Sword and Shield.
+static const struct {
+    u16 ability;
+    u8 type;
+} sTypeDrawAbilities[] = {
+    { ABILITY_MAGNET_PULL, TYPE_STEEL },
+    { ABILITY_STATIC, TYPE_ELECTRIC },
+    { ABILITY_LIGHTNING_ROD, TYPE_ELECTRIC },
+    { ABILITY_FLASH_FIRE, TYPE_FIRE },
+    { ABILITY_HARVEST, TYPE_GRASS },
+    { ABILITY_STORM_DRAIN, TYPE_WATER },
+};
+
+// 50% chance to force encounterSlot to one of the type the lead's ability draws, if the table has one.
+static BOOL TryGetSlotForLeadAbility(const WildEncounters_FieldParams *encounterFieldParams, const EncounterSlot *encounterTable, const u8 maxEncounters, u8 *encounterSlot)
 {
-    if (!encounterFieldParams->isFirstMonEgg && encounterFieldParams->firstMonAbility == ability && LCRNG_RandMod(2) == 0) {
-        return ForceMatchingTypeEncounterSlot(encounterTable, maxEncounters, type, encounterSlot);
+    if (encounterFieldParams->isFirstMonEgg) {
+        return FALSE;
+    }
+
+    for (int i = 0; i < NELEMS(sTypeDrawAbilities); i++) {
+        if (encounterFieldParams->firstMonAbility == sTypeDrawAbilities[i].ability) {
+            return LCRNG_RandMod(2) == 0
+                && ForceMatchingTypeEncounterSlot(encounterTable, maxEncounters, sTypeDrawAbilities[i].type, encounterSlot);
+        }
     }
 
     return FALSE;
@@ -1326,7 +1338,7 @@ static u8 ModifyEncounterRateWithFieldParams(const BOOL isFishingEncounter, cons
     if (!encounterFieldParams->isFirstMonEgg) {
         if (isFishingEncounter) {
             if (encounterFieldParams->firstMonAbility == ABILITY_STICKY_HOLD || encounterFieldParams->firstMonAbility == ABILITY_SUCTION_CUPS) {
-                newEncRate * 2; // BUG: Abilities do not Increase Fishing Encounter Rate (see docs/bugs_and_glitches.md)
+                newEncRate *= 2; // VANILLA FIX: vanilla worked the doubled rate out and threw it away.
             }
         } else {
             if (encounterFieldParams->firstMonAbility == ABILITY_ARENA_TRAP || encounterFieldParams->firstMonAbility == ABILITY_NO_GUARD || encounterFieldParams->firstMonAbility == ABILITY_ILLUMINATE) {
@@ -1339,7 +1351,7 @@ static u8 ModifyEncounterRateWithFieldParams(const BOOL isFishingEncounter, cons
                 if (weatherEffect == OVERWORLD_WEATHER_SNOWING || weatherEffect == OVERWORLD_WEATHER_HEAVY_SNOW || weatherEffect == OVERWORLD_WEATHER_BLIZZARD) {
                     newEncRate /= 2;
                 }
-            } else if (encounterFieldParams->firstMonAbility == ABILITY_WHITE_SMOKE || encounterFieldParams->firstMonAbility == ABILITY_QUICK_FEET || encounterFieldParams->firstMonAbility == ABILITY_STENCH) {
+            } else if (encounterFieldParams->firstMonAbility == ABILITY_WHITE_SMOKE || encounterFieldParams->firstMonAbility == ABILITY_QUICK_FEET || encounterFieldParams->firstMonAbility == ABILITY_STENCH || encounterFieldParams->firstMonAbility == ABILITY_INFILTRATOR) {
                 newEncRate /= 2;
             }
         }
@@ -1444,7 +1456,8 @@ static BOOL AddWildMonToParty(const int partySlot, const WildEncounters_FieldPar
 {
     int hasCompoundEyes = 0;
 
-    if (encounterFieldParams->isFirstMonEgg == FALSE && encounterFieldParams->firstMonAbility == ABILITY_COMPOUND_EYES) {
+    // Platinum Oxide: Super Luck finds held items as Compound Eyes does.
+    if (encounterFieldParams->isFirstMonEgg == FALSE && (encounterFieldParams->firstMonAbility == ABILITY_COMPOUND_EYES || encounterFieldParams->firstMonAbility == ABILITY_SUPER_LUCK)) {
         hasCompoundEyes = 1;
     }
 
@@ -1531,6 +1544,12 @@ static void InitEncounterFieldParams(FieldSystem *fieldSystem, Pokemon *firstPar
         } else {
             encounterFieldParams->unownTableID = 0;
         }
+    } else {
+        // Platinum Oxide: a honey tree's or a script's Pokemon has no table, so
+        // it takes the first form of each. Vanilla left these unset.
+        encounterFieldParams->encounterRatesForms[0] = 0;
+        encounterFieldParams->encounterRatesForms[1] = 0;
+        encounterFieldParams->unownTableID = 0;
     }
 
     encounterFieldParams->trainerID = TrainerInfo_ID(SaveData_GetTrainerInfo(fieldSystem->saveData));
