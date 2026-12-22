@@ -6655,7 +6655,7 @@
    "entries": {
     "flags": [
      {"at": ["scripts_pokemon_league_aaron_room:14"], "daily": false, "flag": 176, "name": "FLAG_DEFEATED_AARON", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_pokemon_league_aaron_room:18", "scripts_pokemon_league_aaron_room:19", "scripts_pokemon_league_aaron_room:25", "scripts_pokemon_league_aaron_room:26"], "daily": false, "flag": 214, "name": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_pokemon_league_aaron_room:18", "scripts_pokemon_league_aaron_room:19", "scripts_pokemon_league_aaron_room:25", "scripts_pokemon_league_aaron_room:26"], "commit": "bf12ac55e", "daily": false, "flag": 2404, "name": "FLAG_GAME_COMPLETED", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["scripts_pokemon_league_aaron_room:66"], "daily": false, "flag": 642, "name": "FLAG_HIDE_POKEMON_LEAGUE_AARON_ROOM_ENTRANCE_DOOR", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["events_pokemon_league_aaron_room:24"], "daily": false, "flag": 642, "name": "FLAG_HIDE_POKEMON_LEAGUE_AARON_ROOM_ENTRANCE_DOOR", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_pokemon_league_aaron_room:39"], "daily": false, "flag": 646, "name": "FLAG_HIDE_POKEMON_LEAGUE_AARON_ROOM_EXIT_DOOR", "op": "hides", "origin": "vanilla", "reached": true},
@@ -6671,7 +6671,11 @@
     ]
    },
    "events": "events_pokemon_league_aaron_room",
-   "gone_from_vanilla": {},
+   "gone_from_vanilla": {
+    "flags": [
+     {"at": ["scripts_pokemon_league_aaron_room:18"], "daily": false, "flag": 214, "name": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN", "op": "check", "origin": null, "reached": true}
+    ]
+   },
    "header": "MAP_HEADER_POKEMON_LEAGUE_AARON_ROOM",
    "init": "scripts_init_pokemon_league_aaron_room",
    "location": "Pokémon League",
@@ -6709,7 +6713,7 @@
    "entries": {
     "flags": [
      {"at": ["scripts_pokemon_league_bertha_room:14"], "daily": false, "flag": 177, "name": "FLAG_DEFEATED_BERTHA", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_pokemon_league_bertha_room:18", "scripts_pokemon_league_bertha_room:19", "scripts_pokemon_league_bertha_room:25", "scripts_pokemon_league_bertha_room:26"], "daily": false, "flag": 214, "name": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_pokemon_league_bertha_room:18", "scripts_pokemon_league_bertha_room:19", "scripts_pokemon_league_bertha_room:25", "scripts_pokemon_league_bertha_room:26"], "commit": "bf12ac55e", "daily": false, "flag": 2404, "name": "FLAG_GAME_COMPLETED", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["scripts_pokemon_league_bertha_room:66"], "daily": false, "flag": 643, "name": "FLAG_HIDE_POKEMON_LEAGUE_BERTHA_ROOM_ENTRANCE_DOOR", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["events_pokemon_league_bertha_room:24"], "daily": false, "flag": 643, "name": "FLAG_HIDE_POKEMON_LEAGUE_BERTHA_ROOM_ENTRANCE_DOOR", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_pokemon_league_bertha_room:39"], "daily": false, "flag": 647, "name": "FLAG_HIDE_POKEMON_LEAGUE_BERTHA_ROOM_EXIT_DOOR", "op": "hides", "origin": "vanilla", "reached": true},
@@ -6725,7 +6729,11 @@
     ]
    },
    "events": "events_pokemon_league_bertha_room",
-   "gone_from_vanilla": {},
+   "gone_from_vanilla": {
+    "flags": [
+     {"at": ["scripts_pokemon_league_bertha_room:18"], "daily": false, "flag": 214, "name": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN", "op": "check", "origin": null, "reached": true}
+    ]
+   },
    "header": "MAP_HEADER_POKEMON_LEAGUE_BERTHA_ROOM",
    "init": "scripts_init_pokemon_league_bertha_room",
    "location": "Pokémon League",
@@ -6763,8 +6771,7 @@
    "entries": {
     "flags": [
      {"at": ["scripts_pokemon_league_flint_room:14"], "daily": false, "flag": 178, "name": "FLAG_DEFEATED_FLINT", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_pokemon_league_flint_room:19", "scripts_pokemon_league_flint_room:20", "scripts_pokemon_league_flint_room:26", "scripts_pokemon_league_flint_room:27"], "daily": false, "flag": 214, "name": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_pokemon_league_flint_room:16", "scripts_pokemon_league_flint_room:17", "scripts_pokemon_league_flint_room:28", "scripts_pokemon_league_flint_room:29", "scripts_pokemon_league_flint_room:57", "scripts_pokemon_league_flint_room:58"], "daily": false, "flag": 2404, "name": "FLAG_GAME_COMPLETED", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_pokemon_league_flint_room:16", "scripts_pokemon_league_flint_room:17", "scripts_pokemon_league_flint_room:19", "scripts_pokemon_league_flint_room:20", "scripts_pokemon_league_flint_room:26", "scripts_pokemon_league_flint_room:27", "scripts_pokemon_league_flint_room:28", "scripts_pokemon_league_flint_room:29", "scripts_pokemon_league_flint_room:57", "scripts_pokemon_league_flint_room:58"], "daily": false, "flag": 2404, "name": "FLAG_GAME_COMPLETED", "op": "check", "origin": "vanilla", "reached": true},
      {"at": ["scripts_pokemon_league_flint_room:106"], "daily": false, "flag": 644, "name": "FLAG_HIDE_POKEMON_LEAGUE_FLINT_ROOM_ENTRANCE_DOOR", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["events_pokemon_league_flint_room:39"], "daily": false, "flag": 644, "name": "FLAG_HIDE_POKEMON_LEAGUE_FLINT_ROOM_ENTRANCE_DOOR", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_pokemon_league_flint_room:24"], "daily": false, "flag": 648, "name": "FLAG_HIDE_POKEMON_LEAGUE_FLINT_ROOM_EXIT_DOOR", "op": "hides", "origin": "vanilla", "reached": true},
@@ -6780,7 +6787,11 @@
     ]
    },
    "events": "events_pokemon_league_flint_room",
-   "gone_from_vanilla": {},
+   "gone_from_vanilla": {
+    "flags": [
+     {"at": ["scripts_pokemon_league_flint_room:19"], "daily": false, "flag": 214, "name": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN", "op": "check", "origin": null, "reached": true}
+    ]
+   },
    "header": "MAP_HEADER_POKEMON_LEAGUE_FLINT_ROOM",
    "init": "scripts_init_pokemon_league_flint_room",
    "location": "Pokémon League",
@@ -6818,7 +6829,7 @@
    "entries": {
     "flags": [
      {"at": ["scripts_pokemon_league_lucian_room:14"], "daily": false, "flag": 179, "name": "FLAG_DEFEATED_LUCIAN", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_pokemon_league_lucian_room:18", "scripts_pokemon_league_lucian_room:19", "scripts_pokemon_league_lucian_room:25", "scripts_pokemon_league_lucian_room:26"], "daily": false, "flag": 214, "name": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_pokemon_league_lucian_room:18", "scripts_pokemon_league_lucian_room:19", "scripts_pokemon_league_lucian_room:25", "scripts_pokemon_league_lucian_room:26"], "commit": "bf12ac55e", "daily": false, "flag": 2404, "name": "FLAG_GAME_COMPLETED", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["scripts_pokemon_league_lucian_room:66"], "daily": false, "flag": 645, "name": "FLAG_HIDE_POKEMON_LEAGUE_LUCIAN_ROOM_ENTRANCE_DOOR", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["events_pokemon_league_lucian_room:39"], "daily": false, "flag": 645, "name": "FLAG_HIDE_POKEMON_LEAGUE_LUCIAN_ROOM_ENTRANCE_DOOR", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_pokemon_league_lucian_room:24"], "daily": false, "flag": 649, "name": "FLAG_HIDE_POKEMON_LEAGUE_LUCIAN_ROOM_EXIT_DOOR", "op": "hides", "origin": "vanilla", "reached": true},
@@ -6834,7 +6845,11 @@
     ]
    },
    "events": "events_pokemon_league_lucian_room",
-   "gone_from_vanilla": {},
+   "gone_from_vanilla": {
+    "flags": [
+     {"at": ["scripts_pokemon_league_lucian_room:18"], "daily": false, "flag": 214, "name": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN", "op": "check", "origin": null, "reached": true}
+    ]
+   },
    "header": "MAP_HEADER_POKEMON_LEAGUE_LUCIAN_ROOM",
    "init": "scripts_init_pokemon_league_lucian_room",
    "location": "Pokémon League",
@@ -6871,8 +6886,7 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_pokemon_league_champion_room:24", "scripts_pokemon_league_champion_room:26", "scripts_pokemon_league_champion_room:34", "scripts_pokemon_league_champion_room:36", "scripts_pokemon_league_champion_room:40"], "daily": false, "flag": 214, "name": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_pokemon_league_champion_room:18", "scripts_pokemon_league_champion_room:20"], "daily": false, "flag": 2404, "name": "FLAG_GAME_COMPLETED", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_pokemon_league_champion_room:18", "scripts_pokemon_league_champion_room:20", "scripts_pokemon_league_champion_room:24", "scripts_pokemon_league_champion_room:26", "scripts_pokemon_league_champion_room:34", "scripts_pokemon_league_champion_room:36", "scripts_pokemon_league_champion_room:40"], "daily": false, "flag": 2404, "name": "FLAG_GAME_COMPLETED", "op": "check", "origin": "vanilla", "reached": true},
      {"at": ["scripts_pokemon_league_champion_room:76"], "daily": false, "flag": 2443, "name": "FLAG_ALT_MUSIC_CHAMPION_ROOM", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_pokemon_league_champion_room:32"], "daily": false, "flag": 180, "name": "FLAG_DEFEATED_CYNTHIA", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_pokemon_league_champion_room:51"], "daily": false, "flag": 570, "name": "FLAG_HIDE_POKEMON_LEAGUE_HALLWAY_TO_HALL_OF_FAME_CYNTHIA", "op": "set", "origin": "vanilla", "reached": true},
@@ -6890,7 +6904,11 @@
     ]
    },
    "events": "events_pokemon_league_champion_room",
-   "gone_from_vanilla": {},
+   "gone_from_vanilla": {
+    "flags": [
+     {"at": ["scripts_pokemon_league_champion_room:22"], "daily": false, "flag": 214, "name": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN", "op": "check", "origin": null, "reached": true}
+    ]
+   },
    "header": "MAP_HEADER_POKEMON_LEAGUE_CHAMPION_ROOM",
    "init": "scripts_init_pokemon_league_champion_room",
    "location": "Pokémon League",
@@ -6936,21 +6954,23 @@
      {"at": ["scripts_pokemon_league_hall_of_fame:89"], "daily": false, "flag": 283, "name": "FLAG_CAUGHT_REGIGIGAS", "op": "check", "origin": "vanilla", "reached": true},
      {"at": ["scripts_pokemon_league_hall_of_fame:87"], "daily": false, "flag": 288, "name": "FLAG_CAUGHT_HEATRAN", "op": "check", "origin": "vanilla", "reached": true},
      {"at": ["scripts_pokemon_league_hall_of_fame:95"], "daily": false, "flag": 289, "name": "FLAG_CAUGHT_GIRATINA", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_pokemon_league_hall_of_fame:123"], "daily": false, "flag": 293, "name": "FLAG_TALKED_TO_BATTLEGROUND_BUCK", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_pokemon_league_hall_of_fame:130"], "daily": false, "flag": 293, "name": "FLAG_TALKED_TO_BATTLEGROUND_BUCK", "op": "check", "origin": "vanilla", "reached": true},
      {"at": ["scripts_pokemon_league_hall_of_fame:91"], "daily": false, "flag": 294, "name": "FLAG_CAUGHT_AZELF", "op": "check", "origin": "vanilla", "reached": true},
      {"at": ["scripts_pokemon_league_hall_of_fame:93"], "daily": false, "flag": 295, "name": "FLAG_CAUGHT_UXIE", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_pokemon_league_hall_of_fame:117"], "commit": "bf12ac55e", "daily": false, "flag": 2404, "name": "FLAG_GAME_COMPLETED", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["scripts_pokemon_league_hall_of_fame:113"], "daily": false, "flag": 292, "name": "FLAG_TALKED_TO_CELESTIC_TOWN_CAVE_CYNTHIA", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_pokemon_league_hall_of_fame:109"], "daily": false, "flag": 375, "name": "FLAG_HIDE_SANDGEM_TOWN_COUNTERPART", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_pokemon_league_hall_of_fame:164"], "daily": false, "flag": 389, "name": "FLAG_HIDE_VEILSTONE_STORE_B1F_PROF_ROWAN", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_pokemon_league_hall_of_fame:171"], "daily": false, "flag": 389, "name": "FLAG_HIDE_VEILSTONE_STORE_B1F_PROF_ROWAN", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_pokemon_league_hall_of_fame:112"], "daily": false, "flag": 390, "name": "FLAG_HIDE_CANALAVE_LIBRARY_1F_LUCIAN", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_pokemon_league_hall_of_fame:81"], "daily": false, "flag": 465, "name": "FLAG_HIDE_DAY_CARE_GYM_GUIDE", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_pokemon_league_hall_of_fame:125"], "daily": false, "flag": 477, "name": "FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_HEATRAN", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_pokemon_league_hall_of_fame:144"], "daily": false, "flag": 479, "name": "FLAG_HIDE_VERITY_CAVERN_MESPRIT", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_pokemon_league_hall_of_fame:135"], "daily": false, "flag": 480, "name": "FLAG_HIDE_VALOR_CAVERN_AZELF", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_pokemon_league_hall_of_fame:138"], "daily": false, "flag": 481, "name": "FLAG_HIDE_ACUITY_CAVERN_UXIE", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_pokemon_league_hall_of_fame:132"], "daily": false, "flag": 579, "name": "FLAG_HIDE_SNOWPOINT_TEMPLE_B5F_REGIGIGAS", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_pokemon_league_hall_of_fame:148"], "daily": false, "flag": 591, "name": "FLAG_HIDE_FULLMOON_ISLAND_FOREST_CRESSELIA", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_pokemon_league_hall_of_fame:141"], "daily": false, "flag": 592, "name": "FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_GIRATINA", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_pokemon_league_hall_of_fame:132"], "daily": false, "flag": 477, "name": "FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_HEATRAN", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_pokemon_league_hall_of_fame:151"], "daily": false, "flag": 479, "name": "FLAG_HIDE_VERITY_CAVERN_MESPRIT", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_pokemon_league_hall_of_fame:142"], "daily": false, "flag": 480, "name": "FLAG_HIDE_VALOR_CAVERN_AZELF", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_pokemon_league_hall_of_fame:145"], "daily": false, "flag": 481, "name": "FLAG_HIDE_ACUITY_CAVERN_UXIE", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_pokemon_league_hall_of_fame:121"], "commit": "bf12ac55e", "daily": false, "flag": 555, "name": "FLAG_HIDE_SURVIVAL_AREA_BUCK", "op": "clear", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_pokemon_league_hall_of_fame:139"], "daily": false, "flag": 579, "name": "FLAG_HIDE_SNOWPOINT_TEMPLE_B5F_REGIGIGAS", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_pokemon_league_hall_of_fame:155"], "daily": false, "flag": 591, "name": "FLAG_HIDE_FULLMOON_ISLAND_FOREST_CRESSELIA", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_pokemon_league_hall_of_fame:148"], "daily": false, "flag": 592, "name": "FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_GIRATINA", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_pokemon_league_hall_of_fame:82"], "daily": false, "flag": 2443, "name": "FLAG_ALT_MUSIC_CHAMPION_ROOM", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_pokemon_league_hall_of_fame:114"], "daily": false, "flag": 672, "name": "FLAG_HIDE_SENDOFF_SPRING_CYNTHIA", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_pokemon_league_hall_of_fame:56"], "daily": false, "flag": 2434, "name": "FLAG_UNLOCKED_VS_SEEKER_LVL_4", "op": "set", "origin": "vanilla", "reached": true}
@@ -6964,16 +6984,16 @@
      {"at": ["scripts_pokemon_league_hall_of_fame:105"], "name": "VAR_ROAMING_ARTICUNO_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16480},
      {"at": ["scripts_pokemon_league_hall_of_fame:60"], "name": "VAR_DUMMY_0x40F4", "op": "check", "origin": "vanilla", "reached": true, "var": 16628},
      {"at": ["scripts_pokemon_league_hall_of_fame:107"], "name": "VAR_PLAYER_HOUSE_POSTGAME_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16655},
-     {"at": ["scripts_pokemon_league_hall_of_fame:149"], "name": "VAR_ROAMING_CRESSELIA_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16472},
-     {"at": ["scripts_pokemon_league_hall_of_fame:145"], "name": "VAR_ROAMING_MESPRIT_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16473},
-     {"at": ["scripts_pokemon_league_hall_of_fame:152"], "name": "VAR_ROAMING_MOLTRES_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16478},
-     {"at": ["scripts_pokemon_league_hall_of_fame:155"], "name": "VAR_ROAMING_ZAPDOS_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16479},
-     {"at": ["scripts_pokemon_league_hall_of_fame:158"], "name": "VAR_ROAMING_ARTICUNO_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16480},
-     {"at": ["scripts_pokemon_league_hall_of_fame:126"], "name": "VAR_STARK_MOUNTAIN_ROOM_3_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16542},
-     {"at": ["scripts_pokemon_league_hall_of_fame:117"], "name": "VAR_SPEAR_PILLAR_DIALGA_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16580},
-     {"at": ["scripts_pokemon_league_hall_of_fame:120"], "name": "VAR_SPEAR_PILLAR_PALKIA_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16581},
+     {"at": ["scripts_pokemon_league_hall_of_fame:156"], "name": "VAR_ROAMING_CRESSELIA_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16472},
+     {"at": ["scripts_pokemon_league_hall_of_fame:152"], "name": "VAR_ROAMING_MESPRIT_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16473},
+     {"at": ["scripts_pokemon_league_hall_of_fame:159"], "name": "VAR_ROAMING_MOLTRES_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16478},
+     {"at": ["scripts_pokemon_league_hall_of_fame:162"], "name": "VAR_ROAMING_ZAPDOS_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16479},
+     {"at": ["scripts_pokemon_league_hall_of_fame:165"], "name": "VAR_ROAMING_ARTICUNO_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16480},
+     {"at": ["scripts_pokemon_league_hall_of_fame:133"], "name": "VAR_STARK_MOUNTAIN_ROOM_3_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16542},
+     {"at": ["scripts_pokemon_league_hall_of_fame:124"], "name": "VAR_SPEAR_PILLAR_DIALGA_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16580},
+     {"at": ["scripts_pokemon_league_hall_of_fame:127"], "name": "VAR_SPEAR_PILLAR_PALKIA_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16581},
      {"at": ["scripts_pokemon_league_hall_of_fame:78"], "name": "VAR_DUMMY_0x40F4", "op": "set", "origin": "vanilla", "reached": true, "var": 16628},
-     {"at": ["scripts_pokemon_league_hall_of_fame:161"], "name": "VAR_PLAYER_HOUSE_POSTGAME_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16655}
+     {"at": ["scripts_pokemon_league_hall_of_fame:168"], "name": "VAR_PLAYER_HOUSE_POSTGAME_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16655}
     ]
    },
    "events": "events_pokemon_league_hall_of_fame",
@@ -8994,12 +9014,12 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_stark_mountain_outside:141"], "commit": "81d02e28e", "daily": false, "flag": 214, "name": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_stark_mountain_outside:112"], "commit": "81d02e28e", "daily": false, "flag": 2677, "name": "FLAG_UNK_0x0A75", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_stark_mountain_outside:102"], "commit": "81d02e28e", "daily": false, "flag": 2678, "name": "FLAG_UNK_0x0A76", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_stark_mountain_outside:110"], "commit": "81d02e28e", "daily": false, "flag": 2681, "name": "FLAG_UNK_0x0A79", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_stark_mountain_outside:108"], "commit": "81d02e28e", "daily": false, "flag": 2682, "name": "FLAG_UNK_0x0A7A", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_stark_mountain_outside:106"], "commit": "81d02e28e", "daily": false, "flag": 2683, "name": "FLAG_UNK_0x0A7B", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_stark_mountain_outside:140"], "commit": "81d02e28e", "daily": false, "flag": 214, "name": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_stark_mountain_outside:111"], "commit": "81d02e28e", "daily": false, "flag": 2677, "name": "FLAG_UNK_0x0A75", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_stark_mountain_outside:101"], "commit": "81d02e28e", "daily": false, "flag": 2678, "name": "FLAG_UNK_0x0A76", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_stark_mountain_outside:109"], "commit": "81d02e28e", "daily": false, "flag": 2681, "name": "FLAG_UNK_0x0A79", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_stark_mountain_outside:107"], "commit": "81d02e28e", "daily": false, "flag": 2682, "name": "FLAG_UNK_0x0A7A", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_stark_mountain_outside:105"], "commit": "81d02e28e", "daily": false, "flag": 2683, "name": "FLAG_UNK_0x0A7B", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
      {"at": ["events_stark_mountain_outside:99", "events_stark_mountain_outside:114"], "daily": false, "flag": 556, "name": "FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_GRUNTS", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_stark_mountain_outside:84"], "daily": false, "flag": 557, "name": "FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_BUCK", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_stark_mountain_outside:69"], "daily": false, "flag": 558, "name": "FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_LOOKER", "op": "hides", "origin": "vanilla", "reached": true},
@@ -9008,7 +9028,7 @@
      {"at": ["events_stark_mountain_outside:129"], "commit": "894256fe2", "daily": false, "flag": 2668, "name": "FLAG_HIDE_TELEPORT_ABRA", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["scripts_stark_mountain_outside:91"], "commit": "81d02e28e", "daily": false, "flag": 293, "name": "FLAG_TALKED_TO_BATTLEGROUND_BUCK", "op": "set", "origin": "added", "reached": true, "source": "base ROM"},
      {"at": ["scripts_stark_mountain_outside:15"], "daily": false, "flag": 2513, "name": "FLAG_FIRST_ARRIVAL_STARK_MOUNTAIN_EXTERIOR", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_stark_mountain_outside:127"], "commit": "81d02e28e", "daily": false, "flag": 2678, "name": "FLAG_UNK_0x0A76", "op": "set", "origin": "added", "reached": true, "source": "base ROM"}
+     {"at": ["scripts_stark_mountain_outside:126"], "commit": "81d02e28e", "daily": false, "flag": 2678, "name": "FLAG_UNK_0x0A76", "op": "set", "origin": "added", "reached": true, "source": "base ROM"}
     ],
     "item_balls": [
      {"commit": "3a65a76b0", "count": 1, "daily": false, "event": "object_events", "file": "events_stark_mountain_outside", "flag": 1225, "flag_name": "FLAG_OBTAINED_STARK_MOUNTAIN_OUTSIDE_LIFE_ORB", "item": "ITEM_PP_UP", "item_id": 51, "line": 10, "origin": "added", "reached": true, "replaces": "ITEM_LIFE_ORB x1, one time, flag FLAG_OBTAINED_STARK_MOUNTAIN_OUTSIDE_LIFE_ORB", "source": "Oxide"},
@@ -9019,7 +9039,6 @@
     ],
     "vars": [
      {"at": ["events_stark_mountain_outside:157", "scripts_init_stark_mountain_outside:9"], "name": "VAR_STARK_MOUNTAIN_OUTSIDE_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16544},
-     {"at": ["scripts_stark_mountain_outside:93"], "commit": "81d02e28e", "name": "VAR_OBJ_GFX_ID_6", "op": "set", "origin": "added", "reached": true, "source": "base ROM", "var": 16422},
      {"at": ["scripts_stark_mountain_outside:49", "scripts_stark_mountain_outside:92"], "name": "VAR_STARK_MOUNTAIN_OUTSIDE_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16544}
     ]
    },
@@ -9202,16 +9221,15 @@
     "flags": [
      {"at": ["scripts_stark_mountain_room_3:21"], "daily": false, "flag": 142, "name": "FLAG_MAP_LOCAL_REMOVE_OBJECT", "op": "check", "origin": "vanilla", "reached": true},
      {"at": ["scripts_stark_mountain_room_3:38"], "daily": false, "flag": 215, "name": "FLAG_BATTLED_STARK_MOUNTAIN_ROOM_3_HEATRAN", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_stark_mountain_room_3:177"], "daily": false, "flag": 288, "name": "FLAG_CAUGHT_HEATRAN", "op": "check", "origin": "vanilla", "reached": false},
-     {"at": ["scripts_stark_mountain_room_3:185"], "daily": false, "flag": 293, "name": "FLAG_TALKED_TO_BATTLEGROUND_BUCK", "op": "check", "origin": "vanilla", "reached": false},
-     {"at": ["scripts_stark_mountain_room_3:46", "scripts_stark_mountain_room_3:194"], "daily": false, "flag": 142, "name": "FLAG_MAP_LOCAL_REMOVE_OBJECT", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_stark_mountain_room_3:155"], "daily": false, "flag": 419, "name": "FLAG_HIDE_GAME_CORNER_LOOKER", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_stark_mountain_room_3:157"], "daily": false, "flag": 470, "name": "FLAG_HIDE_BATTLEGROUND_BUCK", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_stark_mountain_room_3:156"], "daily": false, "flag": 473, "name": "FLAG_HIDE_SURVIVAL_AREA_RIVAL", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_stark_mountain_room_3:189"], "daily": false, "flag": 477, "name": "FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_HEATRAN", "op": "clear", "origin": "vanilla", "reached": false},
-     {"at": ["scripts_stark_mountain_room_3:158"], "daily": false, "flag": 555, "name": "FLAG_HIDE_SURVIVAL_AREA_BUCK", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_stark_mountain_room_3:159"], "daily": false, "flag": 557, "name": "FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_BUCK", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_stark_mountain_room_3:160"], "daily": false, "flag": 558, "name": "FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_LOOKER", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_stark_mountain_room_3:184"], "daily": false, "flag": 288, "name": "FLAG_CAUGHT_HEATRAN", "op": "check", "origin": "vanilla", "reached": false},
+     {"at": ["scripts_stark_mountain_room_3:192"], "daily": false, "flag": 293, "name": "FLAG_TALKED_TO_BATTLEGROUND_BUCK", "op": "check", "origin": "vanilla", "reached": false},
+     {"at": ["scripts_stark_mountain_room_3:46", "scripts_stark_mountain_room_3:201"], "daily": false, "flag": 142, "name": "FLAG_MAP_LOCAL_REMOVE_OBJECT", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_stark_mountain_room_3:159"], "commit": "bf12ac55e", "daily": false, "flag": 386, "name": "FLAG_HIDE_MT_CORONET_2F_CAVE_PAINTING_SHARDS", "op": "clear", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_stark_mountain_room_3:165"], "daily": false, "flag": 470, "name": "FLAG_HIDE_BATTLEGROUND_BUCK", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_stark_mountain_room_3:164"], "daily": false, "flag": 473, "name": "FLAG_HIDE_SURVIVAL_AREA_RIVAL", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_stark_mountain_room_3:196"], "daily": false, "flag": 477, "name": "FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_HEATRAN", "op": "clear", "origin": "vanilla", "reached": false},
+     {"at": ["scripts_stark_mountain_room_3:166"], "daily": false, "flag": 557, "name": "FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_BUCK", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_stark_mountain_room_3:167"], "daily": false, "flag": 558, "name": "FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_LOOKER", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_stark_mountain_room_3:128"], "daily": false, "flag": 560, "name": "FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_POLICEMEN", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_stark_mountain_room_3:95"], "daily": false, "flag": 561, "name": "FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_LOOKER", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_stark_mountain_room_3:80"], "daily": false, "flag": 562, "name": "FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_CROAGUNK", "op": "clear", "origin": "vanilla", "reached": true},
@@ -9225,26 +9243,33 @@
      {"at": ["events_stark_mountain_room_3:99"], "daily": false, "flag": 563, "name": "FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_ROCK_SMASH_LOOKER", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["scripts_stark_mountain_room_3:44"], "daily": false, "flag": 142, "name": "FLAG_MAP_LOCAL_REMOVE_OBJECT", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_stark_mountain_room_3:154"], "daily": false, "flag": 214, "name": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_stark_mountain_room_3:197"], "daily": false, "flag": 215, "name": "FLAG_BATTLED_STARK_MOUNTAIN_ROOM_3_HEATRAN", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_stark_mountain_room_3:214"], "daily": false, "flag": 288, "name": "FLAG_CAUGHT_HEATRAN", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_stark_mountain_room_3:151", "scripts_stark_mountain_room_3:168"], "daily": false, "flag": 475, "name": "FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_BUCK", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_stark_mountain_room_3:192", "scripts_stark_mountain_room_3:218"], "daily": false, "flag": 477, "name": "FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_HEATRAN", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_stark_mountain_room_3:204"], "daily": false, "flag": 215, "name": "FLAG_BATTLED_STARK_MOUNTAIN_ROOM_3_HEATRAN", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_stark_mountain_room_3:221"], "daily": false, "flag": 288, "name": "FLAG_CAUGHT_HEATRAN", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_stark_mountain_room_3:151", "scripts_stark_mountain_room_3:175"], "daily": false, "flag": 475, "name": "FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_BUCK", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_stark_mountain_room_3:199", "scripts_stark_mountain_room_3:225"], "daily": false, "flag": 477, "name": "FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_HEATRAN", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_stark_mountain_room_3:152"], "daily": false, "flag": 561, "name": "FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_LOOKER", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_stark_mountain_room_3:205"], "daily": false, "flag": 2435, "name": "FLAG_UNLOCKED_VS_SEEKER_LVL_5", "op": "set", "origin": "vanilla", "reached": true}
+     {"at": ["scripts_stark_mountain_room_3:158"], "commit": "bf12ac55e", "daily": false, "flag": 565, "name": "FLAG_HIDE_MT_CORONET_2F_CAVE_PAINTING", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_stark_mountain_room_3:212"], "daily": false, "flag": 2435, "name": "FLAG_UNLOCKED_VS_SEEKER_LVL_5", "op": "set", "origin": "vanilla", "reached": true}
     ],
     "statics": [
      {"command": "StartLegendaryBattle", "file": "scripts_stark_mountain_room_3", "how": "StartLegendaryBattle", "level": [{"name": "50", "value": 50, "when": ""}], "line": 45, "mode": "name", "origin": "vanilla", "reached": true, "species": [{"name": "SPECIES_HEATRAN", "value": 485, "when": ""}]}
     ],
     "vars": [
-     {"at": ["scripts_stark_mountain_room_3:180", "scripts_stark_mountain_room_3:183"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": false, "var": 16384},
-     {"at": ["scripts_init_stark_mountain_room_3:10", "scripts_stark_mountain_room_3:15", "scripts_stark_mountain_room_3:16", "scripts_stark_mountain_room_3:187"], "name": "VAR_STARK_MOUNTAIN_ROOM_3_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16542},
-     {"at": ["scripts_stark_mountain_room_3:15", "scripts_stark_mountain_room_3:179", "scripts_stark_mountain_room_3:182"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384},
-     {"at": ["scripts_stark_mountain_room_3:40", "scripts_stark_mountain_room_3:153", "scripts_stark_mountain_room_3:200"], "name": "VAR_STARK_MOUNTAIN_ROOM_3_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16542},
-     {"at": ["scripts_stark_mountain_room_3:150"], "name": "VAR_STARK_MOUNTAIN_OUTSIDE_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16544}
+     {"at": ["scripts_stark_mountain_room_3:187", "scripts_stark_mountain_room_3:190"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": false, "var": 16384},
+     {"at": ["scripts_init_stark_mountain_room_3:10", "scripts_stark_mountain_room_3:15", "scripts_stark_mountain_room_3:16", "scripts_stark_mountain_room_3:194"], "name": "VAR_STARK_MOUNTAIN_ROOM_3_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16542},
+     {"at": ["scripts_stark_mountain_room_3:15", "scripts_stark_mountain_room_3:186", "scripts_stark_mountain_room_3:189"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384},
+     {"at": ["scripts_stark_mountain_room_3:40", "scripts_stark_mountain_room_3:153", "scripts_stark_mountain_room_3:207"], "name": "VAR_STARK_MOUNTAIN_ROOM_3_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16542},
+     {"at": ["scripts_stark_mountain_room_3:150"], "name": "VAR_STARK_MOUNTAIN_OUTSIDE_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16544},
+     {"at": ["scripts_stark_mountain_room_3:160"], "commit": "bf12ac55e", "name": "VAR_MT_CORONET_2F_STATE", "op": "set", "origin": "added", "reached": true, "source": "Oxide", "var": 16553}
     ]
    },
    "events": "events_stark_mountain_room_3",
-   "gone_from_vanilla": {},
+   "gone_from_vanilla": {
+    "flags": [
+     {"at": ["scripts_stark_mountain_room_3:231"], "daily": false, "flag": 419, "name": "FLAG_HIDE_GAME_CORNER_LOOKER", "op": "clear", "origin": null, "reached": true},
+     {"at": ["scripts_stark_mountain_room_3:234"], "daily": false, "flag": 555, "name": "FLAG_HIDE_SURVIVAL_AREA_BUCK", "op": "clear", "origin": null, "reached": true}
+    ]
+   },
    "header": "MAP_HEADER_STARK_MOUNTAIN_ROOM_3",
    "init": "scripts_init_stark_mountain_room_3",
    "location": "Stark Mountain",
@@ -9269,18 +9294,19 @@
     "flags": [
      {"at": ["scripts_sendoff_spring:12"], "daily": false, "flag": 289, "name": "FLAG_CAUGHT_GIRATINA", "op": "check", "origin": "vanilla", "reached": true},
      {"at": ["scripts_sendoff_spring:40"], "daily": false, "flag": 306, "name": "FLAG_SPEAR_PILLAR_IS_DISTORTED", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_sendoff_spring:45"], "commit": "bf12ac55e", "daily": false, "flag": 419, "name": "FLAG_HIDE_GAME_CORNER_LOOKER", "op": "clear", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["scripts_sendoff_spring:16"], "daily": false, "flag": 632, "name": "FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_ITEM", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_sendoff_spring:45"], "daily": false, "flag": 658, "name": "FLAG_HIDE_GALACTIC_HQ_1F_SATURN", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_sendoff_spring:47"], "daily": false, "flag": 658, "name": "FLAG_HIDE_GALACTIC_HQ_1F_SATURN", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["events_sendoff_spring:9"], "daily": false, "flag": 672, "name": "FLAG_HIDE_SENDOFF_SPRING_CYNTHIA", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_sendoff_spring:46"], "daily": false, "flag": 350, "name": "FLAG_GALACTIC_LEFT_LAKE_VALOR", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_sendoff_spring:48"], "daily": false, "flag": 350, "name": "FLAG_GALACTIC_LEFT_LAKE_VALOR", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_sendoff_spring:39"], "daily": false, "flag": 455, "name": "FLAG_HIDE_SPEAR_PILLAR_DISTORTED_TEAM_GALACTIC", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_sendoff_spring:41"], "daily": false, "flag": 655, "name": "FLAG_HIDE_MT_CORONET_GALACTIC_GRUNTS", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_sendoff_spring:42", "scripts_sendoff_spring:47"], "daily": false, "flag": 661, "name": "FLAG_HIDE_MT_CORONET_1F_NORTH_ROOM_1_GRUNT_F", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_sendoff_spring:42", "scripts_sendoff_spring:49"], "daily": false, "flag": 661, "name": "FLAG_HIDE_MT_CORONET_1F_NORTH_ROOM_1_GRUNT_F", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_sendoff_spring:43"], "daily": false, "flag": 671, "name": "FLAG_HIDE_MT_CORONET_2F_LOOKER", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_sendoff_spring:44"], "daily": false, "flag": 2438, "name": "FLAG_ALT_MUSIC_GALACTIC_HQ_1F", "op": "set", "origin": "vanilla", "reached": true}
+     {"at": ["scripts_sendoff_spring:46"], "daily": false, "flag": 2438, "name": "FLAG_ALT_MUSIC_GALACTIC_HQ_1F", "op": "set", "origin": "vanilla", "reached": true}
     ],
     "vars": [
-     {"at": ["scripts_init_sendoff_spring:9", "scripts_sendoff_spring:74"], "name": "VAR_EXITED_DISTORTION_WORLD_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16554},
+     {"at": ["scripts_init_sendoff_spring:9", "scripts_sendoff_spring:76"], "name": "VAR_EXITED_DISTORTION_WORLD_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16554},
      {"at": ["scripts_sendoff_spring:38"], "name": "VAR_SANDGEM_TOWN_LAB_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16550},
      {"at": ["scripts_sendoff_spring:37"], "name": "VAR_EXITED_DISTORTION_WORLD_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16554}
     ]
@@ -9352,8 +9378,8 @@
    "entries": {
     "flags": [
      {"at": ["scripts_turnback_cave_giratina_room:18"], "daily": false, "flag": 142, "name": "FLAG_MAP_LOCAL_REMOVE_OBJECT", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_turnback_cave_giratina_room:77"], "commit": "81d02e28e", "daily": false, "flag": 214, "name": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
      {"at": ["scripts_turnback_cave_giratina_room:79"], "commit": "81d02e28e", "daily": false, "flag": 2390, "name": "FLAG_UNK_0x0956", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_turnback_cave_giratina_room:77"], "commit": "bf12ac55e", "daily": false, "flag": 2404, "name": "FLAG_GAME_COMPLETED", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["scripts_turnback_cave_giratina_room:101"], "commit": "81d02e28e", "daily": false, "flag": 2663, "name": "FLAG_UNK_0x0A67", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
      {"at": ["scripts_turnback_cave_giratina_room:30", "scripts_turnback_cave_giratina_room:111"], "daily": false, "flag": 142, "name": "FLAG_MAP_LOCAL_REMOVE_OBJECT", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_turnback_cave_giratina_room:114"], "daily": false, "flag": 592, "name": "FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_GIRATINA", "op": "clear", "origin": "vanilla", "reached": true},
@@ -15302,8 +15328,8 @@
    "entries": {
     "flags": [
      {"at": ["scripts_celestic_town_cave:19"], "daily": false, "flag": 167, "name": "FLAG_EXAMINED_CELESTIC_TOWN_CAVE_PAINTING", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_celestic_town_cave:14"], "daily": false, "flag": 214, "name": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN", "op": "check", "origin": "vanilla", "reached": true},
      {"at": ["scripts_celestic_town_cave:443"], "daily": false, "flag": 292, "name": "FLAG_TALKED_TO_CELESTIC_TOWN_CAVE_CYNTHIA", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_celestic_town_cave:14"], "commit": "bf12ac55e", "daily": false, "flag": 2404, "name": "FLAG_GAME_COMPLETED", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["scripts_celestic_town_cave:445"], "daily": false, "flag": 422, "name": "FLAG_HIDE_CELESTIC_TOWN_CAVE_CYNTHIA", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_celestic_town_cave:113"], "daily": false, "flag": 445, "name": "FLAG_HIDE_CELESTIC_TOWN_CYNTHIA", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_celestic_town_cave:133"], "daily": false, "flag": 451, "name": "FLAG_HIDE_CELESTIC_TOWN_NORTH_HOUSE_ELDER", "op": "clear", "origin": "vanilla", "reached": true},
@@ -15330,6 +15356,9 @@
    },
    "events": "events_celestic_town_cave",
    "gone_from_vanilla": {
+    "flags": [
+     {"at": ["scripts_celestic_town_cave:14"], "daily": false, "flag": 214, "name": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN", "op": "check", "origin": null, "reached": true}
+    ],
     "items": [
      {"command": "Common_GiveItemQuantity", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_celestic_town_cave", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_HM03", "value": 422, "when": ""}], "line": 131, "mode": "variable", "reached": true}
     ]
@@ -15359,8 +15388,8 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_survival_area:95", "scripts_survival_area:129"], "daily": false, "flag": 214, "name": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN", "op": "check", "origin": "vanilla", "reached": true},
      {"at": ["scripts_survival_area:50"], "daily": false, "flag": 215, "name": "FLAG_BATTLED_STARK_MOUNTAIN_ROOM_3_HEATRAN", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_survival_area:95", "scripts_survival_area:129"], "commit": "bf12ac55e", "daily": false, "flag": 2404, "name": "FLAG_GAME_COMPLETED", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["scripts_survival_area:110"], "commit": "81d02e28e", "daily": false, "flag": 2678, "name": "FLAG_UNK_0x0A76", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
      {"at": ["scripts_survival_area:108"], "commit": "81d02e28e", "daily": false, "flag": 2681, "name": "FLAG_UNK_0x0A79", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
      {"at": ["scripts_survival_area:102"], "commit": "81d02e28e", "daily": false, "flag": 2682, "name": "FLAG_UNK_0x0A7A", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
@@ -15386,6 +15415,7 @@
    "events": "events_survival_area",
    "gone_from_vanilla": {
     "flags": [
+     {"at": ["scripts_survival_area:24"], "daily": false, "flag": 214, "name": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN", "op": "check", "origin": null, "reached": true},
      {"at": ["scripts_survival_area:142"], "daily": true, "flag": 2738, "name": "FLAG_DAILY_DEFEATED_SURVIVAL_AREA_RIVAL", "op": "check", "origin": null, "reached": true},
      {"at": ["events_survival_area:196"], "daily": false, "flag": 473, "name": "FLAG_HIDE_SURVIVAL_AREA_RIVAL", "op": "hides", "origin": null, "reached": true},
      {"at": ["scripts_survival_area:204"], "daily": true, "flag": 2738, "name": "FLAG_DAILY_DEFEATED_SURVIVAL_AREA_RIVAL", "op": "set", "origin": null, "reached": true}
@@ -16908,14 +16938,12 @@
     "flags": [
      {"at": ["scripts_galactic_hq_control_room:40", "scripts_galactic_hq_control_room:344"], "daily": false, "flag": 173, "name": "FLAG_DEFEATED_GALACTIC_HQ_CONTROL_ROOM_SATURN", "op": "check", "origin": "vanilla", "reached": true},
      {"at": ["scripts_galactic_hq_control_room:24", "scripts_galactic_hq_control_room:39", "scripts_galactic_hq_control_room:117", "scripts_galactic_hq_control_room:134", "scripts_galactic_hq_control_room:151", "scripts_galactic_hq_control_room:177"], "daily": false, "flag": 2429, "name": "FLAG_FREED_GALACTIC_HQ_POKEMON", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_galactic_hq_control_room:254"], "daily": false, "flag": 386, "name": "FLAG_HIDE_MT_CORONET_2F_CAVE_PAINTING_SHARDS", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_galactic_hq_control_room:217"], "daily": false, "flag": 566, "name": "FLAG_HIDE_GALACTIC_HQ_CONTROL_ROOM_LAKE_GUARDIANS", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_galactic_hq_control_room:190"], "daily": false, "flag": 661, "name": "FLAG_HIDE_MT_CORONET_1F_NORTH_ROOM_1_GRUNT_F", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["events_galactic_hq_control_room:57", "events_galactic_hq_control_room:72", "events_galactic_hq_control_room:87"], "daily": false, "flag": 566, "name": "FLAG_HIDE_GALACTIC_HQ_CONTROL_ROOM_LAKE_GUARDIANS", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_galactic_hq_control_room:42"], "daily": false, "flag": 567, "name": "FLAG_HIDE_GALACTIC_HQ_TEAM_GALACTIC", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_galactic_hq_control_room:102"], "daily": false, "flag": 670, "name": "FLAG_HIDE_GALACTIC_HQ_CONTROL_ROOM_CHARON", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["scripts_galactic_hq_control_room:46"], "daily": false, "flag": 173, "name": "FLAG_DEFEATED_GALACTIC_HQ_CONTROL_ROOM_SATURN", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_galactic_hq_control_room:253"], "daily": false, "flag": 565, "name": "FLAG_HIDE_MT_CORONET_2F_CAVE_PAINTING", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_galactic_hq_control_room:191"], "daily": false, "flag": 2429, "name": "FLAG_FREED_GALACTIC_HQ_POKEMON", "op": "set", "origin": "vanilla", "reached": true}
     ],
     "trainers": [
@@ -16925,12 +16953,19 @@
      {"at": ["scripts_galactic_hq_control_room:207", "scripts_galactic_hq_control_room:208", "scripts_galactic_hq_control_room:209"], "name": "VAR_MAP_LOCAL_0x02", "op": "check", "origin": "vanilla", "reached": true, "var": 16386},
      {"at": ["events_galactic_hq_control_room:129"], "name": "VAR_GALACTIC_HQ_CONTROL_ROOM_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16653},
      {"at": ["scripts_galactic_hq_control_room:52"], "name": "VAR_MAP_LOCAL_0x02", "op": "set", "origin": "vanilla", "reached": true, "var": 16386},
-     {"at": ["scripts_galactic_hq_control_room:255"], "name": "VAR_MT_CORONET_2F_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16553},
      {"at": ["scripts_galactic_hq_control_room:48", "scripts_galactic_hq_control_room:185"], "name": "VAR_GALACTIC_HQ_CONTROL_ROOM_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16653}
     ]
    },
    "events": "events_galactic_hq_control_room",
-   "gone_from_vanilla": {},
+   "gone_from_vanilla": {
+    "flags": [
+     {"at": ["scripts_galactic_hq_control_room:253"], "daily": false, "flag": 386, "name": "FLAG_HIDE_MT_CORONET_2F_CAVE_PAINTING_SHARDS", "op": "clear", "origin": null, "reached": true},
+     {"at": ["scripts_galactic_hq_control_room:252"], "daily": false, "flag": 565, "name": "FLAG_HIDE_MT_CORONET_2F_CAVE_PAINTING", "op": "set", "origin": null, "reached": true}
+    ],
+    "vars": [
+     {"at": ["scripts_galactic_hq_control_room:254"], "name": "VAR_MT_CORONET_2F_STATE", "op": "set", "origin": null, "reached": true, "var": 16553}
+    ]
+   },
    "header": "MAP_HEADER_GALACTIC_HQ_CONTROL_ROOM",
    "init": "scripts_init_galactic_hq_control_room",
    "location": "Galactic HQ",
@@ -19354,11 +19389,11 @@
    "vanilla": 1
   },
   "flags": {
-   "Oxide": 165,
-   "base ROM": 214,
-   "gone": 109,
-   "total": 3339,
-   "vanilla": 2960
+   "Oxide": 176,
+   "base ROM": 213,
+   "gone": 120,
+   "total": 3338,
+   "vanilla": 2949
   },
   "hidden_items": {
    "Oxide": 1,
@@ -19407,11 +19442,11 @@
    "vanilla": 506
   },
   "vars": {
-   "Oxide": 23,
-   "base ROM": 27,
-   "gone": 38,
-   "total": 1126,
-   "vanilla": 1076
+   "Oxide": 24,
+   "base ROM": 26,
+   "gone": 39,
+   "total": 1125,
+   "vanilla": 1075
   }
  }
 }

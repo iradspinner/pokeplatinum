@@ -5,23 +5,21 @@
       "id": "StarkMountainRoom1_Text_IllMakeYouTalk",
       "en_US": [
         "Mars: Hey! You!\n",
-        "Tell us where Master Cyrus went.\r",
-        "Where were you after you disappeared\n",
-        "at the Spear Pillar?\r",
-        "Huh? The Distortion World?!\n",
-        "Where GIRATINA was?\r",
-        "You’re not making any sense!\n",
-        "Don’t play that card with me!\r",
-        "Fine! You don’t want to talk?\n",
-        "I’ll bash you and make you talk!\r"
+        "You followed us all the way out here?\r",
+        "First the Windworks, then the lake,\n",
+        "then our headquarters!\r",
+        "Well, you’re not laying a finger on\n",
+        "the second Red Chain!\r",
+        "I’ll flatten you before the boss even\n",
+        "hears you were here!\r"
       ]
     },
     {
       "id": "StarkMountainRoom1_Text_PokemonLetMeDown",
       "en_US": [
         "Mars: My Pokémon let me down again!\r",
-        "How am I supposed to get information\n",
-        "about our missing Master Cyrus?\r"
+        "Jupiter! Don’t just stand there with\n",
+        "the chain! Do something!\r"
       ]
     },
     {
@@ -32,8 +30,8 @@
         "You make me embarrassed to be a\n",
         "Commander like you.\r",
         "Fine. I’ll go up next.\r",
-        "I want to know what became of Master\n",
-        "Cyrus, too.\r"
+        "This child has been in our way since\n",
+        "Eterna City.\r"
       ]
     },
     {
@@ -43,12 +41,10 @@
     {
       "id": "StarkMountainRoom1_Text_ThatsItForMe",
       "en_US": [
-        "Mars: OK! That’s it for me!\n",
-        "I’m going to look for Master Cyrus.\r",
-        "The Distortion World, was it called?\n",
-        "I should go there, right?\r",
-        "I’m quits with Team Galactic.\n",
-        "Jupiter, you can deal with it!\r"
+        "Mars: Who cares! We only came to pick\n",
+        "up the chain, and we’ve got it!\r",
+        "I’m taking it to the boss.\n",
+        "Jupiter, you can deal with this!\r"
       ]
     },
     {
@@ -56,28 +52,26 @@
       "en_US": [
         "Jupiter: Following Mars’s lead at\n",
         "anything irks me, but...\r",
-        "I’m quitting to do my own thing, too.\r",
-        "Team Galactic’s just no fun without\n",
-        "Master Cyrus around.\r",
-        "So, old-timer, go ahead.\n",
-        "Do what you want with Team Galactic.\r"
+        "I’m going, too. The boss will want us\n",
+        "both on Mt. Coronet.\r",
+        "So, old-timer, finish up here.\n",
+        "Send him word when it’s done.\r"
       ]
     },
     {
       "id": "StarkMountainRoom1_Text_BackToOrdinaryGirls",
       "en_US": [
-        "Mars: There you have it. We’re going\n",
-        "back to being ordinary girls.\r",
-        "You can mop up whichever way you want.\r"
+        "Mars: There you have it. We’re off to\n",
+        "see the boss make his new world.\r",
+        "Don’t you dare follow us!\r"
       ]
     },
     {
       "id": "StarkMountainRoom1_Text_NotOrdinaryGirl",
       "en_US": [
-        "Jupiter: ...Says you.\n",
-        "An “ordinary girl” you’re not.\r",
-        "What should I do now?\n",
-        "Is leaving on a journey the right idea?\r"
+        "Jupiter: ...Says you. This one will.\r",
+        "We’ll be waiting at the summit, child.\n",
+        "I won’t hold back a second time.\r"
       ]
     },
     {
@@ -87,12 +81,10 @@
         "So impressionable and impetuous.\r",
         "What do they see in Cyrus?\n",
         "Immature, overthinking buffoon.\r",
-        "He goes through the trouble of\n",
-        "assembling Team Galactic for what?\r",
-        "Ultimately, he destroys his own\n",
-        "creation for his ludicrous vision.\r",
-        "It’s no thanks to him that I have to\n",
-        "struggle with the pieces.\r"
+        "He can’t even use that chain until I\n",
+        "send word of how it is done.\r",
+        "He will have to sit behind his painted\n",
+        "wall in Mt. Coronet and wait for me!\r"
       ]
     },
     {
@@ -104,8 +96,8 @@
         "And for that, money is paramount.\r",
         "You there, child.\n",
         "I’m not dealing with you.\r",
-        "After all, the other Galactic members\n",
-        "who did all suffered consequences.\r",
+        "The stone that forged that chain is\n",
+        "worth more than any new world.\r",
         "We’ll be off to collect the Magma Stone.\n",
         "It’s all for the money!\r"
       ]

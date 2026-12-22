@@ -150,6 +150,28 @@ DIVERGED["scripts_fight_area"] = (
 DIVERGED["scripts_stark_mountain_room_3"] = (
     "the room holds no legendary for now, Heatran included (Ian, 2026-09-27)")
 
+# The Mt. Coronet climb opens at Charon's arrest in Stark Mountain (Ian,
+# 2026-12-22), which moved ahead of the League, so what used the arrest to mean
+# "after the League" tests FLAG_GAME_COMPLETED. Regenerating would open the
+# climb from the HQ again and give the first League run the rematch teams.
+for _stem, _why in (
+    ("stark_mountain_room_3", "Charon's arrest opens the Mt. Coronet climb"),
+    ("stark_mountain_outside", "the base ROM's level cap of 90 is no longer announced"),
+    ("galactic_hq_control_room", "the cave painting no longer shatters here"),
+    ("sendoff_spring", "Looker reaches the Game Corner from here"),
+    ("pokemon_league_hall_of_fame", "Buck waits outside his place from the first League win"),
+    ("pokemon_league_aaron_room", "the rematch waits for the first League win"),
+    ("pokemon_league_bertha_room", "the rematch waits for the first League win"),
+    ("pokemon_league_flint_room", "the rematch waits for the first League win"),
+    ("pokemon_league_lucian_room", "the rematch waits for the first League win"),
+    ("pokemon_league_champion_room", "the rematch waits for the first League win"),
+    ("survival_area", "the Battleground's door waits for the first League win"),
+    ("celestic_town_cave", "Cynthia's talk waits for the first League win"),
+    ("turnback_cave_giratina_room", "the last battle waits for the first League win"),
+):
+    _stem, _why = f"scripts_{_stem}", f"{_why} (Ian, 2026-12-22)"
+    DIVERGED[_stem] = f"{DIVERGED[_stem]}; then {_why}" if _stem in DIVERGED else _why
+
 # The gift clowns are gone (Ian, 2026-09-27; the encounter track's
 # clown-replacements.md). Regenerating would bring each one back.
 for _stem in ("scripts_sandgem_town_house", "scripts_jubilife_city_south_house_1f",

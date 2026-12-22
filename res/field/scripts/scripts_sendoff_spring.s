@@ -41,6 +41,8 @@ SendoffSpring_OnFrame_Cynthia:
     SetFlag FLAG_HIDE_MT_CORONET_GALACTIC_GRUNTS
     SetFlag FLAG_HIDE_MT_CORONET_1F_NORTH_ROOM_1_GRUNT_F
     SetFlag FLAG_HIDE_MT_CORONET_2F_LOOKER
+    @ Oxide: vanilla sends Looker to the Game Corner from Stark Mountain.
+    ClearFlag FLAG_HIDE_GAME_CORNER_LOOKER
     SetFlag FLAG_ALT_MUSIC_GALACTIC_HQ_1F
     ClearFlag FLAG_HIDE_GALACTIC_HQ_1F_SATURN
     SetFlag FLAG_GALACTIC_LEFT_LAKE_VALOR

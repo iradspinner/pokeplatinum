@@ -82,6 +82,7 @@ BIKE = {"BIKE_BRIDGE_N_S", "BIKE_BRIDGE_E_W", "BIKE_BRIDGE_E_W_OVER_WATER",
         "BIKE_SLOPE_BOTTOM", "BIKE_RAMP_WESTWARD", "BIKE_RAMP_EASTWARD"}
 ROCK_CLIMB = {"ROCK_CLIMB_N_S": "NS", "ROCK_CLIMB_E_W": "EW"}
 JUMPS = {"JUMP_NORTH": "N", "JUMP_SOUTH": "S", "JUMP_WEST": "W", "JUMP_EAST": "E"}
+RAMPS = {"BIKE_RAMP_WESTWARD": "W", "BIKE_RAMP_EASTWARD": "E"}
 # The behaviours that stop a map object stepping onto a tile from a side
 # (map_tile_behavior.c, TileBehavior_BlocksMovementNorthward and the rest),
 # keyed by the way the object is moving.
@@ -148,6 +149,12 @@ CROSSINGS = [
     ("Candice", "LAKE_VERITY", "VERITY_LAKEFRONT", "@LOCALID_MARS"),
     ("Candice", "ROUTE_216", "MT_CORONET_1F_NORTH_ROOM_2", "ROUTE_217"),
     ("Candice", "ROUTE_217", "ROUTE_216", "ACUITY_LAKEFRONT"),
+    # The way to Charon's arrest, which opens the Mt. Coronet climb (Ian, 2026-12-22).
+    ("Galactic", "ROUTE_225", "ROUTE_225_GATE_TO_FIGHT_AREA", "SURVIVAL_AREA"),
+    ("Galactic", "ROUTE_226", "SURVIVAL_AREA", "ROUTE_227"),
+    ("Galactic", "ROUTE_227", "ROUTE_226", "STARK_MOUNTAIN_OUTSIDE"),
+    ("Galactic", "STARK_MOUNTAIN_OUTSIDE", "ROUTE_227", "STARK_MOUNTAIN_ROOM_1"),
+    ("Galactic", "STARK_MOUNTAIN_ROOM_2", "STARK_MOUNTAIN_ROOM_1", "STARK_MOUNTAIN_ROOM_3"),
     ("Volkner", "ROUTE_222", "VALOR_LAKEFRONT", "SUNYSHORE_CITY|ROUTE_222_GATE_TO_SUNYSHORE_CITY"),
     ("Barry", "ROUTE_223", "SUNYSHORE_CITY", "POKEMON_LEAGUE"),
 ]
@@ -178,7 +185,7 @@ NOT_MODELLED = {
                               "SUNYSHORE_CITY_GYM_", "ETERNA_CITY_GYM"],
     "multi-floor dungeon": ["GALACTIC_HQ_", "VICTORY_ROAD_", "MT_CORONET_", "IRON_ISLAND_B1F",
                             "IRON_ISLAND_B2F_RIGHT", "WAYWARD_CAVE_", "SOLACEON_RUINS_",
-                            "ROUTE_209_LOST_TOWER_", "OREBURGH_GATE_B1F", "STARK_MOUNTAIN_"],
+                            "ROUTE_209_LOST_TOWER_", "OREBURGH_GATE_B1F"],
 }
 
 
@@ -271,6 +278,12 @@ class Field:
             attr = self.tiles.attr(nxt)
             if attr and JUMPS.get(attr[0]) == d:
                 land = (nxt[0] + dx, nxt[1] + dz)
+                if self.standable(land):
+                    yield land
+            elif attr and RAMPS.get(attr[0]) == d and "bike" in self.can:
+                # At speed a ramp throws the bike three tiles past it
+                # (PlayerAvatar_TileMove_BikeRampWest, JUMP_FARTHER).
+                land = (nxt[0] + 3 * dx, nxt[1] + 3 * dz)
                 if self.standable(land):
                     yield land
             elif self.standable(nxt):

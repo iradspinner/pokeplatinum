@@ -1075,6 +1075,18 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   battle, and afterwards the Palmer scene plays, without Buck's part if you
   first arrived without the badge. Arriving with the badge the first time
   plays vanilla's whole scene, Buck included.
+- [ ] Stark Mountain before the climb (Ian, 2026-12-22), from a save before
+  Saturn 2: after the HQ's button, Saturn names Stark Mountain and the Snowpoint
+  ferry, and the cave painting on Mt. Coronet 2F still blocks the way. On
+  Route 225 Dwayne and Rodolfo, on Route 226 Graham and on Route 227 Griffin
+  each stand still and cannot be walked round, and Buck stops you on Route 227.
+- [ ] The same run at Stark Mountain: Mars, then Jupiter, fight just inside the
+  entrance and leave with the second Red Chain; Charon walks deeper in. After
+  his arrest in the last room, Looker says the painted wall is broken, no level
+  cap of 90 is announced, and Mt. Coronet 2F is open with Looker's scene there.
+- [ ] After the arrest and before the League: Buck does not wait at the Survival
+  Area, the Battleground's door stays shut, and the Elite Four and Cynthia use
+  their first teams.
 - [ ] No Life Orb or Choice item reaches the player (Ian, 2026-10-13): the
   item ball outside Stark Mountain gives a PP Up, and the man in Celestic
   Town's northwest house gives BlackGlasses from 4:00 to 19:59 and Wise

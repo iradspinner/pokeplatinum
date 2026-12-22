@@ -72,7 +72,7 @@ Next steps:
 - **Field moves on the badge alone** (2026-09-29). Five moves open no earlier than vanilla's HMs did: Rock Smash (Coal), Cut (Forest), Rock Climb (Icicle), Waterfall (Beacon), and Fly (Cobble, where vanilla's HM02 waited in the warehouse a few steps later). Surf (Fen) would have opened straight after Wake. Since 2026-10-31 it also waits on Cyrus beaten at Celestic Town, which is right. Strength (Mine) used to come with Riley's HM04 on Iron Island, so Iron Island has left the story path (Byron's split).
 - **The Pocket PC** heals anywhere outside a gauntlet and opens no paths. Its Teleport System is gone, and the 22 town and 7 dungeon Abra are hidden at new game (`FLAG_HIDE_TELEPORT_ABRA`).
 - **The gym Abra shortcuts** stay, as Ian ruled. Each pair takes the player from the entrance to the leader and back. The entrance Abra works only after the leader's Abra has been talked to, so a gym cannot be skipped (checked in all five gyms' scripts).
-- **The Battle Zone ferry** sails after Galactic HQ (`FLAG_FREED_GALACTIC_HQ_POKEMON`), and the zone is optional.
+- **The Battle Zone ferry** sails after Galactic HQ (`FLAG_FREED_GALACTIC_HQ_POKEMON`). The way through it to Charon's arrest at Stark Mountain is mandatory before the Mt. Coronet climb (Ian, 2026-12-22); the rest of the zone is optional.
 - **The gauntlets** block only their ways back, all of them by refused warps and Victory Road's line. No section has a one-way ledge: `gauntlets.md` explains that no existing ledge points the right way.
 
 ## Roark's split (cap 16)
@@ -246,7 +246,7 @@ Base-ROM differences:
 | Galactic HQ B2F, B1F, 1F, 2F, 3F | through the warehouse; gauntlet sections 3 to 6 | B2F's two grunts, 1F's grunt, one 2F grunt, up to four 3F grunts |
 | HQ 4F, the control room | the Galactic Key; Cyrus 2 and Saturn 2 (bosses) | none |
 
-The HQ is not modelled, so the 4 to 8 come from `gauntlets.md`'s walk. Scientist Fredrick, Scientist Darrius and two 2F grunts stand in pockets off the way. Mt. Coronet's climb is closed: the cave painting on 2F goes only when the HQ control room's scene hides it. Turnback Cave's entrance opens off Sendoff Spring here, in vanilla's data too (question 13).
+The HQ is not modelled, so the 4 to 8 come from `gauntlets.md`'s walk. Scientist Fredrick, Scientist Darrius and two 2F grunts stand in pockets off the way. Mt. Coronet's climb is closed: the cave painting on 2F goes only with Charon's arrest at Stark Mountain, in the next split. Turnback Cave's entrance opens off Sendoff Spring here, in vanilla's data too (question 13).
 
 Base-ROM differences: B2F gained ten balls, and the HQ's other balls were re-stocked. No trainer or story change.
 
@@ -254,13 +254,15 @@ Base-ROM differences: B2F gained ten balls, and the HQ's other balls were re-sto
 
 | Area | What opens it | Mandatory |
 |---|---|---|
-| Mt. Coronet 2F | the HQ control room clears the cave painting; Rock Climb (Icicle) | none |
+| Routes 225, 226, 227 | the Snowpoint ferry, after the HQ; Surf, Rock Climb, the bike | Rodolfo, Dwayne, Graham, Griffin; Buck by script |
+| Stark Mountain | Mars 3 and Jupiter 2 (bosses) inside the entrance, then Charon's arrest in the last room | none of the 16 inside |
+| Mt. Coronet 2F | Charon's arrest clears the cave painting; Rock Climb (Icicle) | none |
 | the tunnel, or 3F and 4F | gauntlet section 7, or section 8 | 3 by the tunnel; 4 by the south climb |
 | Mt. Coronet 5F, 6F | the two climbs meet | none; Officers Moira, Somnu, Hesperid and Argo are bosses, and the model reads all four unavoidable |
 | Spear Pillar | the top of 6F | the two grunts, fought beside Barry; Mars and Jupiter, Cyrus are bosses |
 | the Distortion World | Spear Pillar | none; Cyrus 3 is the boss |
 
-The Battle Zone (Routes 225 to 230, Stark Mountain, the Survival and Resort Areas) is optional, so its trainers are not counted. So the split holds 4 or 5. Mt. Coronet has no ordinary trainers to fix. Candidates would be new placements on the climb or making the two climbs carry the same count (question 5).
+The Battle Zone's way to Stark Mountain comes first and is mandatory (Ian, 2026-12-22). It needs Surf and Rock Climb on Route 226 and the bike on Route 227. `required.py` reads its trainers: Rodolfo and Dwayne (Route 225), Graham (Route 226) and Griffin (Route 227), fixed in place that day, and Buck, whose script stands on Route 227's only way through. Geneva (Route 226) also stands across the way but holds TM86 and turns, so she stays optional. Stark Mountain's 16 trainers inside can all be walked round. With the climb's 8 (its grunts by the tunnel, the four officers and Tyche and Hermes), the split holds 13, one more by the south climb. Routes 228 to 230 and the Resort Area stay optional and uncounted. Mt. Coronet has no ordinary trainers to fix. Candidates would be new placements on the climb or making the two climbs carry the same count (question 5).
 
 Base-ROM differences: the 3F grunts were moved, and section 8 is drawn on them (`gauntlets.md`). Officer Argo was added on 6F (the tracker). The superbosses on Mt. Coronet's two outside ledges, at the Resort Area and in Stark Mountain wait on the champion's flag (`trainer-survey.md`). Buck's battle on Route 227 is new (only the script index). Route 228's Rock Peak Ruins hold Regirock with no Hall of Fame check, behind the same Wailord and Relicanth warp script. Stark Mountain room 2 gained five balls.
 

@@ -118,7 +118,7 @@
         {
             "id": "LOCALID_BLACK_BELT_GRIFFIN",
             "graphics_id": "OBJ_EVENT_GFX_BLACK_BELT",
-            "movement_type": "MOVEMENT_TYPE_LOOK_SOUTH_AND_EAST",
+            "movement_type": "MOVEMENT_TYPE_LOOK_SOUTH",
             "trainer_type": "TRAINER_TYPE_NORMAL",
             "hidden_flag": "0",
             "script": "TRAINER_BLACK_BELT_GRIFFIN",
