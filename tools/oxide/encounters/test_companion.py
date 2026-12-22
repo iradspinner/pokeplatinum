@@ -127,6 +127,20 @@ def main():
     v = g.show(save(split=1, badges=1))
     check("a badge passes every fight before it, the unseen ones named",
           v["next"]["key"] == "phobos_deimos_1" and "Lass Natalie" in v["passed"])
+    # Cyrus 3 has two hidden teams, and a save meets one (Ian, 2026-12-22). The
+    # page shows both until a Pokemon that only the real one has comes out.
+    cyrus = next(f for f in fights if f["key"] == "cyrus_3")
+    ahead = C.fight_view(cyrus, {})
+    check("Cyrus 3 shows both hidden teams, as one single battle against six",
+          len(ahead["teams"]) == 2 and ahead["hidden"] and not ahead["double"] and ahead["size"] == 6)
+    minds = ids["TRAINER_GALACTIC_BOSS_CYRUS_DISTORTION_WORLD_MINDS"]
+    seen = [[t["stem"].endswith("_minds") for t in C._in_fight(fight([minds], [], f"SPECIES_{x}"), {})["teams"]]
+            for x in ("DUSKNOIR", "GYARADOS", "PALKIA", "GYARADOS")]
+    C._in_fight(None, {})
+    again = C._in_fight(fight([minds], [], "SPECIES_DUSKNOIR"), {})
+    check("the page keeps his team secret until Palkia is out, then shows it to the end",
+          seen == [[False, True], [False, True], [True], [True]] and len(again["teams"]) == 2 and again["hidden"])
+    C._in_fight(None, {})
     table = dict((f["key"], s) for f, s in C.standing(C.Save(save(
         split=8, badges=0x7F, flags=beaten("TRAINER_GALACTIC_GRUNT_MT_CORONET_TUNNEL_ROOM_1")))))
     check("one way up Mt. Coronet drops the other",

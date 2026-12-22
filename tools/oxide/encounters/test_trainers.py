@@ -64,7 +64,8 @@ def check_read(results, root):
     # Ian, 2026-10-07: Barry's three Route 201 rows looked alike. Each
     # version of a fight kept once per starter says whom it is for.
     by = {r["stem"]: r for r in rows}
-    versioned = [r for r in rows if r.get("version")]
+    hidden = {r["stem"]: r["version"] for r in rows if (r.get("version") or "").startswith("hidden team")}
+    versioned = [r for r in rows if r.get("version") and r["stem"] not in hidden]
     results.append(("every version of a starter-kept fight says whom it is for",
                     len(versioned) == 36
                     and by["rival_route_201_turtwig"]["version"] == "if you chose Turtwig"
@@ -72,6 +73,10 @@ def check_read(results, root):
                     and all(r["version"].startswith("if you chose") for r in versioned)
                     and by["leader_roark"].get("version") is None,
                     f"{len(versioned)} rows"))
+    # Cyrus 3's two hidden teams are told apart by name (Ian, 2026-12-22).
+    results.append(("Cyrus 3's two rows name their hidden team",
+                    hidden == {"galactic_boss_cyrus_distortion_world": "hidden team: Blades",
+                               "galactic_boss_cyrus_distortion_world_minds": "hidden team: Minds"}, str(hidden)))
     # Every row carries its difficulty slot (the scorer's reading, or None),
     # and no row carries the retired first scoring system's old fight scale.
     results.append(("each row carries the difficulty slot and no old fight-scale score",

@@ -53,7 +53,16 @@ DistortionWorldB7F_Cyrus:
     FacePlayer
     Message DistortionWorldB7F_Text_IWontLose
     CloseMessage
+    @ Two hidden teams behind the same Dusknoir, one for each save file (Ian,
+    @ 2026-12-22; docs/oxide/cyrus3-build.md).
+    GetHiddenTeam VAR_RESULT
+    GoToIfEq VAR_RESULT, 1, DistortionWorldB7F_BattleCyrusMinds
     StartTrainerBattle TRAINER_GALACTIC_BOSS_CYRUS_DISTORTION_WORLD
+    GoTo DistortionWorldB7F_AfterCyrusBattle
+
+DistortionWorldB7F_BattleCyrusMinds:
+    StartTrainerBattle TRAINER_GALACTIC_BOSS_CYRUS_DISTORTION_WORLD_MINDS
+DistortionWorldB7F_AfterCyrusBattle:
     CheckWonBattle VAR_RESULT
     GoToIfEq VAR_RESULT, FALSE, DistortionWorldB7F_LostBattle
     SetVar VAR_DISTORTION_WORLD_PROGRESS, DIST_WORLD_PROGRESS_WON_CYRUS_BATTLE
