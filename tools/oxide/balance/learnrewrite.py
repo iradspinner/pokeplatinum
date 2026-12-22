@@ -435,6 +435,11 @@ IAN_EGG_MOVES = {
                                               "Exploud at 58 in the Galactic HQ")],
     "SPECIES_SQUIRTLE": [("MOVE_HYDRO_CANNON", "the egg-list rule (Ian, 2026-10-29): Officer Argo's "
                                                "Blastoise at 56 in the Galactic HQ")],
+    # Saturn 2's build (2026-12-22, saturn2-build.md), by the egg-list rule:
+    # Stakataka, a first stage of its own, hits with its Defense, the stat
+    # Beast Boost raises for it.
+    "SPECIES_STAKATAKA": [("MOVE_BODY_PRESS", "the egg-list rule (Ian, 2026-10-29): Saturn 2's Stakataka "
+                                              "at 59, a build by Claude")],
 }
 # Damage that needs a condition the user rarely has, or comes out random:
 # never added (learnstudy's conditional moves, and Natural Gift, which Ian

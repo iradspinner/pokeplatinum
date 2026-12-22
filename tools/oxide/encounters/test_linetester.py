@@ -525,6 +525,24 @@ def check_spent_item(results):
                     f"holds {me.item}; by hand: {by_hand}"))
 
 
+def check_weights(results):
+    """A Macho Brace halves its holder's Speed and no one else's, and a blind
+    box offers it without a warning. Saturn 2's Trick Room turns on it."""
+    box = lt.full_box("saturn_2", 2)
+    six = [r["label"] for r in box["records"]][:2]
+    req = {"slug": "saturn_2", "seed": 2, "six": six, "blind": True}
+    plain = lt.build(lt.setup_from_reading(dict(req, items={})))[4]
+    setup = lt.setup_from_reading(dict(req, items={six[0]: "Macho Brace"}))
+    lt.build(setup)          # twice, so a kept Speed table would halve twice
+    heavy = lt.build(setup)[4]
+    was, now = [[b.speed(m) for m in b.p.mons] for b in (plain, heavy)]
+    warned = [w for w in lt.rule_warnings(setup, heavy, box["split"], box["level"]) if "Macho Brace" in w]
+    results.append(("a Macho Brace halves its holder's Speed alone, and a blind box offers it",
+                    now == [was[0] // 2, was[1]] and box["items"].get("Macho Brace") == 1 and not warned
+                    and "Macho Brace" not in lt.reading_box("saturn_2", 2)["items"],
+                    f"{was} to {now}; warned {warned}"))
+
+
 def check_setup_screen(results):
     """What choosing a team shows is what the battle then plays: the stats on
     both sides are the simulator's own, every move offered has its facts, a
@@ -650,6 +668,7 @@ def main():
         check_branch(results)
         check_blind(results)
         check_full_box(results)
+        check_weights(results)
         check_setup_screen(results)
         check_rising_damage(results)
         check_spent_item(results)

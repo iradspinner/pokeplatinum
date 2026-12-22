@@ -660,6 +660,11 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   shows the same colours on its summary. In Mindy's trade the Snover and the
   Suicune each keep their colours from the send screen, through the wormhole
   (where Oxide goes one step past the base ROM), to the arrival.
+- [ ] Galactic HQ, Saturn's new team (2026-12-22): Wailord, Rhyperior, Stakataka
+  and Dhelmise each move before your whole team unless you hold the Macho
+  Brace; Uxie is hit by a Ground move (its Iron Ball grounds it); Wailord uses
+  Water Spout at full health; Stakataka's Defense rises after it knocks a
+  Pokemon out.
 - [ ] Level caps through the story: beating Gardenia lifts the cap to 33,
   Fantina to 39, Maylene to 44, Wake to 53, Byron to 56, Candice to 60, Saturn
   at Galactic HQ to 65, Cyrus in the Distortion World to 68, Volkner to 71
