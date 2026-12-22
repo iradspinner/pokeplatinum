@@ -74,6 +74,19 @@ A shape is written when a boss's redesign passes its evidence and diagnosis stag
 - Gastrodon's and Florges's availability, typing and moves.
 - The moves, abilities, items or speed of Deoxys, Xurkitree and Weavile.
 
+## Saturn 2 (Galactic HQ, his ace at 60)
+
+**Status:** the hard build of 2026-12-22 ([saturn2-build.md](saturn2-build.md)) is the game's team (Ian, 2026-12-22: "Option C", land it as he fought it), after he beat it blind on box 2, on turn 39 with one faint (Tropius).
+
+**What was hard to plan around, in Ian's words** (2026-12-22): "the stakataka and wailord were incredibly hard to plan against, this fight felt more difficult (but more cheese-able) than Cyrus."
+
+**The boss's core**, from those words: Stakataka and Wailord. Toxicroak, the ace, fell to one Extrasensory from Bronzong.
+
+**The player's core counterpieces** (from Ian's six: Gothitelle, Glimmora, Bronzong, Gastrodon, Tropius, Togekiss):
+- **Gastrodon with the Macho Brace**, which moved before Rhyperior and Stakataka and knocked out both with Muddy Water.
+- **Gastrodon and Bronzong together** against Wailord: one is immune to its Water moves, the other to its Earthquake, so they took turns coming in.
+- **Glimmora**, whose Toxic Debris laid Toxic Spikes when Uxie's U-turn hit it on turn 1. The poison beat Wailord in 16 turns without one attack.
+
 ## The named Galactic fights: Ian's themes (2026-10-13)
 
 The balance pass of step 12 erased most of these themes, and Ian restated them on 2026-10-13. The named Galactic fights are mostly anything goes, so long as each is fun, interesting and thematic: their designs may break the trainer-design limits on purpose. Each keeps its theme across its fights, rising in power. Each team is a full redesign, worked in play order (Ian, 2026-10-13), and no comb landing overwrites one (the tracker's comb entry lists the files).
@@ -83,7 +96,7 @@ The balance pass of step 12 erased most of these themes, and Ian restated them o
 | Cyrus | Celestic ruins, Galactic HQ, Distortion World | Power: 18 different Pokemon over the three fights, no repeats, with his canon picks (Weavile, Honchkrow, Houndoom, Gyarados, Crobat) spread among them |
 | Mars | Valley Windworks, Lake Verity, Stark Mountain, Spear Pillar | The crazy cat lady: mostly cats, with her canon bat |
 | Jupiter | Eterna building, Stark Mountain, Spear Pillar | Nuisance and storm together, around Tangela (Tangrowth later) and Skuntank. Ian's idea for her last fight: a Drizzle Zapdos. He hesitates over Drapion and Spiritomb, Aaron's and Cynthia's keys |
-| Saturn | Valor Cavern, Galactic HQ | Valor Cavern: poison and hazards (Ian, 2026-11-02, [saturn1-check.md](archive/splits/saturn1-check.md)); the HQ fight in permanent Trick Room |
+| Saturn | Valor Cavern, Galactic HQ | Valor Cavern: poison and hazards (Ian, 2026-11-02, [saturn1-check.md](archive/splits/saturn1-check.md)); the HQ fight in permanent Trick Room, its slowest team moving first behind Speed-halving weights (Ian's pick, 2026-12-22, [saturn2-build.md](saturn2-build.md)) |
 | Officer Somnu | Valley Windworks, Lake Verity, Mt. Coronet 5F | Sleep |
 | Officer Moira | Eterna 3F, Lake Verity, Mt. Coronet 5F | Future Sight on every member that can learn it, with Ice and hail |
 | Somnu and Moira | Lake Verity, one battle against both | Three each: sleep beside Future Sight and hail |

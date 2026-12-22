@@ -31,9 +31,9 @@ pitfalls its source docs already name: levels past the League cap, a
 reference hack's own changes to a move it teaches, dead-weight moves.
 
 Name every exclusion Ian made, since the session cannot ask. Threads run on
-Opus 5.6 at medium effort, and at high for engine and save-format work. Record
-the job in the tracker. The thread reports when it finishes, so nothing needs
-to watch the branch.
+Opus 5.6 at medium effort, and at high for design work (such as a boss's team),
+engine work and save-format work. Record the job in the tracker. The thread
+reports when it finishes, so nothing needs to watch the branch.
 
 Two jobs can run at once when they touch different files. Two that both edit
 `battle_lib.c` or the effect scripts go one after the other.
