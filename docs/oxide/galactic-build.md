@@ -35,16 +35,16 @@ Mars flinches whatever stands in front of Persian, Incineroar and Purugly as eac
 
 | Pokemon | Lv | Item | Ability | Nature | Moves |
 |---|---:|---|---|---|---|
-| Claydol | 59 | Light Clay | Levitate | Brave | Stealth Rock, Reflect, Psychic, Explosion |
+| Claydol | 59 | Light Clay | Levitate | Brave | Stealth Rock, Reflect, Earth Power, Explosion |
 | Hawlucha | 59 | White Herb | Unburden | Jolly | Swords Dance, Close Combat, Acrobatics, Throat Chop |
-| Galarian Weezing | 59 | Black Sludge | Levitate | Bold | Strange Steam, Will-O-Wisp, Taunt, Heat Wave |
-| Crawdaunt | 58 | Lum Berry | Adaptability | Adamant | Dragon Dance, Crabhammer, Knock Off, Aqua Jet |
-| Tangrowth | 60 | Rocky Helmet | Regenerator | Relaxed | Leech Seed, Sleep Powder, Giga Drain, Knock Off |
-| Skuntank | 61 | Life Orb | Aftermath | Naughty | Sucker Punch, Gunk Shot, Fire Blast, Taunt |
+| Galarian Weezing | 59 | Black Sludge | Levitate | Bold | Strange Steam, Will-O-Wisp, Sludge Bomb, Heat Wave |
+| Crawdaunt | 58 | Mystic Water | Adaptability | Adamant | Swords Dance, Crabhammer, Knock Off, Aqua Jet |
+| Tangrowth | 60 | Rocky Helmet | Regenerator | Relaxed | Leech Seed, Sleep Powder, Giga Drain, Earthquake |
+| Skuntank | 61 | Life Orb | Aftermath | Naughty | Sucker Punch, Gunk Shot, Fire Blast, Play Rough |
 
 Ian picked these six and their levels on 2026-12-22, after losing to her first team blind, and the sets are written to them. They resist the Fighting, Poison and Ground attacks a team built for Mars brings. Three of them, with the screen and Tangrowth's seed and sleep, come from her Eterna team, grown up.
 
-The plan is that the answer to one Pokemon gives the next a free turn. Claydol lays rocks and a screen and may explode. Hawlucha's Close Combat spends its White Herb, which doubles its Speed (Unburden) and the power of Acrobatics. Crawdaunt sets up with Dragon Dance. Weezing burns and taunts, Tangrowth seeds and sleeps, and Skuntank finishes what is left. The self-playing kit shows the screen and the White Herb working.
+The plan is that the answer to one Pokemon gives the next a free turn. Claydol lays rocks and a screen and may explode. Hawlucha's Close Combat spends its White Herb, which doubles its Speed (Unburden) and the power of Acrobatics. Crawdaunt hits hardest and can set up with Swords Dance. Weezing burns, Tangrowth seeds and sleeps, and Skuntank finishes what is left. The self-playing kit shows the screen and the White Herb working.
 
 Her first team was a rain team: Politoed, Ampharos, Kingdra, Tangrowth, Muk, Skuntank. Kingdra made about half of its knockouts. In the present team they are spread over all six.
 
@@ -258,13 +258,16 @@ Those figures had the player at 61. Ian then ruled out an honour cap there, so t
 
 At 61 the quick player won both in only 2 of 120 tries, because it had one or two Pokemon left after Mars. Four levels make the pair much safer. If it proves too easy at 65, raising the two aces is the first dial. If it proves too hard, dropping one Pokemon from each team is, Luxray first.
 
-The figures above are for her first team. Her present one was read against it on the same terms, with the player at 65.
+The figures above are for her first team. Her present one was read against the five Ian had left after Mars (Mienshao, Galarian Weezing, Steelix, Magcargo, Clodsire) at 65. The planner knows the AI exactly and sees her whole team, so its figure is a ceiling.
 
-| Jupiter | First team | Present team |
-|---|---:|---:|
-| Won by the best six for her, quick and simplest together | 41 of 160 | 104 of 160 |
-| Won by the five Ian had left after Mars | 16 of 80 | 53 of 80 |
-| Mars and then Jupiter, quick player | 11 of 160 | 53 of 160 |
+| Jupiter | Planner won | Lost on average | Simple players won |
+|---|---:|---:|---:|
+| First team (rain) | 88 of 112 | 2.57 | 16 of 80 |
+| Present six, first sets, with Taunt twice | 82 of 84 | 0.79 | 53 of 80 |
+| Present six, sharper, Claydol still with Psychic | 52 of 56 | 1.68 | 21 of 80 |
+| Present six as built | 42 of 56 | 2.88 | 13 of 80 |
+
+Against the best six from boxes 1 and 2 the simple players won 135 of 160, where they won 41 of 160 against the rain team. Crawdaunt made 39 percent of the planner's faints, where Kingdra made 68. To soften her, give Claydol Psychic for Earth Power. Next is Crawdaunt's Mystic Water.
 
 At Spear Pillar, 24 random sixes played each version 12 times with the quick player.
 

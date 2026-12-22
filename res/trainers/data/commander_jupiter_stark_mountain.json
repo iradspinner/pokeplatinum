@@ -17,7 +17,7 @@
             "moves": [
                 "MOVE_STEALTH_ROCK",
                 "MOVE_REFLECT",
-                "MOVE_PSYCHIC",
+                "MOVE_EARTH_POWER",
                 "MOVE_EXPLOSION"
             ],
             "iv_scale": 255,
@@ -51,7 +51,7 @@
             "moves": [
                 "MOVE_STRANGE_STEAM",
                 "MOVE_WILL_O_WISP",
-                "MOVE_TAUNT",
+                "MOVE_SLUDGE_BOMB",
                 "MOVE_HEAT_WAVE"
             ],
             "iv_scale": 255,
@@ -64,9 +64,9 @@
             "species": "SPECIES_CRAWDAUNT",
             "form": 0,
             "level": 58,
-            "item": "ITEM_LUM_BERRY",
+            "item": "ITEM_MYSTIC_WATER",
             "moves": [
-                "MOVE_DRAGON_DANCE",
+                "MOVE_SWORDS_DANCE",
                 "MOVE_CRABHAMMER",
                 "MOVE_KNOCK_OFF",
                 "MOVE_AQUA_JET"
@@ -86,7 +86,7 @@
                 "MOVE_LEECH_SEED",
                 "MOVE_SLEEP_POWDER",
                 "MOVE_GIGA_DRAIN",
-                "MOVE_KNOCK_OFF"
+                "MOVE_EARTHQUAKE"
             ],
             "iv_scale": 255,
             "nature": "NATURE_RELAXED",
@@ -103,7 +103,7 @@
                 "MOVE_SUCKER_PUNCH",
                 "MOVE_GUNK_SHOT",
                 "MOVE_FIRE_BLAST",
-                "MOVE_TAUNT"
+                "MOVE_PLAY_ROUGH"
             ],
             "iv_scale": 255,
             "nature": "NATURE_NAUGHTY",
