@@ -478,6 +478,22 @@
     ScriptEntry VisibleItems_Entry471
     ScriptEntry VisibleItems_Entry472
     ScriptEntry VisibleItems_Entry473
+    ScriptEntry VisibleItems_Entry474
+    ScriptEntry VisibleItems_Entry475
+    ScriptEntry VisibleItems_Entry476
+    ScriptEntry VisibleItems_Entry477
+    ScriptEntry VisibleItems_Entry478
+    ScriptEntry VisibleItems_Entry479
+    ScriptEntry VisibleItems_Entry480
+    ScriptEntry VisibleItems_Entry481
+    ScriptEntry VisibleItems_Entry482
+    ScriptEntry VisibleItems_Entry483
+    ScriptEntry VisibleItems_Entry484
+    ScriptEntry VisibleItems_Entry485
+    ScriptEntry VisibleItems_Entry486
+    ScriptEntry VisibleItems_Entry487
+    ScriptEntry VisibleItems_Entry488
+    ScriptEntry VisibleItems_Entry489
     ScriptEntryEnd
 
 VisibleItems_Entry0:
@@ -709,7 +725,7 @@ VisibleItems_Entry56:
     SetVarFromValue VAR_0x8009, 1
     GoTo VisibleItems_Entry468
 VisibleItems_Entry57:
-    SetVarFromValue VAR_0x8008, 57
+    SetVarFromValue VAR_0x8008, ITEM_NAUGHTY_MINT
     SetVarFromValue VAR_0x8009, 1
     GoTo VisibleItems_Entry468
 VisibleItems_Entry58:
@@ -2370,6 +2386,70 @@ VisibleItems_Entry472:
     GoTo VisibleItems_Entry468
 VisibleItems_Entry473:
     SetVarFromValue VAR_0x8008, ITEM_ABILITY_CAPSULE
+    SetVarFromValue VAR_0x8009, 1
+    GoTo VisibleItems_Entry468
+VisibleItems_Entry474:
+    SetVarFromValue VAR_0x8008, ITEM_QUIET_MINT
+    SetVarFromValue VAR_0x8009, 1
+    GoTo VisibleItems_Entry468
+VisibleItems_Entry475:
+    SetVarFromValue VAR_0x8008, ITEM_BOLD_MINT
+    SetVarFromValue VAR_0x8009, 1
+    GoTo VisibleItems_Entry468
+VisibleItems_Entry476:
+    SetVarFromValue VAR_0x8008, ITEM_MODEST_MINT
+    SetVarFromValue VAR_0x8009, 1
+    GoTo VisibleItems_Entry468
+VisibleItems_Entry477:
+    SetVarFromValue VAR_0x8008, ITEM_RELAXED_MINT
+    SetVarFromValue VAR_0x8009, 1
+    GoTo VisibleItems_Entry468
+VisibleItems_Entry478:
+    SetVarFromValue VAR_0x8008, ITEM_BOTTLE_CAP
+    SetVarFromValue VAR_0x8009, 1
+    GoTo VisibleItems_Entry468
+VisibleItems_Entry479:
+    SetVarFromValue VAR_0x8008, ITEM_IMPISH_MINT
+    SetVarFromValue VAR_0x8009, 1
+    GoTo VisibleItems_Entry468
+VisibleItems_Entry480:
+    SetVarFromValue VAR_0x8008, ITEM_CALM_MINT
+    SetVarFromValue VAR_0x8009, 1
+    GoTo VisibleItems_Entry468
+VisibleItems_Entry481:
+    SetVarFromValue VAR_0x8008, ITEM_JOLLY_MINT
+    SetVarFromValue VAR_0x8009, 1
+    GoTo VisibleItems_Entry468
+VisibleItems_Entry482:
+    SetVarFromValue VAR_0x8008, ITEM_ADAMANT_MINT
+    SetVarFromValue VAR_0x8009, 1
+    GoTo VisibleItems_Entry468
+VisibleItems_Entry483:
+    SetVarFromValue VAR_0x8008, ITEM_CAREFUL_MINT
+    SetVarFromValue VAR_0x8009, 1
+    GoTo VisibleItems_Entry468
+VisibleItems_Entry484:
+    SetVarFromValue VAR_0x8008, ITEM_TIMID_MINT
+    SetVarFromValue VAR_0x8009, 1
+    GoTo VisibleItems_Entry468
+VisibleItems_Entry485:
+    SetVarFromValue VAR_0x8008, ITEM_BRAVE_MINT
+    SetVarFromValue VAR_0x8009, 1
+    GoTo VisibleItems_Entry468
+VisibleItems_Entry486:
+    SetVarFromValue VAR_0x8008, ITEM_HASTY_MINT
+    SetVarFromValue VAR_0x8009, 1
+    GoTo VisibleItems_Entry468
+VisibleItems_Entry487:
+    SetVarFromValue VAR_0x8008, ITEM_ROSELI_BERRY
+    SetVarFromValue VAR_0x8009, 1
+    GoTo VisibleItems_Entry468
+VisibleItems_Entry488:
+    SetVarFromValue VAR_0x8008, ITEM_NAIVE_MINT
+    SetVarFromValue VAR_0x8009, 1
+    GoTo VisibleItems_Entry468
+VisibleItems_Entry489:
+    SetVarFromValue VAR_0x8008, ITEM_RASH_MINT
     SetVarFromValue VAR_0x8009, 1
     GoTo VisibleItems_Entry468
 VisibleItems_Entry468:

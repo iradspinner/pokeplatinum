@@ -9,14 +9,6 @@
             "player_facing_dir": "BG_EVENT_DIR_ALL"
         },
         {
-            "script": 8122,
-            "type": 2,
-            "x": 50,
-            "z": 15,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
             "script": 8121,
             "type": 2,
             "x": 30,

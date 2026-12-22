@@ -185,8 +185,7 @@ def check_ticks(results, data, root):
     targets = alpha.tick_targets(root)
     start = savefile._vars_layout()["values"]["TRAINER_DEFEATED_FLAGS_START"]
     ids = alpha._trainer_ids(root)
-    flags = bsplits.flag_values()
-    ball = flags["FLAG_OBTAINED_ROUTE_202_POTION"]
+    ball = next(p["flag"] for _s, _z, p in _all(data, "pickups") if p["how"] == "ball")
     hidden = next(p["flag"] for _s, _z, p in _all(data, "pickups") if p["how"] == "hidden")
     set_ = [start + ids["TRAINER_RIVAL_ROUTE_201_TURTWIG"], start + ids["TRAINER_YOUNGSTER_TRISTAN"],
             ball, hidden]

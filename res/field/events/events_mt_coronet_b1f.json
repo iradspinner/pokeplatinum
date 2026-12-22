@@ -9,14 +9,6 @@
             "player_facing_dir": "BG_EVENT_DIR_ALL"
         },
         {
-            "script": 8069,
-            "type": 2,
-            "x": 6,
-            "z": 3,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
             "script": 8068,
             "type": 2,
             "x": 7,
@@ -305,12 +297,12 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_REVIVE",
+            "id": "LOCALID_ITEM_COLBUR_BERRY",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_MT_CORONET_B1F_REVIVE",
-            "script": 7028,
+            "script": 7198,
             "initial_dir": 0,
             "data": [  ],
             "movement_range_x": 0,
@@ -377,21 +369,6 @@
             "movement_range_z": 0,
             "x": 29,
             "z": 32,
-            "y": 0
-        },
-        {
-            "id": "LOCALID_ITEM_ULTRA_BALl",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_MT_CORONET_B1F_ULTRA_BALL",
-            "script": 7002,
-            "initial_dir": 0,
-            "data": [  ],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 2,
-            "z": 60,
             "y": 0
         }
     ],

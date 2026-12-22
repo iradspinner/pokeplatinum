@@ -95,12 +95,12 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_POTION",
+            "id": "LOCALID_ITEM_RASH_MINT",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_VALLEY_WINDWORKS_OUTSIDE_POTION",
-            "script": 7017,
+            "script": 7489,
             "initial_dir": 0,
             "data": [  ],
             "movement_range_x": 0,

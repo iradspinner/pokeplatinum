@@ -1,59 +1,19 @@
 {
-    "bg_events": [
-        {
-            "script": 8114,
-            "type": 2,
-            "x": 36,
-            "z": 41,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8115,
-            "type": 2,
-            "x": 20,
-            "z": 32,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8113,
-            "type": 2,
-            "x": 10,
-            "z": 26,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        }
-    ],
+    "bg_events": [],
     "object_events": [
         {
-            "id": "LOCALID_ITEM_RARE_CANDY",
+            "id": "LOCALID_ITEM_WHITE_HERB",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_VICTORY_ROAD_1F_RARE_CANDY",
-            "script": 7050,
+            "script": 7214,
             "initial_dir": 0,
             "data": [],
             "movement_range_x": 0,
             "movement_range_z": 0,
             "x": 42,
             "z": 48,
-            "y": 0
-        },
-        {
-            "id": "LOCALID_ITEM_MAX_REPEL",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_VICTORY_ROAD_1F_MAX_REPEL",
-            "script": 7077,
-            "initial_dir": 0,
-            "data": [],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 28,
-            "z": 46,
             "y": 0
         },
         {
@@ -84,21 +44,6 @@
             "movement_range_z": 0,
             "x": 13,
             "z": 38,
-            "y": 0
-        },
-        {
-            "id": "LOCALID_ITEM_ZINC",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_VICTORY_ROAD_1F_ZINC",
-            "script": 7052,
-            "initial_dir": 0,
-            "data": [],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 44,
-            "z": 36,
             "y": 0
         },
         {
