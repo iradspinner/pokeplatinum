@@ -248,6 +248,8 @@ Notes for the redraft. Phobos and Deimos keep Granbull, Mawile, Arcanine, Galvan
 
 ## Cyrus 2 and Saturn 2
 
+Cyrus 2's team below was replaced on 2026-12-22 by the hard build (`cyrus2-build.md`). His rows here are the old team's.
+
 Ian's levels (answer 6), each team in Mars 1's shape under its ace, with the repeats fixed, and Uxie's Yawn by Ian's answer:
 
 | Fight | Levels | Fixes |
