@@ -57,7 +57,7 @@ Before alpha 1, Ian decides which bosses besides Roark get the full redesign; th
 Ian approved the plan whole on 2026-12-21, to finish before game work resumes: <https://claude.ai/artifact/3pTYPcVy7b2UdQ4e4Y99jX>. Stages: threads work on their own (default branch, git hooks, the PC served), shorter rules, docs and branches cleared, the project refreshed.
 
 Two items the tracker lacked:
-- [ ] **The sprite pass, after alpha 1** (Ian, asked for in September and placed on 2026-12-21): shiny palettes, a cleanup of the imported species, and per species the better of Hardlove's and Platinum's sprites, any new art from community resources, starting with a pilot batch.
+- [ ] **The sprite pass, after alpha 1** (Ian, asked for in September and placed on 2026-12-21): shiny palettes, a cleanup of the imported species, and per species the better of Hardlove's and Platinum's sprites, any new art from community resources, starting with a pilot batch. The scope, with the extraction and picker already built, is `sprite-pass-scope.md`.
 - [ ] **The OxiDex's type coverage tables** are on `overseer-trainer-coverage`, merged into `ian-saves` and never landed on `oxide`: land the branch or drop it, with Ian's word.
 
 ## Open work by area (carried in on 2026-10-13)
