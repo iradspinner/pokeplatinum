@@ -6,7 +6,7 @@ The plan's check has two halves. The story fights come out required: they
 are started by scripts, which this model does not read, so they are
 required by definition and not tested here. And a handful of route
 trainers Ian knows to be avoidable come out avoidable: that list is his
-to give (docs/oxide/balance-plan.md, open questions). Until then this
+to give (docs/oxide/archive/balance-plan-2026-12-21.md, open questions). Until then this
 file checks the mechanics against cases traced by hand.
 """
 import sys

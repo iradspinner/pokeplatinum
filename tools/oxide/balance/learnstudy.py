@@ -1,5 +1,5 @@
 """The learnset study, part 1: when Platinum Kaizo gives each move, against
-the move's real strength as Kaizo has it (docs/oxide/balance-plan.md, "The
+the move's real strength as Kaizo has it (docs/oxide/archive/balance-plan-2026-12-21.md, "The
 learnset study").
 
     PYTHONPATH=. python3 -m tools.oxide.balance.learnstudy               # the report
