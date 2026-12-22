@@ -474,6 +474,60 @@ def check_branch(results):
                     same, f"{len(keys)} Pokemon"))
 
 
+def refused(worker, req):
+    try:
+        worker.handle(req)
+    except lt.Refused:
+        return True
+    return False
+
+
+def check_blind(results):
+    """A blind trial (docs/oxide/line-tester.md) sends the page no scorer's
+    six and no AI odds, plays only from its newest position with nothing
+    pinned, and says so in its file, so that it can be graded later."""
+    w = lt.Worker()
+    box = w.handle({"op": "box", "slug": "gardenia", "seed": 1, "blind": True})
+    line = lt.Line(dict(setup(), blind=True))
+    line.save()
+    w.lines[line.name] = line
+    rng = random.Random(7)
+    leaks, stops, nid, view = [], 0, 0, line.view(0)
+    while True:
+        for ch in view["checks"]:
+            if ch["kind"] in ("ai", "replacement") and (ch.get("probs") or len(ch["options"]) != 1):
+                leaks.append(f"node {nid}: {ch['kind']}")
+        if ("ai" in view or "scores" in view or view["chance"] is not None or view["tree"]["summary"] is not None
+                or any(r["chance"] is not None or r["path"] is not None for r in view["tree"]["nodes"])):
+            leaks.append(f"node {nid}: odds")
+        if view["finished"]:
+            break
+        action = rng.choice(menu_actions(line, nid))
+        out = w.handle({"op": "play", "line": line.name, "node": nid, "action": action})
+        while "needs" in out:
+            stops += 1
+            req = {"op": "play", "line": line.name, "node": nid, "action": action}
+            if not refused(w, req):
+                leaks.append(f"node {nid}: played again without choosing who comes in")
+            pick = rng.choice(out["needs"]["options"])["index"]
+            out = w.handle(dict(req, pins={out["needs"]["key"]: pick}))
+        nid, view = out["node"], out["view"]
+    results.append(("a blind trial shows no scorer's six and no AI odds, to the end of its fight",
+                    box["reading"] is None and not leaks and nid > 2, "; ".join(leaks[:3]) or f"{nid} turns, {stops} replacements"))
+    line = lt.Line(dict(setup(), blind=True), name="blind-rules")
+    w.lines[line.name] = line
+    act = menu_actions(line, 0)[0]
+    base = {"line": line.name, "node": 0, "action": act}
+    held = [refused(w, dict(base, op=op)) for op in ("checks", "overview", "follow", "set", "transcript")]
+    held.append(refused(w, dict(base, op="play", pins={"ai|choice#0": 0})))
+    w.handle(dict(base, op="play"))
+    held.append(refused(w, dict(base, op="play")))
+    again = w.handle({"op": "open", "line": line.name})
+    results.append(("a blind trial refuses odds, pins, hand-set positions and going back, and reopens at its newest turn",
+                    all(held) and again["view"]["blind"] and again["view"]["node"] == 1 and not again["diffs"],
+                    f"{sum(held)} of {len(held)} refused"))
+
+
 def main():
     folder = tempfile.mkdtemp(prefix="oxide-lines-test-")
     lt.LINES = folder
@@ -492,6 +546,7 @@ def main():
         check_reload(results, line)
         check_calc_route(results, line)
         check_branch(results)
+        check_blind(results)
     finally:
         shutil.rmtree(folder, ignore_errors=True)
     width = max(len(label) for label, _ok, _note in results)

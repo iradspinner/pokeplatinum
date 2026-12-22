@@ -1559,6 +1559,13 @@ def finished(b):
     return None
 
 
+def blind_checks(checks):
+    """A turn's checks as a blind trial shows them: what the trainer chose,
+    without the odds or the choices it passed over."""
+    return [dict(ch, probs=None, options=[ch["options"][ch["outcome"]]], outcome=0)
+            if ch["kind"] in ("ai", "replacement") and ch.get("options") else ch for ch in checks]
+
+
 class Node:
     def __init__(self, nid, parent, kind, b, **kw):
         self.id, self.parent, self.kind, self.b = nid, parent, kind, b
@@ -1587,6 +1594,11 @@ class Line:
         self.nodes = {0: Node(0, None, "root", b)}
         self.next_id = 1
         self.overviews = {}
+        # A blind trial (Ian, 2026-12-22) is played as the game is: no AI
+        # odds, no pins, no going back. `pending` is the turn that stopped
+        # for a replacement, the only one a blind line may take pins for.
+        self.blind = bool(setup.get("blind"))
+        self.pending = None
         self.fight_level = setup.get("level")
         self.warnings = {"gaps": gap_warnings(b), "rules": rule_warnings(setup, b, split, self.fight_level)}
 
@@ -1633,6 +1645,27 @@ class Line:
                          followed=followed)
         self.save()
         return {"node": child.id}
+
+    def play_blind(self, nid, action, pins, seed=None):
+        """Play a blind trial's turn: from the newest position only, at real
+        odds, with no pin but the replacement a stopped turn asked for."""
+        n = self.node(nid)
+        if n.id != max(self.nodes):
+            raise Refused("a blind trial goes on from its newest position only")
+        if self.pending:
+            p, key = self.pending, self.pending["needs"]["key"]
+            if list(action) != p["action"] or key not in (pins or {}):
+                raise Refused("choose who comes in first")
+            pins, seed = dict(p["pins"], **{key: pins[key]}), p["seed"]
+        elif pins:
+            raise Refused("a blind trial pins nothing")
+        else:
+            seed = None
+        out = self.play(nid, action, pins, seed=seed)
+        self.pending = dict(out, action=list(action)) if "needs" in out else None
+        if "checks" in out:
+            out["checks"] = blind_checks(out["checks"])
+        return out
 
     # -- the overview, and following one of its outcomes
 
@@ -1758,15 +1791,23 @@ class Line:
                "action": n.action,
                "pins": n.pins, "edits": n.edits, "followed": n.followed}
         if not finished(b):
-            mixed, parts = ai_odds(b)
-            out["ai"] = {"odds": sorted(mixed.items(), key=lambda x: -x[1]),
-                         "by_quick": [{"quick": q, "p": pq, "odds": rows} for q, pq, rows in parts]}
-            out["scores"] = ai_scores(b)
+            if not self.blind:
+                mixed, parts = ai_odds(b)
+                out["ai"] = {"odds": sorted(mixed.items(), key=lambda x: -x[1]),
+                             "by_quick": [{"quick": q, "p": pq, "odds": rows} for q, pq, rows in parts]}
+                out["scores"] = ai_scores(b)
             out["order"] = order_view(b)
             out["damage"] = {"mine": damage_rows(b, b.p.cur(), b.b.cur()),
                              "theirs": damage_rows(b, b.b.cur(), b.p.cur())}
             out["menu"] = menu(b)
         out["tree"] = self.tree_view()
+        out["blind"] = self.blind
+        if self.blind:
+            # An outcome's chance counts the AI's odds, so it goes with them.
+            out.update(checks=blind_checks(n.checks), chance=None, path_chance=None)
+            out["tree"]["summary"] = None
+            for row in out["tree"]["nodes"]:
+                row.update(chance=None, path=None)
         return out
 
     def path(self, nid):
@@ -2275,8 +2316,8 @@ def setup_from_reading(req):
     return {"source": "reading", "fight": box["fight"], "variant": box["variant"], "branch": req.get("branch") or None,
             "records": recs, "moves": moves, "held": held, "lead": int(req.get("lead") or 0),
             "level": box["level"], "pools": pools, "abilities": abilities,
-            "reading": {"slug": box["slug"], "seed": box["seed"]},
-            "label": f"{box['name']}, box {box['seed']}"}
+            "reading": {"slug": box["slug"], "seed": box["seed"]}, "blind": bool(req.get("blind")),
+            "label": f"{box['name']}, box {box['seed']}" + (", blind" if req.get("blind") else "")}
 
 
 def setup_from_calc(req):
@@ -2327,7 +2368,10 @@ class Worker:
             return {"fights": reading_fights()}
         if op == "box":
             box = reading_box(req["slug"], req["seed"])
-            return {k: v for k, v in box.items() if k != "records"}
+            out = {k: v for k, v in box.items() if k != "records"}
+            if req.get("blind"):
+                out.update(reading=None, blind=True)      # the scorer's six stays hidden
+            return out
         if op == "new":
             setup = setup_from_reading(req) if req.get("source") == "reading" else setup_from_calc(req)
             line = Line(setup)
@@ -2347,15 +2391,23 @@ class Worker:
         if op == "open":
             line, diffs = load(req["line"])
             self.lines[line.name] = line
-            return {"line": line.name, "diffs": diffs, "view": line.view(int(req.get("node") or 0))}
+            nid = int(req.get("node") or 0) or (max(line.nodes) if line.blind else 0)     # where a trial goes on
+            return {"line": line.name, "diffs": diffs, "view": line.view(nid)}
         line = self.line(req)
         if op == "view":
             return {"view": line.view(req.get("node") or 0)}
+        if line.blind and op in ("checks", "overview", "follow", "set"):
+            raise Refused("a blind trial shows no odds and sets nothing by hand")
+        if line.blind and op == "transcript" and not any(finished(n.b) for n in line.nodes.values()):
+            raise Refused("the transcript names the odds, so it opens when the blind trial is over")
         if op == "checks":
             return line.preview(req["node"], req["action"], req.get("pins") or {})
         if op == "play":
-            out = line.play(req["node"], req["action"], req.get("pins") or {}, req.get("seed"),
-                            followed=req.get("followed"))
+            if line.blind:
+                out = line.play_blind(req["node"], req["action"], req.get("pins") or {})
+            else:
+                out = line.play(req["node"], req["action"], req.get("pins") or {}, req.get("seed"),
+                                followed=req.get("followed"))
             if "node" in out:
                 out["view"] = line.view(out["node"])
             return out
