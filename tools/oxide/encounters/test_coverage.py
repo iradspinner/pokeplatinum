@@ -54,7 +54,7 @@ def check_rules(results):
          (m("ICE", ["WATER"], move="MOVE_FREEZE_DRY"), m("FIGHTING", ["GRASS"], move="MOVE_FLYING_PRESS")), (2, 2)),
         ("a fixed-damage move is x1 or x0", (m("FIGHTING", ["ROCK", "STEEL"], fixed=True),
                                              m("FIGHTING", ["GHOST"], fixed=True)), (1, 0)),
-        ("Steel still resists Ghost in Oxide's chart", m("GHOST", ["STEEL"]), 0.5),
+        ("Ghost is neutral on Steel in Oxide's chart", m("GHOST", ["STEEL"]), 1),
         ("Hidden Power is Dark at odd IVs, Fighting at even",
          (coverage.hidden_power_type([31] * 6), coverage.hidden_power_type([30] * 6)), ("DARK", "FIGHTING")),
     ]
@@ -128,18 +128,18 @@ def check_offence(results):
 
 def check_walls(results):
     """Three members against the same scope. Shedinja walls Kangaskhan
-    (Wonder Guard) and Snorlax (Body Slam x0), and Steelix walls Gengar
-    (Shadow Ball x1/2 on Steel, Sludge Bomb x0) and Snorlax (Body Slam
-    x1/2): the two rows of two, in dex order. Geodude walls Snorlax alone."""
+    (Wonder Guard) and Snorlax (Body Slam x0): the one row of two. Steelix
+    walls Snorlax alone (Body Slam x1/2), because Gengar's Shadow Ball is
+    neutral on Steel since 2026-11-03. Geodude walls Snorlax alone."""
     root = model.repo_root()
     team = [member("SPECIES_KANGASKHAN", "SCRAPPY", ["MOVE_BODY_SLAM", "MOVE_CLOSE_COMBAT"]),
             member("SPECIES_GENGAR", "LEVITATE", ["MOVE_SHADOW_BALL", "MOVE_SLUDGE_BOMB"]),
             member("SPECIES_SNORLAX", "THICK_FAT", ["MOVE_BODY_SLAM", "MOVE_REST"])]
     out = coverage.offence(root, team, SCOPE)
     walls = {w["sp"]: [m["i"] for m in w["members"]] for w in out["walls"]}
-    top = [w["sp"] for w in out["walls"][:2]]
-    results.append(("the walls row for Steelix: Gengar and Snorlax, among the worst two",
-                    top == ["SPECIES_SHEDINJA", "SPECIES_STEELIX"] and walls["SPECIES_STEELIX"] == [1, 2]
+    pairs = [w["sp"] for w in out["walls"] if len(w["members"]) > 1]
+    results.append(("Steelix walls Snorlax but not Gengar, and Shedinja alone walls two",
+                    pairs == ["SPECIES_SHEDINJA"] and walls.get("SPECIES_STEELIX") == [2]
                     and walls["SPECIES_SHEDINJA"] == [0, 2], str(walls)))
     results.append(("Geodude walls Snorlax alone; Gastly walls Snorlax but not Scrappy's Kangaskhan",
                     walls.get("SPECIES_GEODUDE") == [2] and "SPECIES_GASTLY" in walls
