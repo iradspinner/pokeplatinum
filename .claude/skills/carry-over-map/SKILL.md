@@ -113,7 +113,7 @@ any member of either ROM; `--roundtrip` proves the emitter, and
 
 The tracker's backlog line for re-humanised maps: which maps, and any new
 gotcha. A format fact (an operand width, a layout the disassembler did not
-know) goes in the design doc's findings log. The two raw regions the
+know) goes in `docs/oxide/findings-log.md`. The two raw regions the
 disassembler still emits as `.byte` in the vanilla ROM (`scripts_spear_pillar`
 0x04b5, `scripts_common` 0x1268; the base ROM's versions of both decode
 fully) are the place to start if a map's script will not decode.

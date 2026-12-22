@@ -6,7 +6,7 @@ The plan's check has two halves. The story fights come out required: they
 are started by scripts, which this model does not read, so they are
 required by definition and not tested here. And a handful of route
 trainers Ian knows to be avoidable come out avoidable: that list is his
-to give (docs/oxide/balance-plan.md, open questions). Until then this
+to give (docs/oxide/archive/balance-plan-2026-12-21.md, open questions). Until then this
 file checks the mechanics against cases traced by hand.
 """
 import sys
@@ -25,10 +25,10 @@ from . import required as R
 # (docs/oxide/mandatory-fights.md); 52 once Black Belt Derek and Twins Teri
 # and Tia joined them the same day, after Ian ruled that spinners are optional.
 # 64 once Roark's split gained five and Gardenia's seven the same day
-# (docs/oxide/mandatory-fights-early.md): twelve moved trainers, Hiker
+# (docs/oxide/archive/splits/mandatory-fights-early.md): twelve moved trainers, Hiker
 # Daniel too, since a required verdict on a map's second crossing in a split
 # now wins over an avoidable one on its first.
-# 67 in Wake's split's pass (2026-10-31, docs/oxide/wake-split.md): Valor
+# 67 in Wake's split's pass (2026-10-31, docs/oxide/archive/splits/wake-split.md): Valor
 # Lakefront is now a crossing, and Gentleman Jeremy and Socialite Reina,
 # moved there from Route 212 North (off the path), read required, as does
 # Fisherman Travis, moved from Route 212 South to Route 213's west neck.
@@ -44,7 +44,7 @@ from . import required as R
 # 70 once Ian ruled the same day that the pair count as mandatory on his
 # honour rule, though Surf can pass them (required.HONOUR_REQUIRED): Candice's
 # split gains the two, Officers Somnu and Moira, one double and so one fight.
-# 77 in Byron's split's pass (2026-10-31, docs/oxide/byron-split.md):
+# 77 in Byron's split's pass (2026-10-31, docs/oxide/archive/splits/byron-split.md):
 # nine trainers moved or now look one way, which turns nine avoidable
 # verdicts required (Ninja Boy Fabian on Route 210 South; Bird Keeper
 # Brianna and Black Belt Adam on Route 210 North; Guitarist Tony and Sailor
@@ -65,7 +65,7 @@ from . import required as R
 # three left out before.
 # 85 with both on oxide (2026-10-31): Byron's pass's +15 required and -5
 # avoidable on top of Lake Verity's honour pair, +2 and -2.
-# 90 in Candice's split's pass (2026-11-01, docs/oxide/candice-split.md):
+# 90 in Candice's split's pass (2026-11-01, docs/oxide/archive/splits/candice-split.md):
 # Lake Valor's Grunt 1, Skier Edward on Route 216, and Skier Shawn and Ninja
 # Boy Ethan on Route 217 move to necks and turn from avoidable to required;
 # Lake Verity's talking grunt becomes a trainer (free slot 131) at the
@@ -119,9 +119,9 @@ def check_ian_examples(results):
     Route 206's nine and Route 218's four trainers can all be walked around,
     and Route 202's three cannot. This is B1e's check against play. Route
     203's Sebastian and Madeline moved onto the story path on 2026-10-29
-    (docs/oxide/mandatory-fights-early.md), so the check holds for its other
+    (docs/oxide/archive/splits/mandatory-fights-early.md), so the check holds for its other
     three. Route 218's Tony and Skyler moved to its west neck in Byron's
-    split's pass (2026-10-31, docs/oxide/byron-split.md), so it holds for
+    split's pass (2026-10-31, docs/oxide/archive/splits/byron-split.md), so it holds for
     its other two."""
     moved = {"TRAINER_YOUNGSTER_SEBASTIAN", "TRAINER_LASS_MADELINE",
              "TRAINER_GUITARIST_TONY", "TRAINER_SAILOR_SKYLER"}

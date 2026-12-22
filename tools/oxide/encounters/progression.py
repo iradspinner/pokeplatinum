@@ -316,7 +316,7 @@ _SPLIT_STEMS = {
     ],
     # Lake Acuity's table is first met in HQ's split: Rock Climb opens the
     # lake, and it works on the Icicle Badge, Candice's own (Ian, 2026-11-01;
-    # docs/oxide/candice-split-map.md, question 8).
+    # docs/oxide/archive/splits/candice-split-map.md, question 8).
     "Candice": ["route_216", "route_217", "acuity_lakefront", "snowpoint_city"],
     # Mt. Coronet 2F's Rock Climb rooms open with the Icicle Badge too, so
     # its table is first met in HQ's split (Ian, 2026-11-02;
@@ -333,7 +333,7 @@ _SPLIT_STEMS = {
     ],
     # The full Lake Valor's table is first met in Volkner's split: the lake
     # drains in Byron's, after the library, and refills only after the
-    # Distortion World (Ian, 2026-10-31; docs/oxide/byron-split-map.md).
+    # Distortion World (Ian, 2026-10-31; docs/oxide/archive/splits/byron-split-map.md).
     "Volkner": ["route_222", "sunyshore_city", "lake_valor"],
     "Barry": [
         "route_223", "victory_road_1f", "victory_road_2f", "victory_road_b1f",

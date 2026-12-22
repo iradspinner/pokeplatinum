@@ -1195,7 +1195,7 @@ also matches the file name, so "mt coronet" still finds Mt. Coronet.
 ### The QA pass before the merge: 2026-09-22
 
 The Overseer's `/qa-pass` over this branch
-(`docs/oxide/qa-review-2026-09-22-encounter-m8.md` on `oxide`) found two dex
+(`docs/oxide/archive/qa-review-2026-09-22-encounter-m8.md` on `oxide`) found two dex
 defects, one gap in D5's plan and two nits, all in this track's files and none
 blocking. All five are dealt with:
 

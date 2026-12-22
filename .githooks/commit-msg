@@ -1,0 +1,7 @@
+#!/bin/sh
+# Platinum Oxide commit-msg hook: Ian's writing rules on the commit message.
+# A merge or a revert quotes older subjects, so those are left alone.
+gitdir=$(git rev-parse --git-dir)
+[ -e "$gitdir/MERGE_HEAD" ] && exit 0
+[ -e "$gitdir/REVERT_HEAD" ] && exit 0
+exec python3 "$(dirname "$0")/commit_checks.py" message "$1"

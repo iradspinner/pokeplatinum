@@ -190,7 +190,7 @@ are the house style.
    where, the trap for whoever adds the next one, what is deliberately left
    short, and the emulator test Ian should run, which goes in
    `docs/oxide/ingame-checklist.md`. A durable fact (a format detail, a wrong assumption corrected)
-   goes in the design doc's findings log as well. Once a step is finished its
+   goes in `docs/oxide/findings-log.md` as well. Once a step is finished its
    write-up moves to `docs/oxide/tracker-archive.md`, which agents read only
    when pointed there, so a trap still in force must also live in this skill or
    the findings log, and a left-short list stays in the tracker as open work.

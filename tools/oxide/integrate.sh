@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Collect every parallel track into `oxide`, verify the result, mirror the docs.
+# Collect every parallel track into `oxide`, and verify the result.
 #
 # Platinum Oxide project. Run this when all other agents are stopped and the
 # question is "is everything on one branch, and does it all still check out".
 # The mechanical part lives here so it needs one command and one approval; the
-# judgment part (reading the status docs against what actually landed) is the
-# /integrate slash command in .claude/commands/integrate.md, which calls this.
+# judgment part (reading the status docs against what actually landed) belongs
+# to whoever ran it. Day to day only the gate is used, through --verify-only
+# and merge-branch.sh, which lands one branch at a time.
 #
 # What it does, in order, stopping at the first thing it cannot do safely:
 #   1. Preconditions: on `oxide`, main checkout clean, every worktree clean.
@@ -21,7 +22,6 @@
 #   4. Verification: the restart check-list from the tracker plus the encounter
 #      tool's tests. Each check reports pass or fail; the script keeps going so
 #      the summary is complete, and exits non-zero if any failed.
-#   5. tools/oxide/sync-docs.sh.
 #
 # With --since REF, step 4 runs only the checks the changes since REF can
 # reach (Ian, 2026-10-13: most of the gate's time went to tool suites that
@@ -29,7 +29,7 @@
 # the code: a check runs when the landing changes its module, a tool module
 # its imports reach, or a file one of those modules names. A change to the
 # game's data or engine, to the build or to the gate itself runs everything.
-# The build, the docs mirror, the tracker's size, the scheduled items and the
+# The build, the tracker's size, the scheduled items and the
 # doc viewer's test run on every landing. merge-branch.sh passes --since
 # origin/oxide; without --since, or with --full, every check runs, which is
 # the gate for step 15's reading, the alpha ROM and a cloud session.
@@ -39,7 +39,7 @@
 #   tools/oxide/integrate.sh --dry-run    # preconditions and what would merge, nothing changes
 #   tools/oxide/integrate.sh --no-build   # skip `make rom` and the checks that need the built ROM
 #   tools/oxide/integrate.sh --no-push    # do not push oxide at the end
-#   tools/oxide/integrate.sh --verify-only  # steps 4 and 5 on the tree as it is:
+#   tools/oxide/integrate.sh --verify-only  # step 4 on the tree as it is:
 #                                           # no fetch, no merge, no push (the QA pass)
 #   tools/oxide/integrate.sh --since REF  # step 4 runs only what the changes since REF reach
 #   tools/oxide/integrate.sh --full       # every check, whatever --since says
@@ -264,13 +264,16 @@ resolve_tracker() {
     mv "$1.resolved" "$1"
 }
 
-# The design doc conflicts in two routine ways. Both tracks append to the
-# findings log (section 8), and the right answer is to keep both entries in
-# order. Both tracks also bump the version line at the top, and there keeping
-# both would leave two version lines, so the higher version wins. Any other
-# block fails with the block printed. $1 is the conflicted file, $2 the branch.
+# The findings log and the design doc each conflict in one routine way. Two
+# branches append to the findings log, and the right answer is to keep both
+# entries in order. Two branches bump the version line at the top of the design
+# doc, and there keeping both would leave two version lines, so the higher
+# version wins. Any other block fails with the block printed. $1 is the
+# conflicted file, $2 the branch.
 resolve_design_doc() {
-    awk -v branch="$2" '
+    local inlog=0
+    case "$1" in *findings-log.md) inlog=1 ;; esac
+    awk -v branch="$2" -v inlog="$inlog" -v name="$(basename "$1")" '
         # The version on a "Design document, vMAJOR.MINOR (date)" line as one
         # comparable number, so v0.33 beats v0.4; -1 if the side is anything else.
         function version(side,   n, i, line, v, num, part) {
@@ -286,7 +289,6 @@ resolve_design_doc() {
             }
             return v
         }
-        /^## 8\. / { inlog = 1 }
         !inblock && /^<<<<<<< / { inblock = 1; side = "ours"; ours = theirs = ""; block = $0 "\n"; next }
         inblock {
             block = block $0 "\n"
@@ -297,7 +299,7 @@ resolve_design_doc() {
                 vo = version(ours); vt = version(theirs)
                 if (vo >= 0 && vt >= 0) { printf "%s", (vo >= vt ? ours : theirs); next }
                 if (inlog) { printf "%s%s", ours, theirs; next }
-                printf "design-doc.md: a conflict block this script will not resolve, merging %s:\n%s", branch, block > "/dev/stderr"
+                printf "%s: a conflict block this script will not resolve, merging %s:\n%s", name, branch, block > "/dev/stderr"
                 failed = 1
                 next
             }
@@ -330,9 +332,9 @@ for b in "${TRACK_BRANCHES[@]:-}"; do
         git merge --abort 2>/dev/null
         die "merging $b failed without a content conflict:"$'\n'"$merge_out"
     fi
-    # Two files conflict routinely. The tracker is resolved one conflict block
-    # at a time by resolve_tracker, above. Track agents only append to the
-    # design doc's findings log, so a conflict there is both tracks appending
+    # Three files conflict routinely. The tracker is resolved one conflict block
+    # at a time by resolve_tracker, above. Branches only append to the findings
+    # log, so a conflict there is both of them appending
     # entries and the answer is to keep both, in order. Deletions from the log
     # happen only in a docs pass with every track paused, precisely so this
     # never resurrects a deleted entry.
@@ -342,9 +344,9 @@ for b in "${TRACK_BRANCHES[@]:-}"; do
             docs/oxide/tracker.md)
                 resolve_tracker "$f" "$b" || { git merge --abort; die "tracker.md conflict in $b needs a hand merge; the block is printed above"; }
                 git add "$f" && resolved+=("$f: took $b's side of the encounter paragraph") ;;
-            docs/oxide/design-doc.md)
-                resolve_design_doc "$f" "$b" || { git merge --abort; die "design-doc.md conflict in $b needs a hand merge; the block is printed above"; }
-                git add "$f" && resolved+=("$f: kept both sides of the findings log, and the higher version") ;;
+            docs/oxide/design-doc.md|docs/oxide/findings-log.md)
+                resolve_design_doc "$f" "$b" || { git merge --abort; die "$f conflict in $b needs a hand merge; the block is printed above"; }
+                git add "$f" && resolved+=("$f: kept both sides of the log, or the higher version") ;;
             *)
                 git merge --abort
                 die "merging $b conflicts in a file this script does not resolve, aborted:"$'\n'"$conflicts" ;;
@@ -443,6 +445,10 @@ export PYTHONPATH=.
 # given, so fetch main's tip if it is missing (six checks failed without it on
 # the first cloud run, 2026-09-25).
 git rev-parse --verify -q main >/dev/null || git fetch -q --depth=1 origin main:main || warn "could not fetch main; the encounter checks that read vanilla will fail"
+# The commit guards git runs (.githooks) and the two rule files they share
+# with Claude Code's own hooks. Under two seconds.
+CHECK_EXPECT="passed" check "commit guards refuse what they should" "$PY" tools/oxide/test_commit_guards.py
+CHECK_EXPECT="passed" check "Claude Code guard hook" "$PY" .claude/hooks/test_oxide_guard.py
 # The engine's level caps (element 8) against the balance track's fights.json,
 # so a cap moved in one and not the other fails here.
 CHECK_EXPECT="passed" check "level caps: engine table, fights.json and closing scripts agree" "$PY" tools/oxide/test_level_caps.py
@@ -548,11 +554,7 @@ fi
 # reason, one past due, or a dated deferral anywhere else fails here.
 check "deferred instructions (deferred_check.py)" "$PY" tools/oxide/deferred_check.py
 
-# ---------------------------------------------------------------- 5. docs mirror
-say "docs"
-check "sync-docs" bash tools/oxide/sync-docs.sh
-
-# ---------------------------------------------------------------- 6. push, summary
+# ---------------------------------------------------------------- 5. push, summary
 if [ $PUSH -eq 1 ] && [ ${#FAIL[@]} -eq 0 ]; then
     say "push"
     if git push -q origin oxide; then ok "push origin oxide"; else bad "push origin oxide"; fi

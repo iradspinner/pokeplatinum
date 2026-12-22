@@ -1,6 +1,6 @@
 ---
 description: Review, cull and realign the Platinum Oxide docs, skills and CLAUDE.md against the tree at HEAD
-allowed-tools: Bash(git *), Bash(bash tools/oxide/sync-docs.sh), Bash(python3 tools/oxide/*), Read, Edit, Write, Grep, Glob
+allowed-tools: Bash(git *), Bash(python3 tools/oxide/*), Read, Edit, Write, Grep, Glob
 ---
 
 Audit every file under `docs/oxide/`, the skills in `.claude/skills/`, the commands in `.claude/commands/`, the rules in `.claude/rules/` and `CLAUDE.md` against the tree at `HEAD` on `oxide`. The point is that a fresh agent reads only what changes what it does, and reads nothing false.
@@ -31,7 +31,7 @@ Check every deferred instruction. Run `python3 tools/oxide/deferred_check.py -v`
 
 ## 3. The findings log
 
-The design doc's section 8 may lose an entry only when its lesson already lives in a working rule, a skill, a tool or the tracker. If the lesson lives nowhere else, move it into the right skill first, then delete the entry. Several entries telling one story can be merged into one.
+`docs/oxide/findings-log.md` may lose an entry only when its lesson already lives in a working rule, a skill, a tool or the tracker. If the lesson lives nowhere else, move it into the right skill first, then delete the entry. Several entries telling one story can be merged into one.
 
 Do not touch the last two entries while any track is live. `integrate.sh` resolves a conflict in this section by keeping both sides, so an edit next to a concurrent append would resurrect what you removed.
 
@@ -43,10 +43,10 @@ Before committing, run `git merge-tree --write-tree oxide <branch>` against ever
 
 ## 5. Commit and report
 
-Run `bash tools/oxide/sync-docs.sh`, and map any new file it complains about. A doc the pass deletes loses its `copy` line too, since the script runs under `set -e` and stops at a line whose file is gone. It runs only on `oxide`; on a branch, add the mapping and leave the run to the merge. The commit message lists, per file:
+A finished doc moves to `docs/oxide/archive/` with every citation of it fixed in the same commit. The commit message lists, per file:
 
 - What went, and where its lesson now lives.
 - What was corrected, and the evidence.
 - What was deliberately left, and why.
 
-Then give Ian a short report: what the pass changed, what it could not settle, and which files it left alone because a track was live. Do not integrate as part of this pass. That is `/integrate`, once Ian says the other agents have stopped.
+Then give Ian a short report: what the pass changed, what it could not settle, and which files it left alone because a track was live. A thread on the PC lands the branch (`land-branch`).

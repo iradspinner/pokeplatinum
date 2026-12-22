@@ -13,7 +13,7 @@ R1 is not a description of vanilla (2.2, 7, 11); the "8% of repel tiers" figure 
 vanilla's span (7). The thresholds are now sorted into *descriptive* (vanilla passes them,
 and if it does not the threshold is wrong) and *aspirational* (deliberately beyond vanilla,
 so vanilla is expected to fail). The measurements behind every amendment are in
-`docs/oxide/encounter-tool-build-plan.md` under M2 and M3. Water and rod tables came into
+`docs/oxide/archive/encounter-tool-build-plan-2026-12-21.md` under M2 and M3. Water and rod tables came into
 the analysis and the editor with M4 (1.4, 10). Ian accepted the R1 change and the
 descriptive/aspirational split on 2026-09-20.
 
@@ -143,7 +143,7 @@ with M4 for 53 areas: surf and old rod roll 60/30/5/4/1, good and super rod 40/4
 and a water slot carries a level range rolled uniformly, so a repel admits a fraction of a
 slot. They are read, analysed and editable. The linter's rules here are land-only because
 each was calibrated on land tables; the water principles came in later as aspirational
-warnings of their own, R19 to R24 (2026-09-29, `docs/oxide/encounters/water-lint-draft.md`).
+warnings of their own, R19 to R24 (2026-09-29, `docs/oxide/archive/water-lint-draft.md`).
 
 ---
 

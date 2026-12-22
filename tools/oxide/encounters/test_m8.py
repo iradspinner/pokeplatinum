@@ -458,7 +458,7 @@ def check_page(results):
 
 
 def check_qa_findings(results):
-    """The QA pass of 2026-09-22 (docs/oxide/qa-review-2026-09-22-encounter-m8.md)."""
+    """The QA pass of 2026-09-22 (docs/oxide/archive/qa-review-2026-09-22-encounter-m8.md)."""
     root = model.repo_root()
     names = lambda d: [m["label"] for m in d["line"]]
     # Finding 1: Nidoran's male constant ends in _M, which is not a mega.

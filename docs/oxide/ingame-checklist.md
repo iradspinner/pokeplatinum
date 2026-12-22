@@ -602,7 +602,7 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   TM08 Bulk Up shows 3 PP in a summary, and Screech 5; a Pokemon's Cotton
   Spore in a double battle lowers both foes' Speed; Drill Peck and Dragon
   Claw land critical hits noticeably more often than Peck or Scratch.
-- [ ] Roark's new team (Ian, 2026-10-13; `docs/oxide/roark-redesign.md`):
+- [ ] Roark's new team (Ian, 2026-10-13; `docs/oxide/archive/splits/roark-redesign.md`):
   Naclstack leads and lays Stealth Rock; against a healthy Pokemon it uses
   Salt Cure ("is being salt cured!", then a loss every turn, a quarter of
   the HP on a Water type), not again on one already salted, and below about
@@ -610,7 +610,7 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   Drain and raises its Sp. Atk. Sandshrew moves before nearly everything in
   the gym's sand, and its Rapid Spin raises its Speed. Cranidos's Mold
   Breaker shows when it hits through Sturdy.
-- [ ] Gardenia's new team (Ian, 2026-10-13; `docs/oxide/gardenia-redesign.md`):
+- [ ] Gardenia's new team (Ian, 2026-10-13; `docs/oxide/archive/splits/gardenia-redesign.md`):
   six Pokemon, Solrock leading, and Drought's sun lasts the whole fight.
   Exeggutor's Harvest gives back its Occa Berry each turn in the sun, so its
   Natural Gift (Fire) comes again and again. Cherrim's Flower Gift shows in
@@ -681,7 +681,7 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   before, and the bag holds no Lucky Egg. The Pocket PC from Sandgem still
   works.
 - [ ] **Lucas and Dawn 2's tune** (`overseer-ld2-tune`, Ian, 2026-11-02;
-  `ld2-tune.md`). On a real save at the battle at Mt. Coronet's mouth, at or
+  `archive/splits/ld2-tune.md`). On a real save at the battle at Mt. Coronet's mouth, at or
   under the honour cap of 31: Umbreon leads and uses Foul Play, not Payback.
   If one of your Pokemon has used Curse, Foul Play still hits it about as
   hard as before the Curse, not less. For a Piplup player, Monferno comes
@@ -738,7 +738,7 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   he offers to revive it as before (level 20, the next time you talk to him).
 
 - [ ] **Mandatory fights, Roark's split** (`overseer-mandatory-early`, Ian,
-  2026-10-29; `docs/oxide/mandatory-fights-early.md`). Walk the story path
+  2026-10-29; `docs/oxide/archive/splits/mandatory-fights-early.md`). Walk the story path
   without dodging anyone. Each trainer below should see you and walk up
   before you can pass, and after the battle the way on is still open with the
   trainer standing where it was:
@@ -757,7 +757,7 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
     Roark's scene further in plays as before (he walks off east after the
     talk).
 - [ ] **Mandatory fights, Gardenia's split** (`overseer-mandatory-early`,
-  Ian, 2026-10-29; `docs/oxide/mandatory-fights-early.md`). As above, one
+  Ian, 2026-10-29; `docs/oxide/archive/splits/mandatory-fights-early.md`). As above, one
   trainer at a time:
   - Lass Samantha, Route 204 South, at the west edge of the narrow stretch
     south of the Ravaged Path, looking east across it.
@@ -797,7 +797,7 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   shards, are gone. The Survival Area's south house likewise holds only the
   Black Belt, who gives TM25 (Thunder) once; its Utility Stop greeter and
   vendors are gone too.
-- [ ] **Barry 3 at the Route 209 gate** (`overseer-barry-pool`, `barry-pool.md`,
+- [ ] **Barry 3 at the Route 209 gate** (`overseer-barry-pool`, `archive/splits/barry-pool.md`,
   "The sets"), after Fantina, with the party at or under the honour cap of
   36. Barry brings six, led by Staraptor at 34 (Primeape, Snorlax and the
   partners at 34 and 35, his starter's final at 36): with a Turtwig, Infernape
@@ -820,7 +820,7 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   warp (no badges) for the first half; then "Route 208, all badges", Fly
   back to Twinleaf, and the bedroom's Veilstone warp again for the second.
 - [ ] **The Veilstone tag battle, Officers Tyche and Hermes** (`overseer-tyche-hermes-1`,
-  `tyche-hermes-1.md`), after Maylene's badge, with the party at or under the
+  `archive/splits/tyche-hermes-1.md`), after Maylene's badge, with the party at or under the
   honour cap of 42, which runs to Barry 4 (their aces are at 41). The north warehouse grunt is a female grunt; the scene's
   lines read "Tyche:" and "Hermes:", and Hermes says "And make ourselves
   scarce." Lucas or Dawn (the counterpart of the other gender) brings six,
@@ -881,7 +881,7 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   toughen up there first, like I told you!") should no longer be seen, since
   the gym cannot be won before the island.
 - [ ] **The Pal Park partner double** (`overseer-byron-scripts`, Ian,
-  2026-10-31; `byron-scripts.md`). After Cyrus at Celestic, Surf south from
+  2026-10-31; `archive/splits/byron-scripts.md`). After Cyrus at Celestic, Surf south from
   Sandgem over Routes 219 to 221 and walk into Pal Park's lobby. Oak's scene
   plays as before and he leaves by the door. Straight after it, the player
   walks two steps north (one step west too, from beside the door), Lucas or
@@ -1228,7 +1228,7 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
     the path turns down after the raised walkway, looking west. Jogger
     Craig should not join him in one battle.
 - [ ] **Mandatory fights, Wake's split** (`overseer-wake-split`, Ian,
-  2026-10-31; `docs/oxide/wake-split.md`). Walk from
+  2026-10-31; `docs/oxide/archive/splits/wake-split.md`). Walk from
   Route 214 to Pastoria without dodging anyone. Each trainer below should see
   you and walk up before you can pass, and after the battle the way on is
   still open with the trainer standing where it was:
@@ -1255,7 +1255,7 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
     bridge. After Fen Badge the Galactic grunt chase on Route 213 should
     still run without bumping into either.
 - [ ] **Mandatory fights, Candice's split** (`overseer-candice-pass`, Ian,
-  2026-11-01; `docs/oxide/candice-split.md`). From Byron's badge, walk the
+  2026-11-01; `docs/oxide/archive/splits/candice-split.md`). From Byron's badge, walk the
   story path to Snowpoint without dodging anyone: Lake Valor, Valor Cavern,
   Lake Verity, Mt. Coronet, Routes 216 and 217. Each trainer below should see
   you and walk up before you can pass, and after the battle the way on is

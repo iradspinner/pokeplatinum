@@ -104,7 +104,7 @@ LOCATION_SPLITS = {
     "Seabreak Path": "Post", "Spring Path": "Post", "ROTOM’s Room": "Post",
     # Pal Park opens with Surf, since Oxide gives the National Dex with the
     # Pokedex, and is required in Byron's split through its partner double,
-    # whose win Barry 5 waits for (Ian, 2026-10-31; docs/oxide/byron-scripts.md).
+    # whose win Barry 5 waits for (Ian, 2026-10-31; docs/oxide/archive/splits/byron-scripts.md).
     "Pal Park": "Byron",
 }
 
@@ -360,12 +360,12 @@ TRAINER_SPLITS = {
        for who in ("LUCAS", "DAWN") for starter in ("TURTWIG", "CHIMCHAR", "PIPLUP")},
     # The Valor Lakefront grunt talks only once Wake is beaten, and Cynthia's
     # SecretPotion follows his defeat, so he opens Byron's split, though
-    # Valor Lakefront is Wake's map (docs/oxide/wake-split.md, 2026-10-31).
+    # Valor Lakefront is Wake's map (docs/oxide/archive/splits/wake-split.md, 2026-10-31).
     "TRAINER_GALACTIC_GRUNT_VALOR_LAKEFRONT": "Byron",
     # Route 216's four trainers above its Rock Climb walls are first met in
     # HQ's split: Rock Climb works on the Icicle Badge, Candice's own, so they
     # are levelled for HQ's cap of 60 (Ian, 2026-11-01;
-    # docs/oxide/candice-split-map.md, question 6), though the route is
+    # docs/oxide/archive/splits/candice-split-map.md, question 6), though the route is
     # Candice's map.
     **{c: "HQ" for c in ("TRAINER_SKIER_BRADLEY", "TRAINER_SKIER_KAITLYN", "TRAINER_SKIER_ANDREA",
                          "TRAINER_BLACK_BELT_PHILIP")},

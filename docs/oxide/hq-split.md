@@ -53,7 +53,7 @@ Next steps:
 | Step | Who | Time |
 |---|---|---|
 | Redraft Hesperid, then Argo, in the OxiDex | Ian | his time |
-| Land the branch with `merge-branch.sh`, then `sync-docs.sh` on oxide | the Overseer | 30 minutes |
+| Land the branch with `merge-branch.sh` | the Overseer | 30 minutes |
 | Walk the split with the test kit, or a save after Candice | Ian | 45 minutes |
 
 ## The mandatory fights
@@ -244,7 +244,7 @@ The old flags the base ROM gave these grunts (Weather on two sun grunts with Sun
 | Sceptile | 57 | Petaya Berry | Rash | Leaf Storm, Dragon Pulse, Focus Blast, Earthquake |
 | Pinsir | 58 | Choice Band | Jolly | Close Combat, X-Scissor, Stone Edge, Earthquake |
 
-Notes for the redraft. Phobos and Deimos keep Granbull, Mawile, Arcanine, Galvantula and Arbok from their Pal Park sixes, trimmed to three each for a double without a partner. Deimos's Froslass gave way to a Cursed Body Banette on 2026-11-03, since Ian gave Froslass back to Candice as her signature (`candice-build.md`); it keeps the Icy Wind and Will-O-Wisp. Boreas keeps Talonflame, Pidgeot and Yanmega, and Laverna Sableye, Kecleon and Incineroar, from Iron Island. Argo keeps Argo 1's relics, Claydol, Cofagrigus, Bronzong, Relicanth and the Polteageist ace, without the Aerodactyl, which the laboratory's fossils take. Hesperid keeps Weezing, Girafarig and Sceptile from his fights; his Spiritomb holds a BrightPowder and his Pinsir a Choice Band, both named by his theme, and the trainer lint warns of the Choice Band as it should. His Mt. Coronet 6F six shares Weezing, Girafarig and Sceptile with this draft.
+Notes for the redraft. Phobos and Deimos keep Granbull, Mawile, Arcanine, Galvantula and Arbok from their Pal Park sixes, trimmed to three each for a double without a partner. Deimos's Froslass gave way to a Cursed Body Banette on 2026-11-03, since Ian gave Froslass back to Candice as her signature (`archive/splits/candice-build.md`); it keeps the Icy Wind and Will-O-Wisp. Boreas keeps Talonflame, Pidgeot and Yanmega, and Laverna Sableye, Kecleon and Incineroar, from Iron Island. Argo keeps Argo 1's relics, Claydol, Cofagrigus, Bronzong, Relicanth and the Polteageist ace, without the Aerodactyl, which the laboratory's fossils take. Hesperid keeps Weezing, Girafarig and Sceptile from his fights; his Spiritomb holds a BrightPowder and his Pinsir a Choice Band, both named by his theme, and the trainer lint warns of the Choice Band as it should. His Mt. Coronet 6F six shares Weezing, Girafarig and Sceptile with this draft.
 
 ## Cyrus 2 and Saturn 2
 

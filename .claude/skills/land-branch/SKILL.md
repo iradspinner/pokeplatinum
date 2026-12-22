@@ -50,8 +50,7 @@ would run before landing it, `python3 tools/oxide/gate_scope.py origin/oxide
 Wait on that pid. Never find it with `pgrep -f` and the branch name: the
 pattern matches the watching shell's own command line, and the watcher ends
 at once (2026-09-27). While it runs, edit nothing in the main checkout,
-because the gate reads that tree and `sync-docs.sh` runs from it; work in a
-worktree.
+because the gate reads that tree; work in a worktree.
 
 ## When it stops
 

@@ -20,7 +20,7 @@
 #      failure stops here. The ROM is copied to
 #      ~/oxide-playtest/pokeplatinum-oxide-<commit>.nds, the name Ian's saves
 #      follow.
-#   4. Push `oxide` and run sync-docs.sh. GitHub's free build of the public
+#   4. Push `oxide`. GitHub's free build of the public
 #      repo then prints the ROM's SHA-1, which should match the copy.
 # From 2026-09-23 to 2026-09-29 the build ran on GitHub, because the old CPU
 # could not build. The new CPU builds the same ROM byte for byte, and GitHub
@@ -99,5 +99,4 @@ if [ $PUSH -eq 0 ]; then
     exit 0
 fi
 git push -q origin oxide || die "could not push oxide"
-bash tools/oxide/sync-docs.sh >/dev/null || say "sync-docs reported a problem; run it by hand to see"
-say "pushed oxide at $(git rev-parse --short=9 HEAD) and mirrored the docs"
+say "pushed oxide at $(git rev-parse --short=9 HEAD)"

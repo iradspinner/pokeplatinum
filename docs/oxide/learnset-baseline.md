@@ -135,7 +135,7 @@ them.
 
 ### Check 6: the sheets
 
-`docs/oxide/learnset-sheets/` holds one sheet per split, Roark to League,
+`docs/oxide/archive/learnset-sheets/` holds one sheet per split, Roark to League,
 with a table per capture area: each Pokemon, how it is found, its level
 range there, the four moves it knows at capture, every level-up move it
 learns by the split's cap (each later stage's under its name), and the
@@ -251,7 +251,7 @@ Ian picks.
   tree's in both columns.
 - Unown knows only Hidden Power, whose type the check cannot read, so it
   fails as having no attack.
-- `test_learncheck.py` reads `origin/balance-learngen-v2`, so it needs that
+- `test_learncheck.py` reads the tag `archive/balance-learngen-v2`, so it needs that
   branch fetched. The gate has run it with the other balance suites since
   the rewrite landed (`integrate.sh`, `BALANCE_SUITES`).
 

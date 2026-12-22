@@ -668,7 +668,7 @@ PalParkLobby_Movement_CounterpartLeave:
 @ other Brains do. Her win gives a bundle of items once, under
 @ FLAG_UNUSED_0x054D: until it is set, a player who has beaten her is offered
 @ the bundle again whenever they speak to her: a Gold Bottle Cap and three
-@ Bottle Caps (Ian, 2026-11-01; docs/oxide/argenta-place.md).
+@ Bottle Caps (Ian, 2026-11-01; docs/oxide/archive/splits/argenta-place.md).
 PalParkLobby_Argenta:
     PlaySE SE_CONFIRM_sseq_3
     LockAll

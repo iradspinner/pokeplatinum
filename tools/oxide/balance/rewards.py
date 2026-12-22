@@ -807,7 +807,7 @@ REHOMED = {
 # table says. Route 219's tubers need Surf, which waits on Cyrus at Celestic
 # Town, so their Eject Button and Red Card come in Byron's split, not Wake's;
 # the census placed them in Wake's only while their teams sat at Wake's
-# levels (Byron's split's climb, 2026-10-31, docs/oxide/byron-split.md).
+# levels (Byron's split's climb, 2026-10-31, docs/oxide/archive/splits/byron-split.md).
 RESPLIT = {"ITEM_EJECT_BUTTON": "Byron", "ITEM_RED_CARD": "Byron"}
 
 # Items the table never held, placed where Ian chose (2026-10-13). They

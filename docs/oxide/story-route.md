@@ -122,7 +122,7 @@ Base-ROM differences on or beside the route:
 
 Route 206's north gate turns away anyone not on a bike, and Mt. Coronet's room off Route 211 West holds Strength boulders, so neither opens early.
 
-Base-ROM differences: the Windworks grunt (Officer Somnu) moved to (15,4) with sight 4 (`import_report.md`). Cheryl's own battle is new and counted (`mandatory-fights-early.md`). Eterna gained a maid, an Abra and a gym Happiny, with Gardenia's rematch after the League, and Floaroma and Eterna gained clown gifts (`pokemon-gifts.md`). The Windworks' Friday Drifloon is gone, and 29 balls were re-stocked.
+Base-ROM differences: the Windworks grunt (Officer Somnu) moved to (15,4) with sight 4 (`import_report.md`). Cheryl's own battle is new and counted (`archive/splits/mandatory-fights-early.md`). Eterna gained a maid, an Abra and a gym Happiny, with Gardenia's rematch after the League, and Floaroma and Eterna gained clown gifts (`pokemon-gifts.md`). The Windworks' Friday Drifloon is gone, and 29 balls were re-stocked.
 
 ## Fantina's split (cap 33)
 
@@ -164,7 +164,7 @@ Base-ROM differences:
 
 ## Wake's split (cap 44)
 
-Read with Route 214's gate closed until the Cobble Badge, as Ian chose. `wake-split.md` holds the whole reading.
+Read with Route 214's gate closed until the Cobble Badge, as Ian chose. `archive/splits/wake-split.md` holds the whole reading.
 
 | Area | What opens it | Mandatory |
 |---|---|---|
@@ -177,7 +177,7 @@ Read with Route 214's gate closed until the Cobble Badge, as Ian chose. `wake-sp
 
 Spring Path opens off Route 214 here, and Sendoff Spring's shore beyond it, in vanilla's data as in Oxide's. Nothing happens there until the Distortion World, and its water needs Surf. The encounter tool counts the spring in Barry's split (question 13).
 
-Base-ROM differences: Route 214's boulders, vent, moved trainers and Krystal (`wake-split.md`). Pastoria gained a maid, an Abra pair and a Happiny in the gym, and a clown gift house. The Pokemon Mansion's maid is now the knockout (`maid-knockout.md`). 43 balls were re-stocked across the split's maps.
+Base-ROM differences: Route 214's boulders, vent, moved trainers and Krystal (`archive/splits/wake-split.md`). Pastoria gained a maid, an Abra pair and a Happiny in the gym, and a clown gift house. The Pokemon Mansion's maid is now the knockout (`maid-knockout.md`). 43 balls were re-stocked across the split's maps.
 
 ## Byron's split (cap 53)
 
@@ -315,7 +315,7 @@ Every section's way back is a refused warp, or Victory Road's line, as `gauntlet
 
 Item balls were re-stocked on nearly every map with balls (347 balls on 121 maps). The TM pass and the item placements started from the tree, which already holds them. 125 of the 183 wild tables differ, and Oxide's authoring pass rewrote them all (`encounter-authoring-plan.md`). The text banks of 64 maps changed, beside the scripts above.
 
-The Battleground, the Survival Area and the Fight Area were reworked, with the Frontier Brains, Barry and the partners placed there (`frontier-brains.md`, `barry-pool.md`, `battle-zone-plan.md`). The Hall of Origin no longer marks Arceus as caught, and Spear Pillar's script was shortened. None of these was traced further.
+The Battleground, the Survival Area and the Fight Area were reworked, with the Frontier Brains, Barry and the partners placed there (`frontier-brains.md`, `archive/splits/barry-pool.md`, `battle-zone-plan.md`). The Hall of Origin no longer marks Arceus as caught, and Spear Pillar's script was shortened. None of these was traced further.
 
 ## How the reading was made
 

@@ -8,7 +8,7 @@ Ian drafted Saturn 1's new six in his OxiDex on 2026-11-02. Saturn is a Galactic
 2. Naganadel is Rash in place of Hasty, so Beast Boost raises its Sp. Atk.
 3. Azelf takes Dazzling Gleam in place of its Stealth Rock. Ian chose it over Drain Punch.
 4. The AI flags stay Basic, Evaluate Attack and Expert.
-5. Saturn 1's theme line in [boss-shapes.md](boss-shapes.md) is now poison and hazards; Saturn 2 at the HQ keeps the permanent Trick Room.
+5. Saturn 1's theme line in [boss-shapes.md](../../boss-shapes.md) is now poison and hazards; Saturn 2 at the HQ keeps the permanent Trick Room.
 6. No scorer reading: Saturn 1 is judged in Ian's playtest.
 
 The three edits went through `trainers.save`. No item and no nature repeats: the items are Focus Sash, Leftovers, Life Orb, Yache Berry, Babiri Berry and Poison Barb, and the natures Hasty, Bold, Rash, Mild, Timid and Modest. Dazzling Gleam is Azelf's TM05, so both checkers pass it at 51 and no egg list was needed; the OxiDex's lists give all 24 moves and the Kaizo checker finds 0 problems. The lint finds nothing, the packer packs the file, test_b1 passes 50 of 50, test_learnrewrite 6 of 6, test_learncheck 18 of 18 and test_trainers 44 of 44, and `make rom` builds.
@@ -48,7 +48,7 @@ The idea works as Ian built it. Glimmora lays Toxic Spikes and Stealth Rock in n
 2. The two Hasty natures: Naganadel takes Rash, so Beast Boost raises its Sp. Atk, at Speed 144 instead of 158 (my pick; with decision 1's pick the fight reads 30, about as the old team); Glimmora takes Naive, keeping its Defense for Toxic Debris, at the same Speed; or Naganadel takes Naive, at the same Speed, with Beast Boost still raising Speed?
 3. Azelf's second Stealth Rock: Drain Punch (TM60) in its place, a Fighting hit for Bastiodon and the Rock types that also heals (my pick; with decisions 1 and 2 the fight reads 18, the split's hardest again but still easier than Cyrus 1 at 4); Dazzling Gleam (TM05), its Fairy attack (reads 58 alone); or keep it as a backup setter?
 4. The AI flags: keep Basic, Evaluate Attack and Expert (my pick); add Harassment, which doubles Confuse Ray and pushes Toxic Spikes ahead of Stealth Rock but reads no harder (64); or add Prioritize Extremes, which reads easier (70)?
-5. Saturn's theme line in [boss-shapes.md](boss-shapes.md) says "slow giants", which this draft is not: write Saturn 1's line as poison and hazards and keep the HQ fight's permanent Trick Room (my pick), or keep the line as it stands for both fights?
+5. Saturn's theme line in [boss-shapes.md](../../boss-shapes.md) says "slow giants", which this draft is not: write Saturn 1's line as poison and hazards and keep the HQ fight's permanent Trick Room (my pick), or keep the line as it stands for both fights?
 6. Name Saturn 1 for a spot-check reading? No, if decisions 1 to 3 take my picks, since the probe then puts him among fights the scorer read at 82 to 89 percent won (my pick); yes, if the draft stays as it is, to see whether a probe of 62 is under the 95 percent ceiling.
 
 **Next steps.**
@@ -93,7 +93,7 @@ The picks, each swapped into the draft in memory with the other members as Ian b
 | The draft with Harassment | 89, 58 | 67, 53 | 59 | 64 | 19.80, 19.50, 19.75 |
 | The draft with Prioritize Extremes | 97, 66 | 70, 60 | 63 | 70 | 19.80, 19.50, 19.75 |
 
-How far to trust this, from [probe-ranking.md](probe-ranking.md): the probe gets the two ends right and the box order inside a fight right, but it does not order fights within about 35 wins of each other, and it cannot turn a probe number into a percent won. So the draft's gap to the old team (28 wins), to Candice (14) and to Hesperid and Mars (9) are all inside the blur: what can be said is that the draft is no longer clearly the split's hardest fight. The three picks together (18) are 44 wins harder than the draft, beyond the blur, and still 14 wins easier than Cyrus 1, whose shape C read 82 percent won. Fights at 11 to 45 on the probe read 86 to 89 percent won when the scorer read them (Jupiter 1's earlier team, Gardenia, Roark), Mars 1's earlier team at 9 read 58, and Somnu 1 at 81 read 94. The probe's greedy player never plays round status or hazards and never switches, so a team whose danger is poison and hazards reads harder here than a careful player finds it, and Dragon Tail and Confuse Ray cost the probe player more than they would cost a player who switches. That bias runs the same way across the rows above, so the comparison between them holds better than the absolute numbers.
+How far to trust this, from [probe-ranking.md](../../probe-ranking.md): the probe gets the two ends right and the box order inside a fight right, but it does not order fights within about 35 wins of each other, and it cannot turn a probe number into a percent won. So the draft's gap to the old team (28 wins), to Candice (14) and to Hesperid and Mars (9) are all inside the blur: what can be said is that the draft is no longer clearly the split's hardest fight. The three picks together (18) are 44 wins harder than the draft, beyond the blur, and still 14 wins easier than Cyrus 1, whose shape C read 82 percent won. Fights at 11 to 45 on the probe read 86 to 89 percent won when the scorer read them (Jupiter 1's earlier team, Gardenia, Roark), Mars 1's earlier team at 9 read 58, and Somnu 1 at 81 read 94. The probe's greedy player never plays round status or hazards and never switches, so a team whose danger is poison and hazards reads harder here than a careful player finds it, and Dragon Tail and Confuse Ray cost the probe player more than they would cost a player who switches. That bias runs the same way across the rows above, so the comparison between them holds better than the absolute numbers.
 
 ## Part 1: what could invalidate the fight
 
@@ -141,7 +141,7 @@ Each piece was read in the move data, the engine, the AI script and the simulato
 
 ### The AI flags
 
-Ian's flags are Basic, Evaluate Attack and Expert. By the guide ([battle-ai/flags-guide.md](battle-ai/flags-guide.md)):
+Ian's flags are Basic, Evaluate Attack and Expert. By the guide ([battle-ai/flags-guide.md](../../battle-ai/flags-guide.md)):
 
 - Check HP serves trade moves, setup and healing timing. The team has no trade move, and Expert already times Nasty Plot, Synthesis and Aqua Ring by HP, so it is left off.
 - Harassment lifts only the moves in its table. Toxic Spikes and Confuse Ray are in it; Toxic and Stealth Rock are not. So it would not touch Salazzle's Toxic. With it, Mantine used Confuse Ray about twice as often (121 to 183 times) and Glimmora opened with Toxic Spikes in 84 to 106 fights of 150 rather than 54 to 65, at the cost of its Stealth Rock. The fight read no harder (64).

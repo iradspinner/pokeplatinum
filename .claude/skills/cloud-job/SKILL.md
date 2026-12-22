@@ -30,19 +30,17 @@ that sentence, not from a recorded option. Write into the prompt the
 pitfalls its source docs already name: levels past the League cap, a
 reference hack's own changes to a move it teaches, dead-weight moves.
 
-Name every exclusion Ian made, since the session cannot ask. Suggest the
-model with it: Opus 5.5 at Medium for a data pass or a small engine fix, at
-High for anything touching the type chart, turn order, or many abilities at
-once. Record the job in the tracker, and start a
-watcher for the branch's report commit (a `git ls-remote` loop every five
-minutes that stops on a commit subject containing "report").
+Name every exclusion Ian made, since the session cannot ask. Threads run on
+Opus 5.6 at medium effort, and at high for engine and save-format work. Record
+the job in the tracker. The thread reports when it finishes, so nothing needs
+to watch the branch.
 
 Two jobs can run at once when they touch different files. Two that both edit
 `battle_lib.c` or the effect scripts go one after the other.
 
 ## 2. The job (cloud session)
 
-Setup: read CLAUDE.md, `docs/oxide/design-doc.md` and `docs/oxide/tracker.md`;
+Setup: do CLAUDE.md's start-of-session reading;
 run `git fetch --depth=1 origin main:main` before the encounter tests; the
 first `make rom` fetches the compiler. Build `origin/oxide` once before
 changing anything and note its SHA-1: it should match the SHA-1 the
@@ -80,14 +78,13 @@ Rules that bite:
   on Ian". Tick the job's own tracker item. Keep the tracker under 9,000
   words by moving finished blocks to the archive verbatim.
 
-Gate with `bash tools/oxide/integrate.sh --verify-only`. The sync-docs
-failure is expected off `oxide`; the base-ROM and balance checks are skipped
+Gate with `bash tools/oxide/integrate.sh --verify-only`. The base-ROM and balance checks are skipped
 by Ian's ruling.
 
 The last commit is the report, and its message says, in this order: failures
 and anything unverified first; each commit and what it does; how each was
 checked, with ROM hashes; what the landing must run (the skipped checks and
-their expected counts, sync-docs); what waits on Ian. Nothing has been seen
+their expected counts); what waits on Ian. Nothing has been seen
 in game from a cloud session, and the report says so.
 
 ## 3. The review and merge (a thread on Ian's PC)
@@ -103,15 +100,15 @@ in game from a cloud session, and the report says so.
    resolve by hand, commit, and rerun with `--merged`.
    - The tracker conflicts most. Keep both sides' current entries, take the
      job's ticks, and trim back under 9,000 words.
-   - A design doc conflict takes the higher version line and keeps both
-     findings-log entries.
+   - A design doc conflict takes the higher version line, and a findings-log
+     conflict keeps both entries.
 3. Compare the gate's base-ROM counts with the ones the report predicted.
 4. After the merge:
    - Relay any VANILLA FIX to Ian on its own, apart from Oxide's own fixes.
    - When the OxiDex's calculator should follow the engine, put it in the
      tracker.
    - Judge the change's effect on difficulty, by judgement (standing
-     rulings, first entry): a material change names its fights for the
-     next milestone reading; nothing waits on a rescore to merge.
+     rulings): a material change names its fights; nothing waits on a
+     rescore to merge.
    - Build the test-kit ROM (`make testkit`) if the job added kit entries,
      and update the tracker.

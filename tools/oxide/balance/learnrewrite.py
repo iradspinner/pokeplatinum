@@ -247,7 +247,7 @@ IAN_EGG_MOVES = {
     "SPECIES_BUNEARY": [("MOVE_HI_JUMP_KICK", "Ian, 2026-10-31: Dahlia's Lopunny M at 40")],
     "SPECIES_LOPUNNY_M": [("MOVE_HI_JUMP_KICK", "Ian, 2026-10-31: Dahlia's Lopunny M at 40, which the "
                                                 "OxiDex reads as its own first stage")],
-    # Ian's own Route 214 teams (Ian, 2026-10-31, docs/oxide/wake-split.md):
+    # Ian's own Route 214 teams (Ian, 2026-10-31, docs/oxide/archive/splits/wake-split.md):
     # the moves his kept sets carry that no list gives at their levels, which
     # were his before Oxide went past Generation 4. One of Ruin Maniac Bryan's
     # moves is on its line's egg list in the data only, since that line is one
@@ -264,7 +264,7 @@ IAN_EGG_MOVES = {
     "SPECIES_SNORUNT": [("MOVE_SING", "Ian, 2026-10-31: Krystal's Glalie"),
                         ("MOVE_WEATHER_BALL", "Ian, 2026-10-31: Krystal's Glalie")],
     "SPECIES_DRATINI": [("MOVE_EXTREME_SPEED", "Ian, 2026-10-31: Krystal's Dragonair")],
-    # Ian's Wake and Barry 4 (Ian, 2026-10-31, docs/oxide/wake-barry4-check.md):
+    # Ian's Wake and Barry 4 (Ian, 2026-10-31, docs/oxide/archive/splits/wake-barry4-check.md):
     # the moves his four teams carry that no list gives at their levels.
     # Muddy Water is Clodsire's level 47 move, Toxic Spikes its 58, Glare
     # Serperior's 48, Scale Shot its 57 and Gunk Shot Greninja's 51. Rest was
@@ -338,7 +338,7 @@ IAN_EGG_MOVES = {
                      ("MOVE_ICY_WIND", "Ian, 2026-10-31: the Eterna building 3F grunt's Kadabra at 26")],
     "SPECIES_HOOTHOOT": [("MOVE_TAILWIND", "Ian, 2026-10-31: Collector Jamal's Noctowl at 38")],
     # Ian's first drafts of Byron (cap 53) and two Frontier Brains, Thorton
-    # and Argenta, of 2026-10-31 (docs/oxide/byron-brains-check.md; Thorton at 47 since Ian's answers):
+    # and Argenta, of 2026-10-31 (docs/oxide/archive/splits/byron-brains-check.md; Thorton at 47 since Ian's answers):
     # the moves the three teams carry that no list gives at their levels.
     # Roar and Explosion were TMs before the TM pass. Diancie's Moonblast is
     # its level 64 move, Diamond Storm its 71, and Pheromosa's Triple Kick its
@@ -381,7 +381,7 @@ IAN_EGG_MOVES = {
                                              "Claydol at 43, a draft")],
     "SPECIES_RELICANTH": [("MOVE_HEAD_SMASH", "the egg-list rule (Ian, 2026-10-29): Officer Argo 1's "
                                               "Relicanth at 41, which learns it at 78, a draft")],
-    # Ian's Officer Hesperid 1 (2026-11-01, docs/oxide/hesperid-check.md): the
+    # Ian's Officer Hesperid 1 (2026-11-01, docs/oxide/archive/splits/hesperid-check.md): the
     # moves his draft carries that no list gives at its levels. Explosion and
     # Focus Punch were Sudowoodo's TMs before the TM pass; Misty Explosion is
     # on no Oxide list for the Jigglypuff line.

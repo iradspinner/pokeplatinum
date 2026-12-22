@@ -50,10 +50,8 @@ GATE_SCRIPTS = {"tools/oxide/integrate.sh", "tools/oxide/merge-branch.sh",
                 "tools/oxide/gate_scope.py"}
 # Checks with a tool module that run on every landing anyway: the scheduled
 # items scan every doc for a dated deferral, and the doc viewer's test renders
-# every doc. A change to sync-docs.sh needs nothing more than the mirror
-# integrate.sh always runs, so it is not an unknown reader's file either.
+# every doc.
 ALWAYS = ("tools/oxide/deferred_check.py", "tools/oxide/encounters/test_docview.py")
-ALSO_ALWAYS_RUN = {"tools/oxide/sync-docs.sh"}
 # Folder names too common to count as a module naming a file inside them,
 # and the top folders whose every file a module may list without reading one
 # in particular (the doc viewer serves docs/ and .claude/skills/, and its own
@@ -260,7 +258,7 @@ def folder_names(path):
 def joins_into(joins, chain, i):
     """True when a joined path runs into folder chain[i] through its parent
     and stops there or goes on with a name worked out at run time:
-    os.path.join(ROOT, "docs", "oxide", "learnset-sheets") lists or picks
+    os.path.join(ROOT, "docs", "oxide", "archive", "learnset-sheets") lists or picks
     from learnset-sheets, while a join that goes on to a constant name
     ("values.json") reads that one file, which its name already covers."""
     want = tuple(chain[i - 1:i + 1])
@@ -304,8 +302,6 @@ def classify(path, deleted):
     """('full', why), ('prose', why) or ('reads', set of modules reached)."""
     if path in GATE_SCRIPTS:
         return "full", f"{path} is one of the gate's own scripts"
-    if path in ALSO_ALWAYS_RUN:
-        return "prose", "the docs mirror runs on every landing"
     top_md = "/" not in path and path.endswith(".md")
     if not (path.startswith(("docs/", ".claude/", TOOLS)) or top_md):
         return "full", f"{path} changed (game data, the engine or the build)"

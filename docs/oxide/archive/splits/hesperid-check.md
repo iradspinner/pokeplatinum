@@ -1,6 +1,6 @@
 # Officer Hesperid 1: a short check of Ian's draft
 
-Ian drafted Officer Hesperid 1's new six in his OxiDex on 2026-11-01. Hesperid is a named Galactic officer, a mini-boss, fought at Lake Valor before Saturn 1 in Candice's split (cap 56), with his ace at 53 as Ian ruled. His theme is Platinum Kaizo teambuilding with no holds barred, on rarely used Pokemon with odd movesets ([boss-shapes.md](boss-shapes.md)), and he is the one officer allowed to read harder than his commander. This is the check Maylene's six and the Brains had: anything that invalidates the fight, the weakest crux with the top picks for it, and the cheap checks. The draft is on branch `overseer-hesperid-check`, saved as it stands; the only other change to the game's data is the egg-list commit below. No scorer reading was run.
+Ian drafted Officer Hesperid 1's new six in his OxiDex on 2026-11-01. Hesperid is a named Galactic officer, a mini-boss, fought at Lake Valor before Saturn 1 in Candice's split (cap 56), with his ace at 53 as Ian ruled. His theme is Platinum Kaizo teambuilding with no holds barred, on rarely used Pokemon with odd movesets ([boss-shapes.md](../../boss-shapes.md)), and he is the one officer allowed to read harder than his commander. This is the check Maylene's six and the Brains had: anything that invalidates the fight, the weakest crux with the top picks for it, and the cheap checks. The draft is on branch `overseer-hesperid-check`, saved as it stands; the only other change to the game's data is the egg-list commit below. No scorer reading was run.
 
 ## Ian's answers (2026-11-01)
 
@@ -64,7 +64,7 @@ Each cell is the player's wins in 150 rough fights against the matchup screen's 
 | The draft with Magcargo for Sudowoodo | 89, 79 | 87, 110 | 81, 97 | 91 | 21.40, 21.50, 22.15 |
 | Magcargo and no Baton Pass flag | 51, 46 | 67, 87 | 47, 79 | 63 | 21.40, 21.50, 22.15 |
 
-How far to trust this, from [probe-ranking.md](probe-ranking.md): the probe gets the two ends right and the box order inside a fight right, but it does not order fights within about 35 wins of each other, and it cannot turn a probe number into a percent won. A probe average near 80 has meant 94 percent won (Somnu 1), and one near 120 meant 100 (Moira 1). So the draft's gap of about 70 wins to Saturn 1 is real: as drafted, Hesperid is much easier than his commander. His gap to Byron, about 30, is inside the blur. The probe's greedy player never plays round status or setup, so a team whose danger is status or a sweep reads harder here than a careful player finds it; this team has little status, Stealth Rock and Perish Song apart, so that bias is small here.
+How far to trust this, from [probe-ranking.md](../../probe-ranking.md): the probe gets the two ends right and the box order inside a fight right, but it does not order fights within about 35 wins of each other, and it cannot turn a probe number into a percent won. A probe average near 80 has meant 94 percent won (Somnu 1), and one near 120 meant 100 (Moira 1). So the draft's gap of about 70 wins to Saturn 1 is real: as drafted, Hesperid is much easier than his commander. His gap to Byron, about 30, is inside the blur. The probe's greedy player never plays round status or setup, so a team whose danger is status or a sweep reads harder here than a careful player finds it; this team has little status, Stealth Rock and Perish Song apart, so that bias is small here.
 
 ## Part 1: what could invalidate the fight
 
@@ -99,9 +99,9 @@ Each piece was read in the engine and, where it matters, counted in the probe.
 
 ### The AI flags
 
-Ian's flags are Basic, Evaluate Attack, Expert, Baton Pass and Check HP. Check HP is right for a team with trade moves ([battle-ai/flags-guide.md](battle-ai/flags-guide.md)): it holds Explosion back while the user is healthy, so it lands where the player can see it coming. The Baton Pass flag is the problem, as the Candice pass found, and here it matters twice.
+Ian's flags are Basic, Evaluate Attack, Expert, Baton Pass and Check HP. Check HP is right for a team with trade moves ([battle-ai/flags-guide.md](../../battle-ai/flags-guide.md)): it holds Explosion back while the user is healthy, so it lands where the player can see it coming. The Baton Pass flag is the problem, as the Candice pass found, and here it matters twice.
 
-First, its bug (O2 in [battle-ai/other-flags.md](battle-ai/other-flags.md)) lifts every move that gets no damage comparison: every status move, Explosion, Misty Explosion, Focus Punch and Sucker Punch. Such a move gains 3, then 5 more on the battle's very first turn, 1 more later at 60 percent HP or above, and loses 10 below 60 percent. For a team whose members do not know Baton Pass it runs 68.75 percent of the time. So on turn 1 Weezing's Explosion gains 8, which beats Check HP's 2 and Expert's 3, and Weezing explodes at once. Later it reverses Check HP: an exploder above 60 percent is pushed toward Explosion, one below 60 percent away from it.
+First, its bug (O2 in [battle-ai/other-flags.md](../../battle-ai/other-flags.md)) lifts every move that gets no damage comparison: every status move, Explosion, Misty Explosion, Focus Punch and Sucker Punch. Such a move gains 3, then 5 more on the battle's very first turn, 1 more later at 60 percent HP or above, and loses 10 below 60 percent. For a team whose members do not know Baton Pass it runs 68.75 percent of the time. So on turn 1 Weezing's Explosion gains 8, which beats Check HP's 2 and Expert's 3, and Weezing explodes at once. Later it reverses Check HP: an exploder above 60 percent is pushed toward Explosion, one below 60 percent away from it.
 
 | Weezing's Explosion, per 150 fights a six | With the flag | Without it |
 |---|---|---|

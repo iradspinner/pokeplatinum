@@ -86,7 +86,7 @@ Nothing on Hesperid's team needs an answer.
 |---|---|---|
 | Answer the two questions, a line each | Ian | done, 2026-11-04 |
 | Apply the answers through `trainers.save` | a session | done, 2026-11-04 |
-| Land the branch with `merge-branch.sh`, then `sync-docs.sh` on oxide | the Overseer | 30 minutes |
+| Land the branch with `merge-branch.sh` | the Overseer | 30 minutes |
 | Play both fights in the HQ | Ian | his time |
 
 ## The checks in detail
