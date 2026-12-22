@@ -76,7 +76,7 @@ A shape is written when a boss's redesign passes its evidence and diagnosis stag
 
 ## Saturn 2 (Galactic HQ, his ace at 60)
 
-**Status:** the hard build of 2026-12-22 ([saturn2-build.md](saturn2-build.md)), not landed. Ian beat it blind on box 2 the same day, on turn 39 with one faint (Tropius).
+**Status:** the hard build of 2026-12-22 ([saturn2-build.md](saturn2-build.md)) is the game's team (Ian, 2026-12-22: "Option C", land it as he fought it), after he beat it blind on box 2, on turn 39 with one faint (Tropius).
 
 **What was hard to plan around, in Ian's words** (2026-12-22): "the stakataka and wailord were incredibly hard to plan against, this fight felt more difficult (but more cheese-able) than Cyrus."
 

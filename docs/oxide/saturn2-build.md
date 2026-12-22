@@ -1,6 +1,6 @@
 # Saturn 2's build: the bottom of the ladder
 
-Saturn 2 closes the Galactic HQ at the cap of 60, right after Cyrus 2, in a Trick Room that never ends. Ian picked the direction on 2026-12-22 (Wailord, Stakataka and Rhyperior, all moving before nearly everything the player owns). It is built hard on purpose, to be softened after the playtest. The checks put it level with Cyrus 2. It is saved on its thread's branch, not landed. Ian beat it blind in the OxiDex on 2026-12-22 (below).
+Saturn 2 closes the Galactic HQ at the cap of 60, right after Cyrus 2, in a Trick Room that never ends. Ian picked the direction on 2026-12-22 (Wailord, Stakataka and Rhyperior, all moving before nearly everything the player owns). It is built hard on purpose, to be softened after the playtest. The checks put it level with Cyrus 2. Ian beat it blind in the OxiDex on 2026-12-22 (below) and chose to land it as he fought it. Nobody has played it in the game yet.
 
 ## Summary
 
@@ -66,7 +66,7 @@ Three changes tried, on boxes 1 to 3:
 | The Lum Berry, and Zen Headbutt for Earthquake | 33% | 50 turns, about one faint |
 | The Lum Berry, and Dhelmise's Power Belt for a Miracle Seed | 44% | as with the Lum Berry alone |
 
-On the same scale Cyrus 2 stood at 38 percent. The full planner has not played these changes.
+On the same scale Cyrus 2 stood at 38 percent. The full planner has not played these changes. Ian kept the team as it is ("Option C", 2026-12-22), so the trick stays as a reward for the player who finds it, and these stand as further softening dials.
 
 ## The softening dials
 

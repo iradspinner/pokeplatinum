@@ -75,6 +75,10 @@
 #include "system.h"
 #include "text.h"
 #include "trainer_info.h"
+
+#ifdef OXIDE_SELFTEST
+#include "self_test.h"
+#endif
 #include "unk_0201567C.h"
 
 #include "res/text/bank/battle_strings.h"
@@ -3478,6 +3482,9 @@ static void Task_RecordingSetCommandSelection(SysTask *task, void *data)
     CommandSetData *commandSetData = data;
     u8 v1;
 
+#ifdef OXIDE_SELFTEST
+    SelfTest_SetInputKind(SELF_TEST_INPUT_COMMAND);
+#endif
     if (BattleSystem_ReadNextRecordedInput(commandSetData->battleSys, commandSetData->battler, &v1) == 1) {
         BattleDisplay_StopPlaybackAlt(commandSetData->battleSys);
     }
@@ -3634,6 +3641,9 @@ static void Task_RecordingShowMoveSelectMenu(SysTask *task, void *data)
     MoveSelectMenuData *moveSelectMenuData = data;
     u8 moveSlot;
 
+#ifdef OXIDE_SELFTEST
+    SelfTest_SetInputKind(SELF_TEST_INPUT_MOVE);
+#endif
     if (BattleSystem_ReadNextRecordedInput(moveSelectMenuData->battleSys, moveSelectMenuData->battler, &moveSlot) == 1) {
         BattleDisplay_StopPlaybackAlt(moveSelectMenuData->battleSys);
     }
@@ -3771,6 +3781,9 @@ static void Task_RecordingShowTargetSelectMenu(SysTask *task, void *data)
     TargetSelectMenuData *targetSelectMenuData = data;
     u8 v1;
 
+#ifdef OXIDE_SELFTEST
+    SelfTest_SetInputKind(SELF_TEST_INPUT_TARGET);
+#endif
     if (BattleSystem_ReadNextRecordedInput(targetSelectMenuData->battleSys, targetSelectMenuData->battler, &v1) == 1) {
         BattleDisplay_StopPlaybackAlt(targetSelectMenuData->battleSys);
     }
@@ -4580,6 +4593,9 @@ static void Task_RecordingShowPartyMenu(SysTask *task, void *data)
     PartyMenuData *partyMenuData = data;
     u8 v1;
 
+#ifdef OXIDE_SELFTEST
+    SelfTest_SetInputKind(SELF_TEST_INPUT_PARTY);
+#endif
     if (BattleSystem_ReadNextRecordedInput(partyMenuData->battleSys, partyMenuData->battler, &v1) == 1) {
         BattleDisplay_StopPlaybackAlt(partyMenuData->battleSys);
     }
@@ -4758,6 +4774,9 @@ static void Task_RecordingShowYesNoMenu(SysTask *task, void *data)
     YesNoMenuData *yesNoMenuData = data;
     u8 v1;
 
+#ifdef OXIDE_SELFTEST
+    SelfTest_SetInputKind(SELF_TEST_INPUT_YES_NO);
+#endif
     if (BattleSystem_ReadNextRecordedInput(yesNoMenuData->battleSys, yesNoMenuData->battler, &v1) == 1) {
         BattleDisplay_StopPlaybackAlt(yesNoMenuData->battleSys);
     }
@@ -5821,6 +5840,16 @@ void BattlerData_SetTaskFuncs(BattleSystem *battleSys, BattlerData *battlerData)
             }
         }
     }
+
+#ifdef OXIDE_SELFTEST
+    if (SelfTest_IsScripted(battlerData->battler)) {
+        battlerData->taskFuncs.setCommandSelection = &Task_RecordingSetCommandSelection;
+        battlerData->taskFuncs.showMoveSelectMenu = &Task_RecordingShowMoveSelectMenu;
+        battlerData->taskFuncs.showTargetSelectMenu = &Task_RecordingShowTargetSelectMenu;
+        battlerData->taskFuncs.showPartyMenu = &Task_RecordingShowPartyMenu;
+        battlerData->taskFuncs.showYesNoMenu = &Task_RecordingShowYesNoMenu;
+    }
+#endif
 }
 
 u8 BattlerData_GetBattlerType(BattlerData *battlerData)
