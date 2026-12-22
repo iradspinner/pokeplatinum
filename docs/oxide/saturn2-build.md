@@ -1,6 +1,6 @@
 # Saturn 2's build: the bottom of the ladder
 
-Saturn 2 closes the Galactic HQ at the cap of 60, right after Cyrus 2, in a Trick Room that never ends. Ian picked the direction on 2026-12-22 (Wailord, Stakataka and Rhyperior, all moving before nearly everything the player owns). It is built hard on purpose, to be softened after the playtest. The quick checks put it level with Cyrus 2. It is saved on its thread's branch, not landed, and nobody has played it.
+Saturn 2 closes the Galactic HQ at the cap of 60, right after Cyrus 2, in a Trick Room that never ends. Ian picked the direction on 2026-12-22 (Wailord, Stakataka and Rhyperior, all moving before nearly everything the player owns). It is built hard on purpose, to be softened after the playtest. The checks put it level with Cyrus 2. It is saved on its thread's branch, not landed, and nobody has played it.
 
 ## Summary
 
@@ -44,7 +44,12 @@ One Macho Brace on the player's side, 100 fights a cell, the best holder in each
 | 2 | 41% | 68% | Bronzong |
 | 3 | 37% | 60% | Palossand |
 
-The full planner is playing a small sample of this fight and Cyrus 2 on the same boxes; its result goes here.
+The full planner, which plays the scorer's way, took the screen's best six into seven fights a box. The sample is small, so the two rows are level, no closer than that.
+
+| Fight | Won, boxes 1 to 3 | Won in all | Faints a fight | Turns a fight |
+|---|---|---:|---:|---:|
+| Cyrus 2, as landed | 7, 5, 7 of 7 | 19 of 21 | 2.86 | 16 |
+| This build | 5, 6, 6 of 7 | 17 of 21 | 2.90 | 22 |
 
 ## The softening dials
 
@@ -74,4 +79,5 @@ Every move is on its member's lists at its level by the OxiDex's check except Bo
 | Trainer lint | no findings |
 | `make rom` | built |
 | test_trainers | 44 of 44 |
+| the gate, `integrate.sh --verify-only`, with `oxide` merged in | 36 passed, 2 failed for reasons outside this build: the commit guard test also fails on `oxide` in this cloud container, and the reward placement test needs history a shallow clone lacks |
 | test_b1, test_learncheck, test_learnrewrite, test_plfixes | need the PC's reference files; they run at the landing |
