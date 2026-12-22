@@ -4,7 +4,7 @@ This answers Ian's request of 2026-10-14. He asked for the working moves among t
 
 ## Summary
 
-**Status (2026-10-14): applied.** Ian approved the placements: he "broadly agree[s] with all of your placements; I approve the changes." Commit f5672c2460 writes every player home in the tables below into the level-up lists, each at its proposed level: 117 entries for 46 moves, on 105 species and Rotom's five form records. The exceptions are these. Pelipper takes Hurricane at 58 in place of Aeroblast at 55, Ian's exception to R37. Of the either-or homes (the Overseer, 2026-10-14), Articuno takes Glaciate at 54 and not Freezing Glare, Alakazam takes Luster Purge at 58 and Psycho Boost stays trainer only, and the Onix line keeps Curse without Coil. Upper Hand's and Burning Jealousy's homes wait on in-game checks 81 and 83, and every trainer home waits on its boss's redesign. Each row that was not applied says so in its last column.
+**Status (2026-10-14): applied.** Ian approved the placements: he "broadly agree[s] with all of your placements; I approve the changes." Commit f5672c2460 writes every player home in the tables below into the level-up lists, each at its proposed level: 117 entries for 46 moves, on 105 species and Rotom's five form records. The exceptions are these. Pelipper takes Hurricane at 58 in place of Aeroblast at 55, Ian's exception to R37. Of the either-or homes (the Overseer, 2026-10-14), Articuno takes Glaciate at 54 and not Freezing Glare, Alakazam takes Luster Purge at 58 and Psycho Boost stays trainer only, and the Onix line keeps Curse without Coil. Upper Hand's and Burning Jealousy's homes followed on 2026-12-22, once the self-playing kit had seen both moves work (in-game checks 81 and 83), and every trainer home waits on its boss's redesign. Each row that was not applied says so in its last column.
 
 **Outcome.** The request covers 88 moves: the audit's 53 ordinary moves that no species learns, and the 35 that only unobtainable species learn. The day's changes gave none of them a learner, so all 88 are still stranded. 82 ran in Oxide's engine as written when this was read, and 84 do since Eerie Spell and Burning Bulwark were fixed the same day. This page proposes player homes for 48 of them, about a hundred homes in all. It keeps 6 for trainers only and recommends leaving the other 28 unused. Each home gives a line, a level, where the move stands on its type's ladder, and what it changes for that line.
 
@@ -28,13 +28,12 @@ This answers Ian's request of 2026-10-14. He asked for the working moves among t
 **What Ian picked (2026-10-14).**
 1. Every home in the tables below stays. Each player pick is a level-up entry and needs no new mechanic.
 2. Hurricane: Pelipper takes it at 58 as an exception to R37, as the rewrite kept Head Smash. The exception is recorded in `learncheck.R37_EXCEPTIONS`, which check 19 passes over.
-3. Upper Hand and Burning Jealousy: their homes wait for in-game checks 81 and 83 (the tracker's Scheduled list).
+3. Upper Hand and Burning Jealousy: their homes were applied on 2026-12-22, after the self-playing kit passed in-game checks 81 and 83.
 4. Trainer homes: each one changes a boss's team, so each is a question about that fight, asked once Ian wants it.
 
 **Difficulty.** The earliest homes sit in Gardenia's split. They go to lines that are not counterpieces to Roark or Gardenia in `boss-shapes.md`, so none is material for those two fights. A trainer home is material for its boss.
 
 **Next steps and time.**
-- Upper Hand's and Burning Jealousy's homes: a few minutes each, then a rebuild, when checks 81 and 83 pass (the tracker's Scheduled list).
 - Each trainer home Ian takes: that boss's team change, then its reading, at 1 to 2 hours of machine time a boss.
 
 ## How the homes were chosen
@@ -60,7 +59,7 @@ Oxide's numbers are used throughout. Several of these moves came from Hardlove's
 
 Eerie Spell and Burning Bulwark were on this list when it was read. Since 2026-10-14 Eerie Spell drains 3 PP from the target's last move after its hit (5af14b9ad6), and Burning Bulwark burns an attacker that makes contact with it (f7e79aac46). Their in-game checks (test-kit sets 85 and 86) wait on Ian, and neither move has a home on this page yet.
 
-Upper Hand and Burning Jealousy were broken when the balance rules were written. The move reworks made both work on 2026-10-07, but their in-game checks (81 and 83 in `ingame-checklist.md`) still wait on Ian, and the generator holds both off player lists until then. Their homes below are for after those checks.
+Upper Hand and Burning Jealousy were broken when the balance rules were written. The move reworks made both work on 2026-10-07, and the self-playing kit saw both work on 2026-12-22 (in-game checks 81 and 83), so their homes below are applied.
 
 The generator read Mighty Cleave as not working until 2026-10-21. Its effect script is a plain hit, which is right, since the Protect bypass comes from its missing Protect flag. The stub check (`pokedex.stub_effects`) takes any donor effect whose script copies the plain hit's for a placeholder unless it is listed as done in C, and IGNORE_PROTECT was not listed. Ian ruled on 2026-10-21 that it is no stub (the AI catch-up re-read's fourth decision), and it is listed now, so the generator, the OxiDex and the move pool survey all read it as working; the homes below were placed by hand before that.
 
@@ -94,12 +93,12 @@ Physical, 90 in Oxide, 100%, 15 PP; lowers the target's Defense a stage every hi
 | Salazzle | | | Its later-game home, but Salazzle is special (Sp. Atk 111, Attack 64), so a physical move is off its better stat. A trainer's Salazzle in a double battle could soften a target for a physical partner | trainer |
 
 #### Burning Jealousy
-Special, 70, 100%, 5 PP; burns every target whose stats rose that turn. Works in the engine since 2026-10-07; check 83 waits on Ian. A TM for most Fire and Dark lines in the later games. No simulator gap.
+Special, 70, 100%, 5 PP; burns every target whose stats rose that turn. Works in the engine since 2026-10-07; seen in the self-playing kit on 2026-12-22 (check 83). A TM for most Fire and Dark lines in the later games. No simulator gap.
 
 | Home | Level | Ladder | What it changes | For |
 |---|---|---|---|---|
 | Jupiter's Spiritomb (Spear Pillar, Stark Mountain), or Flint's Houndoom | | | It punishes the player's setup turn, which the player plans around. Material for that fight | trainer |
-| Mismagius | 50, Byron | by hand | Fire coverage for a Ghost type into Byron's Steel types, which Ghost moves have hit at neutral since 2026-11-03 (they were resisted when this was written). Its first Fire move is Mystical Fire at 63. The burn lands only on a turn the foe set up | player; not applied, waits on check 83 |
+| Mismagius | 50, Byron | by hand | Fire coverage for a Ghost type into Byron's Steel types, which Ghost moves have hit at neutral since 2026-11-03 (they were resisted when this was written). Its first Fire move is Mystical Fire at 63. The burn lands only on a turn the foe set up | player |
 
 #### Heat Crash
 Physical; power from the user's weight against the target's, 120 at five times down to 40. A TM for heavy lines in the later games. Gap: the calculator gives it no row, so the readings never let it hurt anything (open).
@@ -173,12 +172,12 @@ Physical, 40, 100%, 20 PP; raises the user's Attack a stage every hit. A punch, 
 | Pawmo | 20, Gardenia | climbs | Pawmo's only Fighting move is Arm Thrust (25) until Pawmot's Close Combat at 49. With Iron Fist, its third slot, it hits for 48 | player |
 
 #### Upper Hand
-Physical, 65, 100%, 15 PP, priority +3; works only when the target chose a priority move, and flinches it. Works in the engine since 2026-10-07; check 81 waits on Ian. A TM for most Fighting lines in the later games. No simulator gap.
+Physical, 65, 100%, 15 PP, priority +3; works only when the target chose a priority move, and flinches it. Works in the engine since 2026-10-07; seen in the self-playing kit on 2026-12-22 (check 81). A TM for most Fighting lines in the later games. No simulator gap.
 
 | Home | Level | Ladder | What it changes | For |
 |---|---|---|---|---|
-| Mienfoo, Mienshao | 41, 42, Wake | by hand | An answer to trainers' priority (Fake Out, Sucker Punch, Aqua Jet, Bullet Punch, ExtremeSpeed), which Ian counts as part of planning. It adds no raw power | player; not applied, waits on check 81 |
-| Hawlucha | 30, Fantina | by hand | The same answer on a fast wrestler | player; not applied, waits on check 81 |
+| Mienfoo, Mienshao | 41, 42, Wake | by hand | An answer to trainers' priority (Fake Out, Sucker Punch, Aqua Jet, Bullet Punch, ExtremeSpeed), which Ian counts as part of planning. It adds no raw power | player |
+| Hawlucha | 30, Fantina | by hand | The same answer on a fast wrestler | player |
 
 #### Circle Throw
 Physical, 60, 95% in Oxide, 10 PP, priority -6; drags the target out for a random member of its party. Poliwrath and the Clobbopus line learn it in Legends Z-A. Gap: the readings never drag the target out (open).

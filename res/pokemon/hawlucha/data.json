@@ -81,6 +81,10 @@
                 "MOVE_TAILWIND"
             ],
             [
+                30,
+                "MOVE_UPPER_HAND"
+            ],
+            [
                 32,
                 "MOVE_DUAL_WINGBEAT"
             ],
