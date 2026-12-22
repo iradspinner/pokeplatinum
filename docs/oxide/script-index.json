@@ -19247,7 +19247,7 @@
    "entries": {
     "trainers": [
      {"command": "StartTrainerBattle", "file": "scripts_distortion_world_b7f", "how": "StartTrainerBattle", "line": 60, "origin": "vanilla", "reached": false, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_GALACTIC_BOSS_CYRUS_DISTORTION_WORLD", "value": 404, "when": ""}]}]},
-     {"command": "StartTrainerBattle", "file": "scripts_distortion_world_b7f", "how": "StartTrainerBattle", "line": 64, "origin": "added", "reached": false, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_GALACTIC_BOSS_CYRUS_DISTORTION_WORLD_MINDS", "value": 833, "when": ""}]}], "source": "unclear"}
+     {"command": "StartTrainerBattle", "commit": "e6d43dfe9", "file": "scripts_distortion_world_b7f", "how": "StartTrainerBattle", "line": 64, "origin": "added", "reached": false, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_GALACTIC_BOSS_CYRUS_DISTORTION_WORLD_MINDS", "value": 833, "when": ""}]}], "source": "Oxide"}
     ],
     "vars": [
      {"at": ["scripts_distortion_world_b7f:139", "scripts_init_distortion_world_b7f:9"], "name": "VAR_DISTORTION_WORLD_PROGRESS", "op": "check", "origin": "vanilla", "reached": true, "var": 16469},
@@ -19760,11 +19760,10 @@
    "vanilla": 4
   },
   "trainers": {
-   "Oxide": 37,
+   "Oxide": 38,
    "base ROM": 70,
    "gone": 15,
    "total": 614,
-   "unclear": 1,
    "vanilla": 506
   },
   "vars": {

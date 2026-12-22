@@ -14,7 +14,7 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 | Eggs given | 3 | 1 | 0 | 2 | 0 | 1 |
 | Trades | 4 | 4 | 0 | 0 | 0 | 0 |
 | Static and legendary battles | 31 | 15 | 15 | 1 | 0 | 2 |
-| Trainer battles | 614 | 506 | 70 | 37 | 1 | 15 |
+| Trainer battles | 614 | 506 | 70 | 38 | 0 | 15 |
 | Items given | 218 | 102 | 24 | 92 | 0 | 34 |
 | Item balls | 259 | 125 | 62 | 72 | 0 | 204 |
 | Hidden items | 113 | 105 | 0 | 8 | 0 | 157 |
@@ -4805,7 +4805,7 @@ Started by the engine by number (src/overlay009/ov9_02249960.c), not by an event
 Trainer battles:
 
 - StartTrainerBattle: against TRAINER_GALACTIC_BOSS_CYRUS_DISTORTION_WORLD (Cyrus, level 65, 6 Pokemon), by name. Unreached. Vanilla. `scripts_distortion_world_b7f.s:60`
-- StartTrainerBattle: against TRAINER_GALACTIC_BOSS_CYRUS_DISTORTION_WORLD_MINDS (Cyrus, level 65, 6 Pokemon), by name. Unreached. Added, origin unclear. `scripts_distortion_world_b7f.s:64`
+- StartTrainerBattle: against TRAINER_GALACTIC_BOSS_CYRUS_DISTORTION_WORLD_MINDS (Cyrus, level 65, 6 Pokemon), by name. Unreached. Added by Oxide (e6d43dfe9). `scripts_distortion_world_b7f.s:64`
 
 Variables:
 
