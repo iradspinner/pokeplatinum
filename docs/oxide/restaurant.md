@@ -1,12 +1,12 @@
 # The Seven Stars Restaurant
 
-Built 2026-12-22 on `claude/project-thread-np29nh`, not landed and not seen in game. The teams are Claude's drafts and wait for Ian's word. The simulator's simple player beats each meal in about half its fights and the chef's special in about a third.
+Built 2026-12-22 on `claude/project-thread-np29nh`, approved by Ian the same day, and not yet seen in game. The simulator's simple player beats each meal in about half its fights and the chef's special in about a quarter.
 
 ## What Ian decided
 
 All on 2026-12-22.
 
-- The restaurant, whose door is on Valor Lakefront, stays closed until the Galactic story is over. It then offers a one-time meal fight for a Mint, and a chef's special: a very hard double at about level 66 to 67, hard even right before the Elite Four.
+- The restaurant, whose door is on Valor Lakefront, stays closed until the Galactic story is over. It then offers a one-time meal fight for a Mint, and a chef's special: a very hard double at about level 66 to 67, hard even right before the Elite Four. His later word that day set it at 68 to 69, with no honour cap.
 - One meal for the whole run. There are five dishes, one a flavor, each with its own team. The Mint is random within its flavor: the player knows which stat goes up, not which goes down.
 - The chef's special is "Slow food", and its prize is the Leftovers. The ball that held them in Victory Road is gone.
 - Mints and Bottle Caps come from optional bosses only: one random Mint from Dahlia, one from the meal, and three Bottle Caps from Argenta. Every other one left the game, because they make every run's Pokemon the same.
@@ -23,12 +23,12 @@ Slowking sets Trick Room while Hariyama flinches one Pokemon with Fake Out. Clef
 
 | Trainer | Pokemon | Lv. | Item | Ability | Nature | Moves |
 |---|---|---|---|---|---|---|
-| Basil | Slowking | 66 | Macho Brace | Regenerator | Quiet | Trick Room, Psychic, Scald, Fire Blast |
-| Basil | Dhelmise | 66 | Miracle Seed | Steelworker | Relaxed | Power Whip, Poltergeist, Heavy Slam, Shadow Sneak |
-| Basil | Snorlax | 67 | Sitrus Berry | Thick Fat | Brave | Belly Drum, Double-Edge, High Horsepower, Crunch |
-| Rosemary | Hariyama | 66 | Flame Orb | Guts | Brave | Fake Out, Close Combat, Facade, Knock Off |
-| Rosemary | Clefable | 66 | Iron Ball | Magic Guard | Quiet | Follow Me, Moonblast, Trick Room, Fire Blast |
-| Rosemary | Garganacl | 66 | Leftovers | Purifying Salt | Relaxed | Salt Cure, Rock Slide, High Horsepower, Recover |
+| Basil | Slowking | 68 | Macho Brace | Regenerator | Quiet | Trick Room, Psychic, Scald, Fire Blast |
+| Basil | Dhelmise | 68 | Miracle Seed | Steelworker | Relaxed | Power Whip, Poltergeist, Heavy Slam, Shadow Sneak |
+| Basil | Snorlax | 69 | Sitrus Berry | Thick Fat | Brave | Belly Drum, Double-Edge, High Horsepower, Crunch |
+| Rosemary | Hariyama | 68 | Flame Orb | Guts | Brave | Fake Out, Close Combat, Facade, Knock Off |
+| Rosemary | Clefable | 68 | Iron Ball | Magic Guard | Quiet | Follow Me, Moonblast, Trick Room, Fire Blast |
+| Rosemary | Garganacl | 68 | Leftovers | Purifying Salt | Relaxed | Salt Cure, Rock Slide, High Horsepower, Recover |
 
 The team was pitched with Crawdaunt and Arboliva. The checks found it far too easy that way (70 percent won), so Dhelmise and Hariyama took their seats.
 
@@ -95,14 +95,14 @@ Forty random sixes drawn from twenty strong Pokemon, ten fights each, played by 
 
 | Fight | Won | Pokemon lost |
 |---|---|---|
-| Chef's special | 36% | 5.3 |
-| Chef's special, box at 76 | 88% | 3.6 |
+| Chef's special, box at 68 | 26% | 5.6 |
+| Chef's special, box at 71 | 40% | 5.2 |
 | Spicy | 60% | 4.7 |
 | Sweet | 57% | 4.8 |
 | Bitter | 54% | 4.9 |
 | Sour | 54% | 4.9 |
 | Dry | 49% | 5.0 |
 
-At 76, eight levels above the chef's team, the special is much milder. That is the price of a level fixed at 66 to 67.
+The cap is 68 when the restaurant opens and 71 from Volkner's badge until the player enters the Elite Four, so 71 is the highest box the chef should meet. At 66 to 67 the simple player won 36 percent at 68 and 55 percent at 71.
 
 The self-playing kit fought each pair six times with the real teams and the game's own AI. Trick Room came out on the first turn in all six of the chef's fights, and Follow Me nine times over the six. Belly Drum came out in 5 of 12 fights set up for it. Six of the 36 fights stopped at a level-up's stat window, which waits for a button the kit does not press; that is the kit's limit, not a hang in the game.

@@ -14,7 +14,7 @@
         {
             "species": "SPECIES_SLOWKING",
             "form": 0,
-            "level": 66,
+            "level": 68,
             "item": "ITEM_MACHO_BRACE",
             "moves": [
                 "MOVE_TRICK_ROOM",
@@ -31,7 +31,7 @@
         {
             "species": "SPECIES_DHELMISE",
             "form": 0,
-            "level": 66,
+            "level": 68,
             "item": "ITEM_MIRACLE_SEED",
             "moves": [
                 "MOVE_POWER_WHIP",
@@ -48,7 +48,7 @@
         {
             "species": "SPECIES_SNORLAX",
             "form": 0,
-            "level": 67,
+            "level": 69,
             "item": "ITEM_SITRUS_BERRY",
             "moves": [
                 "MOVE_BELLY_DRUM",

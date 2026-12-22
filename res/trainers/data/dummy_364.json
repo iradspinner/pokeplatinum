@@ -13,7 +13,7 @@
         {
             "species": "SPECIES_HARIYAMA",
             "form": 0,
-            "level": 66,
+            "level": 68,
             "item": "ITEM_FLAME_ORB",
             "moves": [
                 "MOVE_FAKE_OUT",
@@ -30,7 +30,7 @@
         {
             "species": "SPECIES_CLEFABLE",
             "form": 0,
-            "level": 66,
+            "level": 68,
             "item": "ITEM_IRON_BALL",
             "moves": [
                 "MOVE_FOLLOW_ME",
@@ -47,7 +47,7 @@
         {
             "species": "SPECIES_GARGANACL",
             "form": 0,
-            "level": 66,
+            "level": 68,
             "item": "ITEM_LEFTOVERS",
             "moves": [
                 "MOVE_SALT_CURE",

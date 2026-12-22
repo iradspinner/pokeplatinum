@@ -137,7 +137,7 @@
          "trainers": ["TRAINER_DUMMY_009", "TRAINER_DUMMY_050"],
          "partners": ["TRAINER_DUMMY_051", "TRAINER_DUMMY_052", "TRAINER_DUMMY_054", "TRAINER_DUMMY_062", "TRAINER_DUMMY_063", "TRAINER_DUMMY_064"]},
         {"key": "argenta", "label": "Argenta", "split": "Byron", "sheet_ace": null,
-         "note": "Argenta, the Hall Matron, a Frontier Brain and an optional boss (Ian, 2026-11-01; docs/oxide/archive/splits/argenta-place.md): she stands at the west end of Pal Park lobby's north gallery once the partner double is won (VAR_PAL_PARK_LOBBY_STATE 2), asks before the fight, an ordinary single battle, and her win gives a Gold Bottle Cap and three Bottle Caps once. It sits in Barry 5's stretch after the Pal Park double, under his honour cap of 50, with no cap of its own; her six are all at 50 (Ian, 2026-10-31, byron-brains-check.md).",
+         "note": "Argenta, the Hall Matron, a Frontier Brain and an optional boss (Ian, 2026-11-01; docs/oxide/archive/splits/argenta-place.md): she stands at the west end of Pal Park lobby's north gallery once the partner double is won (VAR_PAL_PARK_LOBBY_STATE 2), asks before the fight, an ordinary single battle, and her win gives three Bottle Caps once (Ian, 2026-12-22, who took out the Gold one). It sits in Barry 5's stretch after the Pal Park double, under his honour cap of 50, with no cap of its own; her six are all at 50 (Ian, 2026-10-31, byron-brains-check.md).",
          "trainers": ["TRAINER_DUMMY_086"]},
         {"key": "barry_5", "label": "Barry 5", "split": "Byron", "sheet_ace": 49,
          "honour_cap": 50, "beaten": {"var": "VAR_CANALAVE_CITY_STATE", "at_least": 1},
