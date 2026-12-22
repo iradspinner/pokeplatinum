@@ -103,7 +103,9 @@ def check_ticks(results, data, root):
             results.append(("clearing leaves what the save has", areaitems.state(save)["by_hand"] == 0
                             and ball["id"] in areaitems.state(save)["had"] and not areaitems.state(None)["had"], ""))
             older = T.make_save([], {}, box_size=T.BOX_SIZE_30, normal_size=T.NORMAL_SIZE - 4)
-            results.append(("a save on an older layout ticks nothing", areaitems.from_save(older) == {}, ""))
+            got = areaitems.state(older)
+            results.append(("a save on an older layout ticks nothing and says why",
+                            not got["had"] and "older" in (got["save_error"] or ""), f"{got}"))
         finally:
             if old is None:
                 os.environ.pop("OXIDEX_ITEMS", None)
