@@ -1363,7 +1363,8 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   a Choice item, and every item shows a price above 0 BP.
 - [ ] **Pickup and Arboliva** (the same branch). A Phanpy with Pickup and an
   empty hand comes out of some battles holding a Berry, a ball or a medicine.
-  Arboliva's summary shows Thick Fat.
+  Arboliva's summary shows Harvest, and a Sitrus Berry it eats in battle grows
+  back at the end of some turns.
 ## 5. The ordinary ROM, after the League
 
 On a save with the National Dex and the game beaten:
