@@ -5527,6 +5527,9 @@ static BOOL BtlCmd_TryStealItem(BattleSystem *battleSys, BattleContext *battleCt
     if (BattleSystem_GetBattlerSide(battleSys, battleCtx->attacker) && (battleType & BATTLE_TYPE_FRONTIER_LINK) == FALSE) {
         // AI trainers are unable to steal items outside of the Battle Frontier. PvP trainers can steal items.
         BattleScript_Iter(battleCtx, jumpOnFail);
+    } else if (BattleSystem_IsTrainersItem(battleSys, battleCtx->attacker, battleCtx->defender)) {
+        // Oxide: the player cannot steal from a trainer.
+        BattleScript_Iter(battleCtx, jumpOnFail);
     } else if (battleCtx->sideConditions[attackingSide].knockedOffItemsMask & FlagIndex(battleCtx->selectedPartySlot[battleCtx->attacker])) {
         // The attacker has an item which has been suppressed.
         BattleScript_Iter(battleCtx, jumpOnFail);
@@ -6868,6 +6871,9 @@ static BOOL BtlCmd_TrySwapItems(BattleSystem *battleSys, BattleContext *battleCt
     int defending = BattleSystem_GetBattlerSide(battleSys, battleCtx->defender);
 
     if (BattleSystem_GetBattlerSide(battleSys, battleCtx->attacker) && (battleType & BATTLE_TYPE_FRONTIER_LINK) == FALSE) {
+        BattleScript_Iter(battleCtx, jumpOnFail);
+    } else if (BattleSystem_IsTrainersItem(battleSys, battleCtx->attacker, battleCtx->defender)) {
+        // Oxide: the player cannot swap items with a trainer.
         BattleScript_Iter(battleCtx, jumpOnFail);
     } else if ((battleCtx->sideConditions[attacking].knockedOffItemsMask & FlagIndex(battleCtx->selectedPartySlot[battleCtx->attacker]))
         || (battleCtx->sideConditions[defending].knockedOffItemsMask & FlagIndex(battleCtx->selectedPartySlot[battleCtx->defender]))) {
@@ -10701,7 +10707,8 @@ static BOOL BtlCmd_AbilityStatChangeFromVar(BattleSystem *battleSys, BattleConte
  * not taken while a Knock Off keeps either battler's item from use, from or
  * by a Multitype holder, when it is a Griseous Orb or Mail, when the
  * attacker spent a Custap Berry or a Quick Claw's turn, or when the
- * attacker has Sticky Hold. Unlike Thief, a battler on the enemy side may
+ * attacker has Sticky Hold, or when the player's holder would take a
+ * trainer's item. Unlike Thief, a battler on the enemy side may
  * take the item, as in the later games; the player's Pokemon gets it back
  * after the battle, as it does any item it lost.
  *
@@ -10720,6 +10727,7 @@ static BOOL BtlCmd_TryPickpocket(BattleSystem *battleSys, BattleContext *battleC
     int holderSide = BattleSystem_GetBattlerSide(battleSys, battleCtx->defender);
 
     if (DEFENDING_MON.heldItem
+        || BattleSystem_IsTrainersItem(battleSys, battleCtx->defender, battleCtx->attacker)
         || (battleCtx->sideConditions[holderSide].knockedOffItemsMask & FlagIndex(battleCtx->selectedPartySlot[battleCtx->defender]))
         || Battler_Ability(battleCtx, battleCtx->attacker) == ABILITY_MULTITYPE
         || Battler_Ability(battleCtx, battleCtx->defender) == ABILITY_MULTITYPE
