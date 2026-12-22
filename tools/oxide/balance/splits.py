@@ -909,7 +909,8 @@ def item_reach():
     its drained or low-water variant, two Old Chateau rooms, a hidden item on
     the seam of two maps (where one copy lies off its map's tiles). It
     counts once, from the copy reached in the earliest split, a copy the
-    flood reaches before one it does not. Before this, 17 copies counted
+    flood reaches before one it does not, and never before the split the
+    walk of the whole game first gets to it in (_walked). Before this, 17 copies counted
     twice, and Lake Verity's sealed low-water copy kept TM38 in Roark's."""
     return [row for row, _maps in pickups().values()]
 
@@ -923,7 +924,22 @@ def pickups():
 
     def rank(row):
         return (row[4] == "unreached", SPLITS.index(row[0]) if row[0] in SPLITS else len(SPLITS))
-    return {key: (min(rows, key=rank), sorted({r[1] for r in rows})) for key, rows in copies.items()}
+    return {key: (_walked(key, min(rows, key=rank)), sorted({r[1] for r in rows})) for key, rows in copies.items()}
+
+
+def _walked(key, row):
+    """A pickup's row, held back to the split the walk of the whole game
+    first gets to it in (walk.needs_of), where that is later: the flood of
+    its own map starts at every door, so it cannot see that a door is itself
+    across water (Ian, 2026-12-22: 34 items counted too early)."""
+    from . import walk
+    split, usable, flags = row[0], field_move_splits(), flag_values()
+    flag = flags["HIDDEN_ITEM_FLAGS_START"] + key - HIDDEN_ITEM_SCRIPT if isinstance(key, int) else flags.get(key)
+    moves = [m for m in walk.needs_of().get(flag, ()) if m in usable]
+    last = max((usable[m] for m in moves), key=SPLITS.index, default=None)
+    if split not in SPLITS or last is None or SPLITS.index(last) <= SPLITS.index(split):
+        return row
+    return (last, *row[1:4], " and ".join(sorted(m for m in moves if usable[m] == last)))
 
 
 def _item_copies(stages):

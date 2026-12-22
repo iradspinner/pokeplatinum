@@ -43,10 +43,7 @@ _063:
     GoTo _179
 
 _spiky_shield:
-    // {0} protected itself!
-    PrintMessage BattleStrings_Text_PokemonProtectedItself_Ally, TAG_NICKNAME, BTLSCR_DEFENDER
-    Wait 
-    WaitButtonABTime 30
+    Call BATTLE_SUBSCRIPT_PROTECTED_ITSELF
     // Oxide: an eighth of the attacker's maximum HP, at least 1, unless it
     // has Magic Guard, as Rough Skin takes.
     CheckAbility CHECK_HAVE, BTLSCR_ATTACKER, ABILITY_MAGIC_GUARD, _179
@@ -61,10 +58,7 @@ _spiky_shield:
     GoTo _179
 
 _baneful_bunker:
-    // {0} protected itself!
-    PrintMessage BattleStrings_Text_PokemonProtectedItself_Ally, TAG_NICKNAME, BTLSCR_DEFENDER
-    Wait 
-    WaitButtonABTime 30
+    Call BATTLE_SUBSCRIPT_PROTECTED_ITSELF
     // Oxide: poison the attacker if it has no status yet, as hg-engine
     // does. The poison subscript's own checks decide the rest: Poison and
     // Steel types, Immunity, Safeguard and the attacker's own Substitute
@@ -76,10 +70,7 @@ _baneful_bunker:
     GoTo _179
 
 _burning_bulwark:
-    // {0} protected itself!
-    PrintMessage BattleStrings_Text_PokemonProtectedItself_Ally, TAG_NICKNAME, BTLSCR_DEFENDER
-    Wait 
-    WaitButtonABTime 30
+    Call BATTLE_SUBSCRIPT_PROTECTED_ITSELF
     // Oxide: burn the attacker if it has no status yet, as hg-engine does
     // (Ian, 2026-10-14). The burn subscript's own checks decide the rest:
     // Fire types, Safeguard and the attacker's own Substitute stop it
@@ -92,10 +83,7 @@ _burning_bulwark:
     GoTo _179
 
 _silk_trap:
-    // {0} protected itself!
-    PrintMessage BattleStrings_Text_PokemonProtectedItself_Ally, TAG_NICKNAME, BTLSCR_DEFENDER
-    Wait 
-    WaitButtonABTime 30
+    Call BATTLE_SUBSCRIPT_PROTECTED_ITSELF
     // Oxide: the attacker's Speed falls a stage, as in hg-engine; nothing
     // happens once it is at -6.
     CompareMonDataToValue OPCODE_EQU, BTLSCR_ATTACKER, BATTLEMON_SPEED_STAGE, 0, _179
@@ -103,10 +91,7 @@ _silk_trap:
     GoTo _contact_stat_drop
 
 _obstruct:
-    // {0} protected itself!
-    PrintMessage BattleStrings_Text_PokemonProtectedItself_Ally, TAG_NICKNAME, BTLSCR_DEFENDER
-    Wait 
-    WaitButtonABTime 30
+    Call BATTLE_SUBSCRIPT_PROTECTED_ITSELF
     // Oxide: the attacker's Defense falls two stages, as in hg-engine;
     // nothing happens once it is at -6.
     CompareMonDataToValue OPCODE_EQU, BTLSCR_ATTACKER, BATTLEMON_DEFENSE_STAGE, 0, _179
@@ -114,10 +99,7 @@ _obstruct:
     GoTo _contact_stat_drop
 
 _kings_shield:
-    // {0} protected itself!
-    PrintMessage BattleStrings_Text_PokemonProtectedItself_Ally, TAG_NICKNAME, BTLSCR_DEFENDER
-    Wait 
-    WaitButtonABTime 30
+    Call BATTLE_SUBSCRIPT_PROTECTED_ITSELF
     // Oxide: the attacker's Attack falls a stage, as in the later games and
     // hg-engine past Generation 7 (Ian, 2026-11-02: "Give it the Attack
     // drop"); nothing happens once it is at -6.
