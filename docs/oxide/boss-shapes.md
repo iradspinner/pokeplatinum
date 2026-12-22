@@ -93,9 +93,9 @@ The balance pass of step 12 erased most of these themes, and Ian restated them o
 
 | Trainer | Fights | Theme |
 |---|---|---|
-| Cyrus | Celestic ruins, Galactic HQ, Distortion World | Power: 18 different Pokemon over the three fights, no repeats, with his canon picks (Weavile, Honchkrow, Houndoom, Gyarados, Crobat) spread among them |
-| Mars | Valley Windworks, Lake Verity, Stark Mountain, Spear Pillar | The crazy cat lady: mostly cats, with her canon bat |
-| Jupiter | Eterna building, Stark Mountain, Spear Pillar | Nuisance and storm together, around Tangela (Tangrowth later) and Skuntank. Ian's idea for her last fight: a Drizzle Zapdos. He hesitates over Drapion and Spiritomb, Aaron's and Cynthia's keys |
+| Cyrus | Celestic ruins, Galactic HQ, Distortion World | Power: 18 different Pokemon over the three fights, no repeats, with his canon picks (Weavile, Honchkrow, Houndoom, Gyarados, Crobat) spread among them. The Distortion World has two hidden teams behind one Dusknoir (Ian, 2026-12-22, [cyrus3-build.md](cyrus3-build.md)) |
+| Mars | Valley Windworks, Lake Verity, Stark Mountain, Spear Pillar | The crazy cat lady: mostly cats, with her canon bat. Stark Mountain: Fake Out on every entry. Spear Pillar: a Slaking that Jupiter's gas sets loose (Ian's picks, 2026-12-22, [galactic-build.md](galactic-build.md)) |
+| Jupiter | Eterna building, Stark Mountain, Spear Pillar | Nuisance and storm together, around Tangela (Tangrowth later) and Skuntank. Stark Mountain: straight after Mars against the same six, a grown-up Eterna team of Ian's picking (Claydol, Hawlucha, Galarian Weezing, Crawdaunt, Tangrowth, Skuntank) where the answer to one lets the next set up. Spear Pillar: Galarian Weezing's gas (Ian's picks, 2026-12-22, [galactic-build.md](galactic-build.md)), which replaces his earlier idea of a Drizzle Zapdos. He hesitates over Drapion and Spiritomb, Aaron's and Cynthia's keys |
 | Saturn | Valor Cavern, Galactic HQ | Valor Cavern: poison and hazards (Ian, 2026-11-02, [saturn1-check.md](archive/splits/saturn1-check.md)); the HQ fight in permanent Trick Room, its slowest team moving first behind Speed-halving weights (Ian's pick, 2026-12-22, [saturn2-build.md](saturn2-build.md)) |
 | Officer Somnu | Valley Windworks, Lake Verity, Mt. Coronet 5F | Sleep |
 | Officer Moira | Eterna 3F, Lake Verity, Mt. Coronet 5F | Future Sight on every member that can learn it, with Ice and hail |

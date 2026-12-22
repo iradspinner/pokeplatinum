@@ -132,6 +132,23 @@
         "We lost the battle, but I was still\n",
         "able to learn something. Thank you."
       ]
+    },
+    {
+      "id": "StarkMountainRoom1_Text_PatchUpYourPokemon",
+      "en_US": [
+        "Jupiter: Patch up what you have left.\r",
+        "I won’t have it said that I only beat\n",
+        "Mars’s leftovers.\r",
+        "But whatever she put down stays down.\n",
+        "I’m not that generous.\r"
+      ]
+    },
+    {
+      "id": "StarkMountainRoom1_Text_LivingWereHealed",
+      "en_US": [
+        "The Pokémon still standing were\n",
+        "restored to full health.\r"
+      ]
     }
   ]
 }

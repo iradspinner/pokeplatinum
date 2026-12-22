@@ -445,6 +445,8 @@ static BOOL ScrCmd_TestKitStartWildBattle(ScriptContext *ctx);
 static BOOL ScrCmd_RaiseLevelCap(ScriptContext *ctx);
 static BOOL ScrCmd_GauntletStepOnLine(ScriptContext *ctx);
 static BOOL ScrCmd_GauntletIsOpen(ScriptContext *ctx);
+static BOOL ScrCmd_GetHiddenTeam(ScriptContext *ctx);
+static BOOL ScrCmd_HealLivingParty(ScriptContext *ctx);
 static BOOL ScrCmd_StartLegendaryBattle(ScriptContext *ctx);
 static BOOL ScrCmd_StartFatefulEncounter(ScriptContext *ctx);
 static BOOL ScrCmd_StartFirstBattle(ScriptContext *ctx);
@@ -7178,5 +7180,28 @@ static BOOL ScrCmd_GauntletIsOpen(ScriptContext *ctx)
     u16 *destVar = ScriptContext_GetVarPointer(ctx);
 
     *destVar = Gauntlet_IsOpen(ctx->fieldSystem);
+    return FALSE;
+}
+
+// Platinum Oxide: which of a trainer's two hidden teams this save file meets,
+// 0 or 1 (Cyrus in the Distortion World). It is read from the half of the
+// player's ID that the game never shows, which is rolled once when the save
+// is started. So a reset or a lost battle meets the same team again, nothing
+// on screen gives it away, and nothing new is stored in the save.
+static BOOL ScrCmd_GetHiddenTeam(ScriptContext *ctx)
+{
+    u16 *destVar = ScriptContext_GetVarPointer(ctx);
+    const TrainerInfo *trainerInfo = SaveData_GetTrainerInfo(ctx->fieldSystem->saveData);
+
+    *destVar = (TrainerInfo_ID(trainerInfo) >> 16) & 1;
+    return FALSE;
+}
+
+// Platinum Oxide: heal the party as HealParty does, but leave whatever has
+// fainted where it fell. It is for two boss fights in a row, where a Pokemon
+// lost in the first must not come back for the second (Ian, 2026-12-22).
+static BOOL ScrCmd_HealLivingParty(ScriptContext *ctx)
+{
+    Party_HealLivingMembers(SaveData_GetParty(ctx->fieldSystem->saveData));
     return FALSE;
 }

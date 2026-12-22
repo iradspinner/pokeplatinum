@@ -202,12 +202,24 @@ def version_for(root, constant, tag):
     return {"starter": starter, "gender": COUNTERPART_PLAYER_GENDER.get(who)}
 
 
+@functools.lru_cache(maxsize=2)
+def hidden_teams(root):
+    """{trainer constant: its team's name} for a fight with hidden teams
+    (fights.json's "hidden"): each save file meets one of them, and the
+    player cannot tell which until the fight shows it (Cyrus 3)."""
+    with open(os.path.join(root, FIGHTS), encoding="utf-8") as f:
+        return {c: name for x in json.load(f)["fights"] for c, name in x.get("hidden", {}).items()}
+
+
 def _variant_label(root, constant, tag):
     """What tells one of a fight's teams from the others: in a tag fight,
     the trainer ("Commander Mars"); in a fight kept once per starter, the
-    player it is for ("if you chose Turtwig", "Dawn, if you chose Turtwig")."""
+    player it is for ("if you chose Turtwig", "Dawn, if you chose Turtwig");
+    in a fight with hidden teams, the team's name ("hidden team: Blades")."""
     if tag:
         return _trainer_name(root, constant)
+    if constant in hidden_teams(root):
+        return f"hidden team: {hidden_teams(root)[constant]}"
     who = version_for(root, constant, tag) or {}
     chose = f"if you chose {dex.display_name(who['starter'])}" if who.get("starter") else constant
     try:

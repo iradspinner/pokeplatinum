@@ -10,52 +10,88 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_CLAYDOL",
-            "form": 0,
-            "level": 60,
-            "item": null,
-            "moves": [
-                "MOVE_PSYCHIC",
-                "MOVE_ANCIENT_POWER",
-                "MOVE_LIGHT_SCREEN",
-                "MOVE_REFLECT"
-            ],
-            "iv_scale": 239,
-            "ball_seal": 0,
-            "ability": 0,
-            "gender": null
-        },
-        {
             "species": "SPECIES_TORKOAL",
             "form": 0,
-            "level": 59,
-            "item": null,
+            "level": 58,
+            "item": "ITEM_HEAT_ROCK",
             "moves": [
+                "MOVE_LAVA_PLUME",
                 "MOVE_EARTH_POWER",
-                "MOVE_ERUPTION",
-                "MOVE_WILL_O_WISP",
-                "MOVE_SLUDGE_BOMB"
+                "MOVE_YAWN",
+                "MOVE_BODY_PRESS"
             ],
-            "iv_scale": 245,
+            "iv_scale": 255,
+            "nature": "NATURE_QUIET",
             "ball_seal": 0,
-            "ability": 0,
-            "gender": null
+            "ability": 3,
+            "gender": "male"
+        },
+        {
+            "species": "SPECIES_SHUCKLE",
+            "form": 0,
+            "level": 58,
+            "item": "ITEM_LUM_BERRY",
+            "moves": [
+                "MOVE_STEALTH_ROCK",
+                "MOVE_BODY_PRESS",
+                "MOVE_KNOCK_OFF",
+                "MOVE_ROCK_SLIDE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_BOLD",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": "male"
         },
         {
             "species": "SPECIES_UMBREON",
             "form": 0,
-            "level": 59,
-            "item": null,
+            "level": 58,
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_DARK_PULSE",
+                "MOVE_FOUL_PLAY",
+                "MOVE_MOONLIGHT",
+                "MOVE_TOXIC",
+                "MOVE_TAUNT"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": "male"
+        },
+        {
+            "species": "SPECIES_LICKILICKY",
+            "form": 0,
+            "level": 58,
+            "item": "ITEM_TOXIC_ORB",
+            "moves": [
+                "MOVE_BODY_SLAM",
+                "MOVE_EARTHQUAKE",
+                "MOVE_KNOCK_OFF",
+                "MOVE_POWER_WHIP"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_RELAXED",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": "male"
+        },
+        {
+            "species": "SPECIES_CLAYDOL",
+            "form": 0,
+            "level": 59,
+            "item": "ITEM_COLBUR_BERRY",
+            "moves": [
                 "MOVE_PSYCHIC",
-                "MOVE_CONFUSE_RAY",
+                "MOVE_EARTH_POWER",
+                "MOVE_ICE_BEAM",
                 "MOVE_CALM_MIND"
             ],
-            "iv_scale": 251,
+            "iv_scale": 255,
+            "nature": "NATURE_SASSY",
             "ball_seal": 0,
-            "ability": 0,
-            "gender": null
+            "ability": 1
         }
     ],
     "messages": []

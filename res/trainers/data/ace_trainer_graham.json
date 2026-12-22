@@ -12,7 +12,7 @@
         {
             "species": "SPECIES_HITMONTOP",
             "form": 0,
-            "level": 62,
+            "level": 56,
             "item": "ITEM_FOCUS_SASH",
             "moves": [
                 "MOVE_FAKE_OUT",
@@ -21,7 +21,7 @@
                 "MOVE_STONE_EDGE"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_ADAMANT",
+            "nature": "NATURE_IMPISH",
             "ball_seal": 0,
             "ability": 1,
             "gender": "male"
@@ -29,7 +29,7 @@
         {
             "species": "SPECIES_HITMONCHAN",
             "form": 0,
-            "level": 62,
+            "level": 56,
             "item": "ITEM_BLACK_BELT",
             "moves": [
                 "MOVE_DRAIN_PUNCH",
@@ -38,7 +38,7 @@
                 "MOVE_MACH_PUNCH"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_ADAMANT",
+            "nature": "NATURE_BRAVE",
             "ball_seal": 0,
             "ability": 2,
             "gender": "male"
@@ -46,7 +46,7 @@
         {
             "species": "SPECIES_HITMONLEE",
             "form": 0,
-            "level": 62,
+            "level": 56,
             "item": "ITEM_LUM_BERRY",
             "moves": [
                 "MOVE_HI_JUMP_KICK",
@@ -55,15 +55,15 @@
                 "MOVE_EARTHQUAKE"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_ADAMANT",
+            "nature": "NATURE_LONELY",
             "ball_seal": 0,
-            "ability": 2,
+            "ability": 3,
             "gender": "male"
         },
         {
             "species": "SPECIES_BRELOOM",
             "form": 0,
-            "level": 62,
+            "level": 56,
             "item": "ITEM_TOXIC_ORB",
             "moves": [
                 "MOVE_SEED_BOMB",
@@ -80,7 +80,7 @@
         {
             "species": "SPECIES_LUCARIO",
             "form": 0,
-            "level": 63,
+            "level": 57,
             "item": "ITEM_LIFE_ORB",
             "moves": [
                 "MOVE_AURA_SPHERE",
@@ -89,7 +89,7 @@
                 "MOVE_VACUUM_WAVE"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_TIMID",
+            "nature": "NATURE_MILD",
             "ball_seal": 0,
             "ability": 2,
             "gender": "male"
@@ -97,10 +97,10 @@
         {
             "species": "SPECIES_MACHAMP",
             "form": 0,
-            "level": 64,
-            "item": "ITEM_FLAME_ORB",
+            "level": 58,
+            "item": "ITEM_EXPERT_BELT",
             "moves": [
-                "MOVE_CLOSE_COMBAT",
+                "MOVE_DYNAMIC_PUNCH",
                 "MOVE_STONE_EDGE",
                 "MOVE_ICE_PUNCH",
                 "MOVE_BULLET_PUNCH"
@@ -108,7 +108,7 @@
             "iv_scale": 255,
             "nature": "NATURE_ADAMANT",
             "ball_seal": 0,
-            "ability": 1,
+            "ability": 2,
             "gender": "male"
         }
     ],

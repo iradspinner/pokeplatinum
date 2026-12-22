@@ -10,36 +10,55 @@
     "double_battle": false,
     "party": [
         {
+            "species": "SPECIES_YANMEGA",
+            "form": 0,
+            "level": 57,
+            "item": "ITEM_WISE_GLASSES",
+            "moves": [
+                "MOVE_BUG_BUZZ",
+                "MOVE_AIR_SLASH",
+                "MOVE_GIGA_DRAIN",
+                "MOVE_U_TURN"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_QUIET",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": "male"
+        },
+        {
             "species": "SPECIES_PINSIR",
             "form": 0,
-            "level": 54,
-            "item": null,
+            "level": 57,
+            "item": "ITEM_SILVERPOWDER",
             "moves": [
-                "MOVE_SWORDS_DANCE",
                 "MOVE_X_SCISSOR",
-                "MOVE_GUILLOTINE",
-                "MOVE_SUPERPOWER"
+                "MOVE_CLOSE_COMBAT",
+                "MOVE_EARTHQUAKE",
+                "MOVE_STONE_EDGE"
             ],
-            "iv_scale": 231,
+            "iv_scale": 255,
+            "nature": "NATURE_LAX",
             "ball_seal": 0,
-            "ability": 0,
-            "gender": null
+            "ability": 2,
+            "gender": "male"
         },
         {
             "species": "SPECIES_HERACROSS",
             "form": 0,
-            "level": 54,
-            "item": null,
+            "level": 59,
+            "item": "ITEM_SALAC_BERRY",
             "moves": [
-                "MOVE_STONE_EDGE",
+                "MOVE_MEGAHORN",
                 "MOVE_CLOSE_COMBAT",
-                "MOVE_EARTHQUAKE",
+                "MOVE_ROCK_SLIDE",
                 "MOVE_BULK_UP"
             ],
-            "iv_scale": 214,
+            "iv_scale": 255,
+            "nature": "NATURE_HARDY",
             "ball_seal": 0,
-            "ability": 0,
-            "gender": null
+            "ability": 3,
+            "gender": "male"
         }
     ],
     "messages": [

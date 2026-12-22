@@ -15,7 +15,7 @@
         {
             "species": "SPECIES_KECLEON",
             "form": 0,
-            "level": 61,
+            "level": 60,
             "item": "ITEM_LUM_BERRY",
             "moves": [
                 "MOVE_STEALTH_ROCK",
@@ -32,7 +32,7 @@
         {
             "species": "SPECIES_GENGAR",
             "form": 0,
-            "level": 61,
+            "level": 60,
             "item": "ITEM_WISE_GLASSES",
             "moves": [
                 "MOVE_SHADOW_BALL",
@@ -49,7 +49,7 @@
         {
             "species": "SPECIES_SHEDINJA",
             "form": 0,
-            "level": 61,
+            "level": 60,
             "item": "ITEM_SILVERPOWDER",
             "moves": [
                 "MOVE_X_SCISSOR",
@@ -66,7 +66,7 @@
         {
             "species": "SPECIES_DUGTRIO",
             "form": 0,
-            "level": 61,
+            "level": 60,
             "item": "ITEM_FOCUS_SASH",
             "moves": [
                 "MOVE_EARTHQUAKE",
@@ -83,7 +83,7 @@
         {
             "species": "SPECIES_ROTOM",
             "form": 0,
-            "level": 61,
+            "level": 60,
             "item": "ITEM_SPOOKY_PLATE",
             "moves": [
                 "MOVE_THUNDERBOLT",
@@ -100,7 +100,7 @@
         {
             "species": "SPECIES_RELICANTH",
             "form": 0,
-            "level": 62,
+            "level": 61,
             "item": "ITEM_LIFE_ORB",
             "moves": [
                 "MOVE_DOUBLE_EDGE",

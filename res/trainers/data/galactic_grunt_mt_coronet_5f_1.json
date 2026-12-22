@@ -16,7 +16,7 @@
         {
             "species": "SPECIES_ABOMASNOW",
             "form": 0,
-            "level": 60,
+            "level": 58,
             "item": "ITEM_ICY_ROCK",
             "moves": [
                 "MOVE_BLIZZARD",
@@ -33,7 +33,7 @@
         {
             "species": "SPECIES_SLOWKING",
             "form": 0,
-            "level": 61,
+            "level": 59,
             "item": "ITEM_LEFTOVERS",
             "moves": [
                 "MOVE_SURF",
@@ -50,7 +50,7 @@
         {
             "species": "SPECIES_MAMOSWINE",
             "form": 0,
-            "level": 61,
+            "level": 59,
             "item": "ITEM_NEVERMELTICE",
             "moves": [
                 "MOVE_EARTHQUAKE",
@@ -67,7 +67,7 @@
         {
             "species": "SPECIES_GARDEVOIR",
             "form": 0,
-            "level": 61,
+            "level": 59,
             "item": "ITEM_LIFE_ORB",
             "moves": [
                 "MOVE_PSYCHIC",
@@ -84,7 +84,7 @@
         {
             "species": "SPECIES_CELEBI",
             "form": 0,
-            "level": 61,
+            "level": 59,
             "item": "ITEM_LEFTOVERS",
             "moves": [
                 "MOVE_ENERGY_BALL",
@@ -101,7 +101,7 @@
         {
             "species": "SPECIES_ABSOL",
             "form": 0,
-            "level": 62,
+            "level": 60,
             "item": "ITEM_SCOPE_LENS",
             "moves": [
                 "MOVE_KNOCK_OFF",

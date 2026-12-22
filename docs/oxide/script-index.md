@@ -14,11 +14,11 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 | Eggs given | 3 | 1 | 0 | 2 | 0 | 1 |
 | Trades | 4 | 4 | 0 | 0 | 0 | 0 |
 | Static and legendary battles | 31 | 15 | 15 | 1 | 0 | 2 |
-| Trainer battles | 613 | 506 | 70 | 37 | 0 | 15 |
-| Items given | 214 | 102 | 24 | 88 | 0 | 34 |
+| Trainer battles | 614 | 506 | 70 | 38 | 0 | 15 |
+| Items given | 218 | 102 | 24 | 92 | 0 | 34 |
 | Item balls | 259 | 125 | 62 | 72 | 0 | 204 |
 | Hidden items | 113 | 105 | 0 | 8 | 0 | 157 |
-| Flags | 3265 | 2876 | 211 | 178 | 0 | 193 |
+| Flags | 3273 | 2876 | 211 | 186 | 0 | 193 |
 | Variables | 1125 | 1075 | 26 | 24 | 0 | 39 |
 
 Events or init scripts that name a script number past the end of their map's script file; if one runs, the engine reads its script's address from beyond the file's table:
@@ -4377,13 +4377,13 @@ Gone from vanilla: ITEM_MAX_REVIVE x1, one time, flag FLAG_OBTAINED_MT_CORONET_2
 
 Trainer battles:
 
-- TRAINER_ACE_TRAINER_RODOLFO (Rodolfo, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_225.json:277`
+- TRAINER_ACE_TRAINER_RODOLFO (Rodolfo, level 58, 6 Pokemon), sees the player. Vanilla. `events_route_225.json:277`
 - TRAINER_RANGER_ASHLEE (Ashlee, level 55, 3 Pokemon), sees the player. Vanilla. `events_route_225.json:295`
 - TRAINER_BIRD_KEEPER_AUDREY (Audrey, level 55, 3 Pokemon), sees the player. Vanilla. `events_route_225.json:312`
 - TRAINER_PSYCHIC_DAISY (Daisy, level 56, 2 Pokemon), sees the player. Vanilla. `events_route_225.json:329`
 - TRAINER_DRAGON_TAMER_GEOFFREY (Geoffrey, level 56, 2 Pokemon), sees the player. Vanilla. `events_route_225.json:346`
 - TRAINER_ACE_TRAINER_DEANNA (Deanna, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_225.json:363`
-- TRAINER_RANGER_DWAYNE (Dwayne, level 55, 3 Pokemon), sees the player. Vanilla. `events_route_225.json:398`
+- TRAINER_RANGER_DWAYNE (Dwayne, level 57, 4 Pokemon), sees the player. Vanilla. `events_route_225.json:398`
 - TRAINER_ACE_TRAINER_QUINN (Quinn, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_225.json:415`
 
 Item balls:
@@ -4421,7 +4421,7 @@ Flags:
 Trainer battles:
 
 - TRAINER_SWIMMER_LYDIA (Lydia, level 55, 3 Pokemon), sees the player. Vanilla. `events_route_226.json:157`
-- TRAINER_ACE_TRAINER_GRAHAM (Graham, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_226.json:192`
+- TRAINER_ACE_TRAINER_GRAHAM (Graham, level 58, 6 Pokemon), sees the player. Vanilla. `events_route_226.json:192`
 - TRAINER_BIRD_KEEPER_GENEVA (Geneva, level 56, 2 Pokemon), sees the player. Vanilla. `events_route_226.json:209`
 - TRAINER_DRAGON_TAMER_STANLEY (Stanley, level 58, 1 Pokemon), sees the player. Vanilla. `events_route_226.json:226`
 - TRAINER_SWIMMER_WADE (Wade, level 56, 2 Pokemon), sees the player. Vanilla. `events_route_226.json:276`
@@ -4464,9 +4464,9 @@ Trainer battles:
 
 - TRAINER_ACE_TRAINER_SAUL (Saul, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_227.json:94`
 - TRAINER_RANGER_FELICIA (Felicia, level 58, 2 Pokemon), sees the player. Vanilla. `events_route_227.json:109`
-- TRAINER_BLACK_BELT_GRIFFIN (Griffin, level 58, 2 Pokemon), sees the player. Vanilla. `events_route_227.json:124`
+- TRAINER_BLACK_BELT_GRIFFIN (Griffin, level 59, 4 Pokemon), sees the player. Vanilla. `events_route_227.json:124`
 - TRAINER_ACE_TRAINER_MIKAYLA (Mikayla, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_227.json:139`
-- StartTrainerBattle: against TRAINER_BUCK_STARK_MOUNTAIN (Buck, level 60, 3 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_227.s:116`
+- StartTrainerBattle: against TRAINER_BUCK_STARK_MOUNTAIN (Buck, level 59, 5 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_227.s:116`
 
 Item balls:
 
@@ -4549,9 +4549,9 @@ Could not read: 1 commands with no name.
 
 Trainer battles:
 
-- StartTrainerBattle: against TRAINER_COMMANDER_MARS_STARK_MOUNTAIN (Mars, level 65, 6 Pokemon), by number. Vanilla. `scripts_stark_mountain_room_1.s:24`
-- StartTrainerBattle: against TRAINER_COMMANDER_JUPITER_STARK_MOUNTAIN (Jupiter, level 65, 6 Pokemon), by number. Vanilla. `scripts_stark_mountain_room_1.s:38`
-- StartTrainerBattle: against TRAINER_DUMMY_061 (Steven, level 100, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_stark_mountain_room_1.s:99`
+- StartTrainerBattle: against TRAINER_COMMANDER_MARS_STARK_MOUNTAIN (Mars, level 61, 6 Pokemon), by number. Vanilla. `scripts_stark_mountain_room_1.s:24`
+- StartTrainerBattle: against TRAINER_COMMANDER_JUPITER_STARK_MOUNTAIN (Jupiter, level 61, 6 Pokemon), by number. Vanilla. `scripts_stark_mountain_room_1.s:46`
+- StartTrainerBattle: against TRAINER_DUMMY_061 (Steven, level 100, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_stark_mountain_room_1.s:107`
 
 Item balls:
 
@@ -4804,7 +4804,8 @@ Started by the engine by number (src/overlay009/ov9_02249960.c), not by an event
 
 Trainer battles:
 
-- StartTrainerBattle: against TRAINER_GALACTIC_BOSS_CYRUS_DISTORTION_WORLD (Cyrus, level 65, 6 Pokemon), by name. Unreached. Vanilla. `scripts_distortion_world_b7f.s:56`
+- StartTrainerBattle: against TRAINER_GALACTIC_BOSS_CYRUS_DISTORTION_WORLD (Cyrus, level 65, 6 Pokemon), by name. Unreached. Vanilla. `scripts_distortion_world_b7f.s:60`
+- StartTrainerBattle: against TRAINER_GALACTIC_BOSS_CYRUS_DISTORTION_WORLD_MINDS (Cyrus, level 65, 6 Pokemon), by name. Unreached. Added by Oxide (e6d43dfe9). `scripts_distortion_world_b7f.s:64`
 
 Variables:
 
@@ -4974,9 +4975,9 @@ Gone from vanilla: ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_ROUTE_230_RA
 
 Trainer battles:
 
-- TRAINER_GALACTIC_GRUNT_MT_CORONET_TUNNEL_ROOM_1 (Grunt, level 54, 2 Pokemon), sees the player. Vanilla. `events_mt_coronet_1f_tunnel_room.json:222`
-- TRAINER_GALACTIC_GRUNT_MT_CORONET_TUNNEL_ROOM_2 (Grunt, level 55, 1 Pokemon), sees the player. Vanilla. `events_mt_coronet_1f_tunnel_room.json:239`
-- TRAINER_GALACTIC_GRUNT_MT_CORONET_TUNNEL_ROOM_3 (Grunt, level 54, 2 Pokemon), sees the player. Vanilla. `events_mt_coronet_1f_tunnel_room.json:256`
+- TRAINER_GALACTIC_GRUNT_MT_CORONET_TUNNEL_ROOM_1 (Grunt, level 58, 4 Pokemon), sees the player. Vanilla. `events_mt_coronet_1f_tunnel_room.json:222`
+- TRAINER_GALACTIC_GRUNT_MT_CORONET_TUNNEL_ROOM_2 (Grunt, level 58, 3 Pokemon), sees the player. Vanilla. `events_mt_coronet_1f_tunnel_room.json:239`
+- TRAINER_GALACTIC_GRUNT_MT_CORONET_TUNNEL_ROOM_3 (Grunt, level 58, 3 Pokemon), sees the player. Vanilla. `events_mt_coronet_1f_tunnel_room.json:256`
 
 Hidden items:
 
@@ -4995,8 +4996,8 @@ Gone from vanilla: ITEM_STARDUST x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORO
 
 Trainer battles:
 
-- TRAINER_GALACTIC_GRUNT_MT_CORONET_3F_2 (Grunt, level 55, 1 Pokemon), sees the player. Vanilla. `events_mt_coronet_3f.json:10`
-- TRAINER_GALACTIC_GRUNT_MT_CORONET_3F_1 (Grunt, level 55, 1 Pokemon), sees the player. Vanilla. `events_mt_coronet_3f.json:25`
+- TRAINER_GALACTIC_GRUNT_MT_CORONET_3F_2 (Grunt, level 58, 3 Pokemon), sees the player. Vanilla. `events_mt_coronet_3f.json:10`
+- TRAINER_GALACTIC_GRUNT_MT_CORONET_3F_1 (Grunt, level 58, 3 Pokemon), sees the player. Vanilla. `events_mt_coronet_3f.json:25`
 
 Flags:
 
@@ -5032,8 +5033,8 @@ Gone from vanilla: ITEM_MAX_POTION x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CO
 
 Trainer battles:
 
-- TRAINER_GALACTIC_GRUNT_MT_CORONET_4F_2 (Grunt, level 54, 2 Pokemon), sees the player. Vanilla. `events_mt_coronet_4f_rooms_1_and_2.json:117`
-- TRAINER_GALACTIC_GRUNT_MT_CORONET_4F_1 (Grunt, level 54, 2 Pokemon), sees the player. Vanilla. `events_mt_coronet_4f_rooms_1_and_2.json:132`
+- TRAINER_GALACTIC_GRUNT_MT_CORONET_4F_2 (Grunt, level 59, 3 Pokemon), sees the player. Vanilla. `events_mt_coronet_4f_rooms_1_and_2.json:117`
+- TRAINER_GALACTIC_GRUNT_MT_CORONET_4F_1 (Grunt, level 59, 3 Pokemon), sees the player. Vanilla. `events_mt_coronet_4f_rooms_1_and_2.json:132`
 
 Item balls:
 
@@ -5088,8 +5089,8 @@ Gone from vanilla: ITEM_STARDUST x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORO
 
 Trainer battles:
 
-- TRAINER_GALACTIC_GRUNT_MT_CORONET_5F_2 (Officer Somnu, level 64, 6 Pokemon), sees the player. Vanilla. `events_mt_coronet_5f.json:19`
-- TRAINER_GALACTIC_GRUNT_MT_CORONET_5F_1 (Officer Moira, level 62, 6 Pokemon), sees the player. Vanilla. `events_mt_coronet_5f.json:36`
+- TRAINER_GALACTIC_GRUNT_MT_CORONET_5F_2 (Officer Somnu, level 60, 6 Pokemon), sees the player. Vanilla. `events_mt_coronet_5f.json:19`
+- TRAINER_GALACTIC_GRUNT_MT_CORONET_5F_1 (Officer Moira, level 60, 6 Pokemon), sees the player. Vanilla. `events_mt_coronet_5f.json:36`
 
 Hidden items:
 
@@ -5107,8 +5108,8 @@ Gone from vanilla: ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CO
 
 Trainer battles:
 
-- TRAINER_GALACTIC_GRUNT_MT_CORONET_6F (Officer Hesperid, level 65, 6 Pokemon), sees the player. Vanilla. `events_mt_coronet_6f.json:10`
-- TRAINER_DUMMY_834 (Officer Argo, level 62, 6 Pokemon), sees the player. Added from the base ROM (d3e44ec93). `events_mt_coronet_6f.json:40`
+- TRAINER_GALACTIC_GRUNT_MT_CORONET_6F (Officer Hesperid, level 61, 6 Pokemon), sees the player. Vanilla. `events_mt_coronet_6f.json:10`
+- TRAINER_DUMMY_834 (Officer Argo, level 61, 6 Pokemon), sees the player. Added from the base ROM (d3e44ec93). `events_mt_coronet_6f.json:40`
 
 Flags:
 
@@ -6216,8 +6217,8 @@ Gone from vanilla: ITEM_HP_UP x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_RO
 
 Trainer battles:
 
-- StartTagBattle: partner TRAINER_RIVAL_SPEAR_PILLAR_TURTWIG (Barry, level 59, 6 Pokemon) if VAR_RESULT (GetPlayerStarterSpecies) == SPECIES_TURTWIG, TRAINER_RIVAL_SPEAR_PILLAR_CHIMCHAR (Barry, level 59, 6 Pokemon) if VAR_RESULT (GetPlayerStarterSpecies) == SPECIES_SCORBUNNY, TRAINER_RIVAL_SPEAR_PILLAR_PIPLUP (Barry, level 59, 6 Pokemon) otherwise, through a variable; against TRAINER_COMMANDER_MARS_SPEAR_PILLAR (Mars, level 63, 5 Pokemon), by number; and TRAINER_COMMANDER_JUPITER_SPEAR_PILLAR (Jupiter, level 63, 5 Pokemon), by number. Vanilla. `scripts_spear_pillar.s:72`
-- StartTrainerBattle: against TRAINER_GALACTIC_GRUNT_SPEAR_PILLAR_1 (Officer Tyche, level 56, 3 Pokemon), by number; and TRAINER_GALACTIC_GRUNT_SPEAR_PILLAR_2 (Officer Hermes, level 56, 3 Pokemon), by number. Vanilla. `scripts_spear_pillar.s:266`
+- StartTagBattle: partner TRAINER_RIVAL_SPEAR_PILLAR_TURTWIG (Barry, level 62, 6 Pokemon) if VAR_RESULT (GetPlayerStarterSpecies) == SPECIES_TURTWIG, TRAINER_RIVAL_SPEAR_PILLAR_CHIMCHAR (Barry, level 62, 6 Pokemon) if VAR_RESULT (GetPlayerStarterSpecies) == SPECIES_SCORBUNNY, TRAINER_RIVAL_SPEAR_PILLAR_PIPLUP (Barry, level 62, 6 Pokemon) otherwise, through a variable; against TRAINER_COMMANDER_MARS_SPEAR_PILLAR (Mars, level 63, 6 Pokemon), by number; and TRAINER_COMMANDER_JUPITER_SPEAR_PILLAR (Jupiter, level 63, 6 Pokemon), by number. Vanilla. `scripts_spear_pillar.s:72`
+- StartTrainerBattle: against TRAINER_GALACTIC_GRUNT_SPEAR_PILLAR_1 (Officer Tyche, level 61, 3 Pokemon), by number; and TRAINER_GALACTIC_GRUNT_SPEAR_PILLAR_2 (Officer Hermes, level 61, 3 Pokemon), by number. Vanilla. `scripts_spear_pillar.s:266`
 
 Flags:
 
@@ -8222,60 +8223,64 @@ Trainer battles:
 
 Items given:
 
-- ITEM_RING_TARGET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1248`
-- ITEM_TM92 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1259`
-- ITEM_TM21 x1. Added by Oxide (b77848cce). `scripts_battles.s:1275`
-- ITEM_TM70 x1. Added by Oxide (b77848cce). `scripts_battles.s:1278`
-- ITEM_ABILITY_PATCH x1. Added by Oxide (dc8db120e). `scripts_battles.s:1294`
-- ITEM_TM64 x1. Added by Oxide (dc8db120e). `scripts_battles.s:1297`
-- ITEM_TM87 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1308`
-- ITEM_TM27 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1319`
-- ITEM_AIR_BALLOON x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1330`
-- ITEM_PIXIE_PLATE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1341`
-- ITEM_CELL_BATTERY x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1352`
-- ITEM_TM86 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1363`
-- ITEM_ROCKY_HELMET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1374`
-- ITEM_SAFETY_GOGGLES x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1385`
-- ITEM_EVIOLITE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1396`
-- ITEM_ABSORB_BULB x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1407`
-- ITEM_FAIRY_FEATHER x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1418`
-- ITEM_TM62 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1429`
-- ITEM_TM34 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1440`
-- ITEM_BINDING_BAND x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1451`
-- ITEM_CLEAR_AMULET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1462`
-- ITEM_WIDE_LENS x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1473`
-- ITEM_COVERT_CLOAK x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1484`
-- ITEM_TM88 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1495`
-- ITEM_METRONOME x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1506`
-- ITEM_TM32 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1517`
-- ITEM_TM66 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1528`
-- ITEM_TM03 x1. Added by Oxide (b77848cce). `scripts_battles.s:1544`
-- ITEM_TM28 x1. Added by Oxide (b77848cce). `scripts_battles.s:1547`
-- ITEM_SILK_SCARF x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1558`
-- ITEM_TM40 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1569`
-- ITEM_TM10 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1580`
-- ITEM_TM72 x1. Added by Oxide (1ecd6aa1f). `scripts_battles.s:1591`
-- ITEM_TM57 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1602`
-- ITEM_LOADED_DICE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1613`
-- ITEM_TM60 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1624`
-- ITEM_TM22 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1635`
-- ITEM_WEAKNESS_POLICY x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1646`
-- ITEM_ABILITY_SHIELD x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1657`
-- ITEM_ZOOM_LENS x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1668`
-- ITEM_TM54 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1679`
-- ITEM_MIRROR_HERB x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1690`
-- ITEM_TM36 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1701`
-- ITEM_HM07 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1712`
-- ITEM_TM48 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1723`
-- ITEM_RED_CARD x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1734`
-- ITEM_EJECT_BUTTON x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1745`
-- ITEM_PUNCHING_GLOVE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1756`
-- ITEM_ASSAULT_VEST x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1767`
+- ITEM_RING_TARGET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1252`
+- ITEM_TM92 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1263`
+- ITEM_TM21 x1. Added by Oxide (b77848cce). `scripts_battles.s:1279`
+- ITEM_TM70 x1. Added by Oxide (b77848cce). `scripts_battles.s:1282`
+- ITEM_ABILITY_PATCH x1. Added by Oxide (dc8db120e). `scripts_battles.s:1298`
+- ITEM_TM64 x1. Added by Oxide (dc8db120e). `scripts_battles.s:1301`
+- ITEM_TM87 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1312`
+- ITEM_TM27 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1323`
+- ITEM_AIR_BALLOON x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1334`
+- ITEM_PIXIE_PLATE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1345`
+- ITEM_CELL_BATTERY x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1356`
+- ITEM_TM86 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1367`
+- ITEM_ROCKY_HELMET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1378`
+- ITEM_SAFETY_GOGGLES x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1389`
+- ITEM_EVIOLITE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1400`
+- ITEM_ABSORB_BULB x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1411`
+- ITEM_FAIRY_FEATHER x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1422`
+- ITEM_TM62 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1433`
+- ITEM_TM34 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1444`
+- ITEM_BINDING_BAND x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1455`
+- ITEM_CLEAR_AMULET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1466`
+- ITEM_WIDE_LENS x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1477`
+- ITEM_COVERT_CLOAK x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1488`
+- ITEM_TM88 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1499`
+- ITEM_METRONOME x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1510`
+- ITEM_TM32 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1521`
+- ITEM_TM66 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1532`
+- ITEM_TM03 x1. Added by Oxide (b77848cce). `scripts_battles.s:1548`
+- ITEM_TM28 x1. Added by Oxide (b77848cce). `scripts_battles.s:1551`
+- ITEM_SILK_SCARF x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1562`
+- ITEM_TM40 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1573`
+- ITEM_TM10 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1584`
+- ITEM_TM72 x1. Added by Oxide (1ecd6aa1f). `scripts_battles.s:1595`
+- ITEM_TM57 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1606`
+- ITEM_LOADED_DICE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1617`
+- ITEM_TM60 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1628`
+- ITEM_FLAME_ORB x1. Added by Oxide (c4654599d). `scripts_battles.s:1639`
+- ITEM_TM22 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1650`
+- ITEM_WEAKNESS_POLICY x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1661`
+- ITEM_ABILITY_SHIELD x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1672`
+- ITEM_ZOOM_LENS x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1683`
+- ITEM_TM54 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1694`
+- ITEM_MIRROR_HERB x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1705`
+- ITEM_TM36 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1716`
+- ITEM_HM07 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1727`
+- ITEM_TM48 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1738`
+- ITEM_RED_CARD x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1749`
+- ITEM_EJECT_BUTTON x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1760`
+- ITEM_TOXIC_ORB x1. Added by Oxide (c4654599d). `scripts_battles.s:1771`
+- ITEM_PUNCHING_GLOVE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1782`
+- ITEM_FOCUS_BAND x1. Added by Oxide (e51370ca6). `scripts_battles.s:1793`
+- ITEM_BRIGHTPOWDER x1. Added by Oxide (e51370ca6). `scripts_battles.s:1804`
+- ITEM_ASSAULT_VEST x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1815`
 
 Flags:
 
-- Set: FLAG_UNUSED_0x006F (added, Oxide), FLAG_UNUSED_0x0094 (added, Oxide), FLAG_UNUSED_0x0095 (added, Oxide), FLAG_UNUSED_0x0096 (added, Oxide), FLAG_UNUSED_0x00A4 (added, Oxide), FLAG_UNUSED_0x00AE (added, Oxide), FLAG_UNUSED_0x00D4 (added, Oxide), FLAG_UNUSED_0x00EC (added, Oxide), FLAG_UNUSED_0x0101 (added, Oxide), FLAG_UNUSED_0x0114 (added, Oxide), FLAG_UNUSED_0x0122 (added, Oxide), FLAG_UNUSED_0x015F (added, Oxide), FLAG_UNUSED_0x0163 (added, Oxide), FLAG_UNUSED_0x0167 (added, Oxide), FLAG_UNUSED_0x0168 (added, Oxide), FLAG_UNUSED_0x0169 (added, Oxide), FLAG_UNUSED_0x016A (added, Oxide), FLAG_UNUSED_0x016B (added, Oxide), FLAG_UNUSED_0x016C (added, Oxide), FLAG_UNUSED_0x016D (added, Oxide), FLAG_UNUSED_0x016E (added, Oxide), FLAG_UNUSED_0x016F (added, Oxide), FLAG_UNUSED_0x0170 (added, Oxide), FLAG_UNUSED_0x0171 (added, Oxide), FLAG_UNUSED_0x0187 (added, Oxide), FLAG_UNUSED_0x0193 (added, Oxide), FLAG_UNUSED_0x01C4 (added, Oxide), FLAG_UNUSED_0x01C6 (added, Oxide), FLAG_UNUSED_0x01CE (added, Oxide), FLAG_UNUSED_0x01CF (added, Oxide), FLAG_UNUSED_0x01D0 (added, Oxide), FLAG_UNUSED_0x021F (added, Oxide), FLAG_UNUSED_0x023E (added, Oxide), FLAG_UNUSED_0x02CD (added, Oxide), FLAG_UNUSED_0x02CE (added, Oxide), FLAG_UNUSED_0x02CF (added, Oxide), FLAG_UNUSED_0x02D0 (added, Oxide), FLAG_UNUSED_0x02D1 (added, Oxide), FLAG_UNUSED_0x02D2 (added, Oxide), FLAG_UNUSED_0x02D3 (added, Oxide), FLAG_UNUSED_0x02D4 (added, Oxide), FLAG_UNUSED_0x02D5 (added, Oxide), FLAG_UNUSED_0x02D6 (added, Oxide), FLAG_UNUSED_0x02D7 (added, Oxide), FLAG_UNUSED_0x02D8 (added, Oxide), FLAG_UNUSED_0x02D9 (added, Oxide).
-- Checked: FLAG_UNUSED_0x006F (added, Oxide), FLAG_UNUSED_0x0094 (added, Oxide), FLAG_UNUSED_0x0095 (added, Oxide), FLAG_UNUSED_0x0096 (added, Oxide), FLAG_UNUSED_0x00A4 (added, Oxide), FLAG_UNUSED_0x00AE (added, Oxide), FLAG_UNUSED_0x00D4 (added, Oxide), FLAG_UNUSED_0x00EC (added, Oxide), FLAG_UNUSED_0x0101 (added, Oxide), FLAG_UNUSED_0x0114 (added, Oxide), FLAG_UNUSED_0x0122 (added, Oxide), FLAG_UNUSED_0x015F (added, Oxide), FLAG_UNUSED_0x0163 (added, Oxide), FLAG_UNUSED_0x0167 (added, Oxide), FLAG_UNUSED_0x0168 (added, Oxide), FLAG_UNUSED_0x0169 (added, Oxide), FLAG_UNUSED_0x016A (added, Oxide), FLAG_UNUSED_0x016B (added, Oxide), FLAG_UNUSED_0x016C (added, Oxide), FLAG_UNUSED_0x016D (added, Oxide), FLAG_UNUSED_0x016E (added, Oxide), FLAG_UNUSED_0x016F (added, Oxide), FLAG_UNUSED_0x0170 (added, Oxide), FLAG_UNUSED_0x0171 (added, Oxide), FLAG_UNUSED_0x0187 (added, Oxide), FLAG_UNUSED_0x0193 (added, Oxide), FLAG_UNUSED_0x01C4 (added, Oxide), FLAG_UNUSED_0x01C6 (added, Oxide), FLAG_UNUSED_0x01CE (added, Oxide), FLAG_UNUSED_0x01CF (added, Oxide), FLAG_UNUSED_0x01D0 (added, Oxide), FLAG_UNUSED_0x021F (added, Oxide), FLAG_UNUSED_0x023E (added, Oxide), FLAG_UNUSED_0x02CD (added, Oxide), FLAG_UNUSED_0x02CE (added, Oxide), FLAG_UNUSED_0x02CF (added, Oxide), FLAG_UNUSED_0x02D0 (added, Oxide), FLAG_UNUSED_0x02D1 (added, Oxide), FLAG_UNUSED_0x02D2 (added, Oxide), FLAG_UNUSED_0x02D3 (added, Oxide), FLAG_UNUSED_0x02D4 (added, Oxide), FLAG_UNUSED_0x02D5 (added, Oxide), FLAG_UNUSED_0x02D6 (added, Oxide), FLAG_UNUSED_0x02D7 (added, Oxide), FLAG_UNUSED_0x02D8 (added, Oxide), FLAG_UNUSED_0x02D9 (added, Oxide).
+- Set: FLAG_UNUSED_0x006F (added, Oxide), FLAG_UNUSED_0x0094 (added, Oxide), FLAG_UNUSED_0x0095 (added, Oxide), FLAG_UNUSED_0x0096 (added, Oxide), FLAG_UNUSED_0x00A4 (added, Oxide), FLAG_UNUSED_0x00AE (added, Oxide), FLAG_UNUSED_0x00D4 (added, Oxide), FLAG_UNUSED_0x00EC (added, Oxide), FLAG_UNUSED_0x0101 (added, Oxide), FLAG_UNUSED_0x0114 (added, Oxide), FLAG_UNUSED_0x0122 (added, Oxide), FLAG_UNUSED_0x015F (added, Oxide), FLAG_UNUSED_0x0163 (added, Oxide), FLAG_UNUSED_0x0167 (added, Oxide), FLAG_UNUSED_0x0168 (added, Oxide), FLAG_UNUSED_0x0169 (added, Oxide), FLAG_UNUSED_0x016A (added, Oxide), FLAG_UNUSED_0x016B (added, Oxide), FLAG_UNUSED_0x016C (added, Oxide), FLAG_UNUSED_0x016D (added, Oxide), FLAG_UNUSED_0x016E (added, Oxide), FLAG_UNUSED_0x016F (added, Oxide), FLAG_UNUSED_0x0170 (added, Oxide), FLAG_UNUSED_0x0171 (added, Oxide), FLAG_UNUSED_0x0187 (added, Oxide), FLAG_UNUSED_0x0193 (added, Oxide), FLAG_UNUSED_0x01C4 (added, Oxide), FLAG_UNUSED_0x01C6 (added, Oxide), FLAG_UNUSED_0x01CE (added, Oxide), FLAG_UNUSED_0x01CF (added, Oxide), FLAG_UNUSED_0x01D0 (added, Oxide), FLAG_UNUSED_0x021F (added, Oxide), FLAG_UNUSED_0x023E (added, Oxide), FLAG_UNUSED_0x02CD (added, Oxide), FLAG_UNUSED_0x02CE (added, Oxide), FLAG_UNUSED_0x02CF (added, Oxide), FLAG_UNUSED_0x02D0 (added, Oxide), FLAG_UNUSED_0x02D1 (added, Oxide), FLAG_UNUSED_0x02D2 (added, Oxide), FLAG_UNUSED_0x02D3 (added, Oxide), FLAG_UNUSED_0x02D4 (added, Oxide), FLAG_UNUSED_0x02D5 (added, Oxide), FLAG_UNUSED_0x02D6 (added, Oxide), FLAG_UNUSED_0x02D7 (added, Oxide), FLAG_UNUSED_0x02D8 (added, Oxide), FLAG_UNUSED_0x02D9 (added, Oxide), FLAG_UNUSED_0x03D0 (added, Oxide), FLAG_UNUSED_0x03D1 (added, Oxide), FLAG_UNUSED_0x03D2 (added, Oxide), FLAG_UNUSED_0x03D3 (added, Oxide).
+- Checked: FLAG_UNUSED_0x006F (added, Oxide), FLAG_UNUSED_0x0094 (added, Oxide), FLAG_UNUSED_0x0095 (added, Oxide), FLAG_UNUSED_0x0096 (added, Oxide), FLAG_UNUSED_0x00A4 (added, Oxide), FLAG_UNUSED_0x00AE (added, Oxide), FLAG_UNUSED_0x00D4 (added, Oxide), FLAG_UNUSED_0x00EC (added, Oxide), FLAG_UNUSED_0x0101 (added, Oxide), FLAG_UNUSED_0x0114 (added, Oxide), FLAG_UNUSED_0x0122 (added, Oxide), FLAG_UNUSED_0x015F (added, Oxide), FLAG_UNUSED_0x0163 (added, Oxide), FLAG_UNUSED_0x0167 (added, Oxide), FLAG_UNUSED_0x0168 (added, Oxide), FLAG_UNUSED_0x0169 (added, Oxide), FLAG_UNUSED_0x016A (added, Oxide), FLAG_UNUSED_0x016B (added, Oxide), FLAG_UNUSED_0x016C (added, Oxide), FLAG_UNUSED_0x016D (added, Oxide), FLAG_UNUSED_0x016E (added, Oxide), FLAG_UNUSED_0x016F (added, Oxide), FLAG_UNUSED_0x0170 (added, Oxide), FLAG_UNUSED_0x0171 (added, Oxide), FLAG_UNUSED_0x0187 (added, Oxide), FLAG_UNUSED_0x0193 (added, Oxide), FLAG_UNUSED_0x01C4 (added, Oxide), FLAG_UNUSED_0x01C6 (added, Oxide), FLAG_UNUSED_0x01CE (added, Oxide), FLAG_UNUSED_0x01CF (added, Oxide), FLAG_UNUSED_0x01D0 (added, Oxide), FLAG_UNUSED_0x021F (added, Oxide), FLAG_UNUSED_0x023E (added, Oxide), FLAG_UNUSED_0x02CD (added, Oxide), FLAG_UNUSED_0x02CE (added, Oxide), FLAG_UNUSED_0x02CF (added, Oxide), FLAG_UNUSED_0x02D0 (added, Oxide), FLAG_UNUSED_0x02D1 (added, Oxide), FLAG_UNUSED_0x02D2 (added, Oxide), FLAG_UNUSED_0x02D3 (added, Oxide), FLAG_UNUSED_0x02D4 (added, Oxide), FLAG_UNUSED_0x02D5 (added, Oxide), FLAG_UNUSED_0x02D6 (added, Oxide), FLAG_UNUSED_0x02D7 (added, Oxide), FLAG_UNUSED_0x02D8 (added, Oxide), FLAG_UNUSED_0x02D9 (added, Oxide), FLAG_UNUSED_0x03D0 (added, Oxide), FLAG_UNUSED_0x03D1 (added, Oxide), FLAG_UNUSED_0x03D2 (added, Oxide), FLAG_UNUSED_0x03D3 (added, Oxide).
 
 ### scripts_berry_tree_interaction
 

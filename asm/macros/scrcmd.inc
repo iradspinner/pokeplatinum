@@ -5290,6 +5290,20 @@
     .short \destVar
     .endm
 
+    /* Platinum Oxide: sets \destVar to 0 or 1, which of a trainer's two hidden
+       teams this save file meets. It is fixed when the save is started, so a
+       reset or a lost battle never changes it. */
+    .macro GetHiddenTeam destVar
+    .short SCRCMD_GETHIDDENTEAM
+    .short \destVar
+    .endm
+
+    /* Platinum Oxide: heals the party as HealParty does, but leaves fainted
+       Pokemon fainted, for two boss fights in a row. */
+    .macro HealLivingParty
+    .short SCRCMD_HEALLIVINGPARTY
+    .endm
+
 #ifdef OXIDE_TESTKIT
     /* Platinum Oxide test kit only (make testkit): puts the Pokemon in
        \partySlot into \form. Rotom takes the game's own form change, which

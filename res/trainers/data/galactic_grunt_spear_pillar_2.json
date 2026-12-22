@@ -15,7 +15,7 @@
         {
             "species": "SPECIES_ELECTRODE",
             "form": 0,
-            "level": 55,
+            "level": 60,
             "item": "ITEM_FOCUS_SASH",
             "moves": [
                 "MOVE_EXPLOSION",
@@ -31,7 +31,7 @@
         {
             "species": "SPECIES_SHIFTRY",
             "form": 0,
-            "level": 55,
+            "level": 60,
             "item": "ITEM_TANGA_BERRY",
             "moves": [
                 "MOVE_EXPLOSION",
@@ -47,7 +47,7 @@
         {
             "species": "SPECIES_DODRIO",
             "form": 0,
-            "level": 56,
+            "level": 61,
             "item": "ITEM_SALAC_BERRY",
             "moves": [
                 "MOVE_BRAVE_BIRD",

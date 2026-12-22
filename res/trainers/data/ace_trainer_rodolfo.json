@@ -12,7 +12,7 @@
         {
             "species": "SPECIES_STARMIE",
             "form": 0,
-            "level": 62,
+            "level": 56,
             "item": "ITEM_MYSTIC_WATER",
             "moves": [
                 "MOVE_SURF",
@@ -23,13 +23,13 @@
             "iv_scale": 255,
             "nature": "NATURE_TIMID",
             "ball_seal": 0,
-            "ability": 1,
+            "ability": 2,
             "gender": null
         },
         {
             "species": "SPECIES_VENUSAUR",
             "form": 0,
-            "level": 62,
+            "level": 56,
             "item": "ITEM_BLACK_SLUDGE",
             "moves": [
                 "MOVE_SLUDGE_BOMB",
@@ -38,24 +38,24 @@
                 "MOVE_SLEEP_POWDER"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_MODEST",
+            "nature": "NATURE_RELAXED",
             "ball_seal": 0,
-            "ability": 1,
+            "ability": 2,
             "gender": "male"
         },
         {
-            "species": "SPECIES_ARCANINE",
+            "species": "SPECIES_NINETALES",
             "form": 0,
-            "level": 62,
+            "level": 56,
             "item": "ITEM_CHARCOAL",
             "moves": [
-                "MOVE_FLARE_BLITZ",
-                "MOVE_EXTREME_SPEED",
-                "MOVE_CRUNCH",
-                "MOVE_THUNDER_FANG"
+                "MOVE_FIRE_BLAST",
+                "MOVE_MOONBLAST",
+                "MOVE_WILL_O_WISP",
+                "MOVE_NASTY_PLOT"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_ADAMANT",
+            "nature": "NATURE_MILD",
             "ball_seal": 0,
             "ability": 1,
             "gender": "male"
@@ -63,7 +63,7 @@
         {
             "species": "SPECIES_GENGAR",
             "form": 0,
-            "level": 63,
+            "level": 57,
             "item": "ITEM_WISE_GLASSES",
             "moves": [
                 "MOVE_SHADOW_BALL",
@@ -72,15 +72,15 @@
                 "MOVE_THUNDERBOLT"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_TIMID",
+            "nature": "NATURE_HASTY",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 1,
             "gender": "male"
         },
         {
             "species": "SPECIES_SNORLAX",
             "form": 0,
-            "level": 62,
+            "level": 56,
             "item": "ITEM_LEFTOVERS",
             "moves": [
                 "MOVE_BODY_SLAM",
@@ -97,7 +97,7 @@
         {
             "species": "SPECIES_FLYGON",
             "form": 0,
-            "level": 64,
+            "level": 58,
             "item": "ITEM_YACHE_BERRY",
             "moves": [
                 "MOVE_EARTHQUAKE",
