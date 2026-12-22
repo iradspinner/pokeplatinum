@@ -3643,7 +3643,7 @@ function drawBtRight() {
       ${m.ok ? "" : "disabled"} class="${isOn(["move", m.name]) ? "on" : ""}" title="${esc(m.why || `${m.type || ""} ${m.cat || ""}`)}">${esc(m.name)}${m.maxpp ? ` <span class="sub">${m.pp}/${m.maxpp}</span>` : ""}</button>`).join("")}</div>
     <div class="btmenu">${menu.switches.map(s => `<button data-act='${esc(JSON.stringify(["switch", s.index]))}' class="${isOn(["switch", s.index]) ? "on" : ""}">
       to ${esc(s.species)} <span class="sub">${s.hp}/${s.maxhp}</span></button>`).join("")}${menu.trapped ? `<span class="sub">Trapped: no switch.</span>` : ""}</div></div>`;
-  if (BT.action && v.blind) h += `<div class="card"><div class="row"><button class="btgo" id="btroll"${BT.busy ? " disabled" : ""}>Play the turn</button></div>
+  if (BT.action && v.blind) h += `<div class="card"><div class="row"><button class="btgo" id="btblindgo"${BT.busy ? " disabled" : ""}>Play the turn</button></div>
     <p class="sub">A blind trial rolls every chance at its real odds.</p></div>`;
   if (BT.action && BT.preview) {
     h += `<div class="card"><h2>Its chance checks</h2><p class="sub">In order, each left to chance unless you pin it. A pin
@@ -3789,7 +3789,7 @@ $("#btright").addEventListener("click", async ev => {
     BT.action = JSON.parse(t.dataset.act); BT.pins = {}; BT.outcomes = null; BT.follow = null; BT.needs = null;
     await btPreview();
   } else if (t.id === "btplay") await btPlay(BT.pins, null);
-  else if (t.id === "btroll") await btPlay({}, null);
+  else if (t.id === "btroll" || t.id === "btblindgo") await btPlay({}, null);
   else if (t.id === "btclear") { BT.pins = {}; await btPreview(); }
   else if (t.id === "btoverview") {
     t.disabled = true;
