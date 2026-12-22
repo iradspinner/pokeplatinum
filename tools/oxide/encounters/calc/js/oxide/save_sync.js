@@ -21,7 +21,8 @@
 // Log's save-file source (VENDORED.md patch 18). The Battle Log's split tabs
 // are Oxide's level-cap splits, which the payload lists.
 (function () {
-  if (window.__oxideSaveSync) {
+  // A borrowed box (borrowed_box.js) is not the save's, so Sync leaves it be.
+  if (window.oxideBorrowed || window.__oxideSaveSync) {
     return;
   }
   window.__oxideSaveSync = true;

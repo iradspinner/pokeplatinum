@@ -36,6 +36,7 @@ from . import alpha
 from . import alphanotes
 from . import analysis as A
 from . import calc_export
+from . import calc_trainers
 from . import canon
 from . import dex
 from . import docview
@@ -642,6 +643,9 @@ def dex_detail(species):
             "power": m.get("power"), "accuracy": m.get("accuracy"),
             "pp": m.get("pp"),
         })
+    # What each ability does, in the game's own words, beside its name.
+    says = pokedex.ability_descriptions(root)
+    out["ability_text"] = {a: says.get(a) for a in rec["abilities"] + [rec["hidden_ability"]] if a}
     # The other three ways a species learns a move, with the numbers the
     # moves column's tabs show beside the level-up list's (the redesign,
     # 2026-09-29); each opens its move.
@@ -678,6 +682,8 @@ def dex_detail(species):
             if mv not in own:
                 own.add(mv)
                 out["prevo_moves"].append(dict(brief(mv), level=lv, stage=prec.get("name")))
+    # Which moves its place in the line decides, for the lists' tags.
+    out["line_moves"] = pokedex.line_moves(root, species)
     # A mega is entered twice, once under the day method and once under the
     # night one, which is how the tree holds an alt-evolution. That is one
     # forme, not two evolutions.
@@ -1126,7 +1132,18 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if parts[1] == "moves":
                 return self._send(move_list())
             if parts[1] == "calc-data":
-                return self._send(calc_export.build())
+                out = calc_export.build()
+                # A borrowed box (the Battle tab's "Open in Calc") whose fight
+                # reads its trainer from a branch: that team, not the tree's.
+                branch, stem = (q.get("branch") or [""])[0], (q.get("trainer") or [""])[0]
+                if branch and stem:
+                    root = model.repo_root()
+                    try:
+                        out = dict(out, formatted_sets=calc_trainers.sets_with(
+                            root, stem, calc_trainers.branch_file(root, branch, stem)))
+                    except (ValueError, KeyError) as exc:
+                        return self._send({"error": str(exc)}, 404)
+                return self._send(out)
             if parts[1] == "move":
                 out = move_detail(parts[2])
                 return self._send(out, 404 if "error" in out else 200)

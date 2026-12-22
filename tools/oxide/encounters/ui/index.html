@@ -32,7 +32,7 @@ a:hover { color: var(--place-ink); text-decoration-color: currentColor; }
 
 header {
   display: flex; align-items: center; gap: 0 16px; flex-wrap: wrap;
-  min-height: 44px; padding: 4px 16px 0; background: var(--panel);
+  min-height: 44px; padding: 4px 16px; background: var(--panel);
   border-bottom: 1px solid var(--rule); flex: none;
 }
 /* the pixel face is identity: the title, the tabs, the headline, the number */
@@ -48,6 +48,7 @@ header > nav, header > .title, header > button, header > .themeseg { flex: none;
 header .strip { order: 10; flex: 1 0 100%; display: flex; align-items: center; gap: 0 14px;
                 flex-wrap: nowrap; overflow-x: auto; min-width: 0; padding: 2px 0 5px;
                 border-top: 1px solid var(--rule); margin-top: 4px; scrollbar-width: thin; }
+header .strip[hidden] { display: none; }
 header .strip > * { flex: none; }
 header .strip #clear-caught { padding: 1px 8px; font-size: 14px; }
 header .checkout { font: 14px/1 var(--mono); color: var(--faint); white-space: nowrap; margin-left: auto; }
@@ -412,7 +413,6 @@ tr.got .spname { font-weight: 600; }
    fight again; a fight never read says so. */
 .trscore.stale, .scorenum.stale { color: var(--faint); text-decoration: line-through;
   text-decoration-thickness: 1px; }
-.trrow .notread { font-size: 13px; }
 /* A study reading (the Kaizo study's rewrite, not the file's team) is italic. */
 .trscore.study { font-style: italic; }
 .stalenote { color: var(--warn); margin: 2px 0 0; }
@@ -509,6 +509,7 @@ button.linkish { background: none; border: 0; padding: 0; color: var(--dim); cur
 .finding.error { color: var(--error); }
 .finding.warn { color: var(--warn); }
 /* The cards under the sheet. */
+.trbottom .card:only-child { grid-column: 1 / -1; }
 .trbottom { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 14px;
   align-items: start; }
 /* The difficulty is the one number worth acting on here, so it is gold. */
@@ -609,31 +610,31 @@ table.facts td { padding: 1px 0; }
 .dexnum { font: 600 18.5px/1 var(--pixel); color: var(--faint); }
 .species-name { font: 650 24.5px/1.2 var(--sans); margin: 4px 0 8px; }
 
-/* Damage taken: the eighteen types, six by three. Weaknesses take the warm end
-   of the stat bands and resistances the cool end, so this grid and the stat
-   bars agree on what warm and cool mean. An immunity is drawn as absence. */
-.mxgrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
-.mxcell { display: flex; flex-direction: column; align-items: center; gap: 2px;
-  padding: 4px 0; border: 1px solid transparent; border-radius: 3px; }
-.mxcell .m { font: 600 14px/1 var(--mono); }
-.mxcell.x4 { background: color-mix(in srgb, var(--stat-0) 45%, var(--panel)); }
-.mxcell.x2 { background: color-mix(in srgb, var(--stat-0) 24%, var(--panel)); }
-.mxcell.x1 .m { color: var(--faint); font-weight: 400; }
-.mxcell.x05 { background: color-mix(in srgb, var(--stat-4) 24%, var(--panel)); }
-.mxcell.x025 { background: color-mix(in srgb, var(--stat-4) 45%, var(--panel)); }
-.mxcell.x0 { border: 1px dashed var(--rule); }
+/* Damage taken: only the types that do more or less than usual, a row for
+   each multiplier. Weaknesses take the warm end of the stat bands and
+   resistances the cool end, so these rows and the stat bars agree on what
+   warm and cool mean. An immunity is drawn as absence. */
+.dmg { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; align-items: center; }
+.dmg .m { font: 600 16px/1 var(--mono); text-align: center; border-radius: 6px; padding: 7px 8px;
+  border: 1px solid transparent; min-width: 34px; }
+.dmg .x4 { background: color-mix(in srgb, var(--stat-0) 45%, var(--panel)); }
+.dmg .x2 { background: color-mix(in srgb, var(--stat-0) 24%, var(--panel)); }
+.dmg .x05 { background: color-mix(in srgb, var(--stat-4) 24%, var(--panel)); }
+.dmg .x025 { background: color-mix(in srgb, var(--stat-4) 45%, var(--panel)); }
+.dmg .x0 { border: 1px dashed var(--rule); }
+.dmg .ts { display: flex; flex-wrap: wrap; gap: 4px; }
 
 .dexsec { margin-top: 18px; }
 .dexsec > h4 { margin: 0 0 8px; font-size: 15px; font-weight: 600;
   color: var(--dim); letter-spacing: .03em; }
-/* The Dex tab as Ian approved it (2026-09-29, the redesign's Main board): a
-   narrow list, the species in cards down the centre, and its moves in a
-   rail of their own on the right. */
-#dexmain { grid-template-columns: 300px minmax(560px, 1fr) 400px; }
+/* The Dex tab (Ian, 2026-12-22: the space goes to what matters, and every
+   move is in view without a click): a narrow list, then the species with its
+   abilities first, then all four move lists side by side. */
+#dexmain { grid-template-columns: 300px minmax(420px, 3fr) minmax(0, 7fr); }
+@media (max-width: 1700px) { #dexmain { grid-template-columns: 264px minmax(380px, 4fr) minmax(0, 6fr); } }
 #dexfilter { width: 100%; box-sizing: border-box; }
-.prevo-head { margin: 14px 0 2px; }
-#dexmid { display: flex; flex-direction: column; gap: 16px; padding: 20px 24px 40px;
-  font-size: 16px; }
+#dexmid { display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 40px;
+  font-size: 16px; container-type: inline-size; }
 /* The column scrolls, so a card keeps its height rather than shrinking to
    fit the window and clipping what it holds. */
 #dexmid > *, #dexright > * { flex-shrink: 0; }
@@ -643,56 +644,86 @@ table.facts td { padding: 1px 0; }
 #dexmid .card, #movemid .card { background: var(--panel); border: 1px solid var(--rule);
   border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column;
   gap: 10px; min-width: 0; overflow: visible; }
+#dexmid .card { padding: 12px 16px; }
 #dexmid .card h2, #dexright h2, #movemid .card h2 { margin: 0; font-size: 17px; }
-#dexmid .cardrow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 #dexmid .cardhead, #movemid .cardhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 #dexmid .cardhead .total { color: var(--dim); font-family: var(--mono); }
 #dexmid .cardhead .total .num { color: var(--ink); font-weight: 600; }
 #dexmid .vdelta { font-family: var(--sans); font-size: 13px; margin-left: 6px; }
 #dexmid table.stats { max-width: none; }
-#dexmid table.facts { margin-top: 2px; }
-#dexmid .card.dexhero { flex-direction: row; align-items: flex-start; gap: 20px; }
+#dexmid .card.dexhero { flex-direction: row; align-items: center; gap: 16px; }
 .dexhero .who { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .dexhero .species-name { margin: 0; font-size: 32px; line-height: 1.1; }
 .dexhero .tl { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.dexhero .entry { margin: 0; max-width: 60ch; line-height: 1.5; color: var(--dim); }
 .dexhero .tocalc { color: var(--place-ink); }
-.dmgwords { display: flex; flex-wrap: wrap; gap: 6px 24px; font-size: 15px; }
-.dmgwords .weak { color: var(--stat-0); }
-.dmgwords .resist { color: var(--stat-4); }
-#dexmid .mxgrid { grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 6px; }
-#dexmid .mxcell { border-radius: 8px; padding: 6px 2px; }
-/* The line across the page: each stage a column, an arrow between stages
-   carrying how the next is reached when a stage has one way in, and a
-   branch's siblings stacked in their column, each saying how it is reached. */
-.lineflow { display: flex; align-items: stretch; gap: 10px; }
-.lineflow .stagecol { flex: 1; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.lineflow .evoarrow { width: 60px; flex: none; display: flex; flex-direction: column;
-  justify-content: center; align-items: center; color: var(--dim); font-size: 13px;
-  text-align: center; }
-.lineflow .evoarrow b { font-size: 20px; font-weight: 400; }
+.dexhero .stage { width: 128px; height: 128px; }
+.dexhero .stage::before { left: 14px; bottom: 6px; width: 100px; height: 20px; }
+.dexhero .stage .spr { left: -16px; top: -20px; }
+/* An ability is what a species is chosen for: its name is the largest text
+   after the species' own, with what it does beside it. */
+.abil { display: grid; grid-template-columns: minmax(150px, 2fr) 5fr; gap: 2px 16px; align-items: baseline; }
+.abil + .abil { border-top: 1px solid var(--rule); padding-top: 9px; }
+.abil .an { font-size: 21px; font-weight: 700; line-height: 1.2; }
+.abil .an .chip { vertical-align: 3px; margin: 0 0 0 4px; }
+.abil .an.warn { color: var(--warn); }
+.dexmore { color: var(--dim); font-size: 14.5px; padding: 0 4px; }
+.dexmore summary { cursor: pointer; }
+.dexmore p { margin: 6px 0; max-width: 60ch; }
+/* Where each member of the line is met. */
+.metcards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px;
+  align-items: start; margin-top: 8px; }
+.nomet { margin: 8px 0 0; color: var(--dim); }
+.nomet a { white-space: nowrap; }
 .linecard { border: 1px solid var(--rule); border-radius: 10px; padding: 10px 12px;
   background: var(--sunken); }
 .linecard.here { border-color: var(--place-ink); }
+@container (max-width: 560px) { .abil { grid-template-columns: 1fr; } }
 .linecard .head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px;
   font-size: 16px; font-weight: 700; }
-.linecard .way { font-size: 13px; color: var(--dim); margin-bottom: 4px; }
 .linecard .met { font-size: 14px; padding: 2px 4px; border-radius: 3px; line-height: 1.35; }
-.linecard .none { font-size: 14px; color: var(--dim); }
-/* The moves rail: four tabs over one table (the redesign, 2026-09-29). */
-#dexright { display: flex; flex-direction: column; gap: 12px; padding: 16px 16px 40px; }
-.segtabs { display: flex; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; }
-.segtabs button { flex: 1; border: 0; padding: 8px 4px; font-size: 14px; background: transparent;
-  color: var(--dim); cursor: pointer; }
-.segtabs button + button { border-left: 1px solid var(--rule); }
-.segtabs button.on { background: var(--place-bg); color: var(--place-ink); font-weight: 700; }
-.segtabs button:disabled { color: var(--faint); cursor: default; }
-.segtabs .n { font-family: var(--mono); }
+/* Every way it learns a move, side by side. The two wrappers matter only when
+   there is room for two columns: then each holds a long list and a short one. */
+#dexright { background: none; padding: 16px 16px 40px; container-type: inline-size; }
+.dexlists { display: grid; grid-template-columns: 14fr 12fr 10fr 10fr; gap: 10px; align-items: start; }
+.dexlists .pair { display: contents; }
+.dexlists .card, #dexright > .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px;
+  padding: 10px 10px 12px; min-width: 0; overflow: visible; }
+.dexlists .card h2 .num { color: var(--dim); font-weight: 400; margin-left: 4px; }
+.dexlists h3 { margin: 12px 0 4px; font-size: 14.5px; color: var(--dim); }
+.dexlists [data-list=level] { order: 1; }
+.dexlists [data-list=machine] { order: 2; }
+.dexlists [data-list=tutor] { order: 3; }
+.dexlists [data-list=egg] { order: 4; }
+@container (max-width: 1180px) {
+  .dexlists { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dexlists .pair { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+}
+#dexright > .card { padding: 10px 14px 12px; }
+/* The places run across a member's card, so a common species stays short. */
+.linecard .mets { columns: 185px; column-gap: 16px; }
+.linecard .mets .met { break-inside: avoid; }
+/* One move's details, over the page's corner so the lists stay in view. */
+#dexmove { position: fixed; right: 20px; bottom: 20px; width: 400px; max-height: 70vh; overflow-y: auto;
+  z-index: 20; background: var(--panel); border: 1px solid var(--place-ink); border-radius: 12px;
+  padding: 14px 16px; box-shadow: 0 6px 20px var(--shadow); }
+#dexmove .close { float: right; }
 .movetab { width: 100%; }
 .movetab tbody tr:nth-child(odd) td { background: var(--sunken); }
-.movetab td { padding: 5px 6px; }
-.movetab th { padding: 0 6px 4px; }
-#dexright .dexsec:first-child { margin-top: 0; }
+.movetab td { padding: 2px 5px; white-space: nowrap; }
+.movetab th { padding: 0 5px 4px; white-space: nowrap; }
+.movetab td.mv { width: 100%; max-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.movetab .own a { font-weight: 700; }
+.movetab .kind { color: var(--dim); font-size: 13.5px; }
+.movetab .at { font-size: 13.5px; }
+/* What the species' place in its line decides about a move: pink when having
+   it means holding off an evolution, quiet when it does not. */
+.movetab .ln { font-size: 13px; color: var(--dim); cursor: help; }
+.movetab .ln.hold { color: var(--place-ink); font-weight: 600; }
+.movetab .mv > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-width: 0; }
+.movetab .mv a { overflow: hidden; text-overflow: ellipsis; }
+@container (max-width: 1180px) { .movetab .mv > div { display: block; line-height: 1.25; } .movetab .mv .ln { display: block; } }
+.dexhero .evoline { font-size: 14.5px; }
+.dexhero .evoline .how { color: var(--dim); font-size: 13px; }
 .evoline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .evoline .arrow { color: var(--faint); font-size: 16.5px; }
 /* One group per stage: a branch such as Eevee's is siblings in one group,
@@ -716,7 +747,8 @@ table.facts td { padding: 1px 0; }
 /* ---- the calculator view ----------------------------------------------- */
 /* One column, the frame filling it under the save bar. Still a grid, so
    main[hidden] hides it. */
-#calcmain { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+#calcmain { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; }
+#calcmain > iframe { grid-row: 3; }
 /* The Sync bridge's save bar (savewatch.py): the file the calculator's Sync
    reads, and what the OxiDex last read from it. */
 #savebar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px;
@@ -777,7 +809,7 @@ table.facts td { padding: 1px 0; }
 .simhead { display: flex; align-items: center; gap: 10px; padding: 10px 16px;
   border-bottom: 1px solid var(--rule); }
 .simhead .chip { font-size: 15px; padding: 1px 10px; }
-.simrow { display: grid; grid-template-columns: 170px minmax(0, 1fr) 150px 70px 130px;
+.simrow { display: grid; grid-template-columns: 170px minmax(0, 620px) 150px 70px 130px;
   column-gap: 14px; align-items: center; min-height: 40px; padding: 4px 16px;
   border-top: 1px solid var(--rule); }
 .simrow.cols { min-height: 0; border-top: 0; padding-top: 8px; font-size: 13px; color: var(--dim); }
@@ -810,6 +842,12 @@ table.facts td { padding: 1px 0; }
 .simmon .num { font-weight: 600; }
 .simmon.dead { opacity: .45; }
 .simmon.dead .nm b { text-decoration: line-through; }
+/* The calculator's second copy, on a box that is not the save's
+   (borrowed_box.js); the bar over it says whose box it shows. */
+#calcbar { display: flex; align-items: center; gap: 8px 12px; padding: 6px 14px; flex-wrap: wrap;
+  background: var(--panel); border-bottom: 1px solid var(--rule); }
+#calcbar[hidden], #savebar[hidden], #calcframe[hidden], #calcborrow[hidden] { display: none; }
+#calcborrow { width: 100%; height: 100%; border: 0; display: block; background: var(--ground); }
 #calcframe { width: 100%; height: 100%; border: 0; display: block;
   background: var(--ground); }
 .tocalc { font-size: 15px; margin-left: 10px; }
@@ -1007,6 +1045,7 @@ table.was td.old { color: var(--dim); text-decoration: line-through; }
   font-weight: 700; padding: 5px 14px; }
 #btmain .ico { overflow: hidden; flex: none; }
 .btsides { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 1800px) { .btsides.dmg { grid-template-columns: 1fr; } }
 .btmon { display: grid; grid-template-columns: 64px 1fr; gap: 2px 10px; align-items: center; }
 .btmon .ico { width: 64px; height: 64px; grid-row: 1 / 4; }
 .btmon .ico img { width: 64px; height: 128px; }
@@ -1049,6 +1088,115 @@ table.was td.old { color: var(--dim); text-decoration: line-through; }
 .bttree .n.won { box-shadow: inset 3px 0 0 var(--mass); }
 .bttree .n.lost { box-shadow: inset 3px 0 0 var(--error); }
 .btwarn { color: var(--warn); font-size: 14px; }
+/* Choosing a team (Ian, 2026-12-22: the box, its moves and the team to beat
+   were squeezed into the left column). While no battle is on screen the tab
+   is one wide page: the team to beat along the top, the whole box under it,
+   and on the right the six chosen and the Pokemon being looked at. */
+#btmain.setup { grid-template-columns: minmax(0, 1fr) 450px; }
+#btmain.setup #btleft { display: none; }
+#btmain.setup #btmid { padding: 12px 16px 24px; gap: 10px; }
+#btmain.setup #btright { padding: 12px; }
+@media (min-width: 2000px) {
+  #btmain.setup { grid-template-columns: minmax(0, 1fr) 880px; }
+  #btmain.setup #btright { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+}
+#btmain .btbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+#btmain .btbar .grow { flex: 1; }
+#btmain .btbar select { padding: 5px 8px; max-width: 280px; }
+.btseg { display: inline-flex; border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.btseg button { border: 0; border-radius: 0; padding: 4px 11px; background: transparent; color: var(--dim); }
+.btseg button + button { border-left: 1px solid var(--rule); }
+.btseg button.on { background: var(--place-bg); color: var(--place-ink); font-weight: 700; }
+.btlines { position: relative; }
+.btlines[open] > summary { color: var(--place-ink); }
+.btlines .pop { position: absolute; right: 0; top: 28px; z-index: 20; width: 380px; max-height: 60vh; overflow-y: auto;
+  background: var(--panel); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px;
+  box-shadow: 0 6px 20px var(--shadow); display: flex; flex-direction: column; gap: 6px; }
+.btfoes { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.btfoe { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 8px 10px;
+  display: flex; flex-direction: column; gap: 4px; min-width: 0; font-size: 14px; }
+.btfoe .top, .btlook .top { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.btfoe .nm, .btlook .nm { font-weight: 700; font-size: 16.5px; line-height: 1.2; }
+.btfoe .ico { width: 48px; height: 48px; }
+.btfoe .ico img { width: 48px; height: 96px; }
+.btstats { display: grid; grid-template-columns: repeat(6, 1fr); font: 13.5px/1.35 var(--mono); text-align: center; }
+.btstats i { font: 12px/1.3 var(--sans); color: var(--dim); }
+.btstats i, .btstats b { display: block; }
+.btstats b { font-weight: 600; }
+/* A narrow card sets the six stats in two columns, so three-figure numbers never touch. */
+.btfoe { container-type: inline-size; }
+@container (max-width: 190px) {
+  .btstats { grid-template-columns: repeat(2, 1fr); gap: 0 16px; }
+  .btstats span { display: flex; justify-content: space-between; align-items: baseline; }
+}
+.btmv { display: flex; justify-content: space-between; gap: 6px; border-radius: 3px; padding: 0 6px; font-size: 14px;
+  min-width: 0; }
+.btmv > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btmv .num { font-size: 13px; }
+.btmvs { display: grid; grid-template-columns: 1fr; gap: 2px; }
+.btmvs.two { grid-template-columns: 1fr 1fr; }
+.btboxhead { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
+.btboxhead input { flex: 0 1 360px; min-width: 200px; }
+.bttiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: 6px; }
+.bttile { position: relative; display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 6px; align-items: center;
+  text-align: left; padding: 4px 30px 4px 4px; border: 1px solid var(--rule); border-radius: 8px; background: var(--panel);
+  cursor: pointer; min-height: 64px; }
+.bttile:hover { border-color: var(--mass); }
+.bttile.look { border-color: var(--place-ink); box-shadow: inset 0 0 0 1px var(--place-ink); }
+.bttile.in { background: var(--place-bg); border-color: var(--place-ink); }
+.bttile.taken { opacity: .5; }
+.bttile .ico { width: 44px; height: 44px; }
+.bttile .ico img { width: 44px; height: 88px; }
+.bttile .nm { font-weight: 600; font-size: 14.5px; line-height: 1.2; overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; }
+.bttile .txt { min-width: 0; line-height: 1.3; }
+.bttile .chip { font-size: 12px; padding: 0 4px; }
+.bttile .where { display: block; font-size: 12.5px; color: var(--dim); overflow: hidden; text-overflow: ellipsis;
+  white-space: nowrap; }
+.bttile .add { position: absolute; right: 4px; top: 50%; translate: 0 -50%; width: 24px; height: 28px; padding: 0;
+  font-weight: 700; }
+.btslot { display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 2px 8px; align-items: center; padding: 6px;
+  border: 1px solid var(--rule); border-radius: 8px; cursor: pointer; background: var(--panel); }
+.btslot.look { border-color: var(--place-ink); }
+.btslot.empty { min-height: 40px; border-style: dashed; color: var(--faint); cursor: default; display: flex;
+  justify-content: center; }
+.btslot .ico { width: 44px; height: 44px; }
+.btslot .ico img { width: 44px; height: 88px; }
+.btslot .btmvs, .btslot select { grid-column: 1 / -1; }
+.btslot .ord { display: flex; gap: 3px; }
+.btslot .ord button { padding: 0 7px; }
+#btmain .btfoot { position: sticky; bottom: 0; background: var(--ground); padding: 6px 0 2px;
+  display: flex; flex-direction: column; gap: 6px; }
+#btmain .btfoot .btgo { padding: 7px 22px; }
+.btlook .ico { width: 64px; height: 64px; }
+.btlook .ico img { width: 64px; height: 128px; }
+table.btpool { border-collapse: collapse; width: 100%; font-size: 14px; }
+table.btpool td, table.btpool th { padding: 1px 5px; text-align: left; font-weight: 400; }
+table.btpool th { color: var(--dim); font-size: 13px; position: sticky; top: -12px; background: var(--ground); }
+table.btpool .num { text-align: right; }
+table.btpool tbody tr[data-learn] { cursor: pointer; }
+table.btpool tbody tr[data-learn]:hover { background: var(--sunken); }
+table.btpool tr.on { background: var(--place-bg); }
+table.btpool tr.on .how { color: var(--ink); }
+table.btpool .grp td { padding-top: 7px; color: var(--dim); font-weight: 600; }
+table.btpool .typed { border-radius: 3px; padding: 0 5px; display: inline-block; }
+table.btpool .how { color: var(--dim); font-size: 13px; }
+/* In a battle: both whole teams stay in view, moves and all, and a move's
+   button says what it does to the Pokemon in front of it. */
+.btteam { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; }
+.btmate { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 8px; align-items: center; padding: 5px 8px;
+  border: 1px solid var(--rule); border-radius: 8px; font-size: 13.5px; }
+.btmate .ico { width: 32px; height: 32px; }
+.btmate .mv { grid-column: 1 / -1; color: var(--dim); font-size: 13px; line-height: 1.35; }
+.btmate.down { opacity: .45; }
+.btmate.down b { text-decoration: line-through; }
+.btacts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.btacts button { display: flex; flex-direction: column; align-items: flex-start; gap: 0; text-align: left;
+  padding: 6px 10px; border-radius: 6px; }
+.btacts button.on { box-shadow: 0 0 0 2px var(--place-ink); font-weight: 700; }
+.btacts button:disabled { opacity: .5; }
+.btacts .sub { font-size: 13px; }
+.btacts.sw button { flex-direction: row; align-items: center; gap: 8px; }
 .btedit { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 10px; }
 .btedit input, .btedit select { width: 100%; font-size: 13.5px; }
 </style>
@@ -1168,8 +1316,8 @@ table.was td.old { color: var(--dim); text-decoration: line-through; }
   <section id="trainlist">
     <div class="listhead">
       <input id="trainfilter" placeholder="Find a trainer, a class or a species">
-      <div class="sortbar"><button data-k="score" class="on" title="The difficulty number, hardest first: average faints plus 40 times the losing rate; fights not read yet after">By difficulty</button>
-        <button data-k="order">Play order</button>
+      <div class="sortbar"><button data-k="order" class="on">Play order</button>
+        <button data-k="score" title="The difficulty number, hardest first: average faints plus 40 times the losing rate; fights without a reading after">By difficulty</button>
         <select id="trainsplit"><option value="">Every split</option></select></div>
     </div>
     <div id="trainrows"></div>
@@ -1188,7 +1336,9 @@ table.was td.old { color: var(--dim); text-decoration: line-through; }
     <button id="save-watch" title="Watch this file; Sync then reads it each time you save in game">Watch</button>
     <span id="save-state">No save file set.</span>
   </div>
+  <div id="calcbar" hidden></div>
   <iframe id="calcframe" title="Damage calculator"></iframe>
+  <iframe id="calcborrow" title="Damage calculator, on a box from the Battle tab" hidden></iframe>
 </main>
 <!-- The line tester (docs/oxide/line-tester.md, linetester.py): a party
      against a trainer on the readings' own simulator and trainer AI, played
@@ -1196,8 +1346,7 @@ table.was td.old { color: var(--dim); text-decoration: line-through; }
      a node of a tree that saves under ~/oxide-lines/. -->
 <main id="btmain" hidden>
   <section id="btleft"></section>
-  <section id="btmid"><p class="sub">Start a battle on the left, from a reading's box, or press Fight under
-    the calculator's party in the Calc tab.</p></section>
+  <section id="btmid"><p class="sub">Loading the fights.</p></section>
   <section id="btright"></section>
 </main>
 <!-- The alpha checklist (alpha readiness step 17, alpha.py): every zone in
@@ -1483,6 +1632,8 @@ function evoText(e) {
   return tidy(e.method);
 }
 
+let DEXMORE = false;          // whether the species page's small print is open
+
 function drawDexDetail() {
   const d = DEXDETAIL;
   if (!d) return;
@@ -1494,38 +1645,26 @@ function drawDexDetail() {
   // number for the 493 natives and this project's own for the rest. The list
   // is in that order already, so no field is added to the API for it.
   const number = POKEDEX.findIndex(r => r.species === d.species) + 1;
-  const canonNote = d.canon && d.canon.bst
-    ? `<span class="delta${d.canon.bst < 0 ? " down" : ""}">${signed(d.canon.bst)}</span>
-       from ${esc(d.canon_name)} as it really is`
-    : `Matches ${esc(d.canon_name || "")} as it really is`;
-  // Every type, in the games' order, with what it does to this species. The
-  // server sends only the multipliers that are not 1, so the rest are 1.
-  const cellClass = { 4: "x4", 2: "x2", 1: "x1", 0.5: "x05", 0.25: "x025", 0: "x0" };
-  const multLabel = v => v === 0.5 ? "½" : v === 0.25 ? "¼" : String(v);
-  const mx = `<div class="mxgrid">${TYPES.map(t => {
-    const v = (d.matchups || {})[t] ?? 1;
-    return `<div class="mxcell ${cellClass[v] || "x1"}" title="${esc(tidy(t))} does ×${v}">
-      ${typeChip(t, "mini")}<span class="m">×${multLabel(v)}</span></div>`;
-  }).join("")}</div>`;
+  // What each type does to it, the strongest first, leaving out the types that
+  // do the usual damage. The server sends only the multipliers that are not 1.
+  const dmg = [[4, "x4", "×4"], [2, "x2", "×2"], [0.5, "x05", "×½"], [0.25, "x025", "×¼"], [0, "x0", "×0"]]
+    .map(([v, cls, label]) => [TYPES.filter(t => (d.matchups || {})[t] === v), cls, label])
+    .filter(([types]) => types.length)
+    .map(([types, cls, label]) => `<span class="m ${cls}">${label}</span><span class="ts">${
+      types.map(t => typeChip(t)).join("")}</span>`).join("");
+  const ability = (a, hidden) => { const wx = !hidden && (d.weather || []).includes(a);
+    return `<div class="abil"><span class="an${wx ? " warn" : ""}">${esc(titled(a))}${
+      hidden ? ` <span class="chip place mini">hidden</span>` : ""}</span>
+      <span>${esc((d.ability_text || {})[a] || "")}</span></div>`; };
   // Where one member of the line is met, under that member (Ian, 2026-09-27):
-  // each place opens its table. A member met nowhere says so in Ian's words
-  // (the redesign, 2026-09-29).
-  const metList = caps => (caps || []).length ? caps.map(c => `<div class="met go"
+  // each place opens its table.
+  const metList = caps => caps.map(c => `<div class="met go"
       data-area="${esc(c.area)}" data-kind="${esc(c.kind)}" title="Open this table">
       <b>${esc(c.location || c.area)}</b> ${splitTag(c.split)}<span class="arrow">&rsaquo;</span><br>
       <span class="sub">${esc(KINDS[c.kind] || c.kind)} &middot; ${c.share
         ? `<span class="share">${pct(c.share)}</span>` : "one of five slots"} &middot;
         level ${c.level_min}${c.level_max !== c.level_min ? "&ndash;" + c.level_max : ""}</span>
-    </div>`).join("") : `<div class="none">No Wild Encounters</div>`;
-
-  // Damage taken in words above the grid: the weaknesses, the resistances and
-  // the immunities, the strongest first.
-  const byMult = v => TYPES.filter(t => ((d.matchups || {})[t] ?? 1) === v).map(tidy);
-  const bucket = (v, sign) => byMult(v).length ? `${byMult(v).join(", ")} ${sign}` : "";
-  const said = (...parts) => parts.filter(Boolean).join(" &middot; ");
-  const weak = said(bucket(4, "×4"), bucket(2, "×2"));
-  const resist = said(bucket(0.25, "×¼"), bucket(0.5, "×½"));
-  const immune = byMult(0).join(", ");
+    </div>`).join("");
 
   // The line across the page, stage by stage, with how each member is reached
   // from the one before it: over the arrow when a stage has one way in, on
@@ -1543,137 +1682,144 @@ function drawDexDetail() {
     return [lv, EVO_WORDS[m] || (lv ? "" : tidy(m))].filter(Boolean).join(", ");
   };
   const stages = stagesOf(line);
-  const lineHtml = stages.map((group, i) => {
-    const ways = group.map(m => how(into(m.species)));
-    const one = new Set(ways).size === 1 ? ways[0] : "";
-    return `${i ? `<div class="evoarrow"><span>${esc(one)}</span><b>&rarr;</b></div>` : ""}
-      <div class="stagecol">${group.map((m, j) => `
-        <div class="linecard${m.species === d.species ? " here" : ""}">
-          <div class="head"><span class="ico"><img src="${sprite(m.folder, "icon")}" alt=""></span>
-            <a href="#" data-sp="${m.species}" class="${m.species === d.species ? "here" : ""}">${esc(m.label)}</a></div>
-          ${i && !one && ways[j] ? `<div class="way">${esc(ways[j])}</div>` : ""}
-          ${metList(m.captures)}
-        </div>`).join("")}</div>`;
-  }).join("");
+  // Where each is met: a card for each member with a place, the page's own
+  // species first, and one line for the rest.
+  const met = line.filter(m => (m.captures || []).length)
+    .sort((a, b) => (b.species === d.species) - (a.species === d.species));
+  const unmet = line.filter(m => !(m.captures || []).length);
+  const link = m => { const w = how(into(m.species));
+    return `<a href="#" data-sp="${m.species}">${esc(m.label)}</a>${w ? ` (${esc(w)})` : ""}`; };
+  const metHtml = `${met.length ? `<div class="metcards">${met.map(m => `
+      <div class="linecard${m.species === d.species ? " here" : ""}">
+        <div class="head"><span class="ico"><img src="${sprite(m.folder, "icon")}" alt=""></span>
+          <a href="#" data-sp="${m.species}">${esc(m.label)}</a></div>
+        <div class="mets">${metList(m.captures)}</div></div>`).join("")}</div>` : ""}
+    ${unmet.length ? `<p class="nomet"><b>No Wild Encounters:</b> ${unmet.map(link).join(", ")}</p>` : ""}`;
+
+  const lineCard = `<section class="card">
+      <h2>Where the line is met</h2>
+      ${metHtml}
+      ${(d.formes || []).length ? `<div class="sub">
+        Formes: ${d.formes.map(e => `<a href="#" data-sp="${e.into}">${esc(e.label || "")}</a>
+          <span class="sub">(${esc(evoText(e))}, day or night)</span>`).join("; ")}</div>` : ""}
+    </section>`;
+  // The same line in the header, icons and levels only.
+  const chain = stages.length < 2 ? "" : `<div class="evoline">${stages.map((group, i) => {
+    const ways = [...new Set(group.map(m => how(into(m.species))))];
+    return `${i ? `<span class="how">${esc(ways.length === 1 ? ways[0] : "")} &rarr;</span>` : ""}
+      <span class="evostage">${group.map(m => `<a href="#" data-sp="${m.species}"
+        class="member${m.species === d.species ? " here" : ""}" title="${esc([m.label, how(into(m.species))].filter(Boolean).join(", "))}">
+        <span class="ico"><img src="${sprite(m.folder, "icon")}" alt=""></span>${group.length > 2 ? "" : esc(m.label)}</a>`).join("")}</span>`;
+  }).join("")}</div>`;
 
   $("#dexmid").innerHTML = `
     <section class="card dexhero">
-      <div class="stage">${front ? `<span class="spr"><img src="${sprite(d.folder, front)}" alt=""></span>` : ""}</div>
+      <div class="stage">${front ? `<span class="spr"><img src="${sprite(d.folder, front)}" alt="" fetchpriority="high"></span>` : ""}</div>
       <div class="who">
         ${number ? `<span class="dexnum">#${String(number).padStart(3, "0")}</span>` : ""}
         <h1 class="species-name">${esc(d.name)}
           ${d.delta && d.delta.new ? `<span class="chip place mini">new</span>` : ""}</h1>
         <div class="tl">${d.types.map(t => typeChip(t)).join("")}
-             <span class="sub">${esc(d.category || "")}</span>
              ${d.canon_name ? `<a href="#" class="tocalc" id="tocalc"
                title="Open the calculator with this species as the attacker">Open in Calc</a>` : ""}</div>
-        <p class="entry">${esc(d.entry || "")}</p>
-        <div class="sub">${canonNote}${d.canon && d.canon.types ? `; typed
-          ${d.canon.types.now.join(" / ")} here, ${d.canon.types.was.join(" / ")} really` : ""}</div>
+        ${chain}
       </div>
     </section>
 
-    <div class="cardrow">
-      <section class="card">
-        <div class="cardhead"><h2>Base stats</h2>
-          <span class="total">total <span class="num">${d.bst}</span>${bstDelta
-            ? ` <span class="chip plain vdelta">${signed(bstDelta)} from vanilla</span>` : ""}</span></div>
-        <table class="stats">${statRows(d)}</table>
-      </section>
-      <section class="card">
-        <h2>Abilities and the rest</h2>
-        <div>
-          ${d.abilities.map(a => `<span class="chip plain${(d.weather || []).includes(a) ? " warn" : ""}">${esc(tidy(a))}</span>`).join("")}
-          ${d.hidden_ability ? `<span class="chip place">${esc(tidy(d.hidden_ability))} &middot; hidden</span>` : ""}
-        </div>
-        ${d.delta && d.delta.abilities
-          ? `<div class="sub">Vanilla had
-             ${d.delta.abilities.was.map(tidy).join(", ") || "none"}</div>` : ""}
-        ${(d.weather || []).length ? `<div class="stubnote">${esc(d.weather.map(tidy).join(" and "))}
-          sets or cancels weather, which the player never does in Oxide. It stays in the
-          pool, and the main track's ability pass moves it out of the regular slot.</div>` : ""}
-        ${facts(d)}
-      </section>
-    </div>
+    <section class="card">
+      <h2>Abilities</h2>
+      ${d.abilities.map(a => ability(a, false)).join("")}${d.hidden_ability ? ability(d.hidden_ability, true) : ""}
+      ${d.delta && d.delta.abilities
+        ? `<div class="sub">Vanilla had ${d.delta.abilities.was.map(titled).join(", ") || "none"}</div>` : ""}
+      ${(d.weather || []).length ? `<div class="stubnote">${esc(d.weather.map(titled).join(" and "))}
+        sets or cancels weather, which the player never does in Oxide. It stays in the
+        pool, and the main track's ability pass moves it out of the regular slot.</div>` : ""}
+    </section>
+
+    <section class="card">
+      <div class="cardhead"><h2>Base stats</h2>
+        <span class="total">total <span class="num">${d.bst}</span>${bstDelta
+          ? ` <span class="chip plain vdelta">${signed(bstDelta)} from vanilla</span>`
+          : d.canon && d.canon.bst ? ` <span class="chip plain vdelta">${signed(d.canon.bst)} from the real one</span>` : ""}</span></div>
+      <table class="stats">${statRows(d)}</table>
+    </section>
 
     <section class="card">
       <h2>Damage taken</h2>
-      <div class="dmgwords">
-        ${weak ? `<span><b class="weak">Weak</b> <span class="sub">${weak}</span></span>` : ""}
-        ${resist ? `<span><b class="resist">Resists</b> <span class="sub">${resist}</span></span>` : ""}
-        ${immune ? `<span><b>Immune</b> <span class="sub">${esc(immune)}</span></span>` : ""}
-      </div>
-      ${mx}
+      ${dmg ? `<div class="dmg">${dmg}</div>` : `<p class="sub">The usual from every type.</p>`}
     </section>
 
-    <section class="card">
-      <h2>The line, and where each is met</h2>
-      <div class="lineflow">${lineHtml}</div>
-      ${(d.formes || []).length ? `<div class="sub">
-        Formes: ${d.formes.map(e => `<a href="#" data-sp="${e.into}">${esc(e.label || "")}</a>
-          <span class="sub">(${esc(evoText(e))}, day or night)</span>`).join("; ")}</div>` : ""}
-    </section>`;
-  $("#dexmid").querySelectorAll("a[data-sp]").forEach(a =>
+    <details class="dexmore"${DEXMORE ? " open" : ""}><summary>Weight, gender, held item and Pokedex entry</summary>
+      ${facts(d)}
+      <p>${esc(d.category || "")}. ${esc(d.entry || "")}</p>
+      ${d.canon && d.canon.types ? `<p>Typed ${d.canon.types.now.join(" / ")} here,
+        ${d.canon.types.was.join(" / ")} really.</p>` : ""}
+    </details>`;
+  $("#dexmid .dexmore").ontoggle = ev => { DEXMORE = ev.target.open; };
+  drawDexMoves(d, lineCard);
+  document.querySelectorAll("#dexmid a[data-sp], #dexright a[data-sp]").forEach(a =>
     a.onclick = ev => { ev.preventDefault(); selectSpecies(a.dataset.sp); });
   const toCalc = $("#tocalc");
   if (toCalc) toCalc.onclick = ev => { ev.preventDefault(); openCalc(d.canon_name); };
   // Where it is met is the one thing this dex knows that a general one cannot,
   // so each place opens its table rather than just naming it.
-  $("#dexmid").querySelectorAll(".met.go").forEach(el =>
+  $("#dexright").querySelectorAll(".met.go").forEach(el =>
     el.onclick = () => openTable(el.dataset.area, el.dataset.kind));
-
-  drawDexMoves(d);
 }
 
-// What a species can learn, in the page's right column and nowhere else (Ian,
-// 2026-09-27): its four lists, or one move's details with a way back to them.
-// The four ways in one table each, behind tabs (the redesign, 2026-09-29):
-// level-up first, and the tab chosen stays chosen from species to species.
-let DEXMOVETAB = "level";
-const DEX_MOVE_TABS = [
+// Everything a species can learn, all in view at once (Ian, 2026-12-22): a
+// list for each way it learns, and a clicked move's details in the corner.
+const DEX_MOVE_LISTS = [
   ["level", "Level-up", d => d.learnset, m => lvText(m.level), "Lv"],
-  ["machine", "Machines", d => d.machine_moves, m => esc(m.machine || ""), "TM"],
-  ["tutor", "Tutor", d => d.tutor_moves, () => "", ""],
-  // An evolved species shows its earlier stages' egg moves too, each credited
-  // to the stage it comes from (Ian, 2026-10-15); the column shows only then.
-  ["egg", "Egg", d => d.egg_moves, m => esc(m.stage || ""), list => list.some(m => m.stage) ? "From" : ""],
+  ["machine", "TMs and HMs", d => d.machine_moves, m => esc(m.machine || ""), "TM"],
+  ["tutor", "Tutor", d => d.tutor_moves, null, ""],
+  // An evolved species shows its earlier stages' egg moves too, each under the
+  // stage it comes from (Ian, 2026-10-15).
+  ["egg", "Egg", d => d.egg_moves, null, ""],
 ];
+const MOVE_KIND = { PHYSICAL: "Phys", SPECIAL: "Spec", STATUS: "Status" };
 
-function drawDexMoves(d) {
-  const tab = DEX_MOVE_TABS.find(t => t[0] === DEXMOVETAB) || DEX_MOVE_TABS[0];
-  const list = tab[2](d) || [];
+function drawDexMoves(d, lineCard) {
   const dot = v => v ? v : `<span class="sub">&middot;</span>`;
-  $("#dexright").innerHTML = `
-    <h2>Moves</h2>
-    <div class="segtabs">${DEX_MOVE_TABS.map(([k, label, get]) => {
-      const n = (get(d) || []).length;
-      return `<button data-tab="${k}" class="${k === tab[0] ? "on" : ""}"${n ? "" : " disabled"}>${label}${
-        n ? ` <span class="n">${n}</span>` : ""}</button>`;
-    }).join("")}</div>
-    ${list.length ? `<table class="learn movetab">
-      <thead><tr><th>${typeof tab[4] === "function" ? tab[4](list) : tab[4]}</th><th>Move</th><th>Type</th>
-        <th class="num">Pow</th><th class="num">Acc</th></tr></thead>
-      <tbody>${list.map(m => `<tr>
-        <td class="num">${tab[3](m)}</td><td><a href="#" data-mv="${m.move}">${esc(m.label)}</a></td>
-        <td>${m.type ? typeChip(m.type, "mini") : ""}</td>
-        <td class="num">${dot(m.power)}</td><td class="num">${dot(m.accuracy)}</td>
-      </tr>`).join("")}</tbody>
-    </table>` : `<p class="sub">None.</p>`}
-    ${tab[0] === "level" && (d.prevo_moves || []).length ? `
-    <h4 class="prevo-head">Only from an earlier stage</h4>
-    <p class="sub">Learnt by level-up before evolving, and on none of this species' own lists.</p>
-    <table class="learn movetab">
-      <thead><tr><th>Stage</th><th>Move</th><th>Type</th>
-        <th class="num">Pow</th><th class="num">Acc</th></tr></thead>
-      <tbody>${d.prevo_moves.map(m => `<tr>
-        <td>${esc(m.stage || "")} ${lvText(m.level)}</td><td><a href="#" data-mv="${m.move}">${esc(m.label)}</a></td>
-        <td>${m.type ? typeChip(m.type, "mini") : ""}</td>
-        <td class="num">${dot(m.power)}</td><td class="num">${dot(m.accuracy)}</td>
-      </tr>`).join("")}</tbody>
-    </table>` : ""}
-    <p class="sub">Click a move to read it here; the lists come back with one click.</p>`;
-  $("#dexright").querySelectorAll(".segtabs button").forEach(b =>
-    b.onclick = () => { DEXMOVETAB = b.dataset.tab; drawDexMoves(d); });
+  // A power of 1 is one the battle works out (Return, Grass Knot).
+  const power = v => v === 1 ? `<span class="sub" title="Worked out in battle">var</span>` : dot(v);
+  // A tag for a move only this stage gets, or gets sooner than the next one.
+  const lineTag = (m, key) => {
+    const n = !m.stage && key !== "egg" && (d.line_moves || {})[m.move];
+    if (!n || (n.at != null && n.at !== m.level)) return "";
+    // A machine or tutor move is tagged only when evolving would lose it.
+    if (key !== "level" && !(n.kind === "exclusive" && n.hold)) return "";
+    const text = n.kind === "exclusive" ? "Exclusive!" : n.kind === "early" ? `${n.by} Lvl${n.by === 1 ? "" : "s"} early`
+      : n.kind === "taught" ? `${n.how} later` : `Lv ${n.level} as ${n.stage}`;
+    return `<span class="ln${n.hold ? " hold" : ""}" title="${esc(n.says)}">${esc(text)}</span>`;
+  };
+  const table = (list, from, head, key) => `<table class="learn movetab">
+    <thead><tr>${from ? `<th>${head}</th>` : ""}<th>Move</th><th>Type</th><th>Kind</th>
+      <th class="num">Pow</th><th class="num">Acc</th></tr></thead>
+    <tbody>${list.map(m => `<tr class="${m.class !== "STATUS" && d.types.includes(m.type) ? "own" : ""}">
+      ${from ? `<td class="num at">${from(m)}</td>` : ""}
+      <td class="mv"><div><a href="#" data-mv="${m.move}" title="${esc(m.label)}">${esc(m.label)}</a>${lineTag(m, key)}</div></td>
+      <td>${m.type ? typeChip(m.type, "mini") : ""}</td><td class="kind">${MOVE_KIND[m.class] || ""}</td>
+      <td class="num">${power(m.power)}</td><td class="num">${dot(m.accuracy)}</td></tr>`).join("")}</tbody></table>`;
+  // Each earlier stage's moves under its own heading, nearest stage first.
+  const byStage = (list, from, head, note) => [...new Set(list.map(m => m.stage))].map(st =>
+    `<h3 title="${note}">Only from ${esc(st)}</h3>${table(list.filter(m => m.stage === st), from, head)}`).join("");
+  const card = ([key, label, get, from, head]) => {
+    const all = get(d) || [], list = all.filter(m => !m.stage);
+    const early = key === "level" ? byStage(d.prevo_moves || [], from, head,
+      "Learnt by level-up before evolving, and on none of this species' own lists")
+      : byStage(all.filter(m => m.stage), from, head, "An egg move of the earlier stage, kept through evolving");
+    return `<section class="card" data-list="${key}"><h2>${label}<span class="num">${all.length}</span></h2>
+      ${list.length ? table(list, from, head, key) : early ? "" : `<p class="sub">None.</p>`}${early}</section>`;
+  };
+  const [level, machine, tutor, egg] = DEX_MOVE_LISTS.map(card);
+  $("#dexright").innerHTML = `<div class="dexlists"><div class="pair">${level}${egg}</div>
+    <div class="pair">${machine}${tutor}</div></div>
+    <p class="sub">Bold moves share a type with ${esc(d.name)}. Click a move for its details.${Object.keys(d.line_moves || {}).length
+      ? " A pink tag marks a move you get, or get that early, only by holding off an evolution." : ""}</p>
+    ${lineCard}
+    <aside id="dexmove" hidden></aside>`;
+  $("#dexright").scrollTop = 0;
   $("#dexright").querySelectorAll("a[data-mv]").forEach(a =>
     a.onclick = ev => { ev.preventDefault(); showDexMove(a.dataset.mv); });
 }
@@ -1681,24 +1827,29 @@ function drawDexMoves(d) {
 async function showDexMove(move) {
   let m;
   try { m = await api("/api/move/" + move); } catch (e) { return toast(e.message, true); }
-  const ways = {};
+  const box = $("#dexmove"), ways = {};
+  if (!box) return;
   (m.learners || []).forEach(l => { ways[l.how] = (ways[l.how] || 0) + 1; });
-  $("#dexright").innerHTML = `
-    <button class="linkish" id="dexmoveback">Back to the moves</button>
-    <div class="species-name" style="margin-top:6px">${esc(m.name)}
+  box.innerHTML = `
+    <button class="close" id="dexmoveclose" title="Close (Esc)">Close</button>
+    <div class="species-name" style="margin-top:0">${esc(m.name)}
       ${m.delta && m.delta.new ? `<span class="chip place mini">new</span>` : ""}</div>
     <div>${typeChip(m.type)} <span class="sub">${tidy(m.class)}</span></div>
-    <div class="sub" style="margin-top:8px">${esc(m.description || "")}</div>
+    <div style="margin-top:8px">${esc(m.description || "")}</div>
     ${moveStub(m)}
-    <div class="dexsec"><h4>The numbers</h4>${moveNumbers(m)}</div>
+    <div class="dexsec">${moveNumbers(m)}</div>
     <div class="dexsec"><h4>Flags</h4>${(m.flags || []).map(f =>
       `<span class="chip plain">${esc(tidy(f))}</span>`).join("") || `<span class="sub">none</span>`}</div>
     <div class="dexsec"><h4>Who learns it</h4>${Object.keys(HOW).filter(h => ways[h]).map(h =>
       `<div>${HOW[h]}: <span class="num">${ways[h]}</span></div>`).join("")
       || `<p class="sub">No species learns it.</p>`}</div>`;
-  $("#dexright").scrollTop = 0;
-  $("#dexmoveback").onclick = () => DEXDETAIL && drawDexMoves(DEXDETAIL);
+  box.hidden = false;
+  box.scrollTop = 0;
+  $("#dexmoveclose").onclick = () => { box.hidden = true; };
 }
+document.addEventListener("keydown", ev => {
+  if (ev.key === "Escape" && VIEW === "dex" && $("#dexmove")) $("#dexmove").hidden = true;
+});
 
 // ---- the moves ----------------------------------------------------------
 // Every move in res/moves, what changed from vanilla, whether its effect is
@@ -1914,7 +2065,105 @@ async function openSpecies(species) {
 // pick a species for it, which is all the cross-link needs.
 const CALC_URL = "/calc/?data=oxide&gen=8&dmgGen=4";
 
+// A second copy of the calculator on a box that is not the save's: a box
+// from the Battle tab, or a line's party. It keeps its own storage in memory
+// (calc/js/oxide/borrowed_box.js), so the save's box, party and frags in the
+// first copy are never touched, and both stay open side by side.
+let BORROW = null, CALCSHOWS = "own";
+
+function drawCalcBar() {
+  const own = CALCSHOWS === "own";
+  $("#savebar").hidden = !own;
+  $("#calcframe").hidden = !own;
+  $("#calcborrow").hidden = own;
+  const bar = $("#calcbar");
+  bar.hidden = !BORROW;
+  if (!BORROW) return;
+  bar.innerHTML = `<span class="btseg"><button data-calc="own"${own ? ' class="on"' : ""}>My save</button><button
+      data-calc="borrow"${own ? "" : ' class="on"'}>${esc(BORROW.label)}</button></span>
+    ${own ? "" : BORROW.back === "setup" ? `<button class="btgo" id="calctake" title="The party here, with its moves as saved here, becomes your six in the Battle tab">Use this party in Battle</button>
+      <span class="sub">Right-click a Pokemon in the box to add it to the party or take it out. Your save's box is not touched.</span>`
+      : `<button id="calcback">Back to the battle</button><span class="sub">The battle's party. Your save's box is not touched.</span>`}`;
+}
+
+// Resolves with the frame's window once its calculator is ready for a set,
+// and the box it was lent holds the species `need`.
+async function calcReady(frame, need) {
+  for (let i = 0; i < 200; i++) {                    // up to 30 seconds
+    const w = frame.contentWindow;
+    try {
+      const result = w && w.document.getElementById("mainResult");
+      if (w && w.$ && result && result.textContent !== "Loading..."
+          && w.eval(`typeof setdex !== "undefined" && !!setdex && typeof SETDEX_BW !== "undefined"
+                     && ${need ? `!!(setdex[${JSON.stringify(need)}] || {})["My Box"]` : "true"}`)) return w;
+    } catch (e) { /* between pages */ }
+    await new Promise(r => setTimeout(r, 150));
+  }
+  throw new Error("The calculator did not load in time");
+}
+
+async function borrowCalc(what) {
+  BORROW = what;
+  window.OXIDE_BORROW = { sets: what.sets, party: what.party, level: what.level };
+  CALCSHOWS = "borrow";
+  await setView("calc");
+  remember();
+  const frame = $("#calcborrow");
+  frame.src = "about:blank";
+  await new Promise(r => setTimeout(r, 50));
+  frame.src = `${CALC_URL}&borrow=1${what.branch && what.stem
+    ? `&trainer=${encodeURIComponent(what.stem)}&branch=${encodeURIComponent(what.branch)}` : ""}`;
+  try {
+    const w = await calcReady(frame, what.left);
+    // The trainer's Pokemon by the id and place its set carries.
+    const foes = w.eval(`Object.entries(setdex).flatMap(([sp, by]) => Object.entries(by).filter(([, s]) => s.tr_id === ${
+      Number(what.tr_id)}).map(([n, s]) => ({ id: sp + " (" + n + ")", sp: sp, at: s.sub_index })))`);
+    const foe = foes.find(f => what.foeName ? f.sp === what.foeName : f.at === what.foe) || foes[0];
+    // The calculator clears a set picked while it is still settling, so each
+    // pick is made again until it holds.
+    const picks = [foe && ["#p2", foe.id], what.left && ["#p1", `${what.left} (My Box)`]].filter(Boolean);
+    for (let i = 0, held = 0; i < 40 && held < 3; i++) {
+      const off = picks.filter(([side, id]) => w.$(`${side} .set-selector`).val() !== id);
+      held = off.length ? 0 : held + 1;
+      off.forEach(([side, id]) => { w.$(`${side} .set-selector`).val(id).change();
+                                    w.$(`${side} .set-selector .select2-chosen`).first().text(id); });
+      await new Promise(r => setTimeout(r, 150));
+    }
+  } catch (e) { toast(e.message, true); }
+}
+
+$("#calcbar").addEventListener("click", ev => {
+  const t = ev.target.closest("button");
+  if (!t) return;
+  if (t.dataset.calc) {
+    CALCSHOWS = t.dataset.calc;
+    if (CALCSHOWS === "own" && !$("#calcframe").getAttribute("src")) $("#calcframe").src = CALC_URL;
+    drawCalcBar();
+  } else if (t.id === "calcback") { setView("battle"); remember(); }
+  else if (t.id === "calctake") {
+    if (!BT.box || BORROW.key !== btKey()) return toast("The Battle tab has moved on to another box", true);
+    const w = $("#calcborrow").contentWindow;
+    const party = w.eval(`(currentParty || []).map(sp => ({ sp: sp, moves: (((customSets || {})[sp] || {})["My Box"] || {}).moves || [] }))`);
+    const six = [], lost = [];
+    party.slice(0, 6).forEach(p => {
+      const m = BT.box.members.find(x => x.species === p.sp && BT.six.includes(x.label)) || BT.box.members.find(x => x.species === p.sp);
+      if (!m) return;
+      if (six.some(l => btMember(l).catch === m.catch)) { lost.push(`${m.label}, the same catch as another`); return; }
+      six.push(m.label);
+      const moves = [...p.moves].filter(x => x && x !== "(No Move)");
+      moves.filter(x => !m.pool.includes(x)).forEach(x => lost.push(`${m.label}'s ${x}`));
+      BT.moves[m.label] = moves.filter(x => m.pool.includes(x)).slice(0, 4);
+    });
+    if (!six.length) return toast("The party in the calculator is empty", true);
+    BT.six = six; BT.look = six[0]; BT.choosing = true;
+    btKeep();
+    setView("battle"); btCheckParty(); remember();
+    if (lost.length) toast(`Left out: ${lost.join("; ")}`, true);
+  }
+});
+
 async function openCalc(showdownName) {
+  CALCSHOWS = "own";
   await setView("calc");
   remember();
   const frame = $("#calcframe");
@@ -2543,10 +2792,12 @@ function drawSim() {
 // rebuilds and lints it without writing, and Save writes it in the file's own
 // style (trainers.py). The page works out nothing itself.
 let TRAINERS = null, TRSEL = null, TRDETAIL = null, TRMEMBER = null, TRLISTS = null;
-// The list's order: "score" puts the hardest difficulty first (Ian,
-// 2026-09-27; the scorer's number since 2026-10-07), "order" is play order.
-// A trainer not read yet follows the read ones in play order.
-let TRSORT = "score";
+// The list's order: "order" is play order, and "score" puts the hardest
+// difficulty first (the scorer's number since 2026-10-07), with the trainers
+// that have no reading after, in play order. It opens in play order (Ian,
+// 2026-12-22, since few trainers have a reading), then as it was last left.
+let TRSORT = "order";
+try { TRSORT = localStorage.getItem("oxidex-trainer-order") === "score" ? "score" : "order"; } catch (e) { /* a private window */ }
 // Whether a member's move lists show under the sheet ("moves") or not.
 let TRPANE = "trainer";
 // A move constant's type, for its colour.
@@ -2648,7 +2899,7 @@ const hardTitle = d => `Difficulty: average faints ${d.faints.toFixed(2)} plus 4
 const hardNum = d => d
   ? ` <b class="num trscore${d.stale ? " stale" : ""}${d.team === "study" ? " study" : ""}" title="${
       esc(hardTitle(d))}">${fmtHard(d.difficulty)}</b>`
-  : ` <span class="sub notread" title="The scorer has not read this fight yet">not read</span>`;
+  : "";
 
 function trainerMatch(r) {
   const q = ($("#trainfilter").value || "").trim().toLowerCase();
@@ -2831,8 +3082,7 @@ function hardBlock() {
   const row = TRAINERS && (TRPAIR ? TRAINERS.items.find(r => r.key === TRPAIR.key)
     : TRAINERS.rows.find(r => r.stem === TRSEL));
   const d = row && row.difficulty;
-  if (!d) return `<h2>Difficulty</h2><p class="sub">Not read yet: the scorer has no reading of this
-    fight. Goal 3 reads every fight; until then only the fights already read have a number.</p>`;
+  if (!d) return "";
   const pc = v => Math.round(v * 100) + "%";
   return `<h2>Difficulty</h2><div class="scorebig"><b class="scorenum big${d.stale ? " stale" : ""}">${
       fmtHard(d.difficulty)}</b><span class="sub">average faints plus 40 times the losing rate, at real odds</span></div>
@@ -3218,7 +3468,8 @@ function drawTrainer() {
       <code>${esc(d.stem)}.json</code>
       ${TR_SAVEBAR}</div>
     <p class="sub">${d.cap ? `The team's highest level is ${top}.`
-      : "Not placed in a split, so it has no level cap."}</p>
+      : "Not placed in a split, so it has no level cap."}${TREDIT.double_battle ? ""
+      : ` <button id="trfight" title="Choose six from a box in the Battle tab, with this team beside it">Choose a team for this fight</button>`}</p>
     ${findingsList()}
     <div class="sheet">${sheetHtml()}</div>
     ${TR_TAIL}`;
@@ -3301,8 +3552,9 @@ function drawTrainerRight() {
     <button id="trsave"${!dirty || errors ? " disabled" : ""}>Save${TRPAIR ? " both" : ""}</button>`;
   const bottom = $("#trbottom");
   if (!bottom) return;
+  const hard = hardBlock();                    // nothing for a trainer without a reading (Ian, 2026-12-22)
   bottom.innerHTML = `
-    <section class="card">${hardBlock()}</section>
+    ${hard ? `<section class="card">${hard}</section>` : ""}
     <section class="card">${battleCard()}</section>`;
 }
 
@@ -3314,29 +3566,112 @@ function drawTrainerRight() {
 // Ian's action and any checks he pins, and lands on a new node.
 let BT = { line: null, node: 0, view: null, action: null, pins: {}, preview: null, outcomes: null,
            follow: null, needs: null, fights: null, box: null, slug: null, seed: "1", six: [], moves: {},
-           items: {}, itemRule: true, branch: "", blind: false, lines: null, busy: false };
+           items: {}, itemRule: true, branch: "", blind: false, lines: null, busy: false,
+           team: null, look: null, find: "", sort: "caught", check: null, choosing: false, boxError: null };
 
 const bt = (op, args) => api("/api/battle", { method: "POST", headers: { "Content-Type": "application/json" },
   body: JSON.stringify(Object.assign({ op }, args || {})) });
 const btPct = p => p == null ? "" : (p * 100).toFixed(p >= 0.1 || p === 0 ? 0 : p >= 0.01 ? 1 : 2) + "%";
 const btSame = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
+// What Ian has picked, kept in this browser per fight, box and kind of trial,
+// so a reload, a restart of the server or a look at another box costs nothing.
+const BTKEY = "oxide-battle-setup";
+let BTDRAFTS = { sixes: {} };
+try { BTDRAFTS = Object.assign(BTDRAFTS, JSON.parse(localStorage.getItem(BTKEY) || "{}")); } catch (e) { /* none kept */ }
+const btKey = () => [BT.slug, BT.seed, BT.blind ? "blind" : "open"].join("|");
+function btKeep() {
+  if (BT.box) BTDRAFTS.sixes[btKey()] = { six: BT.six, moves: Object.fromEntries(BT.six.map(l => [l, BT.moves[l]])),
+    items: BT.items, itemRule: BT.itemRule };
+  Object.assign(BTDRAFTS, { slug: BT.slug, seed: BT.seed, blind: BT.blind, branch: BT.branch });
+  try { localStorage.setItem(BTKEY, JSON.stringify(BTDRAFTS)); } catch (e) { /* a private window keeps nothing */ }
+}
+const btSetup = () => BT.choosing || !BT.view;
+
 async function battleShown() {
   try {
     if (!BT.fights) {
       BT.fights = (await bt("fights")).fights;
-      if (!BT.slug && BT.fights.length) BT.slug = (BT.fights.find(f => f.slug === "gardenia") || BT.fights[0]).slug;
+      if (!BT.slug) {
+        const known = BT.fights.find(f => f.slug === BTDRAFTS.slug);
+        if (known) Object.assign(BT, { slug: known.slug, seed: BTDRAFTS.seed || "1", blind: !!BTDRAFTS.blind,
+                                       branch: BTDRAFTS.branch || "" });
+        else if (BT.fights.length) BT.slug = (BT.fights.find(f => f.slug === "gardenia") || BT.fights[0]).slug;
+      }
     }
     if (!BT.lines) BT.lines = (await bt("lines")).lines;
   } catch (e) { toast(e.message, true); }
   drawBattle();
+  if (btSetup() && !BT.box && !BT.busy && BT.slug) btLoadBox();
 }
+
+// The fight's box and the team it meets. The newest request wins, so
+// stepping through the fights never lands on an older answer.
+let BTASK = 0;
+async function btLoadBox() {
+  const ask = ++BTASK;
+  Object.assign(BT, { box: null, team: null, six: [], moves: {}, items: {}, itemRule: true, look: null, check: null,
+                      boxError: null });
+  drawBattle();
+  btLoadTeam();
+  try {
+    const box = await bt("box", { slug: BT.slug, seed: Number(BT.seed), blind: BT.blind });
+    if (ask !== BTASK) return;
+    BT.box = box;
+    box.members.forEach(m => { BT.moves[m.label] = (m.own || m.pool).slice(-4); });
+    const kept = BTDRAFTS.sixes[btKey()];
+    if (kept) {
+      const pools = Object.fromEntries(box.members.map(m => [m.label, m.pool]));
+      BT.six = kept.six.filter(l => pools[l]);
+      BT.six.forEach(l => { BT.moves[l] = (kept.moves[l] || []).filter(m => pools[l].includes(m)); });
+      BT.items = kept.items || {};
+      BT.itemRule = kept.itemRule !== false;
+    }
+    BT.look = BT.six[0] || (box.members[0] || {}).label || null;
+  } catch (e) {
+    if (ask !== BTASK) return;
+    BT.boxError = e.message;
+  }
+  drawBattle();
+  btCheckParty();
+}
+
+async function btLoadTeam() {
+  const want = [BT.slug, BT.seed, BT.branch].join("|");
+  let team;
+  try { team = await bt("team", { slug: BT.slug, seed: Number(BT.seed), branch: BT.branch || null }); }
+  catch (e) { team = { error: e.message, foes: [], others: BT.team ? BT.team.others : [] }; }
+  if (want !== [BT.slug, BT.seed, BT.branch].join("|")) return;
+  BT.team = team;
+  if (btSetup()) drawBattle();
+}
+
+// What the party asks for beyond the stones and TM copies there are, said
+// while Ian is still choosing.
+let BTPARTY = 0;
+async function btCheckParty() {
+  const ask = ++BTPARTY;
+  if (!BT.six.length || !BT.box) { BT.check = null; return; }
+  let out = null;
+  try { out = await bt("party", { slug: BT.slug, seed: Number(BT.seed), blind: BT.blind, six: BT.six,
+    moves: Object.fromEntries(BT.six.map(l => [l, (BT.moves[l] || []).filter(Boolean)])) }); }
+  catch (e) { return; }
+  if (ask !== BTPARTY) return;
+  BT.check = out;
+  const el = $("#btcheckout");
+  if (el) el.innerHTML = btCheckText();
+}
+const btCheckText = () => !BT.check ? "" : (BT.check.refused ? [BT.check.refused] : []).concat(BT.check.warnings)
+  .map(w => `<p class="btwarn">${esc(w)}</p>`).join("");
+
+// After any change to the six: keep it, draw it, and check it.
+function btChanged() { btKeep(); drawBattle(); btCheckParty(); }
 
 // The calculator's Fight button (which hands over the new line's first
 // position), and a link or a reload with a line in it.
 async function openBattle(line, node, view) {
+  BT.busy = true; BT.choosing = false;
   await setView("battle");
-  BT.busy = true; drawBattle();
   try {
     const out = view ? { view } : BT.line === line ? await bt("view", { line, node: Number(node || 0) })
       : await bt("open", { line, node: Number(node || 0) });
@@ -3357,69 +3692,245 @@ function btLand(view) {
   BT.outcomes = null; BT.follow = null; BT.needs = null;
 }
 
+// Drawing the page again keeps each column where it was scrolled to, and a
+// box being typed in keeps its caret.
 function drawBattle() {
-  drawBtLeft(); drawBtMid(); drawBtRight();
+  const setup = btSetup();
+  const was = $("#btmain").classList.contains("setup") === setup
+    ? ["#btleft", "#btmid", "#btright"].map(q => $(q).scrollTop) : null;
+  const at = document.activeElement && document.activeElement.id === "btfind" ? $("#btfind").selectionStart : null;
+  $("#btmain").classList.toggle("setup", setup);
+  if (setup) { $("#btleft").innerHTML = ""; drawSetupMid(); drawSetupRight(); }
+  else { drawBtLeft(); drawBtMid(); drawBtRight(); }
+  if (was) ["#btleft", "#btmid", "#btright"].forEach((q, i) => { $(q).scrollTop = was[i]; });
+  if (at != null && $("#btfind")) { $("#btfind").focus(); $("#btfind").setSelectionRange(at, at); }
 }
 
-function drawBtLeft() {
-  const fights = BT.fights || [];
-  const box = BT.box;
-  let h = `<div class="card"><h2>New battle</h2>
-    <p class="sub">From a reading's box, here, or from your calculator party: press Fight under it in the Calc
-      tab.</p>
-    <label>Fight <select id="btfight">${fights.map(f => `<option value="${esc(f.slug)}"${f.slug === BT.slug ? " selected" : ""}>${esc(f.name)}, ${esc(f.split)}'s split</option>`).join("")}</select></label>
-    <div class="row"><label class="inline">Box <select id="btseed">${["1", "2", "3"].map(s => `<option${s === BT.seed ? " selected" : ""}>${s}</option>`).join("")}</select></label>
-      <button id="btloadbox"${BT.busy ? " disabled" : ""}>Load the box</button></div>
-    <label class="inline" title="For comparing your play with a reading: no scorer's six, no AI odds, no pins and no going back">
-      <input type="checkbox" id="btblind"${BT.blind ? " checked" : ""}> Blind trial: hide the scorer's six and the AI's odds</label>`;
-  if (box) h += btBoxPicker(box);
-  h += `</div>`;
-  h += `<div class="card"><h2>Lines</h2>`;
-  if (BT.line) h += `<div class="row"><input id="btname" value="${esc(BT.line)}" spellcheck="false" style="flex:1">
-      <button id="btrename" title="Rename this line's file">Rename</button></div>
-    <div class="row"><button id="bttranscript">Transcript</button>
-      <span class="sub">Saved after every change, in ~/oxide-lines/.</span></div>
-    <div class="row"><input id="btagain" placeholder="a branch, or empty for this tree" spellcheck="false"
-        value="${esc((BT.view && BT.view.branch) || "")}" style="flex:1">
-      <button id="btagaingo" title="The same party against this fight's trainer read from that branch, as a new line">Fight again</button></div>`;
-  h += `<div class="row"><button id="btreread" title="After an edit to a trainer, a learnset or the tables: the next battle reads the files again. Lines are kept on disk.">Read the game's files again</button></div>`;
-  const lines = (BT.lines || []).slice(0, 14);
-  h += lines.length ? lines.map(l => `<div class="row"><button class="linkish" data-openline="${esc(l.name)}"
+// ---- choosing a team
+
+const BTSTATS = [["hp", "HP"], ["at", "Atk"], ["df", "Def"], ["sa", "SpA"], ["sd", "SpD"], ["sp", "Spe"]];
+const btStats = st => st ? `<div class="btstats">${
+  BTSTATS.map(([k, n]) => `<span><i>${n}</i><b>${st[k]}</b></span>`).join("")}</div>` : "";
+const btTypes = types => (types || []).map(t => typeChip(t.toUpperCase(), "mini", t)).join("");
+// A power of 1 is one the battle works out (Low Kick, Return).
+const btPower = m => m.cat === "Status" ? "" : m.power > 1 ? m.power : "varies";
+const btMoveTip = m => [`${m.type}, ${m.cat.toLowerCase()}`, [m.cat === "Status" ? "" : `power ${btPower(m)}`,
+  m.acc ? `accuracy ${m.acc}` : "", `${m.pp} PP`, m.pri ? `priority ${m.pri > 0 ? "+" : ""}${m.pri}` : ""].filter(Boolean).join(", "),
+  m.text].filter(Boolean).join("\n");
+const btMove = m => `<div class="btmv typed" style="--t: var(--type-${m.type.toLowerCase()})" title="${esc(btMoveTip(m))}"><span>${
+  esc(m.name)}</span><span class="num">${btPower(m)}</span></div>`;
+const btMember = label => BT.box && BT.box.members.find(m => m.label === label);
+// The member of the six that is the same catch as this one, if any: a catch
+// that could have become two Pokemon is listed as both, and a party takes one.
+const btSameCatch = m => BT.six.find(l => l !== m.label && (btMember(l) || {}).catch === m.catch);
+
+function btLinesList() {
+  const lines = BT.lines || [];
+  return lines.length ? lines.slice(0, 30).map(l => `<div class="row"><button class="linkish" data-openline="${esc(l.name)}"
       title="${esc(l.label || l.fight)}, saved ${esc(l.saved || "")} at ${esc(l.commit || "?")}">${esc(l.name)}</button>
       <span class="sub">${l.nodes} position${l.nodes === 1 ? "" : "s"}${l.name === BT.line ? ", open" : ""}</span></div>`).join("")
     : `<p class="sub">No saved lines yet.</p>`;
-  h += `</div>`;
-  if (BT.view) h += btTreeCard(BT.view.tree);
-  $("#btleft").innerHTML = h;
 }
 
-function btBoxPicker(box) {
-  const members = box.members;
-  const by = Object.fromEntries(members.map(m => [m.label, m]));
-  let h = `<p class="sub">${esc(box.name)}, box ${box.seed}: level ${box.level}, ${members.length} members, against
-    ${esc(box.foes.join(", "))}.${box.reading ? ` The reading of ${esc(box.reading.when)} (run ${esc(box.reading.run)})
-    chose the six ticked.` : box.blind ? " Blind trial: tick your own six." : " No reading has chosen a six from this box yet."}</p>
-    <div class="bttree" style="max-height:220px;overflow-y:auto">${members.map(m => `<label class="btpick">
-      <input type="checkbox" data-pick="${esc(m.label)}"${BT.six.includes(m.label) ? " checked" : ""}>
-      ${icon(m.constant)} <span>${esc(m.label)}</span> <span class="sub">${esc(m.ability || "")}, ${
-        m.gender === "M" ? "male, " : m.gender === "F" ? "female, " : ""}${m.evolved_with && m.evolved_with.length ? `with ${esc(m.evolved_with.join(", "))}, ` : ""}${esc(m.area || "")}</span></label>`).join("")}</div>`;
-  if (BT.six.length) {
-    h += `<label class="inline"><input type="checkbox" id="btitemrule"${BT.itemRule ? " checked" : ""}> Items by the scorer's own rule</label>`;
-    const stock = Object.entries(box.items || {});
-    BT.six.forEach((label, i) => {
-      const m = by[label];
-      if (!m) return;
-      const mv = BT.moves[label] || [];
-      h += `<div class="btset"><b>${i + 1}. ${esc(label)}${i === 0 ? " (leads)" : ""}</b>
-        <div class="mvs">${[0, 1, 2, 3].map(k => `<select data-mv="${esc(label)}" data-k="${k}"><option value="">-</option>${m.pool.map(p => `<option value="${esc(p)}"${mv[k] === p ? " selected" : ""}>${esc(p)}${m.how && m.how[p] ? ` (${esc(m.how[p])})` : ""}</option>`).join("")}</select>`).join("")}</div>
-        ${BT.itemRule ? "" : `<select data-item="${esc(label)}"><option value="">no item</option>${stock.map(([it, n]) => `<option value="${esc(it)}"${BT.items[label] === it ? " selected" : ""}>${esc(it)} (${n} held by the split)</option>`).join("")}</select>`}</div>`;
-    });
-    h += `<label>The trainer's file from another branch (empty: this tree)
-      <input id="btbranch" value="${esc(BT.branch)}" placeholder="for example balance-galactic" spellcheck="false"></label>
-      <div class="row"><button class="btgo" id="btstart"${BT.busy ? " disabled" : ""}>Fight</button>
-      <span class="sub">The first one in leads; the order is the order you tick them.</span></div>`;
+function btFoeCard(f) {
+  return `<div class="btfoe"><div class="top">${icon(f.constant)}<div><div class="nm">${esc(f.species)}</div>
+      <span class="sub">Lv ${f.level}</span> ${btTypes(f.types)}</div></div>
+    <div>${esc(f.ability || "")}, ${esc(f.nature)}<br><b>${esc(f.item || "no item")}</b></div>
+    ${btStats(f.stats)}<div class="btmvs">${f.moves.map(btMove).join("")}</div></div>`;
+}
+
+function drawSetupMid() {
+  const fights = BT.fights || [], box = BT.box, team = BT.team;
+  const splits = [...new Set(fights.map(f => f.split))];
+  const others = (team && team.others) || [];
+  let h = `<div class="btbar">
+    <label class="inline">Fight <select id="btfight">${splits.map(sp => `<optgroup label="${esc(sp)}'s split">${
+      fights.filter(f => f.split === sp).map(f => `<option value="${esc(f.slug)}"${f.slug === BT.slug ? " selected" : ""}>${
+        esc(f.name)}</option>`).join("")}</optgroup>`).join("")}</select></label>
+    <label class="inline">Box</label><span class="btseg">${["1", "2", "3"].map(n => `<button data-seed="${n}"${
+      n === BT.seed ? ' class="on"' : ""}>${n}</button>`).join("")}</span>
+    <label class="inline" title="For comparing your play with a reading: no scorer's six, no AI odds, no pins and no going back">
+      <input type="checkbox" id="btblind"${BT.blind ? " checked" : ""}> Blind trial</label>
+    <span class="grow"></span>
+    ${BT.view ? `<button id="btresume">Back to the battle</button>` : ""}
+    <button id="btreread" title="After an edit to a trainer, a learnset or the tables: read the game's files again. Lines and your picks are kept.">Reread files</button>
+    <details class="btlines"><summary>Saved lines (${(BT.lines || []).length})</summary><div class="pop">${btLinesList()}</div></details></div>`;
+  h += `<div class="btboxhead"><h2>${team && team.trainer ? esc(team.trainer) : "The team to beat"}</h2>
+    <span class="btseg"><button data-branch=""${BT.branch ? "" : ' class="on"'}>As the game is now</button>${
+      others.map(o => `<button data-branch="${esc(o.branch)}"${o.branch === BT.branch ? ' class="on"' : ""}
+        title="This branch has a different team, last changed ${esc(o.date)}">${esc(o.branch.replace(/^origin\//, ""))}</button>`).join("")}</span>
+    <input id="btbranch" value="${esc(BT.branch)}" placeholder="or another branch" spellcheck="false" style="flex:0 1 240px"
+      title="The trainer's team, here and in the battle, is read from this branch"></div>`;
+  h += team && team.error ? `<p class="btwarn">${esc(team.error)}</p>`
+    : `<div class="btfoes">${team ? team.foes.map(btFoeCard).join("") : `<p class="sub">Loading the team.</p>`}</div>`;
+  h += `<div class="btboxhead"><h2>Your box</h2>
+    <input id="btfind" value="${esc(BT.find)}" placeholder="A name, type, ability, area or move" spellcheck="false">
+    <span class="btseg">${[["caught", "Catch order"], ["name", "Name"]].concat(BTSTATS).map(([k, n]) =>
+      `<button data-boxsort="${k}"${k === BT.sort ? ' class="on"' : ""}>${n}</button>`).join("")}</span>
+    <span class="sub" id="btcount"></span></div>
+    <div class="bttiles" id="bttiles"></div>`;
+  $("#btmid").innerHTML = h;
+  drawBtTiles();
+}
+
+// Whether a member answers what was typed: a type by its whole name means
+// that type and nothing else, anything else looks everywhere, and a move
+// found this way is named on the tile with where it comes from.
+function btFound(m, q) {
+  if (!q) return { hit: true };
+  if (BTTYPES.includes(q)) return { hit: m.types.some(t => t.toLowerCase() === q) };
+  if ([m.label, m.ability, m.area].some(x => (x || "").toLowerCase().includes(q))) return { hit: true };
+  const mv = m.pool.find(n => n.toLowerCase().includes(q));
+  return { hit: !!mv, why: mv && `${mv}${m.how && m.how[mv] ? `, ${m.how[mv]}` : ""}` };
+}
+const BTTYPES = ["normal", "fire", "water", "electric", "grass", "ice", "fighting", "poison", "ground", "flying", "psychic",
+                 "bug", "rock", "ghost", "dragon", "dark", "steel", "fairy"];
+
+function drawBtTiles() {
+  const box = BT.box;
+  if (!box) {
+    $("#bttiles").innerHTML = BT.boxError ? `<p class="btwarn">${esc(BT.boxError)}</p>`
+      : `<p class="sub">Loading the box, a few seconds the first time.</p>`;
+    return;
   }
-  return h;
+  const q = BT.find.trim().toLowerCase();
+  const found = box.members.map(m => [m, btFound(m, q)]).filter(x => x[1].hit);
+  const stat = BTSTATS.find(x => x[0] === BT.sort);
+  if (BT.sort === "name") found.sort((x, y) => x[0].label.localeCompare(y[0].label));
+  else if (stat) found.sort((x, y) => (y[0].stats || {})[stat[0]] - (x[0].stats || {})[stat[0]]);
+  $("#btcount").textContent = `${found.length === box.members.length ? "" : `${found.length} of `}${box.members.length}, level ${box.level}`;
+  $("#bttiles").innerHTML = found.map(([m, why]) => {
+    const inn = BT.six.includes(m.label), same = !inn && btSameCatch(m);
+    const line = why.why || (stat && m.stats ? `${stat[1]} ${m.stats[stat[0]]}` : m.area || "");
+    return `<div class="bttile${inn ? " in" : ""}${m.label === BT.look ? " look" : ""}${same ? " taken" : ""}" role="button" tabindex="0"
+      data-look="${esc(m.label)}" title="${esc(`${m.ability || ""}, ${m.area || ""}`)}${same ? esc(`\nThe same catch as ${same}: adding it swaps the two`) : ""}">
+      ${icon(m.constant)}<span class="txt"><span class="nm" style="display:block">${esc(m.label)}</span>${btTypes(m.types)}
+        <span class="where">${esc(line)}</span></span>
+      <button class="add" data-toggle="${esc(m.label)}" aria-label="${inn ? "Take out" : "Add"} ${esc(m.label)}"
+        title="${inn ? "Take it out of the six" : "Add it to the six"}">${inn ? "−" : "+"}</button></div>`;
+  }).join("") || `<p class="sub">Nothing in this box matches.</p>`;
+}
+
+function btSlot(label, i) {
+  const m = btMember(label);
+  const mv = (BT.moves[label] || []).filter(Boolean), stock = Object.entries(BT.box.items || {});
+  const others = it => BT.six.filter(l => l !== label && BT.items[l] === it).length;
+  return `<div class="btslot${label === BT.look ? " look" : ""}" data-look="${esc(label)}">${icon(m.constant)}
+    <div><b>${i + 1}. ${esc(label)}</b>${i === 0 ? ` <span class="tag">leads</span>` : ""}<br>
+      <span class="sub">${esc(m.ability || "")}${m.stats ? `, Speed ${m.stats.sp}` : ""}</span></div>
+    <span class="ord"><button data-up="${i}"${i ? "" : " disabled"} title="Earlier in the party; the first one leads">▲</button>
+      <button data-down="${i}"${i < BT.six.length - 1 ? "" : " disabled"} title="Later in the party">▼</button>
+      <button data-toggle="${esc(label)}" title="Take it out of the six" aria-label="Take out ${esc(label)}">×</button></span>
+    <div class="btmvs two">${mv.map(n => btMove(BT.box.moves[n])).join("") || `<span class="btwarn">No moves chosen</span>`}</div>
+    ${BT.itemRule ? "" : `<select data-item="${esc(label)}"><option value="">no item</option>${stock.map(([it, n]) =>
+      `<option value="${esc(it)}"${BT.items[label] === it ? " selected" : ""}>${esc(it)} (${Math.max(0, n - others(it))} of ${n} free)</option>`).join("")}</select>`}</div>`;
+}
+
+function btLookCard(m) {
+  const inn = BT.six.includes(m.label), mv = (BT.moves[m.label] || []).filter(Boolean);
+  const same = !inn && btSameCatch(m);
+  const foes = BT.team && !BT.team.error ? BT.team.foes.filter(f => f.stats) : [];
+  const slower = m.stats ? foes.filter(f => f.stats.sp < m.stats.sp) : [];
+  // The moves by where they come from: level-up in the order learnt, then
+  // machines, then tutors.
+  const how = n => (m.how && m.how[n]) || "";
+  const groups = [["Level-up", n => !/^(TM|HM)\d|^tutor$/.test(how(n))], ["TMs and HMs", n => /^(TM|HM)\d/.test(how(n))],
+                  ["Tutor", n => how(n) === "tutor"]].map(([t, f]) => [t, m.pool.filter(f)]).filter(x => x[1].length);
+  const row = n => { const x = BT.box.moves[n]; return `<tr data-learn="${esc(n)}"${mv.includes(n) ? ' class="on"' : ""} title="${esc(btMoveTip(x))}">
+    <td><span class="typed" style="--t: var(--type-${x.type.toLowerCase()})">${esc(n)}</span></td>
+    <td class="sub">${x.cat === "Status" ? "Status" : x.cat.slice(0, 4)}</td><td class="num">${btPower(x)}</td>
+    <td class="num">${x.acc || ""}</td><td class="how">${how(n) === "tutor" ? "" : esc(how(n))}</td></tr>`; };
+  return `<div class="card btlook"><div class="top">${icon(m.constant)}<div style="flex:1;min-width:0"><div class="nm">${esc(m.label)}</div>
+      ${btTypes(m.types)} <span class="sub">${esc(m.ability || "")}${m.gender === "M" ? ", male" : m.gender === "F" ? ", female" : ""}</span><br>
+      <span class="sub">${esc(m.area || "")}${m.evolved_with && m.evolved_with.length ? `, evolved with ${esc(m.evolved_with.join(", "))}` : ""}</span></div>
+      <button class="${inn ? "" : "btgo"}" data-toggle="${esc(m.label)}">${inn ? "Take out" : same ? `Swap for ${esc(same)}` : "Add"}</button></div>
+    ${btStats(m.stats)}
+    ${foes.length && m.stats ? `<p class="sub">${slower.length ? `Faster than ${esc(slower.map(f => f.species).join(", "))}` : "Slower than all of them, or level"},
+      before items and abilities.</p>` : ""}
+    <h3>Moves: ${mv.length} of 4 chosen. Click one to take it or drop it.</h3>
+    <table class="btpool"><thead><tr><th>Move</th><th>Kind</th><th class="num">Pow</th><th class="num">Acc</th><th>From</th></tr></thead><tbody>${
+      groups.map(([t, list]) => `${groups.length > 1 ? `<tr class="grp"><td colspan="5">${t}</td></tr>` : ""}${list.map(row).join("")}`).join("")}</tbody></table></div>`;
+}
+
+function drawSetupRight() {
+  const box = BT.box;
+  if (!box) { $("#btright").innerHTML = ""; return; }
+  const m = btMember(BT.look);
+  $("#btright").innerHTML = `<div class="card"><h2>Your six</h2>
+    ${BT.six.map(btSlot).join("")}${BT.six.length < 6 ? `<div class="btslot empty">${6 - BT.six.length} more: press + in the box</div>` : ""}
+    <label class="inline"><input type="checkbox" id="btitemrule"${BT.itemRule ? " checked" : ""}> Give out held items by the scorer's rule</label>
+    ${box.reading ? `<button id="btscorer" title="The reading of ${esc(box.reading.when)}, run ${esc(box.reading.run)}">Take the scorer's six instead</button>` : ""}
+    <div class="btfoot"><div id="btcheckout">${btCheckText()}</div>
+      <div class="row"><button class="btgo" id="btstart"${BT.busy || !BT.six.length ? " disabled" : ""}>${BT.busy ? "Starting" : "Fight"}</button>
+        <button id="btcalc" title="The whole box, your six as the party, and this trainer's team, in a calculator of their own. Your save's box is left alone.">Open box in Calc</button>
+        ${BT.six.length ? `<button id="btempty">Clear</button>` : ""}</div></div></div>
+    ${m ? btLookCard(m) : ""}`;
+}
+
+// Adding a member whose catch is already in the six as another Pokemon swaps
+// the two, in the same place.
+function btToggle(label) {
+  if (BT.six.includes(label)) BT.six = BT.six.filter(l => l !== label);
+  else {
+    const same = btSameCatch(btMember(label));
+    if (same) BT.six = BT.six.map(l => l === same ? label : l);
+    else if (BT.six.length >= 6) { toast("The six are full: take one out first", true); return; }
+    else BT.six = BT.six.concat([label]);
+  }
+  BT.look = label;
+  btChanged();
+}
+
+function btLearn(name) {
+  const mv = (BT.moves[BT.look] || []).filter(Boolean);
+  if (mv.includes(name)) BT.moves[BT.look] = mv.filter(n => n !== name);
+  else if (mv.length >= 4) { toast("It has four moves: click one of them to drop it first", true); return; }
+  else BT.moves[BT.look] = mv.concat([name]);
+  btChanged();
+}
+
+// ---- the calculator, on a box from here
+
+const btSet = (m, moves, item) => ({ "My Box": { level: m.level, nature: m.nature || "Hardy", ability: m.ability, item: item || "",
+  ivs: m.ivs || {}, evs: m.evs || {}, moves: moves, met: m.area || "" } });
+
+// The whole box with the moves chosen for each, the six as the party, and
+// the Pokemon being looked at against the trainer's first.
+function btBoxToCalc() {
+  const sets = {};
+  // Two members of one species share a name in the calculator, so the one in
+  // the six is the one it shows.
+  BT.box.members.slice().sort((a, b) => BT.six.includes(a.label) - BT.six.includes(b.label)).forEach(m => {
+    sets[m.species] = btSet(m, (BT.moves[m.label] || []).filter(Boolean), BT.itemRule ? "" : BT.items[m.label]);
+  });
+  const look = btMember(BT.look);
+  borrowCalc({ sets, party: BT.six.map(l => btMember(l).species), level: BT.box.level, left: look && look.species,
+    stem: BT.team && BT.team.stem, tr_id: BT.team && BT.team.tr_id, foe: 0, branch: BT.branch, back: "setup",
+    label: `${BT.box.name}, box ${BT.box.seed}`, key: btKey() });
+}
+
+// A battle's party as it stands, against the Pokemon in front of it.
+function btLineToCalc() {
+  const v = BT.view, sets = {};
+  v.player.mons.forEach(m => { sets[m.species] = btSet(m, m.moves.map(x => x.name), m.item); });
+  borrowCalc({ sets, party: v.player.mons.map(m => m.species), level: Math.max(...v.player.mons.map(m => m.level)),
+    left: v.player.mons[v.player.active].species, stem: v.trainer_file.stem, tr_id: v.trainer_file.tr_id,
+    foe: v.trainer.active, foeName: v.trainer.mons[v.trainer.active].species, branch: v.branch || "", back: "battle", label: v.label });
+}
+
+function drawBtLeft() {
+  let h = `<div class="card"><button id="btnew">Choose another team</button>
+    <span class="sub">This battle stays in your saved lines.</span></div>`;
+  h += `<div class="card"><h2>This line</h2><div class="row"><input id="btname" value="${esc(BT.line)}" spellcheck="false" style="flex:1;min-width:0">
+      <button id="btrename" title="Rename this line's file">Rename</button></div>
+    <div class="row"><button id="bttranscript">Transcript</button>
+      <span class="sub">Saved after every change.</span></div>
+    <div class="row"><input id="btagain" placeholder="a branch, or empty for this tree" spellcheck="false"
+        value="${esc((BT.view && BT.view.branch) || "")}" style="flex:1;min-width:0">
+      <button id="btagaingo" title="The same party against this fight's trainer read from that branch, as a new line">Fight again</button></div></div>`;
+  h += btTreeCard(BT.view.tree);
+  h += `<div class="card"><details><summary>Saved lines (${(BT.lines || []).length})</summary>${btLinesList()}</details></div>`;
+  $("#btleft").innerHTML = h;
 }
 
 function btTreeCard(tree) {
@@ -3456,13 +3967,17 @@ function btMonCard(m, who) {
     <div><div class="hpbar"><span class="${cls}" style="width:${(100 * share).toFixed(1)}%"></span></div>
       <span class="num">${m.hp}/${m.maxhp}</span> <span class="sub">${(100 * share).toFixed(1)}%</span>
       ${m.status ? `<b>${esc(m.status_words || m.status)}</b>${m.status === "slp" ? ` (${m.sleep})` : ""}` : ""}</div>
-    <div class="sub">${esc(m.ability || "")}; ${esc(m.item || "no item")}; speed <b class="num">${m.speed ?? "-"}</b>
-      ${stages ? `; ${esc(stages)}` : ""}${m.volatile && m.volatile.length ? `; ${esc(m.volatile.join(", "))}` : ""}</div></div>`;
+    <div class="sub">${esc(m.ability || "")}; ${esc(m.item || "no item")}; speed <b class="num">${m.speed ?? "-"}</b>${stages ? `; ${esc(stages)}` : ""}${m.volatile && m.volatile.length ? `; ${esc(m.volatile.join(", "))}` : ""}</div></div>
+    <div class="btmvs two">${m.moves.map(x => `<div class="btmv typed" style="--t: var(--type-${x.type.toLowerCase()})"><span>${
+      esc(x.name)}</span><span class="num">${x.pp}/${x.maxpp}</span></div>`).join("")}</div>`;
 }
 
 function btBench(side) {
-  return `<div class="btbench">${side.mons.filter(m => !m.active).map(m => `<span class="${m.alive ? "" : "down"}"
-    title="${esc(m.ability || "")}; ${esc(m.item || "no item")}">${esc(m.species)} ${m.hp}/${m.maxhp}${m.status ? " " + esc(m.status) : ""}</span>`).join("")}</div>`;
+  return `<div class="btteam">${side.mons.filter(m => !m.active).map(m => { const share = m.maxhp ? m.hp / m.maxhp : 0;
+    return `<div class="btmate${m.alive ? "" : " down"}">${icon(m.constant)}
+      <div><b>${esc(m.species)}</b> <span class="num">${m.hp}/${m.maxhp}</span>${m.status ? ` <b>${esc(m.status)}</b>` : ""}
+        <div class="hpbar" style="height:5px"><span class="${share <= 0.2 ? "crit" : share <= 0.5 ? "low" : ""}" style="width:${(100 * share).toFixed(1)}%"></span></div></div>
+      <span class="mv">${esc(m.ability || "")}; ${esc(m.item || "no item")}<br>${m.moves.map(x => esc(x.name)).join(", ")}</span></div>`; }).join("")}</div>`;
 }
 
 function btSideText(s) {
@@ -3543,11 +4058,6 @@ function btEditCard(v) {
 
 function drawBtMid() {
   const v = BT.view;
-  if (!v) {
-    $("#btmid").innerHTML = `<p class="sub">${BT.busy ? "Working: the first battle starts the simulator, about ten seconds." :
-      "Start a battle on the left, from a reading's box, or press Fight under the calculator's party in the Calc tab."}</p>`;
-    return;
-  }
   const me = v.player.mons[v.player.active], foe = v.trainer.mons[v.trainer.active];
   const f = v.field;
   const fieldBits = [f.weather ? `${f.weather}${f.weather_turns ? ` (${f.weather_turns} turns left)` : " (lasting)"}` : "no weather",
@@ -3556,7 +4066,8 @@ function drawBtMid() {
                      f.wonder_room ? `Wonder Room ${f.wonder_room}` : "", f.fog ? "deep fog" : ""].filter(Boolean);
   const o = v.order || {};
   let h = `<div class="card"><div class="row" style="justify-content:space-between"><h2>${esc(v.label)}</h2>
-      <span class="sub">${esc(v.line)}, position ${v.node}, turn ${f.turn + 1}${v.branch ? `, the trainer from ${esc(v.branch)}` : ""}</span></div>
+      <span class="sub">${esc(v.line)}, position ${v.node}, turn ${f.turn + 1}${v.branch ? `, the trainer from ${esc(v.branch)}` : ""}
+        <button id="btcalcline" title="This party and this trainer's team in a calculator of their own; your save's box is left alone">Open in Calc</button></span></div>
     ${v.finished ? `<p class="headline ${v.finished === "won" ? "good" : "bad"}">${v.finished === "won" ? "Won" : "Lost"}</p>` : ""}
     <p class="sub">Field: ${esc(fieldBits.join(", "))}. Your side: ${esc(btSideText(v.player))}. Theirs: ${esc(btSideText(v.trainer))}.</p></div>
     <div class="btsides"><div class="card"><h3>Yours</h3>${btMonCard(me)}${btBench(v.player)}</div>
@@ -3567,8 +4078,8 @@ function drawBtMid() {
       ${(o.quick || []).map(q => `<p class="sub">${esc(q)}</p>`).join("")}
       ${Object.keys(o.priority || {}).length ? `<p class="sub">Priority: ${Object.entries(o.priority).map(([k, p]) => `${esc(k)} ${p > 0 ? "+" : ""}${p}`).join(", ")}.</p>` : ""}</div>`;
     if (!v.blind) h += btAiCard(v);
-    h += `<div class="card"><h2>Damage</h2>${btDamageTable(v.damage.mine, me.species, foe.species)}
-      ${btDamageTable(v.damage.theirs, foe.species, me.species)}</div>`;
+    h += `<div class="btsides dmg"><div class="card">${btDamageTable(v.damage.mine, me.species, foe.species)}</div>
+      <div class="card">${btDamageTable(v.damage.theirs, foe.species, me.species)}</div></div>`;
   }
   const warns = (v.warnings.gaps || []).concat(v.warnings.rules || []);
   if (warns.length) h += `<div class="card"><h2>Warnings</h2>${warns.map(w => `<p class="btwarn">${esc(w)}</p>`).join("")}
@@ -3620,6 +4131,7 @@ function btOutcomeRow(o) {
 }
 
 function drawBtRight() {
+  if (btSetup()) { drawSetupRight(); return; }
   const v = BT.view;
   if (!v) { $("#btright").innerHTML = ""; return; }
   let h = "";
@@ -3640,10 +4152,15 @@ function drawBtRight() {
   }
   const menu = v.menu;
   const isOn = a => BT.action && btSame(BT.action, a);
-  h += `<div class="card"><h2>Your move</h2><div class="btmenu">${menu.moves.map(m => `<button data-act='${esc(JSON.stringify(["move", m.name]))}'
-      ${m.ok ? "" : "disabled"} class="${isOn(["move", m.name]) ? "on" : ""}" title="${esc(m.why || `${m.type || ""} ${m.cat || ""}`)}">${esc(m.name)}${m.maxpp ? ` <span class="sub">${m.pp}/${m.maxpp}</span>` : ""}</button>`).join("")}</div>
-    <div class="btmenu">${menu.switches.map(s => `<button data-act='${esc(JSON.stringify(["switch", s.index]))}' class="${isOn(["switch", s.index]) ? "on" : ""}">
-      to ${esc(s.species)} <span class="sub">${s.hp}/${s.maxhp}</span></button>`).join("")}${menu.trapped ? `<span class="sub">Trapped: no switch.</span>` : ""}</div></div>`;
+  const typeOf = Object.fromEntries(v.player.mons[v.player.active].moves.map(x => [x.name, x.type]));
+  const hits = Object.fromEntries(v.damage.mine.map(r => [r.move, r]));
+  h += `<div class="card"><h2>Your move</h2><div class="btacts">${menu.moves.map(m => { const r = hits[m.name], t = typeOf[m.name] || m.type;
+      return `<button data-act='${esc(JSON.stringify(["move", m.name])).replace(/'/g, "&#39;")}' ${m.ok ? "" : "disabled"}
+        class="${t ? "typed" : ""}${isOn(["move", m.name]) ? " on" : ""}"${t ? ` style="--t: var(--type-${t.toLowerCase()})"` : ""} title="${esc(m.why || `${m.type || ""} ${m.cat || ""}`)}">
+        <span>${esc(m.name)}</span><span class="sub">${r ? `${r.pct[0]}-${r.pct[r.pct.length - 1]}%${r.ko_chance ? `, KO ${btPct(r.ko_chance)}` : ""}` : "no damage"}${
+          m.maxpp ? `<br>${m.pp}/${m.maxpp} PP` : ""}</span></button>`; }).join("")}</div>
+    ${menu.switches.length ? `<h3>Or switch to</h3><div class="btacts sw">${menu.switches.map(s => `<button data-act='${esc(JSON.stringify(["switch", s.index]))}' class="${isOn(["switch", s.index]) ? "on" : ""}">
+      ${icon((v.player.mons[s.index] || {}).constant)}<span>${esc(s.species)}<br><span class="sub">${s.hp}/${s.maxhp}</span></span></button>`).join("")}</div>` : ""}${menu.trapped ? `<p class="sub">Trapped: no switch.</p>` : ""}</div>`;
   if (BT.action && v.blind) h += `<div class="card"><div class="row"><button class="btgo" id="btblindgo"${BT.busy ? " disabled" : ""}>Play the turn</button></div>
     <p class="sub">A blind trial rolls every chance at its real odds.</p></div>`;
   if (BT.action && BT.preview) {
@@ -3693,48 +4210,63 @@ async function btPlay(pins, seed) {
   drawBtRight();
 }
 
-$("#btleft").addEventListener("change", async ev => {
+$("#btmain").addEventListener("change", async ev => {
   const t = ev.target;
-  if (t.id === "btfight") { BT.slug = t.value; BT.box = null; BT.six = []; drawBtLeft(); }
-  else if (t.id === "btblind") { BT.blind = t.checked; BT.box = null; BT.six = []; drawBtLeft(); }
-  else if (t.id === "btseed") { BT.seed = t.value; BT.box = null; BT.six = []; drawBtLeft(); }
-  else if (t.dataset.pick) {
-    const label = t.dataset.pick;
-    BT.six = t.checked ? BT.six.concat([label]).slice(0, 6) : BT.six.filter(x => x !== label);
-    if (t.checked && !BT.moves[label]) {
-      const m = BT.box.members.find(x => x.label === label);
-      BT.moves[label] = m ? (m.own || m.pool).slice(-4) : [];
-    }
-    drawBtLeft();
-  } else if (t.id === "btitemrule") { BT.itemRule = t.checked; drawBtLeft(); }
-  else if (t.dataset.mv) {
-    const mv = BT.moves[t.dataset.mv] = (BT.moves[t.dataset.mv] || []).slice();
-    mv[Number(t.dataset.k)] = t.value;
-  } else if (t.dataset.item) BT.items[t.dataset.item] = t.value;
-  else if (t.id === "btbranch") BT.branch = t.value.trim();
+  if (t.id === "btfight") { btKeep(); BT.slug = t.value; BT.branch = ""; BT.find = ""; BTDRAFTS.slug = BT.slug; btLoadBox(); }
+  else if (t.id === "btblind") { btKeep(); BT.blind = t.checked; btLoadBox(); }
+  else if (t.id === "btitemrule") { BT.itemRule = t.checked; btChanged(); }
+  else if (t.dataset.item) { BT.items[t.dataset.item] = t.value; btChanged(); }
+  else if (t.id === "btbranch") { BT.branch = t.value.trim(); btKeep(); btLoadTeam(); }
+});
+$("#btmain").addEventListener("input", ev => {
+  if (ev.target.id === "btfind") { BT.find = ev.target.value; drawBtTiles(); }
+});
+// A tile is a button to the keyboard too.
+$("#btmain").addEventListener("keydown", ev => {
+  const tile = ev.target.classList && ev.target.classList.contains("bttile") ? ev.target : null;
+  if (!tile || (ev.key !== "Enter" && ev.key !== " ")) return;
+  ev.preventDefault();
+  const label = tile.dataset.look;
+  tile.click();
+  const again = [...document.querySelectorAll(".bttile")].find(x => x.dataset.look === label);
+  if (again) again.focus();
 });
 
-$("#btleft").addEventListener("click", async ev => {
-  const t = ev.target.closest("button, .n");
-  if (!t) return;
-  if (t.id === "btloadbox") {
-    BT.busy = true; drawBtLeft();
-    try {
-      BT.box = await bt("box", { slug: BT.slug, seed: Number(BT.seed), blind: BT.blind });
-      const r = BT.box.reading;
-      BT.six = r ? r.six.slice(0, 6) : [];
-      BT.moves = {}; BT.items = {};
-      BT.box.members.forEach(m => { BT.moves[m.label] = (r && r.moves[m.label]) || (m.own || m.pool).slice(-4); });
-    } catch (e) { toast(e.message, true); }
-    BT.busy = false; drawBtLeft();
-  } else if (t.id === "btstart") {
+$("#btmain").addEventListener("click", async ev => {
+  const pop = document.querySelector(".btlines[open]");
+  if (pop && !pop.contains(ev.target)) pop.open = false;
+  if (ev.target.closest("select, input, label")) return;
+  const t = ev.target.closest("button, .n, tr[data-learn], [data-look]");
+  if (!t || t.disabled) return;
+  if (t.dataset.toggle != null) btToggle(t.dataset.toggle);
+  else if (t.dataset.up != null || t.dataset.down != null) {
+    const i = Number(t.dataset.up != null ? t.dataset.up : t.dataset.down), j = t.dataset.up != null ? i - 1 : i + 1;
+    [BT.six[i], BT.six[j]] = [BT.six[j], BT.six[i]];
+    btChanged();
+  } else if (t.dataset.learn != null) btLearn(t.dataset.learn);
+  else if (t.dataset.look != null) { BT.look = t.dataset.look; drawBattle(); }
+  else if (t.dataset.seed != null) { if (t.dataset.seed !== BT.seed) { btKeep(); BT.seed = t.dataset.seed; btLoadBox(); } }
+  else if (t.dataset.branch != null) { BT.branch = t.dataset.branch; btKeep(); drawBattle(); btLoadTeam(); }
+  else if (t.dataset.boxsort != null) { BT.sort = t.dataset.boxsort; drawBattle(); }
+  else if (t.id === "btempty") { BT.six = []; btChanged(); }
+  else if (t.id === "btscorer") {
+    const r = BT.box.reading;
+    BT.six = r.six.slice(0, 6);
+    BT.six.forEach(l => { if (r.moves[l]) BT.moves[l] = r.moves[l].slice(0, 4); });
+    BT.look = BT.six[0];
+    btChanged();
+  } else if (t.id === "btcalc") btBoxToCalc();
+  else if (t.id === "btcalcline") btLineToCalc();
+  else if (t.id === "btresume") { BT.choosing = false; drawBattle(); remember(); }
+  else if (t.id === "btnew") { BT.choosing = true; drawBattle(); if (!BT.box) btLoadBox(); }
+  else if (t.id === "btstart") {
     BT.busy = true; drawBattle();
     try {
       const items = BT.itemRule ? null : Object.fromEntries(BT.six.map(l => [l, BT.items[l] || null]));
       const out = await bt("new", { source: "reading", slug: BT.slug, seed: Number(BT.seed), six: BT.six,
         moves: Object.fromEntries(BT.six.map(l => [l, (BT.moves[l] || []).filter(Boolean)])), items,
         branch: BT.branch || null, blind: BT.blind });
-      BT.line = out.line;
+      BT.line = out.line; BT.choosing = false;
       btLand(out.view);
       BT.lines = (await bt("lines")).lines;
       remember();
@@ -3768,6 +4300,7 @@ $("#btleft").addEventListener("click", async ev => {
   } else if (t.id === "btreread") {
     try {
       await bt("restart");
+      btKeep();
       BT.box = null; BT.fights = null;
       toast("The next request reads the game's files again");
       await battleShown();
@@ -3860,11 +4393,32 @@ $("#btmid").addEventListener("click", async ev => {
   }
 });
 
+// From a trainer's page to choosing a team against that trainer.
+async function openFight(stem) {
+  try {
+    if (!BT.fights) BT.fights = (await bt("fights")).fights;
+    const f = BT.fights.find(x => (x.stems || []).includes(stem));
+    if (!f) return toast("The Battle tab has the bosses and Ace Trainers in single battles only");
+    if (BT.slug !== f.slug || !btSetup()) {
+      if (BT.slug) btKeep();
+      else Object.assign(BT, { seed: BTDRAFTS.seed || "1", blind: !!BTDRAFTS.blind });
+      Object.assign(BT, { choosing: true, slug: f.slug, branch: "", find: "" });
+      BTDRAFTS.slug = f.slug;
+      btLoadBox();
+    }
+    await setView("battle");
+    remember();
+  } catch (e) { toast(e.message, true); }
+}
+
 async function setView(view) {
   VIEW = view;
   $("nav#views").querySelectorAll("button").forEach(b =>
     b.classList.toggle("on", b.dataset.view === view));
   $("main:not(#dexmain):not(#movemain):not(#calcmain):not(#simmain):not(#trainmain):not(#alphamain):not(#btmain)").hidden = view !== "tables";
+  // The strip's figures are about the encounter tables and nothing else, so
+  // the other tabs have its height back.
+  $("header .strip").toggleAttribute("hidden", view !== "tables");
   $("#simmain").hidden = view !== "sim";
   $("#btmain").hidden = view !== "battle";
   if (view === "battle") battleShown();
@@ -3875,7 +4429,8 @@ async function setView(view) {
   $("#dexmain").hidden = view !== "dex";
   $("#movemain").hidden = view !== "moves";
   $("#calcmain").hidden = view !== "calc";
-  if (view === "calc" && !$("#calcframe").getAttribute("src"))
+  if (view === "calc") drawCalcBar();
+  if (view === "calc" && CALCSHOWS === "own" && !$("#calcframe").getAttribute("src"))
     $("#calcframe").src = CALC_URL;
   if (view === "calc") refreshSaveBar();
   try {
@@ -4389,7 +4944,7 @@ function drawRight() {
         w > 11 ? (gone ? "" : pct(p.cond)) : ""}</span>`;
     }).join("");
     const legend = r.pool.map(p => p.caught || p.duped
-      ? `<s>${esc(p.label)}</s>` : `${esc(p.label)} ${pct(p.cond)}`).join("");
+      ? `<s>${esc(p.label)}</s>` : `<span>${esc(p.label)} ${pct(p.cond)}</span>`).join("");
     return `<div class="rung">
       <div class="cap"><span class="lead ${r.level === best ? "best" : ""}">Lead level ${r.level}</span>
         <span>${isFinite(r.throughput)
@@ -4410,8 +4965,7 @@ function drawRight() {
     <h2>Is a repel worth it here</h2>
     <div class="headline ${m.uplift_on_rarest >= payThreshold ? "good" : "bad"}">
       ${m.uplift_on_rarest.toFixed(2)}×</div>
-    <p class="sub">Best improvement on ${esc(d.rarest_label || "—")}, the rarest species
-      ${m.uplift_at_level ? `, with a level ${m.uplift_at_level} lead` : " — no repel helps it"}.
+    <p class="sub">Best improvement on ${esc(d.rarest_label || "—")}, the rarest species${m.uplift_at_level ? `, with a level ${m.uplift_at_level} lead` : " — no repel helps it"}.
       Aiming for ${payThreshold}× or better.</p>
     <p class="sub">The biggest swing on this table is
       <b>${m.best_uplift.toFixed(2)}×</b> on ${esc(d.best_uplift_label || "—")}.</p>
@@ -4645,8 +5199,10 @@ $("#save-watch").onclick = async () => {
 $("#save-path").addEventListener("keydown", ev => { if (ev.key === "Enter") $("#save-watch").click(); });
 setInterval(() => { if (VIEW === "calc" && !document.hidden) refreshSaveBar(); }, 5000);
 $("#trainsplit").onchange = () => TRAINERS && drawTrainerList();
+document.querySelectorAll("#trainlist .sortbar button").forEach(b => b.classList.toggle("on", b.dataset.k === TRSORT));
 document.querySelectorAll("#trainlist .sortbar button").forEach(b => b.onclick = () => {
   TRSORT = b.dataset.k;
+  try { localStorage.setItem("oxidex-trainer-order", TRSORT); } catch (e) { /* a private window keeps nothing */ }
   document.querySelectorAll("#trainlist .sortbar button")
           .forEach(x => x.classList.toggle("on", x === b));
   if (TRAINERS) { sortTrainers(); drawTrainerList(); }
@@ -4659,6 +5215,7 @@ document.querySelectorAll("#trainlist .sortbar button").forEach(b => b.onclick =
 // header line and the cards under the sheet.
 $("#trainmid").addEventListener("click", ev => {
   if (!TREDIT) return;
+  if (ev.target.closest("#trfight")) return openFight(TRDETAIL.stem);
   sideOf(ev);
   if (ev.target.closest("[data-closelists]")) {
     TRPANE = "trainer";

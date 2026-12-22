@@ -1240,12 +1240,87 @@ def check_fight_button(results):
                     bool(sets) and len({e["tr_id"] for _sp, e in sets}) == 1, f"{len(sets)} sets"))
 
 
+def check_dex_page(results):
+    """The Dex page (Ian, 2026-12-22): each ability with what it does, and
+    every move list drawn at once rather than behind tabs."""
+    ludicolo = server.dex_detail("SPECIES_LUDICOLO")
+    named = ludicolo["abilities"] + [ludicolo["hidden_ability"]]
+    results.append(("a species' page says what each of its abilities does, the hidden one included",
+                    set(ludicolo["ability_text"]) == set(named) and all(ludicolo["ability_text"].values()),
+                    str(ludicolo["ability_text"])[:80]))
+    page = open(os.path.join(model.repo_root(), "tools", "oxide", "encounters", "ui", "index.html"),
+                encoding="utf-8").read()
+    lists = page[page.index("const DEX_MOVE_LISTS"):page.index("async function showDexMove")]
+    results.append(("the Dex draws all four move lists together",
+                    all(k in lists for k in ("d.learnset", "d.machine_moves", "d.tutor_moves", "d.egg_moves",
+                                             "d.prevo_moves", "DEX_MOVE_LISTS.map(card)"))
+                    and "data-tab" not in lists, ""))
+
+
+def check_line_moves(results):
+    """The tags on a species' moves (Ian, 2026-12-22): what only this stage
+    learns, and what it learns sooner than the next. Read back against the
+    learnsets themselves, so a learnset pass never makes this stale."""
+    root = model.repo_root()
+    levels = lambda s: {mv: min(l for l, m in pokedex.load(root, s)["learnset"] if m == mv)
+                        for _lv, mv in pokedex.load(root, s)["learnset"]}
+
+    def learns(s):
+        r = pokedex.load(root, s)
+        return ({m for _l, m in r["learnset"]} | set(r["by_tutor"]) | set(r["egg_moves"])
+                | {mv for tm, mv in pokedex.machines(root).items() if tm in r["by_tm"]})
+    wrong, seen = [], set()
+    for path in (("SQUIRTLE", "WARTORTLE", "BLASTOISE"), ("LOTAD", "LOMBRE", "LUDICOLO"),
+                 ("PIDGEY", "PIDGEOTTO", "PIDGEOT")):
+        path = ["SPECIES_" + s for s in path]
+        for i, s in enumerate(path):
+            own, notes = levels(s), pokedex.line_moves(root, s)
+            for mv, n in notes.items():
+                seen.add(n["kind"])
+                later = [levels(x)[mv] for x in path[i + 1:] if mv in levels(x)]
+                if n["kind"] == "early" and n["by"] != min(later) - (own[mv] or min(later) - n["by"]):
+                    wrong.append((s, mv))
+                if n["kind"] == "exclusive" and any(mv in learns(x) for x in path[i + 1:]):
+                    wrong.append((s, mv))
+            missed = [mv for mv in learns(s) - set(pokedex.load(root, s)["egg_moves"])
+                      if not any(mv in learns(x) for x in path if x != s) and mv not in notes]
+            wrong += [(s, mv) for mv in missed]
+    results.append(("a species' exclusive and early moves agree with its line's learnsets",
+                    not wrong and {"exclusive", "early", "sooner"} <= seen, f"{wrong[:3]}; kinds {sorted(seen)}"))
+    eevee = pokedex.line_moves(root, "SPECIES_EEVEE")
+    results.append(("a species alone in its line has no tags, and one that evolves by stone always holds off",
+                    pokedex.line_moves(root, "SPECIES_MEW") == {} and eevee
+                    and all(n["hold"] for n in eevee.values() if n["kind"] != "taught"), f"Eevee {len(eevee)}"))
+
+
+def check_borrowed_box(results):
+    """Patch 23 (the Battle tab's Open in Calc, 2026-12-22): a calculator
+    opened with borrow=1 keeps its box in memory, so a reading's box never
+    lands on the player's own. The page flow was checked in headless Chrome."""
+    root = model.repo_root()
+    calc_dir = os.path.join(root, "tools", "oxide", "encounters", "calc")
+
+    def read(*parts):
+        return open(os.path.join(calc_dir, *parts), encoding="utf-8").read()
+    page, js = read("index.html"), read("js", "oxide", "borrowed_box.js")
+    results.append(("the borrowed box's script loads before every other script",
+                    page.index("<script") == page.index('<script src="./js/oxide/borrowed_box.js"'), ""))
+    results.append(("a borrowed box writes only the colour scheme to the real storage, and Sync and the Fight "
+                    "button leave it alone",
+                    js.count("real.setItem") == 1 and "real.removeItem" not in js and "real.clear" not in js
+                    and "window.oxideBorrowed" in read("js", "oxide", "save_sync.js")
+                    and "window.oxideBorrowed" in read("js", "oxide", "fight_button.js")
+                    and "23. **`js/oxide/borrowed_box.js`" in read("VENDORED.md"), ""))
+
+
 def main():
     results = []
     for check in (check_species, check_delta, check_chart, check_moves_and_sprites,
                   check_captures, check_endpoints, check_canon, check_page,
                   check_weather_flag, check_qa_findings, check_moves_view, check_calculator,
-                  check_calc_mechanics, check_trainer_sets, check_fight_button):
+                  check_calc_mechanics, check_trainer_sets, check_fight_button,
+                  check_borrowed_box, check_dex_page,
+                  check_line_moves):
         check(results)
     width = max(len(l) for l, _, _ in results)
     failed = 0
