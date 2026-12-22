@@ -311,19 +311,19 @@
         {
             "id": "LOCALID_ACE_TRAINER_RODOLFO",
             "graphics_id": "OBJ_EVENT_GFX_ACE_TRAINER_M",
-            "movement_type": "MOVEMENT_TYPE_WALK_BACK_AND_FORTH",
-            "trainer_type": "TRAINER_TYPE_FACE_SIDES",
+            "movement_type": "MOVEMENT_TYPE_LOOK_SOUTH",
+            "trainer_type": "TRAINER_TYPE_NORMAL",
             "hidden_flag": "0",
             "script": "TRAINER_ACE_TRAINER_RODOLFO",
-            "initial_dir": 3,
+            "initial_dir": 1,
             "data": [
                 2,
                 2
             ],
-            "movement_range_x": 4,
+            "movement_range_x": 0,
             "movement_range_z": 0,
             "x": 612,
-            "z": 377,
+            "z": 376,
             "y": 0
         },
         {
@@ -432,16 +432,16 @@
         {
             "id": "LOCALID_RANGER_DWAYNE",
             "graphics_id": "OBJ_EVENT_GFX_ACE_TRAINER_M",
-            "movement_type": "MOVEMENT_TYPE_WALK_EAST_SOUTH_NORTH_WEST",
+            "movement_type": "MOVEMENT_TYPE_LOOK_SOUTH",
             "trainer_type": "TRAINER_TYPE_NORMAL",
             "hidden_flag": "0",
             "script": "TRAINER_RANGER_DWAYNE",
-            "initial_dir": 3,
+            "initial_dir": 1,
             "data": [
                 2
             ],
-            "movement_range_x": 2,
-            "movement_range_z": 6,
+            "movement_range_x": 0,
+            "movement_range_z": 0,
             "x": 612,
             "z": 397,
             "y": 0
