@@ -36,6 +36,7 @@ from . import alpha
 from . import alphanotes
 from . import analysis as A
 from . import calc_export
+from . import calc_trainers
 from . import canon
 from . import dex
 from . import docview
@@ -1126,7 +1127,18 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if parts[1] == "moves":
                 return self._send(move_list())
             if parts[1] == "calc-data":
-                return self._send(calc_export.build())
+                out = calc_export.build()
+                # A borrowed box (the Battle tab's "Open in Calc") whose fight
+                # reads its trainer from a branch: that team, not the tree's.
+                branch, stem = (q.get("branch") or [""])[0], (q.get("trainer") or [""])[0]
+                if branch and stem:
+                    root = model.repo_root()
+                    try:
+                        out = dict(out, formatted_sets=calc_trainers.sets_with(
+                            root, stem, calc_trainers.branch_file(root, branch, stem)))
+                    except (ValueError, KeyError) as exc:
+                        return self._send({"error": str(exc)}, 404)
+                return self._send(out)
             if parts[1] == "move":
                 out = move_detail(parts[2])
                 return self._send(out, 404 if "error" in out else 200)

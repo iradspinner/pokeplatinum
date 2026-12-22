@@ -259,6 +259,19 @@ calculator checks fail if the offline ones are lost.
     the party by its box shortcut, Gardenia's Solrock on the right, and the
     button opened Gardenia against that party in the Battle tab.
 
+23. **`js/oxide/borrowed_box.js`, a borrowed box** (2026-12-22, the Battle
+    tab's Open in Calc). `index.html` loads it before every other script.
+    With `borrow=1` in the address, the calculator reads and writes a storage
+    held in memory in place of `localStorage`, holding the box and party the
+    OxiDex page lends it (`window.parent.OXIDE_BORROW`), so a reading's box
+    never touches the player's own box, party, frags or battle log. Only the
+    colour scheme is shared. `save_sync.js` (patch 16) and `fight_button.js`
+    (patch 22) do nothing in a borrowed calculator, and `js/initialize.js`
+    (patch 1) passes on a branch and trainer from the address, so the right
+    side is that branch's team. `test_m8` checks the patch, and it was
+    checked in headless Chrome: 74 Pokemon lent, a party of six, the branch's
+    team on the right, and the real storage unchanged.
+
 Sprites are not a patch: the server answers `img/<set>/<name>` itself from
 `res/pokemon/`, so `img/` stays absent.
 

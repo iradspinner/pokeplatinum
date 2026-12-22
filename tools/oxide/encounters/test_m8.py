@@ -1240,12 +1240,33 @@ def check_fight_button(results):
                     bool(sets) and len({e["tr_id"] for _sp, e in sets}) == 1, f"{len(sets)} sets"))
 
 
+def check_borrowed_box(results):
+    """Patch 23 (the Battle tab's Open in Calc, 2026-12-22): a calculator
+    opened with borrow=1 keeps its box in memory, so a reading's box never
+    lands on the player's own. The page flow was checked in headless Chrome."""
+    root = model.repo_root()
+    calc_dir = os.path.join(root, "tools", "oxide", "encounters", "calc")
+
+    def read(*parts):
+        return open(os.path.join(calc_dir, *parts), encoding="utf-8").read()
+    page, js = read("index.html"), read("js", "oxide", "borrowed_box.js")
+    results.append(("the borrowed box's script loads before every other script",
+                    page.index("<script") == page.index('<script src="./js/oxide/borrowed_box.js"'), ""))
+    results.append(("a borrowed box writes only the colour scheme to the real storage, and Sync and the Fight "
+                    "button leave it alone",
+                    js.count("real.setItem") == 1 and "real.removeItem" not in js and "real.clear" not in js
+                    and "window.oxideBorrowed" in read("js", "oxide", "save_sync.js")
+                    and "window.oxideBorrowed" in read("js", "oxide", "fight_button.js")
+                    and "23. **`js/oxide/borrowed_box.js`" in read("VENDORED.md"), ""))
+
+
 def main():
     results = []
     for check in (check_species, check_delta, check_chart, check_moves_and_sprites,
                   check_captures, check_endpoints, check_canon, check_page,
                   check_weather_flag, check_qa_findings, check_moves_view, check_calculator,
-                  check_calc_mechanics, check_trainer_sets, check_fight_button):
+                  check_calc_mechanics, check_trainer_sets, check_fight_button,
+                  check_borrowed_box):
         check(results)
     width = max(len(l) for l, _, _ in results)
     failed = 0

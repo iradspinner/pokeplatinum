@@ -514,6 +514,44 @@ def check_full_box(results):
                     bool(warned) and not both and not lt.party_warnings(recs[:1], [[]], split), f"{warned}; {two} refused: {not both}"))
 
 
+def check_setup_screen(results):
+    """What choosing a team shows is what the battle then plays: the stats on
+    both sides are the simulator's own, every move offered has its facts, a
+    branch's team is that branch's, and a party is checked before it starts."""
+    w = lt.Worker()
+    box = w.handle({"op": "box", "slug": "cyrus_2", "seed": 2, "blind": True})
+    team = w.handle({"op": "team", "slug": "cyrus_2", "seed": 2})
+    six, catches = [], set()
+    for m in box["members"]:
+        if m["catch"] not in catches and len(six) < 6:
+            catches.add(m["catch"])
+            six.append(m)
+    req = {"slug": "cyrus_2", "seed": 2, "six": [m["label"] for m in six], "blind": True}
+    b = lt.Line(lt.setup_from_reading(req), name="setup-screen").node(0).b
+    key = {"at": "atk", "df": "def", "sa": "spa", "sd": "spd", "sp": "spe"}
+    off = [m["species"] for m, mon in list(zip(six, b.p.mons)) + list(zip(team["foes"], b.b.mons))
+           if m["stats"]["hp"] != mon.maxhp or any(m["stats"][k] != mon.stats[v] for k, v in key.items())]
+    results.append(("the setup screen's stats, for the box and the trainer, are the battle's own",
+                    not off and len(six) == 6 and len(team["foes"]) == len(b.b.mons), f"differ: {off}"))
+    bare = [n for m in box["members"] for n in m["pool"] if not (box["moves"].get(n) or {}).get("type")]
+    results.append(("the setup screen names its scorer's six nowhere in a blind trial, and has every move's facts",
+                    box["reading"] is None and "records" not in box and not bare, f"{len(box['moves'])} moves; {bare[:3]}"))
+    head = w.handle({"op": "team", "slug": "cyrus_2", "seed": 2, "branch": "HEAD"})
+    bad = refused(w, {"op": "team", "slug": "cyrus_2", "seed": 2, "branch": "no-such-branch"})
+    results.append(("the trainer's team is read from a named branch, and a branch that is not there is refused",
+                    head["foes"] == team["foes"] and head["branch"] == "HEAD" and bad, ""))
+    forms = {}
+    for m in box["members"]:
+        forms.setdefault(m["catch"], []).append(m["label"])
+    two = next(v[:2] for v in forms.values() if len(v) > 1)
+    no = w.handle({"op": "party", "slug": "cyrus_2", "seed": 2, "six": two, "blind": True})
+    yes = w.handle(dict(req, op="party"))
+    stems = {f["slug"]: f["stems"] for f in lt.reading_fights()}
+    results.append(("a party is checked before the fight starts, and each fight names its trainers' files",
+                    bool(no["refused"]) and yes["refused"] is None and team["stem"] in stems["cyrus_2"]
+                    and all(stems.values()), str(no["refused"])))
+
+
 def refused(worker, req):
     try:
         worker.handle(req)
@@ -588,6 +626,7 @@ def main():
         check_branch(results)
         check_blind(results)
         check_full_box(results)
+        check_setup_screen(results)
     finally:
         shutil.rmtree(folder, ignore_errors=True)
     width = max(len(label) for label, _ok, _note in results)

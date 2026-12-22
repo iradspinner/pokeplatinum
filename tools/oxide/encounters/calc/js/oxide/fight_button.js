@@ -8,6 +8,8 @@
 // upstream shows the party's Clear button, and takes that button's look.
 (function () {
   "use strict";
+  // In a borrowed box the OxiDex's own bar takes the party back to its battle.
+  if (window.oxideBorrowed) return;
   var LOOK = ["color", "borderTopColor", "borderRightColor", "borderBottomColor", "borderLeftColor",
               "borderTopStyle", "borderRightStyle", "borderBottomStyle", "borderLeftStyle",
               "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth",
