@@ -12,6 +12,22 @@ session spent its whole budget rebuilding it. The method is a two-person loop:
 Ian owns the emulator and the controller, and the agent owns the breakpoints
 and the reading.
 
+## Looking at the game without the stub
+
+To see what the game holds right now, with no breakpoint and no setup, read it
+through the melonDS fork's bridge while Ian plays:
+
+```
+PYTHONPATH=. python3 -m tools.oxide.encounters.livegame --screen OUT.png
+```
+
+It prints the map and tile, the party, the badges and level caps, and the
+battle, and saves a picture of both screens. `livegame.read()` also gives the
+live save data as a `.sav` image, which every save reader takes. It needs the
+fork's `live-view` build (`/status` says `"ram":true`), and only a session on
+Ian's PC can reach it. The stub is for finding what the code does; this is for
+finding what the game's state is.
+
 ## Before asking Ian for anything
 
 1. Read the bug's entry under Phase 5 in `docs/oxide/tracker.md`: what is

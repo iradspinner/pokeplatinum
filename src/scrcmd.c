@@ -6671,22 +6671,19 @@ static BOOL ScrCmd_Unused_2CE(ScriptContext *ctx)
 static BOOL ScrCmd_PokeMartFrontier(ScriptContext *ctx)
 {
     u8 martID = ScriptContext_ReadByte(ctx);
+    // Platinum Oxide: no Choice item, which the player never gets, and no TM,
+    // each of which is a single find or reward (2026-12-22). The right counter
+    // sold only TMs, so it takes the left one's battle items.
     static const u16 BattleFrontierRightExchangeServiceCorner[] = {
-        ITEM_TM06,
-        ITEM_TM73,
-        ITEM_TM61,
-        ITEM_TM45,
-        ITEM_TM40,
-        ITEM_TM31,
-        ITEM_TM08,
-        ITEM_TM04,
-        ITEM_TM81,
-        ITEM_TM30,
-        ITEM_TM53,
-        ITEM_TM36,
-        ITEM_TM59,
-        ITEM_TM71,
-        ITEM_TM26,
+        ITEM_WHITE_HERB,
+        ITEM_POWER_HERB,
+        ITEM_BRIGHTPOWDER,
+        ITEM_FOCUS_BAND,
+        ITEM_SCOPE_LENS,
+        ITEM_MUSCLE_BAND,
+        ITEM_FOCUS_SASH,
+        ITEM_RAZOR_CLAW,
+        ITEM_RAZOR_FANG,
         SHOP_ITEM_END,
     };
     static const u16 BattleFrontierLeftExchangeServiceCorner[] = {
@@ -6698,17 +6695,6 @@ static BOOL ScrCmd_PokeMartFrontier(ScriptContext *ctx)
         ITEM_POWER_WEIGHT,
         ITEM_TOXIC_ORB,
         ITEM_FLAME_ORB,
-        ITEM_WHITE_HERB,
-        ITEM_POWER_HERB,
-        ITEM_BRIGHTPOWDER,
-        ITEM_CHOICE_BAND,
-        ITEM_FOCUS_BAND,
-        ITEM_SCOPE_LENS,
-        ITEM_MUSCLE_BAND,
-        ITEM_FOCUS_SASH,
-        ITEM_CHOICE_SCARF,
-        ITEM_RAZOR_CLAW,
-        ITEM_RAZOR_FANG,
         ITEM_RARE_CANDY,
         SHOP_ITEM_END,
     };

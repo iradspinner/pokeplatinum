@@ -38,6 +38,7 @@ from . import analysis as A
 from . import calc_export
 from . import calc_trainers
 from . import canon
+from . import companion
 from . import dex
 from . import docview
 from . import learnsets
@@ -1018,6 +1019,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return self._send({"error": "unknown endpoint"}, 404)
         # The Sync bridge (savewatch.py): the save's state for the Calc tab's
         # save bar, or its party and boxes packed for the calculator's Sync.
+        # The run companion's page, /live.html, asks for this once a second.
+        if parts[1] == "live":
+            try:
+                return self._send(companion.COMPANION.view())
+            except Exception as exc:
+                return self._send({"error": f"{type(exc).__name__}: {exc}"}, 500)
         if parts[1] == "save":
             if len(parts) > 2 and parts[2] == "packed":
                 try:
@@ -1240,6 +1247,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 return self._send({"written": [os.path.relpath(p, root) for p in paths]})
             if parts[:3] == ["api", "alpha", "newrun"]:
                 return self._send({"feedback": alphanotes.new_run(model.repo_root(), body.get("name"))})
+            # A Pokemon the companion marked dead that is not, or the reverse.
+            if parts == ["api", "live", "mark"]:
+                companion.COMPANION.spare(body.get("personality"), bool(body.get("alive")))
+                return self._send(companion.COMPANION.view())
             if parts == ["api", "items"]:
                 raw = savewatch.WATCHER.raw()[0]
                 if body.get("clear"):
@@ -1415,6 +1426,8 @@ def main(argv=None):
     threading.Thread(target=areaitems.warm, daemon=True).start()
     # The Sync bridge watches the save file set in ~/.config/oxidex/settings.json.
     savewatch.WATCHER.start()
+    # The run companion reads the running game once a second.
+    companion.COMPANION.start()
     with httpd:
         print(f"Platinum OxiDex on http://{HOST}:{a.port}")
         print(f"editing {model.ENC_DIR} in {model.repo_root()}")
