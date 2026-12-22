@@ -21,6 +21,24 @@
     {
       "id": "Route210North_Text_SignGrandmaWilmasHouse",
       "en_US": "Grandma Wilma’s House"
+    },
+    {
+      "id": "Route210North_Text_IveGotTwoTMs",
+      "en_US": [
+        "There’s a move that doubles in power\n",
+        "once the foe is down to half its HP.\r",
+        "I’ve got two Technical Machines for\n",
+        "it right here. You want them?\r"
+      ]
+    },
+    {
+      "id": "Route210North_Text_ExplainBrine",
+      "en_US": [
+        "Brine’s a good move for your Pokémon\n",
+        "to have.\r",
+        "Wear a foe down to half its HP, and\n",
+        "Brine will wash it right away."
+      ]
     }
   ]
 }

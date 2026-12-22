@@ -1561,6 +1561,11 @@ for _i, _why in ((149, "the vitamin counter's lines rewritten now that it is gon
     _why += " (Ian, 2026-12-22)"
     TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
                               if _i in TEXT_BANKS_SKIPPED else _why)
+# Route 210's TM55 lines moved to the North's bank with the gift (2026-12-22).
+for _i in (483, 485):
+    _why = "Route 210's TM55 gift and its lines moved to the North's Black Belt (2026-12-22)"
+    TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
+                              if _i in TEXT_BANKS_SKIPPED else _why)
 
 def text_bank_names():
     return [l.strip() for l in open(os.path.join(ROOT, "generated", "text_banks.txt")) if l.strip()]

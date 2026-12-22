@@ -160,7 +160,6 @@ Base-ROM differences:
 | Pokemon Day Care | Experiencia's EV training, the Power items, the EV berries, a Ditto | the Ditto in `pokemon-gifts.md`; the rest only in the script index |
 | Veilstone Gym | an Abra pair and a Happiny | `pocket-pc.md` (the Abra) |
 | the warehouse, Solaceon Ruins | HM02's and HM05's balls re-stocked | the badge-alone field moves |
-| Route 210 South | a Black Belt clone given a script | the script index |
 
 ## Wake's split (cap 44)
 
