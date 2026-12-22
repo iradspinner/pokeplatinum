@@ -265,6 +265,12 @@ def team(constant):
     return _team(stem, os.stat(trainers.path_of(_root(), stem)).st_mtime_ns)
 
 
+def _named(constant):
+    """A trainer's team, with the hidden team's name on its label."""
+    name = alpha.hidden_teams(_root()).get(constant)
+    return dict(team(constant), label=f"{team(constant)['label']}, {name}") if name else team(constant)
+
+
 def _meets(constants, tag, who):
     """The versions of a boss this player meets: a rival's by the starter,
     Lucas's or Dawn's by the starter and gender."""
@@ -287,14 +293,16 @@ def _fought_at(constants):
 def fight_view(f, who, full=True):
     """One fight: who, where, the cap it is fought under, and every team."""
     boss = _story().get(f["key"]) or {}
-    teams = [team(c) for c in _meets(tuple(f["constants"]), bool(boss.get("tag")), who)]
+    hidden = bool(boss.get("hidden"))     # both teams are shown, since only one of them comes
+    teams = [_named(c) for c in _meets(tuple(f["constants"]), bool(boss.get("tag")), who)]
     cap = boss.get("honour_cap") or trainers.caps().get(f["split"])
     out = {"key": f["key"], "label": f["label"], "kind": f["kind"], "split": f["split"],
            "place": f.get("place") or _fought_at(tuple(f["constants"])), "cap": cap,
            "ace": max((m["level"] for t in teams for m in t["members"]), default=None),
-           "size": sum(len(t["members"]) for t in teams), "optional": bool(f.get("optional"))}
+           "size": (max if hidden else sum)(len(t["members"]) for t in teams), "optional": bool(f.get("optional"))}
     if full:
-        out["double"] = len(teams) > 1 or any(t["double"] for t in teams)
+        out["double"] = len(teams) > 1 and not hidden or any(t["double"] for t in teams)
+        out["hidden"] = hidden
         out["teams"] = teams
     return out
 
@@ -866,15 +874,35 @@ def _species_name(species_id):
     return battlelog.species_name(species_id) or "?"
 
 
+_SHOWN = {"constant": None}       # the hidden team that has shown itself in the battle being fought
+
+
+def _hidden_from(constants, f, battle):
+    """The teams to show for a fight with hidden teams: all of them, so the
+    page never says which one this save meets, until a Pokemon that only the
+    real one has is out. It stays known until the battle ends."""
+    if not f or not any(c in alpha.hidden_teams(_root()) for c in constants):
+        _SHOWN["constant"] = None
+        return constants
+    mine = constants[0]
+    names = {c: {m["name"] for m in team(c)["members"]} for c in f["constants"]}
+    only = names[mine] - set().union(*(v for c, v in names.items() if c != mine))
+    if only & {_species_name(x["species"]) for x in battle.get("enemyActive") or [] if x.get("species")}:
+        _SHOWN["constant"] = mine
+    return [mine] if _SHOWN["constant"] == mine else list(f["constants"])
+
+
 def _in_fight(battle, who):
     """The battle being fought: the trainers' full teams, and what is out."""
     if not battle:
+        _SHOWN["constant"] = None
         return None
     constants = [c for c in (_constant(i) for i in battle.get("trainer_ids") or []) if c]
     f = next((f for f in order() if set(constants) & set(f["constants"])), None)
+    shown = _hidden_from(constants, f, battle)
     out = {"turn": battle.get("turn"), "wild": not constants,
            "label": f["label"] if f else " and ".join(_who(c) for c in constants) or "A wild Pokémon",
-           "teams": [team(c) for c in constants], "double": len(constants) > 1,
+           "teams": [_named(c) for c in shown], "double": len(constants) > 1, "hidden": len(shown) > len(constants),
            "foes": [{"name": _species_name(x["species"]), "level": x.get("level"),
                      "hp": [x.get("currentHp"), x.get("maxHp")]}
                     for x in battle.get("enemyActive") or [] if x.get("species")]}
@@ -931,7 +959,8 @@ def text(v):
         out += [f"  out now: Lv {x['level']} {x['name']}, {x['hp'][0]}/{x['hp'][1]} HP" for x in fight["foes"]]
     if v["next"]:
         n = v["next"]
-        out += ["", f"NEXT: {n['label']}, {n['place']}" + (", a double battle" if n["double"] else "")]
+        out += ["", f"NEXT: {n['label']}, {n['place']}" + (", a double battle" if n["double"] else "")
+                + (", one of these teams" if n["hidden"] else "")]
         for t in n["teams"]:
             out += [f"  {t['label']}"] + ["    " + _line(m) for m in t["members"]]
         out += ["  then " + "; ".join(f"{f['label']} (ace {f['ace']})" for f in v["after"])] if v["after"] else []

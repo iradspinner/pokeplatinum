@@ -134,7 +134,11 @@
             "HM07"
         ],
         "by_tutor": [],
-        "egg_moves": []
+        "egg_moves": [
+            "MOVE_SCALD",
+            "MOVE_DRAINING_KISS",
+            "MOVE_LEECH_SEED"
+        ]
     },
     "evolutions": [],
     "offspring": "SPECIES_TAPU_FINI",

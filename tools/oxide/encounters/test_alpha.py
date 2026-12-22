@@ -237,6 +237,11 @@ def check_versions(results, data, root):
     for _s, _z, t in _all(data, "trainers"):
         if len(t["teams"]) < 2 or t.get("tag"):
             continue
+        if any(c in alpha.hidden_teams(root) for c in t["constants"]):
+            # Hidden teams (Cyrus 3) are told apart by name, and no save says which.
+            if [x["label"] for x in t["teams"]] != ["hidden team: Blades", "hidden team: Minds"]:
+                bad.append(t["key"])
+            continue
         fors = [(x["for"] or {}).get("starter") for x in t["teams"]]
         pairs = [((x["for"] or {}).get("starter"), (x["for"] or {}).get("gender")) for x in t["teams"]]
         if set(fors) != starters or len(set(pairs)) != len(pairs):

@@ -232,8 +232,9 @@ function fightPart(v) {
       const out = f === b && foes.find(x => x.name === m.name && x.level === m.level);
       return mon(m, out ? "out" : "", out ? out.hp : null);
     }).join("")}</div>`).join("");
-  const about = f === b ? `Turn ${b.turn ?? "?"}` : [f.place, `${plural(f.size, "Pokémon").replace("Pokémons", "Pokémon")}, up to level ${f.ace}`,
-    f.double ? "a double battle" : ""].filter(Boolean).join(" · ");
+  const which = f.hidden ? "one of these teams, hidden until it shows itself" : "";
+  const about = f === b ? [`Turn ${b.turn ?? "?"}`, which].filter(Boolean).join(" · ") : [f.place, `${plural(f.size, "Pokémon").replace("Pokémons", "Pokémon")}, up to level ${f.ace}`,
+    f.double ? "a double battle" : "", which].filter(Boolean).join(" · ");
   put("fight", `<div class="shead"><h2>${f === b ? "Fighting now" : "Next mandatory fight"}: ${esc(f.label)}</h2>
       <span class="dim">${esc(about)}</span></div>${b && b.wild ? `<p class="dim">In a wild battle: ${foes.map(x => `Lv ${x.level} ${esc(x.name)}`).join(", ")}</p>` : ""}
     ${cards}
