@@ -1044,7 +1044,7 @@ def _after_attack(b, att, mv, dfn, first, dealt, trainer, hit_by_hit=False):
     if e == "SWITCH_HIT":
         att.u_turn = True        # after a knockout and a Substitute's hit too (fightsim.attack)
     if e == "STEAL_HELD_ITEM" and dealt > 0:
-        fs.steal_item(att, dfn)  # the player's Thief and Covet only (fightsim.steal_item)
+        fs.steal_item(att, dfn)  # nothing against a trainer (fightsim.steal_item)
         fs.mark_unheld(b, dfn)   # a trainer's stolen item gone from its rows (fightsim.mark_unheld)
     if e in fs.LATE_HIT:
         fs.late_hit(b, att, dfn, mv, stripped, dealt)     # Fell Stinger's knockout, Anchor Shot's trap (fightsim.late_hit)
@@ -1474,7 +1474,7 @@ def status_move(b, att, mv, dfn, first):
     elif e == "PASS_STATS_AND_STATUS":
         att.baton = True
     elif e == "SWITCH_HELD_ITEMS":
-        fs.swap_items(att, dfn, mv)      # the player's Trick and Switcheroo only (fightsim.swap_items)
+        fs.swap_items(att, dfn, mv)      # nothing against a trainer (fightsim.swap_items)
         fs.mark_unheld(b, att, dfn)      # a trainer's item swapped away from its rows (fightsim.mark_unheld)
     elif e == "MAKE_SHARED_MOVES_UNUSEABLE":
         fs.imprison(b, att)              # the foes' shared moves sealed while it stays (fightsim.imprison)
