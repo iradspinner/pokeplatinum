@@ -17,7 +17,8 @@ into the bytes of a save, and every reader of a save answers from that:
   that stands between the player and each;
 - the battle log and the knock-out counts (the Fragsheet), from battlelog.py.
 
-With no game answering it shows the watched save file, without the place.
+With no game answering it keeps the last reading, or before any, shows the
+watched save file, without the place.
 
 What neither the game nor the save keeps is written down here as it happens,
 in RUN_FILE: who fainted and to what, the gifts and shop goods taken, and the
@@ -67,6 +68,7 @@ IDLE_SECONDS = 3            # while no game answers
 # Ian's one exception to "a loss ends the run": nothing dies in this fight.
 NO_DEATHS = "barry_1"
 UPCOMING = 4
+AFTERMATH_SECONDS = 10      # how long after a battle its last HP can still arrive
 # The field moves by the names areaitems and required.py each give them.
 ABILITY = {"Rock Smash": "rock_smash", "Cut": "cut", "Bicycle": "bike", "Surf": "surf",
            "Strength": "strength", "Rock Climb": "rock_climb", "Waterfall": "waterfall"}
@@ -107,6 +109,8 @@ class Save:
 
     def marker(self, m):
         """Whether what a win sets is set: a badge, a flag or a variable."""
+        if "all" in m:
+            return all(self.marker(x) for x in m["all"])
         if "badge" in m:
             return bool(self.badge_mask >> m["badge"] & 1)
         return savefile._marker_set(self.data, self.n0, self.lay, m)
@@ -534,8 +538,9 @@ class Companion:
         self.source, self.error, self.at = None, None, None
         self._seen = None
         self._bag = None
+        self._picked = set()    # pickup flags already seen set
         self._hp = {}
-        self._foes = None
+        self._foes, self._fought = (None, None, ()), float("-inf")
 
     # -- the notes ------------------------------------------------------------------
 
@@ -583,17 +588,22 @@ class Companion:
     def _names(b):
         return " and ".join(x for x in (b["trainer_a_name"], b["trainer_b_name"]) if x)
 
-    def _faint(self, pid, name, level, against, by, constants=(), sure=False):
+    def _faint(self, pid, name, level, against, by, constants=(), sure=False, fresh=True):
         """One faint, once a Pokemon. The battle log, written as the battle
-        ends, says who landed the blow, so it corrects what was seen live."""
+        ends, says who landed the blow, so it corrects what was seen live.
+        `fresh` says the Pokemon was seen standing before."""
         run = self.run()
-        # Later faints of a Pokemon already down add nothing.
         old = next((f for f in run["faints"] if f["personality"] == pid), None)
         if old:
             if sure and not old["sure"] and old["against"] in (None, against):
                 old.update(against=against, by=by, sure=True)
                 return True
-            return False
+            # A Pokemon already dead cannot fall again; one whose last faint
+            # did not count can.
+            if not fresh or old["counts"] and pid not in run["spared"]:
+                return False
+            run["faints"].remove(old)
+            run["spared"] = [p for p in run["spared"] if p != pid]
         first = _story()[NO_DEATHS]["trainers"]
         run["faints"].append({"personality": pid, "name": name, "level": level, "against": against, "by": by,
                               "at": _now(), "sure": sure, "counts": not any(c in first for c in constants)})
@@ -605,38 +615,49 @@ class Companion:
         party = [m for m in (battle or {}).get("player_party") or [] if m] or \
             ([] if battle else self.sv.save["party"])
         foes, constants, against = None, (), None
+        if not battle and time.monotonic() - self._fought < AFTERMATH_SECONDS:
+            # The party's HP reaches the save data as the battle closes.
+            against, foes, constants = self._foes
         if battle:
             constants = [_constant(i) for i in battle.get("trainer_ids") or []]
             constants = [c for c in constants if c]
             against = " and ".join(_who(c) for c in constants) or "a wild Pokémon"
             foes = " and ".join(f"Lv {x['level']} {_species_name(x['species'])}"
                                 for x in battle.get("enemyActive") or [] if x.get("species")) or None
+            self._foes, self._fought = (against, foes, constants), time.monotonic()
         for m in party:
             if m["is_egg"] or not m.get("hp"):
                 continue
             pid, hp = m["personality"], m["hp"][0]
             if hp == 0 and self._hp.get(pid) != 0:
-                changed |= self._faint(pid, m["name"], m["level"], against, foes, constants)
+                changed |= self._faint(pid, m["name"], m["level"], against, foes, constants, fresh=pid in self._hp)
             self._hp[pid] = hp
         return changed
 
     def _note_claims(self):
-        """A gift or a purchase: the bag gained an item this place gives or
-        sells while the player stood in it."""
-        bag, before = self.sv.bag, self._bag
-        self._bag = bag
-        where = self.map
+        """A gift or a purchase: the player holds more of an item than before,
+        in the bag and on every Pokemon together, while standing where it is
+        given or sold. An item a flag answers for is left to its flag."""
+        sv, where = self.sv, self.map
+        total = collections.Counter(sv.bag)
+        total.update(_item_constant(m["item"]) for m in sv.save["party"] + sv.save["boxes"] if m["item"])
+        before, self._bag = self._bag, total
         if before is None or not where or not self._items:
             return False
-        gained = {i for i, n in bag.items() if n > before.get(i, 0)}
-        zone, run, changed = alpha.zone_of(_bare(where["header"])), self.run(), False
-        if gained:
-            for r in self._items["rows"].values():
-                if r["zone"] == zone and r["how"] in ("gift", "shop") and r["item"] in gained \
-                        and r["id"] not in run["claims"] and r["map"] in ("", _bare(where["header"])):
-                    run["claims"][r["id"]] = _now()
-                    changed = True
-        return changed
+        gained = {i for i, n in total.items() if n > before.get(i, 0)}
+        if not gained:
+            return False
+        header, run, gift = _bare(where["header"]), self.run(), _gift_flags()
+        zone = alpha.zone_of(header)
+        rows = [r for r in self._items["rows"].values() if r["zone"] == zone and r["item"] in gained]
+        # The same item picked up from a ball here just now explains the gain.
+        now = sv.flags({f for r in rows for f in r.get("flags") or ()})
+        fresh, self._picked = {f for f in now if f not in self._picked}, self._picked | now
+        found = {r["item"] for r in rows if fresh & set(r.get("flags") or ())}
+        new = [r["id"] for r in rows if r["how"] in ("gift", "shop") and r["map"] in ("", header)
+               and (r["map"], r["item"]) not in gift and r["item"] not in found and r["id"] not in run["claims"]]
+        run["claims"].update({rid: _now() for rid in new})
+        return bool(new)
 
     def spare(self, personality, alive):
         """Ian's word on one Pokemon: alive again after a faint that does not
@@ -663,13 +684,16 @@ class Companion:
     def tick(self):
         """One reading. True when a game answered."""
         live = self.game()
-        data = live["save_bytes"] if live else (self.saved() or (None,))[0]
+        played = self.source in ("game", "closed")
+        # A game that has closed leaves its last reading up: the save file is
+        # older than that. It is read only until a game first answers.
+        data = live["save_bytes"] if live else None if played else (self.saved() or (None,))[0]
         with self._lock:
-            self.live, self.source = live, "game" if live else "save" if data else None
+            self.live, self.source = live, "game" if live else "closed" if played else "save" if data else None
             if live and live.get("map"):
                 self.map = live["map"]
             if not live:
-                self._bag, self._hp = None, {}
+                self._hp = {}
             if data is None or live and live["torn"]:
                 return bool(live)
             self.at = (live or {}).get("at") or _now()
@@ -812,6 +836,16 @@ def _graveyard(save):
     return [m for m in save["boxes"] if m["box"] in grave]
 
 
+@functools.lru_cache(maxsize=None)
+def _item_constants():
+    t = savefile._tables()
+    return {t["tidy"](c, "ITEM_"): c for c in t["items"]}
+
+
+def _item_constant(name):
+    return _item_constants().get(name)
+
+
 def _constant(trainer_id):
     names = battlelog._names()["trainers"]
     return names[trainer_id] if 0 < trainer_id < len(names) else None
@@ -870,12 +904,15 @@ def _line(m):
     return "; ".join(bits) + (" [over the cap]" if m.get("over") else "") + (" [dead]" if m.get("dead") else "")
 
 
+SOURCES = {"game": "the running game", "closed": "the game as it closed", "save": "the last in-game save"}
+
+
 def text(v):
     """The whole view as words, for a reader with no browser."""
     if not v["ready"]:
         return "Nothing to show: no game answers and no save file is watched." + (f" {v['error']}" if v["error"] else "")
     now, then = v["caps"]["now"], v["caps"]["next"]
-    out = [f"From {'the running game' if v['source'] == 'game' else 'the last in-game save'}, {v['at']}"]
+    out = [f"From {SOURCES[v['source']]}, {v['at']}"]
     if v["error"]:
         out.append(f"The latest reading failed: {v['error']}")
     out.append(f"{v['split']}'s split, {v['badges']} badges. Level cap {now['cap']} ({now['for']})"

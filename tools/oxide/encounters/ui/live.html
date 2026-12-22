@@ -41,8 +41,11 @@ header .right { margin-left: auto; display: flex; align-items: center; gap: 14px
 .seg button + button { border-left: 1px solid var(--rule); }
 .seg button.on { background: var(--place-bg); color: var(--place-ink); font-weight: 700; }
 
-main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(360px, 27vw, 620px); gap: 14px; padding: 14px 16px; }
-.col { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+main { padding: 14px 16px; }
+#run-view, .pair, #place-view { display: grid; gap: 14px; align-items: start; }
+.pair { grid-template-columns: minmax(0, 1fr) clamp(340px, 27vw, 560px); }
+#place-view { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+[hidden] { display: none !important; }
 section { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; }
 .shead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 10px; }
 .shead .end { margin-left: auto; }
@@ -117,8 +120,7 @@ td.k { font: 600 19px var(--mono); color: var(--act); }
 .res { font-weight: 700; } .res.lost { color: var(--error); }
 #empty { padding: 60px 20px; text-align: center; font-size: 18px; }
 
-@media (max-width: 1150px) { main { grid-template-columns: minmax(0, 1fr); }
-  .col { display: contents; } #log { order: 1; } }
+@media (max-width: 1150px) { .pair, #place-view { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 900px) { .six { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .six { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>
@@ -126,6 +128,9 @@ td.k { font: 600 19px var(--mono); color: var(--act); }
 <body>
 <header>
   <div class="title">Oxi<b>Dex</b> Live</div>
+  <!-- Two sub-tabs, with the place and the caps in view on both (Ian, 2026-12-22). -->
+  <div class="seg" id="views" role="group" aria-label="View"><button data-view="run">Team and fights</button><button
+    data-view="place">Items and encounters <span id="ready" class="num"></span></button></div>
   <div id="bar" style="display:contents"></div>
   <div class="right">
     <span id="state" class="state" role="status">Starting</span>
@@ -137,20 +142,22 @@ td.k { font: 600 19px var(--mono); color: var(--act); }
 </header>
 <div id="empty" hidden></div>
 <main id="page" hidden>
-  <div class="col">
+  <div id="run-view">
     <section id="team"></section>
     <section id="fight"></section>
-    <section id="log">
-      <div class="shead"><div class="seg" id="tabs" role="group" aria-label="The run"><button
-        data-tab="box">Box</button><button data-tab="frags">Fragsheet</button><button
-        data-tab="battles">Battle log</button></div></div>
-      <div id="run"></div>
-    </section>
+    <div class="pair">
+      <section>
+        <div class="shead"><div class="seg" id="tabs" role="group" aria-label="The run"><button
+          data-tab="box">Box</button><button data-tab="frags">Fragsheet</button><button
+          data-tab="battles">Battle log</button></div></div>
+        <div id="run"></div>
+      </section>
+      <section id="foes"></section>
+    </div>
   </div>
-  <div class="col">
+  <div id="place-view">
     <section id="items"></section>
     <section id="wild"></section>
-    <section id="foes"></section>
   </div>
 </main>
 <script>
@@ -158,17 +165,28 @@ td.k { font: 600 19px var(--mono); color: var(--act); }
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
-let V = null, tab = "box";
-try { tab = localStorage.getItem("oxide-live-tab") || tab; } catch (e) { /* private window */ }
+let V = null, tab = "box", view = "run";
+try {
+  tab = localStorage.getItem("oxide-live-tab") || tab;
+  view = localStorage.getItem("oxide-live-view") || view;
+} catch (e) { /* private window */ }
+function showView() {
+  $("#run-view").hidden = view !== "run"; $("#place-view").hidden = view !== "place";
+  for (const b of document.querySelectorAll("#views [data-view]")) {
+    b.classList.toggle("on", b.dataset.view === view);
+    b.setAttribute("aria-pressed", b.dataset.view === view);
+  }
+}
+showView();
 
 // A part is redrawn only when what it says has changed.
 const drawn = {};
 function put(id, html) {
   if (drawn[id] === html) return;
   drawn[id] = html;
-  const open = [...document.querySelectorAll(`#${id} details[open]`)].map(d => d.dataset.k);
+  const was = Object.fromEntries([...document.querySelectorAll(`#${id} details`)].map(d => [d.dataset.k, d.open]));
   $("#" + id).innerHTML = html;
-  for (const d of document.querySelectorAll(`#${id} details`)) if (open.includes(d.dataset.k)) d.open = true;
+  for (const d of document.querySelectorAll(`#${id} details`)) if (d.dataset.k in was) d.open = was[d.dataset.k];
 }
 
 const front = (folder, form) => folder ? `<span class="spr"><img alt="" src="/api/sprite/${esc(folder)}/male_front${form ? "?form=" + esc(form) : ""}"></span>` : "";
@@ -246,7 +264,9 @@ const itemRow = i => `<li class="${i.had ? "had" : i.ready ? "" : "shut"}"><inpu
     ${!i.had && !i.ready ? `<span class="why">${why(i)}</span>` : ""}</li>`;
 
 function placePart(v) {
-  const p = v.place;
+  const p = v.place, near = p && p.items ? p.items.filter(i => i.ready).length : 0;
+  $("#ready").textContent = near || "";
+  $("#ready").title = near ? "items within reach here" : "";
   if (!p) {
     put("items", `<h2>Items here</h2><p class="dim">Shown once the game is running.</p>`);
     put("wild", ""); put("foes", "");
@@ -264,7 +284,7 @@ function placePart(v) {
       ${had.length ? `<details data-k="had"><summary class="dim">${had.length} taken</summary><ul class="items">${had.map(itemRow).join("")}</ul></details>` : ""}`);
   }
   $("#wild").hidden = !p.encounters.length;
-  put("wild", `<div class="shead"><h2>Encounter</h2></div>` + p.encounters.map((e, n) => `<details data-k="e${n}" ${e.here ? "open" : ""}>
+  put("wild", `<div class="shead"><h2>Encounter</h2></div>` + p.encounters.map((e, n) => `<details data-k="${esc(e.area)}${n}" open>
     <summary><b>${esc([e.area, e.label].filter(Boolean).join(", "))}</b> ${e.spent.length ? `<span class="tag">used: ${esc(e.spent.join("; "))}</span>`
       : `<span class="warnline">still open</span>`}</summary>
     ${e.kinds.map(k => `<div class="${k.can ? "" : "shut"}"><h3>${esc(k.label)}${k.can ? "" : " (not yet)"}</h3><div class="dexrow">${k.species.map(s =>
@@ -310,7 +330,8 @@ function draw(v) {
   V = v;
   const state = $("#state");
   state.className = "state " + (v.error ? "bad" : v.source || "");
-  state.textContent = v.error ? "Reading failed: " + v.error : v.source === "game" ? "Live" : v.source === "save"
+  state.textContent = v.error ? "Reading failed: " + v.error : v.source === "game" ? "Live" : v.source === "closed"
+    ? "Game closed, showing its last moment" : v.source === "save"
     ? "Game not running, showing the last save" : "Waiting for the game";
   $("#page").hidden = !v.ready; $("#empty").hidden = v.ready;
   if (!v.ready) { $("#empty").textContent = "Start the game in melonDS and this page fills itself in."; return; }
@@ -331,7 +352,12 @@ async function poll() {
 
 const post = (url, body) => fetch(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
 document.addEventListener("click", async e => {
-  const t = e.target.closest("[data-tab]"), m = e.target.closest("[data-mark]");
+  const w = e.target.closest("[data-view]"), t = e.target.closest("[data-tab]"), m = e.target.closest("[data-mark]");
+  if (w) {
+    view = w.dataset.view;
+    try { localStorage.setItem("oxide-live-view", view); } catch (err) { /* private window */ }
+    showView();
+  }
   if (t) {
     tab = t.dataset.tab;
     try { localStorage.setItem("oxide-live-tab", tab); } catch (err) { /* private window */ }

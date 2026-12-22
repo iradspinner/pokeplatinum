@@ -3,7 +3,7 @@
     "The story fights in play order, for the live run companion (companion.py).",
     "A fight is a story boss (its key in tools/oxide/balance/fights.json) or the trainers met together.",
     "The order follows required.py's crossings, the splits' mandatory-fight pages and story-route.md; a trainer who turns, spins or walks is optional (Ian, 2026-10-29) and is left out.",
-    "won: what the game sets on the win, for a battle a script starts. The game marks a trainer beaten only when the player walks into their sight, so a script's battle needs its own sign. Without it, the trainer's own beaten flag answers.",
+    "won: what the game sets on the win, for a battle a script starts. The game marks a trainer beaten only when the player walks into their sight, so a script's battle needs its own sign. Without it, the trainer's own beaten flag answers. all: every one of these must be set.",
     "optional: listed as an optional boss, never as the next fight. either: one of two ways up Mt. Coronet; beating anyone on one way drops the other."
   ],
   "splits": [
@@ -86,7 +86,7 @@
       {"boss": "wake", "won": {"badge": 3}}
     ]},
     {"split": "Byron", "fights": [
-      {"trainers": ["TRAINER_GALACTIC_GRUNT_VALOR_LAKEFRONT"], "won": {"flag": "FLAG_HIDE_GRAND_LAKE_ROUTE_213_LOBBY_LOOKER"}, "place": "Valor Lakefront"},
+      {"trainers": ["TRAINER_GALACTIC_GRUNT_VALOR_LAKEFRONT"], "won": {"all": [{"flag": "FLAG_TALKED_TO_VALOR_LAKEFRONT_GRUNT_M"}, {"flag": "FLAG_HIDE_GRAND_LAKE_ROUTE_213_LOBBY_LOOKER"}]}, "place": "Valor Lakefront"},
       {"trainers": ["TRAINER_NINJA_BOY_FABIAN"]},
       {"trainers": ["TRAINER_BIRD_KEEPER_BRIANNA"]},
       {"trainers": ["TRAINER_ACE_TRAINER_ALYSSA"]},
