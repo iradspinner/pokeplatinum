@@ -10824,9 +10824,20 @@ def assign_items(st, team):
     attack when that type's booster is in reach and not yet given, else
     Leftovers, else a Sitrus Berry, while copies last; strongest first. A
     state may name its own stock (st["item_stock"], in player_items' form),
-    as a real run's items (plstep3)."""
+    as a real run's items (plstep3). Where the stock counts its booster
+    copies ("copies", {item: count}), one a member of the team evolved
+    holding is gone (the game takes it), so it is not handed out as well."""
     stock = st.get("item_stock") or player_items(st["split"])
     boosters = dict(stock["boosters"])
+    if stock.get("copies"):
+        from ..encounters import calc_trainers
+        left = collections.Counter(stock["copies"])
+        used = {calc_trainers._item_name(it) for k in team for it in st["pokemon"][k].get("evolved_with") or ()}
+        left.subtract(calc_trainers._item_name(it) for k in team for it in st["pokemon"][k].get("evolved_with") or ())
+        for t, it in stock["boosters"].items():
+            if it in used and left[it] <= 0:
+                boosters.pop(t)
+                boosters.update({t: i for i in reversed(TYPE_BOOSTERS[t]) if left[i] > 0})
     left = {"Leftovers": stock["Leftovers"], "Sitrus Berry": stock["Sitrus Berry"]}
     out = {}
     order = sorted(team, key=lambda k: -sum(st["info"][k]["stats"].values()))

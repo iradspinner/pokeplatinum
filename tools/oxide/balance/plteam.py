@@ -37,6 +37,7 @@ see, since each fight's faints count a tenth of a win).
 
     PYTHONPATH=. python3 -m tools.oxide.balance.plteam_test   # the first test
 """
+import collections
 import itertools
 import json
 import math
@@ -118,7 +119,18 @@ _LEVEL_IF = {
 }
 
 
-def chain(sp, caught, cap, holds=None, magnetic=False, places=(), gender=None, coin=None):
+def item_steps(sp, items, gender=None):
+    """[(target, the item it takes)]: the evolutions this stage takes by a
+    stone or a held item among `items`."""
+    out = {}
+    for e in mon_data(sp).get("evolutions") or []:
+        if e[0].startswith(("EVO_USE_ITEM", "EVO_LEVEL_WITH_HELD_ITEM")) and e[1] in items:
+            if {"EVO_USE_ITEM_FEMALE": "F", "EVO_USE_ITEM_MALE": "M"}.get(e[0]) in (None, gender):
+                out.setdefault(e[-1], e[1])          # a day and a night row are one way
+    return list(out.items())
+
+
+def chain(sp, caught, cap, holds=None, magnetic=False, places=(), gender=None, coin=None, items=None, take=None):
     """[(species, from level)] as a member levels from `caught` to `cap`:
     level evolutions (each delayed to its hold, if any), those that ask its
     personality, gender or stats too, evolving by knowing a move once the
@@ -126,8 +138,13 @@ def chain(sp, caught, cap, holds=None, magnetic=False, places=(), gender=None, c
     Rocks: `places` names those the run has reached, as place_maps does);
     stones, held items, trades, friendship and Shedinja are not taken. Where
     several evolutions are open (Eevee's), the last listed is taken, or with
-    a `coin` the coin's pick of them, the same coin always the same pick."""
-    holds = holds or {}
+    a `coin` the coin's pick of them, the same coin always the same pick.
+
+    `items` ({item: the level the run has it from}) opens the evolutions by a
+    stone or a held item too (Ian, 2026-12-22). A stage that evolves by level
+    or place as well goes that way unless `take` says otherwise: it names a
+    stage's evolution ({stage: target}), or None for one that uses no item."""
+    holds, items, take = holds or {}, items or {}, take or {}
     places = set(places) | ({"LEVEL_MAGNETIC_FIELD"} if magnetic else set())
     path, cur, lvl = [(sp, caught)], sp, caught
     while True:
@@ -150,6 +167,12 @@ def chain(sp, caught, cap, holds=None, magnetic=False, places=(), gender=None, c
                     open_.append((target, at))
             elif kind.startswith("EVO_LEVEL_") and kind[len("EVO_"):] in places:
                 open_.append((target, lvl))
+        steps = [(t, max(lvl, items[it])) for t, it in item_steps(cur, items, gender) if max(lvl, items[it]) <= cap]
+        want = take.get(cur)
+        if want:
+            open_ = [s for s in open_ + steps if s[0] == want][:1]
+        elif cur not in take and not open_:
+            open_ = steps[:1]
         if not open_:
             return path
         nxt = open_[-1] if coin is None else open_[coin % len(open_)]
@@ -157,20 +180,36 @@ def chain(sp, caught, cap, holds=None, magnetic=False, places=(), gender=None, c
         path.append(nxt)
 
 
-def move_pool(sp, caught, cap, holds=None, magnetic=False, known=None, places=(), gender=None, coin=None):
+def path_items(path, items, gender=None):
+    """The items a chain's path used, in order."""
+    out = []
+    for (a, _l), (b, _m) in zip(path, path[1:]):
+        out += [it for t, it in item_steps(a, items or {}, gender) if t == b][:1]
+    return out
+
+
+def move_pool(sp, caught, cap, holds=None, magnetic=False, known=None, places=(), gender=None, coin=None,
+              items=None, take=None):
     """(final species, its move pool as the calculator names them): the
     capture rule's moves, the last four by the catch level (or `known`, the
     moves a record already has), and every level-up move learned after it up
-    to the cap, along its evolutions (chain's, with its places, gender and
-    coin)."""
+    to the cap, along its evolutions (chain's, with its places, gender,
+    coin, items and take). A stage that evolves by an item keeps its own
+    moves up to the cap, since the player picks when to use it, and the next
+    stage brings the moves it learns by evolving."""
     names = move_names()
-    path = chain(sp, caught, cap, holds, magnetic, places, gender, coin)
+    path = chain(sp, caught, cap, holds, magnetic, places, gender, coin, items, take)
     by_name = {v: k for k, v in names.items()}
     first = ([by_name[m] for m in known if m in by_name] if known is not None else
              [mv for l, mv in mon_data(sp)["learnset"]["by_level"] if l <= caught][-4:])
     later = []
+    by_item = False
     for k, (s, frm) in enumerate(path):
         to = path[k + 1][1] if k + 1 < len(path) else cap
+        if by_item:
+            later += [mv for l, mv in mon_data(s)["learnset"]["by_level"] if l == 0]
+        by_item = bool(path_items(path[k:k + 2], items, gender))
+        to = cap if by_item else to
         later += [mv for l, mv in mon_data(s)["learnset"]["by_level"] if caught < l <= cap and frm <= l <= to]
     return path[-1][0], [names[m] for m in dict.fromkeys(first + later) if m in names]
 
@@ -212,7 +251,7 @@ def _level_evolves(stage, target):
                for e in mon_data(stage).get("evolutions") or [])
 
 
-def holds_open(sp, caught, cap, base=None, places=(), gender=None, coin=None):
+def holds_open(sp, caught, cap, base=None, places=(), gender=None, coin=None, items=None, take=None):
     """[(holds, gained, wait)]: each way to keep one stage of this member back
     longer than `base` keeps it that brings a move by `cap` which the member
     under `base` lacks, of any kind. The stage must evolve by level under
@@ -223,8 +262,9 @@ def holds_open(sp, caught, cap, base=None, places=(), gender=None, coin=None):
     Shortest wait first. Rule A, which earlier fights' choices rule a hold
     out, is the caller's (plgoal3.box)."""
     base = dict(base or {})
-    path = chain(sp, caught, cap, base, places=places, gender=gender, coin=coin)
-    have = set(move_pool(sp, caught, cap, base, places=places, gender=gender, coin=coin)[1])
+    how = dict(places=places, gender=gender, coin=coin, items=items, take=take)
+    path = chain(sp, caught, cap, base, **how)
+    have = set(move_pool(sp, caught, cap, base, **how)[1])
     names = move_names()
     out = []
     for k in range(len(path) - 1):
@@ -234,7 +274,7 @@ def holds_open(sp, caught, cap, base=None, places=(), gender=None, coin=None):
         for lv in sorted({l for l, mv in mon_data(stage)["learnset"]["by_level"]
                           if at + HOLD_MIN <= l <= cap and mv in names and names[mv] not in have}):
             held = dict(base, **{stage: lv})
-            got = move_pool(sp, caught, cap, held, places=places, gender=gender, coin=coin)[1]
+            got = move_pool(sp, caught, cap, held, **how)[1]
             gained = sorted(set(got) - have)
             if gained:
                 out.append((held, gained, lv - at))
@@ -266,9 +306,36 @@ def hold_label(rec_species, holds):
 
 def member_name(rec):
     """The name the team search logs a member by: its species, or for a line
-    that carries a hold its label, so that a held-back version and the same
-    catch evolved on time are told apart."""
-    return (rec.get("label") or rec["species"]) if rec.get("hold") else rec["species"]
+    that carries a hold, or stands in for another version of its catch, its
+    label, so that a catch's versions are told apart."""
+    return (rec.get("label") or rec["species"]) if rec.get("hold") or rec.get("spare") else rec["species"]
+
+
+# ---- what a six uses up (Ian, 2026-12-22) --------------------------------------------------------
+#
+# A box with stones and TMs in it can promise one copy to two members. A state
+# names the copies the run has (st["copies"], {item: count}), each record the
+# items its evolutions took ("evolved_with") and the TM behind each move it
+# has only by one ("by_machine"), and the team search never fields a six that
+# needs more copies than there are.
+
+def spends(st, k):
+    """Counter of the items member k takes: its evolutions', and the TMs of
+    its four moves once the screen has picked them."""
+    r = st["pokemon"][k]
+    out = collections.Counter(r.get("evolved_with") or ())
+    tm, moves = r.get("by_machine") or {}, st["moves"][k] if "moves" in st else ()
+    if len(moves) <= 4:
+        out.update(tm[m] for m in moves if m in tm)
+    return out
+
+
+def overspent(st, costs):
+    """How many copies too many these members' costs come to."""
+    have = st.get("copies")
+    if have is None:
+        return 0
+    return sum(max(0, n - have.get(it, 0)) for it, n in sum(costs, collections.Counter()).items())
 
 
 class Slots:
@@ -291,7 +358,8 @@ class Slots:
     versions is searched exactly as before."""
 
     def __init__(self, st, keys, M=None):
-        self.keys, self.M = list(keys), M
+        self.keys, self.M, self.st = list(keys), M, st
+        self.cost = {k: spends(st, k) for k in self.keys}
         self.pos = {k: i for i, k in enumerate(self.keys)}
         self.slots, self.versions, self.slot_of = [], {}, {}
         first = {}
@@ -321,12 +389,13 @@ class Slots:
     def _undominated(self, vs, on_time):
         """The versions a six may take: the one on time first, then each held
         version that no other version of the catch matches or beats against
-        every enemy."""
+        every enemy without using an item it does not."""
         if len(vs) == 1 or self.M is None:
             return list(vs)
         R = self.M[[self.pos[k] for k in vs]]
         kept = [k for i, k in enumerate(vs)
                 if k == on_time or not any(j != i and (R[j] >= R[i]).all() and ((R[j] > R[i]).any() or j < i)
+                                           and not self.cost[vs[j]] - self.cost[k]
                                            for j in range(len(vs)))]
         return [on_time] + [k for k in kept if k != on_time]
 
@@ -345,30 +414,36 @@ class Slots:
 
     def best(self, slots):
         """(score, six): the version of each of these catches that gives the
-        six the screen's best score, the earliest combination of the best;
+        six the screen's best score, the earliest combination of the best,
+        among those the run has the items for (overspent);
         beyond BEST_CAP combinations, which no box measured had, the best
         found by changing one catch's version at a time."""
         slots = tuple(sorted({self.slot_of[k] for k in slots}, key=self.pos.get))
         if slots not in self._best:
             opts = [self.cands[s] for s in slots]
             rows = lambda team: self.M[[self.pos[k] for k in team]]
+            over = lambda team: overspent(self.st, [self.cost[k] for k in team])
             if math.prod(len(o) for o in opts) <= BEST_CAP:
                 combos = list(itertools.product(*opts))
+                if any(self.cost[k] for o in opts for k in o):
+                    short = [over(c) for c in combos]
+                    combos = [c for c, n in zip(combos, short) if n == min(short)]
                 scores = score_rows(self.M[np.array([[self.pos[k] for k in c] for c in combos])])
                 j = int(np.argmax(scores))
                 got = (float(scores[j]), combos[j])
             else:
                 team = [o[0] for o in opts]
                 got = (float(score_rows(rows(team))), tuple(team))
+                left = over(team)
                 better = True
                 while better:
                     better = False
                     for i, o in enumerate(opts):
                         for k in o:
                             trial = list(got[1][:i]) + [k] + list(got[1][i + 1:])
-                            sc = float(score_rows(rows(trial)))
-                            if sc > got[0]:
-                                got, better = (sc, tuple(trial)), True
+                            sc, n = float(score_rows(rows(trial))), over(trial)
+                            if (-n, sc) > (-left, got[0]):
+                                got, left, better = (sc, tuple(trial)), n, True
             self._best[slots] = (got[0], tuple(sorted(got[1], key=self.pos.get)))
         return self._best[slots]
 
@@ -875,8 +950,10 @@ def with_gain(st, k, picks=None):
 def playoff(st, boss_keys, flags, finalists, tally, cfg, slots, procs=None, log=print):
     """Ian's play-off (2026-10-21, his option 1), after the race, for the
     held versions the screen cannot see (a status move or a pivot gains no
-    hits in its margins). Each finalist is also played with every other
-    version of each of its members, one member swapped at a time, on the
+    hits in its margins). Each finalist is also played with every held
+    version of each of its members, or the one on time where it took another
+    (the versions by stone and TM differ by their hits, which the screen
+    does see, Ian, 2026-12-22), one member swapped at a time, on the
     same fights the race read it on (tally.fights, the race's own luck and
     planner), every held version included, those the screen dropped as
     dominated among them, since they are the point; a held version plays
@@ -935,12 +1012,16 @@ def playoff(st, boss_keys, flags, finalists, tally, cfg, slots, procs=None, log=
         restore()
         fights = tally.fights.get(fin, [])
         swaps = [(i, k, v, tuple(sorted(fin[:i] + (v,) + fin[i + 1:], key=pos.get)))
-                 for i, k in enumerate(fin) for v in sl.versions[sl.slot_of[k]] if v != k]
+                 for i, k in enumerate(fin) for v in sl.versions[sl.slot_of[k]]
+                 if v != k and (st["pokemon"][v].get("held") or v == sl.on_time[sl.slot_of[k]])]
+        give_gain(v for _i, _k, v, _t in swaps)
+        # Only what the run has the items for (a held version's four may use
+        # other TMs than the screen's picks did).
+        swaps = [s for s in swaps if not overspent(st, [spends(st, k) for k in s[3]])]
         if not swaps or not fights:
             out.append(fin)
             record.append({"six": name(fin), "swaps": [], "kept": name(fin)})
             continue
-        give_gain(v for _i, _k, v, _t in swaps)
         played = play_jobs(st, boss_keys, flags, [(t, seed, cfg, luck, False) for _i, _k, _v, t in swaps
                                                   for seed, luck in fights], procs)
         base = tally.score(fin)
@@ -962,7 +1043,7 @@ def playoff(st, boss_keys, flags, finalists, tally, cfg, slots, procs=None, log=
             combo = tuple(sorted(combo, key=pos.get))
             play_jobs(st, boss_keys, flags, [(combo, seed, cfg, luck, False) for seed, luck in fights], procs, played)
             top = max(best.values(), key=lambda b: b[0])
-            holds = played.score(combo) >= top[0]
+            holds = played.score(combo) >= top[0] and not overspent(st, [spends(st, k) for k in combo])
             kept = combo if holds else top[2]
             rec["combined"] = {"six": name(combo), "score": round(played.score(combo), 3), "kept": holds}
         rec["kept"] = name(kept)

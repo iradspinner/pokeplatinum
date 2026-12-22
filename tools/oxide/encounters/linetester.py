@@ -1111,32 +1111,7 @@ def reading_box(slug, seed):
     return out
 
 
-@functools.lru_cache(maxsize=None)
-def copies(split):
-    """{item constant: copies the player can have by the split's end}: balls,
-    hidden items, gifts, trainers' rewards with their "x2", and a TM a
-    counter sells once; anything else a mart sells counts 99."""
-    out = collections.Counter()
-
-    def upto(s):
-        return s in bpool.SPLITS and bpool.split_index(s) <= bpool.split_index(split)
-    for s, _m, it, _how in bsplits.items():
-        out[it] += upto(s)
-    for s, _m, it in bsplits.gifts():
-        out[it] += upto(s)
-    # trainer_rewards drops the count, so it is read again from the same
-    # comment lines, which it lists in the same order.
-    block = bsplits._between(bsplits._read("res", "field", "scripts", "scripts_battles.s"),
-                             "@ place_rewards.py: trainer rewards (begin)", "@ place_rewards.py: trainer rewards (end)")
-    counts = [int((part.strip().split(" x") + ["1"])[1]) for _t, items, _f in bsplits._REWARD.findall(block)
-              for part in items.split(",")]
-    for (s, _t, it), n in zip(bsplits.trainer_rewards(), counts):
-        out[it] += n * upto(s)
-    once = bsplits.sold_once()
-    for s, _t, it in bsplits.marts():
-        if upto(s):
-            out[it] += 1 if it in once else 99
-    return out
+copies = plgoal3.copies
 
 
 def every_path(rec, split, cap, places, coin):
