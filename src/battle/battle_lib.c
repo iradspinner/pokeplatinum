@@ -3418,6 +3418,28 @@ BOOL BattleSystem_CanStealItem(BattleSystem *battleSys, BattleContext *battleCtx
     return result;
 }
 
+// Platinum Oxide: trainers cannot be stolen from (Ian, 2026-12-22). Whether
+// the owner's item belongs to a trainer and the taker fights on the player's
+// side, so that Thief, Covet, Magician, Pickpocket, Trick and Switcheroo must
+// leave it alone. A partner trainer's items are a trainer's too, in a wild
+// battle as well. Wild Pokemon can still be stolen from. Link and Battle
+// Frontier battles, which never write their parties back to the save, keep the
+// usual rules.
+BOOL BattleSystem_IsTrainersItem(BattleSystem *battleSys, int taker, int owner)
+{
+    u32 battleType = BattleSystem_GetBattleType(battleSys);
+
+    if ((battleType & BATTLE_TYPE_FRONTIER_LINK) || BattleSystem_GetBattlerSide(battleSys, taker)) {
+        return FALSE;
+    }
+
+    if (BattleSystem_GetBattlerSide(battleSys, owner)) {
+        return (battleType & BATTLE_TYPE_TRAINER) != FALSE;
+    }
+
+    return taker != owner && (battleType & (BATTLE_TYPE_AI | BATTLE_TYPE_TAG));
+}
+
 BOOL BattleSystem_NotHoldingMail(BattleContext *battleCtx, int battler)
 {
     return Item_IsMail(battleCtx->battleMons[battler].heldItem) == FALSE;

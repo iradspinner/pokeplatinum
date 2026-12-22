@@ -5929,48 +5929,17 @@ def knock_off(att, dfn):
 
 
 def steal_item(att, dfn):
-    """Thief and Covet (effect script 105, BtlCmd_TryStealItem), once their
-    hit has struck the target itself, not its Substitute, a knockout
-    included. An AI trainer's never takes anything outside the Battle
-    Frontier, so its Thief is a plain hit. The player's takes the target's
-    item when it holds none itself, unless its own item was knocked off
-    this battle, either has Multitype, the target holds a Griseous Orb or
-    the target's Sticky Hold keeps it (named; Mold Breaker gets past it).
-    Until 2026-10-15 either side's Thief removed the target's item, as
-    Knock Off does, and the thief never gained it (Ian approved the fix)."""
-    if att.item_off is not None or dfn.item_off is not None:
-        return raw_item_op((att, dfn), lambda: steal_item(att, dfn))
-    if att.side != "p" or att.item or not dfn.item or att.knocked_off or dfn.knocked_off:
-        return
-    if "Multitype" in (att.ability, dfn.ability) or dfn.item == "Griseous Orb":
-        return
-    if dfn.ability == "Sticky Hold" and not mold(att, dfn):
-        reveal(dfn)
-        return
-    att.item, dfn.item = dfn.item, None
+    """Thief and Covet (effect script 105, BtlCmd_TryStealItem) take nothing
+    in a trainer battle, the only kind simulated, so both are plain hits. A
+    trainer's Pokemon never could outside the Battle Frontier, and the
+    player's no longer can (BattleSystem_IsTrainersItem; Ian, 2026-12-22,
+    the simulator's change approved the same day). The engine asks this
+    before Sticky Hold, so that ability is not shown either."""
 
 
 def swap_items(att, dfn, mv):
-    """Trick and Switcheroo (effect script 177, subscript_exchange_items and
-    BtlCmd_TrySwapItems) once the move has reached its target: an AI
-    trainer's always fails outside the Battle Frontier. The player's swaps
-    the two Pokemon's items unless the target's Substitute stands in the
-    way, either has Multitype or holds a Griseous Orb, either slot's item
-    was knocked off this battle, neither holds anything, or the target's
-    Sticky Hold keeps its item (named; Mold Breaker gets past it). Until
-    2026-10-15 nobody's Trick did anything (Ian approved the fix)."""
-    if att.item_off is not None or dfn.item_off is not None:
-        return raw_item_op((att, dfn), lambda: swap_items(att, dfn, mv))
-    if att.side != "p" or sub_blocks(att, dfn, mv):
-        return
-    if "Multitype" in (att.ability, dfn.ability) or "Griseous Orb" in (att.item, dfn.item):
-        return
-    if att.knocked_off or dfn.knocked_off or not (att.item or dfn.item):
-        return
-    if dfn.ability == "Sticky Hold" and not mold(att, dfn):
-        reveal(dfn)
-        return
-    att.item, dfn.item = dfn.item, att.item
+    """Trick and Switcheroo (effect script 177, BtlCmd_TrySwapItems) fail in
+    a trainer battle from either side, for steal_item's reasons."""
 
 
 def pluck(b, att, dfn, pick):
@@ -6186,21 +6155,9 @@ def contact_ability(b, att, dfn, mv, dealt, chance, pick):
 
 
 def magician(b, att, dfn):
-    """Magician (BattleSystem_TriggerAbilityOnHit after its switch,
-    subscript_magician): when the target's own on-hit ability did nothing,
-    a damaging move that did damage, by a standing user holding nothing, to
-    a target holding an item, takes the item by Thief's checks
-    (TryStealItem, steal_item): never for a trainer's Pokemon outside the
-    Battle Frontier, and Sticky Hold keeps it in silence. A trainer's
-    Pokemon robbed of its item reads its item twin (mark_unheld). Until
-    2026-10-20 it did nothing (Ian approved the fix)."""
-    if not att.alive() or att is dfn or att.item or att.item_off is not None \
-            or not (dfn.item or dfn.item_off is not None):
-        return
-    if dfn.ability == "Sticky Hold" and not mold(att, dfn):
-        return
-    steal_item(att, dfn)
-    mark_unheld(b, dfn)
+    """Magician (subscript_magician) takes an item by Thief's checks
+    (TryStealItem), so it does nothing in a trainer battle, for either side
+    (steal_item)."""
 
 
 def makes_contact(att, mv):
@@ -6452,9 +6409,10 @@ def pickpocket(b, att, dfn, mv):
     (drag_coming, Ian's ruling of 2026-10-15). TryPickpocket then lets the
     item go to the holder unless the holder's own item was knocked off this
     battle, either has Multitype, the item is a Griseous Orb or the user
-    has Sticky Hold; the message names neither ability. Unlike Thief a
-    trainer's holder takes the item too. A trainer's Pokemon that loses
-    its item reads its item twin (mark_unheld). Whether the ability ran.
+    has Sticky Hold; the message names neither ability. Only a
+    trainer's holder takes the item: the player's takes nothing from a
+    trainer (BattleSystem_IsTrainersItem; Ian, 2026-12-22). Whether the
+    ability ran.
     Until 2026-10-20 it did nothing (Ian approved the fix)."""
     if att.item_off is not None or dfn.item_off is not None:
         return raw_item_op((att, dfn), lambda: pickpocket(b, att, dfn, mv))
@@ -6462,9 +6420,8 @@ def pickpocket(b, att, dfn, mv):
             or drag_coming(b, att, dfn, mv)):
         return False
     if not (dfn.knocked_off or "Multitype" in (att.ability, dfn.ability) or att.item == "Griseous Orb"
-            or att.ability == "Sticky Hold"):
+            or att.ability == "Sticky Hold" or dfn.side == "p"):
         dfn.item, att.item = att.item, None
-        mark_unheld(b, att)
     return True
 
 
@@ -10824,9 +10781,20 @@ def assign_items(st, team):
     attack when that type's booster is in reach and not yet given, else
     Leftovers, else a Sitrus Berry, while copies last; strongest first. A
     state may name its own stock (st["item_stock"], in player_items' form),
-    as a real run's items (plstep3)."""
+    as a real run's items (plstep3). Where the stock counts its booster
+    copies ("copies", {item: count}), one a member of the team evolved
+    holding is gone (the game takes it), so it is not handed out as well."""
     stock = st.get("item_stock") or player_items(st["split"])
     boosters = dict(stock["boosters"])
+    if stock.get("copies"):
+        from ..encounters import calc_trainers
+        left = collections.Counter(stock["copies"])
+        used = {calc_trainers._item_name(it) for k in team for it in st["pokemon"][k].get("evolved_with") or ()}
+        left.subtract(calc_trainers._item_name(it) for k in team for it in st["pokemon"][k].get("evolved_with") or ())
+        for t, it in stock["boosters"].items():
+            if it in used and left[it] <= 0:
+                boosters.pop(t)
+                boosters.update({t: i for i in reversed(TYPE_BOOSTERS[t]) if left[i] > 0})
     left = {"Leftovers": stock["Leftovers"], "Sitrus Berry": stock["Sitrus Berry"]}
     out = {}
     order = sorted(team, key=lambda k: -sum(st["info"][k]["stats"].values()))

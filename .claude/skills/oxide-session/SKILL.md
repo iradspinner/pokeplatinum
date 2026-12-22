@@ -104,7 +104,8 @@ emulator test written into `docs/oxide/ingame-checklist.md` for Ian.
 
 Emulator work is the `debug-live` skill: Ian runs melonDS on Windows and
 drives, and the agent attaches over the GDB stub and reads. Never launch your
-own emulator.
+own emulator, except that a cloud thread checks a battle change with the
+self-playing test kit (`docs/oxide/self-test.md`).
 
 ## Handing a task to a subagent
 

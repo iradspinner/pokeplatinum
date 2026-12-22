@@ -5,12 +5,29 @@ description: How Platinum Oxide debugs the running game. Ian runs melonDS on Win
 
 # Debugging the live game
 
-**The agent never launches an emulator.** Not melonDS under WSLg, and not an
+**The agent never launches an emulator here** (the self-playing test kit of
+`docs/oxide/self-test.md`, in the cloud, is the one exception). Not melonDS under WSLg, and not an
 AppImage or its AppRun; a hook refuses the command anyway. Part 5 of
 `docs/oxide/setup-fork-and-wsl2.md` records that route and why it failed: one
 session spent its whole budget rebuilding it. The method is a two-person loop:
 Ian owns the emulator and the controller, and the agent owns the breakpoints
 and the reading.
+
+## Looking at the game without the stub
+
+To see what the game holds right now, with no breakpoint and no setup, read it
+through the melonDS fork's bridge while Ian plays:
+
+```
+PYTHONPATH=. python3 -m tools.oxide.encounters.livegame --screen OUT.png
+```
+
+It prints the map and tile, the party, the badges and level caps, and the
+battle, and saves a picture of both screens. `livegame.read()` also gives the
+live save data as a `.sav` image, which every save reader takes. It needs the
+fork's `live-view` build (`/status` says `"ram":true`), and only a session on
+Ian's PC can reach it. The stub is for finding what the code does; this is for
+finding what the game's state is.
 
 ## Before asking Ian for anything
 

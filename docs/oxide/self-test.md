@@ -1,7 +1,7 @@
 # The self-playing test kit
 
-A trial of 2026-12-22, approved by Ian on a card. Whether it stays is his
-call. Until he says so, no other thread runs an emulator (`standing-rulings.md`).
+Ian kept it on 2026-12-22, after a trial: a cloud thread may run it whenever a
+battle change needs checking. It is the only emulator a thread may launch.
 
 `make selftest` builds a separate ROM that boots into an empty screen, waits
 for a battle to be described to it, and fights it. A Python script describes
