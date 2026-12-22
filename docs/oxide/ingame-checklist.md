@@ -595,6 +595,10 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   teacher a Lum Berry, and Fantina two Strength HMs. No line names the old
   item. On Route 206, Hiker Theodore gives TM03 (Water Pulse) and then TM28
   (Dig) straight after the win, and nothing more when talked to again.
+- [ ] **The luck items** (Ian, 2026-12-22). Straight after the win, Youngster
+  Dallas on Route 203 gives a BrightPowder and Worker Colin in Oreburgh Mine's
+  lower floor a Focus Band, and neither gives anything when talked to again.
+  The woman in Jubilife's condominiums still gives the Quick Claw.
 - [ ] The Kaizo move data in normal play (`cloud/element4-kaizo-move-data`):
   TM08 Bulk Up shows 3 PP in a summary, and Screech 5; a Pokemon's Cotton
   Spore in a double battle lowers both foes' Speed; Drill Peck and Dragon
@@ -959,6 +963,10 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   the PC and return cleanly or refuse; note anything that breaks the area's
   own rules (healing mid-challenge, losing Safari Balls).
 - [ ] Iron Island: Riley's egg hatches as a random species, one of eight lines.
+- [ ] **The two orbs** (Ian, 2026-12-22). Straight after the win, Jogger Richard
+  on Route 209 gives a Toxic Orb and Black Belt Rafael in Veilstone's Gym a
+  Flame Orb, once each. Held, each orb poisons or burns its holder at the end
+  of its first turn out.
 - [ ] Snowpoint City: Mindy takes a Snover and gives a Suicune, which is shiny.
 - [ ] Route 210 South: talk to the Black Belt the base ROM placed at x 570,
   z 535. His event runs script 13 and the map's script file has 8 (the script

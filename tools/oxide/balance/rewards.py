@@ -835,6 +835,18 @@ ADDED = [
         "the game's second Ability Capsule, a new ball in 3F west's locked room, past both of 3F "
         "west's optional grunts and the Galactic Key's door, under FLAG_UNUSED_0x03CD (Ian, "
         "2026-11-02; docs/oxide/hq-split.md)"),
+    # The held items that lost their last source when the Battle Frontier went
+    # out of scope (Ian, 2026-12-22). The luck items come early, while players
+    # have little better to hold; the Quick Claw stays the gift in Jubilife's
+    # condominiums. Focus Sash is left out of the game on purpose.
+    Row("ITEM_BRIGHTPOWDER", "1", "trainer", "Roark", "MAP_HEADER_ROUTE_203", "", "",
+        "TRAINER_YOUNGSTER_DALLAS", "", "held item, a luck item early in the game (Ian, 2026-12-22); reading 2.3"),
+    Row("ITEM_FOCUS_BAND", "1", "trainer", "Roark", "MAP_HEADER_OREBURGH_MINE_B2F", "", "",
+        "TRAINER_WORKER_COLIN", "", "held item, a luck item early in the game (Ian, 2026-12-22); reading 2.3"),
+    Row("ITEM_TOXIC_ORB", "1", "trainer", "Maylene", "MAP_HEADER_ROUTE_209", "", "",
+        "TRAINER_JOGGER_RICHARD", "", "held item, the one his Dodrio holds (Ian, 2026-12-22); reading 2.3"),
+    Row("ITEM_FLAME_ORB", "1", "trainer", "Maylene", "MAP_HEADER_VEILSTONE_CITY_GYM", "", "",
+        "TRAINER_BLACK_BELT_RAFAEL", "", "held item, the one his Ursaring holds (Ian, 2026-12-22); reading 2.3"),
 ]
 
 

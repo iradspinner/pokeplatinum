@@ -5,7 +5,7 @@ the placement tool applies the approved table in step 10.
 
 ## Summary
 
-**Outcome.** The TM list Ian approved on 2026-10-06 has 100 TMs: 66 of vanilla's 92 kept, the six HMs less Cut and Rock Smash as single-use TMs, and 28 new moves, their numbers fixed. 43 are strong (one copy), 46 utility (two copies) and 11 weak (one copy, each the reward for one optional trainer). This version carries Ian's answers of the same day: his four timing notes; an even spread across the splits by their length (62 TMs by the end of Byron's split, where the first draft had 73); and the Department Store's and the Game Corner's 28 TMs sold once each, unlocked by badge count in order of usefulness. Every TM and each of element 7's 24 held items has exactly one place, every vanilla TM ball, gift and shop TM is repointed, and the 46 reward trainers (one flag each, however many items they give) and 1 new ball take 47 of the 85 spare flags. The table's own check passes.
+**Outcome.** The TM list Ian approved on 2026-10-06 has 100 TMs: 66 of vanilla's 92 kept, the six HMs less Cut and Rock Smash as single-use TMs, and 28 new moves, their numbers fixed. 43 are strong (one copy), 46 utility (two copies) and 11 weak (one copy, each the reward for one optional trainer). This version carries Ian's answers of the same day: his four timing notes; an even spread across the splits by their length (62 TMs by the end of Byron's split, where the first draft had 73); and the Department Store's and the Game Corner's 28 TMs sold once each, unlocked by badge count in order of usefulness. Every TM and each of element 7's 24 held items has exactly one place, every vanilla TM ball, gift and shop TM is repointed, and the 50 reward trainers (one flag each, however many items they give) and 1 new ball take 51 of the 85 spare flags. The table's own check passes.
 
 **What can still move.** The move-rework cloud job changes the numbers of Hyper Beam, Giga Impact and the multi-hit moves, so their tiers, and with them their copies and places, are read on today's data. The numbers and moves stay as they are.
 
@@ -444,6 +444,8 @@ Each is optional (the census reads it as avoidable or off the story path) and gi
 
 | Reward | Split | Trainer | Map | Reading |
 |---|---|---|---|---|
+| Focus Band | Roark | Worker Colin | Oreburgh Mine B2F | 2.3 |
+| Brightpowder | Roark | Youngster Dallas | Route 203 | 2.3 |
 | Absorb Bulb | Gardenia | Bug Catcher Phillip | Eterna Forest | 2.3 |
 | Eviolite | Gardenia | Bug Catcher Donald | Eterna Forest | 2.3 |
 | Cell Battery | Gardenia | Bird Keeper Alexandra | Route 211 West | 2.3 |
@@ -455,7 +457,9 @@ Each is optional (the census reads it as avoidable or off the story path) and gi
 | Punching Glove | Maylene | Waitress Kati | Cafe | 2.3 |
 | Assault Vest | Maylene | Young Couple Ty & Sue | Route 209 | 2.5 |
 | Silk Scarf | Maylene | Jogger Raul | Route 209 | 2.3 |
+| Toxic Orb | Maylene | Jogger Richard | Route 209 | 2.3 |
 | Safety Goggles | Maylene | Pkmn Breeder Kahlil | Route 210 South | 2.4 |
+| Flame Orb | Maylene | Black Belt Rafael | Veilstone City Gym | 2.3 |
 | Weakness Policy | Wake | Scientist Shaun | Route 212 South | 3.2 |
 | Wide Lens | Wake | Fisherman Josh | Route 212 South | 3.4 |
 | Covert Cloak | Wake | Fisherman Kenneth | Route 213 | 3.2 |

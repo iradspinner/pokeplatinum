@@ -5,6 +5,8 @@ ITEM_TM39	2	ball	Roark	MAP_HEADER_JUBILIFE_CITY		ITEM_POTION			Rock Tomb, utilit
 ITEM_TM06	1	gift	Roark	MAP_HEADER_OREBURGH_CITY_GYM		ITEM_TM76			Toxic, strong; a TM place today (ITEM_TM76)
 ITEM_TM90	1	gift	Roark	MAP_HEADER_OREBURGH_GATE_1F		ITEM_HM06			Block, strong; a TM place today (ITEM_HM06)
 ITEM_TM51	1	gift	Roark	MAP_HEADER_SANDGEM_TOWN		ITEM_TM10			Roost, strong; a TM place today (ITEM_TM10)
+ITEM_FOCUS_BAND	1	trainer	Roark	MAP_HEADER_OREBURGH_MINE_B2F			TRAINER_WORKER_COLIN		held item, a luck item early in the game (Ian, 2026-12-22); reading 2.3
+ITEM_BRIGHTPOWDER	1	trainer	Roark	MAP_HEADER_ROUTE_203			TRAINER_YOUNGSTER_DALLAS		held item, a luck item early in the game (Ian, 2026-12-22); reading 2.3
 ITEM_TM76	2	ball	Gardenia	MAP_HEADER_MT_CORONET_1F_NORTH_ROOM_1		ITEM_TM02			Stealth Rock, utility; a TM place today (ITEM_TM02)
 ITEM_SITRUS_BERRY	1	ball	Gardenia	MAP_HEADER_OREBURGH_GATE_B1F		ITEM_TM70			a TM place the spread leaves to another item
 ITEM_LUM_BERRY	1	ball	Gardenia	MAP_HEADER_RAVAGED_PATH		ITEM_TM39			a TM place the spread leaves to another item
@@ -57,10 +59,12 @@ ITEM_TM34	1	trainer	Maylene	MAP_HEADER_CAFE			TRAINER_COLLECTOR_EDWIN		Shock Wav
 ITEM_TM32	2	trainer	Maylene	MAP_HEADER_GAME_CORNER		ITEM_TM64	TRAINER_GAME_CORNER_CHALLENGER		Zen Headbutt, utility; in place of the gift for ten straight bonus rounds (ITEM_TM64), a new optional trainer
 ITEM_ASSAULT_VEST	1	trainer	Maylene	MAP_HEADER_ROUTE_209			TRAINER_YOUNG_COUPLE_TY_AND_SUE		held item; reading 2.5
 ITEM_SILK_SCARF	1	trainer	Maylene	MAP_HEADER_ROUTE_209			TRAINER_JOGGER_RAUL		held item; reading 2.3
+ITEM_TOXIC_ORB	1	trainer	Maylene	MAP_HEADER_ROUTE_209			TRAINER_JOGGER_RICHARD		held item, the one his Dodrio holds (Ian, 2026-12-22); reading 2.3
 ITEM_SAFETY_GOGGLES	1	trainer	Maylene	MAP_HEADER_ROUTE_210_SOUTH			TRAINER_BREEDER_KAHLIL		held item; reading 2.4
 ITEM_TM10	1	trainer	Maylene	MAP_HEADER_ROUTE_210_SOUTH			TRAINER_JOGGER_WYATT		Hidden Power, weak; reading 2.3
 ITEM_TM22	1	trainer	Maylene	MAP_HEADER_ROUTE_215			TRAINER_RUIN_MANIAC_CALVIN		SolarBeam, weak; reading 2.3
 ITEM_TM40	1	trainer	Maylene	MAP_HEADER_ROUTE_215			TRAINER_JOGGER_SCOTT		Aerial Ace, weak; reading 2.3
+ITEM_FLAME_ORB	1	trainer	Maylene	MAP_HEADER_VEILSTONE_CITY_GYM			TRAINER_BLACK_BELT_RAFAEL		held item, the one his Ursaring holds (Ian, 2026-12-22); reading 2.3
 ITEM_TM46	2	ball	Wake	MAP_HEADER_POKEMON_MANSION_OFFICE		ITEM_TM87			Knock Off, utility; a TM place today (ITEM_TM87)
 ITEM_TM37	2	ball	Wake	MAP_HEADER_ROUTE_212_NORTH		ITEM_TM11			Signal Beam, utility; a TM place today (ITEM_TM11)
 ITEM_TM78	2	ball	Wake	MAP_HEADER_ROUTE_212_SOUTH		ITEM_TM62			Captivate, utility; a TM place today (ITEM_TM62)
