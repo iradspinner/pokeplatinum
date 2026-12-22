@@ -1,6 +1,6 @@
 # Saturn 2's build: the bottom of the ladder
 
-Saturn 2 closes the Galactic HQ at the cap of 60, right after Cyrus 2, in a Trick Room that never ends. Ian picked the direction on 2026-12-22 (Wailord, Stakataka and Rhyperior, all moving before nearly everything the player owns). It is built hard on purpose, to be softened after the playtest. The checks put it level with Cyrus 2. It is saved on its thread's branch, not landed, and nobody has played it.
+Saturn 2 closes the Galactic HQ at the cap of 60, right after Cyrus 2, in a Trick Room that never ends. Ian picked the direction on 2026-12-22 (Wailord, Stakataka and Rhyperior, all moving before nearly everything the player owns). It is built hard on purpose, to be softened after the playtest. The checks put it level with Cyrus 2. It is saved on its thread's branch, not landed: Ian fights it in the OxiDex first (his choice, 2026-12-22).
 
 ## Summary
 
