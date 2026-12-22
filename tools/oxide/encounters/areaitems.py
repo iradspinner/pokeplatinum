@@ -472,7 +472,7 @@ def set_picked(rid, on, raw=None):
     if rid not in build()["rows"]:
         raise KeyError(rid)
     picked = load_picked()
-    if from_save(raw).get(rid, False) == bool(on):
+    if _from_save(raw)[0].get(rid, False) == bool(on):
         picked.pop(rid, None)
     else:
         picked[rid] = bool(on)
@@ -486,23 +486,32 @@ def clear_picked():
 def from_save(raw):
     """{row id: had, by the save's own flags} for the rows a save can answer:
     a ball or hidden item picked up, a trainer beaten (any variant of a fight
-    kept once per starter). Empty without a save this build can read."""
+    kept once per starter). Empty without a save; a save this build cannot
+    read raises savefile.SaveError."""
     if not raw:
         return {}
     from . import savefile
     rows = build()["rows"]
-    try:
-        got = savefile.flags_set(raw, {f for r in rows.values() for f in r.get("flags", ())})
-    except savefile.SaveError:
-        return {}
+    got = savefile.flags_set(raw, {f for r in rows.values() for f in r.get("flags", ())})
     return {rid: any(f in got for f in r["flags"]) for rid, r in rows.items() if r.get("flags")}
 
 
+def _from_save(raw):
+    """(from_save, why the save cannot be read or None)."""
+    from . import savefile
+    try:
+        return from_save(raw), None
+    except savefile.SaveError as exc:
+        return {}, str(exc)
+
+
 def state(raw=None):
-    """{"had": [row ids], "save": [those only the save ticks], "by_hand": n}."""
-    saved, hand = from_save(raw), load_picked()
+    """{"had": [row ids], "save": [those only the save ticks], "by_hand": n,
+    "save_error": why the save ticks nothing, or None}."""
+    (saved, error), hand = _from_save(raw), load_picked()
     had = {rid for rid, on in {**saved, **hand}.items() if on}
-    return {"had": sorted(had), "save": sorted(r for r in had if r not in hand), "by_hand": len(hand)}
+    return {"had": sorted(had), "save": sorted(r for r in had if r not in hand), "by_hand": len(hand),
+            "save_error": error}
 
 
 def main(argv=None):
