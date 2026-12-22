@@ -44,6 +44,10 @@
 #include "sound_playback.h"
 #include "trainer_info.h"
 
+#ifdef OXIDE_SELFTEST
+#include "self_test.h"
+#endif
+
 #include "res/battle/scripts/sub_seq.naix"
 
 enum BattleControllerState {
@@ -1994,6 +1998,11 @@ static void BattleControllerPlayer_TurnEnd(BattleSystem *battleSys, BattleContex
     }
 
     battleCtx->totalTurns++;
+
+#ifdef OXIDE_SELFTEST
+    SelfTest_LogTurn(battleSys);
+#endif
+
     battleCtx->meFirstTurnOrder++;
 
     BattleContext_Init(battleCtx);

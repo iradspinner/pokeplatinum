@@ -71,6 +71,10 @@
 #include "trainer_data.h"
 #include "trainer_info.h"
 #include "tv_segment.h"
+
+#ifdef OXIDE_SELFTEST
+#include "self_test.h"
+#endif
 #include "unk_0202F1D4.h"
 
 static void BattleMessage_CheckSide(BattleSystem *battleSys, BattleMessage *battleMsg);
@@ -1359,6 +1363,10 @@ void BattleSystem_Record(BattleSystem *battleSys, int battler, u8 action)
 
 BOOL BattleSystem_ReadNextRecordedInput(BattleSystem *battleSys, int battler, u8 *outInput)
 {
+#ifdef OXIDE_SELFTEST
+    *outInput = SelfTest_NextInput(battleSys, battler);
+    return FALSE;
+#else
     BOOL result;
 
     *outInput = 0xFF;
@@ -1372,6 +1380,7 @@ BOOL BattleSystem_ReadNextRecordedInput(BattleSystem *battleSys, int battler, u8
     }
 
     return result;
+#endif
 }
 
 u8 BattleSystem_CollectNewRecordedInputs(BattleSystem *battleSys, u8 *outBuffer)
@@ -2320,6 +2329,10 @@ static void BattleMessage_Format(BattleSystem *battleSys, MessageLoader *msgLoad
     String *string = MessageLoader_GetNewString(msgLoader, battleMsg->id);
     StringTemplate_Format(battleSys->strFormatter, battleSys->msgBuffer, string);
     String_Free(string);
+
+#ifdef OXIDE_SELFTEST
+    SelfTest_LogMessage(battleSys, String_GetData(battleSys->msgBuffer));
+#endif
 }
 
 static BOOL BattleMessage_Callback(TextPrinterTemplate *unused, u16 soundCommand)

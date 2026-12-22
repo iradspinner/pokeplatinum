@@ -34,6 +34,24 @@
 #include "unk_02039A64.h"
 #include "unk_0209A74C.h"
 
+#ifdef OXIDE_SELFTEST
+#include "battle/battle_context.h"
+#include "battle/battle_controller_player.h"
+#include "battle/battle_system.h"
+
+#include "constants/charcode.h"
+
+#include "bag.h"
+#include "charcode.h"
+#include "field_battle_data_transfer.h"
+#include "heap.h"
+#include "journal.h"
+#include "party.h"
+#include "pokemon.h"
+#include "self_test.h"
+#include "trainer_data.h"
+#endif
+
 #define RESET_COMBO (PAD_BUTTON_START | PAD_BUTTON_SELECT | PAD_BUTTON_L | PAD_BUTTON_R)
 
 FS_EXTERN_OVERLAY(game_start);
@@ -102,6 +120,10 @@ static BOOL ShouldWaitForVBlank(void)
     }
 }
 
+#ifdef OXIDE_SELFTEST
+#include "self_test.c.inc"
+#endif
+
 void NitroMain(void)
 {
     InitSystem();
@@ -129,6 +151,9 @@ void NitroMain(void)
         sub_02039A64(HEAP_ID_APPLICATION, 0);
     }
 
+#ifdef OXIDE_SELFTEST
+    EnqueueApplication(FS_OVERLAY_ID_NONE, &sSelfTestAppTemplate);
+#else
     if (SaveData_BackupExists(sApplication.args.saveData) == FALSE) {
         sub_0209A74C(HEAP_ID_SYSTEM);
     } else {
@@ -149,6 +174,7 @@ void NitroMain(void)
             GF_ASSERT(FALSE);
         }
     }
+#endif
 
     gSystem.showTitleScreenIntro = TRUE;
     gSystem.frameCounter = 0;

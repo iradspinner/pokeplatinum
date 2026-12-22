@@ -25,6 +25,10 @@
 #include "party.h"
 #include "pokemon.h"
 
+#ifdef OXIDE_SELFTEST
+#include "self_test.h"
+#endif
+
 #define AI_CONTEXT (battleCtx->aiContext)
 
 // Moves with an effect ID in either of these tables do not use the standard damage-calculation during scoring.
@@ -342,6 +346,10 @@ static u8 TrainerAI_MainSingles(BattleSystem *battleSys, BattleContext *battleCt
         AI_CONTEXT.thinkingBitShift++;
         AI_CONTEXT.moveSlot = 0;
     }
+
+#ifdef OXIDE_SELFTEST
+    SelfTest_LogAIScores(AI_CONTEXT.attacker, AI_CONTEXT.moveScore);
+#endif
 
     if (AI_CONTEXT.stateFlags & AI_STATUS_FLAG_ESCAPE) {
         action = AI_ENEMY_ESCAPE;

@@ -18,6 +18,7 @@
 	skrewup       \
 	target        \
 	testkit       \
+	selftest      \
 	update
 
 ROM_REVISION ?= 1
@@ -141,6 +142,14 @@ testkit:
 	$(MAKE) BUILD=$(TESTKIT_BUILD) $(TESTKIT_BUILD)/build.ninja
 	$(MESON) configure $(TESTKIT_BUILD) -Doxide_testkit=true
 	$(MAKE) BUILD=$(TESTKIT_BUILD) rom
+
+# Platinum Oxide: the self-playing test build (docs/oxide/self-test.md), which
+# boots into battles that tools/oxide/selftest describes and checks.
+SELFTEST_BUILD := build-selftest
+selftest:
+	$(MAKE) BUILD=$(SELFTEST_BUILD) $(SELFTEST_BUILD)/build.ninja
+	$(MESON) configure $(SELFTEST_BUILD) -Doxide_selftest=true
+	$(MAKE) BUILD=$(SELFTEST_BUILD) rom
 
 configure: $(BUILD)/build.ninja
 
