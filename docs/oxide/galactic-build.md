@@ -1,6 +1,6 @@
 # The last Galactic split, built
 
-Built on 2026-12-22 to Ian's picks from [the plan](galactic-split-plan.md): Mars at Stark Mountain, Jupiter at Stark Mountain, the two at Spear Pillar with Barry, the ordinary trainers and the levels. It is on a branch and not landed. The ROM builds, and the self-playing kit shows the leads, the rain and the gas working. Nobody has played any of it. Cyrus 3 is worked out in its own thread.
+Built on 2026-12-22 to Ian's picks from [the plan](galactic-split-plan.md): Mars at Stark Mountain, Jupiter at Stark Mountain, the two at Spear Pillar with Barry, the ordinary trainers and the levels. It is on a branch and not landed. The ROM builds, and the self-playing kit shows the leads and the gas working. Ian has fought Mars and Jupiter at Stark Mountain in the OxiDex; nobody has played any of it in the game. Cyrus 3 is worked out in its own thread.
 
 ## What Ian decides
 
@@ -18,7 +18,7 @@ Four choices went past the picks:
 
 Jupiter follows Mars at once against the same six. The script restores HP, PP and status for the Pokemon still standing, and leaves the fallen down. This is in the game, so no honour clause is needed.
 
-Mars flinches whatever stands in front of Persian, Incineroar and Purugly as each arrives, and Raikou's Inner Focus means a Fake Out lead cannot answer in kind. Luxray is the hardest to beat one on one: six to eight Pokemon in a box can. Jupiter's rain makes Thunder and Hurricane certain and doubles Kingdra's Speed.
+Mars flinches whatever stands in front of Persian, Incineroar and Purugly as each arrives, and Raikou's Inner Focus means a Fake Out lead cannot answer in kind. Luxray is the hardest to beat one on one: six to eight Pokemon in a box can.
 
 ### Mars, Stark Mountain
 
@@ -35,14 +35,18 @@ Mars flinches whatever stands in front of Persian, Incineroar and Purugly as eac
 
 | Pokemon | Lv | Item | Ability | Nature | Moves |
 |---|---:|---|---|---|---|
-| Politoed | 59 | Leftovers | Drizzle | Calm | Scald, Ice Beam, Hypnosis, Encore |
-| Ampharos | 60 | Magnet | Static | Modest | Thunder, Dragon Pulse, Focus Blast, Volt Switch |
-| Kingdra | 60 | Mystic Water | Swift Swim | Rash | Hydro Pump, Draco Meteor, Hurricane, Ice Beam |
-| Tangrowth | 60 | Rocky Helmet | Regenerator | Relaxed | Giga Drain, Sleep Powder, Knock Off, Earthquake |
-| Muk | 60 | Black Sludge | Poison Touch | Careful | Gunk Shot, Knock Off, Shadow Sneak, Drain Punch |
+| Claydol | 59 | Light Clay | Levitate | Brave | Stealth Rock, Reflect, Psychic, Explosion |
+| Hawlucha | 59 | White Herb | Unburden | Jolly | Swords Dance, Close Combat, Acrobatics, Throat Chop |
+| Galarian Weezing | 59 | Black Sludge | Levitate | Bold | Strange Steam, Will-O-Wisp, Taunt, Heat Wave |
+| Crawdaunt | 58 | Lum Berry | Adaptability | Adamant | Dragon Dance, Crabhammer, Knock Off, Aqua Jet |
+| Tangrowth | 60 | Rocky Helmet | Regenerator | Relaxed | Leech Seed, Sleep Powder, Giga Drain, Knock Off |
 | Skuntank | 61 | Life Orb | Aftermath | Naughty | Sucker Punch, Gunk Shot, Fire Blast, Taunt |
 
-Politoed knows Hypnosis and Tangrowth knows Sleep Powder, so two sleep moves are in one team.
+Ian picked these six and their levels on 2026-12-22, after losing to her first team blind, and the sets are written to them. They resist the Fighting, Poison and Ground attacks a team built for Mars brings. Three of them, with the screen and Tangrowth's seed and sleep, come from her Eterna team, grown up.
+
+The plan is that the answer to one Pokemon gives the next a free turn. Claydol lays rocks and a screen and may explode. Hawlucha's Close Combat spends its White Herb, which doubles its Speed (Unburden) and the power of Acrobatics. Crawdaunt sets up with Dragon Dance. Weezing burns and taunts, Tangrowth seeds and sleeps, and Skuntank finishes what is left. The self-playing kit shows the screen and the White Herb working.
+
+Her first team was a rain team: Politoed, Ampharos, Kingdra, Tangrowth, Muk, Skuntank. Kingdra made about half of its knockouts. In the present team they are spread over all six.
 
 ## Spear Pillar, beside Barry
 
@@ -241,7 +245,7 @@ The officers' teams are unchanged apart from their levels.
 | Cyrus 2, for scale | 38% | 17% |
 | Mars, Stark Mountain, alone | 75% | 51% |
 | Her first version, all attacks, alone | 91% | 41% |
-| Jupiter, Stark Mountain, alone | 74% | 48% |
+| Jupiter's first team (rain), Stark Mountain, alone | 74% | 48% |
 
 Ian noticed on 2026-12-22 that her first version had 24 attacking moves. Taunt, Calm Mind, Parting Shot and Bulk Up came in for it, and Purugly's Throat Chop.
 
@@ -252,7 +256,15 @@ Those figures had the player at 61. Ian then ruled out an honour cap there, so t
 | Player at 61, the first Mars | 7 of 10 | 1.2 | 2.3 |
 | Player at 65, the present Mars | 14 of 15 | 0.2 | 1.67 |
 
-At 61 the quick player won both in only 2 of 120 tries, because it had one or two Pokemon left after Mars. Four levels make the pair much safer. If it proves too easy at 65, raising the two aces is the first dial. If it proves too hard, dropping one Pokemon from each team is, Luxray and Kingdra first.
+At 61 the quick player won both in only 2 of 120 tries, because it had one or two Pokemon left after Mars. Four levels make the pair much safer. If it proves too easy at 65, raising the two aces is the first dial. If it proves too hard, dropping one Pokemon from each team is, Luxray first.
+
+The figures above are for her first team. Her present one was read against it on the same terms, with the player at 65.
+
+| Jupiter | First team | Present team |
+|---|---:|---:|
+| Won by the best six for her, quick and simplest together | 41 of 160 | 104 of 160 |
+| Won by the five Ian had left after Mars | 16 of 80 | 53 of 80 |
+| Mars and then Jupiter, quick player | 11 of 160 | 53 of 160 |
 
 At Spear Pillar, 24 random sixes played each version 12 times with the quick player.
 

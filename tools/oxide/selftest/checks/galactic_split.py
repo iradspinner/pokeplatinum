@@ -41,7 +41,12 @@ def mars(t):
     t.said(r, "Persian used Fake Out", 1)
 
 
-@check("stark/jupiter", "Jupiter at Stark Mountain opens with Politoed's rain")
+@check("stark/jupiter", "Jupiter at Stark Mountain: Claydol sets up, and Hawlucha's White Herb doubles its Speed")
 def jupiter(t):
-    r = t.fight(mon("milotic", ["splash"], level=100), [], [1] * 3, ai_foe=True, trainer="TRAINER_COMMANDER_JUPITER_STARK_MOUNTAIN")
-    t.said(r, "made it rain", 1)
+    r = t.fight(mon("milotic", ["splash"], level=100), [], [1] * 4, ai_foe=True, trainer="TRAINER_COMMANDER_JUPITER_STARK_MOUNTAIN")
+    t.ok(r.said("Claydol used Stealth Rock") or r.said("Claydol used Reflect"), "Claydol lays rocks or a screen")
+    # Crobat is the faster until Close Combat's drops spend the White Herb.
+    r = t.fight(mon("crobat", ["splash"], level=70),
+                mon("hawlucha", ["close combat"], level=59, ability="unburden", item="white herb", nature="jolly"), [1] * 2)
+    t.ok(r.before("Crobat used", "Hawlucha used", 1), "Crobat moves first on turn 1")
+    t.ok(r.before("Hawlucha used", "Crobat used", 2), "Hawlucha moves first on turn 2, its herb spent")
