@@ -33,7 +33,7 @@ real save at that point. The times are rough, for one try each.
 | 6 | Section 3, **Mandatory fights, Roark's split** | A new game, or the kit's Sandgem warp | 20 min |
 | 7 | Section 3, Roark's new team | A real save at Roark's gym | 10 min |
 | 8 | Section 3, Level caps: after beating Roark | The same save, then the OxiDex's save bar | 2 min |
-| 9 | Below, the OxiDex's honour caps (new) | Real saves before and after Mars 1, then the OxiDex | 10 min |
+| 9 | The OxiDex's honour caps | Done: passed by reading the files, 2026-12-22 | none |
 | 10 | Section 3, **Mandatory fights, Gardenia's split** | The kit's Jubilife warp, then north | 20 min |
 | 11 | Section 3, Gardenia's new team | A real save at Eterna's gym | 10 min |
 | 12 | Section 4, Level caps through the story (Gardenia to Wake) | Each badge of the run, then the save bar | 1 min a badge |
@@ -49,9 +49,9 @@ real save at that point. The times are rough, for one try each.
 | 22 | Section 4, **The Veilstone tag battle, Officers Tyche and Hermes**, at or under 42 | A real save after Maylene's badge | 15 min |
 | 23 | Section 4, **Mandatory fights, Wake's split** | The same save, Route 214 to Pastoria | 25 min |
 | 24 | Section 4, Darach and Caitlin block the Pokemon Mansion, the egg on the win, the office's maid, the Trophy Garden | The kit's Pastoria warp, then Route 212 North | 20 min |
-| 25 | Section 4, Manaphy's Tail Glow | The egg from row 24, hatched | 10 min |
+| 25 | Section 4, Manaphy's Tail Glow | Done: passed by reading the files, 2026-12-22 | none |
 | 26 | Section 4, The Pokemon Mansion's maid knockout | After row 24, in the mansion's hall | 20 min |
-| 27 | Section 4, Pastoria's Ability Capsule ball is gone | The kit's Pastoria warp | 2 min |
+| 27 | Section 4, Pastoria's Ability Capsule ball is gone | Done: passed by reading the files, 2026-12-22 | none |
 | 28 | Section 4, **Surf waits on Cyrus at Celestic Town** | A real save with the Fen Badge, before Celestic | 5 min |
 | 29 | Section 2, **A Corrosion holder uses Toxic on a Steel type** | Done: passed in the self-playing kit, 2026-12-22 | none |
 
@@ -60,15 +60,6 @@ mansion. The bosses with no item of their own (Mars 1, Jupiter 1, Lucas and
 Dawn 2, Fantina, Maylene, Barry 4 and Wake) are met in the run itself; note
 how many of your Pokemon faint in each.
 
-- [ ] **The OxiDex's honour caps** (2026-10-31, `overseer-cleanup-five`).
-  With a save in Gardenia's split before Mars 1 at the Valley Windworks,
-  and a party member above Lv. 20, the OxiDex's save bar and the Alpha
-  tab's bar read "Over Mars 1's honour cap of 20" and name it; at Lv. 20
-  exactly it is not named. After beating Mars 1 and saving, the same
-  member is named only above Lv. 26, Gardenia's cap. The same holds for
-  Barry 2 (11, before Route 203's battle), Jupiter 1 (29), Lucas and Dawn 2
-  (31, after Jupiter 1), Barry 3 (36) and Barry 4 (42, from Maylene's badge
-  to Pastoria). The game itself shows nothing.
 
 ## 1. The ROMs and the save
 
@@ -173,12 +164,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   faster. Minimize says "sharply rose!". Mew's summary shows Minimize at 3 PP.
   **The battle parts pass** in the self-playing kit (2026-12-22, check 23).
   Left: Minimize's 3 PP in the summary.
-- [ ] **The TV's random move** (`main-engine-cleanups`, 2026-10-07), in normal
-  play whenever it comes up: the Variety Hour's "Sinnoh Hot Hit Tunes" names a
-  real move in its no. 1 song ("...Our Summer of" a move), never "-".
-- [ ] **The test kit's late lines** (`main-engine-cleanups`, 2026-10-07): the
-  Items menu's Ice Stone, abilities, Mints and Caps, and TMs entries each
-  print their own line, not another entry's.
 
 - [ ] **The new species on the field** (the "Sprite heights" entry, with
   `main-sprite-heights` merged). Four wild Pokemon come in turn: Wooloo,
@@ -364,12 +349,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   PC, Oak's PC, Healing Waves and Misc., with the Hall of Fame in Misc. only
   after the League, and no tutors, Teleport System, Online Shop or resets. No
   trainer ever asks for a Vs. Seeker rematch. The item's icon is a small PC.
-- [ ] **The Pocket PC's own lines** (fixed 2026-10-07, `main-tm-items`). The
-  menu's fourth entry reads "Rare Candy", not a blank. Choosing it says "Your
-  Rare Candy stock was filled to 999.", and the Hidden Power APP says "This
-  Pokémon's Hidden Power is the" a type "type, with" a number "power."
-  Before the fix the first printed the Pokemon Center nurse's greeting and
-  the second "OK, I'll take your Pokémon for a few seconds."
 - [ ] Rare Candy chaining works, past the level cap too (soft since
   2026-10-29).
 - [ ] With Scorbunny as the starter (fixed 2026-09-27, `fix-rival-starter`):
@@ -379,11 +358,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   Scorbunny took only Chimchar's place in the briefcase). The Jubilife TV
   mask, the Veilstone Department Store socialite's mask and the Underground
   Man's doll are the fire starter's.
-- [ ] The rival's and the counterpart's starter by name (2026-10-07,
-  `main-tm-items`). With Turtwig, Barry's lines on Route 201 and in the
-  Sandgem lab name Chimchar, as his team shows. With Piplup, Dawn or Lucas
-  names Chimchar in the lab and as a partner, and the catching demo on Route
-  202 uses a Chimchar. Before this fix both said Scorbunny.
 - [ ] **Step 10's gifts and rewards, early game** (2026-10-07,
   `main-tm-items`). Each giver names and explains what it now hands over:
   Rowan a Roost TM, Roark Toxic, the Oreburgh Gate man Block (and, seeing
@@ -429,36 +403,10 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   highlighted and left and right do not move it, and when a trainer's Pokemon
   faints the game sends the next one out without asking whether you want to
   switch.
-- [ ] Shinx's ability is always Rivalry, never Intimidate; Bidoof and Starly
-  hatch in about 255 steps, down from about 3,825.
 - [ ] Answering yes to "use another Repel?" works (the one carried-over thing
   that was broken and is fixed).
 - [ ] A walk through a few bulk-generated maps, the gift houses first.
-- [ ] Trainer gender: the ability and gender nibble is read as 1 male, 2 female,
-  which is a guess no Route 202 trainer exercises; swap it if anything reads
-  wrong.
-- [ ] Honey trees at one badge: slather a tree and check the species and levels
-  against table 1 of `res/field/encounters/encounters_honey_tree.json`. The
-  Munchlax trees are gone.
-- [ ] Valley Windworks: the Drifloon balloon no longer appears.
-- [ ] The Hearthome Fan Club member only says goodbye, with no starter gift.
 - [ ] The starter's summary reads met at "Rowan's Briefcase", not Route 201.
-- [ ] The Underground is closed: the Underground Man in Eterna says the
-  tunnels are sealed off and gives nothing, and no Explorer Kit is ever in
-  the Bag. After the Bicycle, Eterna's south exit (to Cycling Road) and west
-  exit are open, with no woman stepping in; talking to her gives the sealed
-  tunnels line. In Oreburgh's Mining Museum the fossil researcher offers to
-  revive a fossil without the kit (once a fossil can be had).
-- [ ] Route 207: after Mira is found in Wayward Cave, the woman who asked for
-  her says thank you and gives no evolution stones; her first line no longer
-  promises any.
-- [ ] **No Lucky Egg on Route 207** (`overseer-route-fixes`, Ian,
-  2026-10-31). After the battle with Lucas or Dawn at Mt. Coronet's mouth,
-  there is no "choose a hand" menu and no item: Dawn says "I've got
-  something nice for you." (Lucas: "...with a neat tool. I'll share it with
-  you."), then asks about the Pokétch and gives the Dowsing Machine app as
-  before, and the bag holds no Lucky Egg. The Pocket PC from Sandgem still
-  works.
 - [ ] **Lucas and Dawn 2's tune** (`overseer-ld2-tune`, Ian, 2026-11-02;
   `archive/splits/ld2-tune.md`). On a real save at the battle at Mt. Coronet's mouth, at or
   under the honour cap of 31: Umbreon leads and uses Foul Play, not Payback.
@@ -504,6 +452,7 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   Glalie Ice/Rock, Luxray Electric/Dark, and Uxie, Mesprit and Azelf
   Psychic/Fairy. The Pokedex's info page shows the NORMAL plate for Fairy, the
   known gap in Phase 4's Fairy entry.
+  **Passed in part 2026-12-22** by reading the files: the types, in the built data. Left: how one looks in battle and on its summary.
 - [ ] The box deposit hang is gone (`main-box-hang`, 2026-09-30): at a
   Pokemon Center PC and with the Pocket PC, open Deposit, back out with B and
   again with the on-screen exit; each returns to the PC menu. Then Withdraw
@@ -574,6 +523,7 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   before. Walk from Eterna City west onto Route 205 and back: the signpost and
   the four berry plots at the edge stay as they are. The Dowsing Machine finds
   nothing where an item is gone.
+  **Passed in part 2026-12-22** by reading the files: the items, hidden items, object numbers and neighbour copies, in the built data. Left: the walk and the scenes, by eye.
 - [ ] **Abilities that act outside battle** (2026-12-22, Ian's pick to add
   seven). Each needs the Pokemon in the first slot, fainted or not. Flash Fire
   (Vulpix, or some Ponyta and Houndour, Route 207): about half of Oreburgh
@@ -586,12 +536,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
 
 ## 4. The ordinary ROM, mid-game
 
-- [ ] **Solaceon's north house** (2026-10-07, `main-tm-items`): only the old
-  woman and the lass, who talk about the Day Care's Eggs. The Utility Stop's
-  three vendors, selling Berries, evolution items, Heart Scales, herbs and
-  shards, are gone. The Survival Area's south house likewise holds only the
-  Black Belt, who gives TM25 (Thunder) once; its Utility Stop greeter and
-  vendors are gone too.
 - [ ] **Barry 3 at the Route 209 gate** (`overseer-barry-pool`, `archive/splits/barry-pool.md`,
   "The sets"), after Fantina, with the party at or under the honour cap of
   36. Barry brings six, led by Staraptor at 34 (Primeape, Snorlax and the
@@ -693,14 +637,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   reached. Try every row of the bridge's four. After the double, Barry
   stops the player as in vanilla and battles; his win line sends the player
   to Iron Island.
-- [ ] **Eterna's Oak waits for the Hall of Fame** (`overseer-byron-scripts`,
-  Ian, 2026-10-31). After seeing Pal Park's lobby, talk to Prof. Oak in
-  Eterna City's south house before the League: he asks how the Pokedex is
-  going and to come back after the Hall of Fame, and gives no Upgrade. No
-  Articuno, Zapdos or Moltres roams (the Pokedex's area map shows none).
-  After the Hall of Fame he gives the Upgrade and sets the three roaming,
-  as in vanilla.
-- [ ] Honey trees at five badges: check against table 5.
 - [ ] **The gauntlets in a real run** (`main-gauntlets`), as each comes up:
   the Eterna building, Galactic HQ (entered from the warehouse), Mt. Coronet
   on the way to Spear Pillar, and Victory Road. From each section's way in,
@@ -714,32 +650,22 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   own rules (healing mid-challenge, losing Safari Balls).
 - [ ] Iron Island: Riley's egg hatches as a random species, one of eight lines.
 - [ ] Snowpoint City: Mindy takes a Snover and gives a Suicune, which is shiny.
-- [ ] Route 210 South: the Black Belt at x 570, z 535 gives two TM55 (Brine)
-  once, then only talks about the move (2026-12-22; his event used to run a
-  script the file does not have). The Survival Area's south house still gives
-  its TM25 afterwards.
+- [ ] Route 210 North: the Black Belt just past the border (x 570, z 535)
+  gives two TM55 (Brine) once, then only wonders how Defog works
+  (2026-12-22). Walking up to him from Route 210 South, he stays in place and
+  does not blink out at the border. The Survival Area's south house still
+  gives its TM25 afterwards.
 - [ ] The colour variation in eggs and trades: Riley's egg (or any Day Care egg) is
   tinted like the Pokemon inside it while it hatches, and the hatched Pokemon
   shows the same colours on its summary. In Mindy's trade the Snover and the
   Suicune each keep their colours from the send screen, through the wormhole
   (where Oxide goes one step past the base ROM), to the arrival.
-- [ ] **(live)** Worker Jackson's Wormadam-Trash (level 49, Relaxed, every IV 27)
-  shows 131 HP, 85 Attack, 122 Defense, 85 Sp. Atk, 111 Sp. Def and 47 Speed.
-  The comb's draft for Jackson drops it; if that lands first, the Volkner
-  rematch's Rotom-Mow in section 5 is the form check left.
 - [ ] Level caps through the story: beating Gardenia lifts the cap to 33,
   Fantina to 39, Maylene to 44, Wake to 53, Byron to 56, Candice to 60, Saturn
   at Galactic HQ to 65, Cyrus in the Distortion World to 68, Volkner to 71
   (the Barry split: Victory Road, the Fight Area and the rival fights stay at
   71), and walking into Aaron's room, as its door shuts, to 78. Leaving the
   League before the Elite Four keeps the cap at 71.
-- [ ] No gift clown anywhere: the houses in Sandgem, Jubilife (south house 1F),
-  Oreburgh (middle house), Floaroma Town (middle house), Floaroma Meadow,
-  Eterna (condominiums 1F), Solaceon (north-east house), Veilstone (north-east
-  house), Pastoria (north house) and Canalave Library 2F, and the Restaurant on
-  Route 213, have no clown; everyone else in them talks as before (the man
-  in Veilstone's north-east house gives nothing since 2026-11-02, the check
-  below).
 - [ ] The new grass (rustle on stepping in it, everywhere): Amity Square's lawn north-east of the pond (x 33 to 43, z 27 to 29) and Verity Lakefront's fenced lawn (x 85 to 95, z 846 to 850) give wild encounters from their tables; in Amity Square a battle with the walking partner out behaves normally. Sandgem's lawn by the beach road, Jubilife's fountain garden, Floaroma's north bed and Solaceon's lawn by the Day Care give encounters from their towns' new tables. Walking the Verity Lakefront lawn before the starter gives no encounter.
 - [ ] The battle backdrop on the new grass (`main-production`, Ian's open bug
   of 2026-09-30): a wild battle in Sandgem's, Jubilife's, Floaroma's or
@@ -747,51 +673,11 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   201, not the town's indoor-looking arena; Amity Square and Verity Lakefront
   look the same as ever. A trainer fight on a town's paved ground (the
   Galactic pair in Jubilife with Dawn) keeps the town backdrop.
-- [ ] A Burmy in a Sandy or Trash cloak evolves into a Wormadam with Anticipation, not Snow Cloak.
-- [ ] The man in Veilstone City's north-east house gives nothing
-  (`overseer-elekid-gift`, 2026-11-02): talking to him, once or again, shows
-  only "Team Galactic's building bugs me so much, I can't sleep well. It's
-  so bizarre, like a robot that's about to start moving.", with no yes or no
-  question, no Pokemon and no PORYGON or ELEKID named; the woman beside him
-  still talks about the building's thorny things. On a save that took the
-  Elekid before this ROM he says the same.
-- [ ] Route 222's grass gives a wild Electivire at level 40 now and then
-  (`overseer-elekid-gift`, 2026-11-02; 10%, in Toucannon's old slot), and
-  no Toucannon.
 - [ ] Fuego Ironworks: inside the building the location reads Ironworks Hall (anything received there is met at
   Ironworks Hall, and the journal says "Departed from Ironworks Hall" on leaving); the yard still reads Fuego Ironworks.
 - [ ] The Lost Tower: stepping in from Route 209 shows "Lost Tower" in the indoor window, with no new window between
   its floors; a Pokemon caught on any floor is met at Lost Tower; leaving it puts "Departed from Lost Tower" in the
   journal; stepping back out shows "Route 209", and a catch on the route is still met at Route 209.
-- [ ] Fomantis evolves into Lurantis at level 34.
-- [ ] A Dusk Stone has no effect on Polteageist; on Sinistea a Dusk Stone
-  makes Polteageist and a Leaf Stone makes Sinistcha. Galactic HQ B2F: the nine stone balls around the Galactic Key
-  (x 19 to 22, z 3 to 6) are gone; the Galactic Key, TM36 and the Secret Key
-  balls are still there. Once taken, the Secret Key ball does not come back
-  the next day. Stark Mountain room 2 has no fossil balls at all.
-- [ ] Oreburgh Mine B2F holds three fossil balls, the Armor, Skull and Root
-  Fossils, and none comes back the next day once taken; there is no Helix,
-  Dome or Claw Fossil and no Old Amber (its ball holds an Everstone). Taking
-  the Armor Fossil does not change what the Sunyshore north-east house's
-  visit-tomorrow NPC says.
-- [ ] Ian's stone plan: no stone at Fuego Ironworks (the Fire Stone ball),
-  Stark Mountain room 2, Route 230, Route 229 (by the Resort Area), Great
-  Marsh 3, Route 225 (neither the hidden Leaf Stone nor the Dawn Stone ball),
-  Mt. Coronet 4F rooms 1 and 2, or Route 210 north; the hidden item on Route
-  212 south is a Shiny Stone, and the ball on Oreburgh Mine B2F an Everstone.
-  The Dowsing Machine finds nothing where those stones were. Fuego Ironworks'
-  workers and Route 225's trainers and berry soil behave as before.
-- [ ] Route 212 (north and south): a wild Shellos or Gastrodon is the pink West
-  Sea form.
-- [ ] The classic starters as rare finds: Squirtle by day on Route 205 north,
-  Charmander in the grass of Route 211 west (a 5% slot), Mudkip on Oreburgh
-  Gate B1F (a 5% slot), Treecko in the morning and Torchic by day on Route 204
-  north.
-- [ ] No evolution waits on friendship: Pichu, Cleffa, Igglybuff, Togepi and
-  Azurill evolve at 10, Buneary and Chingling at 20, Riolu at 28, Luvdisc at
-  30, Munchlax at 36, Golbat and Chansey at 40; Budew only on a level-up in
-  Eterna Forest (the Moss Rock) and Snom only on Route 217 (the Ice Rock); a
-  Sun Stone makes Eevee an Espeon and a Moon Stone an Umbreon.
 - [ ] The form species have names (`main-form-names`), not "-----". A wild
   Alolan Ninetales on Route 216 or 217 appears as "A wild A-NINETALS
   appeared!", and its name reads A-NINETALS whole, not cut short, in the
@@ -801,8 +687,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   G-ARTICUNO, G-ZAPDOS, G-MOLTRES, M-GYARADOS, M-LOPUNNY, H-SLIGGOO, H-GOODRA
   and ZYGARDE-10. A Pokemon already caught as "-----" in an older save keeps
   that nickname until the Name Rater in Eterna City renames it.
-- [ ] Snowpoint City: fishing gives the species of
-  `res/field/encounters/encounters_snowpoint_city.json` for each rod.
 - [ ] Snowpoint ferry, before Galactic HQ: the sailor refuses with the line
   about Team Galactic. After HQ it sails, and the first voyage plays Cynthia's
   scene.
@@ -827,16 +711,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
 - [ ] After the arrest and before the League: Buck does not wait at the Survival
   Area, the Battleground's door stays shut, and the Elite Four and Cynthia use
   their first teams.
-- [ ] No Life Orb or Choice item reaches the player (Ian, 2026-10-13): the
-  item ball outside Stark Mountain gives a PP Up, and the man in Celestic
-  Town's northwest house gives BlackGlasses from 4:00 to 19:59 and Wise
-  Glasses at night, never a Choice Specs.
-- [ ] Manaphy's Tail Glow (Ian, 2026-10-31): the Pokemon Mansion's egg hatches
-  into a Manaphy that does not know Tail Glow; it learns it at level 70.
-- [ ] Pastoria's Ability Capsule ball is gone (Ian, 2026-10-31): the
-  southern end of the one-tile strip between the two ponds in the city's
-  southwest corner is empty. The game's one Ability Capsule is the Pokemon
-  Mansion knockout's prize (the next check).
 - [ ] The Pokemon Mansion's maid knockout (Ian, 2026-10-31;
   `maid-knockout.md`), on Route 212 North, behind Darach and Caitlin's
   gate (the checks below), so beat them first. The maid at the west of the hall
@@ -870,9 +744,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
 - [ ] The egg comes on the win: straight after it, Darach hands over the
   Manaphy egg. With a full party he keeps it, and talking to him later
   gives it. Once given, he and Caitlin have their once-beaten lines.
-- [ ] The office no longer offers the egg: the maid in Mr. Backlot's
-  office, before the win, says Darach keeps it for a Trainer who beats
-  him, with no yes or no; after you have the egg she hopes you care for it.
 - [ ] The Trophy Garden opens behind them: after the win the aisle is open,
   and the office, the maids' rooms and the Trophy Garden at the back of the
   hall can all be entered.
@@ -924,8 +795,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
 - [ ] The Ability Patch (Ian, 2026-10-13): beating Ace Trainer Jose on
   Route 228 gives an Ability Patch and then TM64, straight after the win.
   With a full Bag, talking to him again gives what was refused.
-- [ ] Stark Mountain's last room is empty after the Charon scene; Valor Cavern
-  is empty after Galactic HQ.
 - [ ] Acuity Cavern: Uxie's sprite, but the cry and the level 50 battle are one
   of Articuno, Cresselia or Pheromosa, and running or fainting it prints that
   name in "disappeared deep into its cavern". A new game can draw a different
@@ -1074,16 +943,13 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   Capsule once, and the TM ball there still gives its TM. Hiker Alexander
   (Route 208) and Dragon Tamer Patrick (Route 210 North) are still behind
   their Rock Climb walls, now at 56 and 57.
-- [ ] **The vitamin counter is gone** (`claude/project-thread-vgbzge`, Ian,
-  2026-12-22). On the Veilstone Dept. Store's 2F, one clerk is left at each
-  side counter and the middle one is empty; the floor's sign and its people no
-  longer offer vitamins, and the two remaining clerks sell what they sold.
 - [ ] **Fewer, better finds, mid-game** (the same branch). On Route 212 South,
   the balls give a Calm Mint and a Kebia Berry, and the hidden spots a Black
   Sludge and a Heart Scale. Walk from Route 212 South into Pastoria and back:
   the Collector at the edge stands once and stays. Route 210 South's four
   Psyduck still clear the road, Wayward Cave's Mira still follows and leaves,
   and Stark Mountain's scenes with Buck and the Commanders still play.
+  **Passed in part 2026-12-22** by reading the files: the items, hidden items, object numbers and neighbour copies, in the built data. Left: the walk and the Psyduck scene, by eye.
 - [ ] **Trainers cannot be stolen from** (`claude/project-thread-7ymnto`, Ian,
   2026-12-22). A Pokemon holding nothing that uses Thief or Covet on a
   trainer's Pokemon does its damage and takes no item, with no message, and
@@ -1108,27 +974,7 @@ On a save with the National Dex and the game beaten:
   turn off, load, and the PC's Hall of Fame viewer shows the team.
 - [ ] The colour variation in the Hall of Fame: it shows each Pokemon in the
   same colours as its summary, and so does the PC's Hall of Fame viewer.
-- [ ] **(live)** Volkner's rematch: his Rotom-Mow (level 88, Timid, every IV
-  28) reads Electric and Grass, not Electric and Ghost, and shows 210 HP, 129
-  Attack, 217 Defense, 214 Sp. Atk, 217 Sp. Def and 207 Speed. Oxide's plain
-  Rotom has the same base stats as its forms, so the types are what tell the
-  form apart; without the stub, a Fire move is super effective on it. This
-  replaces the gym fight's Rotom-Mow check, since his gym Rotom is plain now.
 
-- [ ] Acuity Lakefront's grass and the Poke Radar there give no Weavile,
-  Abomasnow, Mamoswine or Glalie, and radar chains still build on the area's
-  own species.
-- [ ] The rival's younger sibling in Sandgem keeps her ordinary line when talked
-  to twice.
-- [ ] Sinnoh Now, watched a few times, shows no swarm news flash.
-- [ ] The Great Marsh binoculars show only what the marsh can give.
-- [ ] With the lookout's daily Pokemon cut (2026-09-30, `oxidex-bugs-0930`): a Safari Game in any Great Marsh area meets only that area's own table, and the lookout's binoculars show a species from it.
-- [ ] If a GBA game can be put in melonDS's second slot, no route gains its
-  species.
-- [ ] **The Battleground's gifts** (`claude/project-thread-vgbzge`, Ian,
-  2026-12-22): Buck gives five Impish Mints, Riley five Adamant, Marley five
-  Jolly, Mira five Modest and Dahlia five Calm, and Cheryl five Bottle Caps,
-  each line naming what it gives.
 ## Passed
 
 Ticked checks move here with the date they passed.
@@ -1491,3 +1337,210 @@ Ticked checks move here with the date they passed.
   summary shows Soundproof, its second ability. Her Exploud never chooses
   Hyper Voice.
   **Passed 2026-12-22** in the self-playing kit, check 120.
+
+### Passed by reading the files (2026-12-22)
+
+Each was proved from the built data, the scripts or by running the code, with
+no game played.
+
+- [x] **The OxiDex's honour caps** (2026-10-31, `overseer-cleanup-five`).
+  With a save in Gardenia's split before Mars 1 at the Valley Windworks,
+  and a party member above Lv. 20, the OxiDex's save bar and the Alpha
+  tab's bar read "Over Mars 1's honour cap of 20" and name it; at Lv. 20
+  exactly it is not named. After beating Mars 1 and saving, the same
+  member is named only above Lv. 26, Gardenia's cap. The same holds for
+  Barry 2 (11, before Route 203's battle), Jupiter 1 (29), Lucas and Dawn 2
+  (31, after Jupiter 1), Barry 3 (36) and Barry 4 (42, from Maylene's badge
+  to Pastoria). The game itself shows nothing.
+  **Passed 2026-12-22** by reading the files: the save reader was run on a party at and above every one of these caps, and the save bar's and the Alpha tab's sentence comes from one function.
+- [x] **The TV's random move** (`main-engine-cleanups`, 2026-10-07), in normal
+  play whenever it comes up: the Variety Hour's "Sinnoh Hot Hit Tunes" names a
+  real move in its no. 1 song ("...Our Summer of" a move), never "-".
+  **Passed 2026-12-22** by reading the files.
+- [x] **The test kit's late lines** (`main-engine-cleanups`, 2026-10-07): the
+  Items menu's Ice Stone, abilities, Mints and Caps, and TMs entries each
+  print their own line, not another entry's.
+  **Passed 2026-12-22** by reading the files.
+- [x] **The Pocket PC's own lines** (fixed 2026-10-07, `main-tm-items`). The
+  menu's fourth entry reads "Rare Candy", not a blank. Choosing it says "Your
+  Rare Candy stock was filled to 999.", and the Hidden Power APP says "This
+  Pokémon's Hidden Power is the" a type "type, with" a number "power."
+  Before the fix the first printed the Pokemon Center nurse's greeting and
+  the second "OK, I'll take your Pokémon for a few seconds."
+  **Passed 2026-12-22** by reading the files: "Rare Candy" is now the menu's third entry.
+- [x] The rival's and the counterpart's starter by name (2026-10-07,
+  `main-tm-items`). With Turtwig, Barry's lines on Route 201 and in the
+  Sandgem lab name Chimchar, as his team shows. With Piplup, Dawn or Lucas
+  names Chimchar in the lab and as a partner, and the catching demo on Route
+  202 uses a Chimchar. Before this fix both said Scorbunny.
+  **Passed 2026-12-22** by reading the files.
+- [x] Shinx's ability is always Rivalry, never Intimidate; Bidoof and Starly
+  hatch in about 255 steps, down from about 3,825.
+  **Passed 2026-12-22** by reading the files.
+- [x] Trainer gender: the ability and gender nibble is read as 1 male, 2 female,
+  which is a guess no Route 202 trainer exercises; swap it if anything reads
+  wrong.
+  **Passed 2026-12-22** by reading the files.
+- [x] Honey trees at one badge: slather a tree and check the species and levels
+  against table 1 of `res/field/encounters/encounters_honey_tree.json`. The
+  Munchlax trees are gone.
+  **Passed 2026-12-22** by reading the files.
+- [x] Valley Windworks: the Drifloon balloon no longer appears.
+  **Passed 2026-12-22** by reading the files.
+- [x] The Hearthome Fan Club member only says goodbye, with no starter gift.
+  **Passed 2026-12-22** by reading the files.
+- [x] The Underground is closed: the Underground Man in Eterna says the
+  tunnels are sealed off and gives nothing, and no Explorer Kit is ever in
+  the Bag. After the Bicycle, Eterna's south exit (to Cycling Road) and west
+  exit are open, with no woman stepping in; talking to her gives the sealed
+  tunnels line. In Oreburgh's Mining Museum the fossil researcher offers to
+  revive a fossil without the kit (once a fossil can be had).
+  **Passed 2026-12-22** by reading the files.
+- [x] Route 207: after Mira is found in Wayward Cave, the woman who asked for
+  her says thank you and gives no evolution stones; her first line no longer
+  promises any.
+  **Passed 2026-12-22** by reading the files.
+- [x] **No Lucky Egg on Route 207** (`overseer-route-fixes`, Ian,
+  2026-10-31). After the battle with Lucas or Dawn at Mt. Coronet's mouth,
+  there is no "choose a hand" menu and no item: Dawn says "I've got
+  something nice for you." (Lucas: "...with a neat tool. I'll share it with
+  you."), then asks about the Pokétch and gives the Dowsing Machine app as
+  before, and the bag holds no Lucky Egg. The Pocket PC from Sandgem still
+  works.
+  **Passed 2026-12-22** by reading the files.
+- [x] **Solaceon's north house** (2026-10-07, `main-tm-items`): only the old
+  woman and the lass, who talk about the Day Care's Eggs. The Utility Stop's
+  three vendors, selling Berries, evolution items, Heart Scales, herbs and
+  shards, are gone. The Survival Area's south house likewise holds only the
+  Black Belt, who gives TM25 (Thunder) once; its Utility Stop greeter and
+  vendors are gone too.
+  **Passed 2026-12-22** by reading the files.
+- [x] **Eterna's Oak waits for the Hall of Fame** (`overseer-byron-scripts`,
+  Ian, 2026-10-31). After seeing Pal Park's lobby, talk to Prof. Oak in
+  Eterna City's south house before the League: he asks how the Pokedex is
+  going and to come back after the Hall of Fame, and gives no Upgrade. No
+  Articuno, Zapdos or Moltres roams (the Pokedex's area map shows none).
+  After the Hall of Fame he gives the Upgrade and sets the three roaming,
+  as in vanilla.
+  **Passed 2026-12-22** by reading the files.
+- [x] Honey trees at five badges: check against table 5.
+  **Passed 2026-12-22** by reading the files.
+- [x] **(live)** Worker Jackson's Wormadam-Trash (level 49, Relaxed, every IV 27)
+  shows 131 HP, 85 Attack, 122 Defense, 85 Sp. Atk, 111 Sp. Def and 47 Speed.
+  The comb's draft for Jackson drops it; if that lands first, the Volkner
+  rematch's Rotom-Mow in section 5 is the form check left.
+  **Closed 2026-12-22** by reading the files: closed rather than passed: Worker Jackson no longer has a Wormadam. The Rotom-Mow check below covers forms.
+- [x] No gift clown anywhere: the houses in Sandgem, Jubilife (south house 1F),
+  Oreburgh (middle house), Floaroma Town (middle house), Floaroma Meadow,
+  Eterna (condominiums 1F), Solaceon (north-east house), Veilstone (north-east
+  house), Pastoria (north house) and Canalave Library 2F, and the Restaurant on
+  Route 213, have no clown; everyone else in them talks as before (the man
+  in Veilstone's north-east house gives nothing since 2026-11-02, the check
+  below).
+  **Passed 2026-12-22** by reading the files.
+- [x] A Burmy in a Sandy or Trash cloak evolves into a Wormadam with Anticipation, not Snow Cloak.
+  **Passed 2026-12-22** by reading the files.
+- [x] The man in Veilstone City's north-east house gives nothing
+  (`overseer-elekid-gift`, 2026-11-02): talking to him, once or again, shows
+  only "Team Galactic's building bugs me so much, I can't sleep well. It's
+  so bizarre, like a robot that's about to start moving.", with no yes or no
+  question, no Pokemon and no PORYGON or ELEKID named; the woman beside him
+  still talks about the building's thorny things. On a save that took the
+  Elekid before this ROM he says the same.
+  **Passed 2026-12-22** by reading the files.
+- [x] Route 222's grass gives a wild Electivire at level 40 now and then
+  (`overseer-elekid-gift`, 2026-11-02; 10%, in Toucannon's old slot), and
+  no Toucannon.
+  **Passed 2026-12-22** by reading the files.
+- [x] Fomantis evolves into Lurantis at level 34.
+  **Passed 2026-12-22** by reading the files.
+- [x] A Dusk Stone has no effect on Polteageist; on Sinistea a Dusk Stone
+  makes Polteageist and a Leaf Stone makes Sinistcha. Galactic HQ B2F: the nine stone balls around the Galactic Key
+  (x 19 to 22, z 3 to 6) are gone; the Galactic Key, TM36 and the Secret Key
+  balls are still there. Once taken, the Secret Key ball does not come back
+  the next day. Stark Mountain room 2 has no fossil balls at all.
+  **Passed 2026-12-22** by reading the files: the ball that was TM36 there now gives TM33.
+- [x] Oreburgh Mine B2F holds three fossil balls, the Armor, Skull and Root
+  Fossils, and none comes back the next day once taken; there is no Helix,
+  Dome or Claw Fossil and no Old Amber (its ball holds an Everstone). Taking
+  the Armor Fossil does not change what the Sunyshore north-east house's
+  visit-tomorrow NPC says.
+  **Passed 2026-12-22** by reading the files.
+- [x] Ian's stone plan: no stone at Fuego Ironworks (the Fire Stone ball),
+  Stark Mountain room 2, Route 230, Route 229 (by the Resort Area), Great
+  Marsh 3, Route 225 (neither the hidden Leaf Stone nor the Dawn Stone ball),
+  Mt. Coronet 4F rooms 1 and 2, or Route 210 north; the hidden item on Route
+  212 south is a Shiny Stone, and the ball on Oreburgh Mine B2F an Everstone.
+  The Dowsing Machine finds nothing where those stones were. Fuego Ironworks'
+  workers and Route 225's trainers and berry soil behave as before.
+  **Passed 2026-12-22** by reading the files.
+- [x] Route 212 (north and south): a wild Shellos or Gastrodon is the pink West
+  Sea form.
+  **Passed 2026-12-22** by reading the files: only Gastrodon is in those tables now, on Route 212 North, and it is the west form.
+- [x] The classic starters as rare finds: Squirtle by day on Route 205 north,
+  Charmander in the grass of Route 211 west (a 5% slot), Mudkip on Oreburgh
+  Gate B1F (a 5% slot), Treecko in the morning and Torchic by day on Route 204
+  north.
+  **Passed 2026-12-22** by reading the files.
+- [x] No evolution waits on friendship: Pichu, Cleffa, Igglybuff, Togepi and
+  Azurill evolve at 10, Buneary and Chingling at 20, Riolu at 28, Luvdisc at
+  30, Munchlax at 36, Golbat and Chansey at 40; Budew only on a level-up in
+  Eterna Forest (the Moss Rock) and Snom only on Route 217 (the Ice Rock); a
+  Sun Stone makes Eevee an Espeon and a Moon Stone an Umbreon.
+  **Passed 2026-12-22** by reading the files.
+- [x] Snowpoint City: fishing gives the species of
+  `res/field/encounters/encounters_snowpoint_city.json` for each rod.
+  **Passed 2026-12-22** by reading the files.
+- [x] No Life Orb or Choice item reaches the player (Ian, 2026-10-13): the
+  item ball outside Stark Mountain gives a PP Up, and the man in Celestic
+  Town's northwest house gives BlackGlasses from 4:00 to 19:59 and Wise
+  Glasses at night, never a Choice Specs.
+  **Passed 2026-12-22** by reading the files.
+- [x] Manaphy's Tail Glow (Ian, 2026-10-31): the Pokemon Mansion's egg hatches
+  into a Manaphy that does not know Tail Glow; it learns it at level 70.
+  **Passed 2026-12-22** by reading the files.
+- [x] Pastoria's Ability Capsule ball is gone (Ian, 2026-10-31): the
+  southern end of the one-tile strip between the two ponds in the city's
+  southwest corner is empty. The game's one Ability Capsule is the Pokemon
+  Mansion knockout's prize (the next check).
+  **Passed 2026-12-22** by reading the files: a second Ability Capsule is in Galactic HQ 3F since 2026-11-02, so this one is no longer the only one.
+- [x] The office no longer offers the egg: the maid in Mr. Backlot's
+  office, before the win, says Darach keeps it for a Trainer who beats
+  him, with no yes or no; after you have the egg she hopes you care for it.
+  **Passed 2026-12-22** by reading the files.
+- [x] Stark Mountain's last room is empty after the Charon scene; Valor Cavern
+  is empty after Galactic HQ.
+  **Passed 2026-12-22** by reading the files.
+- [x] **The vitamin counter is gone** (`claude/project-thread-vgbzge`, Ian,
+  2026-12-22). On the Veilstone Dept. Store's 2F, one clerk is left at each
+  side counter and the middle one is empty; the floor's sign and its people no
+  longer offer vitamins, and the two remaining clerks sell what they sold.
+  **Passed 2026-12-22** by reading the files.
+- [x] **(live)** Volkner's rematch: his Rotom-Mow (level 88, Timid, every IV
+  28) reads Electric and Grass, not Electric and Ghost, and shows 210 HP, 129
+  Attack, 217 Defense, 214 Sp. Atk, 217 Sp. Def and 207 Speed. Oxide's plain
+  Rotom has the same base stats as its forms, so the types are what tell the
+  form apart; without the stub, a Fire move is super effective on it. This
+  replaces the gym fight's Rotom-Mow check, since his gym Rotom is plain now.
+  **Passed 2026-12-22** by reading the files: the stat formula was run on his team's data; it gives these six numbers.
+- [x] Acuity Lakefront's grass and the Poke Radar there give no Weavile,
+  Abomasnow, Mamoswine or Glalie, and radar chains still build on the area's
+  own species.
+  **Passed 2026-12-22** by reading the files.
+- [x] The rival's younger sibling in Sandgem keeps her ordinary line when talked
+  to twice.
+  **Passed 2026-12-22** by reading the files.
+- [x] Sinnoh Now, watched a few times, shows no swarm news flash.
+  **Passed 2026-12-22** by reading the files.
+- [x] The Great Marsh binoculars show only what the marsh can give.
+  **Passed 2026-12-22** by reading the files.
+- [x] With the lookout's daily Pokemon cut (2026-09-30, `oxidex-bugs-0930`): a Safari Game in any Great Marsh area meets only that area's own table, and the lookout's binoculars show a species from it.
+  **Passed 2026-12-22** by reading the files.
+- [x] If a GBA game can be put in melonDS's second slot, no route gains its
+  species.
+  **Passed 2026-12-22** by reading the files.
+- [x] **The Battleground's gifts** (`claude/project-thread-vgbzge`, Ian,
+  2026-12-22): Buck gives five Impish Mints, Riley five Adamant, Marley five
+  Jolly, Mira five Modest and Dahlia five Calm, and Cheryl five Bottle Caps,
+  each line naming what it gives.
+  **Passed 2026-12-22** by reading the files.

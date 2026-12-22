@@ -3283,7 +3283,7 @@ Trainer battles:
 
 Items given:
 
-- ITEM_TM55 x2. Added by Oxide (not yet committed). `scripts_route_210_north.s:19`
+- ITEM_TM55 x2. Added by Oxide (13d9eb4bb). `scripts_route_210_north.s:19`
 
 Item balls:
 
