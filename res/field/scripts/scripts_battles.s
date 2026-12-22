@@ -1224,6 +1224,7 @@ Battles_TrainerRewards:
     GoToIfEq VAR_0x8004, TRAINER_PICNICKER_KARINA, Battles_TrainerReward_PicnickerKarina
     GoToIfEq VAR_0x8004, TRAINER_PICNICKER_LAUREN, Battles_TrainerReward_PicnickerLauren
     GoToIfEq VAR_0x8004, TRAINER_RANGER_DESHAWN, Battles_TrainerReward_RangerDeshawn
+    GoToIfEq VAR_0x8004, TRAINER_RICH_BOY_TREY, Battles_TrainerReward_RichBoyTrey
     GoToIfEq VAR_0x8004, TRAINER_RUIN_MANIAC_CALVIN, Battles_TrainerReward_RuinManiacCalvin
     GoToIfEq VAR_0x8004, TRAINER_SCIENTIST_SHAUN, Battles_TrainerReward_ScientistShaun
     GoToIfEq VAR_0x8004, TRAINER_SKIER_LEXIE, Battles_TrainerReward_SkierLexie
@@ -1235,7 +1236,10 @@ Battles_TrainerRewards:
     GoToIfEq VAR_0x8004, TRAINER_TUBER_HOLLY, Battles_TrainerReward_TuberHolly
     GoToIfEq VAR_0x8004, TRAINER_TUBER_MARIEL, Battles_TrainerReward_TuberMariel
     GoToIfEq VAR_0x8004, TRAINER_TUBER_TRENTON, Battles_TrainerReward_TuberTrenton
+    GoToIfEq VAR_0x8004, TRAINER_VETERAN_CLAYTON, Battles_TrainerReward_VeteranClayton
     GoToIfEq VAR_0x8004, TRAINER_WAITRESS_KATI, Battles_TrainerReward_WaitressKati
+    GoToIfEq VAR_0x8004, TRAINER_WORKER_COLIN, Battles_TrainerReward_WorkerColin
+    GoToIfEq VAR_0x8004, TRAINER_YOUNGSTER_DALLAS, Battles_TrainerReward_YoungsterDallas
     GoToIfEq VAR_0x8004, TRAINER_YOUNG_COUPLE_TY_AND_SUE, Battles_TrainerReward_YoungCoupleTyAndSue
     Return
 
@@ -1626,6 +1630,17 @@ Battles_TrainerReward_RangerDeshawn:
     CloseMessage
     Return
 
+@ TRAINER_RICH_BOY_TREY: ITEM_FLAME_ORB x1, under FLAG_UNUSED_0x03D2
+Battles_TrainerReward_RichBoyTrey:
+    GoToIfSet FLAG_UNUSED_0x03D2, Battles_TrainerRewardsDone
+    SetVar VAR_0x8004, ITEM_FLAME_ORB
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
+    Common_GiveItemQuantity
+    SetFlag FLAG_UNUSED_0x03D2
+    CloseMessage
+    Return
+
 @ TRAINER_RUIN_MANIAC_CALVIN: ITEM_TM22 x1, under FLAG_UNUSED_0x02CD
 Battles_TrainerReward_RuinManiacCalvin:
     GoToIfSet FLAG_UNUSED_0x02CD, Battles_TrainerRewardsDone
@@ -1747,6 +1762,17 @@ Battles_TrainerReward_TuberTrenton:
     CloseMessage
     Return
 
+@ TRAINER_VETERAN_CLAYTON: ITEM_TOXIC_ORB x1, under FLAG_UNUSED_0x03D3
+Battles_TrainerReward_VeteranClayton:
+    GoToIfSet FLAG_UNUSED_0x03D3, Battles_TrainerRewardsDone
+    SetVar VAR_0x8004, ITEM_TOXIC_ORB
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
+    Common_GiveItemQuantity
+    SetFlag FLAG_UNUSED_0x03D3
+    CloseMessage
+    Return
+
 @ TRAINER_WAITRESS_KATI: ITEM_PUNCHING_GLOVE x1, under FLAG_UNUSED_0x02D8
 Battles_TrainerReward_WaitressKati:
     GoToIfSet FLAG_UNUSED_0x02D8, Battles_TrainerRewardsDone
@@ -1755,6 +1781,28 @@ Battles_TrainerReward_WaitressKati:
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
     Common_GiveItemQuantity
     SetFlag FLAG_UNUSED_0x02D8
+    CloseMessage
+    Return
+
+@ TRAINER_WORKER_COLIN: ITEM_FOCUS_BAND x1, under FLAG_UNUSED_0x03D0
+Battles_TrainerReward_WorkerColin:
+    GoToIfSet FLAG_UNUSED_0x03D0, Battles_TrainerRewardsDone
+    SetVar VAR_0x8004, ITEM_FOCUS_BAND
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
+    Common_GiveItemQuantity
+    SetFlag FLAG_UNUSED_0x03D0
+    CloseMessage
+    Return
+
+@ TRAINER_YOUNGSTER_DALLAS: ITEM_BRIGHTPOWDER x1, under FLAG_UNUSED_0x03D1
+Battles_TrainerReward_YoungsterDallas:
+    GoToIfSet FLAG_UNUSED_0x03D1, Battles_TrainerRewardsDone
+    SetVar VAR_0x8004, ITEM_BRIGHTPOWDER
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
+    Common_GiveItemQuantity
+    SetFlag FLAG_UNUSED_0x03D1
     CloseMessage
     Return
 

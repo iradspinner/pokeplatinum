@@ -5,7 +5,7 @@ the placement tool applies the approved table in step 10.
 
 ## Summary
 
-**Outcome.** The TM list Ian approved on 2026-10-06 has 100 TMs: 66 of vanilla's 92 kept, the six HMs less Cut and Rock Smash as single-use TMs, and 28 new moves, their numbers fixed. 43 are strong (one copy), 46 utility (two copies) and 11 weak (one copy, each the reward for one optional trainer). This version carries Ian's answers of the same day: his four timing notes; an even spread across the splits by their length (62 TMs by the end of Byron's split, where the first draft had 73); and the Department Store's and the Game Corner's 28 TMs sold once each, unlocked by badge count in order of usefulness. Every TM and each of element 7's 24 held items has exactly one place, every vanilla TM ball, gift and shop TM is repointed, and the 46 reward trainers (one flag each, however many items they give) and 1 new ball take 47 of the 85 spare flags. The table's own check passes.
+**Outcome.** The TM list Ian approved on 2026-10-06 has 100 TMs: 66 of vanilla's 92 kept, the six HMs less Cut and Rock Smash as single-use TMs, and 28 new moves, their numbers fixed. 43 are strong (one copy), 46 utility (two copies) and 11 weak (one copy, each the reward for one optional trainer). This version carries Ian's answers of the same day: his four timing notes; an even spread across the splits by their length (62 TMs by the end of Byron's split, where the first draft had 73); and the Department Store's and the Game Corner's 28 TMs sold once each, unlocked by badge count in order of usefulness. Every TM and each of element 7's 24 held items has exactly one place, every vanilla TM ball, gift and shop TM is repointed, and the 50 reward trainers (one flag each, however many items they give) and 1 new ball take 51 of the 85 spare flags. The table's own check passes.
 
 **What can still move.** The move-rework cloud job changes the numbers of Hyper Beam, Giga Impact and the multi-hit moves, so their tiers, and with them their copies and places, are read on today's data. The numbers and moves stay as they are.
 
@@ -444,6 +444,8 @@ Each is optional (the census reads it as avoidable or off the story path) and gi
 
 | Reward | Split | Trainer | Map | Reading |
 |---|---|---|---|---|
+| Focus Band | Roark | Worker Colin | Oreburgh Mine B2F | 2.3 |
+| Brightpowder | Roark | Youngster Dallas | Route 203 | 2.3 |
 | Absorb Bulb | Gardenia | Bug Catcher Phillip | Eterna Forest | 2.3 |
 | Eviolite | Gardenia | Bug Catcher Donald | Eterna Forest | 2.3 |
 | Cell Battery | Gardenia | Bird Keeper Alexandra | Route 211 West | 2.3 |
@@ -468,7 +470,9 @@ Each is optional (the census reads it as avoidable or off the story path) and gi
 | Ring Target | Candice | Ace Trainer Blake | Route 216 | 2.4 |
 | Ability Shield | Candice | Skier Lexie | Route 217 | 2.4 |
 | Ability Patch | Galactic | Ace Trainer Jose | Route 228 | the game's one Ability Patch, a second reward from a six-Pokemon optional fight (Ian, 2026-10-13: in the Battle Zone) |
+| Flame Orb | Volkner | Rich Boy Trey | Route 222 | held item, for his Luxray's line, which has Guts (Ian, 2026-12-22: late game) |
 | Pixie Plate | Volkner | Beauty Nicola | Route 222 | 2.3 |
+| Toxic Orb | Barry | Veteran Clayton | Victory Road 2F | held item, for his Lickilicky's line, which has Poison Heal (Ian, 2026-12-22: late game) |
 | TM88 Pluck | Gardenia | Fisherman Zachary | Route 205 North | 2.3 |
 | TM57 Charge Beam | Gardenia | Picnicker Karina | Route 205 South | 2.3 |
 | TM62 Silver Wind | Gardenia | Camper Zackary | Route 205 South | 2.3 |

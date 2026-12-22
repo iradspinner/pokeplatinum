@@ -89,6 +89,10 @@
                 "MOVE_AURA_SPHERE"
             ],
             [
+                41,
+                "MOVE_UPPER_HAND"
+            ],
+            [
                 43,
                 "MOVE_JUMP_KICK"
             ],

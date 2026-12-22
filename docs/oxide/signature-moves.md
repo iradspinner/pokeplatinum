@@ -1,6 +1,6 @@
 # Signature moves
 
-This answers Ian's request of 2026-10-20 on `unused-moves.md`: "lets do the moves pass for the last 3 categories in the list. Not every move needs to be necessarily placed, but we should at least see if they have a fitting home that improves a moveset or makes teambuilding more fun." It covers that page's last three picks (the signature moves that would suit obtainable lines, the trainer palette, the legendary signatures) and the other signature moves in its table of moves the engine runs as written. It was read from origin/oxide at 3ebc6bd576. Ian answered its first two questions the same day, and what he approved landed at 47d90c688: Stone Axe on Kleavor, learned on evolving; Lumina Crash on Slowbro and Slowking at 40; Baneful Bunker on Mareanie's egg list; and a fix to Judgment with the Pixie Plate. Shell Trap on Turtonator waits for in-game check 82 on `overseer-shell-trap-hold`.
+This answers Ian's request of 2026-10-20 on `unused-moves.md`: "lets do the moves pass for the last 3 categories in the list. Not every move needs to be necessarily placed, but we should at least see if they have a fitting home that improves a moveset or makes teambuilding more fun." It covers that page's last three picks (the signature moves that would suit obtainable lines, the trainer palette, the legendary signatures) and the other signature moves in its table of moves the engine runs as written. It was read from origin/oxide at 3ebc6bd576. Ian answered its first two questions the same day, and what he approved landed at 47d90c688: Stone Axe on Kleavor, learned on evolving; Lumina Crash on Slowbro and Slowking at 40; Baneful Bunker on Mareanie's egg list; and a fix to Judgment with the Pixie Plate. Shell Trap on Turtonator waited for in-game check 82 and followed on 2026-12-22.
 
 ## Summary
 
@@ -30,7 +30,7 @@ This answers Ian's request of 2026-10-20 on `unused-moves.md`: "lets do the move
 
 **What Ian decides.**
 1. Answered (Ian, 2026-10-20): Lumina Crash goes to Slowbro and Slowking at 40, not to Glimmora.
-2. Answered (Ian, 2026-10-20): Shell Trap on Turtonator waits for in-game check 82, on its own branch, as Upper Hand and Burning Jealousy wait for 81 and 83.
+2. Answered (Ian, 2026-10-20): Shell Trap on Turtonator waited for in-game check 82, as Upper Hand and Burning Jealousy did for 81 and 83. All three passed in the self-playing kit and were applied on 2026-12-22.
 3. Answered (Ian, 2026-10-21): the player homes go in as proposed, with four changes. Aqua Step goes to Golduck at 47. Torch Song does not go to Ninetales, a line too usable for it: it suits a slow Pokemon, or one of middling Sp. Atk, that would struggle to sweep with it. Ian picked its home from three candidates the same day ("Late game magcargo sounds good"): Magcargo at 63, kept late because Shell Smash (48) and Torch Song together are a sweep. Esper Wing goes to both Cresselia and Xatu, tentatively. Bitter Malice comes later than 46 on Spiritomb. The moves left without a home stay without one, the Pikachu moves among them.
 4. Answered (Ian, 2026-10-21): the five egg lists go in as proposed.
 5. Answered (Ian, 2026-10-21): the legendary returns go in as proposed. The late-boss carriers wait until those teams' compositions are settled (the tracker's Scheduled list): they gave Ian ideas, but the teams are not locked in.
@@ -76,7 +76,7 @@ The readings now run every move on this page as the engine does (checked on 2026
 
 The late bosses' table at the end keeps its Simulator column as it was on 2026-10-20, since Ian holds that table until those teams are settled.
 
-Shell Trap has worked in the engine since 2026-10-07, and the readings run it, but in-game check 82 is still open, and `learncheck.UNCHECKED` still lists it, so learncheck's check 16 would report the Turtonator entry as "not run as designed" (it fails no test). Ian held the entry for the check (2026-10-20); it waits on `overseer-shell-trap-hold`, in the tracker's Scheduled list.
+Shell Trap has worked in the engine since 2026-10-07, and the readings run it. Ian held Turtonator's entry for in-game check 82 (2026-10-20); the self-playing kit passed it on 2026-12-22, and Turtonator learns it at 40.
 
 ## The signature moves with homes
 

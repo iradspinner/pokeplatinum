@@ -810,6 +810,10 @@ REHOMED = {
 # levels (Byron's split's climb, 2026-10-31, docs/oxide/archive/splits/byron-split.md).
 RESPLIT = {"ITEM_EJECT_BUTTON": "Byron", "ITEM_RED_CARD": "Byron"}
 
+# Gifts whose giver now stands on another map: {reward: (split, map)}. TM55's
+# is Route 210 North's Black Belt, the one the player can reach (2026-12-22).
+REGIVEN = {"ITEM_TM55": ("Byron", "MAP_HEADER_ROUTE_210_NORTH")}
+
 # Items the table never held, placed where Ian chose (2026-10-13). They
 # were placed while the 46 spare flags of the day were all taken, so each
 # reuses a flag: a ball that held something else, or a trainer that already
@@ -835,6 +839,23 @@ ADDED = [
         "the game's second Ability Capsule, a new ball in 3F west's locked room, past both of 3F "
         "west's optional grunts and the Galactic Key's door, under FLAG_UNUSED_0x03CD (Ian, "
         "2026-11-02; docs/oxide/hq-split.md)"),
+    # The held items that lost their last source when the Battle Frontier went
+    # out of scope (Ian, 2026-12-22). The luck items come early, while players
+    # have little better to hold; the Quick Claw stays the gift in Jubilife's
+    # condominiums. Focus Sash is left out of the game on purpose.
+    Row("ITEM_BRIGHTPOWDER", "1", "trainer", "Roark", "MAP_HEADER_ROUTE_203", "", "",
+        "TRAINER_YOUNGSTER_DALLAS", "", "held item, a luck item early in the game (Ian, 2026-12-22); reading 2.3"),
+    Row("ITEM_FOCUS_BAND", "1", "trainer", "Roark", "MAP_HEADER_OREBURGH_MINE_B2F", "", "",
+        "TRAINER_WORKER_COLIN", "", "held item, a luck item early in the game (Ian, 2026-12-22); reading 2.3"),
+    # The orbs come in the late game: Ian found Maylene's split too early. Not
+    # from a gym trainer, since beating the leader marks the gym's trainers
+    # beaten, and talking to one then would give the reward without the fight.
+    Row("ITEM_FLAME_ORB", "1", "trainer", "Volkner", "MAP_HEADER_ROUTE_222", "", "",
+        "TRAINER_RICH_BOY_TREY", "", "held item, for his Luxray's line, which has Guts "
+        "(Ian, 2026-12-22: late game)"),
+    Row("ITEM_TOXIC_ORB", "1", "trainer", "Barry", "MAP_HEADER_VICTORY_ROAD_2F", "", "",
+        "TRAINER_VETERAN_CLAYTON", "", "held item, for his Lickilicky's line, which has Poison Heal "
+        "(Ian, 2026-12-22: late game)"),
 ]
 
 
@@ -868,6 +889,9 @@ def frozen_rows():
     for it, split in RESPLIT.items():
         old = next(r for r in rows if r.reward == it and r.kind == "trainer")
         rows[rows.index(old)] = old._replace(split=split)
+    for it, (split, map_) in REGIVEN.items():
+        old = next(r for r in rows if r.reward == it and r.kind == "gift")
+        rows[rows.index(old)] = old._replace(split=split, map=map_)
     rows += ADDED
     rows.sort(key=lambda r: (si(r.split), r.kind, r.map, r.reward))
     return rows

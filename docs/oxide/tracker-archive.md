@@ -6,6 +6,8 @@ A block that mixed finished and open items is kept whole, so each finished item 
 
 ## From the top of the tracker
 
+- **Once in-game checks 81 to 83 pass** (they did, in the self-playing kit on 2026-12-22, so this is due; test-kit sets 81 to 83: Upper Hand, Shell Trap and Burning Jealousy; `ingame-checklist.md`): for each move whose check passes, take it out of `learncheck.UNCHECKED` and give it its home, Shell Trap by landing `overseer-shell-trap-hold` (efb14c21a, Turtonator at 40) and Upper Hand and Burning Jealousy as `stranded-moves.md` places them. Why: Ian held each home until the move is seen working in the game (2026-10-14 for the stranded homes, 2026-10-20 for Shell Trap, `signature-moves.md` answer 2); the engine has run all three only since the move reworks of 2026-10-07. Unneeded if: Ian drops a home, or rules a check unnecessary. Done on 2026-12-22 on the self-playing kit's word: Mienfoo 41, Mienshao 42, Hawlucha 30, Mismagius 50, Turtonator 40.
+
 - [x] Fixed on `overseer-items` (Ian, 2026-10-13), waiting on its in-game check (`ingame-checklist.md`, section 4): the Life Orb ball outside Stark Mountain gives a PP Up, and the Celestic Town northwest house's morning Choice Specs is gone (BlackGlasses from 4 to 20). Passed on 2026-12-22 by reading the files.
 
 - [x] **The Tables tab's items** (Ian, 2026-12-22) are built on `claude/project-thread-l7vijk`: what each area holds, with ticks that follow his save and the field moves each item needs (`encounter-tool-visual-design.md`, section 6). The rest of the right column and the header's metrics came out the same day at his word. Landed on 2026-12-22 by his word.
