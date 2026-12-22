@@ -5290,6 +5290,12 @@
     .short \destVar
     .endm
 
+    /* Platinum Oxide: heals the party as HealParty does, but leaves fainted
+       Pokemon fainted, for two boss fights in a row. */
+    .macro HealLivingParty
+    .short SCRCMD_HEALLIVINGPARTY
+    .endm
+
 #ifdef OXIDE_TESTKIT
     /* Platinum Oxide test kit only (make testkit): puts the Pokemon in
        \partySlot into \form. Rotom takes the game's own form change, which
