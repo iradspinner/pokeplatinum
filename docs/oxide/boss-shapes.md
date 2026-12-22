@@ -74,6 +74,19 @@ A shape is written when a boss's redesign passes its evidence and diagnosis stag
 - Gastrodon's and Florges's availability, typing and moves.
 - The moves, abilities, items or speed of Deoxys, Xurkitree and Weavile.
 
+## Saturn 2 (Galactic HQ, his ace at 60)
+
+**Status:** the hard build of 2026-12-22 ([saturn2-build.md](saturn2-build.md)), not landed. Ian beat it blind on box 2 the same day, on turn 39 with one faint (Tropius).
+
+**What was hard to plan around, in Ian's words** (2026-12-22): "the stakataka and wailord were incredibly hard to plan against, this fight felt more difficult (but more cheese-able) than Cyrus."
+
+**The boss's core**, from those words: Stakataka and Wailord. Toxicroak, the ace, fell to one Extrasensory from Bronzong.
+
+**The player's core counterpieces** (from Ian's six: Gothitelle, Glimmora, Bronzong, Gastrodon, Tropius, Togekiss):
+- **Gastrodon with the Macho Brace**, which moved before Rhyperior and Stakataka and knocked out both with Muddy Water.
+- **Gastrodon and Bronzong together** against Wailord: one is immune to its Water moves, the other to its Earthquake, so they took turns coming in.
+- **Glimmora**, whose Toxic Debris laid Toxic Spikes when Uxie's U-turn hit it on turn 1. The poison beat Wailord in 16 turns without one attack.
+
 ## The named Galactic fights: Ian's themes (2026-10-13)
 
 The balance pass of step 12 erased most of these themes, and Ian restated them on 2026-10-13. The named Galactic fights are mostly anything goes, so long as each is fun, interesting and thematic: their designs may break the trainer-design limits on purpose. Each keeps its theme across its fights, rising in power. Each team is a full redesign, worked in play order (Ian, 2026-10-13), and no comb landing overwrites one (the tracker's comb entry lists the files).

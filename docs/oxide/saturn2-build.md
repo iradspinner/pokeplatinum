@@ -1,6 +1,6 @@
 # Saturn 2's build: the bottom of the ladder
 
-Saturn 2 closes the Galactic HQ at the cap of 60, right after Cyrus 2, in a Trick Room that never ends. Ian picked the direction on 2026-12-22 (Wailord, Stakataka and Rhyperior, all moving before nearly everything the player owns). It is built hard on purpose, to be softened after the playtest. The checks put it level with Cyrus 2. It is saved on its thread's branch, not landed: Ian fights it in the OxiDex first (his choice, 2026-12-22).
+Saturn 2 closes the Galactic HQ at the cap of 60, right after Cyrus 2, in a Trick Room that never ends. Ian picked the direction on 2026-12-22 (Wailord, Stakataka and Rhyperior, all moving before nearly everything the player owns). It is built hard on purpose, to be softened after the playtest. The checks put it level with Cyrus 2. It is saved on its thread's branch, not landed. Ian beat it blind in the OxiDex on 2026-12-22 (below).
 
 ## Summary
 
@@ -50,6 +50,23 @@ The full planner, which plays the scorer's way, took the screen's best six into 
 |---|---|---:|---:|---:|
 | Cyrus 2, as landed | 7, 5, 7 of 7 | 19 of 21 | 2.86 | 16 |
 | This build | 5, 6, 6 of 7 | 17 of 21 | 2.90 | 22 |
+
+## Ian's blind trial (2026-12-22)
+
+Ian won on box 2, on turn 39, with one faint. He found it harder than Cyrus 2 but easier to cheese; his words and his six are in [boss-shapes.md](boss-shapes.md). With those six, a player who only looks one turn ahead won 2 of 200 fights, so the win came from his play.
+
+The cheese, on turns 17 to 32: Glimmora's Toxic Spikes had poisoned Wailord on entry. The AI always aims at the Pokemon in front of it, so Gastrodon (immune to Water) and Bronzong (immune to Ground) switched in for each other while the poison ran. Replayed 100 times from that turn with the same trick, Wailord went down every time, in 16 turns, with no faint.
+
+Three changes tried, on boxes 1 to 3:
+
+| Change | Quick player won | The same trick against Wailord |
+|---|---:|---|
+| None | 32% | 16 turns, no faint |
+| A Lum Berry for Wailord's Leftovers | 33% | 45 turns, until its moves run out |
+| The Lum Berry, and Zen Headbutt for Earthquake | 33% | 50 turns, about one faint |
+| The Lum Berry, and Dhelmise's Power Belt for a Miracle Seed | 44% | as with the Lum Berry alone |
+
+On the same scale Cyrus 2 stood at 38 percent. The full planner has not played these changes.
 
 ## The softening dials
 
