@@ -67,6 +67,10 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
   Detail goes below or in a reference doc, which he does not read in full.
 - **A doc Ian is pointed at gets a clickable link** that opens it rendered,
   never a bare path (`doc-links`).
+- **A question carries its own context**: the work it comes from, the numbers,
+  and what each answer causes, with no shorthand. Offer two to four options,
+  the recommended one first. Link the thing itself whenever Ian is to look at
+  something, and give a new ROM its own short message.
 - **Judge each case; make no hard rules.** Each Pokemon, team and fight is
   judged on its own, because fixed rules flatten the differences between them.
   A question to Ian never offers a count or a cap as an option, and a problem

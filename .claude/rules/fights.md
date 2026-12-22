@@ -72,6 +72,14 @@ running or changing the scorer.
 - A team's mix of types and covers is judged member by member, with no hard
   rules unless Ian asks for one.
 
+- A boss is redesigned in stages, each shown to Ian before the next: the
+  evidence, the diagnosis, candidates from the whole Pokedex, the sets, the
+  checks. From Candice on, build it too hard and soften it after the playtest.
+- A team Ian designed or has seen changes only through a question to him.
+- A team report shows every Pokemon's level, item, ability, nature and four
+  moves. A check page lists each box's catches and the six that played.
+- The restaurant's 18 trainers fight as nine doubles.
+
 ## Counting and placing fights
 
 - A split carries 10 to 15 mandatory fights that are not bosses, mini-bosses
@@ -81,6 +89,8 @@ running or changing the scorer.
   turns, spins or walks counts as optional and may be harder than normal. Lake
   Verity's grunts 3 and 4 count as mandatory by Ian's honour rule, though Surf
   can pass them.
+- An optional trainer who holds a reward is never made mandatory. After moving
+  a trainer, check that no new pair has formed.
 - Two trainers the player fights alone together field six Pokemon between them
   at most, barring Ian's explicit permission.
 - **Attrition lives in gauntlets.** The Pocket PC heals and works everywhere
@@ -136,6 +146,14 @@ running or changing the scorer.
   longer gate a fight: the scorer knows the AI exactly and plays the best six,
   so it is a ceiling. A boss need only be clearly harder than before, and the
   playtest decides.
+- Rank fights by the average over all three boxes, never by one box. Never call
+  a member the weakest by its knockouts alone: laying hazards, trading itself
+  and making the player miss are jobs too.
+- A gauntlet section is read with one six. HP and status are restored between
+  its fights and PP is not, a fainted member stays out, and a faint weighs
+  double.
+- When Ian corrects a fact a tool gets wrong, fix the tool, with a test that
+  fails first, and log it in the findings log.
 - The scorer's good play must arise from search over the real simulator, never
   from named rules.
 

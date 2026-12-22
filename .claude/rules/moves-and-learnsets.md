@@ -70,3 +70,13 @@ hidden slot, so trainers keep their weather teams.
 - Every Pokemon should have an important niche when the player has it. Garchomp
   outvalues Furret, but only one of them can carry Gardenia's split; Mamoswine
   outvalues Aggron late, yet Aggron is one of the best physical walls.
+- No Dragon Rage on Charmander in Roark's split. Koffing and Ponyta branch by
+  Moon Stone, and each Galarian form learns a Fairy move on evolving.
+
+## Changing a species
+
+Avoid power creep: keep a species' real weaknesses, and move its points around
+before adding any. Ian leaves Ditto, Unown and Smeargle alone because he
+dislikes them, and Gyarados, Snorlax, Dragonite, Ampharos, Blaziken and
+Typhlosion because he is lukewarm on them. He would like the split between
+Plusle and Minun extended to other twins.
