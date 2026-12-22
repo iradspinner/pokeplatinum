@@ -1,34 +1,72 @@
 {
-    "name": "Mickey",
+    "name": "Basil",
     "class": "TRAINER_CLASS_WAITER",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_TAG_STRATEGY",
+        "AI_FLAG_PRIORITIZE_EXTREMES"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_RATTATA",
+            "species": "SPECIES_SLOWKING",
             "form": 0,
-            "level": 5,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 66,
+            "item": "ITEM_MACHO_BRACE",
+            "moves": [
+                "MOVE_TRICK_ROOM",
+                "MOVE_PSYCHIC",
+                "MOVE_SCALD",
+                "MOVE_FIRE_BLAST"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_QUIET",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_DHELMISE",
+            "form": 0,
+            "level": 66,
+            "item": "ITEM_MIRACLE_SEED",
+            "moves": [
+                "MOVE_POWER_WHIP",
+                "MOVE_POLTERGEIST",
+                "MOVE_HEAVY_SLAM",
+                "MOVE_SHADOW_SNEAK"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_RELAXED",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_SNORLAX",
+            "form": 0,
+            "level": 67,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_BELLY_DRUM",
+                "MOVE_DOUBLE_EDGE",
+                "MOVE_HIGH_HORSEPOWER",
+                "MOVE_CRUNCH"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_BRAVE",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
         }
     ],
     "messages": [
         {
-            "type": "TRMSG_PRE_BATTLE",
-            "garbage": 67
-        },
-        {
             "type": "TRMSG_DEFEAT",
-            "garbage": 19
-        },
-        {
-            "type": "TRMSG_POST_BATTLE",
-            "garbage": 30
+            "en_US": "My compliments to the Trainer!\n"
         }
     ]
 }
