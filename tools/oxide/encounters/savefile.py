@@ -379,6 +379,28 @@ def flag(data, name):
     return bool(data[at] >> (i % 8) & 1)
 
 
+def marker_in(data, n0, lay, marker):
+    """Whether a normal block shows a win marker of run-order.json: a badge,
+    a flag, a variable at or above a value, or all of several."""
+    if "all" in marker:
+        return all(marker_in(data, n0, lay, m) for m in marker["all"])
+    if "badge" in marker:
+        return bool(data[n0 + 0x82] >> marker["badge"] & 1)
+    return _marker_set(data, n0, lay, marker)
+
+
+def markers_set(data, markers):
+    """The keys of {key: win marker} whose marker a save shows, refusing a
+    save on an older layout as flags_set does."""
+    found = blocks(data)
+    if BLOCK_NORMAL not in found:
+        raise SaveError("no valid copy of the normal block")
+    if found[BLOCK_NORMAL]["size"] != CURRENT_LAYOUT[0]:
+        raise SaveError("this save was " + OLDER_LAYOUT)
+    n0, lay = found[BLOCK_NORMAL]["start"], _vars_layout()
+    return {k for k, m in markers.items() if marker_in(data, n0, lay, m)}
+
+
 def flags_set(data, numbers):
     """The flags among `numbers` (flag ids, as vars_flags.txt numbers them)
     that a save has set, from its newest normal block: one read for the alpha
