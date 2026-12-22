@@ -82,7 +82,7 @@ PYTHONPATH=. python3 -m tools.oxide.encounters.test_savewatch  # expect 8/8
 PYTHONPATH=. python3 -m tools.oxide.encounters.test_battlelog  # expect 26/26
 PYTHONPATH=. python3 -m tools.oxide.encounters.test_docview    # expect 16/16
 PYTHONPATH=. python3 -m tools.oxide.encounters.test_alpha      # expect 27/27, the Alpha tab
-PYTHONPATH=. python3 -m tools.oxide.encounters.test_linetester # expect 19/19, the Battle tab's line tester
+PYTHONPATH=. python3 -m tools.oxide.encounters.test_linetester # expect 20/20, the Battle tab's line tester
 PYTHONPATH=. python3 -m tools.oxide.encounters.calc_export # what the calculator cannot model
 PYTHONPATH=. python3 -m tools.oxide.encounters.cli generate --band early --dry-run
 python3 tools/oxide/verify_narcs.py --built build/pokeplatinum.us.nds --encounters --source   # M7, after make rom
