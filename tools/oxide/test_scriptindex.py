@@ -15,8 +15,8 @@ broken somewhere:
   number in eight towns, the League and the Day Care;
 - the Root, Armor and Skull Fossil balls in Oreburgh Mine B2F, one-time finds
   that Oxide added;
-- the base ROM's Black Belt on Route 210 South, whose event runs script 13 of
-  a script file that has 8 (checked by hand, 2026-09-27);
+- the Black Belt on Route 210 South, whose event ran script 13 of a script
+  file that has 8 in the base ROM and now runs 8, his TM55 (2026-12-22);
 
 and a few checks of the reading itself: the constant lists, the macro
 expansion that makes a hand-written and a generated script look alike, a
@@ -177,10 +177,10 @@ Test_Done:
           acuity and "set elsewhere" in acuity[0]["species"][0]["name"]
           and "scripts_init_new_game" in acuity[0]["species"][0]["name"], acuity)
 
-    black_belt = [x for x in maps["MAP_HEADER_ROUTE_210_SOUTH"].get("missing", []) if x.get("id") == "LOCALID_BLACK_BELT"]
-    check("Route 210 South's Black Belt, from the base ROM, runs script 13 of a file with 8, and is flagged",
-          black_belt and black_belt[0]["script"] == 13 and black_belt[0]["has"] == 8
-          and black_belt[0]["origin"] == "added", black_belt)
+    route = maps["MAP_HEADER_ROUTE_210_SOUTH"]
+    tm55 = [e for e in route["entries"].get("items", []) if e["item"][0]["name"] == "ITEM_TM55"]
+    check("Route 210 South's Black Belt runs a script the file has, and TM55 is reached",
+          not route.get("missing") and len(tm55) == 1 and tm55[0]["reached"], (route.get("missing"), tm55))
 
     import style_check
     check("the rendered Markdown passes Ian's writing rules", not style_check.findings(md),

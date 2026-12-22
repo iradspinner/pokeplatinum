@@ -960,10 +960,10 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   own rules (healing mid-challenge, losing Safari Balls).
 - [ ] Iron Island: Riley's egg hatches as a random species, one of eight lines.
 - [ ] Snowpoint City: Mindy takes a Snover and gives a Suicune, which is shiny.
-- [ ] Route 210 South: talk to the Black Belt the base ROM placed at x 570,
-  z 535. His event runs script 13 and the map's script file has 8 (the script
-  index, 2026-09-27), so he may hang or crash the game; if he does, he becomes
-  an open bug. Save first.
+- [ ] Route 210 South: the Black Belt at x 570, z 535 gives two TM55 (Brine)
+  once, then only talks about the move (2026-12-22; his event used to run a
+  script the file does not have). The Survival Area's south house still gives
+  its TM25 afterwards.
 - [ ] The colour variation in eggs and trades: Riley's egg (or any Day Care egg) is
   tinted like the Pokemon inside it while it hatches, and the hatched Pokemon
   shows the same colours on its summary. In Mindy's trade the Snover and the
