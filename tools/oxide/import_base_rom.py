@@ -1458,6 +1458,18 @@ TEXT_BANKS_SKIPPED = {
          "(2026-09-27), and two of his lines name it",
     370: "the trade nicknames: the Meister's Meloetta is MELOETTA, not the Magikarp's "
          "Foppa (2026-09-27)",
+    # Stark Mountain comes before the Mt. Coronet climb (Ian, 2026-12-22);
+    # Cynthia's new lines in Snowpoint fall under bank 176 above.
+    288: "Saturn says the second Red Chain is being forged at Stark Mountain "
+         "(Ian, 2026-12-22)",
+    231: "the cave painting's wall is said to seal the way to the summit "
+         "(Ian, 2026-12-22)",
+    261: "the grunts, Looker and Buck speak of the second Red Chain "
+         "(Ian, 2026-12-22)",
+    262: "Mars, Jupiter and Charon speak of the second Red Chain "
+         "(Ian, 2026-12-22)",
+    264: "Charon and Looker speak of the second Red Chain "
+         "(Ian, 2026-12-22)",
 }
 # The gift clowns are gone (Ian, 2026-09-27; the encounter track's
 # clown-replacements.md): each house's bank loses the giver's lines and the
