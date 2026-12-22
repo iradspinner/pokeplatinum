@@ -243,10 +243,16 @@ function fightPart(v) {
       `<span class="pill">${esc(x.label)} <span class="num dim">${x.ace}</span></span>`).join("")}` : ""}</div>`);
 }
 
-// A species that is always female has no male sheet.
+// A species that is always female has no male sheet. Any other picture that
+// fails was dropped by a busy server, so it is asked for again, twice at most:
+// the page stays open all run and would otherwise keep the gap.
 document.addEventListener("error", e => {
-  const src = e.target.src || "";
-  if (src.includes("/male_front")) e.target.src = src.replace("/male_front", "/female_front");
+  const img = e.target, src = img.src || "", tries = Number(img.dataset.tries || 0);
+  if (src.includes("/male_front")) img.src = src.replace("/male_front", "/female_front");
+  else if (src && tries < 2) {
+    img.dataset.tries = tries + 1;
+    setTimeout(() => { img.src = src; }, 1000 * (tries + 1));
+  }
 }, true);
 
 const listed = (xs, word) => xs.map(x => `<b>${esc(x)}</b>`).join(` ${word} `);
