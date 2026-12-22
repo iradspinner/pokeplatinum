@@ -70,6 +70,11 @@ MAP_SPLITS = {
     # map opens with the library scene after Byron's badge, so it keeps the
     # split it had.
     "LAKE_VALOR_DRAINED": "Byron",
+    # The Seven Stars Restaurant, off Valor Lakefront, turns the player out
+    # until Rowan hears the report after the Distortion World (Ian,
+    # 2026-12-22; docs/oxide/restaurant.md), so its fights and the chef's
+    # Leftovers come with Volkner's split, though the door is Wake's.
+    "RESTAURANT": "Volkner",
 }
 
 # Where the player first arrives, for location names with no wild table of
