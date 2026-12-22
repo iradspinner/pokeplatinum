@@ -47,6 +47,9 @@
   "ace_trainer_garrett": {
     "party": "edited in the OxiDex team builder, 2026-11-01"
   },
+  "ace_trainer_graham": {
+    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+  },
   "ace_trainer_isaiah": {
     "party": "edited in the OxiDex team builder, 2026-11-01"
   },
@@ -68,6 +71,9 @@
   },
   "ace_trainer_olivia": {
     "party": "edited in the OxiDex team builder, 2026-11-01"
+  },
+  "ace_trainer_rodolfo": {
+    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
   },
   "ace_trainer_savannah": {
     "ai_flags": "edited in the OxiDex team builder, 2026-11-01",
@@ -153,6 +159,10 @@
   "black_belt_gregory": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
+  "black_belt_griffin": {
+    "ai_flags": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22",
+    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+  },
   "black_belt_jeffery": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
@@ -195,6 +205,9 @@
   },
   "breeder_kahlil": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
+  },
+  "buck_stark_mountain": {
+    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
   },
   "bug_catcher_brandon": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
@@ -248,12 +261,28 @@
   "collector_terry": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
+  "commander_jupiter_spear_pillar": {
+    "ai_flags": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22",
+    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+  },
+  "commander_jupiter_stark_mountain": {
+    "ai_flags": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22",
+    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+  },
   "commander_jupiter_team_galactic_eterna_building": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
   },
   "commander_mars_lake_verity": {
     "ai_flags": "edited in the OxiDex team builder, 2026-11-01",
     "party": "edited in the OxiDex team builder, 2026-11-01"
+  },
+  "commander_mars_spear_pillar": {
+    "ai_flags": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22",
+    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+  },
+  "commander_mars_stark_mountain": {
+    "ai_flags": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22",
+    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
   },
   "commander_mars_valley_windworks": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
@@ -528,6 +557,9 @@
   "dummy_802": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
   },
+  "dummy_834": {
+    "party": "the climb's lower levels, on Ian's answer (docs/oxide/galactic-split-plan.md), 2026-12-22"
+  },
   "fisherman_andrew": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
   },
@@ -668,15 +700,48 @@
   "galactic_grunt_lake_verity_4": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
+  "galactic_grunt_mt_coronet_3f_1": {
+    "ai_flags": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22",
+    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+  },
+  "galactic_grunt_mt_coronet_3f_2": {
+    "ai_flags": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22",
+    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+  },
+  "galactic_grunt_mt_coronet_4f_1": {
+    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+  },
+  "galactic_grunt_mt_coronet_4f_2": {
+    "ai_flags": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22",
+    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+  },
+  "galactic_grunt_mt_coronet_5f_1": {
+    "party": "the climb's lower levels, on Ian's answer (docs/oxide/galactic-split-plan.md), 2026-12-22"
+  },
+  "galactic_grunt_mt_coronet_5f_2": {
+    "party": "the climb's lower levels, on Ian's answer (docs/oxide/galactic-split-plan.md), 2026-12-22"
+  },
   "galactic_grunt_mt_coronet_6f": {
-    "class": "Officer Hesperid is a male grunt, as at Lake Valor and in the Galactic HQ (Ian, 2026-11-02; docs/oxide/hq-split.md)"
+    "class": "Officer Hesperid is a male grunt, as at Lake Valor and in the Galactic HQ (Ian, 2026-11-02; docs/oxide/hq-split.md)",
+    "party": "the climb's lower levels, on Ian's answer (docs/oxide/galactic-split-plan.md), 2026-12-22"
+  },
+  "galactic_grunt_mt_coronet_tunnel_room_1": {
+    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+  },
+  "galactic_grunt_mt_coronet_tunnel_room_2": {
+    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+  },
+  "galactic_grunt_mt_coronet_tunnel_room_3": {
+    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
   },
   "galactic_grunt_spear_pillar_1": {
     "name": "Ian renamed the Veilstone and Spear Pillar grunts Officers Tyche and Hermes, 2026-10-29",
-    "messages": "Tyche's defeat line calls her an officer, not a grunt (Ian, 2026-10-29)"
+    "messages": "Tyche's defeat line calls her an officer, not a grunt (Ian, 2026-10-29)",
+    "party": "the climb's lower levels, on Ian's answer (docs/oxide/galactic-split-plan.md), 2026-12-22"
   },
   "galactic_grunt_spear_pillar_2": {
-    "name": "Ian renamed the Veilstone and Spear Pillar grunts Officers Tyche and Hermes, 2026-10-29"
+    "name": "Ian renamed the Veilstone and Spear Pillar grunts Officers Tyche and Hermes, 2026-10-29",
+    "party": "the climb's lower levels, on Ian's answer (docs/oxide/galactic-split-plan.md), 2026-12-22"
   },
   "galactic_grunt_team_galactic_eterna_building_1f_1": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
@@ -981,6 +1046,9 @@
   "ranger_allison": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
+  "ranger_dwayne": {
+    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+  },
   "ranger_jeffrey": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
@@ -1037,6 +1105,15 @@
   },
   "rival_route_209_turtwig": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
+  },
+  "rival_spear_pillar_chimchar": {
+    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+  },
+  "rival_spear_pillar_piplup": {
+    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+  },
+  "rival_spear_pillar_turtwig": {
+    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
   },
   "roughneck_kirby": {
     "party": "edited in the OxiDex team builder, 2026-10-29"

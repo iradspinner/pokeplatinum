@@ -9175,8 +9175,8 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_stark_mountain_room_1:94"], "commit": "81d02e28e", "daily": false, "flag": 2386, "name": "FLAG_UNK_0x0952", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_stark_mountain_room_1:92"], "commit": "81d02e28e", "daily": false, "flag": 2662, "name": "FLAG_UNK_0x0A66", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_stark_mountain_room_1:102"], "commit": "81d02e28e", "daily": false, "flag": 2386, "name": "FLAG_UNK_0x0952", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_stark_mountain_room_1:100"], "commit": "81d02e28e", "daily": false, "flag": 2662, "name": "FLAG_UNK_0x0A66", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
      {"at": ["events_stark_mountain_room_1:33"], "daily": false, "flag": 33, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_2", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_stark_mountain_room_1:63"], "daily": false, "flag": 34, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_3", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_stark_mountain_room_1:48"], "daily": false, "flag": 36, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_5", "op": "hides", "origin": "vanilla", "reached": true},
@@ -9190,7 +9190,7 @@
      {"at": ["events_stark_mountain_room_1:199"], "daily": false, "flag": 1228, "name": "FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_1_PP_UP", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_stark_mountain_room_1:214"], "daily": false, "flag": 1229, "name": "FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_1_FULL_RESTORE", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["scripts_stark_mountain_room_1:14"], "daily": false, "flag": 654, "name": "FLAG_HIDE_ROUTE_227_BUCK", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_stark_mountain_room_1:103"], "commit": "81d02e28e", "daily": false, "flag": 2386, "name": "FLAG_UNK_0x0952", "op": "set", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_stark_mountain_room_1:111"], "commit": "81d02e28e", "daily": false, "flag": 2386, "name": "FLAG_UNK_0x0952", "op": "set", "origin": "added", "reached": true, "source": "base ROM"},
      {"at": ["scripts_stark_mountain_room_1:13"], "daily": false, "flag": 2514, "name": "FLAG_FIRST_ARRIVAL_STARK_MOUNTAIN_INTERIOR", "op": "set", "origin": "vanilla", "reached": true}
     ],
     "hidden_items": [
@@ -9203,12 +9203,12 @@
     ],
     "trainers": [
      {"command": "StartTrainerBattle", "file": "scripts_stark_mountain_room_1", "how": "StartTrainerBattle", "line": 24, "origin": "vanilla", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_COMMANDER_MARS_STARK_MOUNTAIN", "value": 926, "when": ""}]}]},
-     {"command": "StartTrainerBattle", "file": "scripts_stark_mountain_room_1", "how": "StartTrainerBattle", "line": 38, "origin": "vanilla", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_COMMANDER_JUPITER_STARK_MOUNTAIN", "value": 927, "when": ""}]}]},
-     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_stark_mountain_room_1", "how": "StartTrainerBattle", "line": 99, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_061", "value": 61, "when": ""}]}], "source": "base ROM"}
+     {"command": "StartTrainerBattle", "file": "scripts_stark_mountain_room_1", "how": "StartTrainerBattle", "line": 46, "origin": "vanilla", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_COMMANDER_JUPITER_STARK_MOUNTAIN", "value": 927, "when": ""}]}]},
+     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_stark_mountain_room_1", "how": "StartTrainerBattle", "line": 107, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_061", "value": 61, "when": ""}]}], "source": "base ROM"}
     ],
     "vars": [
      {"at": ["scripts_init_stark_mountain_room_1:9"], "name": "VAR_STARK_MOUNTAIN_ROOM_1_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16557},
-     {"at": ["scripts_stark_mountain_room_1:85"], "name": "VAR_STARK_MOUNTAIN_ROOM_1_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16557}
+     {"at": ["scripts_stark_mountain_room_1:93"], "name": "VAR_STARK_MOUNTAIN_ROOM_1_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16557}
     ]
    },
    "events": "events_stark_mountain_room_1",

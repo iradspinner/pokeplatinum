@@ -232,7 +232,8 @@ def main():
     results.append(("a mini-boss's honour cap is in force until its win shows in the save: "
                     "Jupiter 1's 29, then Lucas and Dawn 2's 31, Barry 4's 42 before Wake's 44",
                     honour == {"barry_2": 11, "mars_1": 20, "jupiter_1": 29, "lucas_dawn_2": 31,
-                               "barry_3": 36, "barry_4": 42, "cyrus_1": 47, "barry_5": 50}
+                               "barry_3": 36, "barry_4": 42, "cyrus_1": 47, "barry_5": 50,
+                               "jupiter_2": 61}
                     and flagged(before_jupiter) == [(30, 29, "Jupiter 1")]
                     and S.summary(hs)["party"][0].endswith("(over Jupiter 1's honour cap of 29)")
                     and flagged(after_jupiter) == [(32, 31, "Lucas and Dawn 2")]

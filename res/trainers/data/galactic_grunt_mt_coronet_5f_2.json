@@ -15,7 +15,7 @@
         {
             "species": "SPECIES_JUMPLUFF",
             "form": 0,
-            "level": 62,
+            "level": 58,
             "item": "ITEM_FOCUS_SASH",
             "moves": [
                 "MOVE_SLEEP_POWDER",
@@ -32,7 +32,7 @@
         {
             "species": "SPECIES_SWALOT",
             "form": 0,
-            "level": 62,
+            "level": 58,
             "item": "ITEM_SITRUS_BERRY",
             "moves": [
                 "MOVE_SLUDGE_BOMB",
@@ -49,7 +49,7 @@
         {
             "species": "SPECIES_HYPNO",
             "form": 0,
-            "level": 62,
+            "level": 58,
             "item": "ITEM_LEFTOVERS",
             "moves": [
                 "MOVE_HYPNOSIS",
@@ -66,7 +66,7 @@
         {
             "species": "SPECIES_STANTLER",
             "form": 0,
-            "level": 62,
+            "level": 58,
             "item": "ITEM_SITRUS_BERRY",
             "moves": [
                 "MOVE_TAKE_DOWN",
@@ -83,7 +83,7 @@
         {
             "species": "SPECIES_DARKRAI",
             "form": 0,
-            "level": 63,
+            "level": 59,
             "item": "ITEM_LUM_BERRY",
             "moves": [
                 "MOVE_DARK_VOID",
@@ -100,7 +100,7 @@
         {
             "species": "SPECIES_WHISCASH",
             "form": 0,
-            "level": 64,
+            "level": 60,
             "item": "ITEM_WACAN_BERRY",
             "moves": [
                 "MOVE_WATERFALL",

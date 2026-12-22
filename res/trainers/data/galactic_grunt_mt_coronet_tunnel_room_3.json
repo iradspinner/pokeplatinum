@@ -10,36 +10,55 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_WAILORD",
+            "species": "SPECIES_ELECTRODE",
             "form": 0,
-            "level": 54,
-            "item": "ITEM_NONE",
+            "level": 57,
+            "item": "ITEM_LIGHT_CLAY",
             "moves": [
-                "MOVE_WATER_SPOUT",
-                "MOVE_AMNESIA",
-                "MOVE_DIVE",
-                "MOVE_BOUNCE"
+                "MOVE_LIGHT_SCREEN",
+                "MOVE_REFLECT",
+                "MOVE_THUNDERBOLT",
+                "MOVE_TAUNT"
             ],
-            "iv_scale": 241,
+            "iv_scale": 255,
+            "nature": "NATURE_NAIVE",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 2,
             "gender": null
+        },
+        {
+            "species": "SPECIES_OCTILLERY",
+            "form": 0,
+            "level": 57,
+            "item": "ITEM_SCOPE_LENS",
+            "moves": [
+                "MOVE_HYDRO_PUMP",
+                "MOVE_ICE_BEAM",
+                "MOVE_FIRE_BLAST",
+                "MOVE_ENERGY_BALL"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_QUIET",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": "male"
         },
         {
             "species": "SPECIES_LINOONE",
             "form": 0,
-            "level": 54,
+            "level": 58,
             "item": "ITEM_SITRUS_BERRY",
             "moves": [
-                "MOVE_SHADOW_CLAW",
-                "MOVE_SLASH",
+                "MOVE_BELLY_DRUM",
+                "MOVE_EXTREME_SPEED",
                 "MOVE_SEED_BOMB",
-                "MOVE_BELLY_DRUM"
+                "MOVE_SHADOW_CLAW"
             ],
-            "iv_scale": 253,
+            "iv_scale": 255,
+            "nature": "NATURE_DOCILE",
             "ball_seal": 0,
-            "ability": 0,
-            "gender": null
+            "ability": 1,
+            "gender": "male"
         }
     ],
     "messages": [

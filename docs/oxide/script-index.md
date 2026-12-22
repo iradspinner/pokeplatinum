@@ -4377,13 +4377,13 @@ Gone from vanilla: ITEM_MAX_REVIVE x1, one time, flag FLAG_OBTAINED_MT_CORONET_2
 
 Trainer battles:
 
-- TRAINER_ACE_TRAINER_RODOLFO (Rodolfo, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_225.json:277`
+- TRAINER_ACE_TRAINER_RODOLFO (Rodolfo, level 58, 6 Pokemon), sees the player. Vanilla. `events_route_225.json:277`
 - TRAINER_RANGER_ASHLEE (Ashlee, level 55, 3 Pokemon), sees the player. Vanilla. `events_route_225.json:295`
 - TRAINER_BIRD_KEEPER_AUDREY (Audrey, level 55, 3 Pokemon), sees the player. Vanilla. `events_route_225.json:312`
 - TRAINER_PSYCHIC_DAISY (Daisy, level 56, 2 Pokemon), sees the player. Vanilla. `events_route_225.json:329`
 - TRAINER_DRAGON_TAMER_GEOFFREY (Geoffrey, level 56, 2 Pokemon), sees the player. Vanilla. `events_route_225.json:346`
 - TRAINER_ACE_TRAINER_DEANNA (Deanna, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_225.json:363`
-- TRAINER_RANGER_DWAYNE (Dwayne, level 55, 3 Pokemon), sees the player. Vanilla. `events_route_225.json:398`
+- TRAINER_RANGER_DWAYNE (Dwayne, level 57, 4 Pokemon), sees the player. Vanilla. `events_route_225.json:398`
 - TRAINER_ACE_TRAINER_QUINN (Quinn, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_225.json:415`
 
 Item balls:
@@ -4421,7 +4421,7 @@ Flags:
 Trainer battles:
 
 - TRAINER_SWIMMER_LYDIA (Lydia, level 55, 3 Pokemon), sees the player. Vanilla. `events_route_226.json:157`
-- TRAINER_ACE_TRAINER_GRAHAM (Graham, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_226.json:192`
+- TRAINER_ACE_TRAINER_GRAHAM (Graham, level 58, 6 Pokemon), sees the player. Vanilla. `events_route_226.json:192`
 - TRAINER_BIRD_KEEPER_GENEVA (Geneva, level 56, 2 Pokemon), sees the player. Vanilla. `events_route_226.json:209`
 - TRAINER_DRAGON_TAMER_STANLEY (Stanley, level 58, 1 Pokemon), sees the player. Vanilla. `events_route_226.json:226`
 - TRAINER_SWIMMER_WADE (Wade, level 56, 2 Pokemon), sees the player. Vanilla. `events_route_226.json:276`
@@ -4464,9 +4464,9 @@ Trainer battles:
 
 - TRAINER_ACE_TRAINER_SAUL (Saul, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_227.json:94`
 - TRAINER_RANGER_FELICIA (Felicia, level 58, 2 Pokemon), sees the player. Vanilla. `events_route_227.json:109`
-- TRAINER_BLACK_BELT_GRIFFIN (Griffin, level 58, 2 Pokemon), sees the player. Vanilla. `events_route_227.json:124`
+- TRAINER_BLACK_BELT_GRIFFIN (Griffin, level 59, 4 Pokemon), sees the player. Vanilla. `events_route_227.json:124`
 - TRAINER_ACE_TRAINER_MIKAYLA (Mikayla, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_227.json:139`
-- StartTrainerBattle: against TRAINER_BUCK_STARK_MOUNTAIN (Buck, level 60, 3 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_227.s:116`
+- StartTrainerBattle: against TRAINER_BUCK_STARK_MOUNTAIN (Buck, level 59, 5 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_227.s:116`
 
 Item balls:
 
@@ -4549,9 +4549,9 @@ Could not read: 1 commands with no name.
 
 Trainer battles:
 
-- StartTrainerBattle: against TRAINER_COMMANDER_MARS_STARK_MOUNTAIN (Mars, level 65, 6 Pokemon), by number. Vanilla. `scripts_stark_mountain_room_1.s:24`
-- StartTrainerBattle: against TRAINER_COMMANDER_JUPITER_STARK_MOUNTAIN (Jupiter, level 65, 6 Pokemon), by number. Vanilla. `scripts_stark_mountain_room_1.s:38`
-- StartTrainerBattle: against TRAINER_DUMMY_061 (Steven, level 100, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_stark_mountain_room_1.s:99`
+- StartTrainerBattle: against TRAINER_COMMANDER_MARS_STARK_MOUNTAIN (Mars, level 61, 6 Pokemon), by number. Vanilla. `scripts_stark_mountain_room_1.s:24`
+- StartTrainerBattle: against TRAINER_COMMANDER_JUPITER_STARK_MOUNTAIN (Jupiter, level 61, 6 Pokemon), by number. Vanilla. `scripts_stark_mountain_room_1.s:46`
+- StartTrainerBattle: against TRAINER_DUMMY_061 (Steven, level 100, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_stark_mountain_room_1.s:107`
 
 Item balls:
 
@@ -4974,9 +4974,9 @@ Gone from vanilla: ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_ROUTE_230_RA
 
 Trainer battles:
 
-- TRAINER_GALACTIC_GRUNT_MT_CORONET_TUNNEL_ROOM_1 (Grunt, level 54, 2 Pokemon), sees the player. Vanilla. `events_mt_coronet_1f_tunnel_room.json:222`
-- TRAINER_GALACTIC_GRUNT_MT_CORONET_TUNNEL_ROOM_2 (Grunt, level 55, 1 Pokemon), sees the player. Vanilla. `events_mt_coronet_1f_tunnel_room.json:239`
-- TRAINER_GALACTIC_GRUNT_MT_CORONET_TUNNEL_ROOM_3 (Grunt, level 54, 2 Pokemon), sees the player. Vanilla. `events_mt_coronet_1f_tunnel_room.json:256`
+- TRAINER_GALACTIC_GRUNT_MT_CORONET_TUNNEL_ROOM_1 (Grunt, level 58, 4 Pokemon), sees the player. Vanilla. `events_mt_coronet_1f_tunnel_room.json:222`
+- TRAINER_GALACTIC_GRUNT_MT_CORONET_TUNNEL_ROOM_2 (Grunt, level 58, 3 Pokemon), sees the player. Vanilla. `events_mt_coronet_1f_tunnel_room.json:239`
+- TRAINER_GALACTIC_GRUNT_MT_CORONET_TUNNEL_ROOM_3 (Grunt, level 58, 3 Pokemon), sees the player. Vanilla. `events_mt_coronet_1f_tunnel_room.json:256`
 
 Hidden items:
 
@@ -4995,8 +4995,8 @@ Gone from vanilla: ITEM_STARDUST x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORO
 
 Trainer battles:
 
-- TRAINER_GALACTIC_GRUNT_MT_CORONET_3F_2 (Grunt, level 55, 1 Pokemon), sees the player. Vanilla. `events_mt_coronet_3f.json:10`
-- TRAINER_GALACTIC_GRUNT_MT_CORONET_3F_1 (Grunt, level 55, 1 Pokemon), sees the player. Vanilla. `events_mt_coronet_3f.json:25`
+- TRAINER_GALACTIC_GRUNT_MT_CORONET_3F_2 (Grunt, level 58, 3 Pokemon), sees the player. Vanilla. `events_mt_coronet_3f.json:10`
+- TRAINER_GALACTIC_GRUNT_MT_CORONET_3F_1 (Grunt, level 58, 3 Pokemon), sees the player. Vanilla. `events_mt_coronet_3f.json:25`
 
 Flags:
 
@@ -5032,8 +5032,8 @@ Gone from vanilla: ITEM_MAX_POTION x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CO
 
 Trainer battles:
 
-- TRAINER_GALACTIC_GRUNT_MT_CORONET_4F_2 (Grunt, level 54, 2 Pokemon), sees the player. Vanilla. `events_mt_coronet_4f_rooms_1_and_2.json:117`
-- TRAINER_GALACTIC_GRUNT_MT_CORONET_4F_1 (Grunt, level 54, 2 Pokemon), sees the player. Vanilla. `events_mt_coronet_4f_rooms_1_and_2.json:132`
+- TRAINER_GALACTIC_GRUNT_MT_CORONET_4F_2 (Grunt, level 59, 3 Pokemon), sees the player. Vanilla. `events_mt_coronet_4f_rooms_1_and_2.json:117`
+- TRAINER_GALACTIC_GRUNT_MT_CORONET_4F_1 (Grunt, level 59, 3 Pokemon), sees the player. Vanilla. `events_mt_coronet_4f_rooms_1_and_2.json:132`
 
 Item balls:
 
@@ -5088,8 +5088,8 @@ Gone from vanilla: ITEM_STARDUST x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORO
 
 Trainer battles:
 
-- TRAINER_GALACTIC_GRUNT_MT_CORONET_5F_2 (Officer Somnu, level 64, 6 Pokemon), sees the player. Vanilla. `events_mt_coronet_5f.json:19`
-- TRAINER_GALACTIC_GRUNT_MT_CORONET_5F_1 (Officer Moira, level 62, 6 Pokemon), sees the player. Vanilla. `events_mt_coronet_5f.json:36`
+- TRAINER_GALACTIC_GRUNT_MT_CORONET_5F_2 (Officer Somnu, level 60, 6 Pokemon), sees the player. Vanilla. `events_mt_coronet_5f.json:19`
+- TRAINER_GALACTIC_GRUNT_MT_CORONET_5F_1 (Officer Moira, level 60, 6 Pokemon), sees the player. Vanilla. `events_mt_coronet_5f.json:36`
 
 Hidden items:
 
@@ -5107,8 +5107,8 @@ Gone from vanilla: ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CO
 
 Trainer battles:
 
-- TRAINER_GALACTIC_GRUNT_MT_CORONET_6F (Officer Hesperid, level 65, 6 Pokemon), sees the player. Vanilla. `events_mt_coronet_6f.json:10`
-- TRAINER_DUMMY_834 (Officer Argo, level 62, 6 Pokemon), sees the player. Added from the base ROM (d3e44ec93). `events_mt_coronet_6f.json:40`
+- TRAINER_GALACTIC_GRUNT_MT_CORONET_6F (Officer Hesperid, level 61, 6 Pokemon), sees the player. Vanilla. `events_mt_coronet_6f.json:10`
+- TRAINER_DUMMY_834 (Officer Argo, level 61, 6 Pokemon), sees the player. Added from the base ROM (d3e44ec93). `events_mt_coronet_6f.json:40`
 
 Flags:
 
@@ -6216,8 +6216,8 @@ Gone from vanilla: ITEM_HP_UP x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_RO
 
 Trainer battles:
 
-- StartTagBattle: partner TRAINER_RIVAL_SPEAR_PILLAR_TURTWIG (Barry, level 59, 6 Pokemon) if VAR_RESULT (GetPlayerStarterSpecies) == SPECIES_TURTWIG, TRAINER_RIVAL_SPEAR_PILLAR_CHIMCHAR (Barry, level 59, 6 Pokemon) if VAR_RESULT (GetPlayerStarterSpecies) == SPECIES_SCORBUNNY, TRAINER_RIVAL_SPEAR_PILLAR_PIPLUP (Barry, level 59, 6 Pokemon) otherwise, through a variable; against TRAINER_COMMANDER_MARS_SPEAR_PILLAR (Mars, level 63, 5 Pokemon), by number; and TRAINER_COMMANDER_JUPITER_SPEAR_PILLAR (Jupiter, level 63, 5 Pokemon), by number. Vanilla. `scripts_spear_pillar.s:72`
-- StartTrainerBattle: against TRAINER_GALACTIC_GRUNT_SPEAR_PILLAR_1 (Officer Tyche, level 56, 3 Pokemon), by number; and TRAINER_GALACTIC_GRUNT_SPEAR_PILLAR_2 (Officer Hermes, level 56, 3 Pokemon), by number. Vanilla. `scripts_spear_pillar.s:266`
+- StartTagBattle: partner TRAINER_RIVAL_SPEAR_PILLAR_TURTWIG (Barry, level 62, 6 Pokemon) if VAR_RESULT (GetPlayerStarterSpecies) == SPECIES_TURTWIG, TRAINER_RIVAL_SPEAR_PILLAR_CHIMCHAR (Barry, level 62, 6 Pokemon) if VAR_RESULT (GetPlayerStarterSpecies) == SPECIES_SCORBUNNY, TRAINER_RIVAL_SPEAR_PILLAR_PIPLUP (Barry, level 62, 6 Pokemon) otherwise, through a variable; against TRAINER_COMMANDER_MARS_SPEAR_PILLAR (Mars, level 63, 6 Pokemon), by number; and TRAINER_COMMANDER_JUPITER_SPEAR_PILLAR (Jupiter, level 63, 6 Pokemon), by number. Vanilla. `scripts_spear_pillar.s:72`
+- StartTrainerBattle: against TRAINER_GALACTIC_GRUNT_SPEAR_PILLAR_1 (Officer Tyche, level 61, 3 Pokemon), by number; and TRAINER_GALACTIC_GRUNT_SPEAR_PILLAR_2 (Officer Hermes, level 61, 3 Pokemon), by number. Vanilla. `scripts_spear_pillar.s:266`
 
 Flags:
 

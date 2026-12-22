@@ -5,38 +5,77 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT",
-        "AI_FLAG_PRIORITIZE_EXTREMES"
+        "AI_FLAG_EXPERT"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_BRELOOM",
+            "species": "SPECIES_MIENSHAO",
             "form": 0,
             "level": 58,
-            "item": null,
+            "item": "ITEM_EXPERT_BELT",
             "moves": [
-                "MOVE_SPORE",
-                "MOVE_MACH_PUNCH",
-                "MOVE_SEED_BOMB",
-                "MOVE_THUNDER_PUNCH"
+                "MOVE_FAKE_OUT",
+                "MOVE_DRAIN_PUNCH",
+                "MOVE_TRIPLE_AXEL",
+                "MOVE_U_TURN"
             ],
-            "iv_scale": 254,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_NAIVE",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": "male"
         },
         {
             "species": "SPECIES_MEDICHAM",
             "form": 0,
             "level": 58,
-            "item": null,
+            "item": "ITEM_MUSCLE_BAND",
             "moves": [
-                "MOVE_DETECT",
                 "MOVE_PSYCHO_CUT",
                 "MOVE_HI_JUMP_KICK",
-                "MOVE_ICE_PUNCH"
+                "MOVE_ICE_PUNCH",
+                "MOVE_BULLET_PUNCH"
             ],
-            "iv_scale": 248,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_LAX",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": "male"
+        },
+        {
+            "species": "SPECIES_POLIWRATH",
+            "form": 0,
+            "level": 58,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_WATERFALL",
+                "MOVE_CIRCLE_THROW",
+                "MOVE_ICE_PUNCH",
+                "MOVE_BULK_UP"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_DOCILE",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": "male"
+        },
+        {
+            "species": "SPECIES_HARIYAMA",
+            "form": 0,
+            "level": 59,
+            "item": "ITEM_FLAME_ORB",
+            "moves": [
+                "MOVE_FACADE",
+                "MOVE_CLOSE_COMBAT",
+                "MOVE_KNOCK_OFF",
+                "MOVE_BULLET_PUNCH"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_BRAVE",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": "male"
         }
     ],
     "messages": [
