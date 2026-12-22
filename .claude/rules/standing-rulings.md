@@ -24,9 +24,9 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
 - **Landings run on Ian's PC**, in `~/pokeplatinum` inside WSL, one at a time,
   as do the full gate, the base-ROM checks and the scorer's readings. A cloud
   thread pushes its branch and a thread on the PC lands it.
-- **Threads run on Opus 5.6 at medium effort**, at high for engine and
-  save-format work, and at xhigh only when medium or high has failed (Ian,
-  2026-12-21).
+- **Threads run on Opus 5.6 at medium effort**, at high for design work (such
+  as a boss's team), engine work and save-format work, and at xhigh only when
+  medium or high has failed (Ian, 2026-12-22).
 - **Helpers run as one of the types in `.claude/agents`**, never the
   general-purpose one: `big-review` (xhigh) for a docs pass, a QA pass or a
   risky merge, `worker` for the engine, the AI, the simulator and game data,
