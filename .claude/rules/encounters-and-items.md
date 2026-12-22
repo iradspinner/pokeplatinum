@@ -26,6 +26,11 @@ Ian's standing rulings, as they hold today.
   `docs/oxide/encounters/values.json`) are never trimmed, and a majority of
   them should be obtainable in a best-play run. They sit marginally above
   average, a personal bias.
+  Articuno means the Kanto form only; for Vulpix, Ponyta and Koffing he prefers
+  the regional forms.
+- Vulpix, Koffing and Ponyta each count as one family with their regional form
+  for the dupes clause.
+- A line guaranteed by a gift, a trade or an egg stays out of the wild tables.
 - The encounter tool's tiers are availability labels, not intended power.
 
 ## Items

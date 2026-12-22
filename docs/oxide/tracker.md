@@ -54,10 +54,8 @@ Before alpha 1, Ian decides which bosses besides Roark get the full redesign; th
 
 ## The cleanup of 2026-12-21
 
-Ian approved the plan whole on 2026-12-21, to finish before game work resumes: <https://claude.ai/artifact/3pTYPcVy7b2UdQ4e4Y99jX>. Stages: threads work on their own (default branch, git hooks, the PC served), shorter rules, docs and branches cleared, the project refreshed.
-
-Two items the tracker lacked:
-- [ ] **The sprite pass, after alpha 1** (Ian, asked for in September and placed on 2026-12-21): shiny palettes, a cleanup of the imported species, and per species the better of Hardlove's and Platinum's sprites, any new art from community resources, starting with a pilot batch. The scope, with the extraction and picker already built, is `sprite-pass-scope.md`.
+Done (2026-12-22), by the plan Ian approved: <https://claude.ai/artifact/3pTYPcVy7b2UdQ4e4Y99jX>. Old branches are tags under `archive/`, finished docs are in `docs/oxide/archive/`, and the G: folder's copies are in its `Archived docs 2026-12-22`. Left from it:
+- [ ] **The sprite pass, after alpha 1** (Ian, asked for in September and placed on 2026-12-21): shiny palettes, a cleanup of the imported species, and per species the better of Hardlove's and Platinum's sprites, any new art from community resources, starting with a pilot batch. The scope is `sprite-pass-scope.md`. Its picker and extracted sprites were not in the G: folder's `Claude outputs/sprite-pass/` when checked during the cleanup. Ian leaves the picker alone for now, to come back to later. The comparison table is in the G: folder's `notes/`.
 - [ ] **The OxiDex's type coverage tables** are on `overseer-trainer-coverage`, merged into `ian-saves` and never landed on `oxide`: land the branch or drop it, with Ian's word.
 
 ## Open work by area (carried in on 2026-10-13)
@@ -118,7 +116,6 @@ Items the old status homes and plans held that this tracker lacked or held only 
 - [ ] Long term: a whole-game reading in hours (`scorer-speed-plan.md`, goal 4); a compiled simulator and a cheaper opponent AI are its parked levers.
 
 **Tidying**
-- [ ] Old branches (2026-12-21): the merged ones deleted, and 35 leftovers tagged `archive/<name>` first, from the PC once this lands. `learncheck.py` reads its old proposal from the tag `archive/balance-learngen-v2`.
 - [ ] The 30-box PC dial's thumbnail cache flush, a vanilla oddity reported and never fixed: check once in QA.
 - The docs pass's list for Ian's QA pass was worked by the QA pass of 2026-10-21 (`archive/qa-review-2026-10-21.md`); the list is in the archive (Finished on 2026-10-21, the QA pass), and what is left of it is below and under the scorer.
 - The QA pass's tasks for the Overseer are done (the archive, Finished on 2026-11-01).
