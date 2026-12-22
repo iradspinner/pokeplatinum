@@ -3,18 +3,63 @@
     "class": "TRAINER_CLASS_COLLECTOR",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_TAG_STRATEGY"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_FEEBAS",
+            "species": "SPECIES_TYRANITAR",
             "form": 0,
-            "level": 28,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 66,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_ROCK_SLIDE",
+                "MOVE_CRUNCH",
+                "MOVE_HIGH_HORSEPOWER",
+                "MOVE_DRAGON_DANCE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_CAREFUL",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_GOODRA",
+            "form": 0,
+            "level": 66,
+            "item": "ITEM_ASSAULT_VEST",
+            "moves": [
+                "MOVE_DRACO_METEOR",
+                "MOVE_FLAMETHROWER",
+                "MOVE_SLUDGE_BOMB",
+                "MOVE_THUNDERBOLT"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_UMBREON",
+            "form": 0,
+            "level": 65,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_YAWN",
+                "MOVE_FOUL_PLAY",
+                "MOVE_MOONLIGHT",
+                "MOVE_SNARL"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
         }
     ],
     "messages": [

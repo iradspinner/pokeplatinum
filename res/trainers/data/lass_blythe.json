@@ -3,33 +3,70 @@
     "class": "TRAINER_CLASS_LASS",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_TAG_STRATEGY",
+        "AI_FLAG_WEATHER"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_CHINGLING",
+            "species": "SPECIES_CHERRIM",
             "form": 0,
-            "level": 25,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 64,
+            "item": "ITEM_HEAT_ROCK",
+            "moves": [
+                "MOVE_SUNNY_DAY",
+                "MOVE_HELPING_HAND",
+                "MOVE_ENERGY_BALL",
+                "MOVE_DAZZLING_GLEAM"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_BOLD",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
         },
         {
-            "species": "SPECIES_BUNEARY",
+            "species": "SPECIES_VICTREEBEL",
             "form": 0,
-            "level": 25,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 65,
+            "item": "ITEM_MIRACLE_SEED",
+            "moves": [
+                "MOVE_SLEEP_POWDER",
+                "MOVE_POWER_WHIP",
+                "MOVE_POISON_JAB",
+                "MOVE_SUCKER_PUNCH"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_LONELY",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_TORKOAL",
+            "form": 0,
+            "level": 65,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_FIRE_BLAST",
+                "MOVE_BODY_PRESS",
+                "MOVE_YAWN",
+                "MOVE_SOLAR_BEAM"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_RELAXED",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
         }
     ],
     "messages": [
         {
             "type": "TRMSG_DEFEAT",
-            "en_US": "I was with my daddy, too...\n"
+            "en_US": "Too hot for me! Water, please!\n"
         }
     ]
 }

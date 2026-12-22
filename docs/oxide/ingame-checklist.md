@@ -521,8 +521,8 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   - Aroma Lady Hannah, Route 208, in the grass just east of where the
     mountain path opens into the flower field; she looks west at the opening.
 - [ ] **Fewer, better finds, early** (`claude/project-thread-vgbzge`, Ian,
-  2026-12-22). Route 203's far ball gives a Chilan Berry and the Trainers'
-  School's a Naughty Mint; Route 202 has no ball. In Eterna City the Super
+  2026-12-22). Route 203's far ball gives a Chilan Berry; the Trainers'
+  School and Route 202 have no ball. In Eterna City the Super
   Potion ball is gone, and the city's people and its scenes still move as
   before. Walk from Eterna City west onto Route 205 and back: the signpost and
   the four berry plots at the edge stay as they are. The Dowsing Machine finds
@@ -799,12 +799,29 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   ordinary single battle, no room or field effect, against her six at 50,
   Skarmory first. Her defeat line, "Oh, dear... The trouble with fun is
   that it is over so quickly.", shows on the win.
-- [ ] Argenta's bundle comes once: straight after the win she gives a Gold
-  Bottle Cap, then three Bottle Caps, each give with its own "obtained"
-  message, then her closing line. One Gold Bottle Cap and three Bottle Caps
-  are in the Bag. Speaking to her again, after leaving and coming back, and
-  after saving and reloading, gives only her closing line: no battle and
-  no items.
+- [ ] Argenta's bundle comes once: straight after the win she gives three
+  Bottle Caps, with their "obtained" message, then her closing line. Three
+  Bottle Caps and no Gold one are in the Bag. Speaking to her again, after
+  leaving and coming back, and after saving and reloading, gives only her
+  closing line: no battle and no items.
+- [ ] **The Seven Stars Restaurant, closed** (`claude/project-thread-np29nh`,
+  Ian, 2026-12-22; `restaurant.md`): before Rowan hears the report after the
+  Distortion World, the waiter says diners are staying home and turns the
+  player out onto Valor Lakefront. No diner shows.
+- [ ] **The restaurant, open:** after the report, at any hour, five pairs of
+  diners, the waiter, and Basil and Rosemary at the lower left table. The
+  waiter's menu lists five dishes; each names its stat, its two diners and
+  their top level, and "No" goes back to the menu. Every line fits its box.
+- [ ] **The meal** (from a save, since a loss ends the run): the dish's two
+  diners fight together, and the win gives one Mint of that flavor. The same
+  save gives the same Mint however often it is reloaded. The other four dishes
+  are then gone, and each diner's line has changed.
+- [ ] **The chef's special** (from a save): Basil and Rosemary fight together.
+  Slowking sets Trick Room on the first turn. The win gives the Leftovers
+  once, and Victory Road's first floor no longer has a ball of them.
+- [ ] **Dahlia's Mint** (from a save): beating her gives one Mint, the same one
+  after a reload, and speaking to her again gives nothing more.
+- [ ] The Route 221 house gives a Silk Scarf, and its sign and lines name it.
 - [ ] The Ability Patch (Ian, 2026-10-13): beating Ace Trainer Jose on
   Route 228 gives an Ability Patch and then TM64, straight after the win.
   With a full Bag, talking to him again gives what was refused.
@@ -957,7 +974,7 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   (Route 208) and Dragon Tamer Patrick (Route 210 North) are still behind
   their Rock Climb walls, now at 56 and 57.
 - [ ] **Fewer, better finds, mid-game** (the same branch). On Route 212 South,
-  the balls give a Calm Mint and a Kebia Berry, and the hidden spots a Black
+  the one ball gives a Kebia Berry, and the hidden spots a Black
   Sludge and a Heart Scale. Walk from Route 212 South into Pastoria and back:
   the Collector at the edge stands once and stays. Route 210 South's four
   Psyduck still clear the road, Wayward Cave's Mira still follows and leaves,
@@ -1570,8 +1587,6 @@ no game played.
 - [x] If a GBA game can be put in melonDS's second slot, no route gains its
   species.
   **Passed 2026-12-22** by reading the files.
-- [x] **The Battleground's gifts** (`claude/project-thread-vgbzge`, Ian,
-  2026-12-22): Buck gives five Impish Mints, Riley five Adamant, Marley five
-  Jolly, Mira five Modest and Dahlia five Calm, and Cheryl five Bottle Caps,
-  each line naming what it gives.
-  **Passed 2026-12-22** by reading the files.
+- [ ] **The Battleground's gifts** (`claude/project-thread-np29nh`, Ian,
+  2026-12-22): each of the six partners gives five Sitrus Berries, and the line
+  says so.

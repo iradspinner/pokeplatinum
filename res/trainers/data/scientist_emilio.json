@@ -1,23 +1,65 @@
 {
     "name": "Emilio",
     "class": "TRAINER_CLASS_SCIENTIST",
-    "items": [
-        "ITEM_X_SPECIAL"
-    ],
+    "items": [],
     "ai_flags": [
         "AI_FLAG_BASIC",
-        "AI_FLAG_EXPERT"
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_TAG_STRATEGY"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_KADABRA",
+            "species": "SPECIES_SALAZZLE",
             "form": 0,
-            "level": 27,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 65,
+            "item": "ITEM_WIDE_LENS",
+            "moves": [
+                "MOVE_TOXIC",
+                "MOVE_VENOSHOCK",
+                "MOVE_FIRE_BLAST",
+                "MOVE_FAKE_OUT"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_TIMID",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_WEEZING",
+            "form": 0,
+            "level": 65,
+            "item": "ITEM_ROCKY_HELMET",
+            "moves": [
+                "MOVE_SLUDGE_BOMB",
+                "MOVE_FLAMETHROWER",
+                "MOVE_WILL_O_WISP",
+                "MOVE_PAIN_SPLIT"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_BOLD",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_MUK",
+            "form": 0,
+            "level": 66,
+            "item": "ITEM_BLACK_SLUDGE",
+            "moves": [
+                "MOVE_GUNK_SHOT",
+                "MOVE_KNOCK_OFF",
+                "MOVE_HIGH_HORSEPOWER",
+                "MOVE_SHADOW_SNEAK"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
         }
     ],
     "messages": [

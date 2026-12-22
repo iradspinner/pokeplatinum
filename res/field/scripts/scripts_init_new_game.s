@@ -5,6 +5,10 @@
     ScriptEntryEnd
 
 InitNewGame:
+@ Platinum Oxide: which Mints Dahlia and the Seven Stars Restaurant will give
+@ this save, 1 to 80. Drawn here so that a reset cannot change them.
+    GetRandom VAR_UNUSED_0x40AF, 80
+    AddVar VAR_UNUSED_0x40AF, 1
     SetFlag FLAG_HIDE_TWINLEAF_TOWN_PLAYER_HOUSE_2F_RIVAL
     SetFlag FLAG_HIDE_ROUTE_201_COUNTERPART
     SetFlag FLAG_HIDE_ROUTE_201_PROF_ROWAN

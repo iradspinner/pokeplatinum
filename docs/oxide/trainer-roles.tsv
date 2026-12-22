@@ -172,24 +172,6 @@ Wake	TRAINER_SCIENTIST_SHAUN	Scientist Shaun	MAP_HEADER_ROUTE_212_SOUTH	LOCALID_
 Wake	TRAINER_BEAUTY_DEVON	Beauty Devon	MAP_HEADER_ROUTE_214	LOCALID_COLLECTOR_BRADY	yes	none				2	2.3		required
 Wake	TRAINER_TUBER_JACKY	Tuber Jacky	MAP_HEADER_PASTORIA_CITY_GYM	LOCALID_TUBER_JACKY	no	none				3	2.3		gym with moving parts
 Wake	TRAINER_TUBER_CAITLYN	Tuber Caitlyn	MAP_HEADER_PASTORIA_CITY_GYM	LOCALID_TUBER_CAITLYN	no	none				4	4.2		gym with moving parts
-Wake	TRAINER_AROMA_LADY_ALISON	Aroma Lady Alison			no	none				1	2.3		not on a crossing
-Wake	TRAINER_ARTIST_ISMAEL	Artist Ismael			no	none				1	2.3		not on a crossing
-Wake	TRAINER_BREEDER_KAYLEE	Pkmn Breeder Kaylee			no	none				3	2.3		not on a crossing
-Wake	TRAINER_CAMERAMAN_DARRYL	Cameraman Darryl			no	none				2	2.3		not on a crossing
-Wake	TRAINER_COLLECTOR_EUGENE	Collector Eugene			no	none				1	2.3		not on a crossing
-Wake	TRAINER_POKEFAN_MEREDITH	Pokéfan Meredith			no	none				2	2.3		not on a crossing
-Wake	TRAINER_PI_KENDRICK	PI Kendrick			no	none				1	2.3		not on a crossing
-Wake	TRAINER_GENTLEMAN_LEONARDO	Gentleman Leonardo			no	none				1	2.3		not on a crossing
-Wake	TRAINER_SOCIALITE_REBECCA	Socialite Rebecca			no	none				1	2.3		not on a crossing
-Wake	TRAINER_LASS_BLYTHE	Lass Blythe			no	none				2	2.3		not on a crossing
-Wake	TRAINER_RICH_BOY_ROMAN	Rich Boy Roman			no	none				1	2.3		not on a crossing
-Wake	TRAINER_LADY_KYLIE	Lady Kylie			no	none				2	2.3		not on a crossing
-Wake	TRAINER_REPORTER_VALERIE	Reporter Valerie			no	none				1	2.3		not on a crossing
-Wake	TRAINER_SCHOOL_KID_ESTEBAN	School Kid Esteban			no	none				1	2.3		not on a crossing
-Wake	TRAINER_SCIENTIST_EMILIO	Scientist Emilio			no	none				1	2.3		not on a crossing
-Wake	TRAINER_BEAUTY_GABRIELLA	Beauty Gabriella			no	none				1	2.3		not on a crossing
-Wake	TRAINER_BEAUTY_HARLEY	Beauty Harley			no	none				1	2.3		not on a crossing
-Wake	TRAINER_VETERAN_EMANUEL	Veteran Emanuel			no	none				2	2.3		not on a crossing
 Wake	TRAINER_DUMMY_795	Ace Trainer Krystal	MAP_HEADER_ROUTE_214	LOCALID_OBJECT_31	no	none				6	6.3		avoidable
 Wake	TRAINER_LADY_CELESTE	Lady Celeste			no	none				2	2.3		not on a crossing
 Wake	TRAINER_MAID_BELINDA	Maid Belinda			no	none				1	2.3		not on a crossing
@@ -393,7 +375,19 @@ Volkner	TRAINER_SCHOOL_KID_FORREST	School Kid Forrest	MAP_HEADER_SUNYSHORE_CITY_
 Volkner	TRAINER_SCHOOL_KID_TIERA	School Kid Tiera	MAP_HEADER_SUNYSHORE_CITY_GYM_ROOM_1	LOCALID_SCHOOL_KID_TIERA	no	none				1	2.3		gym with moving parts
 Volkner	TRAINER_TUBER_CONNER	Tuber Conner	MAP_HEADER_ROUTE_222	LOCALID_TUBER_CONNER	no	none				1	2.3		avoidable
 Volkner	TRAINER_TUBER_HOLLY	Tuber Holly	MAP_HEADER_ROUTE_222	LOCALID_TUBER_HOLLY	no	reward		ITEM_TM48	1	1	2.3	spare	avoidable
+Volkner	TRAINER_DUMMY_363	Waiter Basil			no	none				3			not on a crossing
+Volkner	TRAINER_DUMMY_364	Waitress Rosemary			no	none				3			not on a crossing
 Volkner	TRAINER_BEAUTY_NICOLA	Beauty Nicola	MAP_HEADER_ROUTE_222	LOCALID_BEAUTY_NICOLA	no	reward		ITEM_PIXIE_PLATE	1	1	2.3	spare	avoidable
+Volkner	TRAINER_AROMA_LADY_ALISON	Aroma Lady Alison			no	none				3	2.3		not on a crossing
+Volkner	TRAINER_BREEDER_KAYLEE	Pkmn Breeder Kaylee			no	none				3	2.3		not on a crossing
+Volkner	TRAINER_COLLECTOR_EUGENE	Collector Eugene			no	none				3	2.3		not on a crossing
+Volkner	TRAINER_GENTLEMAN_LEONARDO	Gentleman Leonardo			no	none				3	2.3		not on a crossing
+Volkner	TRAINER_SOCIALITE_REBECCA	Socialite Rebecca			no	none				3	2.3		not on a crossing
+Volkner	TRAINER_LASS_BLYTHE	Lass Blythe			no	none				3	2.3		not on a crossing
+Volkner	TRAINER_RICH_BOY_ROMAN	Rich Boy Roman			no	none				3	2.3		not on a crossing
+Volkner	TRAINER_LADY_KYLIE	Lady Kylie			no	none				3	2.3		not on a crossing
+Volkner	TRAINER_SCIENTIST_EMILIO	Scientist Emilio			no	none				3	2.3		not on a crossing
+Volkner	TRAINER_VETERAN_EMANUEL	Veteran Emanuel			no	none				3	2.3		not on a crossing
 Volkner	TRAINER_POKE_KID_JANET	Poké Kid Janet	MAP_HEADER_ROUTE_222_WEST_HOUSE	LOCALID_POKE_KID_JANET	no	none				2	2.7		off the story path
 Barry	TRAINER_SWIMMER_WESLEY	Swimmer♂ Wesley	MAP_HEADER_ROUTE_223	LOCALID_SWIMMER_WESLEY	no	none				2	2.6		avoidable
 Barry	TRAINER_SWIMMER_RICARDO	Swimmer♂ Ricardo	MAP_HEADER_ROUTE_223	LOCALID_SWIMMER_RICARDO	no	none				1	2.3		avoidable

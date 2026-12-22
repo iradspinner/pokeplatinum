@@ -314,7 +314,10 @@ GameCorner_Looker_End:
 @ an optional boss of Maylene's split. Beating her opens the prize counter
 @ next door (scripts_veilstone_city_prize_exchange.s); the slots stay open.
 @ Her fight opens in a permanent Wonder Room (battle_lib.c). She asks first,
-@ since a loss ends an Oxide run.
+@ since a loss ends an Oxide run. Her win also gives one Mint, drawn from the
+@ twenty that change a nature, once, under FLAG_UNUSED_0x03CF: Mints are few
+@ on purpose, so that runs differ (Ian, 2026-12-22). Until the flag is set, a
+@ player who has beaten her is offered the Mint again.
 GameCorner_Dahlia:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
@@ -330,6 +333,43 @@ GameCorner_Dahlia:
     GoToIfEq VAR_RESULT, FALSE, GameCorner_Dahlia_BlackOut
     SetTrainerFlag TRAINER_DUMMY_007
     Message GameCorner_Text_DahliaWin
+    GoTo GameCorner_Dahlia_GiveMint
+    End
+
+@ The Mints' item numbers run from the Lonely Mint to the Naive Mint without a
+@ gap, so the draw is added to the first. The Serious Mint, which comes next,
+@ is left out: it favours no stat. The draw is made once, when the save starts
+@ (VAR_UNUSED_0x40AF, 1 to 80, in scripts_init_new_game.s), so resetting
+@ before her fight does not change it. She takes what is left after the
+@ twenties; the Restaurant takes how many twenties there are.
+GameCorner_Dahlia_GiveMint:
+    CallIfEq VAR_UNUSED_0x40AF, 0, GameCorner_Dahlia_RollDraw
+    SetVar VAR_0x8004, VAR_UNUSED_0x40AF
+    SubVar VAR_0x8004, 1
+GameCorner_Dahlia_DrawLoop:
+    GoToIfLt VAR_0x8004, 20, GameCorner_Dahlia_HandOverMint
+    SubVar VAR_0x8004, 20
+    GoTo GameCorner_Dahlia_DrawLoop
+    End
+
+GameCorner_Dahlia_HandOverMint:
+    AddVar VAR_0x8004, ITEM_LONELY_MINT
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, GameCorner_Dahlia_BagIsFull
+    Common_GiveItemQuantity
+    SetFlag FLAG_UNUSED_0x03CF
+    Message GameCorner_Text_DahliaBeaten
+    GoTo GameCorner_Dahlia_End
+    End
+
+@ Only a save started before the draw existed gets here.
+GameCorner_Dahlia_RollDraw:
+    GetRandom VAR_UNUSED_0x40AF, 80
+    AddVar VAR_UNUSED_0x40AF, 1
+    Return
+
+GameCorner_Dahlia_BagIsFull:
+    Message GameCorner_Text_DahliaBagIsFull
     GoTo GameCorner_Dahlia_End
     End
 
@@ -339,6 +379,12 @@ GameCorner_Dahlia_Declined:
     End
 
 GameCorner_Dahlia_Beaten:
+    GoToIfSet FLAG_UNUSED_0x03CF, GameCorner_Dahlia_BeatenLine
+    Message GameCorner_Text_DahliaKeptMint
+    GoTo GameCorner_Dahlia_GiveMint
+    End
+
+GameCorner_Dahlia_BeatenLine:
     Message GameCorner_Text_DahliaBeaten
     GoTo GameCorner_Dahlia_End
     End
