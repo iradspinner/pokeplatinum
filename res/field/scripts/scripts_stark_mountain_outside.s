@@ -90,9 +90,8 @@ StarkMountainOutside_Entry3:
     WaitFadeScreen
     SetFlag FLAG_TALKED_TO_BATTLEGROUND_BUCK
     SetVarFromValue VAR_STARK_MOUNTAIN_OUTSIDE_STATE, 3
-    SetVarFromValue VAR_OBJ_GFX_ID_6, 90
-    Message 16
-    CloseMessage
+    @ Oxide: the base ROM announced a level cap of 90 here. The caps follow
+    @ the splits now (include/constants/level_caps.h), so nothing is said.
     ReleaseAll
     End
 StarkMountainOutside_Entry4:

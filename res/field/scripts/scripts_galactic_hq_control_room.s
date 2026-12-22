@@ -250,9 +250,9 @@ GalacticHQControlRoom_RemoveSaturn:
     RemoveObject LOCALID_SATURN
     FadeScreenIn
     WaitFadeScreen
-    SetFlag FLAG_HIDE_MT_CORONET_2F_CAVE_PAINTING
-    ClearFlag FLAG_HIDE_MT_CORONET_2F_CAVE_PAINTING_SHARDS
-    SetVar VAR_MT_CORONET_2F_STATE, 1
+    @ Oxide: vanilla shatters Mt. Coronet's cave painting here. The climb now
+    @ waits for Charon's arrest at Stark Mountain (Ian, 2026-12-22), so
+    @ scripts_stark_mountain_room_3.s does it.
     ReleaseAll
     End
 

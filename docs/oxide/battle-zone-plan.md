@@ -27,10 +27,12 @@ all this on `main-scripts`, merged: the ferry tests
 lines are in (3a3472432); Stark Mountain's last room hides Heatran on every
 load (ba09950fa). The tracker archive's Battle Zone entry has each sub-item.
 
-Since 2026-12-22 part of the zone is mandatory: Ian ruled that Mars and
-Jupiter at Stark Mountain come before the Mt. Coronet climb and must be beaten
-to start it. The way there (Routes 225 to 227 and Buck) is on the route, and
-the rest of the zone stays optional (`story-route.md`, Galactic's split).
+Since 2026-12-22 part of the zone is mandatory. Ian ruled that Mars and Jupiter
+at Stark Mountain come before the Mt. Coronet climb, that Charon's arrest in
+the mountain's last room is what opens it, and that the story is the forging of
+Cyrus's second Red Chain. The cave painting on Mt. Coronet 2F stays whole until
+the arrest. Buck and four trainers on Routes 225 to 227 are mandatory on the
+way (`story-route.md`, Galactic's split); the rest of the zone stays optional.
 
 ## Ian's rulings (2026-09-25)
 

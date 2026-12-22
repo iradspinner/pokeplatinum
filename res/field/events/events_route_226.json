@@ -210,15 +210,15 @@
         {
             "id": "LOCALID_ACE_TRAINER_GRAHAM",
             "graphics_id": "OBJ_EVENT_GFX_ACE_TRAINER_M",
-            "movement_type": "MOVEMENT_TYPE_WALK_BACK_AND_FORTH",
+            "movement_type": "MOVEMENT_TYPE_LOOK_SOUTH",
             "trainer_type": "TRAINER_TYPE_NORMAL",
             "hidden_flag": "0",
             "script": "TRAINER_ACE_TRAINER_GRAHAM",
-            "initial_dir": 2,
+            "initial_dir": 1,
             "data": [
                 1
             ],
-            "movement_range_x": 4,
+            "movement_range_x": 0,
             "movement_range_z": 0,
             "x": 689,
             "z": 335,
