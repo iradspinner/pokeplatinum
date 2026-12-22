@@ -514,6 +514,17 @@ def check_full_box(results):
                     bool(warned) and not both and not lt.party_warnings(recs[:1], [[]], split), f"{warned}; {two} refused: {not both}"))
 
 
+def check_spent_item(results):
+    """The item a Pokemon evolved holding is gone (src/evolution.c), so a
+    Lopunny-Mega that took the only Fist Plate is not handed it to hold, and
+    holding it by hand is warned about."""
+    req = {"slug": "cyrus_2", "seed": 2, "six": ["Lopunny-Mega", "Florges"], "blind": True}
+    me = lt.Line(lt.setup_from_reading(req)).nodes[0].b.p.mons[0]
+    by_hand = lt.setup_from_reading(dict(req, items={"Lopunny-Mega": "Fist Plate"}))["party_warnings"]
+    results.append(("an item an evolution used up is not held as well", me.item != "Fist Plate" and len(by_hand) == 1,
+                    f"holds {me.item}; by hand: {by_hand}"))
+
+
 def check_weights(results):
     """A Macho Brace halves its holder's Speed and no one else's, and a blind
     box offers it without a warning. Saturn 2's Trick Room turns on it."""
@@ -660,6 +671,7 @@ def main():
         check_weights(results)
         check_setup_screen(results)
         check_rising_damage(results)
+        check_spent_item(results)
     finally:
         shutil.rmtree(folder, ignore_errors=True)
     width = max(len(label) for label, _ok, _note in results)

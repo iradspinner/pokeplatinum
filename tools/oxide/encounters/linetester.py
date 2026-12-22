@@ -1029,7 +1029,7 @@ def build(setup):
     if prep is None or prep.get("doubles"):
         raise Refused("this is a double or tag battle, which version 1 leaves out")
     st = prep["st"]
-    st["item_stock"] = dict(fs.player_items(prep["split"]))
+    st["item_stock"] = unspent(fs.player_items(prep["split"]), prep["split"], setup.get("spent") or [])
     v = setup.get("variant") or 0
     if not 0 <= v < len(prep["variants"]):
         raise Refused(f"the fight has no variant {v}")
@@ -1363,14 +1363,36 @@ def n_left(have, item):
     return "any number" if n == 0 or n >= 99 else f"{n} by now"
 
 
-def party_warnings(recs, moves, split):
+def unspent(stock, split, spent):
+    """player_items' stock less the held items a party's evolutions used up
+    (`spent`): the game takes the item when a Pokemon evolves holding it
+    (src/evolution.c), so a Lopunny that evolved with the only Fist Plate
+    cannot hold it as well (found on 2026-12-22, after Ian's first two blind
+    trials let it)."""
+    have, name = copies(split) - collections.Counter(spent), calc_trainers._item_name
+    gone = {name(it) for it in spent if have[it] <= 0}
+    boosters = dict(stock["boosters"])
+    for t, it in stock["boosters"].items():
+        if it in gone:
+            left = [i for i in fs.TYPE_BOOSTERS[t] if any(name(c) == i and n > 0 for c, n in have.items())]
+            boosters.pop(t)
+            if left:
+                boosters[t] = left[0]
+    return dict(stock, boosters=boosters)
+
+
+def party_warnings(recs, moves, split, held=None):
     """What a blind party asks for beyond the copies the player can have by
     now: a stone, or a single-use TM. Flagged, never blocked, as the tester's
     other rules are."""
     have, used = copies(split), collections.defaultdict(list)
-    for r, mv in zip(recs, moves):
+    names = {calc_trainers._item_name(it): it for it in have}
+    for r, mv, item in zip(recs, moves, held or [None] * len(recs)):
         for it in r["evolved_with"]:
             used[it].append(r["label"])
+        # A held item an evolution also takes needs a second copy.
+        if names.get(item) in {it for x in recs for it in x["evolved_with"]}:
+            used[names[item]].append(f"{r['label']} to hold")
         for m in mv:
             why = r["how_moves"].get(m, "")
             if re.fullmatch(r"(TM|HM)\d+", why):
@@ -2629,7 +2651,8 @@ def setup_from_reading(req):
             "records": recs, "moves": moves, "held": held, "lead": int(req.get("lead") or 0),
             "level": box["level"], "pools": pools, "abilities": abilities,
             "reading": {"slug": box["slug"], "seed": box["seed"]}, "blind": blind,
-            "party_warnings": party_warnings(recs, moves, box["split"]) if blind else [],
+            "party_warnings": party_warnings(recs, moves, box["split"], held) if blind else [],
+            "spent": [it for r in recs for it in r.get("evolved_with") or []],
             "label": f"{box['name']}, box {box['seed']}" + (", blind" if blind else "")}
 
 
