@@ -20,17 +20,17 @@
       "en_US": "Please enjoy yourself."
     },
     {
-      "id": "VeilstoneStore2F_Text_CareForAProtein",
+      "id": "VeilstoneStore2F_Text_CareForAnXAttack",
       "en_US": [
-        "Would you care for a Protein?\n",
-        "It’s a drink that boosts Attack."
+        "Would you care for an X Attack?\n",
+        "It raises Attack during a battle."
       ]
     },
     {
-      "id": "VeilstoneStore2F_Text_SuggestACarbos",
+      "id": "VeilstoneStore2F_Text_SuggestAnXSpeed",
       "en_US": [
-        "May I suggest a Carbos? It’s a drink\n",
-        "that boosts the base Speed stat."
+        "May I suggest an X Speed? It raises\n",
+        "Speed during a battle."
       ]
     },
     {
@@ -55,19 +55,20 @@
       ]
     },
     {
-      "id": "VeilstoneStore2F_Text_GivingHPUpToKricketot",
+      "id": "VeilstoneStore2F_Text_KricketotAndTheVitamins",
       "en_US": [
-        "I’m going to give an HP Up to\n",
-        "my KRICKETOT.\r",
-        "This is going to raise its HP, huh?"
+        "They used to sell vitamins at that\n",
+        "empty counter.\r",
+        "My KRICKETOT hated the taste, so\n",
+        "we’re both glad they’re gone!"
       ]
     },
     {
-      "id": "VeilstoneStore2F_Text_GettingTheCarbos",
+      "id": "VeilstoneStore2F_Text_GettingTheXSpeed",
       "en_US": [
-        "I’m getting the Carbos!\n",
-        "I should get a Protein instead, maybe.\f",
-        "But Iron’s not bad, either."
+        "I’m getting the X Speed!\n",
+        "I should get an X Attack instead, maybe.\f",
+        "But X Defend’s not bad, either."
       ]
     },
     {

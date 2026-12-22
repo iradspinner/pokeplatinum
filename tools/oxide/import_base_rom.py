@@ -1554,6 +1554,13 @@ TEXT_BANKS_SKIPPED[277] = ("the B2F grunts' lines name Officers Boreas and Laver
 # his seven gift lines, which still named vanilla's Porygon, are gone, and
 # his after-gift line and the woman's line renumber to 0 and 1.
 TEXT_BANKS_SKIPPED[159] += "; then the man's Elekid gift and its lines removed (Ian, 2026-11-02)"
+# Vitamins leave the game (Ian, 2026-12-22): the Veilstone Dept. Store's 2F says
+# the counter has closed, and the Battleground's partners name their new gifts.
+for _i, _why in ((149, "the vitamin counter's lines rewritten now that it is gone"),
+                 (593, "Mints and Bottle Caps in place of the vitamins")):
+    _why += " (Ian, 2026-12-22)"
+    TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
+                              if _i in TEXT_BANKS_SKIPPED else _why)
 
 def text_bank_names():
     return [l.strip() for l in open(os.path.join(ROOT, "generated", "text_banks.txt")) if l.strip()]

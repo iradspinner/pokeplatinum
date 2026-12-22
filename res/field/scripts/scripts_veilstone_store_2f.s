@@ -9,7 +9,6 @@
     ScriptEntry VeilstoneStore2F_BugCatcher2
     ScriptEntry VeilstoneStore2F_PoketchVendor
     ScriptEntry VeilstoneStore2F_TopVendor
-    ScriptEntry VeilstoneStore2F_MiddleVendor
     ScriptEntry VeilstoneStore2F_Directory
     ScriptEntryEnd
 
@@ -24,7 +23,7 @@ VeilstoneStore2F_Attendant:
     AddMenuEntryImm MenuEntries_Text_WhatIsRecommended, 1
     AddMenuEntryImm MenuEntries_Text_NothingThanks, 0
     ShowMenu
-    GoToIfEq VAR_RESULT, 1, VeilstoneStore2F_AttendantProtein
+    GoToIfEq VAR_RESULT, 1, VeilstoneStore2F_AttendantXAttack
     GoTo VeilstoneStore2F_AttendantPleaseEnjoyYourself
 
 VeilstoneStore2F_AttendantPersonalized:
@@ -36,8 +35,8 @@ VeilstoneStore2F_AttendantPersonalized:
     ShowMenu
     GoToIfNe VAR_RESULT, 0, VeilstoneStore2F_AttendantPleaseEnjoyYourself
     GetRandom VAR_RESULT, 4
-    GoToIfEq VAR_RESULT, 0, VeilstoneStore2F_AttendantProtein
-    GoToIfEq VAR_RESULT, 1, VeilstoneStore2F_AttendantCarbos
+    GoToIfEq VAR_RESULT, 0, VeilstoneStore2F_AttendantXAttack
+    GoToIfEq VAR_RESULT, 1, VeilstoneStore2F_AttendantXSpeed
     GoToIfEq VAR_RESULT, 2, VeilstoneStore2F_AttendantDireHit
     GoTo VeilstoneStore2F_AttendantXAccuracy
 
@@ -48,15 +47,15 @@ VeilstoneStore2F_AttendantPleaseEnjoyYourself:
     ReleaseAll
     End
 
-VeilstoneStore2F_AttendantProtein:
-    Message VeilstoneStore2F_Text_CareForAProtein
+VeilstoneStore2F_AttendantXAttack:
+    Message VeilstoneStore2F_Text_CareForAnXAttack
     WaitButton
     CloseMessage
     ReleaseAll
     End
 
-VeilstoneStore2F_AttendantCarbos:
-    Message VeilstoneStore2F_Text_SuggestACarbos
+VeilstoneStore2F_AttendantXSpeed:
+    Message VeilstoneStore2F_Text_SuggestAnXSpeed
     WaitButton
     CloseMessage
     ReleaseAll
@@ -81,11 +80,11 @@ VeilstoneStore2F_Lady:
     End
 
 VeilstoneStore2F_BugCatcher1:
-    NPCMessage VeilstoneStore2F_Text_GivingHPUpToKricketot
+    NPCMessage VeilstoneStore2F_Text_KricketotAndTheVitamins
     End
 
 VeilstoneStore2F_BugCatcher2:
-    NPCMessage VeilstoneStore2F_Text_GettingTheCarbos
+    NPCMessage VeilstoneStore2F_Text_GettingTheXSpeed
     End
 
 VeilstoneStore2F_PoketchVendor:
@@ -125,10 +124,6 @@ VeilstoneStore2F_Unused:
 
 VeilstoneStore2F_TopVendor:
     PokeMartSpecialtiesWithGreeting MART_SPECIALTIES_ID_VEILSTONE_2F_UP
-    End
-
-VeilstoneStore2F_MiddleVendor:
-    PokeMartSpecialtiesWithGreeting MART_SPECIALTIES_ID_VEILSTONE_2F_MID
     End
 
 VeilstoneStore2F_Directory:

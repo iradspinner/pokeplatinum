@@ -17,14 +17,6 @@
             "player_facing_dir": "BG_EVENT_DIR_ALL"
         },
         {
-            "script": 8085,
-            "type": 2,
-            "x": 33,
-            "z": 9,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
             "script": 8086,
             "type": 2,
             "x": 19,
@@ -37,22 +29,6 @@
             "type": 2,
             "x": 43,
             "z": 17,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8262,
-            "type": 2,
-            "x": 32,
-            "z": 14,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8270,
-            "type": 2,
-            "x": 10,
-            "z": 20,
             "y": 0,
             "player_facing_dir": "BG_EVENT_DIR_ALL"
         }

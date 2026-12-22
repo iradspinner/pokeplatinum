@@ -6690,12 +6690,6 @@ static BOOL ScrCmd_PokeMartFrontier(ScriptContext *ctx)
         SHOP_ITEM_END,
     };
     static const u16 BattleFrontierLeftExchangeServiceCorner[] = {
-        ITEM_PROTEIN,
-        ITEM_CALCIUM,
-        ITEM_IRON,
-        ITEM_ZINC,
-        ITEM_CARBOS,
-        ITEM_HP_UP,
         ITEM_POWER_BRACER,
         ITEM_POWER_BELT,
         ITEM_POWER_LENS,

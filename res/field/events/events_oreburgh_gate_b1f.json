@@ -244,12 +244,12 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_BIG_PEARL",
+            "id": "LOCALID_ITEM_CHARTI_BERRY",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_OREBURGH_GATE_B1F_BIG_PEARL",
-            "script": 7089,
+            "script": 7195,
             "initial_dir": 0,
             "data": [],
             "movement_range_x": 0,
