@@ -24,12 +24,12 @@ Mars flinches whatever stands in front of Persian, Incineroar and Purugly as eac
 
 | Pokemon | Lv | Item | Ability | Nature | Moves |
 |---|---:|---|---|---|---|
-| Persian | 59 | Silk Scarf | Technician | Jolly | Fake Out, Body Slam, U-turn, Knock Off |
-| Raikou | 60 | Magnet | Inner Focus | Timid | Thunderbolt, Shadow Ball, Aura Sphere, Volt Switch |
+| Persian | 59 | Silk Scarf | Technician | Jolly | Fake Out, Body Slam, Taunt, Knock Off |
+| Raikou | 60 | Magnet | Inner Focus | Timid | Thunderbolt, Shadow Ball, Aura Sphere, Calm Mind |
 | Luxray | 60 | Life Orb | Reckless | Naughty | Wild Charge, Crunch, Superpower, Ice Fang |
 | Meowscarada | 60 | Miracle Seed | Protean | Naive | Flower Trick, Knock Off, Play Rough, U-turn |
-| Incineroar | 60 | Passho Berry | Intimidate | Adamant | Fake Out, Flare Blitz, Darkest Lariat, U-turn |
-| Purugly | 61 | Sitrus Berry | Thick Fat | Careful | Fake Out, Body Slam, Sucker Punch, Drain Punch |
+| Incineroar | 60 | Passho Berry | Intimidate | Adamant | Fake Out, Flare Blitz, Darkest Lariat, Parting Shot |
+| Purugly | 61 | Sitrus Berry | Thick Fat | Careful | Fake Out, Body Slam, Throat Chop, Bulk Up |
 
 ### Jupiter, Stark Mountain
 
@@ -239,10 +239,13 @@ The officers' teams are unchanged apart from their levels.
 | Fight | Quick wins | Simplest wins |
 |---|---:|---:|
 | Cyrus 2, for scale | 38% | 17% |
-| Mars, Stark Mountain, alone | 91% | 41% |
+| Mars, Stark Mountain, alone | 75% | 51% |
+| Her first version, all attacks, alone | 91% | 41% |
 | Jupiter, Stark Mountain, alone | 74% | 48% |
 
-The two in a row are another matter. The quick player won both in 2 of 120 tries, because it usually has only one or two Pokemon left after Mars. The careful player, which plans each turn and is much closer to a person, won both in 7 of 10. It lost 1.2 Pokemon to Mars on average, so the pair asks the player to beat her with one or two losses at most. If it proves too hard in play, the first dial is to drop one Pokemon from each team, Luxray and Kingdra first.
+Ian noticed on 2026-12-22 that her first version had 24 attacking moves. Taunt, Calm Mind, Parting Shot and Bulk Up came in for it, and Purugly's Throat Chop.
+
+The two in a row are another matter. These runs used her first version, so the pair is probably a little harder now. The quick player won both in 2 of 120 tries, because it usually has only one or two Pokemon left after Mars. The careful player, which plans each turn and is much closer to a person, won both in 7 of 10. It lost 1.2 Pokemon to Mars on average, so the pair asks the player to beat her with one or two losses at most. If it proves too hard in play, the first dial is to drop one Pokemon from each team, Luxray and Kingdra first.
 
 At Spear Pillar, 24 random sixes played each version 12 times with the quick player.
 

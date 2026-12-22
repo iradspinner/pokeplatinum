@@ -17,7 +17,7 @@
             "moves": [
                 "MOVE_FAKE_OUT",
                 "MOVE_BODY_SLAM",
-                "MOVE_U_TURN",
+                "MOVE_TAUNT",
                 "MOVE_KNOCK_OFF"
             ],
             "iv_scale": 255,
@@ -35,7 +35,7 @@
                 "MOVE_THUNDERBOLT",
                 "MOVE_SHADOW_BALL",
                 "MOVE_AURA_SPHERE",
-                "MOVE_VOLT_SWITCH"
+                "MOVE_CALM_MIND"
             ],
             "iv_scale": 255,
             "nature": "NATURE_TIMID",
@@ -86,7 +86,7 @@
                 "MOVE_FAKE_OUT",
                 "MOVE_FLARE_BLITZ",
                 "MOVE_DARKEST_LARIAT",
-                "MOVE_U_TURN"
+                "MOVE_PARTING_SHOT"
             ],
             "iv_scale": 255,
             "nature": "NATURE_ADAMANT",
@@ -102,8 +102,8 @@
             "moves": [
                 "MOVE_FAKE_OUT",
                 "MOVE_BODY_SLAM",
-                "MOVE_SUCKER_PUNCH",
-                "MOVE_DRAIN_PUNCH"
+                "MOVE_THROAT_CHOP",
+                "MOVE_BULK_UP"
             ],
             "iv_scale": 255,
             "nature": "NATURE_CAREFUL",
