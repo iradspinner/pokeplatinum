@@ -1,5 +1,7 @@
 # The rest of the Galactic split: a plan to pick from
 
+**Ian's picks (2026-12-22).** 1B, 2A and 3C, with Weezing and Slaking on different trainers, since one trainer's two can never be out together. 4 goes to its own brainstorm. 5 is heal only: the fights are back to back, and a Pokemon that falls to Mars cannot be used against Jupiter. 6: both aces at Stark Mountain are 61, and everything before the Commanders in Mt. Coronet drops a little. 7 is approved. All but 4 is built, with every team in [galactic-build.md](galactic-build.md). What follows is the plan as he read it.
+
 Four boss fights are left in the split: Mars and Jupiter at Stark Mountain, the two of them together at Spear Pillar, and Cyrus 3 in the Distortion World. Each has two or three directions below with one recommended. Nothing is built, and no team in the game has changed. The teams are sketches, and sets, items and natures come with the build.
 
 ## What Ian decides

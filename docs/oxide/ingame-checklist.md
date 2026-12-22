@@ -968,6 +968,17 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   empty hand comes out of some battles holding a Berry, a ball or a medicine.
   Arboliva's summary shows Harvest, and a Sitrus Berry it eats in battle grows
   back at the end of some turns.
+- [ ] **Stark Mountain's two Commanders, back to back**
+  (`claude/project-thread-wsjdhj`, Ian, 2026-12-22). Beat Mars with at least
+  one Pokemon fainted, one hurt and one poisoned. Jupiter speaks, the healing
+  jingle plays, and her battle starts with the hurt and poisoned ones at full
+  health and PP. The fainted one is still down in the party screen.
+- [ ] **Spear Pillar's double beside Barry** (the same branch). Mars leads
+  Slaking and Jupiter leads Galarian Weezing, six each. Slaking never loafs
+  while Weezing stands. Barry brings Dragonite and Volcarona first.
+- [ ] **The Coronet climb's levels** (the same branch). The grunts are at 57 to
+  59, the officers at 60 and 61, and Tyche and Hermes at 61. The OxiDex's save
+  bar shows an honour cap of 61 until Jupiter falls at Stark Mountain, then 65.
 ## 5. The ordinary ROM, after the League
 
 On a save with the National Dex and the game beaten:

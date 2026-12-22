@@ -1,0 +1,256 @@
+# The last Galactic split, built
+
+Built on 2026-12-22 to Ian's picks from [the plan](galactic-split-plan.md): Mars at Stark Mountain, Jupiter at Stark Mountain, the two at Spear Pillar with Barry, the ordinary trainers and the levels. It is on a branch and not landed. The ROM builds, and the self-playing kit shows the leads, the rain and the gas working. Nobody has played any of it. Cyrus 3 is worked out in its own thread.
+
+## What Ian decides
+
+1. **Land it, or fight it first?** The four boss teams can be fought blind in the OxiDex, as Saturn 2 was. The heal between the two Stark Mountain fights can only be seen in the game.
+2. **Jupiter's new lines** at the heal, a draft: "Patch up what you have left. I won't have it said that I only beat Mars's leftovers. But whatever she put down stays down. I'm not that generous." Then the game says "The Pokémon still standing were restored to full health."
+
+Four choices went past the picks:
+
+- Mars and Jupiter bring six each at Spear Pillar, where the plan had five. Barry's new team is much stronger than his placeholder, and five each fell too easily beside him. Luxray and Muk are the additions, so taking them out is the way to soften it.
+- Black Belt Griffin keeps his idea but not his Pokemon. Graham, two fights earlier, already has Hitmontop with Fake Out and a Machamp, so Griffin has Mienshao and Hariyama.
+- Rodolfo's Arcanine became Ninetales, because Dwayne now has an Arcanine.
+- The climb starts at 57, below the 61 of Stark Mountain, and rises to 63. That is how the answer on levels was read.
+
+## Stark Mountain, back to back
+
+Jupiter follows Mars at once against the same six. The script restores HP, PP and status for the Pokemon still standing, and leaves the fallen down. This is in the game, so no honour clause is needed.
+
+Mars flinches whatever stands in front of Persian, Incineroar and Purugly as each arrives, and Raikou's Inner Focus means a Fake Out lead cannot answer in kind. Luxray is the hardest to beat one on one: six to eight Pokemon in a box can. Jupiter's rain makes Thunder and Hurricane certain and doubles Kingdra's Speed.
+
+### Mars, Stark Mountain
+
+| Pokemon | Lv | Item | Ability | Nature | Moves |
+|---|---:|---|---|---|---|
+| Persian | 59 | Silk Scarf | Technician | Jolly | Fake Out, Body Slam, U-turn, Knock Off |
+| Raikou | 60 | Magnet | Inner Focus | Timid | Thunderbolt, Shadow Ball, Aura Sphere, Volt Switch |
+| Luxray | 60 | Life Orb | Reckless | Naughty | Wild Charge, Crunch, Superpower, Ice Fang |
+| Meowscarada | 60 | Miracle Seed | Protean | Naive | Flower Trick, Knock Off, Play Rough, U-turn |
+| Incineroar | 60 | Passho Berry | Intimidate | Adamant | Fake Out, Flare Blitz, Darkest Lariat, U-turn |
+| Purugly | 61 | Sitrus Berry | Thick Fat | Careful | Fake Out, Body Slam, Sucker Punch, Drain Punch |
+
+### Jupiter, Stark Mountain
+
+| Pokemon | Lv | Item | Ability | Nature | Moves |
+|---|---:|---|---|---|---|
+| Politoed | 59 | Leftovers | Drizzle | Calm | Scald, Ice Beam, Hypnosis, Encore |
+| Ampharos | 60 | Magnet | Static | Modest | Thunder, Dragon Pulse, Focus Blast, Volt Switch |
+| Kingdra | 60 | Mystic Water | Swift Swim | Rash | Hydro Pump, Draco Meteor, Hurricane, Ice Beam |
+| Tangrowth | 60 | Rocky Helmet | Regenerator | Relaxed | Giga Drain, Sleep Powder, Knock Off, Earthquake |
+| Muk | 60 | Black Sludge | Poison Touch | Careful | Gunk Shot, Knock Off, Shadow Sneak, Drain Punch |
+| Skuntank | 61 | Life Orb | Aftermath | Naughty | Sucker Punch, Gunk Shot, Fire Blast, Taunt |
+
+Politoed knows Hypnosis and Tangrowth knows Sleep Powder, so two sleep moves are in one team.
+
+## Spear Pillar, beside Barry
+
+Weezing and Slaking lead, one on each side. Neutralizing Gas turns off every ability on the field, so Slaking attacks every turn, and the player's own abilities stop too. Knock out Weezing and Slaking loafs every other turn. In the kit Weezing used Protect and Will-O-Wisp in turn while Slaking hit, which is the fight the pick described. No move on either side hits its own partner.
+
+### Mars, Spear Pillar
+
+| Pokemon | Lv | Item | Ability | Nature | Moves |
+|---|---:|---|---|---|---|
+| Slaking | 62 | Leftovers | Truant | Adamant | Body Slam, High Horsepower, Sucker Punch, Fire Punch |
+| Persian | 62 | Silk Scarf | Technician | Jolly | Fake Out, Body Slam, Icy Wind, Knock Off |
+| Suicune | 62 | Mystic Water | Inner Focus | Calm | Scald, Ice Beam, Tailwind, Calm Mind |
+| Crobat | 62 | Black Sludge | Infiltrator | Hasty | Brave Bird, Cross Poison, U-turn, Taunt |
+| Luxray | 62 | Muscle Band | Reckless | Naughty | Wild Charge, Crunch, Superpower, Ice Fang |
+| Purugly | 63 | Sitrus Berry | Defiant | Careful | Fake Out, Body Slam, Sucker Punch, Play Rough |
+
+### Jupiter, Spear Pillar
+
+| Pokemon | Lv | Item | Ability | Nature | Moves |
+|---|---:|---|---|---|---|
+| Galarian Weezing | 62 | Shuca Berry | Neutralizing Gas | Bold | Strange Steam, Sludge Bomb, Will-O-Wisp, Protect |
+| Zapdos | 62 | Magnet | Static | Timid | Thunderbolt, Hurricane, Heat Wave, Roost |
+| Tangrowth | 62 | Rocky Helmet | Regenerator | Relaxed | Giga Drain, Sleep Powder, Knock Off, Rage Powder |
+| Ampharos | 62 | Expert Belt | Static | Modest | Thunderbolt, Dragon Pulse, Focus Blast, Thunder Wave |
+| Muk | 62 | Black Sludge | Poison Touch | Lonely | Gunk Shot, Knock Off, Shadow Sneak, Drain Punch |
+| Skuntank | 63 | BlackGlasses | Aftermath | Naughty | Sucker Punch, Gunk Shot, Fire Blast, Protect |
+
+Barry's teams follow his pool: his starter, the two elements it lacks, Volcarona, Dragonite and Stakataka.
+
+### Barry beside a Turtwig player
+
+| Pokemon | Lv | Item | Ability | Nature | Moves |
+|---|---:|---|---|---|---|
+| Dragonite | 61 | Yache Berry | Multiscale | Brave | Dragon Claw, Extreme Speed, Fire Punch, Dragon Dance |
+| Volcarona | 61 | Charti Berry | Flame Body | Mild | Quiver Dance, Fiery Dance, Bug Buzz, Giga Drain |
+| Serperior | 61 | Miracle Seed | Contrary | Quirky | Leaf Storm, Glare, Dragon Pulse, Knock Off |
+| Stakataka | 61 | Leftovers | Beast Boost | Lax | Gyro Ball, Rock Slide, Body Press, Wide Guard |
+| Greninja | 61 | Expert Belt | Protean | Rash | Dark Pulse, Ice Beam, Gunk Shot, Water Shuriken |
+| Infernape | 62 | Muscle Band | Iron Fist | Hasty | Close Combat, Fire Punch, Thunder Punch, Mach Punch |
+
+### Barry beside a Chimchar player
+
+| Pokemon | Lv | Item | Ability | Nature | Moves |
+|---|---:|---|---|---|---|
+| Dragonite | 61 | Yache Berry | Multiscale | Brave | Dragon Claw, Extreme Speed, Fire Punch, Dragon Dance |
+| Volcarona | 61 | Charti Berry | Flame Body | Mild | Quiver Dance, Fiery Dance, Bug Buzz, Giga Drain |
+| Serperior | 61 | Miracle Seed | Contrary | Quirky | Leaf Storm, Glare, Dragon Pulse, Knock Off |
+| Stakataka | 61 | Leftovers | Beast Boost | Lax | Gyro Ball, Rock Slide, Body Press, Wide Guard |
+| Turtonator | 61 | Rocky Helmet | Shell Armor | Bashful | Flamethrower, Dragon Pulse, Body Press, Shell Trap |
+| Empoleon | 62 | Sitrus Berry | Torrent | Lonely | Swords Dance, Waterfall, Iron Head, Drill Peck |
+
+### Barry beside a Piplup player
+
+| Pokemon | Lv | Item | Ability | Nature | Moves |
+|---|---:|---|---|---|---|
+| Dragonite | 61 | Yache Berry | Multiscale | Brave | Dragon Claw, Extreme Speed, Fire Punch, Dragon Dance |
+| Volcarona | 61 | Charti Berry | Flame Body | Mild | Quiver Dance, Fiery Dance, Bug Buzz, Giga Drain |
+| Greninja | 61 | Expert Belt | Protean | Rash | Dark Pulse, Ice Beam, Gunk Shot, Water Shuriken |
+| Stakataka | 61 | Leftovers | Beast Boost | Lax | Gyro Ball, Rock Slide, Body Press, Wide Guard |
+| Turtonator | 61 | Rocky Helmet | Shell Armor | Bashful | Flamethrower, Dragon Pulse, Body Press, Shell Trap |
+| Torterra | 62 | Coba Berry | Thick Fat | Hardy | Wood Hammer, High Horsepower, Stone Edge, Rock Polish |
+
+## The ordinary trainers
+
+### Ranger Dwayne: hazards, then forced switches
+
+| Pokemon | Lv | Item | Ability | Nature | Moves |
+|---|---:|---|---|---|---|
+| Skarmory | 56 | Rocky Helmet | Filter | Impish | Stealth Rock, Brave Bird, Whirlwind, Body Press |
+| Golduck | 56 | Wise Glasses | Cloud Nine | Quiet | Scald, Yawn, Ice Beam, Psychic |
+| Arcanine | 56 | Persim Berry | Intimidate | Lonely | Flare Blitz, Roar, Extreme Speed, Will-O-Wisp |
+| Donphan | 57 | Soft Sand | Battle Armor | Sassy | Earthquake, Dragon Tail, Ice Shard, Knock Off |
+
+### Ace Trainer Rodolfo: the balanced six
+
+| Pokemon | Lv | Item | Ability | Nature | Moves |
+|---|---:|---|---|---|---|
+| Starmie | 56 | Mystic Water | Natural Cure | Timid | Surf, Psychic, Ice Beam, Recover |
+| Venusaur | 56 | Black Sludge | Chlorophyll | Relaxed | Sludge Bomb, Energy Ball, Earthquake, Sleep Powder |
+| Ninetales | 56 | Charcoal | Magic Guard | Mild | Fire Blast, Moonblast, Will-O-Wisp, Nasty Plot |
+| Gengar | 57 | Wise Glasses | Levitate | Hasty | Shadow Ball, Sludge Bomb, Focus Blast, Thunderbolt |
+| Snorlax | 56 | Leftovers | Thick Fat | Careful | Body Slam, Earthquake, Crunch, Fire Punch |
+| Flygon | 58 | Yache Berry | Levitate | Jolly | Earthquake, Outrage, Fire Punch, U-turn |
+
+### Ace Trainer Graham: the fighters
+
+| Pokemon | Lv | Item | Ability | Nature | Moves |
+|---|---:|---|---|---|---|
+| Hitmontop | 56 | Focus Sash | Technician | Impish | Fake Out, Close Combat, Sucker Punch, Stone Edge |
+| Hitmonchan | 56 | Black Belt | Iron Fist | Brave | Drain Punch, Ice Punch, Thunder Punch, Mach Punch |
+| Hitmonlee | 56 | Lum Berry | Unburden | Lonely | Hi Jump Kick, Stone Edge, Knock Off, Earthquake |
+| Breloom | 56 | Toxic Orb | Poison Heal | Jolly | Seed Bomb, Mach Punch, Stone Edge, Spore |
+| Lucario | 57 | Life Orb | Adaptability | Mild | Aura Sphere, Flash Cannon, Dark Pulse, Vacuum Wave |
+| Machamp | 58 | Expert Belt | No Guard | Adamant | Dynamic Punch, Stone Edge, Ice Punch, Bullet Punch |
+
+### Buck: the wall
+
+| Pokemon | Lv | Item | Ability | Nature | Moves |
+|---|---:|---|---|---|---|
+| Torkoal | 58 | Heat Rock | Drought | Quiet | Lava Plume, Earth Power, Yawn, Body Press |
+| Shuckle | 58 | Lum Berry | Solid Rock | Bold | Stealth Rock, Body Press, Knock Off, Rock Slide |
+| Umbreon | 58 | Leftovers | Synchronize | Calm | Foul Play, Moonlight, Toxic, Taunt |
+| Lickilicky | 58 | Toxic Orb | Poison Heal | Relaxed | Body Slam, Earthquake, Knock Off, Power Whip |
+| Claydol | 59 | Colbur Berry | Levitate | Sassy | Psychic, Earth Power, Ice Beam, Calm Mind |
+
+### Black Belt Griffin: Fake Out, then Guts
+
+| Pokemon | Lv | Item | Ability | Nature | Moves |
+|---|---:|---|---|---|---|
+| Mienshao | 58 | Expert Belt | Regenerator | Naive | Fake Out, Drain Punch, Triple Axel, U-turn |
+| Medicham | 58 | Muscle Band | Pure Power | Lax | Psycho Cut, Hi Jump Kick, Ice Punch, Bullet Punch |
+| Poliwrath | 58 | Sitrus Berry | Water Absorb | Docile | Waterfall, Circle Throw, Ice Punch, Bulk Up |
+| Hariyama | 59 | Flame Orb | Guts | Brave | Facade, Close Combat, Knock Off, Bullet Punch |
+
+### Tunnel grunt 1: rivals
+
+| Pokemon | Lv | Item | Ability | Nature | Moves |
+|---|---:|---|---|---|---|
+| Solrock | 57 | Sitrus Berry | Levitate | Hardy | Rock Slide, Zen Headbutt, Will-O-Wisp, Earthquake |
+| Lunatone | 57 | Wise Glasses | Levitate | Mild | Psychic, Power Gem, Ice Beam, Hypnosis |
+| Seviper | 57 | Black Sludge | Infiltrator | Rash | Sludge Bomb, Knock Off, Flamethrower, Sucker Punch |
+| Zangoose | 58 | Toxic Orb | Toxic Boost | Quirky | Facade, Close Combat, Night Slash, Quick Attack |
+
+### Tunnel grunt 2: punishers
+
+| Pokemon | Lv | Item | Ability | Nature | Moves |
+|---|---:|---|---|---|---|
+| Wobbuffet | 57 | Leftovers | Telepathy | Bashful | Counter, Mirror Coat, Encore, Safeguard |
+| Sableye | 57 | Lum Berry | Prankster | Careful | Will-O-Wisp, Foul Play, Knock Off, Recover |
+| Mandibuzz | 58 | Rocky Helmet | Overcoat | Bold | Foul Play, Roost, Air Slash, Taunt |
+
+### Tunnel grunt 3: Belly Drum behind screens
+
+| Pokemon | Lv | Item | Ability | Nature | Moves |
+|---|---:|---|---|---|---|
+| Electrode | 57 | Light Clay | Static | Naive | Light Screen, Reflect, Thunderbolt, Taunt |
+| Octillery | 57 | Scope Lens | Sniper | Quiet | Hydro Pump, Ice Beam, Fire Blast, Energy Ball |
+| Linoone | 58 | Sitrus Berry | Gluttony | Docile | Belly Drum, Extreme Speed, Seed Bomb, Shadow Claw |
+
+### 3F grunt 1: burn, then Hex
+
+| Pokemon | Lv | Item | Ability | Nature | Moves |
+|---|---:|---|---|---|---|
+| Talonflame | 57 | Sharp Beak | Gale Wings | Lonely | Will-O-Wisp, Dual Wingbeat, Flare Blitz, U-turn |
+| Banette | 57 | Expert Belt | Cursed Body | Brave | Poltergeist, Will-O-Wisp, Knock Off, Shadow Sneak |
+| Mismagius | 58 | Spell Tag | Levitate | Serious | Hex, Will-O-Wisp, Dazzling Gleam, Mystical Fire |
+
+### 3F grunt 2: poison that lasts
+
+| Pokemon | Lv | Item | Ability | Nature | Moves |
+|---|---:|---|---|---|---|
+| Qwilfish | 57 | Mystic Water | Intimidate | Naughty | Toxic Spikes, Waterfall, Poison Jab, Destiny Bond |
+| Salazzle | 57 | Wide Lens | Corrosion | Mild | Toxic, Venoshock, Flamethrower, Encore |
+| Swalot | 58 | Black Sludge | Gluttony | Sassy | Toxic, Venoshock, Giga Drain, Yawn |
+
+### 4F grunt 1: bugs
+
+| Pokemon | Lv | Item | Ability | Nature | Moves |
+|---|---:|---|---|---|---|
+| Yanmega | 57 | Wise Glasses | Tinted Lens | Quiet | Bug Buzz, Air Slash, Giga Drain, U-turn |
+| Pinsir | 57 | Silverpowder | Mold Breaker | Lax | X-Scissor, Close Combat, Earthquake, Stone Edge |
+| Heracross | 59 | Salac Berry | Moxie | Hardy | Megahorn, Close Combat, Rock Slide, Bulk Up |
+
+### 4F grunt 2: burns and Yawn
+
+| Pokemon | Lv | Item | Ability | Nature | Moves |
+|---|---:|---|---|---|---|
+| Magcargo | 57 | Passho Berry | Solid Rock | Mild | Lava Plume, Yawn, Earth Power, Power Gem |
+| Drapion | 58 | Scope Lens | Battle Armor | Rash | Throat Chop, Cross Poison, Earthquake, Toxic Spikes |
+| Camerupt | 59 | Shuca Berry | Solid Rock | Quiet | Lava Plume, Earth Power, Yawn, Rock Slide |
+
+The Toxic Orbs, the Flame Orb and the Focus Sash cannot be taken: trainers' items are safe from Thief and Trick.
+
+## Levels, in play order
+
+| Where | Highest before | Now |
+|---|---:|---:|
+| Dwayne, Rodolfo, Graham | 55, 64, 64 | 57, 58, 58 |
+| Buck, Griffin | 60, 58 | 59, 59 |
+| Mars and Jupiter, Stark Mountain (honour cap 61) | 65, 65 | 61, 61 |
+| Tunnel, 3F and 4F grunts | 54 to 55 | 58 to 59 |
+| Officers Somnu and Moira | 64, 62 | 60, 60 |
+| Officers Hesperid and Argo | 65, 62 | 61, 61 |
+| Tyche and Hermes | 56 | 61 |
+| Mars and Jupiter, Spear Pillar | 63 | 63 |
+| Cyrus 3 | 65 | 65 |
+
+The officers' teams are unchanged apart from their levels.
+
+## The checks
+
+"Quick" looks one turn ahead and "simplest" always uses its strongest move. Each figure is 160 battles over boxes 1 and 2. They compare fights and do not forecast Ian's result.
+
+| Fight | Quick wins | Simplest wins |
+|---|---:|---:|
+| Cyrus 2, for scale | 38% | 17% |
+| Mars, Stark Mountain, alone | 91% | 41% |
+| Jupiter, Stark Mountain, alone | 74% | 48% |
+
+The two in a row are another matter. The quick player won both in 2 of 120 tries, because it usually has only one or two Pokemon left after Mars. The careful player, which plans each turn and is much closer to a person, won both in 7 of 10. It lost 1.2 Pokemon to Mars on average, so the pair asks the player to beat her with one or two losses at most. If it proves too hard in play, the first dial is to drop one Pokemon from each team, Luxray and Kingdra first.
+
+At Spear Pillar, 24 random sixes played each version 12 times with the quick player.
+
+| Version | Won |
+|---|---:|
+| The placeholder, beside the old Barry | 68% |
+| Five each, beside the new Barry | 74% |
+| Six each, with Luxray and Muk (built) | 42% |
+| Six each, with Raikou and Kingdra | 25% |
+
+The ordinary trainers were not read. They were checked for legal data, unique items and natures, and nothing else.
