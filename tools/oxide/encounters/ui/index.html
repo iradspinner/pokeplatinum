@@ -3562,7 +3562,8 @@ function btBoxPicker(box) {
     chose the six ticked.` : box.blind ? " Blind trial: tick your own six." : " No reading has chosen a six from this box yet."}</p>
     <div class="bttree" style="max-height:220px;overflow-y:auto">${members.map(m => `<label class="btpick">
       <input type="checkbox" data-pick="${esc(m.label)}"${BT.six.includes(m.label) ? " checked" : ""}>
-      ${icon(m.constant)} <span>${esc(m.label)}</span> <span class="sub">${esc(m.ability || "")}, ${esc(m.area || "")}</span></label>`).join("")}</div>`;
+      ${icon(m.constant)} <span>${esc(m.label)}</span> <span class="sub">${esc(m.ability || "")}, ${
+        m.gender === "M" ? "male, " : m.gender === "F" ? "female, " : ""}${m.evolved_with && m.evolved_with.length ? `with ${esc(m.evolved_with.join(", "))}, ` : ""}${esc(m.area || "")}</span></label>`).join("")}</div>`;
   if (BT.six.length) {
     h += `<label class="inline"><input type="checkbox" id="btitemrule"${BT.itemRule ? " checked" : ""}> Items by the scorer's own rule</label>`;
     const stock = Object.entries(box.items || {});
@@ -3571,7 +3572,7 @@ function btBoxPicker(box) {
       if (!m) return;
       const mv = BT.moves[label] || [];
       h += `<div class="btset"><b>${i + 1}. ${esc(label)}${i === 0 ? " (leads)" : ""}</b>
-        <div class="mvs">${[0, 1, 2, 3].map(k => `<select data-mv="${esc(label)}" data-k="${k}"><option value="">-</option>${m.pool.map(p => `<option${mv[k] === p ? " selected" : ""}>${esc(p)}</option>`).join("")}</select>`).join("")}</div>
+        <div class="mvs">${[0, 1, 2, 3].map(k => `<select data-mv="${esc(label)}" data-k="${k}"><option value="">-</option>${m.pool.map(p => `<option value="${esc(p)}"${mv[k] === p ? " selected" : ""}>${esc(p)}${m.how && m.how[p] ? ` (${esc(m.how[p])})` : ""}</option>`).join("")}</select>`).join("")}</div>
         ${BT.itemRule ? "" : `<select data-item="${esc(label)}"><option value="">no item</option>${stock.map(([it, n]) => `<option value="${esc(it)}"${BT.items[label] === it ? " selected" : ""}>${esc(it)} (${n} held by the split)</option>`).join("")}</select>`}</div>`;
     });
     h += `<label>The trainer's file from another branch (empty: this tree)
@@ -3804,7 +3805,7 @@ function drawBtRight() {
       ${m.ok ? "" : "disabled"} class="${isOn(["move", m.name]) ? "on" : ""}" title="${esc(m.why || `${m.type || ""} ${m.cat || ""}`)}">${esc(m.name)}${m.maxpp ? ` <span class="sub">${m.pp}/${m.maxpp}</span>` : ""}</button>`).join("")}</div>
     <div class="btmenu">${menu.switches.map(s => `<button data-act='${esc(JSON.stringify(["switch", s.index]))}' class="${isOn(["switch", s.index]) ? "on" : ""}">
       to ${esc(s.species)} <span class="sub">${s.hp}/${s.maxhp}</span></button>`).join("")}${menu.trapped ? `<span class="sub">Trapped: no switch.</span>` : ""}</div></div>`;
-  if (BT.action && v.blind) h += `<div class="card"><div class="row"><button class="btgo" id="btroll"${BT.busy ? " disabled" : ""}>Play the turn</button></div>
+  if (BT.action && v.blind) h += `<div class="card"><div class="row"><button class="btgo" id="btblindgo"${BT.busy ? " disabled" : ""}>Play the turn</button></div>
     <p class="sub">A blind trial rolls every chance at its real odds.</p></div>`;
   if (BT.action && BT.preview) {
     h += `<div class="card"><h2>Its chance checks</h2><p class="sub">In order, each left to chance unless you pin it. A pin
@@ -3863,7 +3864,7 @@ $("#btleft").addEventListener("change", async ev => {
     BT.six = t.checked ? BT.six.concat([label]).slice(0, 6) : BT.six.filter(x => x !== label);
     if (t.checked && !BT.moves[label]) {
       const m = BT.box.members.find(x => x.label === label);
-      BT.moves[label] = m ? m.pool.slice(-4) : [];
+      BT.moves[label] = m ? (m.own || m.pool).slice(-4) : [];
     }
     drawBtLeft();
   } else if (t.id === "btitemrule") { BT.itemRule = t.checked; drawBtLeft(); }
@@ -3884,7 +3885,7 @@ $("#btleft").addEventListener("click", async ev => {
       const r = BT.box.reading;
       BT.six = r ? r.six.slice(0, 6) : [];
       BT.moves = {}; BT.items = {};
-      BT.box.members.forEach(m => { BT.moves[m.label] = (r && r.moves[m.label]) || m.pool.slice(-4); });
+      BT.box.members.forEach(m => { BT.moves[m.label] = (r && r.moves[m.label]) || (m.own || m.pool).slice(-4); });
     } catch (e) { toast(e.message, true); }
     BT.busy = false; drawBtLeft();
   } else if (t.id === "btstart") {
@@ -3950,7 +3951,7 @@ $("#btright").addEventListener("click", async ev => {
     BT.action = JSON.parse(t.dataset.act); BT.pins = {}; BT.outcomes = null; BT.follow = null; BT.needs = null;
     await btPreview();
   } else if (t.id === "btplay") await btPlay(BT.pins, null);
-  else if (t.id === "btroll") await btPlay({}, null);
+  else if (t.id === "btroll" || t.id === "btblindgo") await btPlay({}, null);
   else if (t.id === "btclear") { BT.pins = {}; await btPreview(); }
   else if (t.id === "btoverview") {
     t.disabled = true;

@@ -474,6 +474,46 @@ def check_branch(results):
                     same, f"{len(keys)} Pokemon"))
 
 
+def check_full_box(results):
+    """A blind trial's box is the reading's catches with what the reading
+    leaves out: every stone and held-item evolution in reach by the split,
+    TMs and tutors, and none that come later. Cyrus 2's box 2 is the one Ian
+    found short."""
+    old, new = lt.reading_box("cyrus_2", 2), lt.full_box("cyrus_2", 2)
+    split = new["split"]
+    late = [f"{r['label']}: {it}" for r in new["records"] for it in r["evolved_with"]
+            if not lt.bpool.reachable(0, it, split)]
+    late += [f"{r['label']}: {why}" for r in new["records"] for why in r["how_moves"].values()
+             if why.startswith(("TM", "HM")) and not lt.copies(split)["ITEM_" + why]]
+    lost = []
+    for r in old["records"]:
+        mine = [n for n in new["records"] if n["catch"] == r["catch"]]
+        if not mine or set(r["moves"]) - set().union(*(n["moves"] for n in mine)):
+            lost.append(r["label"])
+    stages = {r["label"] for r in new["records"]}
+    want = {"Ludicolo", "Nidoking", "Shiftry", "Florges", "Togekiss", "Honchkrow", "Steelix"}
+    results.append(("a blind trial's box adds the evolutions, TMs and tutors in reach and loses no catch or move",
+                    not late and not lost and want <= stages and not {"Lombre", "Onix", "Murkrow"} & stages
+                    and any(w == "tutor" for r in new["records"] for w in r["how_moves"].values()),
+                    f"{len(new['records'])} Pokemon; late {late[:3]}; lost {lost[:3]}; missing {sorted(want - stages)}"))
+    # One Shiny Stone too many warns; two forms of one catch are refused.
+    shiny = [r["label"] for r in new["records"] if "ITEM_SHINY_STONE" in r["evolved_with"]]
+    n = lt.copies(split)["ITEM_SHINY_STONE"]
+    recs = [r for r in new["records"] if r["label"] in shiny]
+    warned = lt.party_warnings((recs * 3)[:n + 1], [[]] * (n + 1), split)
+    by_catch = collections.defaultdict(list)
+    for r in new["records"]:
+        by_catch[r["catch"]].append(r["label"])
+    two = next(v[:2] for v in by_catch.values() if len(v) > 1)
+    try:
+        lt.setup_from_reading({"slug": "cyrus_2", "seed": 2, "six": two, "blind": True})
+        both = True
+    except lt.Refused:
+        both = False
+    results.append(("a blind party warns past the stones there are, and takes one form of a catch",
+                    bool(warned) and not both and not lt.party_warnings(recs[:1], [[]], split), f"{warned}; {two} refused: {not both}"))
+
+
 def refused(worker, req):
     try:
         worker.handle(req)
@@ -547,6 +587,7 @@ def main():
         check_calc_route(results, line)
         check_branch(results)
         check_blind(results)
+        check_full_box(results)
     finally:
         shutil.rmtree(folder, ignore_errors=True)
     width = max(len(label) for label, _ok, _note in results)
