@@ -682,6 +682,8 @@ def dex_detail(species):
             if mv not in own:
                 own.add(mv)
                 out["prevo_moves"].append(dict(brief(mv), level=lv, stage=prec.get("name")))
+    # Which moves its place in the line decides, for the lists' tags.
+    out["line_moves"] = pokedex.line_moves(root, species)
     # A mega is entered twice, once under the day method and once under the
     # night one, which is how the tree holds an alt-evolution. That is one
     # forme, not two evolutions.

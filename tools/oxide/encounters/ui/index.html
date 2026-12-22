@@ -684,7 +684,7 @@ table.facts td { padding: 1px 0; }
 /* Every way it learns a move, side by side. The two wrappers matter only when
    there is room for two columns: then each holds a long list and a short one. */
 #dexright { background: none; padding: 16px 16px 40px; container-type: inline-size; }
-.dexlists { display: grid; grid-template-columns: 11fr 12fr 10fr 10fr; gap: 10px; align-items: start; }
+.dexlists { display: grid; grid-template-columns: 14fr 12fr 10fr 10fr; gap: 10px; align-items: start; }
 .dexlists .pair { display: contents; }
 .dexlists .card, #dexright > .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 12px;
   padding: 10px 10px 12px; min-width: 0; overflow: visible; }
@@ -715,6 +715,13 @@ table.facts td { padding: 1px 0; }
 .movetab .own a { font-weight: 700; }
 .movetab .kind { color: var(--dim); font-size: 13.5px; }
 .movetab .at { font-size: 13.5px; }
+/* What the species' place in its line decides about a move: pink when having
+   it means holding off an evolution, quiet when it does not. */
+.movetab .ln { font-size: 13px; color: var(--dim); cursor: help; }
+.movetab .ln.hold { color: var(--place-ink); font-weight: 600; }
+.movetab .mv > div { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-width: 0; }
+.movetab .mv a { overflow: hidden; text-overflow: ellipsis; }
+@container (max-width: 1180px) { .movetab .mv > div { display: block; line-height: 1.25; } .movetab .mv .ln { display: block; } }
 .dexhero .evoline { font-size: 14.5px; }
 .dexhero .evoline .how { color: var(--dim); font-size: 13px; }
 .evoline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
@@ -1776,12 +1783,22 @@ function drawDexMoves(d, lineCard) {
   const dot = v => v ? v : `<span class="sub">&middot;</span>`;
   // A power of 1 is one the battle works out (Return, Grass Knot).
   const power = v => v === 1 ? `<span class="sub" title="Worked out in battle">var</span>` : dot(v);
-  const table = (list, from, head) => `<table class="learn movetab">
+  // A tag for a move only this stage gets, or gets sooner than the next one.
+  const lineTag = (m, key) => {
+    const n = !m.stage && key !== "egg" && (d.line_moves || {})[m.move];
+    if (!n || (n.at != null && n.at !== m.level)) return "";
+    // A machine or tutor move is tagged only when evolving would lose it.
+    if (key !== "level" && !(n.kind === "exclusive" && n.hold)) return "";
+    const text = n.kind === "exclusive" ? "Exclusive!" : n.kind === "early" ? `${n.by} Lvl${n.by === 1 ? "" : "s"} early`
+      : n.kind === "taught" ? `${n.how} later` : `Lv ${n.level} as ${n.stage}`;
+    return `<span class="ln${n.hold ? " hold" : ""}" title="${esc(n.says)}">${esc(text)}</span>`;
+  };
+  const table = (list, from, head, key) => `<table class="learn movetab">
     <thead><tr>${from ? `<th>${head}</th>` : ""}<th>Move</th><th>Type</th><th>Kind</th>
       <th class="num">Pow</th><th class="num">Acc</th></tr></thead>
     <tbody>${list.map(m => `<tr class="${m.class !== "STATUS" && d.types.includes(m.type) ? "own" : ""}">
       ${from ? `<td class="num at">${from(m)}</td>` : ""}
-      <td class="mv"><a href="#" data-mv="${m.move}" title="${esc(m.label)}">${esc(m.label)}</a></td>
+      <td class="mv"><div><a href="#" data-mv="${m.move}" title="${esc(m.label)}">${esc(m.label)}</a>${lineTag(m, key)}</div></td>
       <td>${m.type ? typeChip(m.type, "mini") : ""}</td><td class="kind">${MOVE_KIND[m.class] || ""}</td>
       <td class="num">${power(m.power)}</td><td class="num">${dot(m.accuracy)}</td></tr>`).join("")}</tbody></table>`;
   // Each earlier stage's moves under its own heading, nearest stage first.
@@ -1793,12 +1810,13 @@ function drawDexMoves(d, lineCard) {
       "Learnt by level-up before evolving, and on none of this species' own lists")
       : byStage(all.filter(m => m.stage), from, head, "An egg move of the earlier stage, kept through evolving");
     return `<section class="card" data-list="${key}"><h2>${label}<span class="num">${all.length}</span></h2>
-      ${list.length ? table(list, from, head) : early ? "" : `<p class="sub">None.</p>`}${early}</section>`;
+      ${list.length ? table(list, from, head, key) : early ? "" : `<p class="sub">None.</p>`}${early}</section>`;
   };
   const [level, machine, tutor, egg] = DEX_MOVE_LISTS.map(card);
   $("#dexright").innerHTML = `<div class="dexlists"><div class="pair">${level}${egg}</div>
     <div class="pair">${machine}${tutor}</div></div>
-    <p class="sub">Bold moves share a type with ${esc(d.name)}. Click a move for its details.</p>
+    <p class="sub">Bold moves share a type with ${esc(d.name)}. Click a move for its details.${Object.keys(d.line_moves || {}).length
+      ? " A pink tag marks a move you get, or get that early, only by holding off an evolution." : ""}</p>
     ${lineCard}
     <aside id="dexmove" hidden></aside>`;
   $("#dexright").scrollTop = 0;
