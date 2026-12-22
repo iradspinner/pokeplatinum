@@ -36,6 +36,7 @@ import functools
 import json
 import os
 import re
+import subprocess
 import sys
 
 from . import calc_export
@@ -331,6 +332,37 @@ def _all_sets(root, stamp, moves_version):
             key = label if seen[species] == 1 else f"{label} Slot{seen[species]}"
             out.setdefault(species, {})[key] = entry
     return out
+
+
+def branch_file(root, branch, stem):
+    """A trainer's file as another branch has it. ValueError with the reason
+    where the name is no branch or the branch has no such file."""
+    if not re.fullmatch(r"[A-Za-z0-9_.][A-Za-z0-9_./~^-]*", branch or "") or not re.fullmatch(r"\w+", stem or ""):
+        raise ValueError(f"{branch!r} is not a branch or commit name")
+    run = subprocess.run(["git", "-C", root, "show", f"{branch}:res/trainers/data/{stem}.json"],
+                         capture_output=True, text=True)
+    if run.returncode:
+        raise ValueError(f"no res/trainers/data/{stem}.json on {branch}: {run.stderr.strip()}")
+    return json.loads(run.stdout)
+
+
+def sets_with(root, stem, data):
+    """all_sets with one trainer's team taken from `data`, a branch's version
+    of its file, under the set names it has already, so the calculator shows
+    the team a battle against that branch meets."""
+    sets = all_sets(root)
+    trainer_id = _tables(root)["ids"]["TRAINER_" + stem.upper()]
+    label = next((re.sub(r" Slot\d+$", "", k) for by in sets.values() for k, e in by.items()
+                  if e["tr_id"] == trainer_id), None)
+    if label is None:
+        raise ValueError(f"the calculator has no team for {stem}")
+    out = {sp: {k: e for k, e in by.items() if e["tr_id"] != trainer_id} for sp, by in sets.items()}
+    label = re.sub(r"^Lvl \d+", f"Lvl {min(m['level'] for m in data['party'])}", label)
+    seen = {}
+    for species, entry in build_trainer(root, stem, data):
+        seen[species] = seen.get(species, 0) + 1
+        out.setdefault(species, {})[label if seen[species] == 1 else f"{label} Slot{seen[species]}"] = entry
+    return {sp: by for sp, by in out.items() if by}
 
 
 def main(argv=None):

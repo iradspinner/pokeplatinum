@@ -241,6 +241,8 @@ The rule code is mono in `--error` or `--warn`; the message is `--ink`; the "a t
 
 ## 7. Dex view
 
+Since 2026-12-22 the page gives its space to what a species is chosen for (Ian: too much of the centre held nothing, or the weight, the entry and the note against the real species). The species column runs: name, types and evolution line; abilities, each name the largest text after the species' own, with what it does; base stats; damage taken, only the types that differ from ×1, a row for each multiplier. Weight, gender, held item and entry fold away at its foot. The rest of the page holds all four move lists side by side (two by two on a narrow window), then where the line is met. A clicked move opens in the corner over the page, so the lists stay in view. A move only this stage of the line learns is tagged "Exclusive!", and one it learns sooner than the next stage "9 Lvls early" (Ian, after the Platinum Kaizo dex); the tag is pink when having the move means holding off an evolution, and quiet when it does not. "TM32 later" means the later stages learn it only that way, and "Lv 45 as Lombre" that an earlier stage held back gets it sooner. Where a section below says otherwise, this paragraph wins.
+
 ### List rows
 
 36px: icon, name, two mini type chips, and the base-stat total in mono with its delta. A new species shows "new" in `--place-ink`. Deltas are `--mass` when up and `--dim` when down; a stat change is information, not the one number to act on, so it does not use gold.

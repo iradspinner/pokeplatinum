@@ -239,6 +239,103 @@ def _pre_evolutions(root, species_tuple):
     return out
 
 
+def later_stages(root, species):
+    """The species this one evolves into, and theirs, nearest first. A forme
+    (a mega) is not a stage."""
+    out, frontier = [], [species]
+    while frontier:
+        nxt = []
+        for s in frontier:
+            for evo in (load(root, s) or {}).get("evolutions") or []:
+                if evo["into"] and not evo["form"] and evo["into"] != species and evo["into"] not in out:
+                    out.append(evo["into"])
+                    nxt.append(evo["into"])
+        frontier = nxt
+    return out
+
+
+def _leaves_at(rec):
+    """The level a species evolves at: the lowest of its evolutions by level,
+    0 when it can evolve at any time (a stone), None when it never does."""
+    evos = [e for e in rec["evolutions"] if e["into"] and not e["form"]]
+    return min(e.get("level") or 0 for e in evos) if evos else None
+
+
+def line_moves(root, species):
+    """{MOVE: note} for the moves where a species' place in its line matters
+    (Ian, 2026-12-22, after the Platinum Kaizo dex): one no other stage on its
+    path learns in any way, and one it learns by level-up sooner than a later
+    stage does. Another branch, such as Eevee's other seven, is not on its path.
+
+    A note's kind is "exclusive"; "early", with `by` levels; "taught", when the
+    later stages learn it only by the machine or tutor in `how`; or "sooner",
+    when an earlier stage held back learns it at `level`. `at` is the species'
+    own level for it. `hold` is true when
+    having the move means putting off an evolution, since it comes after the
+    level the species evolves at. `says` spells it out."""
+    rec = load(root, species)
+    later = [load(root, s) for s in later_stages(root, species)]
+    earlier = [load(root, s) for s in earlier_stages(root, species)]
+    if not later and not earlier:
+        return {}
+    machine = {mv: tm for tm, mv in machines(root).items()}
+
+    def levels(r):
+        out = {}
+        for lv, mv in r["learnset"]:
+            out[mv] = min(lv, out.get(mv, lv))
+        return out
+
+    def taught(r, mv):
+        return next((tm for tm in r["by_tm"] if machine.get(mv) == tm), None) or (
+            "Tutor" if mv in r["by_tutor"] else None)
+    own, leaves = levels(rec), _leaves_at(rec)
+    ahead, behind = [(r, levels(r)) for r in later], [(r, levels(r)) for r in earlier]
+    reached = _leaves_at(earlier[0]) if earlier else 1
+    every = lambda r: ({mv for _lv, mv in r["learnset"]} | set(r["by_tutor"]) | set(r["egg_moves"])
+                       | {mv for mv, tm in machine.items() if tm in r["by_tm"]})
+    others = set().union(*(every(r) for r in later + earlier))
+    out = {}
+    for mv in every(rec) - set(rec["egg_moves"]):
+        # An evolution move (level 0) comes on evolving into the species.
+        at = None if mv not in own else own[mv] or reached or 1
+        hold = bool(later) and (at is None or at > leaves)
+        if mv not in others:
+            out[mv] = {"kind": "exclusive", "hold": hold, "says": "No other stage of its line learns it" + (
+                f"; it evolves at level {leaves}" if leaves else "")}
+            continue
+        if at is None:
+            continue
+        nexts = [(lv[mv], r["name"]) for r, lv in ahead if mv in lv]
+        if nexts:
+            soonest, name = min(nexts)
+            if soonest > at:
+                out[mv] = {"kind": "early", "by": soonest - at, "at": own[mv], "hold": hold,
+                           "says": ", ".join(f"{n} learns it at {lv}" for lv, n in sorted(nexts)) + (
+                               f"; it evolves at level {leaves}" if leaves else "")}
+                continue
+        elif later:
+            ways = [(taught(r, mv), r["name"]) for r in later]
+            ways = [(w, n) for w, n in ways if w]
+            inherits = any(mv in r["egg_moves"] for r in later + earlier)
+            if ways and not inherits:
+                out[mv] = {"kind": "taught", "how": ways[0][0], "at": own[mv], "hold": False,
+                           "says": "Its later stages learn it only from "
+                                   + ("a tutor" if ways[0][0] == "Tutor" else ways[0][0])}
+            elif not inherits and not any(mv in every(r) for r in later):
+                out[mv] = {"kind": "exclusive", "hold": hold, "says": "No later stage of its line learns it" + (
+                    f"; it evolves at level {leaves}" if leaves else "")}
+            if mv in out:
+                continue
+        held = [(lv[mv], r["name"]) for r, lv in behind
+                if mv in lv and (_leaves_at(r) or 0) < lv[mv] < at]
+        if held:
+            lv, name = min(held)
+            out[mv] = {"kind": "sooner", "level": lv, "stage": name, "at": own[mv], "hold": False,
+                       "says": f"{name} learns it at {lv}, if it is held back from evolving"}
+    return out
+
+
 def delta(root, species, ref="main"):
     """What changed from vanilla: None for an unchanged species, {"new": True}
     for one this project added, otherwise only the fields that moved."""

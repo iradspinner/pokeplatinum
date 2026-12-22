@@ -29,6 +29,7 @@ Pokemon after a faint and can pin the trainer's.
 import argparse
 import collections
 import datetime
+import functools
 import hashlib
 import json
 import math
@@ -51,7 +52,10 @@ from ..balance import plniche
 from ..balance import plplan
 from ..balance import plscore
 from ..balance import plteam
+from ..balance import pool as bpool
+from ..balance import splits as bsplits
 from . import calc_trainers
+from . import pokedex
 
 # Where lines are kept, and the notes Ian leaves where the game did
 # something else (OXIDE_LINES moves them, for the tests).
@@ -1031,9 +1035,11 @@ _BOXES = {}
 
 
 def reading_fights():
-    """Goal 3's single battles, the fights a reading reads."""
-    return [{"slug": f["slug"], "name": f["name"], "split": f["split"], "kind": f["kind"]}
-            for f in plgoal3.fights()]
+    """Goal 3's single battles, the fights a reading reads, each with its
+    trainers' files so the Trainers tab can open one."""
+    stems = {t["tr_id"]: t["stem"] for t in bdata.oxide_trainers().values()}
+    return [{"slug": f["slug"], "name": f["name"], "split": f["split"], "kind": f["kind"],
+             "stems": [stems[i] for i in f["ids"] if i in stems]} for f in plgoal3.fights()]
 
 
 def latest_reading(slug, seed, labels):
@@ -1085,6 +1091,266 @@ def reading_box(slug, seed):
            "reading": latest_reading(slug, seed, labels)}
     _BOXES[k] = out
     return out
+
+
+@functools.lru_cache(maxsize=None)
+def copies(split):
+    """{item constant: copies the player can have by the split's end}: balls,
+    hidden items, gifts, trainers' rewards with their "x2", and a TM a
+    counter sells once; anything else a mart sells counts 99."""
+    out = collections.Counter()
+
+    def upto(s):
+        return s in bpool.SPLITS and bpool.split_index(s) <= bpool.split_index(split)
+    for s, _m, it, _how in bsplits.items():
+        out[it] += upto(s)
+    for s, _m, it in bsplits.gifts():
+        out[it] += upto(s)
+    # trainer_rewards drops the count, so it is read again from the same
+    # comment lines, which it lists in the same order.
+    block = bsplits._between(bsplits._read("res", "field", "scripts", "scripts_battles.s"),
+                             "@ place_rewards.py: trainer rewards (begin)", "@ place_rewards.py: trainer rewards (end)")
+    counts = [int((part.strip().split(" x") + ["1"])[1]) for _t, items, _f in bsplits._REWARD.findall(block)
+              for part in items.split(",")]
+    for (s, _t, it), n in zip(bsplits.trainer_rewards(), counts):
+        out[it] += n * upto(s)
+    once = bsplits.sold_once()
+    for s, _t, it in bsplits.marts():
+        if upto(s):
+            out[it] += 1 if it in once else 99
+    return out
+
+
+def every_path(rec, split, cap, places, coin):
+    """Every way this catch can have evolved by the fight: [[(species, the
+    level it can first be that stage, the item it takes or None)]], each path
+    as far as it goes. plteam.chain's rules, and with them what it leaves out:
+    stones and held items the player can have by the split, and every branch
+    rather than the coin's pick."""
+    def onward(sp, lvl):
+        d = plteam.mon_data(sp)
+        for e in d.get("evolutions") or []:
+            kind, target, at, item = e[0], e[-1], None, None
+            if kind == "EVO_LEVEL" or kind in plteam._LEVEL_IF:
+                if isinstance(e[1], int) and (kind == "EVO_LEVEL" or plteam._LEVEL_IF[kind](d, rec["gender"], coin)):
+                    at = max(e[1], lvl)
+            elif kind == "EVO_LEVEL_KNOW_MOVE":
+                learned = [lv for lv, mv in d["learnset"]["by_level"] if mv == e[1]]
+                at = max(lvl, min(learned)) if learned else None
+            elif kind.startswith(("EVO_USE_ITEM", "EVO_LEVEL_WITH_HELD_ITEM")):
+                wants = {"EVO_USE_ITEM_FEMALE": "F", "EVO_USE_ITEM_MALE": "M"}.get(kind)
+                if bpool.reachable(0, e[1], split) and wants in (None, rec["gender"]):
+                    at, item = lvl, e[1]
+            elif kind.startswith("EVO_LEVEL_") and kind[len("EVO_"):] in places:
+                at = lvl
+            if at is not None and at <= cap:
+                yield target, at, item
+
+    out = []
+
+    def walk(path):
+        nxt = {n[0]: n for n in onward(path[-1][0], path[-1][1])}      # a day and a night row are one way
+        for n in nxt.values():
+            walk(path + [n])
+        if not nxt:
+            out.append(path)
+    walk([(rec["caught"], min(rec["caught_level"], cap), None)])
+    return out
+
+
+# ---- what the setup screen shows ----------------------------------------------------------------------
+
+NATURE_ORDER = ("at", "df", "sp", "sa", "sd")      # the game's own order, for a nature's two stats
+
+
+def stats_at(species, level, nature, ivs, evs=None):
+    """The six stats the summary screen would show, by the game's formula,
+    from the calculator blob's base stats; None for a species it lacks."""
+    bs = (fs.calc.blob()["poks"].get(species) or {}).get("bs")
+    if not bs:
+        return None
+    n = calc_trainers.NATURES.index(nature) if nature in calc_trainers.NATURES else 0
+    up, down = NATURE_ORDER[n // 5], NATURE_ORDER[n % 5]
+    out = {}
+    for k in ("hp", "at", "df", "sa", "sd", "sp"):
+        core = (2 * bs[k] + ivs.get(k, 0) + (evs or {}).get(k, 0) // 4) * level // 100
+        if k == "hp":
+            out[k] = 1 if species == "Shedinja" else core + level + 10
+        else:
+            v = core + 5
+            out[k] = v if up == down else v * 110 // 100 if k == up else v * 90 // 100 if k == down else v
+    return out
+
+
+@functools.lru_cache(maxsize=None)
+def _descriptions():
+    """{move constant: the game's own description}."""
+    return {c: re.sub(r"\s+", " ", " ".join(r["description"]) if isinstance(r.get("description"), list)
+                      else r.get("description") or "") for c, r in pokedex.moves(bdata.ROOT).items()}
+
+
+@functools.lru_cache(maxsize=None)
+def move_info(name):
+    mv = fs.Move(name)
+    return {"name": name, "type": mv.type, "cat": mv.cat, "power": mv.power, "acc": mv.acc, "pp": mv.pp,
+            "pri": mv.pri, "text": _descriptions().get(mv.const, "")}
+
+
+def box_view(box):
+    """A box as the setup screen draws it: its members with their types and
+    stats, and every move any of them could take, once each."""
+    poks = fs.calc.blob()["poks"]
+    members = []
+    for m, r in zip(box["members"], box["records"]):
+        members.append(dict(m, catch=r["catch"], nature=r["nature"], ivs=r["ivs"], evs=r["evs"],
+                            types=(poks.get(r["species"]) or {}).get("types") or [],
+                            stats=stats_at(r["species"], r["level"], r["nature"], r["ivs"], r["evs"])))
+    names = {n for m in members for n in m["pool"]}
+    return dict({k: v for k, v in box.items() if k != "records"}, members=members,
+                moves={n: move_info(n) for n in names})
+
+
+def other_teams(stem):
+    """The branches whose file for this trainer differs from the tree's: the
+    newest branch for each different version, newest first."""
+    rel = f"res/trainers/data/{stem}.json"
+
+    def git(*a):
+        return subprocess.run(["git", "-C", bdata.ROOT, *a], capture_output=True, text=True).stdout.strip()
+    seen, out = {git("hash-object", rel)}, []
+    refs = git("for-each-ref", "--sort=-committerdate", "--format=%(refname:short)%09%(committerdate:short)",
+               "refs/heads", "refs/remotes").splitlines()[:60]
+    for ref, date in (r.split("\t") for r in refs if "\t" in r):
+        if ref.split("/")[-1] in ("main", "HEAD"):         # main is vanilla Platinum
+            continue
+        blob = git("rev-parse", "--verify", "--quiet", f"{ref}:{rel}")
+        if blob and blob not in seen:
+            seen.add(blob)
+            out.append({"branch": ref, "date": date})
+    return out[:6]
+
+
+def team_view(slug, seed, branch=None):
+    """The team a fight's box meets, from this tree or from `branch`, as the
+    battle will field it: what the Trainers tab shows, with each stat."""
+    box = reading_box(slug, seed)
+    t = fight_trainers(box["fight"])[1][box["variant"]]
+    try:
+        data = calc_trainers.branch_file(bdata.ROOT, branch, t["stem"]) if branch else None
+    except ValueError as exc:
+        raise Refused(str(exc))
+    if data is None:
+        with open(os.path.join(bdata.ROOT, "res", "trainers", "data", t["stem"] + ".json"), encoding="utf-8") as fh:
+            data = json.load(fh)
+    poks, foes = fs.calc.blob()["poks"], []
+    for (species, s), raw in zip(calc_trainers.build_trainer(bdata.ROOT, t["stem"], data), data["party"]):
+        foes.append({"species": species, "constant": raw["species"], "level": s["level"], "nature": s["nature"],
+                     "ability": s["ability"], "item": s.get("item"), "gender": s["gender"],
+                     "types": (poks.get(species) or {}).get("types") or [],
+                     "stats": stats_at(species, s["level"], s["nature"], s["ivs"], s["evs"]),
+                     "moves": [move_info(m) for m in s["moves"]]})
+    return {"slug": slug, "seed": int(seed), "branch": branch or None, "trainer": t.get("name"), "stem": t["stem"],
+            "tr_id": t["tr_id"], "foes": foes, "others": other_teams(t["stem"])}
+
+
+def party_check(req):
+    """What a party would be refused or warned for, before the fight starts."""
+    if not req.get("six"):
+        return {"refused": None, "warnings": []}
+    try:
+        setup = setup_from_reading(req)
+    except Refused as exc:
+        return {"refused": str(exc), "warnings": []}
+    return {"refused": None, "warnings": setup["party_warnings"]}
+
+
+_FULL = {}
+
+
+def full_box(slug, seed):
+    """A reading's box as a player would have it, for a blind trial: the same
+    catches at the same level, nature and IVs, but with what the reading
+    leaves out (Ian, 2026-12-22, who found box 2 short of evolutions and
+    moves): evolutions by stone or held item, the TMs, HMs and tutors in
+    reach by the split, and each stage's level-up moves for as long as the
+    player cares to hold it back. A catch that can become two Pokemon is
+    listed as each, and a party takes one of them. `how` says where each move
+    comes from."""
+    k = (slug, int(seed))
+    if k in _FULL:
+        return _FULL[k]
+    box = reading_box(slug, seed)
+    f = next(x for x in plgoal3.fights() if x["slug"] == slug)
+    split, cap, places = f["split"], box["level"], plgoal3.places(f)
+    names, blob, have = plteam.move_names(), fs.calc.blob()["poks"], copies(split)
+    machines, tutors = pokedex.machines(bdata.ROOT), bpool._tutor_splits()
+    recs, seen = [], collections.Counter()
+    for old in box["records"]:
+        coin = random.Random(f"evolution / goal 3 / box {box['seed']} / {old['area']}").randrange(1 << 16)
+        for path in every_path(old, split, cap, places, coin):
+            caught = path[0][1]
+            how = {}
+            for mv in [mv for lv, mv in plteam.mon_data(path[0][0])["learnset"]["by_level"] if 0 < lv <= caught][-4:]:
+                how.setdefault(mv, "at capture")
+            later = []
+            for i, (sp, frm, _item) in enumerate(path):
+                for lv, mv in plteam.mon_data(sp)["learnset"]["by_level"]:
+                    if lv == 0 and i:
+                        later.append((frm, mv, f"evolving into {plteam.species_name(sp)}"))
+                    elif caught < lv <= cap and lv >= frm:
+                        later.append((lv, mv, f"{plteam.species_name(sp)} {lv}"))
+            for _lv, mv, why in sorted(later, key=lambda x: x[0]):
+                how.setdefault(mv, why)
+            own = [names[mv] for mv in how if mv in names]
+            for sp, _frm, _item in path:
+                rec = pokedex.load(bdata.ROOT, sp) or {}
+                for m in rec.get("by_tm") or []:
+                    if have.get("ITEM_" + m) and m in machines:
+                        how.setdefault(machines[m], m)
+                for mv in rec.get("by_tutor") or []:
+                    if mv in tutors and bpool.split_index(tutors[mv]) <= bpool.split_index(split):
+                        how.setdefault(mv, "tutor")
+            final = path[-1][0]
+            name = plteam.species_name(final)
+            seen[name] += 1
+            how = {names[mv]: why for mv, why in how.items() if mv in names}
+            recs.append(plteam.record(
+                final, cap, "Hardy", (blob.get(name) or {}).get("abilities", {}).get("0"), 15, list(how),
+                label=name if seen[name] == 1 else f"{name} ({old['area']})", gender=old["gender"], line=old["line"],
+                caught=old["caught"], caught_level=old["caught_level"], area=old["area"], catch=old["catch"],
+                how_moves=how, own=own, evolved_with=[it for _s, _l, it in path if it]))
+    out = dict(box, records=recs, reading=None, blind=True,
+               members=[{"label": r["label"], "species": r["species"], "constant": r["constant"], "level": r["level"],
+                         "ability": r["ability"], "pool": r["moves"], "area": r["area"], "gender": r["gender"],
+                         "how": r["how_moves"], "own": r["own"],
+                         "evolved_with": [f"{calc_trainers._item_name(it)} ({n_left(have, it)})"
+                                          for it in r["evolved_with"]]} for r in recs])
+    _FULL[k] = out
+    return out
+
+
+def n_left(have, item):
+    """How many the player can have, in words: none counted means only wild
+    Pokemon hold it, so as many as are caught."""
+    n = have.get(item, 0)
+    return "any number" if n == 0 or n >= 99 else f"{n} by now"
+
+
+def party_warnings(recs, moves, split):
+    """What a blind party asks for beyond the copies the player can have by
+    now: a stone, or a single-use TM. Flagged, never blocked, as the tester's
+    other rules are."""
+    have, used = copies(split), collections.defaultdict(list)
+    for r, mv in zip(recs, moves):
+        for it in r["evolved_with"]:
+            used[it].append(r["label"])
+        for m in mv:
+            why = r["how_moves"].get(m, "")
+            if re.fullmatch(r"(TM|HM)\d+", why):
+                used["ITEM_" + why].append(f"{r['label']}'s {m}")
+    return [f"{calc_trainers._item_name(it) or it[5:]}: {', '.join(who)} need {len(who)}, and there "
+            f"{'is' if have[it] == 1 else 'are'} {have[it]} by {split}'s split"
+            for it, who in used.items() if 0 < have.get(it, 0) < len(who)]
 
 
 def stock_items(stock):
@@ -1294,10 +1560,12 @@ def _constant_of(b, m):
     c = (b.st["pokemon"].get(m.key) or {}).get("constant")
     if c:
         return c
-    try:
-        return species_constant(m.species)
-    except Refused:
-        return None
+    for name in (m.species, m.species.split("-")[0]):          # Deoxys-Attack draws as Deoxys
+        try:
+            return species_constant(name)
+        except Refused:
+            continue
+    return None
 
 
 def mon_view(b, m, side, i):
@@ -1343,6 +1611,8 @@ def mon_view(b, m, side, i):
     if m.protecting:
         vol.append("protected")
     out["volatile"] = vol
+    rec = b.st["pokemon"].get(m.key) or {}
+    out.update({k: rec[k] for k in ("nature", "ivs", "evs") if k in rec})      # for "Open in Calc"
     if i == side.active:
         out["speed"] = b.speed(m)
     return out
@@ -1481,11 +1751,14 @@ def damage_rows(b, att, dfn):
             hits = ", ".join(f"{h} hits {w / tot:.0%}" for h, w in odds)
             note = f"the row counts {rh} hits; {hits}"
         else:
+            # A rising move (Triple Kick, Triple Axel) counts one hit in
+            # row_hits, for the AI's sake, but its row adds all three.
+            rh = 3 if mv.effect in fs.RISING else rh
             plain = [fs.use_damage(att, mv, d, rh) for d in plain]
             crit = [fs.use_damage(att, mv, d, rh) for d in crit]
             ko = sum(1 for d in plain if d >= dfn.hp) / n
             ko_crit = sum(1 for d in crit if d >= dfn.hp) / n
-            note = f"{rh} hits" if rh > 1 else ""
+            note = f"all {rh} hits" if rh > 1 else ""
         holds = dfn.hp == dfn.maxhp and (dfn.item == "Focus Sash" or (dfn.ability == "Sturdy"
                                                                        and att.ability != "Mold Breaker"))
         rows.append({"move": mv.name, "type": mv.type, "cat": mv.cat, "rolls": plain, "crit_rolls": crit,
@@ -1559,6 +1832,13 @@ def finished(b):
     return None
 
 
+def blind_checks(checks):
+    """A turn's checks as a blind trial shows them: what the trainer chose,
+    without the odds or the choices it passed over."""
+    return [dict(ch, probs=None, options=[ch["options"][ch["outcome"]]], outcome=0)
+            if ch["kind"] in ("ai", "replacement") and ch.get("options") else ch for ch in checks]
+
+
 class Node:
     def __init__(self, nid, parent, kind, b, **kw):
         self.id, self.parent, self.kind, self.b = nid, parent, kind, b
@@ -1587,8 +1867,16 @@ class Line:
         self.nodes = {0: Node(0, None, "root", b)}
         self.next_id = 1
         self.overviews = {}
+        # A blind trial (Ian, 2026-12-22) is played as the game is: no AI
+        # odds, no pins, no going back. `pending` is the turn that stopped
+        # for a replacement, the only one a blind line may take pins for.
+        self.blind = bool(setup.get("blind"))
+        self.pending = None
         self.fight_level = setup.get("level")
-        self.warnings = {"gaps": gap_warnings(b), "rules": rule_warnings(setup, b, split, self.fight_level)}
+        t = fight_trainers(setup["fight"])[1][setup.get("variant") or 0]
+        self.trainer = {"stem": t["stem"], "tr_id": t["tr_id"]}
+        self.warnings = {"gaps": gap_warnings(b), "rules": (setup.get("party_warnings") or [])
+                         + rule_warnings(setup, b, split, self.fight_level)}
 
     # -- growing the tree
 
@@ -1633,6 +1921,27 @@ class Line:
                          followed=followed)
         self.save()
         return {"node": child.id}
+
+    def play_blind(self, nid, action, pins, seed=None):
+        """Play a blind trial's turn: from the newest position only, at real
+        odds, with no pin but the replacement a stopped turn asked for."""
+        n = self.node(nid)
+        if n.id != max(self.nodes):
+            raise Refused("a blind trial goes on from its newest position only")
+        if self.pending:
+            p, key = self.pending, self.pending["needs"]["key"]
+            if list(action) != p["action"] or key not in (pins or {}):
+                raise Refused("choose who comes in first")
+            pins, seed = dict(p["pins"], **{key: pins[key]}), p["seed"]
+        elif pins:
+            raise Refused("a blind trial pins nothing")
+        else:
+            seed = None
+        out = self.play(nid, action, pins, seed=seed)
+        self.pending = dict(out, action=list(action)) if "needs" in out else None
+        if "checks" in out:
+            out["checks"] = blind_checks(out["checks"])
+        return out
 
     # -- the overview, and following one of its outcomes
 
@@ -1751,22 +2060,30 @@ class Line:
         b = n.b
         out = {"line": self.name, "node": n.id, "kind": n.kind, "fight": self.setup["fight"],
                "label": self.setup.get("label") or fight_label(self.setup["fight"]),
-               "split": self.split, "branch": self.setup.get("branch"),
+               "split": self.split, "branch": self.setup.get("branch"), "trainer_file": self.trainer,
                "player": side_view(b, b.p), "trainer": side_view(b, b.b), "field": field_view(b),
                "finished": finished(b), "warnings": self.warnings, "path": self.path(n.id),
                "checks": n.checks, "dropped": n.dropped, "chance": n.chance, "path_chance": self.path_chance(n.id),
                "action": n.action,
                "pins": n.pins, "edits": n.edits, "followed": n.followed}
         if not finished(b):
-            mixed, parts = ai_odds(b)
-            out["ai"] = {"odds": sorted(mixed.items(), key=lambda x: -x[1]),
-                         "by_quick": [{"quick": q, "p": pq, "odds": rows} for q, pq, rows in parts]}
-            out["scores"] = ai_scores(b)
+            if not self.blind:
+                mixed, parts = ai_odds(b)
+                out["ai"] = {"odds": sorted(mixed.items(), key=lambda x: -x[1]),
+                             "by_quick": [{"quick": q, "p": pq, "odds": rows} for q, pq, rows in parts]}
+                out["scores"] = ai_scores(b)
             out["order"] = order_view(b)
             out["damage"] = {"mine": damage_rows(b, b.p.cur(), b.b.cur()),
                              "theirs": damage_rows(b, b.b.cur(), b.p.cur())}
             out["menu"] = menu(b)
         out["tree"] = self.tree_view()
+        out["blind"] = self.blind
+        if self.blind:
+            # An outcome's chance counts the AI's odds, so it goes with them.
+            out.update(checks=blind_checks(n.checks), chance=None, path_chance=None)
+            out["tree"]["summary"] = None
+            for row in out["tree"]["nodes"]:
+                row.update(chance=None, path=None)
         return out
 
     def path(self, nid):
@@ -2253,7 +2570,8 @@ def setup_from_reading(req):
     """A setup from a reading's box: six of its members by label, in party
     order, each with four moves from its pool, and items (None: the
     scorer's own rule)."""
-    box = reading_box(req["slug"], req["seed"])
+    blind = bool(req.get("blind"))
+    box = (full_box if blind else reading_box)(req["slug"], req["seed"])
     by_label = {r["label"]: r for r in box["records"]}
     six = req.get("six") or []
     if not six:
@@ -2267,16 +2585,23 @@ def setup_from_reading(req):
         mv = (req.get("moves") or {}).get(label) or []
         # With no moves chosen, the last four of its pool: the moves it
         # learned last, as the game's own default moveset takes them.
-        moves.append([m for m in mv if m][:4] or list(r["moves"])[-4:])
+        moves.append([m for m in mv if m][:4] or list(r.get("own") or r["moves"])[-4:])
         pools[str(i)] = list(r["moves"])
         abilities[str(i)] = r["ability"]
+    catches = collections.defaultdict(list)
+    for r in recs:
+        catches[r["catch"]].append(r["label"])
+    for area, who in catches.items():
+        if len(who) > 1:
+            raise Refused(f"{' and '.join(who)} are the same catch, from {area}: take one")
     items = req.get("items")
     held = None if items is None else [items.get(label) or None for label in six]
     return {"source": "reading", "fight": box["fight"], "variant": box["variant"], "branch": req.get("branch") or None,
             "records": recs, "moves": moves, "held": held, "lead": int(req.get("lead") or 0),
             "level": box["level"], "pools": pools, "abilities": abilities,
-            "reading": {"slug": box["slug"], "seed": box["seed"]},
-            "label": f"{box['name']}, box {box['seed']}"}
+            "reading": {"slug": box["slug"], "seed": box["seed"]}, "blind": blind,
+            "party_warnings": party_warnings(recs, moves, box["split"]) if blind else [],
+            "label": f"{box['name']}, box {box['seed']}" + (", blind" if blind else "")}
 
 
 def setup_from_calc(req):
@@ -2326,8 +2651,12 @@ class Worker:
         if op == "fights":
             return {"fights": reading_fights()}
         if op == "box":
-            box = reading_box(req["slug"], req["seed"])
-            return {k: v for k, v in box.items() if k != "records"}
+            box = (full_box if req.get("blind") else reading_box)(req["slug"], req["seed"])
+            return box_view(box)
+        if op == "team":
+            return team_view(req["slug"], req["seed"], (req.get("branch") or "").strip() or None)
+        if op == "party":
+            return party_check(req)
         if op == "new":
             setup = setup_from_reading(req) if req.get("source") == "reading" else setup_from_calc(req)
             line = Line(setup)
@@ -2347,15 +2676,23 @@ class Worker:
         if op == "open":
             line, diffs = load(req["line"])
             self.lines[line.name] = line
-            return {"line": line.name, "diffs": diffs, "view": line.view(int(req.get("node") or 0))}
+            nid = int(req.get("node") or 0) or (max(line.nodes) if line.blind else 0)     # where a trial goes on
+            return {"line": line.name, "diffs": diffs, "view": line.view(nid)}
         line = self.line(req)
         if op == "view":
             return {"view": line.view(req.get("node") or 0)}
+        if line.blind and op in ("checks", "overview", "follow", "set"):
+            raise Refused("a blind trial shows no odds and sets nothing by hand")
+        if line.blind and op == "transcript" and not any(finished(n.b) for n in line.nodes.values()):
+            raise Refused("the transcript names the odds, so it opens when the blind trial is over")
         if op == "checks":
             return line.preview(req["node"], req["action"], req.get("pins") or {})
         if op == "play":
-            out = line.play(req["node"], req["action"], req.get("pins") or {}, req.get("seed"),
-                            followed=req.get("followed"))
+            if line.blind:
+                out = line.play_blind(req["node"], req["action"], req.get("pins") or {})
+            else:
+                out = line.play(req["node"], req["action"], req.get("pins") or {}, req.get("seed"),
+                                followed=req.get("followed"))
             if "node" in out:
                 out["view"] = line.view(out["node"])
             return out

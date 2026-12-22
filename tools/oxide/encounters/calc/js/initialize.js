@@ -3,7 +3,9 @@
 const params = new URLSearchParams(window.location.search);
 // Oxide patch: the data always comes from the encounter tool's own server,
 // built from res/, never from npoint.io.
-const npoint = `/api/calc-data`
+// A borrowed box names the branch its trainer's team is read from.
+const npoint = `/api/calc-data` + (params.get("branch")
+    ? `?branch=${encodeURIComponent(params.get("branch"))}&trainer=${encodeURIComponent(params.get("trainer") || "")}` : "")
 
 // Helper for boolean flags
 const getBool = (key, truthy = "1") => params.get(key) === truthy;

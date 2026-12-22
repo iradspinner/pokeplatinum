@@ -474,6 +474,151 @@ def check_branch(results):
                     same, f"{len(keys)} Pokemon"))
 
 
+def check_full_box(results):
+    """A blind trial's box is the reading's catches with what the reading
+    leaves out: every stone and held-item evolution in reach by the split,
+    TMs and tutors, and none that come later. Cyrus 2's box 2 is the one Ian
+    found short."""
+    old, new = lt.reading_box("cyrus_2", 2), lt.full_box("cyrus_2", 2)
+    split = new["split"]
+    late = [f"{r['label']}: {it}" for r in new["records"] for it in r["evolved_with"]
+            if not lt.bpool.reachable(0, it, split)]
+    late += [f"{r['label']}: {why}" for r in new["records"] for why in r["how_moves"].values()
+             if why.startswith(("TM", "HM")) and not lt.copies(split)["ITEM_" + why]]
+    lost = []
+    for r in old["records"]:
+        mine = [n for n in new["records"] if n["catch"] == r["catch"]]
+        if not mine or set(r["moves"]) - set().union(*(n["moves"] for n in mine)):
+            lost.append(r["label"])
+    stages = {r["label"] for r in new["records"]}
+    want = {"Ludicolo", "Nidoking", "Shiftry", "Florges", "Togekiss", "Honchkrow", "Steelix"}
+    results.append(("a blind trial's box adds the evolutions, TMs and tutors in reach and loses no catch or move",
+                    not late and not lost and want <= stages and not {"Lombre", "Onix", "Murkrow"} & stages
+                    and any(w == "tutor" for r in new["records"] for w in r["how_moves"].values()),
+                    f"{len(new['records'])} Pokemon; late {late[:3]}; lost {lost[:3]}; missing {sorted(want - stages)}"))
+    # One Shiny Stone too many warns; two forms of one catch are refused.
+    shiny = [r["label"] for r in new["records"] if "ITEM_SHINY_STONE" in r["evolved_with"]]
+    n = lt.copies(split)["ITEM_SHINY_STONE"]
+    recs = [r for r in new["records"] if r["label"] in shiny]
+    warned = lt.party_warnings((recs * 3)[:n + 1], [[]] * (n + 1), split)
+    by_catch = collections.defaultdict(list)
+    for r in new["records"]:
+        by_catch[r["catch"]].append(r["label"])
+    two = next(v[:2] for v in by_catch.values() if len(v) > 1)
+    try:
+        lt.setup_from_reading({"slug": "cyrus_2", "seed": 2, "six": two, "blind": True})
+        both = True
+    except lt.Refused:
+        both = False
+    results.append(("a blind party warns past the stones there are, and takes one form of a catch",
+                    bool(warned) and not both and not lt.party_warnings(recs[:1], [[]], split), f"{warned}; {two} refused: {not both}"))
+
+
+def check_setup_screen(results):
+    """What choosing a team shows is what the battle then plays: the stats on
+    both sides are the simulator's own, every move offered has its facts, a
+    branch's team is that branch's, and a party is checked before it starts."""
+    w = lt.Worker()
+    box = w.handle({"op": "box", "slug": "cyrus_2", "seed": 2, "blind": True})
+    team = w.handle({"op": "team", "slug": "cyrus_2", "seed": 2})
+    six, catches = [], set()
+    for m in box["members"]:
+        if m["catch"] not in catches and len(six) < 6:
+            catches.add(m["catch"])
+            six.append(m)
+    req = {"slug": "cyrus_2", "seed": 2, "six": [m["label"] for m in six], "blind": True}
+    b = lt.Line(lt.setup_from_reading(req), name="setup-screen").node(0).b
+    key = {"at": "atk", "df": "def", "sa": "spa", "sd": "spd", "sp": "spe"}
+    off = [m["species"] for m, mon in list(zip(six, b.p.mons)) + list(zip(team["foes"], b.b.mons))
+           if m["stats"]["hp"] != mon.maxhp or any(m["stats"][k] != mon.stats[v] for k, v in key.items())]
+    results.append(("the setup screen's stats, for the box and the trainer, are the battle's own",
+                    not off and len(six) == 6 and len(team["foes"]) == len(b.b.mons), f"differ: {off}"))
+    bare = [n for m in box["members"] for n in m["pool"] if not (box["moves"].get(n) or {}).get("type")]
+    results.append(("the setup screen names its scorer's six nowhere in a blind trial, and has every move's facts",
+                    box["reading"] is None and "records" not in box and not bare, f"{len(box['moves'])} moves; {bare[:3]}"))
+    head = w.handle({"op": "team", "slug": "cyrus_2", "seed": 2, "branch": "HEAD"})
+    bad = refused(w, {"op": "team", "slug": "cyrus_2", "seed": 2, "branch": "no-such-branch"})
+    results.append(("the trainer's team is read from a named branch, and a branch that is not there is refused",
+                    head["foes"] == team["foes"] and head["branch"] == "HEAD" and bad, ""))
+    forms = {}
+    for m in box["members"]:
+        forms.setdefault(m["catch"], []).append(m["label"])
+    two = next(v[:2] for v in forms.values() if len(v) > 1)
+    no = w.handle({"op": "party", "slug": "cyrus_2", "seed": 2, "six": two, "blind": True})
+    yes = w.handle(dict(req, op="party"))
+    stems = {f["slug"]: f["stems"] for f in lt.reading_fights()}
+    results.append(("a party is checked before the fight starts, and each fight names its trainers' files",
+                    bool(no["refused"]) and yes["refused"] is None and team["stem"] in stems["cyrus_2"]
+                    and all(stems.values()), str(no["refused"])))
+
+
+def check_rising_damage(results):
+    """A rising move's damage row is all three of its hits: Triple Axel read
+    33 to 39 for Ian on 2026-12-22, its first kick alone."""
+    s = setup()
+    s["records"][0]["moves"] = s["moves"][0] = ["Triple Axel", "Taunt"]
+    b = lt.Line(s).nodes[0].b
+    me, foe = b.p.cur(), b.b.cur()
+    row = lt.damage_rows(b, me, foe)[0]
+    whole = b.rolls(me, foe, me.moves[0])
+    results.append(("a rising move's damage row adds all three hits", row["rolls"] == [int(x) for x in whole]
+                    and row["note"] == "all 3 hits", f"{row['rolls'][0]}-{row['rolls'][-1]}, {row['note']}"))
+
+
+def refused(worker, req):
+    try:
+        worker.handle(req)
+    except lt.Refused:
+        return True
+    return False
+
+
+def check_blind(results):
+    """A blind trial (docs/oxide/line-tester.md) sends the page no scorer's
+    six and no AI odds, plays only from its newest position with nothing
+    pinned, and says so in its file, so that it can be graded later."""
+    w = lt.Worker()
+    box = w.handle({"op": "box", "slug": "gardenia", "seed": 1, "blind": True})
+    line = lt.Line(dict(setup(), blind=True))
+    line.save()
+    w.lines[line.name] = line
+    rng = random.Random(7)
+    leaks, stops, nid, view = [], 0, 0, line.view(0)
+    while True:
+        for ch in view["checks"]:
+            if ch["kind"] in ("ai", "replacement") and (ch.get("probs") or len(ch["options"]) != 1):
+                leaks.append(f"node {nid}: {ch['kind']}")
+        if ("ai" in view or "scores" in view or view["chance"] is not None or view["tree"]["summary"] is not None
+                or any(r["chance"] is not None or r["path"] is not None for r in view["tree"]["nodes"])):
+            leaks.append(f"node {nid}: odds")
+        if view["finished"]:
+            break
+        action = rng.choice(menu_actions(line, nid))
+        out = w.handle({"op": "play", "line": line.name, "node": nid, "action": action})
+        while "needs" in out:
+            stops += 1
+            req = {"op": "play", "line": line.name, "node": nid, "action": action}
+            if not refused(w, req):
+                leaks.append(f"node {nid}: played again without choosing who comes in")
+            pick = rng.choice(out["needs"]["options"])["index"]
+            out = w.handle(dict(req, pins={out["needs"]["key"]: pick}))
+        nid, view = out["node"], out["view"]
+    results.append(("a blind trial shows no scorer's six and no AI odds, to the end of its fight",
+                    box["reading"] is None and not leaks and nid > 2, "; ".join(leaks[:3]) or f"{nid} turns, {stops} replacements"))
+    line = lt.Line(dict(setup(), blind=True), name="blind-rules")
+    w.lines[line.name] = line
+    act = menu_actions(line, 0)[0]
+    base = {"line": line.name, "node": 0, "action": act}
+    held = [refused(w, dict(base, op=op)) for op in ("checks", "overview", "follow", "set", "transcript")]
+    held.append(refused(w, dict(base, op="play", pins={"ai|choice#0": 0})))
+    w.handle(dict(base, op="play"))
+    held.append(refused(w, dict(base, op="play")))
+    again = w.handle({"op": "open", "line": line.name})
+    results.append(("a blind trial refuses odds, pins, hand-set positions and going back, and reopens at its newest turn",
+                    all(held) and again["view"]["blind"] and again["view"]["node"] == 1 and not again["diffs"],
+                    f"{sum(held)} of {len(held)} refused"))
+
+
 def main():
     folder = tempfile.mkdtemp(prefix="oxide-lines-test-")
     lt.LINES = folder
@@ -492,6 +637,10 @@ def main():
         check_reload(results, line)
         check_calc_route(results, line)
         check_branch(results)
+        check_blind(results)
+        check_full_box(results)
+        check_setup_screen(results)
+        check_rising_damage(results)
     finally:
         shutil.rmtree(folder, ignore_errors=True)
     width = max(len(label) for label, _ok, _note in results)
