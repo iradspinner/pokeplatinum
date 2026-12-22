@@ -245,7 +245,14 @@ The officers' teams are unchanged apart from their levels.
 
 Ian noticed on 2026-12-22 that her first version had 24 attacking moves. Taunt, Calm Mind, Parting Shot and Bulk Up came in for it, and Purugly's Throat Chop.
 
-The two in a row are another matter. These runs used her first version, so the pair is probably a little harder now. The quick player won both in 2 of 120 tries, because it usually has only one or two Pokemon left after Mars. The careful player, which plans each turn and is much closer to a person, won both in 7 of 10. It lost 1.2 Pokemon to Mars on average, so the pair asks the player to beat her with one or two losses at most. If it proves too hard in play, the first dial is to drop one Pokemon from each team, Luxray and Kingdra first.
+Those figures had the player at 61. Ian then ruled out an honour cap there, so the player can arrive at 65, and the pair was read again with the present Mars. The careful player plans each turn and is much closer to a person. It takes one six through Mars, then Jupiter with the survivors healed.
+
+| The two in a row, careful player | Won both | Lost to Mars | Lost to Jupiter |
+|---|---:|---:|---:|
+| Player at 61, the first Mars | 7 of 10 | 1.2 | 2.3 |
+| Player at 65, the present Mars | 14 of 15 | 0.2 | 1.67 |
+
+At 61 the quick player won both in only 2 of 120 tries, because it had one or two Pokemon left after Mars. Four levels make the pair much safer. If it proves too easy at 65, raising the two aces is the first dial. If it proves too hard, dropping one Pokemon from each team is, Luxray and Kingdra first.
 
 At Spear Pillar, 24 random sixes played each version 12 times with the quick player.
 
