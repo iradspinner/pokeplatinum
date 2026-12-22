@@ -83,6 +83,7 @@ PYTHONPATH=. python3 -m tools.oxide.encounters.test_savewatch  # expect 8/8
 PYTHONPATH=. python3 -m tools.oxide.encounters.test_battlelog  # expect 26/26
 PYTHONPATH=. python3 -m tools.oxide.encounters.test_docview    # expect 16/16
 PYTHONPATH=. python3 -m tools.oxide.encounters.test_alpha      # expect 27/27, the Alpha tab
+PYTHONPATH=. python3 -m tools.oxide.encounters.test_areaitems  # expect 11/11, the Tables tab's items, ~30 s
 PYTHONPATH=. python3 -m tools.oxide.encounters.test_linetester # expect 20/20, the Battle tab's line tester
 PYTHONPATH=. python3 -m tools.oxide.encounters.calc_export # what the calculator cannot model
 PYTHONPATH=. python3 -m tools.oxide.encounters.cli generate --band early --dry-run

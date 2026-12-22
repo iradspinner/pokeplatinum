@@ -219,6 +219,10 @@ Resting buttons are `--panel` with a `--rule` border. Every "on" state (sort bar
 
 (top right of the centre column). Label in `--dim` 12.5px; the caught species in sans 600 24px, with its 32px icon before it.
 
+### Items
+
+The right column opens with what there is to pick up in the area (Ian, 2026-12-22): balls, hidden items, gifts, optional trainers' rewards and the TMs a counter sells once, each with a box to tick. Under a name go the field moves the item needs, outlined in neutral ink, and the split it opens in when that is later than the area's. An item the watched save already has ticks itself; a tick by hand holds over the save and is kept in `items-picked.json`, out of git. The rest of a place with several tables folds under "Elsewhere in". A place with items and nothing to catch has a row in the area list and shows its items in the middle. `areaitems.py` says how the moves are found.
+
 ### Repel ladder
 
 A 22px bar with a 3px radius and a `--rule` border. Segments take `--seg-1` to `--seg-5` in order and cycle. Separate segments with a 1px `--panel` gap. Text on a segment is `--ink` or `--on-mass`, picked per segment from the fill's relative luminance at a 0.33 threshold, as `palette-options.html` does. Caught segments are hatched: `repeating-linear-gradient(135deg, var(--panel) 0 3px, var(--sunken) 3px 6px)`. The best rung's label is `--act` at 600.

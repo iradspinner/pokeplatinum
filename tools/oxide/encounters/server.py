@@ -47,6 +47,7 @@ from . import locations
 from . import model
 from . import pokedex
 from . import progression
+from . import areaitems
 from . import savefile
 from . import saves
 from . import savewatch
@@ -1199,6 +1200,11 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             # Its ticks from the watched save, and the run's notes.
             if parts[1:] == ["alpha", "state"]:
                 return self._send(alpha_state())
+            # What there is to pick up in each place, and which rows are had
+            # (areaitems.py); the state alone answers every later look.
+            if parts[1] == "items":
+                had = areaitems.state(savewatch.WATCHER.raw()[0])
+                return self._send(had if parts[2:] == ["state"] else dict(areaitems.build(), state=had))
             if parts[1] == "caught":
                 return self._send({
                     "encounters": st.encounters,
@@ -1235,6 +1241,15 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 return self._send({"written": [os.path.relpath(p, root) for p in paths]})
             if parts[:3] == ["api", "alpha", "newrun"]:
                 return self._send({"feedback": alphanotes.new_run(model.repo_root(), body.get("name"))})
+            if parts == ["api", "items"]:
+                raw = savewatch.WATCHER.raw()[0]
+                if body.get("clear"):
+                    areaitems.clear_picked()
+                elif body.get("id") in areaitems.build()["rows"]:
+                    areaitems.set_picked(body["id"], bool(body.get("had")), raw)
+                else:
+                    return self._send({"error": "no such item"}, 404)
+                return self._send(areaitems.state(raw))
             if len(parts) >= 2 and parts[0] == "api" and parts[1] == "caught":
                 enc = load_encounters()
                 if body.get("clear") and "area" not in body:
@@ -1399,6 +1414,8 @@ def main(argv=None):
     threading.Thread(target=trainers.warm, daemon=True).start()
     # So are the coverage tables' scopes, one per split (coverage.py).
     threading.Thread(target=coverage.warm, daemon=True).start()
+    # The Tables tab's items walk the whole map, about half a minute.
+    threading.Thread(target=areaitems.warm, daemon=True).start()
     # The Sync bridge watches the save file set in ~/.config/oxidex/settings.json.
     savewatch.WATCHER.start()
     with httpd:

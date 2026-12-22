@@ -301,6 +301,25 @@ input.lv { width: 48px; font-family: var(--mono); font-variant-numeric: tabular-
 .empty .ico { opacity: .4; }
 .tag { font-size: 14px; color: var(--dim); background: var(--sunken);
        border-radius: 3px; padding: 1px 6px; }
+/* What there is to pick up in the area, at the head of the right column: a
+   tick, the item, and under it whatever stands in the way. */
+.items h2 { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.items h2 .num { font-weight: 400; }
+.items label.pickup { display: grid; grid-template-columns: 20px 1fr auto; gap: 0 6px; align-items: baseline;
+                      padding: 4px 0; border-bottom: 1px solid var(--rule); cursor: pointer; font-size: 15.5px; }
+.items label.pickup:hover { background: var(--sunken); }
+.items .pickup input { margin: 0; align-self: center; cursor: pointer; }
+.items .pickup .how { font-size: 14px; color: var(--dim); text-align: right; }
+.items .pickup .way { grid-column: 2 / -1; display: flex; flex-wrap: wrap; gap: 3px 5px; align-items: center;
+                      font-size: 14px; color: var(--dim); }
+.items .pickup .move { color: var(--ink); border: 1px solid var(--faint); border-radius: 3px; padding: 0 6px; }
+.items .pickup.had .name { text-decoration: line-through; }
+.items .pickup.had { opacity: .5; }
+.items details { margin-top: 8px; }
+.items summary { cursor: pointer; font-size: 15px; color: var(--dim); }
+.items .foot { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin: 8px 0 0; }
+.items .foot button { flex: none; padding: 1px 8px; font-size: 14px; }
+#mid .items { max-width: 560px; }
 .finding { padding: 5px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
 .finding .rule { font-family: var(--mono); color: var(--warn); margin-right: 5px; }
 .finding.error .rule { color: var(--error); }
@@ -4672,6 +4691,9 @@ function drawList() {
   // split (Post last) and, within a split, in the sidecar's order. An area
   // with no split or order yet sorts after the ones that have them.
   const late = v => v == null ? 1e9 : v;
+  // A place with only items has nothing to sort by what is left to catch or
+  // what is wrong with its table.
+  if (SORT === "live_total" || SORT === "warns") rows = rows.filter(r => !r.place);
   if (SORT === "level") rows.sort((a, b) => late(a.split_rank) - late(b.split_rank)
     || late(a.order) - late(b.order) || a.level_med - b.level_med);
   else if (SORT === "area") rows.sort((a, b) => a.label.localeCompare(b.label));
@@ -4680,6 +4702,13 @@ function drawList() {
 
   const taken = takenAt();
   const rowHtml = (r, extra = "") => {
+    if (r.place) {
+      const ids = ITEMS.areas[r.area].here, left = ids.filter(id => !HAD.has(id)).length;
+      return `<div class="arow ${r.area === SEL ? "sel" : ""}" data-a="${esc(r.area)}" title="Nothing to catch here, only items">
+        <div class="l1"><span class="flag"></span>${esc(r.label)}</div>
+        <div class="l2">${splitTag(r.split)}<span class="sub note">${left ? left + (left > 1 ? " items" : " item") + " left" : "all items had"}</span></div>
+      </div>`;
+    }
     const flag = r.errors ? "err" : (r.warns ? "wrn" : "");
     const by = r.location && !r.encounter ? taken.get(r.location) : null;
     const fade = by ? "spent" : r.live_total === 0 ? "done" : "";
@@ -4808,6 +4837,114 @@ function combobox(label, onPick) {
   return wrap;
 }
 
+// ---- the items ----------------------------------------------------------
+// What there is to pick up in each place and which of it the player has
+// (Ian, 2026-12-22), from areaitems.py. The list comes once, some half a
+// minute after the server starts; a tick, or a new look at the page, brings
+// only the state. Places with items and nothing to catch join the area list.
+let ITEMS = null, ITEMSERROR = null, HAD = new Set(), HADSAVE = new Set(), ITEMSOPEN = false;
+
+function takeItemState(st) {
+  HAD = new Set(st.had);
+  HADSAVE = new Set(st.save);
+  ITEMS.byHand = st.by_hand;
+}
+const itemsReady = (async () => {
+  try {
+    ITEMS = await api("/api/items");
+    takeItemState(ITEMS.state);
+  } catch (e) { ITEMSERROR = e.message; }
+})();
+itemsReady.then(() => { if (GAME) { addPlaces(); drawList(); } redrawItems(); });
+
+// The rows of the places nothing is caught in, filed by split and walking
+// order like any other.
+function addPlaces() {
+  if (!ITEMS) return;
+  const rank = new Map(ALL.map(r => [r.first_split || r.split, r.split_rank]));
+  ALL = ALL.filter(r => !r.place).concat(ITEMS.places.map(p => Object.assign({ place: true, first_split: p.split,
+    split_rank: rank.get(p.split), kinds: [], holds: [], errors: 0, warns: 0, live_total: 0, species_total: 0,
+    level_med: 0 }, p)));
+}
+
+const ITEM_HOW = { ball: "", hidden: "hidden", gift: "gift", trainer: "", shop: "sold once" };
+function itemRow(r, split, place) {
+  const had = HAD.has(r.id), late = r.split !== split;
+  const way = r.needs.map(m => `<span class="move">${esc(m)}</span>`);
+  if (r.from) way.push(`beat ${esc(r.from)}`);
+  if (r.badges) way.push(`from ${r.badges} badge${r.badges > 1 ? "s" : ""}`);
+  // The map's name, unless it is the one in the heading.
+  if (r.where && !place.endsWith(r.where)) way.push(esc(r.where));
+  if (late) way.push(splitTag(r.split, " split"));
+  return `<label class="pickup ${had ? "had" : ""}" title="${esc(had
+      ? HADSAVE.has(r.id) ? "Yours, read from your save" : "Ticked by hand"
+      : (r.needs.length ? "Needs " + r.needs.join(" and ") + ", in reach from the " : "In reach from the ") + r.split + " split")}">
+    <input type="checkbox" data-item="${esc(r.id)}" ${had ? "checked" : ""}>
+    <span class="name">${esc(r.label)}${r.copies > 1 ? " \u00d7" + r.copies : ""}</span>
+    <span class="how">${ITEM_HOW[r.how]}</span>
+    ${way.length ? `<span class="way">${way.join(" ")}</span>` : ""}</label>`;
+}
+
+function itemsPanel(area) {
+  if (ITEMSERROR) return `<div class="items"><h2>Items</h2><p class="sub">Could not be read: ${esc(ITEMSERROR)}</p></div>`;
+  if (!ITEMS) return `<div class="items"><h2>Items</h2><p class="sub">Being worked out: the first look after a start takes about half a minute.</p></div>`;
+  const a = ITEMS.areas[area];
+  if (!a || !(a.here.length + a.around.length)) return `<div class="items"><h2>Items</h2><p class="sub">Nothing to pick up here.</p></div>`;
+  const row = ALL.find(r => r.area === area) || {}, split = row.first_split || row.split;
+  const draw = ids => ids.map(id => itemRow(ITEMS.rows[id], split, row.label || "")).join("");
+  const got = ids => `${ids.filter(id => HAD.has(id)).length}/${ids.length}`;
+  return `<div class="items"><h2><span>Items</span><span class="num">${a.here.length ? got(a.here) : ""}</span></h2>
+    ${draw(a.here) || `<p class="sub">Nothing on this map.</p>`}
+    ${a.around.length ? `<details ${ITEMSOPEN ? "open" : ""}><summary>Elsewhere in ${esc(a.zone)}, <span class="num">${got(a.around)}</span></summary>
+      ${draw(a.around)}</details>` : ""}
+    ${ITEMS.byHand ? `<div class="foot"><span class="sub">${ITEMS.byHand} ticked by hand, in all places</span>
+      <button data-clear-items>Clear them</button></div>` : ""}</div>`;
+}
+
+function wireItems() {
+  document.querySelectorAll("[data-item]").forEach(el => el.onchange = () => setItem({ id: el.dataset.item, had: el.checked }));
+  document.querySelectorAll(".items details").forEach(el => el.ontoggle = () => { ITEMSOPEN = el.open; });
+  document.querySelectorAll("[data-clear-items]").forEach(el => el.onclick = () => {
+    if (confirm("Clear every item you ticked by hand? The ones your save has stay ticked.")) setItem({ clear: true });
+  });
+}
+
+// Only the panel is drawn again, so the scroll and the ladder stay put.
+function redrawItems() {
+  const box = $("main .items");
+  if (!box || !SEL) return;
+  box.outerHTML = itemsPanel(SEL);
+  wireItems();
+}
+
+async function setItem(body) {
+  try {
+    takeItemState(await api("/api/items", { method: "POST",
+      headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }));
+  } catch (e) { toast(e.message, true); }
+  redrawItems();
+  drawList();
+}
+
+// Back at the page after playing: what the save has now.
+async function lookAtSave() {
+  if (!ITEMS || VIEW !== "tables") return;
+  try { takeItemState(await api("/api/items/state")); } catch (e) { return; }
+  redrawItems();
+  drawList();
+}
+window.addEventListener("focus", lookAtSave);
+
+// A place with items and nothing to catch: the items take the middle.
+function drawPlace() {
+  const d = DETAIL;
+  $("#mid").innerHTML = `<div><span class="aname">${esc(d.label)}</span>
+      <span title="Gym split">${splitTag(d.split, " split")}</span></div>
+    <p class="sub">Nothing to catch here.</p>${itemsPanel(d.area)}`;
+  $("#right").innerHTML = "";
+  wireItems();
+}
+
 // ---- centre -------------------------------------------------------------
 
 // A honey tree's panel: what one shake gives in the split this place is
@@ -4881,6 +5018,7 @@ function drawScripted() {
 function drawMid() {
   const d = DETAIL;
   if (!d) return;
+  if (d.place) { drawPlace(); return; }
   if (d.scripted) { drawScripted(); return; }
   if (d.empty) {
     $("#mid").innerHTML = `<p class="sub">${esc(d.label)} has no ${esc(KIND)} table.</p>`;
@@ -5083,7 +5221,12 @@ if (window.oxideTheme) oxideTheme.onChange(() => { SEG_TEXT = null; if (DETAIL) 
 
 function drawRight() {
   const d = DETAIL;
-  if (!d || d.empty || d.scripted) { $("#right").innerHTML = ""; return; }
+  if (d && d.place) return;
+  if (!d || d.empty || d.scripted) {
+    $("#right").innerHTML = d ? itemsPanel(d.area) : "";
+    wireItems();
+    return;
+  }
   // Remember every ladder segment's width before the pane is rebuilt, so the
   // same segments can start from where they were and ease to where they are
   // now. Keys carry the area and table kind, so moving to another area never
@@ -5122,7 +5265,7 @@ function drawRight() {
           ? '<span class="asp">— a target beyond vanilla</span>' : ""}</div>`).join("")
     : `<p class="sub">No problems on this table.</p>`;
 
-  $("#right").innerHTML = `
+  $("#right").innerHTML = `${itemsPanel(d.area)}
     <h2>Is a repel worth it here</h2>
     <div class="headline ${m.uplift_on_rarest >= payThreshold ? "good" : "bad"}">
       ${m.uplift_on_rarest.toFixed(2)}×</div>
@@ -5166,6 +5309,7 @@ function drawRight() {
 
     <h2>Problems</h2>
     ${findings}`;
+  wireItems();
 
   if (before.size && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const segs = [...document.querySelectorAll("#right .bar span[data-k]")]
@@ -5281,7 +5425,7 @@ async function commitEdits() {
 }
 
 async function reloadDetail() {
-  if (!SEL) return;
+  if (!SEL || (DETAIL && DETAIL.place)) return;
   DETAIL = await api(`/api/area/${SEL}?kind=${KIND}`);
   drawMid(); drawRight();
 }
@@ -5292,7 +5436,12 @@ async function select(name) {
   // Opening a table from anywhere (a link, the dex, the back button) keeps
   // its group unfolded (drawList), so the selected row is never hidden.
   try {
-    DETAIL = await api(`/api/area/${name}?kind=${KIND}`);
+    if (name.startsWith("place:")) {
+      await itemsReady;
+      DETAIL = ITEMS && ITEMS.places.find(p => p.area === name);
+      if (!DETAIL) throw new Error(ITEMSERROR || "No such place");
+      DETAIL = Object.assign({ place: true }, DETAIL);
+    } else DETAIL = await api(`/api/area/${name}?kind=${KIND}`);
     if (DETAIL.empty && DETAIL.kinds && DETAIL.kinds.length) {
       KIND = DETAIL.kinds[0];
       DETAIL = await api(`/api/area/${name}?kind=${KIND}`);
@@ -5307,6 +5456,7 @@ async function select(name) {
 async function refreshList() {
   GAME = await api("/api/areas");
   ALL = GAME.rows;
+  addPlaces();
   drawHeader(); drawList();
 }
 
@@ -5315,6 +5465,7 @@ async function boot() {
     const [areas, dexRows, caught] = await Promise.all([
       api("/api/areas"), api("/api/species"), api("/api/caught")]);
     GAME = areas; ALL = areas.rows; DEX = dexRows.species;
+    addPlaces();
     KINDS = areas.kind_labels || KINDS;
     if (areas.root) $("#h-root").textContent = areas.root.split("/").pop();
     BY_LABEL = new Map(DEX.map(d => [d.label.toLowerCase(), d.value]));
