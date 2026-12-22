@@ -389,10 +389,10 @@ Battleground_0526:
     Message 10
     WaitButton
     CloseMessage
-    CanFitItem ITEM_IMPISH_MINT, 5, VAR_0x800C
+    CanFitItem ITEM_SITRUS_BERRY, 5, VAR_0x800C
     CompareVarToValue VAR_0x800C, 0
     GoToIf 1, Battleground_083D
-    AddItem ITEM_IMPISH_MINT, 5, VAR_0x800C
+    AddItem ITEM_SITRUS_BERRY, 5, VAR_0x800C
     Message 63
     WaitButton
     CloseMessage
@@ -403,10 +403,10 @@ Battleground_0555:
     Message 16
     WaitButton
     CloseMessage
-    CanFitItem ITEM_BOTTLE_CAP, 5, VAR_0x800C
+    CanFitItem ITEM_SITRUS_BERRY, 5, VAR_0x800C
     CompareVarToValue VAR_0x800C, 0
     GoToIf 1, Battleground_083D
-    AddItem ITEM_BOTTLE_CAP, 5, VAR_0x800C
+    AddItem ITEM_SITRUS_BERRY, 5, VAR_0x800C
     Message 61
     WaitButton
     CloseMessage
@@ -416,10 +416,10 @@ Battleground_0587:
     Message 20
     WaitButton
     CloseMessage
-    CanFitItem ITEM_ADAMANT_MINT, 5, VAR_0x800C
+    CanFitItem ITEM_SITRUS_BERRY, 5, VAR_0x800C
     CompareVarToValue VAR_0x800C, 0
     GoToIf 1, Battleground_083D
-    AddItem ITEM_ADAMANT_MINT, 5, VAR_0x800C
+    AddItem ITEM_SITRUS_BERRY, 5, VAR_0x800C
     Message 62
     WaitButton
     CloseMessage
@@ -429,10 +429,10 @@ Battleground_05B6:
     Message 22
     WaitButton
     CloseMessage
-    CanFitItem ITEM_JOLLY_MINT, 5, VAR_0x800C
+    CanFitItem ITEM_SITRUS_BERRY, 5, VAR_0x800C
     CompareVarToValue VAR_0x800C, 0
     GoToIf 1, Battleground_083D
-    AddItem ITEM_JOLLY_MINT, 5, VAR_0x800C
+    AddItem ITEM_SITRUS_BERRY, 5, VAR_0x800C
     Message 65
     WaitButton
     CloseMessage
@@ -442,10 +442,10 @@ Battleground_05E5:
     Message 28
     WaitButton
     CloseMessage
-    CanFitItem ITEM_MODEST_MINT, 5, VAR_0x800C
+    CanFitItem ITEM_SITRUS_BERRY, 5, VAR_0x800C
     CompareVarToValue VAR_0x800C, 0
     GoToIf 1, Battleground_083D
-    AddItem ITEM_MODEST_MINT, 5, VAR_0x800C
+    AddItem ITEM_SITRUS_BERRY, 5, VAR_0x800C
     Message 64
     WaitButton
     CloseMessage
@@ -546,10 +546,10 @@ Battleground_0755:
     Message 55
     WaitButton
     CloseMessage
-    CanFitItem ITEM_CALM_MINT, 5, VAR_0x800C
+    CanFitItem ITEM_SITRUS_BERRY, 5, VAR_0x800C
     CompareVarToValue VAR_0x800C, 0
     GoToIf 1, Battleground_083D
-    AddItem ITEM_CALM_MINT, 5, VAR_0x800C
+    AddItem ITEM_SITRUS_BERRY, 5, VAR_0x800C
     Message 59
     WaitButton
     CloseMessage

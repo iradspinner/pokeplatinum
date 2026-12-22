@@ -667,8 +667,8 @@ PalParkLobby_Movement_CounterpartLeave:
 @ only when spoken to. She asks first, since a loss ends an Oxide run, as the
 @ other Brains do. Her win gives a bundle of items once, under
 @ FLAG_UNUSED_0x054D: until it is set, a player who has beaten her is offered
-@ the bundle again whenever they speak to her: a Gold Bottle Cap and three
-@ Bottle Caps (Ian, 2026-11-01; docs/oxide/archive/splits/argenta-place.md).
+@ the bundle again whenever they speak to her: three Bottle Caps, the only
+@ ones in the game (Ian, 2026-12-22).
 PalParkLobby_Argenta:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
@@ -703,15 +703,10 @@ PalParkLobby_ArgentaBeatenLine:
     GoTo PalParkLobby_ArgentaEnd
     End
 
-@ Every item is checked for room before any is given, so the bundle arrives
-@ whole or not at all. Each pocket holds one of every item the game has, so
-@ only a stack of 999 could refuse one; the check is kept all the same.
+@ Each pocket holds one of every item the game has, so only a stack of 999
+@ could refuse the Caps; the check is kept all the same.
 PalParkLobby_ArgentaGiveBundle:
-    GoToIfCannotFitItem ITEM_GOLD_BOTTLE_CAP, 1, VAR_RESULT, PalParkLobby_ArgentaBagIsFull
     GoToIfCannotFitItem ITEM_BOTTLE_CAP, 3, VAR_RESULT, PalParkLobby_ArgentaBagIsFull
-    SetVar VAR_0x8004, ITEM_GOLD_BOTTLE_CAP
-    SetVar VAR_0x8005, 1
-    Common_GiveItemQuantity
     SetVar VAR_0x8004, ITEM_BOTTLE_CAP
     SetVar VAR_0x8005, 3
     Common_GiveItemQuantity
