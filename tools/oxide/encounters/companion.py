@@ -57,6 +57,7 @@ from . import trainers
 from ..balance import gates
 from ..balance import required
 from ..balance import splits as bsplits
+from ..balance import walk
 from ..balance import world
 
 ORDER_FILE = "docs/oxide/encounters/run-order.json"
@@ -338,7 +339,7 @@ def _entrances(header):
 def _spots(header):
     """{pickup flag or trainer constant: its tile} on one map."""
     flags, out = bsplits.flag_values(), {}
-    events = areaitems._events(header) or {}
+    events = walk._events(header) or {}
     for o in events.get("object_events", []):
         script = o.get("script")
         if isinstance(script, int) and bsplits.VISIBLE_ITEM_SCRIPT <= script < bsplits.HIDDEN_ITEM_SCRIPT \
@@ -495,7 +496,7 @@ def trainers_view(sv, zone, header):
     out = []
     must = {c for f in order() for c in f["constants"]}
     for h in sorted(_maps_of(zone), key=lambda h: h != header):
-        if not areaitems._events(h):
+        if not walk._events(h):
             continue
         here = [c for c in _spots(h) if str(c).startswith("TRAINER_") and
                 os.path.exists(trainers.path_of(_root(), alpha._stem(c)))]
