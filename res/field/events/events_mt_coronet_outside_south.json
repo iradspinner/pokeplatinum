@@ -23,30 +23,6 @@
             "z": 29,
             "y": 0,
             "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8090,
-            "type": 2,
-            "x": 31,
-            "z": 33,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8260,
-            "type": 2,
-            "x": 15,
-            "z": 22,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8269,
-            "type": 2,
-            "x": 34,
-            "z": 13,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
         }
     ],
     "object_events": [

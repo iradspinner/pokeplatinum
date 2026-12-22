@@ -18,12 +18,12 @@ NEEDS = [
     ("Route 203", "Repel", []),
     ("Floaroma Meadow", "Leaf Stone", ["Surf"]),             # above a ledge, by way of Fuego Ironworks
     ("Eterna City", "TM83 Expanding Force", ["Cut"]),
-    ("Route 207", "Rare Candy", ["Bicycle"]),                # up the slope, or by Cycling Road
-    ("Route 207", "Iron", ["Rock Smash", "Strength", "Rock Climb"]),
-    ("Route 212", "Rare Candy", []),                         # under a bike bridge, on foot
+    ("Route 207", "Shuca Berry", ["Bicycle"]),               # up the slope, or by Cycling Road
+    ("Route 207", "Babiri Berry", ["Rock Smash", "Strength", "Rock Climb"]),
+    ("Route 212", "Heart Scale", []),                        # under a bike bridge, on foot
     ("Route 212", "TM78 Captivate", ["Bicycle"]),            # over one
-    ("Route 218", "Rare Candy", ["Surf"]),
-    ("Ravaged Path", "Luck Incense", ["Rock Smash", "Surf"]),
+    ("Route 218", "Heart Scale", ["Surf"]),
+    ("Ravaged Path", "Passho Berry", ["Rock Smash", "Surf"]),
     ("Mt. Coronet", "Adamant Orb", ["Surf", "Waterfall"]),
     ("Acuity Lakefront", "Reaper Cloth", ["Rock Climb"]),
 ]
@@ -103,7 +103,9 @@ def check_ticks(results, data, root):
             results.append(("clearing leaves what the save has", areaitems.state(save)["by_hand"] == 0
                             and ball["id"] in areaitems.state(save)["had"] and not areaitems.state(None)["had"], ""))
             older = T.make_save([], {}, box_size=T.BOX_SIZE_30, normal_size=T.NORMAL_SIZE - 4)
-            results.append(("a save on an older layout ticks nothing", areaitems.from_save(older) == {}, ""))
+            got = areaitems.state(older)
+            results.append(("a save on an older layout ticks nothing and says why",
+                            not got["had"] and "older" in (got["save_error"] or ""), f"{got}"))
         finally:
             if old is None:
                 os.environ.pop("OXIDEX_ITEMS", None)

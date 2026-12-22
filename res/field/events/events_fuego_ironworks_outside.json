@@ -1,22 +1,5 @@
 {
-    "bg_events": [
-        {
-            "script": 8156,
-            "type": 2,
-            "x": 179,
-            "z": 594,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8155,
-            "type": 2,
-            "x": 177,
-            "z": 578,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        }
-    ],
+    "bg_events": [],
     "object_events": [
         {
             "id": "LOCALID_BERRY_SOIL_1",

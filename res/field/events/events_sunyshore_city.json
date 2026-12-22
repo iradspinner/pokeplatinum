@@ -1,14 +1,6 @@
 {
     "bg_events": [
         {
-            "script": 8111,
-            "type": 2,
-            "x": 855,
-            "z": 759,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
             "script": 8110,
             "type": 2,
             "x": 889,

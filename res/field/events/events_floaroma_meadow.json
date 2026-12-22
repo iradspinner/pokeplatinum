@@ -25,14 +25,6 @@
             "player_facing_dir": "BG_EVENT_DIR_ALL"
         },
         {
-            "script": 8227,
-            "type": 2,
-            "x": 29,
-            "z": 30,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
             "script": 8226,
             "type": 2,
             "x": 39,
@@ -53,30 +45,6 @@
             "type": 2,
             "x": 25,
             "z": 23,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8223,
-            "type": 2,
-            "x": 52,
-            "z": 31,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8224,
-            "type": 2,
-            "x": 17,
-            "z": 18,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8225,
-            "type": 2,
-            "x": 19,
-            "z": 35,
             "y": 0,
             "player_facing_dir": "BG_EVENT_DIR_ALL"
         },
@@ -181,27 +149,12 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_ULTRA_BALL",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_FLOAROMA_MEADOW_ULTRA_BALL",
-            "script": 7002,
-            "initial_dir": 0,
-            "data": [],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 20,
-            "z": 27,
-            "y": 0
-        },
-        {
-            "id": "LOCALID_ITEM_RARE_CANDY",
+            "id": "LOCALID_ITEM_POWER_HERB",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_FLOAROMA_MEADOW_RARE_CANDY",
-            "script": 7050,
+            "script": 7271,
             "initial_dir": 0,
             "data": [],
             "movement_range_x": 0,

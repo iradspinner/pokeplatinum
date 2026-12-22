@@ -1458,6 +1458,18 @@ TEXT_BANKS_SKIPPED = {
          "(2026-09-27), and two of his lines name it",
     370: "the trade nicknames: the Meister's Meloetta is MELOETTA, not the Magikarp's "
          "Foppa (2026-09-27)",
+    # Stark Mountain comes before the Mt. Coronet climb (Ian, 2026-12-22);
+    # Cynthia's new lines in Snowpoint fall under bank 176 above.
+    288: "Saturn says the second Red Chain is being forged at Stark Mountain "
+         "(Ian, 2026-12-22)",
+    231: "the cave painting's wall is said to seal the way to the summit "
+         "(Ian, 2026-12-22)",
+    261: "the grunts, Looker and Buck speak of the second Red Chain "
+         "(Ian, 2026-12-22)",
+    262: "Mars, Jupiter and Charon speak of the second Red Chain "
+         "(Ian, 2026-12-22)",
+    264: "Charon and Looker speak of the second Red Chain "
+         "(Ian, 2026-12-22)",
 }
 # The gift clowns are gone (Ian, 2026-09-27; the encounter track's
 # clown-replacements.md): each house's bank loses the giver's lines and the
@@ -1542,6 +1554,13 @@ TEXT_BANKS_SKIPPED[277] = ("the B2F grunts' lines name Officers Boreas and Laver
 # his seven gift lines, which still named vanilla's Porygon, are gone, and
 # his after-gift line and the woman's line renumber to 0 and 1.
 TEXT_BANKS_SKIPPED[159] += "; then the man's Elekid gift and its lines removed (Ian, 2026-11-02)"
+# Vitamins leave the game (Ian, 2026-12-22): the Veilstone Dept. Store's 2F says
+# the counter has closed, and the Battleground's partners name their new gifts.
+for _i, _why in ((149, "the vitamin counter's lines rewritten now that it is gone"),
+                 (593, "Mints and Bottle Caps in place of the vitamins")):
+    _why += " (Ian, 2026-12-22)"
+    TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
+                              if _i in TEXT_BANKS_SKIPPED else _why)
 
 def text_bank_names():
     return [l.strip() for l in open(os.path.join(ROOT, "generated", "text_banks.txt")) if l.strip()]

@@ -44,7 +44,6 @@ All colors live in one new file, `tools/oxide/encounters/ui/theme.css`, as custo
 | `--act` | Uplift headline, best rung, planner percentages | #926C0E | #E6BD55 |
 | `--warn` | Lint warnings | #B35E17 | #E89250 |
 | `--error` | Lint errors, a failing game metric | #A02433 | #F06B78 |
-| `--seg-1` to `--seg-5` | Ladder segments, in order | teal, pink, teal, pink, teal | same pattern |
 | `--stat-0` to `--stat-4` | Stat bands, low to high | pink-red to teal | same |
 
 The ladder alternates teal and pink so that neighbouring species separate at a glance without either hue meaning anything new. The stat bands run warm to cool, which the type-matchup grid in section 7 reuses: warm is bad for the species, cool is good for it.
@@ -80,11 +79,6 @@ The light values are slightly darker than the ones in `palette-options.html`. Th
   --warn: light-dark(#B35E17, #E89250);
   --error: light-dark(#A02433, #F06B78);
   --on-mass: light-dark(#FFFFFF, #0E1819);
-  --seg-1: light-dark(#1C7C7D, #4CC3C0);
-  --seg-2: light-dark(#E48AAE, #F29CBE);
-  --seg-3: light-dark(#5AB0AE, #2A9290);
-  --seg-4: light-dark(#F2B8CE, #F7C3D6);
-  --seg-5: light-dark(#12605F, #7ED8D5);
   --stat-0: light-dark(#D0708F, #E07A9A);
   --stat-1: light-dark(#D9A35B, #E6AA62);
   --stat-2: light-dark(#C9B85A, #D7C765);
@@ -195,13 +189,11 @@ The header runs left to right: title, view tabs, the game-metric strip (wraps if
 
 ## 6. Tables view
 
-### Header metrics
-
-Label in `--dim`, value in mono 600. A passing value is `--mass`; a failing one is `--error`, and its words ("2 to fix") already say so, so color is never the only signal. Each metric's tooltip names its threshold.
+Since 2026-12-22 this view shows what helps while playing and nothing else (Ian: "have the right panel be items only and the rest can go"). Gone from the page: the header's row of table metrics, the area's description and its band and archetype tags, the lint dots and the Problems sort, and from the right column the repel headline and ladder, what is still needed, the planner, the shape and the findings. The command line still gives them (`cli report`, `plan`, `lint`). "Caught" and its reset sit in the area list's sort bar.
 
 ### Area list
 
-Hover is `--sunken`. The selected row gets `--place-bg` with a 3px inset bar of `--place-ink` on its left edge. The lint dot stays 6px, in `--error` or `--warn`. The four-step progress fade stays. The split moves out of the "· Roark" suffix into a split tag. When an area has a recorded catch, its 32px party icon leads the encounter column; the M8 note held icons back from this list because most rows would be blank, and drawing one only where a catch exists answers that.
+Hover is `--sunken`. The selected row gets `--place-bg` with a 3px inset bar of `--place-ink` on its left edge. The four-step progress fade stays. The split moves out of the "· Roark" suffix into a split tag. When an area has a recorded catch, its 32px party icon leads the encounter column; the M8 note held icons back from this list because most rows would be blank, and drawing one only where a catch exists answers that.
 
 ### Buttons and tabs
 
@@ -221,23 +213,7 @@ Resting buttons are `--panel` with a `--rule` border. Every "on" state (sort bar
 
 ### Items
 
-The right column opens with what there is to pick up in the area (Ian, 2026-12-22): balls, hidden items, gifts, optional trainers' rewards and the TMs a counter sells once, each with a box to tick. Under a name go the field moves the item needs, outlined in neutral ink, and the split it opens in when that is later than the area's. An item the watched save already has ticks itself; a tick by hand holds over the save and is kept in `items-picked.json`, out of git. The rest of a place with several tables folds under "Elsewhere in". A place with items and nothing to catch has a row in the area list and shows its items in the middle. `areaitems.py` says how the moves are found.
-
-### Repel ladder
-
-A 22px bar with a 3px radius and a `--rule` border. Segments take `--seg-1` to `--seg-5` in order and cycle. Separate segments with a 1px `--panel` gap. Text on a segment is `--ink` or `--on-mass`, picked per segment from the fill's relative luminance at a 0.33 threshold, as `palette-options.html` does. Caught segments are hatched: `repeating-linear-gradient(135deg, var(--panel) 0 3px, var(--sunken) 3px 6px)`. The best rung's label is `--act` at 600.
-
-### Uplift headline
-
-Pixel face, 28px. `--act` when the value meets R3's threshold, `--error` when it misses. The explanation beneath stays `--dim`.
-
-### Planner
-
-Unchanged structure; percentages in the plan lines are `--act` at 600.
-
-### Findings
-
-The rule code is mono in `--error` or `--warn`; the message is `--ink`; the "a target beyond vanilla" aside is `--faint`.
+The right column holds what there is to pick up in the area (Ian, 2026-12-22): balls, hidden items, gifts, optional trainers' rewards and the TMs a counter sells once, each with a box to tick. Under a name go the field moves the item needs, outlined in neutral ink, and the split it opens in when that is later than the area's. An item the watched save already has ticks itself; a tick by hand holds over the save and is kept in `items-picked.json`, out of git. The rest of a place with several tables folds under "Elsewhere in". A place with items and nothing to catch has a row in the area list and shows its items in the middle. `areaitems.py` says how the moves are found.
 
 ### Toast
 

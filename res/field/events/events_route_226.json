@@ -9,34 +9,10 @@
             "player_facing_dir": "BG_EVENT_DIR_ALL"
         },
         {
-            "script": 8132,
-            "type": 2,
-            "x": 719,
-            "z": 333,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8134,
-            "type": 2,
-            "x": 724,
-            "z": 334,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
             "script": 8133,
             "type": 2,
             "x": 723,
             "z": 331,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8159,
-            "type": 2,
-            "x": 744,
-            "z": 326,
             "y": 0,
             "player_facing_dir": "BG_EVENT_DIR_ALL"
         }
@@ -75,12 +51,12 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_CARBOS",
+            "id": "LOCALID_ITEM_HASTY_MINT",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_ROUTE_226_CARBOS",
-            "script": 7048,
+            "script": 7486,
             "initial_dir": 0,
             "data": [],
             "movement_range_x": 0,
@@ -210,15 +186,15 @@
         {
             "id": "LOCALID_ACE_TRAINER_GRAHAM",
             "graphics_id": "OBJ_EVENT_GFX_ACE_TRAINER_M",
-            "movement_type": "MOVEMENT_TYPE_WALK_BACK_AND_FORTH",
+            "movement_type": "MOVEMENT_TYPE_LOOK_SOUTH",
             "trainer_type": "TRAINER_TYPE_NORMAL",
             "hidden_flag": "0",
             "script": "TRAINER_ACE_TRAINER_GRAHAM",
-            "initial_dir": 2,
+            "initial_dir": 1,
             "data": [
                 1
             ],
-            "movement_range_x": 4,
+            "movement_range_x": 0,
             "movement_range_z": 0,
             "x": 689,
             "z": 335,

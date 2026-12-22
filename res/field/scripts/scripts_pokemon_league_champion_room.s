@@ -21,9 +21,9 @@ PokemonLeagueChampionRoom_Entry1:
     CallIf 1, PokemonLeagueChampionRoom_00FB
     CloseMessage
     SetFlag FLAG_ALT_MUSIC_CHAMPION_ROOM
-    CheckFlag FLAG_ARRESTED_CHARON_STARK_MOUNTAIN
+    CheckFlag FLAG_GAME_COMPLETED
     CallIf 0, PokemonLeagueChampionRoom_0100
-    CheckFlag FLAG_ARRESTED_CHARON_STARK_MOUNTAIN
+    CheckFlag FLAG_GAME_COMPLETED
     CallIf 1, PokemonLeagueChampionRoom_0108
     CheckWonBattle VAR_0x800C
     CompareVarToValue VAR_0x800C, 0
@@ -31,13 +31,13 @@ PokemonLeagueChampionRoom_Entry1:
     Message 1
     SetFlag FLAG_DEFEATED_CYNTHIA
     RaiseLevelCap LEVEL_CAP_SPLIT_NONE
-    CheckFlag FLAG_ARRESTED_CHARON_STARK_MOUNTAIN
+    CheckFlag FLAG_GAME_COMPLETED
     CallIf 0, PokemonLeagueChampionRoom_011A
-    CheckFlag FLAG_ARRESTED_CHARON_STARK_MOUNTAIN
+    CheckFlag FLAG_GAME_COMPLETED
     CallIf 1, PokemonLeagueChampionRoom_0128
     Message 2
     CloseMessage
-    CheckFlag FLAG_ARRESTED_CHARON_STARK_MOUNTAIN
+    CheckFlag FLAG_GAME_COMPLETED
     CallIf 1, PokemonLeagueChampionRoom_0136
     ApplyMovement 0, PokemonLeagueChampionRoom_Movement_0150
     WaitMovement

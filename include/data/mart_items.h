@@ -136,16 +136,6 @@ const u16 VeilstoneDeptStoreStock_2F_UP[] = {
     SHOP_ITEM_END
 };
 
-const u16 VeilstoneDeptStoreStock_2F_MID[] = {
-    ITEM_PROTEIN,
-    ITEM_IRON,
-    ITEM_CALCIUM,
-    ITEM_ZINC,
-    ITEM_CARBOS,
-    ITEM_HP_UP,
-    SHOP_ITEM_END
-};
-
 const u16 VeilstoneDeptStoreStock_3F_UP[] = {
     ITEM_TM52,
     ITEM_TM26,
@@ -230,7 +220,6 @@ const u16 *PokeMartSpecialties[] = {
     [MART_SPECIALTIES_ID_VEILSTONE_1F_RIGHT] = VeilstoneDeptStoreStock_1F_RIGHT,
     [MART_SPECIALTIES_ID_VEILSTONE_1F_LEFT] = VeilstoneDeptStoreStock_1F_LEFT,
     [MART_SPECIALTIES_ID_VEILSTONE_2F_UP] = VeilstoneDeptStoreStock_2F_UP,
-    [MART_SPECIALTIES_ID_VEILSTONE_2F_MID] = VeilstoneDeptStoreStock_2F_MID,
     [MART_SPECIALTIES_ID_VEILSTONE_3F_UP] = VeilstoneDeptStoreStock_3F_UP,
     [MART_SPECIALTIES_ID_VEILSTONE_3F_DOWN] = VeilstoneDeptStoreStock_3F_DOWN,
     [MART_SPECIALTIES_ID_CELESTIC] = CelesticMartSpecialties,
