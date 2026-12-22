@@ -71,7 +71,11 @@ from . import required as R
 # Lake Verity's talking grunt becomes a trainer (free slot 131) at the
 # lake's mouth, one more required. Black Belt Luke was read required
 # already and now stands still, looking north.
-TOTALS = {"required": 90, "avoidable": 95, "never reached": 12}
+# 95 since 2026-12-22, when the way to Stark Mountain became mandatory: its
+# five crossings read Rodolfo, Dwayne, Graham and Griffin required, fixed in
+# place that day, and Geneva, who turns and so counts as optional. The zone's
+# other 29 trainers on that way read avoidable.
+TOTALS = {"required": 95, "avoidable": 124, "never reached": 12}
 
 
 def check_crossings_resolve(results):
