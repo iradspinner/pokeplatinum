@@ -5,41 +5,70 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT"
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_TAG_STRATEGY"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_MACHOKE",
+            "species": "SPECIES_INFERNAPE",
             "form": 0,
-            "level": 28,
-            "item": null,
+            "level": 64,
+            "item": "ITEM_CHARCOAL",
             "moves": [
-                "MOVE_SEISMIC_TOSS",
-                "MOVE_LOW_KICK",
-                "MOVE_FORESIGHT"
+                "MOVE_FAKE_OUT",
+                "MOVE_MACH_PUNCH",
+                "MOVE_FLAMETHROWER",
+                "MOVE_U_TURN"
             ],
-            "iv_scale": 100,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_NAIVE",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
         },
         {
-            "species": "SPECIES_BRONZOR",
+            "species": "SPECIES_ARCANINE",
             "form": 0,
-            "level": 28,
-            "item": null,
+            "level": 65,
+            "item": "ITEM_ROCKY_HELMET",
             "moves": [
-                "MOVE_EXTRASENSORY",
-                "MOVE_TACKLE",
-                "MOVE_CONFUSE_RAY"
+                "MOVE_FLARE_BLITZ",
+                "MOVE_EXTREME_SPEED",
+                "MOVE_WILL_O_WISP",
+                "MOVE_CLOSE_COMBAT"
             ],
-            "iv_scale": 100,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_IMPISH",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_MACHAMP",
+            "form": 0,
+            "level": 66,
+            "item": "ITEM_MUSCLE_BAND",
+            "moves": [
+                "MOVE_CLOSE_COMBAT",
+                "MOVE_KNOCK_OFF",
+                "MOVE_BULK_UP",
+                "MOVE_ICE_PUNCH"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
         }
     ],
     "messages": [
         {
             "type": "TRMSG_DEFEAT",
-            "en_US": "Tough, aren’t you...?\n"
+            "en_US": [
+                "Whew! That one set my tongue\n",
+                "on fire!\n"
+            ]
         }
     ]
 }

@@ -2389,7 +2389,7 @@ VisibleItems_Entry473:
     SetVarFromValue VAR_0x8009, 1
     GoTo VisibleItems_Entry468
 VisibleItems_Entry474:
-    SetVarFromValue VAR_0x8008, ITEM_QUIET_MINT
+    SetVarFromValue VAR_0x8008, ITEM_SILVERPOWDER
     SetVarFromValue VAR_0x8009, 1
     GoTo VisibleItems_Entry468
 VisibleItems_Entry475:
@@ -2449,7 +2449,7 @@ VisibleItems_Entry488:
     SetVarFromValue VAR_0x8009, 1
     GoTo VisibleItems_Entry468
 VisibleItems_Entry489:
-    SetVarFromValue VAR_0x8008, ITEM_RASH_MINT
+    SetVarFromValue VAR_0x8008, ITEM_MAGNET
     SetVarFromValue VAR_0x8009, 1
     GoTo VisibleItems_Entry468
 VisibleItems_Entry468:

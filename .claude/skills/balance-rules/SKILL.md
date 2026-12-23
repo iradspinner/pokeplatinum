@@ -147,9 +147,8 @@ and how ordinary trainers climb through a split.
 ## Items
 
 - `encounters-and-items.md` has the rulings on held items and stones.
-- Bottle Caps work at any level and should be more common late but usable
-  throughout. Exactly one Ability Patch exists. Argenta's Frontier reward is
-  items, which the item pass picks. Prices are set when shops are stocked.
+- Bottle Caps work at any level; where they and Mints come from is ruled in
+  `encounters-and-items.md`. Exactly one Ability Patch exists. Prices are set when shops are stocked.
 
 ## TMs, tutors and egg lists
 

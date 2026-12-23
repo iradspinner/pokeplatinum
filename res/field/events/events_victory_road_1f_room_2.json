@@ -80,18 +80,19 @@
             "y": 1
         },
         {
-            "id": "LOCALID_ITEM_LEFTOVERS",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
-            "movement_type": "MOVEMENT_TYPE_NONE",
+            "id": "LOCALID_MARLEY",
+            "clone_id": 28,
+            "graphics_id": "OBJ_EVENT_GFX_MARLEY",
+            "movement_type": "MOVEMENT_TYPE_LOOK_EAST",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_LEFTOVERS",
-            "script": 7234,
-            "initial_dir": 0,
+            "hidden_flag": "FLAG_HIDE_VICTORY_ROAD_1F_ROOM_2_MARLEY",
+            "script": 9705,
+            "initial_dir": 3,
             "data": [  ],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 27,
-            "z": 60,
+            "x": 7,
+            "z": 58,
             "y": 1
         },
         {
@@ -452,21 +453,6 @@
             "movement_range_z": 0,
             "x": 21,
             "z": 11,
-            "y": 1
-        },
-        {
-            "id": "LOCALID_MARLEY",
-            "graphics_id": "OBJ_EVENT_GFX_MARLEY",
-            "movement_type": "MOVEMENT_TYPE_LOOK_EAST",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_HIDE_VICTORY_ROAD_1F_ROOM_2_MARLEY",
-            "script": 9705,
-            "initial_dir": 3,
-            "data": [  ],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 7,
-            "z": 58,
             "y": 1
         }
     ],

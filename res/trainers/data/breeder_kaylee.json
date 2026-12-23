@@ -3,45 +3,69 @@
     "class": "TRAINER_CLASS_BREEDER_FEMALE",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_TAG_STRATEGY"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_AIPOM",
+            "species": "SPECIES_DRAPION",
             "form": 0,
-            "level": 26,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 66,
+            "item": "ITEM_SCOPE_LENS",
+            "moves": [
+                "MOVE_NIGHT_SLASH",
+                "MOVE_CROSS_POISON",
+                "MOVE_TOXIC",
+                "MOVE_HIGH_HORSEPOWER"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_CAREFUL",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
         },
         {
-            "species": "SPECIES_MARILL",
+            "species": "SPECIES_DRIFBLIM",
             "form": 0,
-            "level": 26,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 65,
+            "item": "ITEM_SPELL_TAG",
+            "moves": [
+                "MOVE_HEX",
+                "MOVE_STRENGTH_SAP",
+                "MOVE_AIR_SLASH",
+                "MOVE_WILL_O_WISP"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
         },
         {
-            "species": "SPECIES_SWABLU",
+            "species": "SPECIES_GLISCOR",
             "form": 0,
-            "level": 26,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 65,
+            "item": "ITEM_TOXIC_ORB",
+            "moves": [
+                "MOVE_HIGH_HORSEPOWER",
+                "MOVE_KNOCK_OFF",
+                "MOVE_TOXIC",
+                "MOVE_SWORDS_DANCE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_IMPISH",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
         }
     ],
     "messages": [
         {
             "type": "TRMSG_DEFEAT",
-            "en_US": [
-                "You know, I had confidence before\n",
-                "heading into this.\n"
-            ]
+            "en_US": "Ooh, that one left a sour taste!\n"
         }
     ]
 }

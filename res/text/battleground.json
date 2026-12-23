@@ -459,7 +459,7 @@
     },
     {
       "id": "Battleground_Text_WakeIntro2",
-      "en_US": "You got 5 Calm Mints!"
+      "en_US": "You got 5 Sitrus Berries!"
     },
     {
       "id": "Battleground_Text_WakeDeclinedBattle2",
@@ -467,23 +467,23 @@
     },
     {
       "id": "Battleground_Text_WakeAskBattleAgain2",
-      "en_US": "You got 5 Bottle Caps!"
+      "en_US": "You got 5 Sitrus Berries!"
     },
     {
       "id": "Battleground_Text_WakeDefeat2",
-      "en_US": "You got 5 Adamant Mints!"
+      "en_US": "You got 5 Sitrus Berries!"
     },
     {
       "id": "Battleground_Text_ByronAskBattle",
-      "en_US": "You got 5 Impish Mints!"
+      "en_US": "You got 5 Sitrus Berries!"
     },
     {
       "id": "Battleground_Text_ByronIntro",
-      "en_US": "You got 5 Modest Mints!"
+      "en_US": "You got 5 Sitrus Berries!"
     },
     {
       "id": "Battleground_Text_ByronDeclinedBattle",
-      "en_US": "You got 5 Jolly Mints!"
+      "en_US": "You got 5 Sitrus Berries!"
     }
   ]
 }

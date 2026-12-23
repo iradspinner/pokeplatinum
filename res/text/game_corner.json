@@ -272,7 +272,9 @@
       "en_US": [
         "You are the real jackpot, you!\r",
         "The prize counter next door, it will\n",
-        "trade with you now. Enjoy!"
+        "trade with you now.\r",
+        "And for you, one last spin! Which\n",
+        "Mint? Even I do not know!\r"
       ]
     },
     {
@@ -287,6 +289,20 @@
       "en_US": [
         "Ah, my champion of the arcade!\n",
         "The prizes, they are yours to win."
+      ]
+    },
+    {
+      "id": "GameCorner_Text_DahliaKeptMint",
+      "en_US": [
+        "Ah, my champion of the arcade!\n",
+        "Your last spin, it waits for you!\r"
+      ]
+    },
+    {
+      "id": "GameCorner_Text_DahliaBagIsFull",
+      "en_US": [
+        "Oh, but your Bag, it is full!\n",
+        "Make room, and we spin again."
       ]
     }
   ]

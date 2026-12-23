@@ -27,7 +27,7 @@ Route221House_CheckPartyMonLevel:
 Route221House_CorrectPartyMonLevel:
     CallIfEq VAR_ROUTE_221_HOUSE_REWARD_INDEX, 0, Route221House_SetRewardBlackBelt
     CallIfEq VAR_ROUTE_221_HOUSE_REWARD_INDEX, 1, Route221House_SetRewardExpertBelt
-    CallIfEq VAR_ROUTE_221_HOUSE_REWARD_INDEX, 2, Route221House_SetRewardFocusSash
+    CallIfEq VAR_ROUTE_221_HOUSE_REWARD_INDEX, 2, Route221House_SetRewardSilkScarf
     BufferPartyMonSpecies 1, VAR_0x8003
     BufferItemName 2, VAR_0x8004
     Message Route221House_Text_PokemonIsCorrectLevel
@@ -55,8 +55,8 @@ Route221House_SetRewardExpertBelt:
     SetVar VAR_0x8004, ITEM_EXPERT_BELT
     Return
 
-Route221House_SetRewardFocusSash:
-    SetVar VAR_0x8004, ITEM_FOCUS_SASH
+Route221House_SetRewardSilkScarf:
+    SetVar VAR_0x8004, ITEM_SILK_SCARF
     Return
 
 Route221House_NoRoomInBag:
@@ -70,7 +70,7 @@ Route221House_NoRoomInBag:
 Route221House_TryGiveReward:
     CallIfEq VAR_ROUTE_221_HOUSE_REWARD_INDEX, 0, Route221House_SetRewardBlackBelt
     CallIfEq VAR_ROUTE_221_HOUSE_REWARD_INDEX, 1, Route221House_SetRewardExpertBelt
-    CallIfEq VAR_ROUTE_221_HOUSE_REWARD_INDEX, 2, Route221House_SetRewardFocusSash
+    CallIfEq VAR_ROUTE_221_HOUSE_REWARD_INDEX, 2, Route221House_SetRewardSilkScarf
     BufferItemName 2, VAR_0x8004
     Message Route221House_Text_ThankWithItem
     SetVar VAR_0x8005, 1

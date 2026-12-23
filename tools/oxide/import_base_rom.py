@@ -630,6 +630,16 @@ for _stem in (
 ):
     # Beside any field already diverged (Stefan's and Meagan's Battle Zone levels).
     TRAINERS_DIVERGED.setdefault(_stem, {})["ability"] = _WEATHER_HIDDEN
+# The Restaurant's six late doubles (Ian, 2026-12-22; docs/oxide/restaurant.md).
+# The chef and his waitress are in free slots 363 and 364.
+_RESTAURANT = "the Restaurant's meal and chef's special (Ian, 2026-12-22)"
+for _stem in ("veteran_emanuel", "lass_blythe", "gentleman_leonardo", "socialite_rebecca",
+              "rich_boy_roman", "lady_kylie", "collector_eugene", "aroma_lady_alison",
+              "scientist_emilio", "breeder_kaylee"):
+    TRAINERS_DIVERGED[_stem] = {_f: _RESTAURANT for _f in ("party", "ai_flags")}
+for _stem in ("dummy_363", "dummy_364"):
+    TRAINERS_DIVERGED[_stem] = {
+        _f: _RESTAURANT for _f in ("party", "name", "class", "ai_flags", "items")}
 # The Kaizo comb's teams (alpha readiness step 12; Ian, 2026-10-07, copied as
 # drafted) are listed in trainers_combed.txt beside this file: "party" is
 # left alone on each.
@@ -1575,6 +1585,17 @@ for _i in (483, 485):
     _why = "Route 210's TM55 gift and its lines moved to the North's Black Belt (2026-12-22)"
     TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
                               if _i in TEXT_BANKS_SKIPPED else _why)
+# Mints and Bottle Caps come only from three optional bosses, and the
+# Restaurant is rebuilt around a meal and the chef's special (Ian, 2026-12-22;
+# docs/oxide/restaurant.md).
+for _i, _why in ((147, "Dahlia's lines for her one Mint"),
+                 (402, "the Restaurant's meal and chef's special"),
+                 (516, "a Silk Scarf in place of the Focus Sash"),
+                 (593, "Sitrus Berries in place of the Mints and Bottle Caps")):
+    _why += " (Ian, 2026-12-22)"
+    TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
+                              if _i in TEXT_BANKS_SKIPPED else _why)
+
 
 def text_bank_names():
     return [l.strip() for l in open(os.path.join(ROOT, "generated", "text_banks.txt")) if l.strip()]

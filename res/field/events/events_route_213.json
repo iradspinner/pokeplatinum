@@ -474,18 +474,21 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_BOTTLE_CAP",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_ROUTE_213_PROTEIN",
-            "script": 7478,
-            "initial_dir": 0,
-            "data": [],
+            "id": "LOCALID_FISHERMAN_TRAVIS",
+            "clone_id": 34,
+            "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
+            "movement_type": "MOVEMENT_TYPE_LOOK_WEST",
+            "trainer_type": "TRAINER_TYPE_NORMAL",
+            "hidden_flag": "0",
+            "script": "TRAINER_FISHERMAN_TRAVIS",
+            "initial_dir": 2,
+            "data": [
+                7
+            ],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 717,
-            "z": 813,
+            "x": 677,
+            "z": 817,
             "y": 0
         },
         {
@@ -561,23 +564,6 @@
             "movement_range_z": 0,
             "x": 671,
             "z": 835,
-            "y": 0
-        },
-        {
-            "id": "LOCALID_FISHERMAN_TRAVIS",
-            "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
-            "movement_type": "MOVEMENT_TYPE_LOOK_WEST",
-            "trainer_type": "TRAINER_TYPE_NORMAL",
-            "hidden_flag": "0",
-            "script": "TRAINER_FISHERMAN_TRAVIS",
-            "initial_dir": 2,
-            "data": [
-                7
-            ],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 677,
-            "z": 817,
             "y": 0
         }
     ],

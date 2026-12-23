@@ -350,6 +350,26 @@ for _m in ("acuity_lakefront", "amity_square", "canalave_city", "eterna_city",
     DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; then " + _why
                                 if f"events_{_m}" in DIVERGED else _why)
 
+# Mints and Bottle Caps come only from three optional bosses, so that runs
+# differ (Ian, 2026-12-22): the map's balls for them are gone, or hold a Magnet
+# (Valley Windworks) or Silver Powder (the Old Chateau) again. The restaurant
+# seats five dishes' diners and the chef's pair (docs/oxide/restaurant.md).
+_why = "the Mints and Bottle Caps left the map (Ian, 2026-12-22)"
+for _m in ("grand_lake_route_213_northeast_house", "iron_island_b2f_left_room",
+          "mt_coronet_1f_north_room_1", "mt_coronet_1f_south", "mt_coronet_2f",
+          "old_chateau_dining_area", "resort_area", "route_204_south", "route_208",
+          "route_209", "route_211_east", "route_212_north", "route_212_south", "route_213",
+          "route_215", "route_217", "route_220", "route_222", "route_225", "route_226",
+          "solaceon_town", "stark_mountain_room_2", "team_galactic_eterna_building_4f",
+          "trainers_school", "valley_windworks_outside", "veilstone_city", "victory_road_2f"):
+    DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; then " + _why
+                                if f"events_{_m}" in DIVERGED else _why)
+DIVERGED["events_victory_road_1f_room_2"] += (
+    "; then the Leftovers ball removed, since the Restaurant's chef gives them (Ian, 2026-12-22)")
+DIVERGED["events_restaurant"] = (
+    "five pairs of diners, Chef Basil and Waitress Rosemary in place of nine pairs "
+    "(Ian, 2026-12-22)")
+
 
 def render(record, existing, index):
     """One object event as the repo spells it, keeping the existing id."""
