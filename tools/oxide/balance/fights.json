@@ -14,12 +14,12 @@
         "vanilla": {
             "_note": "Oxide's Lucas and Dawn fights live in slots vanilla leaves unused, so vanilla has no seat for them. Somnu and Moira are Oxide's officers in vanilla's Lake Verity grunt slots, compared with nothing, and so are Tyche and Hermes in the Veilstone and Spear Pillar grunt slots, and Phobos and Deimos in the Jubilife grunt slots, and Officers Argo and Hesperid in the Celestic Town and Lake Valor grunt slots. Thorton, a Frontier Brain, is in a free slot, so no hack has a seat for him. Cyrus 3's second hidden team is in a free slot too, so every hack's Cyrus 3 is his first slot alone.",
             "lucas_dawn_1": [], "lucas_dawn_2": [], "lucas_dawn_3": [], "flint_volkner": [],
-            "somnu_moira": [], "tyche_hermes_1": [], "tyche_hermes_2": [], "pal_park_double": [], "phobos_deimos_1": [], "thorton": [], "dahlia": [], "darach": [], "argenta": [], "argo_1": [], "hesperid_1": [], "phobos_deimos_3": [], "boreas_laverna_2": [], "argo_hq": [], "hesperid_hq": [], "cyrus_3": [404]
+            "somnu_moira": [], "tyche_hermes_1": [], "tyche_hermes_2": [], "pal_park_double": [], "phobos_deimos_1": [], "thorton": [], "dahlia": [], "darach": [], "argenta": [], "palmer": [], "argo_1": [], "hesperid_1": [], "phobos_deimos_3": [], "boreas_laverna_2": [], "argo_hq": [], "hesperid_hq": [], "cyrus_3": [404]
         },
         "renegade": {
             "_note": "As vanilla: no Lucas and Dawn fights.",
             "lucas_dawn_1": [], "lucas_dawn_2": [], "lucas_dawn_3": [], "flint_volkner": [],
-            "somnu_moira": [], "tyche_hermes_1": [], "tyche_hermes_2": [], "pal_park_double": [], "phobos_deimos_1": [], "thorton": [], "dahlia": [], "darach": [], "argenta": [], "argo_1": [], "hesperid_1": [], "phobos_deimos_3": [], "boreas_laverna_2": [], "argo_hq": [], "hesperid_hq": [], "cyrus_3": [404]
+            "somnu_moira": [], "tyche_hermes_1": [], "tyche_hermes_2": [], "pal_park_double": [], "phobos_deimos_1": [], "thorton": [], "dahlia": [], "darach": [], "argenta": [], "palmer": [], "argo_1": [], "hesperid_1": [], "phobos_deimos_3": [], "boreas_laverna_2": [], "argo_hq": [], "hesperid_hq": [], "cyrus_3": [404]
         },
         "_comment": "Where a Platinum-based hack keeps a fight under a different trainer id than Platinum's, fight key to the ids it really uses. Found by comparing names and levels across the hacks' data (2026-09-22), not from their scripts.",
         "redux": {
@@ -27,20 +27,20 @@
             "cyrus_2": [409], "saturn_2": [403],
             "aaron": [791], "bertha": [787], "flint": [788], "lucian": [789], "cynthia": [790],
             "lucas_dawn_1": [], "lucas_dawn_2": [], "lucas_dawn_3": [], "flint_volkner": [],
-            "somnu_moira": [], "tyche_hermes_1": [], "tyche_hermes_2": [], "pal_park_double": [], "phobos_deimos_1": [], "thorton": [], "dahlia": [], "darach": [], "argenta": [], "argo_1": [], "hesperid_1": [], "phobos_deimos_3": [], "boreas_laverna_2": [], "argo_hq": [], "hesperid_hq": [], "cyrus_3": [404]
+            "somnu_moira": [], "tyche_hermes_1": [], "tyche_hermes_2": [], "pal_park_double": [], "phobos_deimos_1": [], "thorton": [], "dahlia": [], "darach": [], "argenta": [], "palmer": [], "argo_1": [], "hesperid_1": [], "phobos_deimos_3": [], "boreas_laverna_2": [], "argo_hq": [], "hesperid_hq": [], "cyrus_3": [404]
         },
         "redux_hc": {
             "_note": "Same data layout as redux.",
             "cyrus_2": [409], "saturn_2": [403],
             "aaron": [791], "bertha": [787], "flint": [788], "lucian": [789], "cynthia": [790],
             "lucas_dawn_1": [], "lucas_dawn_2": [], "lucas_dawn_3": [], "flint_volkner": [],
-            "somnu_moira": [], "tyche_hermes_1": [], "tyche_hermes_2": [], "pal_park_double": [], "phobos_deimos_1": [], "thorton": [], "dahlia": [], "darach": [], "argenta": [], "argo_1": [], "hesperid_1": [], "phobos_deimos_3": [], "boreas_laverna_2": [], "argo_hq": [], "hesperid_hq": [], "cyrus_3": [404]
+            "somnu_moira": [], "tyche_hermes_1": [], "tyche_hermes_2": [], "pal_park_double": [], "phobos_deimos_1": [], "thorton": [], "dahlia": [], "darach": [], "argenta": [], "palmer": [], "argo_1": [], "hesperid_1": [], "phobos_deimos_3": [], "boreas_laverna_2": [], "argo_hq": [], "hesperid_hq": [], "cyrus_3": [404]
         },
         "kaizo": {
             "_note": "Kaizo's League is at level 100 in Platinum's rematch slots, after an 84 Volkner; the first-fight slots hold vanilla's unchanged sets.",
             "aaron": [866], "bertha": [867], "flint": [868], "lucian": [869], "cynthia": [870],
             "lucas_dawn_1": [], "lucas_dawn_2": [], "lucas_dawn_3": [], "flint_volkner": [],
-            "somnu_moira": [], "tyche_hermes_1": [], "tyche_hermes_2": [], "pal_park_double": [], "phobos_deimos_1": [], "thorton": [], "dahlia": [], "darach": [], "argenta": [], "argo_1": [], "hesperid_1": [], "phobos_deimos_3": [], "boreas_laverna_2": [], "argo_hq": [], "hesperid_hq": [], "cyrus_3": [404]
+            "somnu_moira": [], "tyche_hermes_1": [], "tyche_hermes_2": [], "pal_park_double": [], "phobos_deimos_1": [], "thorton": [], "dahlia": [], "darach": [], "argenta": [], "palmer": [], "argo_1": [], "hesperid_1": [], "phobos_deimos_3": [], "boreas_laverna_2": [], "argo_hq": [], "hesperid_hq": [], "cyrus_3": [404]
         }
     },
     "milestones": {
@@ -207,6 +207,9 @@
          "trainers": ["TRAINER_DUMMY_779", "TRAINER_DUMMY_780", "TRAINER_DUMMY_781", "TRAINER_DUMMY_782", "TRAINER_DUMMY_783", "TRAINER_DUMMY_784"]},
         {"key": "barry_6", "label": "Barry 6", "split": "Barry", "sheet_ace": 71,
          "trainers": ["TRAINER_RIVAL_POKEMON_LEAGUE_PIPLUP", "TRAINER_RIVAL_POKEMON_LEAGUE_TURTWIG", "TRAINER_RIVAL_POKEMON_LEAGUE_CHIMCHAR"]},
+        {"key": "palmer", "label": "Palmer", "split": "Barry", "sheet_ace": null,
+         "note": "Palmer, the Tower Tycoon and Barry's father, a Frontier Brain and the last optional boss before the Elite Four (Ian, 2026-12-22, option 10B; docs/oxide/league-build.md): he stands at the mouth of Route 224, reached through Victory Road's side rooms once Barry 6 is beaten and the Collector steps aside, asks before the fight, an ordinary single battle, and keeps the rest of the route shut until the player is Champion. It sits in the Barry split under its cap of 71; his species are Ian's (2026-09-27), his sets a first draft for Ian to change, and his prize waits on Ian.",
+         "trainers": ["TRAINER_DUMMY_125"]},
         {"key": "aaron", "label": "Aaron", "split": "League", "sheet_ace": 72,
          "trainers": ["TRAINER_ELITE_FOUR_AARON"]},
         {"key": "bertha", "label": "Bertha", "split": "League", "sheet_ace": 73,

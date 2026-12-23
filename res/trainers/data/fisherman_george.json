@@ -12,34 +12,68 @@
         {
             "species": "SPECIES_POLITOED",
             "form": 0,
-            "level": 58,
-            "item": null,
+            "level": 63,
+            "item": "ITEM_DAMP_ROCK",
             "moves": [
-                "MOVE_PERISH_SONG",
-                "MOVE_SWAGGER",
-                "MOVE_SURF",
-                "MOVE_HYPER_VOICE"
+                "MOVE_HYPNOSIS",
+                "MOVE_SCALD",
+                "MOVE_ICE_BEAM",
+                "MOVE_HELPING_HAND"
             ],
-            "iv_scale": 244,
+            "iv_scale": 255,
+            "nature": "NATURE_BOLD",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 3,
             "gender": null
         },
         {
             "species": "SPECIES_LUMINEON",
             "form": 0,
-            "level": 58,
-            "item": null,
+            "level": 63,
+            "item": "ITEM_WACAN_BERRY",
             "moves": [
-                "MOVE_AQUA_RING",
-                "MOVE_WHIRLPOOL",
+                "MOVE_SURF",
+                "MOVE_ICE_BEAM",
                 "MOVE_U_TURN",
-                "MOVE_BOUNCE"
+                "MOVE_DAZZLING_GLEAM"
             ],
-            "iv_scale": 241,
+            "iv_scale": 255,
+            "nature": "NATURE_TIMID",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 1,
             "gender": null
+        },
+        {
+            "species": "SPECIES_LUDICOLO",
+            "form": 0,
+            "level": 63,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_SURF",
+                "MOVE_GIGA_DRAIN",
+                "MOVE_ICE_BEAM",
+                "MOVE_FOCUS_BLAST"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 1
+        },
+        {
+            "species": "SPECIES_HUNTAIL",
+            "form": 0,
+            "level": 64,
+            "item": "ITEM_WHITE_HERB",
+            "moves": [
+                "MOVE_SHELL_SMASH",
+                "MOVE_WATERFALL",
+                "MOVE_CRUNCH",
+                "MOVE_ICE_FANG"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_NAUGHTY",
+            "ball_seal": 0,
+            "ability": 1
         }
     ],
     "messages": [

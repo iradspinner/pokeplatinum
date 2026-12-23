@@ -8455,13 +8455,13 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_victory_road_1f:15", "scripts_victory_road_1f:26"], "daily": false, "flag": 2404, "name": "FLAG_GAME_COMPLETED", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_victory_road_1f:28"], "daily": false, "flag": 2404, "name": "FLAG_GAME_COMPLETED", "op": "check", "origin": "vanilla", "reached": true},
      {"at": ["events_victory_road_1f:171"], "commit": "3a3472432", "daily": false, "flag": 109, "name": "FLAG_HIDE_VICTORY_ROAD_1F_COUNTERPART", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["events_victory_road_1f:156"], "daily": false, "flag": 638, "name": "FLAG_HIDE_VICTORY_ROAD_1F_COLLECTOR", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_victory_road_1f:24"], "daily": false, "flag": 1195, "name": "FLAG_OBTAINED_VICTORY_ROAD_1F_TM41", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_victory_road_1f:9"], "daily": false, "flag": 1197, "name": "FLAG_OBTAINED_VICTORY_ROAD_1F_RARE_CANDY", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_victory_road_1f:39"], "daily": false, "flag": 1199, "name": "FLAG_OBTAINED_VICTORY_ROAD_1F_RAZOR_CLAW", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_victory_road_1f:18"], "daily": false, "flag": 638, "name": "FLAG_HIDE_VICTORY_ROAD_1F_COLLECTOR", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_victory_road_1f:20"], "daily": false, "flag": 638, "name": "FLAG_HIDE_VICTORY_ROAD_1F_COLLECTOR", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_victory_road_1f:13"], "daily": false, "flag": 2506, "name": "FLAG_FIRST_ARRIVAL_VICTORY_ROAD", "op": "set", "origin": "vanilla", "reached": true}
     ],
     "item_balls": [
@@ -8476,20 +8476,21 @@
      {"event": "object_events", "file": "events_victory_road_1f", "how": "sees the player", "line": 106, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_MARIAH", "value": 226, "when": ""}]}]},
      {"event": "object_events", "file": "events_victory_road_1f", "how": "sees the player", "line": 123, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_VETERAN_EDGAR", "value": 228, "when": ""}]}]},
      {"event": "object_events", "file": "events_victory_road_1f", "how": "sees the player", "line": 140, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DRAGON_TAMER_CLINTON", "value": 231, "when": ""}]}]},
-     {"command": "StartTrainerBattle", "commit": "3a3472432", "file": "scripts_victory_road_1f", "how": "StartTrainerBattle", "line": 127, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_779", "value": 779, "when": ""}]}], "source": "Oxide"},
-     {"command": "StartTrainerBattle", "commit": "3a3472432", "file": "scripts_victory_road_1f", "how": "StartTrainerBattle", "line": 132, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_780", "value": 780, "when": ""}]}], "source": "Oxide"},
-     {"command": "StartTrainerBattle", "commit": "3a3472432", "file": "scripts_victory_road_1f", "how": "StartTrainerBattle", "line": 137, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_781", "value": 781, "when": ""}]}], "source": "Oxide"},
-     {"command": "StartTrainerBattle", "commit": "3a3472432", "file": "scripts_victory_road_1f", "how": "StartTrainerBattle", "line": 159, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_782", "value": 782, "when": ""}]}], "source": "Oxide"},
-     {"command": "StartTrainerBattle", "commit": "3a3472432", "file": "scripts_victory_road_1f", "how": "StartTrainerBattle", "line": 164, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_783", "value": 783, "when": ""}]}], "source": "Oxide"},
-     {"command": "StartTrainerBattle", "commit": "3a3472432", "file": "scripts_victory_road_1f", "how": "StartTrainerBattle", "line": 169, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_784", "value": 784, "when": ""}]}], "source": "Oxide"}
+     {"command": "StartTrainerBattle", "commit": "3a3472432", "file": "scripts_victory_road_1f", "how": "StartTrainerBattle", "line": 129, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_779", "value": 779, "when": ""}]}], "source": "Oxide"},
+     {"command": "StartTrainerBattle", "commit": "3a3472432", "file": "scripts_victory_road_1f", "how": "StartTrainerBattle", "line": 134, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_780", "value": 780, "when": ""}]}], "source": "Oxide"},
+     {"command": "StartTrainerBattle", "commit": "3a3472432", "file": "scripts_victory_road_1f", "how": "StartTrainerBattle", "line": 139, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_781", "value": 781, "when": ""}]}], "source": "Oxide"},
+     {"command": "StartTrainerBattle", "commit": "3a3472432", "file": "scripts_victory_road_1f", "how": "StartTrainerBattle", "line": 161, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_782", "value": 782, "when": ""}]}], "source": "Oxide"},
+     {"command": "StartTrainerBattle", "commit": "3a3472432", "file": "scripts_victory_road_1f", "how": "StartTrainerBattle", "line": 166, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_783", "value": 783, "when": ""}]}], "source": "Oxide"},
+     {"command": "StartTrainerBattle", "commit": "3a3472432", "file": "scripts_victory_road_1f", "how": "StartTrainerBattle", "line": 171, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_784", "value": 784, "when": ""}]}], "source": "Oxide"}
     ],
     "vars": [
-     {"at": ["scripts_victory_road_1f:17", "scripts_victory_road_1f:48"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
+     {"at": ["scripts_victory_road_1f:50"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
      {"at": ["events_victory_road_1f:271"], "commit": "3a3472432", "name": "VAR_VICTORY_ROAD_1F_COUNTERPART_TRIGGER_STATE", "op": "check", "origin": "added", "reached": true, "source": "Oxide", "var": 16492},
      {"at": ["events_victory_road_1f:281", "events_victory_road_1f:291", "events_victory_road_1f:301"], "commit": "37ef0df04", "name": "VAR_GAUNTLET_SECTION", "op": "check", "origin": "added", "reached": true, "source": "Oxide", "var": 16527},
-     {"at": ["scripts_victory_road_1f:16", "scripts_victory_road_1f:47"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384},
-     {"at": ["scripts_victory_road_1f:49", "scripts_victory_road_1f:53"], "commit": "3a3472432", "name": "VAR_OBJ_GFX_ID_0", "op": "set", "origin": "added", "reached": true, "source": "Oxide", "var": 16416},
-     {"at": ["scripts_victory_road_1f:191"], "commit": "3a3472432", "name": "VAR_VICTORY_ROAD_1F_COUNTERPART_TRIGGER_STATE", "op": "set", "origin": "added", "reached": true, "source": "Oxide", "var": 16492}
+     {"at": ["scripts_victory_road_1f:19"], "commit": "ce0209758", "name": "VAR_RIVAL_BEAT_SUNYSHORE_GYM", "op": "check", "origin": "added", "reached": true, "source": "Oxide", "var": 16623},
+     {"at": ["scripts_victory_road_1f:49"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384},
+     {"at": ["scripts_victory_road_1f:51", "scripts_victory_road_1f:55"], "commit": "3a3472432", "name": "VAR_OBJ_GFX_ID_0", "op": "set", "origin": "added", "reached": true, "source": "Oxide", "var": 16416},
+     {"at": ["scripts_victory_road_1f:193"], "commit": "3a3472432", "name": "VAR_VICTORY_ROAD_1F_COUNTERPART_TRIGGER_STATE", "op": "set", "origin": "added", "reached": true, "source": "Oxide", "var": 16492}
     ]
    },
    "events": "events_victory_road_1f",
@@ -8553,8 +8554,8 @@
     ],
     "item_balls": [
      {"commit": "03a50f7fd", "count": 1, "daily": false, "event": "object_events", "file": "events_victory_road_2f", "flag": 1202, "flag_name": "FLAG_OBTAINED_VICTORY_ROAD_2F_TM79", "item": "ITEM_TM68", "item_id": 395, "line": 10, "origin": "added", "reached": true, "replaces": "ITEM_TM79 x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_TM79", "source": "base ROM"},
-     {"count": 1, "daily": false, "event": "object_events", "file": "events_victory_road_2f", "flag": 1200, "flag_name": "FLAG_OBTAINED_VICTORY_ROAD_2F_MAX_ELIXIR", "item": "ITEM_MAX_ELIXIR", "item_id": 41, "line": 25, "origin": "vanilla", "reached": true},
-     {"commit": "03a50f7fd", "count": 2, "daily": false, "event": "object_events", "file": "events_victory_road_2f", "flag": 1203, "flag_name": "FLAG_OBTAINED_VICTORY_ROAD_2F_TM71", "item": "ITEM_TM18", "item_id": 345, "line": 40, "origin": "added", "reached": true, "replaces": "ITEM_TM71 x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_TM71", "source": "base ROM"}
+     {"commit": "d97ee85b1", "count": 1, "daily": false, "event": "object_events", "file": "events_victory_road_2f", "flag": 1200, "flag_name": "FLAG_OBTAINED_VICTORY_ROAD_2F_MAX_ELIXIR", "item": "ITEM_ABILITY_CAPSULE", "item_id": 133, "line": 25, "origin": "added", "reached": true, "replaces": "ITEM_MAX_ELIXIR x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_MAX_ELIXIR", "source": "Oxide"},
+     {"commit": "d97ee85b1", "count": 2, "daily": false, "event": "object_events", "file": "events_victory_road_2f", "flag": 1203, "flag_name": "FLAG_OBTAINED_VICTORY_ROAD_2F_TM71", "item": "ITEM_TM18", "item_id": 345, "line": 40, "origin": "added", "reached": true, "replaces": "ITEM_TM71 x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_TM71", "source": "Oxide"}
     ],
     "trainers": [
      {"event": "object_events", "file": "events_victory_road_2f", "how": "sees the player", "line": 55, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_OMAR", "value": 224, "when": ""}]}]},
@@ -8575,6 +8576,7 @@
     ],
     "item_balls": [
      {"count": 1, "daily": false, "event": "object_events", "file": "events_victory_road_2f", "flag": 1202, "flag_name": "FLAG_OBTAINED_VICTORY_ROAD_2F_TM79", "item": "ITEM_TM79", "item_id": 406, "line": 27, "reached": true},
+     {"count": 1, "daily": false, "event": "object_events", "file": "events_victory_road_2f", "flag": 1200, "flag_name": "FLAG_OBTAINED_VICTORY_ROAD_2F_MAX_ELIXIR", "item": "ITEM_MAX_ELIXIR", "item_id": 41, "line": 42, "reached": true},
      {"count": 1, "daily": false, "event": "object_events", "file": "events_victory_road_2f", "flag": 1201, "flag_name": "FLAG_OBTAINED_VICTORY_ROAD_2F_FULL_RESTORE", "item": "ITEM_FULL_RESTORE", "item_id": 23, "line": 57, "reached": true},
      {"count": 1, "daily": false, "event": "object_events", "file": "events_victory_road_2f", "flag": 1203, "flag_name": "FLAG_OBTAINED_VICTORY_ROAD_2F_TM71", "item": "ITEM_TM71", "item_id": 398, "line": 72, "reached": true}
     ]
@@ -8709,7 +8711,7 @@
    "location": "Victory Road",
    "missing": [],
    "scripts": "scripts_victory_road_1f_room_2",
-   "split": "Post",
+   "split": "Barry",
    "split_basis": "its encounter table",
    "title": "Victory Road 1F Room 2",
    "undecoded": {},
@@ -14325,10 +14327,12 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_route_224:19", "scripts_route_224:33", "scripts_route_224:42", "scripts_route_224:50", "scripts_route_224:121"], "daily": false, "flag": 301, "name": "FLAG_WROTE_ON_ROUTE_224_TABLET", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_224:134"], "commit": "81d02e28e", "daily": false, "flag": 2679, "name": "FLAG_UNK_0x0A77", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_route_224:30"], "daily": false, "flag": 594, "name": "FLAG_HIDE_ROUTE_224_PROF_OAK", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_224:108"], "daily": false, "flag": 714, "name": "FLAG_HIDE_ROUTE_224_MARLEY", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_224:28", "scripts_route_224:42", "scripts_route_224:51", "scripts_route_224:59", "scripts_route_224:130"], "daily": false, "flag": 301, "name": "FLAG_WROTE_ON_ROUTE_224_TABLET", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_224:165"], "commit": "ce0209758", "daily": false, "flag": 1485, "name": "FLAG_DEFEATED_TRAINER_DUMMY_125", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_224:25", "scripts_route_224:181"], "commit": "ce0209758", "daily": false, "flag": 2404, "name": "FLAG_GAME_COMPLETED", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_224:143"], "commit": "81d02e28e", "daily": false, "flag": 2679, "name": "FLAG_UNK_0x0A77", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_route_224:39"], "daily": false, "flag": 594, "name": "FLAG_HIDE_ROUTE_224_PROF_OAK", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_224:117"], "daily": false, "flag": 714, "name": "FLAG_HIDE_ROUTE_224_MARLEY", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["events_route_224:111"], "daily": false, "flag": 594, "name": "FLAG_HIDE_ROUTE_224_PROF_OAK", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_224:306"], "daily": false, "flag": 604, "name": "FLAG_HIDE_ROUTE_224_SHAYMIN", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_224:381"], "daily": false, "flag": 714, "name": "FLAG_HIDE_ROUTE_224_MARLEY", "op": "hides", "origin": "vanilla", "reached": true},
@@ -14340,11 +14344,12 @@
      {"at": ["events_route_224:336"], "daily": false, "flag": 1319, "name": "FLAG_OBTAINED_ROUTE_224_PP_MAX", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_224:351"], "daily": false, "flag": 1320, "name": "FLAG_OBTAINED_ROUTE_224_ULTRA_BALL", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_224:396"], "commit": "894256fe2", "daily": false, "flag": 2668, "name": "FLAG_HIDE_TELEPORT_ABRA", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_route_224:100", "scripts_route_224:220", "scripts_route_224:333"], "daily": false, "flag": 301, "name": "FLAG_WROTE_ON_ROUTE_224_TABLET", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_224:101", "scripts_route_224:221", "scripts_route_224:334"], "daily": false, "flag": 594, "name": "FLAG_HIDE_ROUTE_224_PROF_OAK", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_224:246"], "daily": false, "flag": 604, "name": "FLAG_HIDE_ROUTE_224_SHAYMIN", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_224:102", "scripts_route_224:222", "scripts_route_224:335"], "daily": false, "flag": 714, "name": "FLAG_HIDE_ROUTE_224_MARLEY", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_224:390"], "commit": "81d02e28e", "daily": false, "flag": 2679, "name": "FLAG_UNK_0x0A77", "op": "set", "origin": "added", "reached": true, "source": "base ROM"}
+     {"at": ["scripts_route_224:109", "scripts_route_224:297", "scripts_route_224:410"], "daily": false, "flag": 301, "name": "FLAG_WROTE_ON_ROUTE_224_TABLET", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_224:110", "scripts_route_224:298", "scripts_route_224:411"], "daily": false, "flag": 594, "name": "FLAG_HIDE_ROUTE_224_PROF_OAK", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_224:323"], "daily": false, "flag": 604, "name": "FLAG_HIDE_ROUTE_224_SHAYMIN", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_224:111", "scripts_route_224:299", "scripts_route_224:412"], "daily": false, "flag": 714, "name": "FLAG_HIDE_ROUTE_224_MARLEY", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_224:174"], "commit": "ce0209758", "daily": false, "flag": 1485, "name": "FLAG_DEFEATED_TRAINER_DUMMY_125", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_224:467"], "commit": "81d02e28e", "daily": false, "flag": 2679, "name": "FLAG_UNK_0x0A77", "op": "set", "origin": "added", "reached": true, "source": "base ROM"}
     ],
     "hidden_items": [
      {"count": 1, "daily": false, "event": "bg_events", "file": "events_route_224", "flag": 854, "flag_name": "FLAG_OBTAINED_HIDDEN_ROUTE_224_RARE_CANDY", "item": "ITEM_RARE_CANDY", "item_id": 50, "line": 4, "origin": "vanilla", "reached": true},
@@ -14371,18 +14376,21 @@
      {"event": "object_events", "file": "events_route_224", "how": "sees the player", "line": 247, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_PSYCHIC_BRITTNEY", "value": 289, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_224", "how": "sees the player", "line": 262, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_JAMIE", "value": 286, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_224", "how": "sees the player", "line": 277, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_RUIN_MANIAC_LARRY", "value": 305, "when": ""}]}]},
-     {"event": "object_events", "file": "events_route_224", "how": "sees the player", "line": 292, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DRAGON_TAMER_HAYDEN", "value": 277, "when": ""}]}]}
+     {"event": "object_events", "file": "events_route_224", "how": "sees the player", "line": 292, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DRAGON_TAMER_HAYDEN", "value": 277, "when": ""}]}]},
+     {"command": "StartTrainerBattle", "commit": "ce0209758", "file": "scripts_route_224", "how": "StartTrainerBattle", "line": 171, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_125", "value": 125, "when": ""}]}], "source": "Oxide"}
     ],
     "vars": [
-     {"at": ["scripts_route_224:22", "scripts_route_224:25", "scripts_route_224:28"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
-     {"at": ["scripts_route_224:17", "scripts_route_224:92", "scripts_route_224:94", "scripts_route_224:212", "scripts_route_224:214", "scripts_route_224:238", "scripts_route_224:325", "scripts_route_224:327"], "name": "VAR_SHAYMIN_EVENT_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16471},
-     {"at": ["events_route_224:424"], "name": "VAR_ROUTE_224_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16517},
-     {"at": ["scripts_route_224:35"], "name": "VAR_ROUTE_224_PROF_OAK_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16525},
-     {"at": ["scripts_route_224:83", "scripts_route_224:89", "scripts_route_224:203", "scripts_route_224:209", "scripts_route_224:316", "scripts_route_224:322"], "commit": "81d02e28e", "name": "32767", "op": "check", "origin": "added", "reached": true, "source": "base ROM", "var": 32767},
-     {"at": ["scripts_route_224:21", "scripts_route_224:24", "scripts_route_224:27"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384},
-     {"at": ["scripts_route_224:142", "scripts_route_224:381"], "name": "VAR_SHAYMIN_EVENT_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16471},
-     {"at": ["scripts_route_224:143", "scripts_route_224:382"], "name": "VAR_ROUTE_224_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16517},
-     {"at": ["scripts_route_224:55", "scripts_route_224:103", "scripts_route_224:223", "scripts_route_224:336"], "name": "VAR_ROUTE_224_PROF_OAK_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16525}
+     {"at": ["scripts_route_224:31", "scripts_route_224:34", "scripts_route_224:37"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
+     {"at": ["events_route_224:450"], "commit": "ce0209758", "name": "VAR_MAP_LOCAL_0x01", "op": "check", "origin": "added", "reached": true, "source": "Oxide", "var": 16385},
+     {"at": ["scripts_route_224:26", "scripts_route_224:101", "scripts_route_224:103", "scripts_route_224:289", "scripts_route_224:291", "scripts_route_224:315", "scripts_route_224:402", "scripts_route_224:404"], "name": "VAR_SHAYMIN_EVENT_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16471},
+     {"at": ["events_route_224:440"], "name": "VAR_ROUTE_224_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16517},
+     {"at": ["scripts_route_224:44"], "name": "VAR_ROUTE_224_PROF_OAK_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16525},
+     {"at": ["scripts_route_224:92", "scripts_route_224:98", "scripts_route_224:280", "scripts_route_224:286", "scripts_route_224:393", "scripts_route_224:399"], "commit": "81d02e28e", "name": "32767", "op": "check", "origin": "added", "reached": true, "source": "base ROM", "var": 32767},
+     {"at": ["scripts_route_224:30", "scripts_route_224:33", "scripts_route_224:36"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384},
+     {"at": ["scripts_route_224:152"], "commit": "ce0209758", "name": "VAR_MAP_LOCAL_0x01", "op": "set", "origin": "added", "reached": true, "source": "Oxide", "var": 16385},
+     {"at": ["scripts_route_224:219", "scripts_route_224:458"], "name": "VAR_SHAYMIN_EVENT_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16471},
+     {"at": ["scripts_route_224:220", "scripts_route_224:459"], "name": "VAR_ROUTE_224_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16517},
+     {"at": ["scripts_route_224:64", "scripts_route_224:112", "scripts_route_224:300", "scripts_route_224:413"], "name": "VAR_ROUTE_224_PROF_OAK_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16525}
     ]
    },
    "events": "events_route_224",
@@ -19570,7 +19578,7 @@
    "location": "Iron Ruins",
    "missing": [],
    "scripts": "scripts_iron_ruins",
-   "split": "Post",
+   "split": "Volkner",
    "split_basis": "its location name",
    "title": "Iron Ruins",
    "undecoded": {
@@ -19642,7 +19650,7 @@
    "location": "Iceberg Ruins",
    "missing": [],
    "scripts": "scripts_iceberg_ruins",
-   "split": "Post",
+   "split": "Volkner",
    "split_basis": "its location name",
    "title": "Iceberg Ruins",
    "undecoded": {
@@ -19714,7 +19722,7 @@
    "location": "Rock Peak Ruins",
    "missing": [],
    "scripts": "scripts_rock_peak_ruins",
-   "split": "Post",
+   "split": "Volkner",
    "split_basis": "its location name",
    "title": "Rock Peak Ruins",
    "undecoded": {
@@ -19746,10 +19754,10 @@
    "vanilla": 1
   },
   "flags": {
-   "Oxide": 199,
+   "Oxide": 202,
    "base ROM": 211,
    "gone": 262,
-   "total": 3217,
+   "total": 3220,
    "vanilla": 2807
   },
   "hidden_items": {
@@ -19759,11 +19767,11 @@
    "vanilla": 105
   },
   "item_balls": {
-   "Oxide": 48,
-   "base ROM": 62,
-   "gone": 205,
+   "Oxide": 50,
+   "base ROM": 61,
+   "gone": 206,
    "total": 234,
-   "vanilla": 124
+   "vanilla": 123
   },
   "items": {
    "Oxide": 95,
@@ -19792,17 +19800,17 @@
    "vanilla": 4
   },
   "trainers": {
-   "Oxide": 39,
+   "Oxide": 40,
    "base ROM": 70,
    "gone": 28,
-   "total": 602,
+   "total": 603,
    "vanilla": 493
   },
   "vars": {
-   "Oxide": 29,
+   "Oxide": 32,
    "base ROM": 26,
    "gone": 63,
-   "total": 1106,
+   "total": 1109,
    "vanilla": 1051
   }
  }

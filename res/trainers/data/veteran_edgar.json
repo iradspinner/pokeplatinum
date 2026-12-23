@@ -10,46 +10,52 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_PORYGON_Z",
-            "form": 0,
-            "level": 63,
-            "item": null,
-            "moves": [
-                "MOVE_HYPER_BEAM",
-                "MOVE_SIGNAL_BEAM",
-                "MOVE_PSYCHIC",
-                "MOVE_THUNDERBOLT"
-            ],
-            "iv_scale": 172,
-            "ball_seal": 0
-        },
-        {
             "species": "SPECIES_TANGROWTH",
             "form": 0,
-            "level": 63,
-            "item": null,
+            "level": 68,
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_POWER_WHIP",
-                "MOVE_MEGA_DRAIN",
-                "MOVE_TOXIC",
-                "MOVE_SLAM"
+                "MOVE_SLEEP_POWDER",
+                "MOVE_GIGA_DRAIN",
+                "MOVE_KNOCK_OFF",
+                "MOVE_SLUDGE_BOMB"
             ],
-            "iv_scale": 223,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_RELAXED",
+            "ball_seal": 0,
+            "ability": 3
         },
         {
             "species": "SPECIES_EMPOLEON",
             "form": 0,
-            "level": 63,
-            "item": null,
+            "level": 68,
+            "item": "ITEM_SHUCA_BERRY",
             "moves": [
-                "MOVE_BRINE",
-                "MOVE_DRILL_PECK",
+                "MOVE_HYDRO_PUMP",
                 "MOVE_FLASH_CANNON",
-                "MOVE_GROWL"
+                "MOVE_ICE_BEAM",
+                "MOVE_GRASS_KNOT"
             ],
-            "iv_scale": 250,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 3
+        },
+        {
+            "species": "SPECIES_PORYGON_Z",
+            "form": 0,
+            "level": 69,
+            "item": "ITEM_SILK_SCARF",
+            "moves": [
+                "MOVE_NASTY_PLOT",
+                "MOVE_TRI_ATTACK",
+                "MOVE_DARK_PULSE",
+                "MOVE_THUNDERBOLT"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_TIMID",
+            "ball_seal": 0,
+            "ability": 1
         }
     ],
     "messages": [

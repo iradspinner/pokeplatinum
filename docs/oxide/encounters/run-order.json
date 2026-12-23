@@ -174,11 +174,17 @@
       {"boss": "cyrus_3", "won": {"var": "VAR_DISTORTION_WORLD_PROGRESS", "at_least": 10}}
     ]},
     {"split": "Volkner", "fights": [
+      {"trainers": ["TRAINER_FISHERMAN_BRETT"]},
       {"trainers": ["TRAINER_SAILOR_LUTHER"]},
+      {"trainers": ["TRAINER_FISHERMAN_COLE"]},
       {"boss": "volkner", "won": {"badge": 7}}
     ]},
     {"split": "Barry", "fights": [
       {"boss": "flint_volkner", "won": {"var": "VAR_FIGHT_AREA_STATE", "at_least": 2}, "optional": true},
+      {"trainers": ["TRAINER_SWIMMER_OSCAR"]},
+      {"trainers": ["TRAINER_SWIMMER_COLTON", "TRAINER_SWIMMER_PAIGE"]},
+      {"trainers": ["TRAINER_SAILOR_ZACHARIAH"]},
+      {"trainers": ["TRAINER_SWIMMER_GABRIELLE"]},
       {"boss": "lucas_dawn_3", "won": {"var": "VAR_VICTORY_ROAD_1F_COUNTERPART_TRIGGER_STATE", "at_least": 1}},
       {"trainers": ["TRAINER_PSYCHIC_BRYCE"]},
       {"trainers": ["TRAINER_BIRD_KEEPER_HANA"]},
@@ -186,7 +192,8 @@
       {"trainers": ["TRAINER_BLACK_BELT_MILES"]},
       {"trainers": ["TRAINER_DRAGON_TAMER_CLINTON"]},
       {"trainers": ["TRAINER_VETERAN_EDGAR"]},
-      {"boss": "barry_6", "won": {"var": "VAR_RIVAL_BEAT_SUNYSHORE_GYM", "at_least": 1}}
+      {"boss": "barry_6", "won": {"var": "VAR_RIVAL_BEAT_SUNYSHORE_GYM", "at_least": 1}},
+      {"boss": "palmer", "optional": true}
     ]},
     {"split": "League", "fights": [
       {"boss": "aaron", "won": {"flag": "FLAG_DEFEATED_AARON"}},

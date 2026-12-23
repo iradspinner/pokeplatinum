@@ -5,38 +5,57 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT",
-        "AI_FLAG_PRIORITIZE_EXTREMES"
+        "AI_FLAG_EXPERT"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_HERACROSS",
-            "form": 0,
-            "level": 78,
-            "item": null,
-            "moves": [
-                "MOVE_CLOSE_COMBAT",
-                "MOVE_REVERSAL",
-                "MOVE_STONE_EDGE",
-                "MOVE_MEGAHORN"
-            ],
-            "iv_scale": 241,
-            "ball_seal": 0
-        },
-        {
             "species": "SPECIES_HITMONTOP",
             "form": 0,
-            "level": 78,
-            "item": null,
+            "level": 69,
+            "item": "ITEM_BLACK_BELT",
             "moves": [
-                "MOVE_BULLET_PUNCH",
-                "MOVE_DETECT",
+                "MOVE_FAKE_OUT",
+                "MOVE_HELPING_HAND",
                 "MOVE_CLOSE_COMBAT",
-                "MOVE_ENDEAVOR"
+                "MOVE_BULLET_PUNCH"
             ],
             "iv_scale": 255,
-            "ball_seal": 0
+            "nature": "NATURE_IMPISH",
+            "ball_seal": 0,
+            "ability": 1
+        },
+        {
+            "species": "SPECIES_HERACROSS",
+            "form": 0,
+            "level": 69,
+            "item": "ITEM_FLAME_ORB",
+            "moves": [
+                "MOVE_CLOSE_COMBAT",
+                "MOVE_MEGAHORN",
+                "MOVE_FACADE",
+                "MOVE_ROCK_SLIDE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 1
+        },
+        {
+            "species": "SPECIES_LUCARIO",
+            "form": 0,
+            "level": 69,
+            "item": "ITEM_LIFE_ORB",
+            "moves": [
+                "MOVE_CLOSE_COMBAT",
+                "MOVE_METEOR_MASH",
+                "MOVE_EXTREME_SPEED",
+                "MOVE_SWORDS_DANCE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_JOLLY",
+            "ball_seal": 0,
+            "ability": 2
         }
     ],
     "messages": [

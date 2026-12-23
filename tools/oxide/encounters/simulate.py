@@ -484,11 +484,13 @@ def start_from_save(save, encounters, target, root=None, ctx=None):
     # whatever it hatched as.
     egg_areas = {norm(src["egg_location"]): src.get("capture_area") or src["label"]
                  for src in scripted.load(root) if src.get("egg_location")}
+    # A Regi's ruin counts as the area its door is in (Ian, 2026-12-22).
+    met_as = {norm(src["met_as"]): src["capture_area"] for src in scripted.load(root) if src.get("met_as")}
     for mon in (save.get("party") or []) + (save.get("boxes") or []):
         if not mon.get("species", "").startswith("SPECIES_"):
             continue
         place = mon.get("egg_location") or mon.get("met_location") or ""
-        place = egg_areas.get(norm(place), place)
+        place = egg_areas.get(norm(place), met_as.get(norm(place), place))
         # The starter's place is its own met location, not a sim area.
         name = starter_place if norm(place) == norm(starter_place) else area_for(place, mon["species"])
         if name:

@@ -75,7 +75,11 @@ from . import required as R
 # five crossings read Rodolfo, Dwayne, Graham and Griffin required, fixed in
 # place that day, and Geneva, who turns and so counts as optional. The zone's
 # other 29 trainers on that way read avoidable.
-TOTALS = {"required": 95, "avoidable": 124, "never reached": 12}
+# 100 since the League's build (2026-12-22, docs/oxide/league-build.md):
+# Fishermen Brett and Cole on Route 222, and Swimmers Colton and Paige, one
+# eye-contact double, and Sailor Zachariah on Route 223, stand at necks and
+# turn from avoidable to required.
+TOTALS = {"required": 100, "avoidable": 119, "never reached": 12}
 
 
 def check_crossings_resolve(results):

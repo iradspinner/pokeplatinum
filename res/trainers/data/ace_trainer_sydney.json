@@ -64,7 +64,7 @@
             "species": "SPECIES_VAPOREON",
             "form": 0,
             "level": 66,
-            "item": "ITEM_LEFTOVERS",
+            "item": "ITEM_WACAN_BERRY",
             "moves": [
                 "MOVE_SURF",
                 "MOVE_ICE_BEAM",

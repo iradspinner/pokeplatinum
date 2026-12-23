@@ -12,34 +12,52 @@
         {
             "species": "SPECIES_PLUSLE",
             "form": 0,
-            "level": 60,
-            "item": null,
+            "level": 65,
+            "item": "ITEM_CELL_BATTERY",
             "moves": [
-                "MOVE_THUNDER",
-                "MOVE_SIGNAL_BEAM",
-                "MOVE_LIGHT_SCREEN",
-                "MOVE_SWEET_KISS"
+                "MOVE_NASTY_PLOT",
+                "MOVE_THUNDERBOLT",
+                "MOVE_GRASS_KNOT",
+                "MOVE_ENCORE"
             ],
-            "iv_scale": 242,
+            "iv_scale": 255,
+            "nature": "NATURE_TIMID",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 3,
             "gender": null
         },
         {
             "species": "SPECIES_MINUN",
             "form": 0,
-            "level": 60,
-            "item": null,
+            "level": 65,
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_THUNDER",
+                "MOVE_THUNDER_WAVE",
+                "MOVE_DISCHARGE",
                 "MOVE_FAKE_TEARS",
-                "MOVE_SIGNAL_BEAM",
-                "MOVE_SWEET_KISS"
+                "MOVE_WISH"
             ],
-            "iv_scale": 241,
+            "iv_scale": 255,
+            "nature": "NATURE_CALM",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 3,
             "gender": null
+        },
+        {
+            "species": "SPECIES_RAICHU",
+            "form": 0,
+            "level": 65,
+            "item": "ITEM_AIR_BALLOON",
+            "moves": [
+                "MOVE_FAKE_OUT",
+                "MOVE_WILD_CHARGE",
+                "MOVE_KNOCK_OFF",
+                "MOVE_BRICK_BREAK"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_NAIVE",
+            "ball_seal": 0,
+            "ability": 1
         }
     ],
     "messages": [

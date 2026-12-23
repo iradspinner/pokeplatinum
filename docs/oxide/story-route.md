@@ -28,8 +28,8 @@ Mandatory non-boss fights per split. Gym trainers, bosses and named Galactic off
 | Candice | 56 | 5 | 5 short |
 | HQ | 60 | 4 to 8 (not modelled) | short unless all eight are on the way |
 | Galactic | 65 | 4 by the tunnel, 5 by the south climb | 5 or 6 short |
-| Volkner | 68 | 1 | 9 short |
-| Barry | 71 | 6 | 4 short |
+| Volkner | 68 | 3 (since 2026-12-22, `league-build.md`) | 7 short, and Route 222 has no more necks |
+| Barry | 71 | 10 (since 2026-12-22, `league-build.md`) | none |
 | League | 78 | none | no ordinary trainers |
 
 Base-ROM differences that no doc accounts for:
@@ -354,7 +354,7 @@ Each door's script needs that flag, a Wailord and a Relicanth in the party. With
 
 No Regi is in the Distortion World in either tree. Its maps from B1F down have no events, their scripts and text match vanilla, and none has a wild table. Ian's memory most likely comes from the ruins opening the moment the player leaves it. Regigigas stays post-game: Snowpoint Temple's guard needs the National Dex and the Hall of Fame, and B5F needs all three Regis in the party, as in vanilla.
 
-So question 8 narrows: the Regis are catchable from Volkner's split, given a Wailord and a Relicanth. `pokemon-sources.md` still calls them post-game.
+So question 8 narrows: the Regis are catchable from Volkner's split, given a Wailord and a Relicanth. Ian settled it on 2026-12-22: each spends the catch of the area its door is in, Regice Mt. Coronet B1F, Registeel Iron Island and Regirock Route 228 (`scripted.json`). `pokemon-sources.md` still calls them post-game.
 
 ### Spring Path, Sendoff Spring and Turnback Cave (question 13, rechecked)
 

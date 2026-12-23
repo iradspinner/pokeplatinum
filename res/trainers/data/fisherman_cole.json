@@ -10,20 +10,53 @@
     "double_battle": false,
     "party": [
         {
+            "species": "SPECIES_TENTACRUEL",
+            "form": 0,
+            "level": 64,
+            "item": "ITEM_BLACK_SLUDGE",
+            "moves": [
+                "MOVE_TOXIC_SPIKES",
+                "MOVE_RAPID_SPIN",
+                "MOVE_SCALD",
+                "MOVE_SLUDGE_BOMB"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_BOLD",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_BLASTOISE",
+            "form": 0,
+            "level": 64,
+            "item": "ITEM_WHITE_HERB",
+            "moves": [
+                "MOVE_SHELL_SMASH",
+                "MOVE_HYDRO_PUMP",
+                "MOVE_ICE_BEAM",
+                "MOVE_AURA_SPHERE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 1
+        },
+        {
             "species": "SPECIES_STARMIE",
             "form": 0,
-            "level": 59,
-            "item": null,
+            "level": 65,
+            "item": "ITEM_EXPERT_BELT",
             "moves": [
+                "MOVE_RAPID_SPIN",
                 "MOVE_SURF",
-                "MOVE_RECOVER",
-                "MOVE_ICE_BEAM",
-                "MOVE_CONFUSE_RAY"
+                "MOVE_PSYCHIC",
+                "MOVE_THUNDERBOLT"
             ],
-            "iv_scale": 246,
+            "iv_scale": 255,
+            "nature": "NATURE_TIMID",
             "ball_seal": 0,
-            "ability": 0,
-            "gender": null
+            "ability": 2
         }
     ],
     "messages": [

@@ -10,32 +10,52 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_KINGLER",
-            "form": 0,
-            "level": 60,
-            "item": null,
-            "moves": [
-                "MOVE_GUILLOTINE",
-                "MOVE_SLAM",
-                "MOVE_BRINE",
-                "MOVE_CRABHAMMER"
-            ],
-            "iv_scale": 254,
-            "ball_seal": 0
-        },
-        {
             "species": "SPECIES_QUAGSIRE",
             "form": 0,
-            "level": 60,
-            "item": null,
+            "level": 66,
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_TOXIC",
+                "MOVE_YAWN",
+                "MOVE_CURSE",
                 "MOVE_EARTHQUAKE",
-                "MOVE_WATERFALL",
-                "MOVE_ICE_PUNCH"
+                "MOVE_WATERFALL"
             ],
-            "iv_scale": 225,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_RELAXED",
+            "ball_seal": 0,
+            "ability": 2
+        },
+        {
+            "species": "SPECIES_CRUSTLE",
+            "form": 0,
+            "level": 66,
+            "item": "ITEM_WHITE_HERB",
+            "moves": [
+                "MOVE_SHELL_SMASH",
+                "MOVE_STONE_EDGE",
+                "MOVE_X_SCISSOR",
+                "MOVE_EARTHQUAKE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 1
+        },
+        {
+            "species": "SPECIES_KINGLER",
+            "form": 0,
+            "level": 67,
+            "item": "ITEM_LIFE_ORB",
+            "moves": [
+                "MOVE_CRABHAMMER",
+                "MOVE_ROCK_SLIDE",
+                "MOVE_SUPERPOWER",
+                "MOVE_AGILITY"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_JOLLY",
+            "ball_seal": 0,
+            "ability": 2
         }
     ],
     "messages": [

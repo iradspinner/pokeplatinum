@@ -354,7 +354,9 @@ Nothing moves. `VAR_GAUNTLET_SECTION` (`src/gauntlet.c`) holds the open
 gauntlet section's number, or 0 when none is open, in vanilla's
 `VAR_UNUSED_0x408F`, which no script, vanilla, base ROM or Oxide, reads or
 writes. An older save holds 0 there, so it loads with no section open; the
-first section opens when the player next walks in through a way in.
+first section opens when the player next walks in through a way in. The League
+became section 11 on 2026-12-22, a new number in the same variable, so nothing
+moves and saves in progress keep loading.
 
 ## The TM pocket grew (the TM pass, 2026-10-06)
 

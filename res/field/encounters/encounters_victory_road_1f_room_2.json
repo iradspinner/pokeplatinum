@@ -11,14 +11,10 @@
         },
         {
             "level": 48,
-            "species": "SPECIES_FERROTHORN"
-        },
-        {
-            "level": 48,
             "species": "SPECIES_LUNATONE"
         },
         {
-            "level": 49,
+            "level": 48,
             "species": "SPECIES_SOLROCK"
         },
         {
@@ -27,6 +23,10 @@
         },
         {
             "level": 49,
+            "species": "SPECIES_KLEFKI"
+        },
+        {
+            "level": 49,
             "species": "SPECIES_FERROTHORN"
         },
         {
@@ -34,16 +34,16 @@
             "species": "SPECIES_LUNATONE"
         },
         {
-            "level": 49,
-            "species": "SPECIES_KLEFKI"
-        },
-        {
-            "level": 49,
-            "species": "SPECIES_GARGANACL"
+            "level": 50,
+            "species": "SPECIES_FERROTHORN"
         },
         {
             "level": 50,
-            "species": "SPECIES_KLEFKI"
+            "species": "SPECIES_FERROTHORN"
+        },
+        {
+            "level": 50,
+            "species": "SPECIES_GARGANACL"
         },
         {
             "level": 50,

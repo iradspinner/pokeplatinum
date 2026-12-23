@@ -12,44 +12,50 @@
         {
             "species": "SPECIES_GRUMPIG",
             "form": 0,
-            "level": 63,
-            "item": null,
+            "level": 67,
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_PSYCHIC",
+                "MOVE_CALM_MIND",
                 "MOVE_PSYCHIC",
                 "MOVE_POWER_GEM",
-                "MOVE_HIDDEN_POWER"
+                "MOVE_CONFUSE_RAY"
             ],
-            "iv_scale": 248,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 1
         },
         {
             "species": "SPECIES_GARDEVOIR",
             "form": 0,
-            "level": 63,
-            "item": null,
+            "level": 67,
+            "item": "ITEM_LUM_BERRY",
             "moves": [
+                "MOVE_HYPNOSIS",
+                "MOVE_DAZZLING_GLEAM",
                 "MOVE_PSYCHIC",
-                "MOVE_CALM_MIND",
-                "MOVE_HIDDEN_POWER",
-                "MOVE_HYPNOSIS"
+                "MOVE_SHADOW_BALL"
             ],
-            "iv_scale": 232,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 2
         },
         {
             "species": "SPECIES_GENGAR",
             "form": 0,
-            "level": 63,
-            "item": null,
+            "level": 67,
+            "item": "ITEM_FOCUS_SASH",
             "moves": [
+                "MOVE_HYPNOSIS",
                 "MOVE_SHADOW_BALL",
-                "MOVE_DARK_PULSE",
-                "MOVE_DESTINY_BOND",
-                "MOVE_SLUDGE_BOMB"
+                "MOVE_SLUDGE_BOMB",
+                "MOVE_FOCUS_BLAST"
             ],
             "iv_scale": 255,
-            "ball_seal": 0
+            "nature": "NATURE_TIMID",
+            "ball_seal": 0,
+            "ability": 1
         }
     ],
     "messages": [

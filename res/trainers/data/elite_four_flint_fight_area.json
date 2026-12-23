@@ -10,35 +10,52 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_HOUNDOOM",
+            "species": "SPECIES_TORKOAL",
             "form": 0,
-            "level": 68,
-            "item": "ITEM_CHARCOAL",
+            "level": 69,
+            "item": "ITEM_SITRUS_BERRY",
             "moves": [
-                "MOVE_FLAMETHROWER",
-                "MOVE_DARK_PULSE",
-                "MOVE_SLUDGE_BOMB",
-                "MOVE_NASTY_PLOT"
+                "MOVE_HEAT_WAVE",
+                "MOVE_SOLAR_BEAM",
+                "MOVE_YAWN",
+                "MOVE_WILL_O_WISP"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_RELAXED",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_CHARIZARD",
+            "form": 0,
+            "level": 69,
+            "item": "ITEM_EXPERT_BELT",
+            "moves": [
+                "MOVE_HEAT_WAVE",
+                "MOVE_SOLAR_BEAM",
+                "MOVE_DRAGON_PULSE",
+                "MOVE_FOCUS_BLAST"
             ],
             "iv_scale": 255,
             "nature": "NATURE_TIMID",
             "ball_seal": 0,
-            "ability": 2,
-            "gender": "male"
+            "ability": 3,
+            "gender": null
         },
         {
-            "species": "SPECIES_ARCANINE",
+            "species": "SPECIES_HOUNDOOM",
             "form": 0,
-            "level": 68,
-            "item": "ITEM_SITRUS_BERRY",
+            "level": 70,
+            "item": "ITEM_LUM_BERRY",
             "moves": [
-                "MOVE_FLARE_BLITZ",
-                "MOVE_EXTREME_SPEED",
-                "MOVE_CRUNCH",
-                "MOVE_THUNDER_FANG"
+                "MOVE_NASTY_PLOT",
+                "MOVE_DARK_PULSE",
+                "MOVE_HEAT_WAVE",
+                "MOVE_SOLAR_BEAM"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_ADAMANT",
+            "nature": "NATURE_MODEST",
             "ball_seal": 0,
             "ability": 1,
             "gender": "male"
@@ -46,33 +63,16 @@
         {
             "species": "SPECIES_INFERNAPE",
             "form": 0,
-            "level": 68,
+            "level": 71,
             "item": "ITEM_LIFE_ORB",
             "moves": [
+                "MOVE_FAKE_OUT",
                 "MOVE_FLARE_BLITZ",
                 "MOVE_CLOSE_COMBAT",
-                "MOVE_U_TURN",
                 "MOVE_MACH_PUNCH"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_JOLLY",
-            "ball_seal": 0,
-            "ability": 2,
-            "gender": "male"
-        },
-        {
-            "species": "SPECIES_MAGMORTAR",
-            "form": 0,
-            "level": 69,
-            "item": "ITEM_WISE_GLASSES",
-            "moves": [
-                "MOVE_FLAMETHROWER",
-                "MOVE_THUNDERBOLT",
-                "MOVE_FOCUS_BLAST",
-                "MOVE_PSYCHIC"
-            ],
-            "iv_scale": 255,
-            "nature": "NATURE_MODEST",
+            "nature": "NATURE_HASTY",
             "ball_seal": 0,
             "ability": 1,
             "gender": "male"

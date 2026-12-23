@@ -1,9 +1,7 @@
 {
     "name": "Forrest",
     "class": "TRAINER_CLASS_SCHOOL_KID_MALE",
-    "items": [
-        "ITEM_X_SPEED"
-    ],
+    "items": [],
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
@@ -12,18 +10,52 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_MAGNETON",
+            "species": "SPECIES_VIKAVOLT",
             "form": 0,
-            "level": 59,
-            "item": null,
+            "level": 64,
+            "item": "ITEM_SILVERPOWDER",
             "moves": [
                 "MOVE_THUNDERBOLT",
-                "MOVE_TRI_ATTACK",
-                "MOVE_FLASH_CANNON",
-                "MOVE_NONE"
+                "MOVE_BUG_BUZZ",
+                "MOVE_ENERGY_BALL",
+                "MOVE_THUNDER_WAVE"
             ],
-            "iv_scale": 252,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 1
+        },
+        {
+            "species": "SPECIES_MAGNETON",
+            "form": 0,
+            "level": 64,
+            "item": "ITEM_MAGNET",
+            "moves": [
+                "MOVE_THUNDER_WAVE",
+                "MOVE_FLASH_CANNON",
+                "MOVE_THUNDERBOLT",
+                "MOVE_TRI_ATTACK"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_TIMID",
+            "ball_seal": 0,
+            "ability": 3
+        },
+        {
+            "species": "SPECIES_ROTOM",
+            "form": 0,
+            "level": 65,
+            "item": "ITEM_SPELL_TAG",
+            "moves": [
+                "MOVE_WILL_O_WISP",
+                "MOVE_HEX",
+                "MOVE_THUNDERBOLT",
+                "MOVE_VOLT_SWITCH"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 1
         }
     ],
     "messages": [

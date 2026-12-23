@@ -11,8 +11,14 @@
   "ace_trainer_anton": {
     "party": "edited in the OxiDex team builder, 2026-11-01"
   },
+  "ace_trainer_arthur": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "ace_trainer_blake": {
     "party": "edited in the OxiDex team builder, 2026-11-01"
+  },
+  "ace_trainer_brandi": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "ace_trainer_breanna": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
@@ -28,6 +34,9 @@
   },
   "ace_trainer_cesar": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "ace_trainer_clarice": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "ace_trainer_dalton": {
     "party": "edited in the OxiDex team builder, 2026-11-01"
@@ -68,6 +77,9 @@
   },
   "ace_trainer_maya": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
+  },
+  "ace_trainer_micah": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "ace_trainer_olivia": {
     "party": "edited in the OxiDex team builder, 2026-11-01"
@@ -123,6 +135,9 @@
   "beauty_lindsay": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
   },
+  "beauty_nicola": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "belle_and_pa_ava_and_matt": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
@@ -132,8 +147,14 @@
   "bird_keeper_alexandra": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
   },
+  "bird_keeper_autumn": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "bird_keeper_brianna": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "bird_keeper_hana": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "bird_keeper_katherine": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
@@ -156,6 +177,10 @@
   "black_belt_derek": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
+  "black_belt_eddie": {
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "black_belt_gregory": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
@@ -177,6 +202,10 @@
     "ai_flags": "edited in the OxiDex team builder, 2026-11-01",
     "party": "edited in the OxiDex team builder, 2026-11-01"
   },
+  "black_belt_miles": {
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "black_belt_nathaniel": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
@@ -193,6 +222,10 @@
   "black_belt_sean": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "black_belt_willie": {
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "breeder_albert": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
@@ -340,8 +373,23 @@
   "dawn_veilstone_city_turtwig": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
+  "double_team_al_and_kay": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "double_team_jo_and_pat": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "double_team_zac_and_jen": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "dragon_tamer_clinton": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "dragon_tamer_joe": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "dragon_tamer_ondrej": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "dragon_tamer_patrick": {
     "party": "edited in the OxiDex team builder, 2026-11-02"
@@ -508,6 +556,13 @@
     "ai_flags": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): Officer Hesperid in the laboratory, by the door to Saturn",
     "party": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): Officer Hesperid in the laboratory, by the door to Saturn"
   },
+  "dummy_125": {
+    "name": "Palmer, the optional boss on Route 224, in a free slot (Ian, 2026-12-22, 10B; docs/oxide/league-build.md)",
+    "class": "Palmer, the optional boss on Route 224, in a free slot (Ian, 2026-12-22, 10B; docs/oxide/league-build.md)",
+    "messages": "Palmer, the optional boss on Route 224, in a free slot (Ian, 2026-12-22, 10B; docs/oxide/league-build.md)",
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "dummy_131": {
     "name": "Lake Verity's talking grunt made a trainer at the lake's mouth, in a free slot, so Candice's split counts twelve mandatory fights (Ian, 2026-11-01, docs/oxide/archive/splits/candice-split.md)",
     "class": "Lake Verity's talking grunt made a trainer at the lake's mouth, in a free slot, so Candice's split counts twelve mandatory fights (Ian, 2026-11-01, docs/oxide/archive/splits/candice-split.md)",
@@ -560,18 +615,35 @@
   "dummy_834": {
     "party": "the climb's lower levels, on Ian's answer (docs/oxide/galactic-split-plan.md), 2026-12-22"
   },
+  "elite_four_flint_fight_area": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "fisherman_alec": {
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "fisherman_andrew": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
+  },
+  "fisherman_brett": {
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "fisherman_cody": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "fisherman_cole": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "fisherman_cory": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
   "fisherman_erick": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "fisherman_george": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "fisherman_joseph": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
@@ -781,6 +853,18 @@
   "gentleman_jeremy": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
+  "guitarist_jerry": {
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "guitarist_lonnie": {
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "guitarist_preston": {
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "guitarist_tony": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
@@ -892,6 +976,9 @@
     "ai_flags": "edited in the OxiDex team builder, 2026-10-29",
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
+  "leader_volkner_fight_area": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "leader_wake": {
     "party": "edited in the OxiDex team builder, 2026-10-29",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-29"
@@ -933,6 +1020,9 @@
   "maid_sophie": {
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31",
     "party": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "marley_victory_road": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "ninja_boy_brennan": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
@@ -1001,6 +1091,9 @@
   "poke_kid_danielle": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
+  "poke_kid_meghan": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "pokefan_leonard": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
@@ -1022,14 +1115,33 @@
   "policeman_dylan": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
+  "policeman_thomas": {
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "psychic_abigail": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "psychic_bryce": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "psychic_deandre": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "psychic_desiree": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "psychic_elijah": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
   },
+  "psychic_kendra": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "psychic_kody": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
+  },
+  "psychic_landon": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "psychic_lindsey": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
@@ -1039,6 +1151,10 @@
   },
   "psychic_rachael": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
+  },
+  "psychic_valencia": {
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "rancher_marco": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
@@ -1058,6 +1174,10 @@
   "rich_boy_jason": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
+  "rich_boy_trey": {
+    "items": "no bag items, as every worked Trainer (Ian's picks of 2026-12-22, 12A; docs/oxide/league-build.md)",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "riley_iron_island": {
     "party": "drafted for Ian, 2026-10-31 (docs/oxide/archive/splits/barry5-riley.md)"
   },
@@ -1071,13 +1191,16 @@
     "party": "drafted for Ian, 2026-10-31 (docs/oxide/archive/splits/barry5-riley.md)"
   },
   "rival_fight_area_chimchar": {
-    "party": "edited in the OxiDex team builder, 2026-10-30"
+    "party": "edited in the OxiDex team builder, 2026-10-30",
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23"
   },
   "rival_fight_area_piplup": {
-    "party": "edited in the OxiDex team builder, 2026-10-30"
+    "party": "edited in the OxiDex team builder, 2026-10-30",
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23"
   },
   "rival_fight_area_turtwig": {
-    "party": "edited in the OxiDex team builder, 2026-10-30"
+    "party": "edited in the OxiDex team builder, 2026-10-30",
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23"
   },
   "rival_pastoria_city_chimchar": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
@@ -1087,6 +1210,18 @@
   },
   "rival_pastoria_city_turtwig": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
+  },
+  "rival_pokemon_league_chimchar": {
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "rival_pokemon_league_piplup": {
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "rival_pokemon_league_turtwig": {
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "rival_route_203_chimchar": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
@@ -1136,6 +1271,12 @@
   "sailor_damian": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
+  "sailor_luther": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "sailor_marc": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "sailor_paul": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
@@ -1145,17 +1286,28 @@
   "sailor_skyler": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
+  "sailor_zachariah": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "school_kid_chance": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
   "school_kid_christine": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
+  "school_kid_forrest": {
+    "items": "no bag items, as every worked Trainer (Ian's picks of 2026-12-22, 12A; docs/oxide/league-build.md)",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "school_kid_harrison": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
   "school_kid_mackenzie": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
+  },
+  "school_kid_tiera": {
+    "items": "no bag items, as every worked Trainer (Ian's picks of 2026-12-22, 12A; docs/oxide/league-build.md)",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "scientist_darrius": {
     "party": "edited in the OxiDex team builder, 2026-11-02"
@@ -1204,8 +1356,21 @@
   "swimmer_adrian": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
+  "swimmer_aubree": {
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "swimmer_cassandra": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "swimmer_claire": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "swimmer_colton": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "swimmer_crystal": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "swimmer_dillon": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
@@ -1220,6 +1385,12 @@
   "swimmer_evan": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
+  "swimmer_francisco": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "swimmer_gabrielle": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "swimmer_haley": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
@@ -1233,8 +1404,25 @@
   "swimmer_mary": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
+  "swimmer_miranda": {
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "swimmer_oscar": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "swimmer_paige": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "swimmer_ricardo": {
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "swimmer_sheltin": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "swimmer_troy": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "swimmer_vanessa": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
@@ -1243,11 +1431,25 @@
     "party": "edited in the OxiDex team builder, 2026-10-31",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
   },
+  "swimmer_wesley": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "tower_tycoon_palmer_dummy": {
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "tuber_caitlyn": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
   "tuber_chelsea": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "tuber_conner": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "tuber_holly": {
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "tuber_jacky": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
@@ -1270,13 +1472,26 @@
   "twins_teri_and_tia": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
+  "veteran_brenden": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "veteran_brian": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
   },
+  "veteran_clayton": {
+    "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "veteran_edgar": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
   "veteran_grant": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "veteran_terrell": {
+    "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "waitress_kati": {
     "party": "edited in the OxiDex team builder, 2026-10-29"

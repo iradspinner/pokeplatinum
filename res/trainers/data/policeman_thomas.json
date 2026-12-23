@@ -5,37 +5,75 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT"
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_CHECK_HP",
+        "AI_FLAG_HARRASSMENT"
     ],
     "double_battle": false,
     "party": [
         {
             "species": "SPECIES_NOCTOWL",
             "form": 0,
-            "level": 58,
-            "item": null,
+            "level": 64,
+            "item": "ITEM_WIDE_LENS",
             "moves": [
-                "MOVE_EXTRASENSORY",
                 "MOVE_HYPNOSIS",
-                "MOVE_ROOST",
-                "MOVE_DREAM_EATER"
+                "MOVE_AIR_SLASH",
+                "MOVE_NIGHT_SHADE",
+                "MOVE_ROOST"
             ],
-            "iv_scale": 237,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 1
+        },
+        {
+            "species": "SPECIES_MANECTRIC",
+            "form": 0,
+            "level": 64,
+            "item": "ITEM_MAGNET",
+            "moves": [
+                "MOVE_THUNDER_WAVE",
+                "MOVE_THUNDERBOLT",
+                "MOVE_FLAMETHROWER",
+                "MOVE_SIGNAL_BEAM"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_TIMID",
+            "ball_seal": 0,
+            "ability": 1
+        },
+        {
+            "species": "SPECIES_ARCANINE",
+            "form": 0,
+            "level": 65,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_WILL_O_WISP",
+                "MOVE_FLARE_BLITZ",
+                "MOVE_EXTREME_SPEED",
+                "MOVE_CRUNCH"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 1
         },
         {
             "species": "SPECIES_GALLADE",
             "form": 0,
-            "level": 58,
-            "item": null,
+            "level": 65,
+            "item": "ITEM_SCOPE_LENS",
             "moves": [
-                "MOVE_NIGHT_SLASH",
+                "MOVE_THUNDER_WAVE",
+                "MOVE_PSYCHO_CUT",
                 "MOVE_DRAIN_PUNCH",
-                "MOVE_PROTECT",
-                "MOVE_CLOSE_COMBAT"
+                "MOVE_NIGHT_SLASH"
             ],
-            "iv_scale": 237,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_JOLLY",
+            "ball_seal": 0,
+            "ability": 3
         }
     ],
     "messages": [

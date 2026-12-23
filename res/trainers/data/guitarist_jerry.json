@@ -5,41 +5,60 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT"
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_CHECK_HP"
     ],
     "double_battle": false,
     "party": [
         {
             "species": "SPECIES_ELECTRODE",
             "form": 0,
-            "level": 60,
-            "item": null,
+            "level": 64,
+            "item": "ITEM_FOCUS_SASH",
             "moves": [
-                "MOVE_THUNDERBOLT",
                 "MOVE_THUNDER_WAVE",
-                "MOVE_EXPLOSION",
-                "MOVE_MIRROR_COAT"
+                "MOVE_VOLT_SWITCH",
+                "MOVE_FOUL_PLAY",
+                "MOVE_EXPLOSION"
             ],
-            "iv_scale": 247,
+            "iv_scale": 255,
+            "nature": "NATURE_JOLLY",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_EXPLOUD",
+            "form": 0,
+            "level": 65,
+            "item": "ITEM_SILK_SCARF",
+            "moves": [
+                "MOVE_BOOMBURST",
+                "MOVE_FIRE_BLAST",
+                "MOVE_ICE_BEAM",
+                "MOVE_FOCUS_BLAST"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 1,
             "gender": null
         },
         {
             "species": "SPECIES_MANECTRIC",
             "form": 0,
-            "level": 60,
-            "item": null,
+            "level": 65,
+            "item": "ITEM_LIFE_ORB",
             "moves": [
                 "MOVE_THUNDERBOLT",
-                "MOVE_ROAR",
-                "MOVE_FLAMETHROWER",
-                "MOVE_HIDDEN_POWER"
+                "MOVE_OVERHEAT",
+                "MOVE_SIGNAL_BEAM",
+                "MOVE_THUNDER_WAVE"
             ],
-            "iv_scale": 253,
+            "iv_scale": 255,
+            "nature": "NATURE_TIMID",
             "ball_seal": 0,
-            "ability": 0,
-            "gender": null
+            "ability": 1
         }
     ],
     "messages": [

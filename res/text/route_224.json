@@ -154,6 +154,64 @@
         "Do you want to be teleported to\n",
         "the Pokémon League?"
       ]
+    },
+    {
+      "id": "Route224_Text_PalmerTurnsBack",
+      "en_US": [
+        "Palmer: Whoa there! Hold it!\n",
+        "The road past here is for Champions.\r",
+        "Take on the League first.\n",
+        "It’ll still be here afterward!"
+      ]
+    },
+    {
+      "id": "Route224_Text_PalmerIntro",
+      "en_US": [
+        "Palmer: Hey there, {STRVAR_1 3, 0, 0}!\n",
+        "I hear you beat {STRVAR_1 3, 1, 0}.\r",
+        "That kid of mine is always\n",
+        "in such a rush.\r",
+        "I’m not the Tower Tycoon out here.\n",
+        "I’m just a Trainer and a dad.\r",
+        "How about one battle before\n",
+        "you take on the Elite Four?"
+      ]
+    },
+    {
+      "id": "Route224_Text_PalmerBegin",
+      "en_US": [
+        "Palmer: All right! I’ll have to\n",
+        "give you my best effort!\r"
+      ]
+    },
+    {
+      "id": "Route224_Text_PalmerDeclined",
+      "en_US": [
+        "Palmer: No rush!\n",
+        "You won’t hear that from {STRVAR_1 3, 1, 0}!\r",
+        "Come back when your team is ready."
+      ]
+    },
+    {
+      "id": "Route224_Text_PalmerWin",
+      "en_US": [
+        "Palmer: Hah! Now I see why {STRVAR_1 3, 1, 0}\n",
+        "can’t stop talking about you!\r"
+      ]
+    },
+    {
+      "id": "Route224_Text_PalmerBeaten",
+      "en_US": [
+        "Palmer: The Elite Four are next.\n",
+        "Go show them how it’s done!"
+      ]
+    },
+    {
+      "id": "Route224_Text_PalmerChampion",
+      "en_US": [
+        "Palmer: So you’re the Champion!\n",
+        "The road ahead is all yours."
+      ]
     }
   ]
 }

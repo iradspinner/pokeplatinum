@@ -99,7 +99,10 @@ running or changing the scorer.
   gauntlet is 2 to 5 mandatory trainers on the easier side of average, counted
   without optional ones. Bag items may heal between its fights; the danger is
   deaths snowballing. Bosses and the named Galactic officers stay outside, with
-  gauntlets leading up to them.
+  gauntlets leading up to them. The one exception is the League (Ian,
+  2026-12-22): one six for the Elite Four and Cynthia, fixed at Aaron's door,
+  healed only from the player's bag, so its teams are softer than they would
+  be with the box open.
 - Only the way back out of a gauntlet is blocked, by a one-way ledge at the
   entrance where the map allows, so the player cannot retreat to heal but may
   push on past a trainer. While a section is open the Pocket PC, the Escape

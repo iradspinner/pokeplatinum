@@ -14,12 +14,12 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 | Eggs given | 3 | 1 | 0 | 2 | 0 | 1 |
 | Trades | 4 | 4 | 0 | 0 | 0 | 0 |
 | Static and legendary battles | 31 | 15 | 15 | 1 | 0 | 2 |
-| Trainer battles | 602 | 493 | 70 | 39 | 0 | 28 |
+| Trainer battles | 603 | 493 | 70 | 40 | 0 | 28 |
 | Items given | 220 | 101 | 24 | 95 | 0 | 35 |
-| Item balls | 234 | 124 | 62 | 48 | 0 | 205 |
+| Item balls | 234 | 123 | 61 | 50 | 0 | 206 |
 | Hidden items | 112 | 105 | 0 | 7 | 0 | 157 |
-| Flags | 3217 | 2807 | 211 | 199 | 0 | 262 |
-| Variables | 1106 | 1051 | 26 | 29 | 0 | 63 |
+| Flags | 3220 | 2807 | 211 | 202 | 0 | 262 |
+| Variables | 1109 | 1051 | 26 | 32 | 0 | 63 |
 
 Events or init scripts that name a script number past the end of their map's script file; if one runs, the engine reads its script's address from beyond the file's table:
 
@@ -47,9 +47,9 @@ Scripts nothing reaches (no event, header, other script or `SCRIPT_ID()` in `src
 - Candice's split: [Mt Coronet B1F](#mt-coronet-b1f), [Mt Coronet 1F North Room 2](#mt-coronet-1f-north-room-2), [Route 216](#route-216), [Route 217](#route-217), [Route 217 Northeast House](#route-217-northeast-house), [Route 217 West House](#route-217-west-house), [Acuity Lakefront](#acuity-lakefront), [Snowpoint City](#snowpoint-city), [Snowpoint City East House](#snowpoint-city-east-house), [Snowpoint City Gym](#snowpoint-city-gym), [Snowpoint City Mart](#snowpoint-city-mart), [Snowpoint City Pokecenter 1F](#snowpoint-city-pokecenter-1f), [Snowpoint City Pokecenter 2F](#snowpoint-city-pokecenter-2f), [Snowpoint City Pokecenter B1F](#snowpoint-city-pokecenter-b1f), [Snowpoint City West House](#snowpoint-city-west-house).
 - HQ's split: [Lake Acuity](#lake-acuity), [Lake Acuity Low Water](#lake-acuity-low-water), [Mt Coronet 2F](#mt-coronet-2f).
 - Galactic's split: [Route 225](#route-225), [Route 225 House](#route-225-house), [Route 226](#route-226), [Route 226 House](#route-226-house), [Route 227](#route-227), [Stark Mountain Outside](#stark-mountain-outside), [Stark Mountain Room 3](#stark-mountain-room-3), [Stark Mountain Room 1](#stark-mountain-room-1), [Stark Mountain Room 2](#stark-mountain-room-2), [Route 228](#route-228), [Route 228 North House](#route-228-north-house), [Route 228 Rock Peak Ruins](#route-228-rock-peak-ruins), [Route 229](#route-229), [Distortion World 1F](#distortion-world-1f), [Distortion World B1F](#distortion-world-b1f), [Distortion World B2F](#distortion-world-b2f), [Distortion World B3F](#distortion-world-b3f), [Distortion World B4F](#distortion-world-b4f), [Distortion World B5F](#distortion-world-b5f), [Distortion World B6F](#distortion-world-b6f), [Distortion World B7F](#distortion-world-b7f), [Distortion World Giratina Room](#distortion-world-giratina-room), [Distortion World Turnback Cave Room](#distortion-world-turnback-cave-room), [Resort Area](#resort-area), [Resort Area Pokecenter 1F](#resort-area-pokecenter-1f), [Resort Area Pokecenter 2F](#resort-area-pokecenter-2f), [Resort Area Pokecenter B1F](#resort-area-pokecenter-b1f), [Resort Area Ribbon Syndicate 1F](#resort-area-ribbon-syndicate-1f), [Resort Area Ribbon Syndicate 2F](#resort-area-ribbon-syndicate-2f), [Resort Area Ribbon Syndicate Elevator](#resort-area-ribbon-syndicate-elevator), [Unknown 578](#unknown-578), [Unused Resort Area Mart](#unused-resort-area-mart), [Route 230](#route-230), [Mt Coronet 1F Tunnel Room](#mt-coronet-1f-tunnel-room), [Mt Coronet 3F](#mt-coronet-3f), [Mt Coronet Outside South](#mt-coronet-outside-south), [Mt Coronet 4F Rooms 1 And 2](#mt-coronet-4f-rooms-1-and-2), [Mt Coronet 4F Room 3](#mt-coronet-4f-room-3), [Mt Coronet Outside North](#mt-coronet-outside-north), [Mt Coronet 5F](#mt-coronet-5f), [Mt Coronet 6F](#mt-coronet-6f).
-- Volkner's split: [Lake Valor](#lake-valor), [Lake Valor Drained](#lake-valor-drained), [Acuity Cavern](#acuity-cavern), [Valor Cavern](#valor-cavern), [Route 222](#route-222), [Route 222 East House](#route-222-east-house), [Route 222 West House](#route-222-west-house), [Sunyshore City](#sunyshore-city), [Sunyshore City East House](#sunyshore-city-east-house), [Sunyshore City Gym Room 1](#sunyshore-city-gym-room-1), [Sunyshore City Gym Room 2](#sunyshore-city-gym-room-2), [Sunyshore City Gym Room 3](#sunyshore-city-gym-room-3), [Sunyshore City Mart](#sunyshore-city-mart), [Sunyshore City Northeast House](#sunyshore-city-northeast-house), [Sunyshore City Pokecenter 1F](#sunyshore-city-pokecenter-1f), [Sunyshore City Pokecenter 2F](#sunyshore-city-pokecenter-2f), [Sunyshore City Pokecenter B1F](#sunyshore-city-pokecenter-b1f), [Unused Sunyshore City House 1](#unused-sunyshore-city-house-1), [Unused Sunyshore City House 2](#unused-sunyshore-city-house-2).
-- Barry's split: [Sendoff Spring](#sendoff-spring), [Route 223](#route-223), [Victory Road 1F](#victory-road-1f), [Victory Road 2F](#victory-road-2f), [Victory Road B1F](#victory-road-b1f), [Pokemon League](#pokemon-league), [Pokemon League Aaron Room](#pokemon-league-aaron-room), [Pokemon League Bertha Room](#pokemon-league-bertha-room), [Pokemon League Champion Room](#pokemon-league-champion-room), [Pokemon League Elevator To Aaron Room](#pokemon-league-elevator-to-aaron-room), [Pokemon League Elevator To Bertha Room](#pokemon-league-elevator-to-bertha-room), [Pokemon League Elevator To Champion Room](#pokemon-league-elevator-to-champion-room), [Pokemon League Elevator To Flint Room](#pokemon-league-elevator-to-flint-room), [Pokemon League Elevator To Lucian Room](#pokemon-league-elevator-to-lucian-room), [Pokemon League Flint Room](#pokemon-league-flint-room), [Pokemon League Hall Of Fame](#pokemon-league-hall-of-fame), [Pokemon League Hallway To Hall Of Fame](#pokemon-league-hallway-to-hall-of-fame), [Pokemon League Lucian Room](#pokemon-league-lucian-room), [Pokemon League North Pokecenter 1F](#pokemon-league-north-pokecenter-1f), [Pokemon League North Pokecenter 2F](#pokemon-league-north-pokecenter-2f), [Pokemon League North Pokecenter B1F](#pokemon-league-north-pokecenter-b1f), [Pokemon League South Pokecenter 1F](#pokemon-league-south-pokecenter-1f), [Pokemon League South Pokecenter 2F](#pokemon-league-south-pokecenter-2f), [Pokemon League South Pokecenter B1F](#pokemon-league-south-pokecenter-b1f).
-- Post's split: [Turnback Cave Entrance](#turnback-cave-entrance), [Turnback Cave Giratina Room](#turnback-cave-giratina-room), [Turnback Cave Pillar 1 Room 1](#turnback-cave-pillar-1-room-1), [Turnback Cave Pillar 3 Room 6](#turnback-cave-pillar-3-room-6), [Turnback Cave Pillar Room](#turnback-cave-pillar-room), [Turnback Cave Pillar 1 Room 2](#turnback-cave-pillar-1-room-2), [Turnback Cave Pillar 1 Room 3](#turnback-cave-pillar-1-room-3), [Turnback Cave Pillar 1 Room 4](#turnback-cave-pillar-1-room-4), [Turnback Cave Pillar 1 Room 5](#turnback-cave-pillar-1-room-5), [Turnback Cave Pillar 1 Room 6](#turnback-cave-pillar-1-room-6), [Turnback Cave Pillar 2 Room 1](#turnback-cave-pillar-2-room-1), [Turnback Cave Pillar 2 Room 2](#turnback-cave-pillar-2-room-2), [Turnback Cave Pillar 2 Room 3](#turnback-cave-pillar-2-room-3), [Turnback Cave Pillar 2 Room 4](#turnback-cave-pillar-2-room-4), [Turnback Cave Pillar 2 Room 5](#turnback-cave-pillar-2-room-5), [Turnback Cave Pillar 2 Room 6](#turnback-cave-pillar-2-room-6), [Turnback Cave Pillar 3 Room 1](#turnback-cave-pillar-3-room-1), [Turnback Cave Pillar 3 Room 2](#turnback-cave-pillar-3-room-2), [Turnback Cave Pillar 3 Room 3](#turnback-cave-pillar-3-room-3), [Turnback Cave Pillar 3 Room 4](#turnback-cave-pillar-3-room-4), [Turnback Cave Pillar 3 Room 5](#turnback-cave-pillar-3-room-5), [Victory Road 1F Room 2](#victory-road-1f-room-2), [Spear Pillar](#spear-pillar), [Spear Pillar Dialga](#spear-pillar-dialga), [Spear Pillar Distorted](#spear-pillar-distorted), [Spear Pillar Palkia](#spear-pillar-palkia), [Rock Peak Ruins](#rock-peak-ruins), [Route 224](#route-224), [Iceberg Ruins](#iceberg-ruins), [Iron Ruins](#iron-ruins), [Snowpoint Temple 1F](#snowpoint-temple-1f), [Snowpoint Temple B1F](#snowpoint-temple-b1f), [Snowpoint Temple B2F](#snowpoint-temple-b2f), [Snowpoint Temple B3F](#snowpoint-temple-b3f), [Snowpoint Temple B4F](#snowpoint-temple-b4f), [Snowpoint Temple B5F](#snowpoint-temple-b5f).
+- Volkner's split: [Lake Valor](#lake-valor), [Lake Valor Drained](#lake-valor-drained), [Acuity Cavern](#acuity-cavern), [Valor Cavern](#valor-cavern), [Route 222](#route-222), [Route 222 East House](#route-222-east-house), [Route 222 West House](#route-222-west-house), [Sunyshore City](#sunyshore-city), [Sunyshore City East House](#sunyshore-city-east-house), [Sunyshore City Gym Room 1](#sunyshore-city-gym-room-1), [Sunyshore City Gym Room 2](#sunyshore-city-gym-room-2), [Sunyshore City Gym Room 3](#sunyshore-city-gym-room-3), [Sunyshore City Mart](#sunyshore-city-mart), [Sunyshore City Northeast House](#sunyshore-city-northeast-house), [Sunyshore City Pokecenter 1F](#sunyshore-city-pokecenter-1f), [Sunyshore City Pokecenter 2F](#sunyshore-city-pokecenter-2f), [Sunyshore City Pokecenter B1F](#sunyshore-city-pokecenter-b1f), [Unused Sunyshore City House 1](#unused-sunyshore-city-house-1), [Unused Sunyshore City House 2](#unused-sunyshore-city-house-2), [Iceberg Ruins](#iceberg-ruins), [Iron Ruins](#iron-ruins), [Rock Peak Ruins](#rock-peak-ruins).
+- Barry's split: [Sendoff Spring](#sendoff-spring), [Route 223](#route-223), [Victory Road 1F](#victory-road-1f), [Victory Road 2F](#victory-road-2f), [Victory Road B1F](#victory-road-b1f), [Victory Road 1F Room 2](#victory-road-1f-room-2), [Pokemon League](#pokemon-league), [Pokemon League Aaron Room](#pokemon-league-aaron-room), [Pokemon League Bertha Room](#pokemon-league-bertha-room), [Pokemon League Champion Room](#pokemon-league-champion-room), [Pokemon League Elevator To Aaron Room](#pokemon-league-elevator-to-aaron-room), [Pokemon League Elevator To Bertha Room](#pokemon-league-elevator-to-bertha-room), [Pokemon League Elevator To Champion Room](#pokemon-league-elevator-to-champion-room), [Pokemon League Elevator To Flint Room](#pokemon-league-elevator-to-flint-room), [Pokemon League Elevator To Lucian Room](#pokemon-league-elevator-to-lucian-room), [Pokemon League Flint Room](#pokemon-league-flint-room), [Pokemon League Hall Of Fame](#pokemon-league-hall-of-fame), [Pokemon League Hallway To Hall Of Fame](#pokemon-league-hallway-to-hall-of-fame), [Pokemon League Lucian Room](#pokemon-league-lucian-room), [Pokemon League North Pokecenter 1F](#pokemon-league-north-pokecenter-1f), [Pokemon League North Pokecenter 2F](#pokemon-league-north-pokecenter-2f), [Pokemon League North Pokecenter B1F](#pokemon-league-north-pokecenter-b1f), [Pokemon League South Pokecenter 1F](#pokemon-league-south-pokecenter-1f), [Pokemon League South Pokecenter 2F](#pokemon-league-south-pokecenter-2f), [Pokemon League South Pokecenter B1F](#pokemon-league-south-pokecenter-b1f).
+- Post's split: [Turnback Cave Entrance](#turnback-cave-entrance), [Turnback Cave Giratina Room](#turnback-cave-giratina-room), [Turnback Cave Pillar 1 Room 1](#turnback-cave-pillar-1-room-1), [Turnback Cave Pillar 3 Room 6](#turnback-cave-pillar-3-room-6), [Turnback Cave Pillar Room](#turnback-cave-pillar-room), [Turnback Cave Pillar 1 Room 2](#turnback-cave-pillar-1-room-2), [Turnback Cave Pillar 1 Room 3](#turnback-cave-pillar-1-room-3), [Turnback Cave Pillar 1 Room 4](#turnback-cave-pillar-1-room-4), [Turnback Cave Pillar 1 Room 5](#turnback-cave-pillar-1-room-5), [Turnback Cave Pillar 1 Room 6](#turnback-cave-pillar-1-room-6), [Turnback Cave Pillar 2 Room 1](#turnback-cave-pillar-2-room-1), [Turnback Cave Pillar 2 Room 2](#turnback-cave-pillar-2-room-2), [Turnback Cave Pillar 2 Room 3](#turnback-cave-pillar-2-room-3), [Turnback Cave Pillar 2 Room 4](#turnback-cave-pillar-2-room-4), [Turnback Cave Pillar 2 Room 5](#turnback-cave-pillar-2-room-5), [Turnback Cave Pillar 2 Room 6](#turnback-cave-pillar-2-room-6), [Turnback Cave Pillar 3 Room 1](#turnback-cave-pillar-3-room-1), [Turnback Cave Pillar 3 Room 2](#turnback-cave-pillar-3-room-2), [Turnback Cave Pillar 3 Room 3](#turnback-cave-pillar-3-room-3), [Turnback Cave Pillar 3 Room 4](#turnback-cave-pillar-3-room-4), [Turnback Cave Pillar 3 Room 5](#turnback-cave-pillar-3-room-5), [Spear Pillar](#spear-pillar), [Spear Pillar Dialga](#spear-pillar-dialga), [Spear Pillar Distorted](#spear-pillar-distorted), [Spear Pillar Palkia](#spear-pillar-palkia), [Route 224](#route-224), [Snowpoint Temple 1F](#snowpoint-temple-1f), [Snowpoint Temple B1F](#snowpoint-temple-b1f), [Snowpoint Temple B2F](#snowpoint-temple-b2f), [Snowpoint Temple B3F](#snowpoint-temple-b3f), [Snowpoint Temple B4F](#snowpoint-temple-b4f), [Snowpoint Temple B5F](#snowpoint-temple-b5f).
 - Not placed: [Battle Arcade](#battle-arcade), [Battle Castle](#battle-castle), [Battle Factory](#battle-factory), [Battle Frontier](#battle-frontier), [Battle Frontier Gate To Fight Area](#battle-frontier-gate-to-fight-area), [Battle Hall](#battle-hall), [Battle Tower](#battle-tower), [Battle Tower Battle Room](#battle-tower-battle-room), [Battle Tower Battle Salon](#battle-tower-battle-salon), [Battle Tower Corridor](#battle-tower-corridor), [Battle Tower Corridor Multi](#battle-tower-corridor-multi), [Battle Tower Elevator](#battle-tower-elevator), [Battle Tower Multi Battle Room](#battle-tower-multi-battle-room), [Battleground](#battleground), [Cafe](#cafe), [Canalave Library 1F](#canalave-library-1f), [Canalave Library 2F](#canalave-library-2f), [Canalave Library 3F](#canalave-library-3f), [Communication Club Colosseum 2P](#communication-club-colosseum-2p), [Communication Club Colosseum 4P](#communication-club-colosseum-4p), [Contest Hall Lobby](#contest-hall-lobby), [Contest Hall Stage Ongoing Contest](#contest-hall-stage-ongoing-contest), [Cycle Shop](#cycle-shop), [Fight Area](#fight-area), [Fight Area Mart](#fight-area-mart), [Fight Area Pokecenter 1F](#fight-area-pokecenter-1f), [Fight Area Pokecenter 2F](#fight-area-pokecenter-2f), [Fight Area Pokecenter B1F](#fight-area-pokecenter-b1f), [Floaroma Meadow](#floaroma-meadow), [Flower Paradise](#flower-paradise), [Flower Shop](#flower-shop), [Footstep House](#footstep-house), [Fullmoon Island](#fullmoon-island), [Fullmoon Island Forest](#fullmoon-island-forest), [Galactic HQ 1F](#galactic-hq-1f), [Galactic HQ 2F](#galactic-hq-2f), [Galactic HQ 3F](#galactic-hq-3f), [Galactic HQ 4F](#galactic-hq-4f), [Galactic HQ B1F](#galactic-hq-b1f), [Galactic HQ B2F](#galactic-hq-b2f), [Galactic HQ Control Room](#galactic-hq-control-room), [Galactic HQ Hall](#galactic-hq-hall), [Galactic HQ Laboratory](#galactic-hq-laboratory), [Game Corner](#game-corner), [Global Terminal 1F](#global-terminal-1f), [Global Terminal 2F](#global-terminal-2f), [Global Terminal 3F](#global-terminal-3f), [Grand Lake Route 213 Lobby](#grand-lake-route-213-lobby), [Grand Lake Route 213 Northeast House](#grand-lake-route-213-northeast-house), [Grand Lake Route 213 Northwest House](#grand-lake-route-213-northwest-house), [Grand Lake Valor Lakefront East House](#grand-lake-valor-lakefront-east-house), [Grand Lake Valor Lakefront West House](#grand-lake-valor-lakefront-west-house), [Hall Of Origin](#hall-of-origin), [Jubilife Tv 1F](#jubilife-tv-1f), [Jubilife Tv 2F](#jubilife-tv-2f), [Jubilife Tv 2F Gallery](#jubilife-tv-2f-gallery), [Jubilife Tv 3F Global Ranking Room](#jubilife-tv-3f-global-ranking-room), [Jubilife Tv 3F Group Ranking Room](#jubilife-tv-3f-group-ranking-room), [Jubilife Tv Elevator](#jubilife-tv-elevator), [Mt Coronet Iceberg Ruins](#mt-coronet-iceberg-ruins), [Newmoon Island](#newmoon-island), [Newmoon Island Forest](#newmoon-island-forest), [Pal Park](#pal-park), [Pal Park Lobby](#pal-park-lobby), [Poffin House](#poffin-house), [Poketch Co 1F](#poketch-co-1f), [Restaurant](#restaurant), [Rotoms Room](#rotoms-room), [Sunyshore Market](#sunyshore-market), [Survival Area](#survival-area), [Survival Area Mart](#survival-area-mart), [Survival Area Pokecenter 1F](#survival-area-pokecenter-1f), [Survival Area Pokecenter 2F](#survival-area-pokecenter-2f), [Survival Area Pokecenter B1F](#survival-area-pokecenter-b1f), [Survival Area South House](#survival-area-south-house), [Team Galactic Eterna Building 1F](#team-galactic-eterna-building-1f), [Team Galactic Eterna Building 2F](#team-galactic-eterna-building-2f), [Team Galactic Eterna Building 3F](#team-galactic-eterna-building-3f), [Team Galactic Eterna Building 4F](#team-galactic-eterna-building-4f), [Trainers School](#trainers-school), [Underground](#underground), [Union Room](#union-room), [Unused Battle Park](#unused-battle-park), [Unused Battle Park Exchange Service Corner](#unused-battle-park-exchange-service-corner), [Unused Battle Park Gate To Fight Area](#unused-battle-park-gate-to-fight-area), [Unused Gate Between Eterna City Route 206](#unused-gate-between-eterna-city-route-206), [Veilstone City](#veilstone-city), [Veilstone City Galactic Warehouse](#veilstone-city-galactic-warehouse), [Veilstone City Gym](#veilstone-city-gym), [Veilstone City Northeast House](#veilstone-city-northeast-house), [Veilstone City Pokecenter 1F](#veilstone-city-pokecenter-1f), [Veilstone City Pokecenter 2F](#veilstone-city-pokecenter-2f), [Veilstone City Pokecenter B1F](#veilstone-city-pokecenter-b1f), [Veilstone City Prize Exchange](#veilstone-city-prize-exchange), [Veilstone City Southeast House](#veilstone-city-southeast-house), [Veilstone City Southwest House](#veilstone-city-southwest-house), [Veilstone Store 1F](#veilstone-store-1f), [Veilstone Store 2F](#veilstone-store-2f), [Veilstone Store 5F](#veilstone-store-5f), [Veilstone Store B1F](#veilstone-store-b1f), [Veilstone Store Elevator](#veilstone-store-elevator), [Verity Cavern](#verity-cavern), [Villa](#villa), [Vista Lighthouse](#vista-lighthouse), [Vista Lighthouse Elevator](#vista-lighthouse-elevator).
 - Shared script files: [scripts_battle_frontier_records](#scripts_battle_frontier_records), [scripts_battles](#scripts_battles), [scripts_berry_tree_interaction](#scripts_berry_tree_interaction), [scripts_bg_events](#scripts_bg_events), [scripts_common](#scripts_common), [scripts_communication_club](#scripts_communication_club), [scripts_contests](#scripts_contests), [scripts_counterpart_talk](#scripts_counterpart_talk), [scripts_day_care_common](#scripts_day_care_common), [scripts_empty](#scripts_empty), [scripts_field_moves](#scripts_field_moves), [scripts_follower_partners](#scripts_follower_partners), [scripts_group_connection](#scripts_group_connection), [scripts_hidden_items](#scripts_hidden_items), [scripts_init_new_game](#scripts_init_new_game), [scripts_mystery_gift_deliveryman](#scripts_mystery_gift_deliveryman), [scripts_poffin_common](#scripts_poffin_common), [scripts_poke_radar](#scripts_poke_radar), [scripts_pokedex_ratings](#scripts_pokedex_ratings), [scripts_pokemon_center_2f_common](#scripts_pokemon_center_2f_common), [scripts_pokemon_center_b1f_common](#scripts_pokemon_center_b1f_common), [scripts_pokemon_center_daily_trainers](#scripts_pokemon_center_daily_trainers), [scripts_record_chatot_cry](#scripts_record_chatot_cry), [scripts_safari_game](#scripts_safari_game), [scripts_scratch_off_cards](#scripts_scratch_off_cards), [scripts_tv_broadcast](#scripts_tv_broadcast), [scripts_tv_reporter_interviews](#scripts_tv_reporter_interviews), [scripts_unused_0397](#scripts_unused_0397), [scripts_visible_items](#scripts_visible_items), [scripts_vs_seeker](#scripts_vs_seeker).
 - Script files no header uses: [scripts_trophy_garden](#scripts_trophy_garden), [scripts_unk_0022](#scripts_unk_0022), [scripts_unk_0173](#scripts_unk_0173), [scripts_unk_0210](#scripts_unk_0210), [scripts_unk_0222](#scripts_unk_0222), [scripts_unk_0225](#scripts_unk_0225), [scripts_unk_0226](#scripts_unk_0226), [scripts_unk_0227](#scripts_unk_0227), [scripts_unk_0228](#scripts_unk_0228), [scripts_unk_0229](#scripts_unk_0229), [scripts_unk_0230](#scripts_unk_0230), [scripts_unk_0235](#scripts_unk_0235), [scripts_unk_0241](#scripts_unk_0241), [scripts_unk_0242](#scripts_unk_0242), [scripts_unk_0251](#scripts_unk_0251), [scripts_unk_0252](#scripts_unk_0252), [scripts_unk_0254](#scripts_unk_0254), [scripts_unk_0255](#scripts_unk_0255), [scripts_unk_0256](#scripts_unk_0256), [scripts_unk_0257](#scripts_unk_0257), [scripts_unk_0258](#scripts_unk_0258), [scripts_unk_0259](#scripts_unk_0259), [scripts_unk_0260](#scripts_unk_0260), [scripts_unk_0261](#scripts_unk_0261), [scripts_unk_0262](#scripts_unk_0262), [scripts_unk_0263](#scripts_unk_0263), [scripts_unk_0265](#scripts_unk_0265), [scripts_unk_0266](#scripts_unk_0266), [scripts_unk_0268](#scripts_unk_0268), [scripts_unk_0269](#scripts_unk_0269), [scripts_unk_0271](#scripts_unk_0271), [scripts_unk_0272](#scripts_unk_0272), [scripts_unk_0276](#scripts_unk_0276), [scripts_unk_0287](#scripts_unk_0287), [scripts_unk_0311](#scripts_unk_0311), [scripts_unk_0313](#scripts_unk_0313), [scripts_unk_0314](#scripts_unk_0314), [scripts_unk_0315](#scripts_unk_0315), [scripts_unk_0316](#scripts_unk_0316), [scripts_unk_0319](#scripts_unk_0319), [scripts_unk_0326](#scripts_unk_0326), [scripts_unk_0328](#scripts_unk_0328), [scripts_unk_0335](#scripts_unk_0335), [scripts_unk_0336](#scripts_unk_0336), [scripts_unk_0338](#scripts_unk_0338), [scripts_unk_0340](#scripts_unk_0340), [scripts_unk_0350](#scripts_unk_0350), [scripts_unk_0354](#scripts_unk_0354), [scripts_unk_0358](#scripts_unk_0358), [scripts_unk_0366](#scripts_unk_0366), [scripts_unk_0391](#scripts_unk_0391), [scripts_unk_0393](#scripts_unk_0393), [scripts_unk_0395](#scripts_unk_0395), [scripts_unk_0402](#scripts_unk_0402), [scripts_unk_0403](#scripts_unk_0403), [scripts_unk_0405](#scripts_unk_0405), [scripts_unk_0421](#scripts_unk_0421), [scripts_unk_0443](#scripts_unk_0443), [scripts_unk_0444](#scripts_unk_0444), [scripts_unk_0445](#scripts_unk_0445), [scripts_unk_0488](#scripts_unk_0488), [scripts_unk_0496](#scripts_unk_0496), [scripts_unk_1087](#scripts_unk_1087), [scripts_unk_1119](#scripts_unk_1119), [scripts_unk_1120](#scripts_unk_1120).
@@ -5189,17 +5189,17 @@ Flags:
 
 Trainer battles:
 
-- TRAINER_FISHERMAN_BRETT (Brett, level 59, 1 Pokemon), sees the player. Vanilla. `events_route_222.json:43`
-- TRAINER_FISHERMAN_ALEC (Alec, level 57, 2 Pokemon), sees the player. Vanilla. `events_route_222.json:58`
-- TRAINER_FISHERMAN_GEORGE (George, level 58, 2 Pokemon), sees the player. Vanilla. `events_route_222.json:73`
-- TRAINER_FISHERMAN_COLE (Cole, level 59, 1 Pokemon), sees the player. Vanilla. `events_route_222.json:88`
-- TRAINER_BEAUTY_NICOLA (Nicola, level 57, 1 Pokemon), sees the player. Vanilla. `events_route_222.json:103`
-- TRAINER_TUBER_CONNER (Conner, level 58, 1 Pokemon), sees the player. Vanilla. `events_route_222.json:120`
-- TRAINER_RICH_BOY_TREY (Trey, level 57, 1 Pokemon), sees the player. Vanilla. `events_route_222.json:137`
-- TRAINER_SAILOR_LUTHER (Luther, level 56, 3 Pokemon), sees the player. Vanilla. `events_route_222.json:154`
-- TRAINER_POLICEMAN_THOMAS (Thomas, level 58, 2 Pokemon), sees the player. Vanilla. `events_route_222.json:171`
-- TRAINER_TUBER_HOLLY (Holly, level 59, 1 Pokemon), sees the player. Vanilla. `events_route_222.json:189`
-- TRAINER_SAILOR_MARC (Marc, level 58, 1 Pokemon), sees the player. Vanilla. `events_route_222.json:206`
+- TRAINER_FISHERMAN_BRETT (Brett, level 64, 3 Pokemon), sees the player. Vanilla. `events_route_222.json:43`
+- TRAINER_FISHERMAN_ALEC (Alec, level 64, 3 Pokemon), sees the player. Vanilla. `events_route_222.json:58`
+- TRAINER_FISHERMAN_GEORGE (George, level 64, 4 Pokemon), sees the player. Vanilla. `events_route_222.json:73`
+- TRAINER_FISHERMAN_COLE (Cole, level 65, 3 Pokemon), sees the player. Vanilla. `events_route_222.json:88`
+- TRAINER_BEAUTY_NICOLA (Nicola, level 66, 4 Pokemon), sees the player. Vanilla. `events_route_222.json:103`
+- TRAINER_TUBER_CONNER (Conner, level 65, 3 Pokemon), sees the player. Vanilla. `events_route_222.json:120`
+- TRAINER_RICH_BOY_TREY (Trey, level 66, 5 Pokemon), sees the player. Vanilla. `events_route_222.json:137`
+- TRAINER_SAILOR_LUTHER (Luther, level 66, 4 Pokemon), sees the player. Vanilla. `events_route_222.json:154`
+- TRAINER_POLICEMAN_THOMAS (Thomas, level 65, 4 Pokemon), sees the player. Vanilla. `events_route_222.json:171`
+- TRAINER_TUBER_HOLLY (Holly, level 65, 4 Pokemon), sees the player. Vanilla. `events_route_222.json:189`
+- TRAINER_SAILOR_MARC (Marc, level 65, 3 Pokemon), sees the player. Vanilla. `events_route_222.json:206`
 
 Items given:
 
@@ -5308,7 +5308,7 @@ Variables:
 
 Trainer battles:
 
-- TRAINER_SCHOOL_KID_TIERA (Tiera, level 59, 1 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_1.json:42`
+- TRAINER_SCHOOL_KID_TIERA (Tiera, level 65, 3 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_1.json:42`
 
 Flags:
 
@@ -5327,9 +5327,9 @@ Could not read: 1 raw data lines.
 
 Trainer battles:
 
-- TRAINER_SCHOOL_KID_FORREST (Forrest, level 59, 1 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_2.json:10`
-- TRAINER_GUITARIST_JERRY (Jerry, level 60, 2 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_2.json:27`
-- TRAINER_POKE_KID_MEGHAN (Meghan, level 60, 2 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_2.json:44`
+- TRAINER_SCHOOL_KID_FORREST (Forrest, level 65, 3 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_2.json:10`
+- TRAINER_GUITARIST_JERRY (Jerry, level 65, 3 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_2.json:27`
+- TRAINER_POKE_KID_MEGHAN (Meghan, level 65, 3 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_2.json:44`
 
 Variables:
 
@@ -5345,8 +5345,8 @@ Scripts nothing reaches: script 4 `SunyshoreGymRoom2_Dummy4` (line 24).
 Trainer battles:
 
 - TRAINER_ACE_TRAINER_DESTINY (Destiny, level 65, 6 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:25`
-- TRAINER_GUITARIST_PRESTON (Preston, level 60, 1 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:40`
-- TRAINER_GUITARIST_LONNIE (Lonnie, level 60, 1 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:55`
+- TRAINER_GUITARIST_PRESTON (Preston, level 66, 3 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:40`
+- TRAINER_GUITARIST_LONNIE (Lonnie, level 66, 3 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:55`
 - TRAINER_ACE_TRAINER_ZACHERY (Zachery, level 65, 6 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:70`
 - StartTrainerBattle: against TRAINER_LEADER_VOLKNER (Volkner, level 68, 6 Pokemon), by number. Vanilla. `scripts_sunyshore_city_gym_room_3.s:40`
 - StartTrainerBattle: against TRAINER_LEADER_VOLKNER_REMATCH (Volkner, level 89, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_sunyshore_city_gym_room_3.s:95`
@@ -5426,6 +5426,57 @@ Scripts nothing reaches: script 1 `SunyshoreCityUnknownHouse1_Dummy1` (line 7).
 
 Scripts nothing reaches: script 1 `SunyshoreCityUnknownHouse2_Dummy1` (line 7).
 
+### Iceberg Ruins
+
+`MAP_HEADER_ICEBERG_RUINS`: scripts `scripts_iceberg_ruins`, events `events_iceberg_ruins`, init scripts `scripts_init_iceberg_ruins`. Location name Iceberg Ruins. In Volkner's split, placed by its location name.
+
+Static and legendary battles:
+
+- StartLegendaryBattle: SPECIES_REGICE at level 30, by name. Vanilla. `scripts_iceberg_ruins.s:89`
+
+Variables:
+
+- Set: VAR_MAP_LOCAL_0x01, VAR_MAP_LOCAL_0x02, VAR_MAP_LOCAL_0x03, VAR_MAP_LOCAL_0x04, VAR_MAP_LOCAL_0x05, VAR_MAP_LOCAL_0x06, VAR_MAP_LOCAL_0x07, VAR_ICEBERG_RUINS_STATE.
+- Checked: VAR_MAP_LOCAL_0x01, VAR_MAP_LOCAL_0x02, VAR_MAP_LOCAL_0x03, VAR_MAP_LOCAL_0x04, VAR_MAP_LOCAL_0x05, VAR_MAP_LOCAL_0x06, VAR_MAP_LOCAL_0x07, VAR_ICEBERG_RUINS_STATE.
+
+Gone from vanilla: flag FLAG_GAME_COMPLETED (check).
+
+Could not read: 2 commands with no name.
+
+### Iron Ruins
+
+`MAP_HEADER_IRON_RUINS`: scripts `scripts_iron_ruins`, events `events_iron_ruins`, init scripts `scripts_init_iron_ruins`. Location name Iron Ruins. In Volkner's split, placed by its location name.
+
+Static and legendary battles:
+
+- StartLegendaryBattle: SPECIES_REGISTEEL at level 30, by name. Vanilla. `scripts_iron_ruins.s:89`
+
+Variables:
+
+- Set: VAR_MAP_LOCAL_0x01, VAR_MAP_LOCAL_0x02, VAR_MAP_LOCAL_0x03, VAR_MAP_LOCAL_0x04, VAR_MAP_LOCAL_0x05, VAR_MAP_LOCAL_0x06, VAR_MAP_LOCAL_0x07, VAR_IRON_RUINS_STATE.
+- Checked: VAR_MAP_LOCAL_0x01, VAR_MAP_LOCAL_0x02, VAR_MAP_LOCAL_0x03, VAR_MAP_LOCAL_0x04, VAR_MAP_LOCAL_0x05, VAR_MAP_LOCAL_0x06, VAR_MAP_LOCAL_0x07, VAR_IRON_RUINS_STATE.
+
+Gone from vanilla: flag FLAG_GAME_COMPLETED (check).
+
+Could not read: 2 commands with no name.
+
+### Rock Peak Ruins
+
+`MAP_HEADER_ROCK_PEAK_RUINS`: scripts `scripts_rock_peak_ruins`, events `events_rock_peak_ruins`, init scripts `scripts_init_rock_peak_ruins`. Location name Rock Peak Ruins. In Volkner's split, placed by its location name.
+
+Static and legendary battles:
+
+- StartLegendaryBattle: SPECIES_REGIROCK at level 30, by name. Vanilla. `scripts_rock_peak_ruins.s:89`
+
+Variables:
+
+- Set: VAR_MAP_LOCAL_0x01, VAR_MAP_LOCAL_0x02, VAR_MAP_LOCAL_0x03, VAR_MAP_LOCAL_0x04, VAR_MAP_LOCAL_0x05, VAR_MAP_LOCAL_0x06, VAR_MAP_LOCAL_0x07, VAR_ROCK_PEAK_RUINS_STATE.
+- Checked: VAR_MAP_LOCAL_0x01, VAR_MAP_LOCAL_0x02, VAR_MAP_LOCAL_0x03, VAR_MAP_LOCAL_0x04, VAR_MAP_LOCAL_0x05, VAR_MAP_LOCAL_0x06, VAR_MAP_LOCAL_0x07, VAR_ROCK_PEAK_RUINS_STATE.
+
+Gone from vanilla: flag FLAG_GAME_COMPLETED (check).
+
+Could not read: 2 commands with no name.
+
 ## Barry's split
 
 ### Sendoff Spring
@@ -5452,19 +5503,19 @@ Could not read: 1 commands with no name.
 
 Trainer battles:
 
-- TRAINER_SWIMMER_WESLEY (Wesley, level 60, 2 Pokemon), sees the player. Vanilla. `events_route_223.json:27`
-- TRAINER_SWIMMER_RICARDO (Ricardo, level 61, 1 Pokemon), sees the player. Vanilla. `events_route_223.json:42`
-- TRAINER_SWIMMER_FRANCISCO (Francisco, level 60, 2 Pokemon), sees the player. Vanilla. `events_route_223.json:57`
-- TRAINER_SWIMMER_COLTON (Colton, level 59, 3 Pokemon), sees the player. Vanilla. `events_route_223.json:72`
-- TRAINER_SWIMMER_TROY (Troy, level 61, 1 Pokemon), sees the player. Vanilla. `events_route_223.json:87`
-- TRAINER_SWIMMER_OSCAR (Oscar, level 60, 2 Pokemon), sees the player. Vanilla. `events_route_223.json:102`
-- TRAINER_SWIMMER_MIRANDA (Miranda, level 61, 1 Pokemon), sees the player. Vanilla. `events_route_223.json:117`
-- TRAINER_SWIMMER_AUBREE (Aubree, level 60, 2 Pokemon), sees the player. Vanilla. `events_route_223.json:132`
-- TRAINER_SWIMMER_PAIGE (Paige, level 59, 3 Pokemon), sees the player. Vanilla. `events_route_223.json:147`
-- TRAINER_SWIMMER_CRYSTAL (Crystal, level 60, 2 Pokemon), sees the player. Vanilla. `events_route_223.json:162`
-- TRAINER_SWIMMER_CASSANDRA (Cassandra, level 61, 1 Pokemon), sees the player. Vanilla. `events_route_223.json:177`
-- TRAINER_SWIMMER_GABRIELLE (Gabrielle, level 61, 1 Pokemon), sees the player. Vanilla. `events_route_223.json:192`
-- TRAINER_SAILOR_ZACHARIAH (Zachariah, level 59, 3 Pokemon), sees the player. Vanilla. `events_route_223.json:222`
+- TRAINER_SWIMMER_WESLEY (Wesley, level 67, 3 Pokemon), sees the player. Vanilla. `events_route_223.json:27`
+- TRAINER_SWIMMER_RICARDO (Ricardo, level 67, 3 Pokemon), sees the player. Vanilla. `events_route_223.json:42`
+- TRAINER_SWIMMER_FRANCISCO (Francisco, level 67, 3 Pokemon), sees the player. Vanilla. `events_route_223.json:57`
+- TRAINER_SWIMMER_COLTON (Colton, level 66, 3 Pokemon), sees the player. Vanilla. `events_route_223.json:72`
+- TRAINER_SWIMMER_TROY (Troy, level 67, 3 Pokemon), sees the player. Vanilla. `events_route_223.json:87`
+- TRAINER_SWIMMER_OSCAR (Oscar, level 67, 3 Pokemon), sees the player. Vanilla. `events_route_223.json:102`
+- TRAINER_SWIMMER_MIRANDA (Miranda, level 66, 3 Pokemon), sees the player. Vanilla. `events_route_223.json:117`
+- TRAINER_SWIMMER_AUBREE (Aubree, level 66, 3 Pokemon), sees the player. Vanilla. `events_route_223.json:132`
+- TRAINER_SWIMMER_PAIGE (Paige, level 67, 3 Pokemon), sees the player. Vanilla. `events_route_223.json:147`
+- TRAINER_SWIMMER_CRYSTAL (Crystal, level 67, 4 Pokemon), sees the player. Vanilla. `events_route_223.json:162`
+- TRAINER_SWIMMER_CASSANDRA (Cassandra, level 67, 3 Pokemon), sees the player. Vanilla. `events_route_223.json:177`
+- TRAINER_SWIMMER_GABRIELLE (Gabrielle, level 67, 3 Pokemon), sees the player. Vanilla. `events_route_223.json:192`
+- TRAINER_SAILOR_ZACHARIAH (Zachariah, level 67, 3 Pokemon), sees the player. Vanilla. `events_route_223.json:222`
 
 Item balls:
 
@@ -5488,18 +5539,18 @@ Gone from vanilla: ITEM_TM18 x1, one time, flag FLAG_OBTAINED_ROUTE_223_TM18; IT
 
 Trainer battles:
 
-- TRAINER_PSYCHIC_BRYCE (Bryce, level 63, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f.json:55`
-- TRAINER_BLACK_BELT_MILES (Miles, level 63, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f.json:72`
-- TRAINER_BIRD_KEEPER_HANA (Hana, level 63, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f.json:89`
+- TRAINER_PSYCHIC_BRYCE (Bryce, level 67, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f.json:55`
+- TRAINER_BLACK_BELT_MILES (Miles, level 68, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f.json:72`
+- TRAINER_BIRD_KEEPER_HANA (Hana, level 68, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f.json:89`
 - TRAINER_ACE_TRAINER_MARIAH (Mariah, level 68, 6 Pokemon), sees the player. Vanilla. `events_victory_road_1f.json:106`
-- TRAINER_VETERAN_EDGAR (Edgar, level 63, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f.json:123`
-- TRAINER_DRAGON_TAMER_CLINTON (Clinton, level 63, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f.json:140`
-- StartTrainerBattle: against TRAINER_DUMMY_779 (Dawn, level 68, 6 Pokemon), by name. Added by Oxide (3a3472432). `scripts_victory_road_1f.s:127`
-- StartTrainerBattle: against TRAINER_DUMMY_780 (Dawn, level 68, 6 Pokemon), by name. Added by Oxide (3a3472432). `scripts_victory_road_1f.s:132`
-- StartTrainerBattle: against TRAINER_DUMMY_781 (Dawn, level 68, 6 Pokemon), by name. Added by Oxide (3a3472432). `scripts_victory_road_1f.s:137`
-- StartTrainerBattle: against TRAINER_DUMMY_782 (Lucas, level 68, 6 Pokemon), by name. Added by Oxide (3a3472432). `scripts_victory_road_1f.s:159`
-- StartTrainerBattle: against TRAINER_DUMMY_783 (Lucas, level 68, 6 Pokemon), by name. Added by Oxide (3a3472432). `scripts_victory_road_1f.s:164`
-- StartTrainerBattle: against TRAINER_DUMMY_784 (Lucas, level 68, 6 Pokemon), by name. Added by Oxide (3a3472432). `scripts_victory_road_1f.s:169`
+- TRAINER_VETERAN_EDGAR (Edgar, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f.json:123`
+- TRAINER_DRAGON_TAMER_CLINTON (Clinton, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f.json:140`
+- StartTrainerBattle: against TRAINER_DUMMY_779 (Dawn, level 68, 6 Pokemon), by name. Added by Oxide (3a3472432). `scripts_victory_road_1f.s:129`
+- StartTrainerBattle: against TRAINER_DUMMY_780 (Dawn, level 68, 6 Pokemon), by name. Added by Oxide (3a3472432). `scripts_victory_road_1f.s:134`
+- StartTrainerBattle: against TRAINER_DUMMY_781 (Dawn, level 68, 6 Pokemon), by name. Added by Oxide (3a3472432). `scripts_victory_road_1f.s:139`
+- StartTrainerBattle: against TRAINER_DUMMY_782 (Lucas, level 68, 6 Pokemon), by name. Added by Oxide (3a3472432). `scripts_victory_road_1f.s:161`
+- StartTrainerBattle: against TRAINER_DUMMY_783 (Lucas, level 68, 6 Pokemon), by name. Added by Oxide (3a3472432). `scripts_victory_road_1f.s:166`
+- StartTrainerBattle: against TRAINER_DUMMY_784 (Lucas, level 68, 6 Pokemon), by name. Added by Oxide (3a3472432). `scripts_victory_road_1f.s:171`
 
 Item balls:
 
@@ -5516,7 +5567,7 @@ Flags:
 Variables:
 
 - Set: VAR_MAP_LOCAL_0x00, VAR_OBJ_GFX_ID_0 (added, Oxide), VAR_VICTORY_ROAD_1F_COUNTERPART_TRIGGER_STATE (added, Oxide).
-- Checked: VAR_MAP_LOCAL_0x00, VAR_VICTORY_ROAD_1F_COUNTERPART_TRIGGER_STATE (added, Oxide), VAR_GAUNTLET_SECTION (added, Oxide).
+- Checked: VAR_MAP_LOCAL_0x00, VAR_VICTORY_ROAD_1F_COUNTERPART_TRIGGER_STATE (added, Oxide), VAR_GAUNTLET_SECTION (added, Oxide), VAR_RIVAL_BEAT_SUNYSHORE_GYM (added, Oxide).
 
 Gone from vanilla: ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_RARE_CANDY; ITEM_MAX_REPEL x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_MAX_REPEL; ITEM_TM41 x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_TM41; ITEM_ZINC x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_ZINC; ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ULTRA_BALL; ITEM_MAX_REVIVE x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_MAX_REVIVE; ITEM_NUGGET x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_NUGGET; flag FLAG_OBTAINED_VICTORY_ROAD_1F_MAX_REPEL (hides); flag FLAG_OBTAINED_VICTORY_ROAD_1F_ZINC (hides).
 
@@ -5528,21 +5579,21 @@ Trainer battles:
 
 - TRAINER_ACE_TRAINER_OMAR (Omar, level 68, 6 Pokemon), sees the player. Vanilla. `events_victory_road_2f.json:55`
 - TRAINER_ACE_TRAINER_SYDNEY (Sydney, level 68, 6 Pokemon), sees the player. Vanilla. `events_victory_road_2f.json:70`
-- TRAINER_VETERAN_CLAYTON (Clayton, level 63, 3 Pokemon), sees the player. Vanilla. `events_victory_road_2f.json:85`
-- TRAINER_DOUBLE_TEAM_AL_AND_KAY (Al & Kay, level 63, 4 Pokemon), sees the player. Vanilla. `events_victory_road_2f.json:100`
-- TRAINER_DOUBLE_TEAM_AL_AND_KAY (Al & Kay, level 63, 4 Pokemon), sees the player, double battle. Vanilla. `events_victory_road_2f.json:115`
+- TRAINER_VETERAN_CLAYTON (Clayton, level 69, 5 Pokemon), sees the player. Vanilla. `events_victory_road_2f.json:85`
+- TRAINER_DOUBLE_TEAM_AL_AND_KAY (Al & Kay, level 68, 4 Pokemon), sees the player. Vanilla. `events_victory_road_2f.json:100`
+- TRAINER_DOUBLE_TEAM_AL_AND_KAY (Al & Kay, level 68, 4 Pokemon), sees the player, double battle. Vanilla. `events_victory_road_2f.json:115`
 
 Item balls:
 
 - ITEM_TM68 x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_TM79. Added from the base ROM (03a50f7fd). Replaces vanilla's ITEM_TM79 x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_TM79. `events_victory_road_2f.json:10`
-- ITEM_MAX_ELIXIR x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_MAX_ELIXIR. Vanilla. `events_victory_road_2f.json:25`
-- ITEM_TM18 x2, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_TM71. Added from the base ROM (03a50f7fd). Replaces vanilla's ITEM_TM71 x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_TM71. `events_victory_road_2f.json:40`
+- ITEM_ABILITY_CAPSULE x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_MAX_ELIXIR. Added by Oxide (d97ee85b1). Replaces vanilla's ITEM_MAX_ELIXIR x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_MAX_ELIXIR. `events_victory_road_2f.json:25`
+- ITEM_TM18 x2, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_TM71. Added by Oxide (d97ee85b1). Replaces vanilla's ITEM_TM71 x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_TM71. `events_victory_road_2f.json:40`
 
 Flags:
 
 - Hide an object: FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_4, FLAG_MAP_LOCAL_HIDE_OBSTACLE_5, FLAG_MAP_LOCAL_HIDE_OBSTACLE_6, FLAG_MAP_LOCAL_HIDE_OBSTACLE_7, FLAG_MAP_LOCAL_HIDE_OBSTACLE_8, FLAG_MAP_LOCAL_HIDE_OBSTACLE_9, FLAG_MAP_LOCAL_HIDE_OBSTACLE_10, FLAG_MAP_LOCAL_HIDE_OBSTACLE_11, FLAG_MAP_LOCAL_HIDE_OBSTACLE_12, FLAG_MAP_LOCAL_HIDE_OBSTACLE_13, FLAG_MAP_LOCAL_HIDE_OBSTACLE_14, FLAG_MAP_LOCAL_HIDE_OBSTACLE_15, FLAG_MAP_LOCAL_HIDE_OBSTACLE_16, FLAG_MAP_LOCAL_HIDE_OBSTACLE_17, FLAG_MAP_LOCAL_HIDE_OBSTACLE_18, FLAG_MAP_LOCAL_HIDE_OBSTACLE_19, FLAG_MAP_LOCAL_HIDE_OBSTACLE_20, FLAG_MAP_LOCAL_HIDE_OBSTACLE_21, FLAG_MAP_LOCAL_HIDE_OBSTACLE_22, FLAG_MAP_LOCAL_HIDE_OBSTACLE_23, FLAG_OBTAINED_VICTORY_ROAD_2F_MAX_ELIXIR, FLAG_OBTAINED_VICTORY_ROAD_2F_TM79, FLAG_OBTAINED_VICTORY_ROAD_2F_TM71.
 
-Gone from vanilla: ITEM_TM79 x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_TM79; ITEM_FULL_RESTORE x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_FULL_RESTORE; ITEM_TM71 x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_TM71; ITEM_FULL_RESTORE x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_2F_FULL_RESTORE; ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_2F_RARE_CANDY; flag FLAG_OBTAINED_VICTORY_ROAD_2F_FULL_RESTORE (hides).
+Gone from vanilla: ITEM_TM79 x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_TM79; ITEM_MAX_ELIXIR x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_MAX_ELIXIR; ITEM_FULL_RESTORE x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_FULL_RESTORE; ITEM_TM71 x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_TM71; ITEM_FULL_RESTORE x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_2F_FULL_RESTORE; ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_2F_RARE_CANDY; flag FLAG_OBTAINED_VICTORY_ROAD_2F_FULL_RESTORE (hides).
 
 ### Victory Road B1F
 
@@ -5550,10 +5601,10 @@ Gone from vanilla: ITEM_TM79 x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_2F_TM
 
 Trainer battles:
 
-- TRAINER_DOUBLE_TEAM_JO_AND_PAT (Jo & Pat, level 63, 4 Pokemon), sees the player. Vanilla. `events_victory_road_b1f.json:42`
-- TRAINER_DOUBLE_TEAM_JO_AND_PAT (Jo & Pat, level 63, 4 Pokemon), sees the player, double battle. Vanilla. `events_victory_road_b1f.json:57`
-- TRAINER_DRAGON_TAMER_ONDREJ (Ondrej, level 63, 3 Pokemon), sees the player. Vanilla. `events_victory_road_b1f.json:73`
-- TRAINER_PSYCHIC_VALENCIA (Valencia, level 63, 3 Pokemon), sees the player. Vanilla. `events_victory_road_b1f.json:88`
+- TRAINER_DOUBLE_TEAM_JO_AND_PAT (Jo & Pat, level 69, 4 Pokemon), sees the player. Vanilla. `events_victory_road_b1f.json:42`
+- TRAINER_DOUBLE_TEAM_JO_AND_PAT (Jo & Pat, level 69, 4 Pokemon), sees the player, double battle. Vanilla. `events_victory_road_b1f.json:57`
+- TRAINER_DRAGON_TAMER_ONDREJ (Ondrej, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_b1f.json:73`
+- TRAINER_PSYCHIC_VALENCIA (Valencia, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_b1f.json:88`
 - TRAINER_ACE_TRAINER_HENRY (Henry, level 68, 6 Pokemon), sees the player. Vanilla. `events_victory_road_b1f.json:103`
 
 Item balls:
@@ -5571,6 +5622,54 @@ Flags:
 - Hide an object: FLAG_OBTAINED_VICTORY_ROAD_B1F_TM59, FLAG_OBTAINED_VICTORY_ROAD_B1F_CALCIUM.
 
 Gone from vanilla: ITEM_TM59 x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_B1F_TM59; ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_B1F_ULTRA_BALL; ITEM_CALCIUM x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_B1F_CALCIUM; flag FLAG_OBTAINED_VICTORY_ROAD_B1F_ULTRA_BALL (hides).
+
+### Victory Road 1F Room 2
+
+`MAP_HEADER_VICTORY_ROAD_1F_ROOM_2`: scripts `scripts_victory_road_1f_room_2`, events `events_victory_road_1f_room_2`, init scripts `scripts_init_victory_road_1f_room_2`. Location name Victory Road. In Barry's split, placed by its encounter table.
+
+Trainer battles:
+
+- TRAINER_ACE_TRAINER_MICAH (Micah, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:104`
+- TRAINER_ACE_TRAINER_BRANDI (Brandi, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:119`
+- TRAINER_PSYCHIC_DESIREE (Desiree, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:134`
+- TRAINER_PSYCHIC_LANDON (Landon, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:149`
+- TRAINER_BLACK_BELT_EDDIE (Eddie, level 70, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:164`
+- TRAINER_VETERAN_TERRELL (Terrell, level 70, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:179`
+- TRAINER_ACE_TRAINER_ARTHUR (Arthur, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:194`
+- TRAINER_ACE_TRAINER_CLARICE (Clarice, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:209`
+- TRAINER_PSYCHIC_DEANDRE (Deandre, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:224`
+- TRAINER_PSYCHIC_KENDRA (Kendra, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:239`
+- TRAINER_BIRD_KEEPER_AUTUMN (Autumn, level 70, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:254`
+- TRAINER_DRAGON_TAMER_JOE (Joe, level 70, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:269`
+- TRAINER_BLACK_BELT_WILLIE (Willie, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:284`
+- TRAINER_VETERAN_BRENDEN (Brenden, level 70, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:299`
+- StartTrainerBattle: against TRAINER_MARLEY_VICTORY_ROAD (Marley, level 70, 3 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_victory_road_1f_room_2.s:191`
+
+Item balls:
+
+- ITEM_NUGGET x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_NUGGET. Vanilla. `events_victory_road_1f_room_2.json:43`
+- ITEM_FULL_RESTORE x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_FULL_RESTORE. Vanilla. `events_victory_road_1f_room_2.json:58`
+- ITEM_DUSK_STONE x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_DUSK_STONE. Vanilla. `events_victory_road_1f_room_2.json:73`
+
+Hidden items:
+
+- ITEM_HEART_SCALE x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_HEART_SCALE. Vanilla. `events_victory_road_1f_room_2.json:4`
+- ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_ULTRA_BALL_1. Vanilla. `events_victory_road_1f_room_2.json:12`
+- ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_RARE_CANDY. Vanilla. `events_victory_road_1f_room_2.json:20`
+- ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_ULTRA_BALL_2. Vanilla. `events_victory_road_1f_room_2.json:28`
+
+Flags:
+
+- Set: FLAG_TALKED_TO_VICTORY_ROAD_1F_ROOM_2_MARLEY, FLAG_TRAVELED_WITH_MARLEY, FLAG_UNK_0x0A71 (added, base ROM).
+- Checked: FLAG_TALKED_TO_VICTORY_ROAD_1F_ROOM_2_MARLEY, FLAG_TRAVELED_WITH_MARLEY, FLAG_UNK_0x0A71 (added, base ROM).
+- Hide an object: FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_4, FLAG_MAP_LOCAL_HIDE_OBSTACLE_5, FLAG_MAP_LOCAL_HIDE_OBSTACLE_6, FLAG_MAP_LOCAL_HIDE_OBSTACLE_7, FLAG_MAP_LOCAL_HIDE_OBSTACLE_8, FLAG_MAP_LOCAL_HIDE_OBSTACLE_9, FLAG_MAP_LOCAL_HIDE_OBSTACLE_10, FLAG_HIDE_VICTORY_ROAD_1F_ROOM_2_MARLEY, FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_FULL_RESTORE, FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_DUSK_STONE, FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_NUGGET.
+
+Variables:
+
+- Set: VAR_PARTNER_TRAINER_ID, VAR_VICTORY_ROAD_1F_ROOM_2_FOLLOWER_MARLEY_STATE.
+- Checked: VAR_VICTORY_ROAD_1F_ROOM_2_FOLLOWER_MARLEY_STATE.
+
+Gone from vanilla: ITEM_LEFTOVERS x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_LEFTOVERS; ITEM_HP_UP x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_HP_UP; flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_LEFTOVERS (hides).
 
 ### Pokemon League
 
@@ -6140,54 +6239,6 @@ Variables:
 
 Scripts nothing reaches: code at `TurnbackCavePillar3Room5_Unused` (line 12).
 
-### Victory Road 1F Room 2
-
-`MAP_HEADER_VICTORY_ROAD_1F_ROOM_2`: scripts `scripts_victory_road_1f_room_2`, events `events_victory_road_1f_room_2`, init scripts `scripts_init_victory_road_1f_room_2`. Location name Victory Road. In Post's split, placed by its encounter table.
-
-Trainer battles:
-
-- TRAINER_ACE_TRAINER_MICAH (Micah, level 78, 2 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:104`
-- TRAINER_ACE_TRAINER_BRANDI (Brandi, level 78, 2 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:119`
-- TRAINER_PSYCHIC_DESIREE (Desiree, level 78, 2 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:134`
-- TRAINER_PSYCHIC_LANDON (Landon, level 78, 2 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:149`
-- TRAINER_BLACK_BELT_EDDIE (Eddie, level 78, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:164`
-- TRAINER_VETERAN_TERRELL (Terrell, level 78, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:179`
-- TRAINER_ACE_TRAINER_ARTHUR (Arthur, level 78, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:194`
-- TRAINER_ACE_TRAINER_CLARICE (Clarice, level 78, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:209`
-- TRAINER_PSYCHIC_DEANDRE (Deandre, level 78, 1 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:224`
-- TRAINER_PSYCHIC_KENDRA (Kendra, level 78, 2 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:239`
-- TRAINER_BIRD_KEEPER_AUTUMN (Autumn, level 78, 2 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:254`
-- TRAINER_DRAGON_TAMER_JOE (Joe, level 78, 2 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:269`
-- TRAINER_BLACK_BELT_WILLIE (Willie, level 78, 2 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:284`
-- TRAINER_VETERAN_BRENDEN (Brenden, level 78, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:299`
-- StartTrainerBattle: against TRAINER_MARLEY_VICTORY_ROAD (Marley, level 78, 3 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_victory_road_1f_room_2.s:191`
-
-Item balls:
-
-- ITEM_NUGGET x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_NUGGET. Vanilla. `events_victory_road_1f_room_2.json:43`
-- ITEM_FULL_RESTORE x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_FULL_RESTORE. Vanilla. `events_victory_road_1f_room_2.json:58`
-- ITEM_DUSK_STONE x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_DUSK_STONE. Vanilla. `events_victory_road_1f_room_2.json:73`
-
-Hidden items:
-
-- ITEM_HEART_SCALE x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_HEART_SCALE. Vanilla. `events_victory_road_1f_room_2.json:4`
-- ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_ULTRA_BALL_1. Vanilla. `events_victory_road_1f_room_2.json:12`
-- ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_RARE_CANDY. Vanilla. `events_victory_road_1f_room_2.json:20`
-- ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_ULTRA_BALL_2. Vanilla. `events_victory_road_1f_room_2.json:28`
-
-Flags:
-
-- Set: FLAG_TALKED_TO_VICTORY_ROAD_1F_ROOM_2_MARLEY, FLAG_TRAVELED_WITH_MARLEY, FLAG_UNK_0x0A71 (added, base ROM).
-- Checked: FLAG_TALKED_TO_VICTORY_ROAD_1F_ROOM_2_MARLEY, FLAG_TRAVELED_WITH_MARLEY, FLAG_UNK_0x0A71 (added, base ROM).
-- Hide an object: FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_4, FLAG_MAP_LOCAL_HIDE_OBSTACLE_5, FLAG_MAP_LOCAL_HIDE_OBSTACLE_6, FLAG_MAP_LOCAL_HIDE_OBSTACLE_7, FLAG_MAP_LOCAL_HIDE_OBSTACLE_8, FLAG_MAP_LOCAL_HIDE_OBSTACLE_9, FLAG_MAP_LOCAL_HIDE_OBSTACLE_10, FLAG_HIDE_VICTORY_ROAD_1F_ROOM_2_MARLEY, FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_FULL_RESTORE, FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_DUSK_STONE, FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_NUGGET.
-
-Variables:
-
-- Set: VAR_PARTNER_TRAINER_ID, VAR_VICTORY_ROAD_1F_ROOM_2_FOLLOWER_MARLEY_STATE.
-- Checked: VAR_VICTORY_ROAD_1F_ROOM_2_FOLLOWER_MARLEY_STATE.
-
-Gone from vanilla: ITEM_LEFTOVERS x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_LEFTOVERS; ITEM_HP_UP x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_HP_UP; flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_LEFTOVERS (hides).
-
 ### Spear Pillar
 
 `MAP_HEADER_SPEAR_PILLAR`: scripts `scripts_spear_pillar`, events `events_spear_pillar`, init scripts `scripts_init_spear_pillar`. Location name Spear Pillar. In Post's split, placed by its location name.
@@ -6268,23 +6319,6 @@ Variables:
 
 Could not read: 1 raw data lines.
 
-### Rock Peak Ruins
-
-`MAP_HEADER_ROCK_PEAK_RUINS`: scripts `scripts_rock_peak_ruins`, events `events_rock_peak_ruins`, init scripts `scripts_init_rock_peak_ruins`. Location name Rock Peak Ruins. In Post's split, placed by its location name.
-
-Static and legendary battles:
-
-- StartLegendaryBattle: SPECIES_REGIROCK at level 30, by name. Vanilla. `scripts_rock_peak_ruins.s:89`
-
-Variables:
-
-- Set: VAR_MAP_LOCAL_0x01, VAR_MAP_LOCAL_0x02, VAR_MAP_LOCAL_0x03, VAR_MAP_LOCAL_0x04, VAR_MAP_LOCAL_0x05, VAR_MAP_LOCAL_0x06, VAR_MAP_LOCAL_0x07, VAR_ROCK_PEAK_RUINS_STATE.
-- Checked: VAR_MAP_LOCAL_0x01, VAR_MAP_LOCAL_0x02, VAR_MAP_LOCAL_0x03, VAR_MAP_LOCAL_0x04, VAR_MAP_LOCAL_0x05, VAR_MAP_LOCAL_0x06, VAR_MAP_LOCAL_0x07, VAR_ROCK_PEAK_RUINS_STATE.
-
-Gone from vanilla: flag FLAG_GAME_COMPLETED (check).
-
-Could not read: 2 commands with no name.
-
 ### Route 224
 
 `MAP_HEADER_ROUTE_224`: scripts `scripts_route_224`, events `events_route_224`, init scripts `scripts_init_route_224`. Location name Route 224. In Post's split, placed by its encounter table.
@@ -6299,6 +6333,7 @@ Trainer battles:
 - TRAINER_ACE_TRAINER_JAMIE (Jamie, level 84, 1 Pokemon), sees the player. Vanilla. `events_route_224.json:262`
 - TRAINER_RUIN_MANIAC_LARRY (Larry, level 84, 1 Pokemon), sees the player. Vanilla. `events_route_224.json:277`
 - TRAINER_DRAGON_TAMER_HAYDEN (Hayden, level 85, 2 Pokemon), sees the player. Vanilla. `events_route_224.json:292`
+- StartTrainerBattle: against TRAINER_DUMMY_125 (Palmer, level 71, 6 Pokemon), by name. Added by Oxide (ce0209758). `scripts_route_224.s:171`
 
 Item balls:
 
@@ -6321,53 +6356,19 @@ Hidden items:
 
 Flags:
 
-- Set: FLAG_WROTE_ON_ROUTE_224_TABLET, FLAG_HIDE_ROUTE_224_PROF_OAK, FLAG_HIDE_ROUTE_224_SHAYMIN, FLAG_HIDE_ROUTE_224_MARLEY, FLAG_UNK_0x0A77 (added, base ROM).
+- Set: FLAG_WROTE_ON_ROUTE_224_TABLET, FLAG_HIDE_ROUTE_224_PROF_OAK, FLAG_HIDE_ROUTE_224_SHAYMIN, FLAG_HIDE_ROUTE_224_MARLEY, FLAG_DEFEATED_TRAINER_DUMMY_125 (added, Oxide), FLAG_UNK_0x0A77 (added, base ROM).
 - Cleared: FLAG_HIDE_ROUTE_224_PROF_OAK, FLAG_HIDE_ROUTE_224_MARLEY.
-- Checked: FLAG_WROTE_ON_ROUTE_224_TABLET, FLAG_UNK_0x0A77 (added, base ROM).
+- Checked: FLAG_WROTE_ON_ROUTE_224_TABLET, FLAG_DEFEATED_TRAINER_DUMMY_125 (added, Oxide), FLAG_GAME_COMPLETED (added, Oxide), FLAG_UNK_0x0A77 (added, base ROM).
 - Hide an object: FLAG_HIDE_ROUTE_224_PROF_OAK, FLAG_HIDE_ROUTE_224_SHAYMIN, FLAG_HIDE_ROUTE_224_MARLEY, FLAG_OBTAINED_ROUTE_224_RAZOR_CLAW, FLAG_OBTAINED_ROUTE_224_RARE_CANDY, FLAG_OBTAINED_ROUTE_224_DESTINY_KNOT, FLAG_OBTAINED_ROUTE_224_UPGRADE, FLAG_OBTAINED_ROUTE_224_REPEAT_BALL, FLAG_OBTAINED_ROUTE_224_PP_MAX, FLAG_OBTAINED_ROUTE_224_ULTRA_BALL, FLAG_HIDE_TELEPORT_ABRA (added, Oxide).
 
 Variables:
 
-- Set: VAR_MAP_LOCAL_0x00, VAR_SHAYMIN_EVENT_STATE, VAR_ROUTE_224_STATE, VAR_ROUTE_224_PROF_OAK_STATE.
-- Checked: VAR_MAP_LOCAL_0x00, VAR_SHAYMIN_EVENT_STATE, VAR_ROUTE_224_STATE, VAR_ROUTE_224_PROF_OAK_STATE, 32767 (added, base ROM).
+- Set: VAR_MAP_LOCAL_0x00, VAR_MAP_LOCAL_0x01 (added, Oxide), VAR_SHAYMIN_EVENT_STATE, VAR_ROUTE_224_STATE, VAR_ROUTE_224_PROF_OAK_STATE.
+- Checked: VAR_MAP_LOCAL_0x00, VAR_MAP_LOCAL_0x01 (added, Oxide), VAR_SHAYMIN_EVENT_STATE, VAR_ROUTE_224_STATE, VAR_ROUTE_224_PROF_OAK_STATE, 32767 (added, base ROM).
 
 Gone from vanilla: ITEM_ZINC x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_ZINC.
 
 Could not read: 1 commands with no name.
-
-### Iceberg Ruins
-
-`MAP_HEADER_ICEBERG_RUINS`: scripts `scripts_iceberg_ruins`, events `events_iceberg_ruins`, init scripts `scripts_init_iceberg_ruins`. Location name Iceberg Ruins. In Post's split, placed by its location name.
-
-Static and legendary battles:
-
-- StartLegendaryBattle: SPECIES_REGICE at level 30, by name. Vanilla. `scripts_iceberg_ruins.s:89`
-
-Variables:
-
-- Set: VAR_MAP_LOCAL_0x01, VAR_MAP_LOCAL_0x02, VAR_MAP_LOCAL_0x03, VAR_MAP_LOCAL_0x04, VAR_MAP_LOCAL_0x05, VAR_MAP_LOCAL_0x06, VAR_MAP_LOCAL_0x07, VAR_ICEBERG_RUINS_STATE.
-- Checked: VAR_MAP_LOCAL_0x01, VAR_MAP_LOCAL_0x02, VAR_MAP_LOCAL_0x03, VAR_MAP_LOCAL_0x04, VAR_MAP_LOCAL_0x05, VAR_MAP_LOCAL_0x06, VAR_MAP_LOCAL_0x07, VAR_ICEBERG_RUINS_STATE.
-
-Gone from vanilla: flag FLAG_GAME_COMPLETED (check).
-
-Could not read: 2 commands with no name.
-
-### Iron Ruins
-
-`MAP_HEADER_IRON_RUINS`: scripts `scripts_iron_ruins`, events `events_iron_ruins`, init scripts `scripts_init_iron_ruins`. Location name Iron Ruins. In Post's split, placed by its location name.
-
-Static and legendary battles:
-
-- StartLegendaryBattle: SPECIES_REGISTEEL at level 30, by name. Vanilla. `scripts_iron_ruins.s:89`
-
-Variables:
-
-- Set: VAR_MAP_LOCAL_0x01, VAR_MAP_LOCAL_0x02, VAR_MAP_LOCAL_0x03, VAR_MAP_LOCAL_0x04, VAR_MAP_LOCAL_0x05, VAR_MAP_LOCAL_0x06, VAR_MAP_LOCAL_0x07, VAR_IRON_RUINS_STATE.
-- Checked: VAR_MAP_LOCAL_0x01, VAR_MAP_LOCAL_0x02, VAR_MAP_LOCAL_0x03, VAR_MAP_LOCAL_0x04, VAR_MAP_LOCAL_0x05, VAR_MAP_LOCAL_0x06, VAR_MAP_LOCAL_0x07, VAR_IRON_RUINS_STATE.
-
-Gone from vanilla: flag FLAG_GAME_COMPLETED (check).
-
-Could not read: 2 commands with no name.
 
 ### Snowpoint Temple 1F
 
@@ -6810,7 +6811,7 @@ Gone from vanilla: variable VAR_ETERNA_CITY_BLOCK_EXITS_STATE (set).
 
 Trainer battles:
 
-- StartTagBattle: partner TRAINER_RIVAL_FIGHT_AREA_TURTWIG (Barry, level 71, 6 Pokemon) if VAR_RESULT (GetPlayerStarterSpecies) == SPECIES_TURTWIG, TRAINER_RIVAL_FIGHT_AREA_CHIMCHAR (Barry, level 71, 6 Pokemon) if VAR_RESULT (GetPlayerStarterSpecies) == SPECIES_SCORBUNNY, TRAINER_RIVAL_FIGHT_AREA_PIPLUP (Barry, level 71, 6 Pokemon) otherwise, through a variable; against TRAINER_LEADER_VOLKNER_FIGHT_AREA (Volkner, level 69, 4 Pokemon), by number; and TRAINER_ELITE_FOUR_FLINT_FIGHT_AREA (Flint, level 69, 4 Pokemon), by number. Vanilla. `scripts_fight_area.s:400`
+- StartTagBattle: partner TRAINER_RIVAL_FIGHT_AREA_TURTWIG (Barry, level 71, 6 Pokemon) if VAR_RESULT (GetPlayerStarterSpecies) == SPECIES_TURTWIG, TRAINER_RIVAL_FIGHT_AREA_CHIMCHAR (Barry, level 71, 6 Pokemon) if VAR_RESULT (GetPlayerStarterSpecies) == SPECIES_SCORBUNNY, TRAINER_RIVAL_FIGHT_AREA_PIPLUP (Barry, level 71, 6 Pokemon) otherwise, through a variable; against TRAINER_LEADER_VOLKNER_FIGHT_AREA (Volkner, level 71, 4 Pokemon), by number; and TRAINER_ELITE_FOUR_FLINT_FIGHT_AREA (Flint, level 71, 4 Pokemon), by number. Vanilla. `scripts_fight_area.s:400`
 
 Items given:
 

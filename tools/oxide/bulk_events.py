@@ -370,6 +370,17 @@ DIVERGED["events_restaurant"] = (
     "five pairs of diners, Chef Basil and Waitress Rosemary in place of nine pairs "
     "(Ian, 2026-12-22)")
 
+# The League's build (Ian's picks of 2026-12-22; docs/oxide/league-build.md).
+for _m, _why in (("route_222", "Fishermen Brett and Cole at necks of the east end, looking one way"),
+                 ("route_223", "Oscar and Gabrielle look one way, Colton and Paige face each other "
+                               "across a neck, and Zachariah sees four tiles"),
+                 ("route_224", "Palmer at the mouth, with a trigger across the neck north of him"),
+                 ("victory_road_2f", "the Max Elixir's ball holds the third Ability Capsule, and it "
+                                     "trades places with TM18's")):
+    _why += " (Ian, 2026-12-22)"
+    DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; then " + _why
+                                if f"events_{_m}" in DIVERGED else _why)
+
 
 def render(record, existing, index):
     """One object event as the repo spells it, keeping the existing id."""

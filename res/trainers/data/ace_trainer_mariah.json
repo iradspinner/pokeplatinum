@@ -47,7 +47,7 @@
             "species": "SPECIES_DUSKNOIR",
             "form": 0,
             "level": 67,
-            "item": "ITEM_LEFTOVERS",
+            "item": "ITEM_SPELL_TAG",
             "moves": [
                 "MOVE_SHADOW_PUNCH",
                 "MOVE_EARTHQUAKE",

@@ -12,30 +12,50 @@
         {
             "species": "SPECIES_FLOATZEL",
             "form": 0,
-            "level": 60,
-            "item": null,
+            "level": 66,
+            "item": "ITEM_EXPERT_BELT",
             "moves": [
-                "MOVE_CRUNCH",
-                "MOVE_AGILITY",
+                "MOVE_TAUNT",
                 "MOVE_WATERFALL",
-                "MOVE_RAZOR_WIND"
+                "MOVE_ICE_PUNCH",
+                "MOVE_BRICK_BREAK"
             ],
-            "iv_scale": 217,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_JOLLY",
+            "ball_seal": 0,
+            "ability": 3
         },
         {
             "species": "SPECIES_CLOYSTER",
             "form": 0,
-            "level": 60,
-            "item": null,
+            "level": 66,
+            "item": "ITEM_NEVERMELTICE",
             "moves": [
-                "MOVE_ICE_BEAM",
-                "MOVE_PROTECT",
-                "MOVE_SURF",
-                "MOVE_SPIKE_CANNON"
+                "MOVE_ICICLE_SPEAR",
+                "MOVE_ROCK_BLAST",
+                "MOVE_DRILL_RUN",
+                "MOVE_ICE_SHARD"
             ],
-            "iv_scale": 231,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 2
+        },
+        {
+            "species": "SPECIES_SHARPEDO",
+            "form": 0,
+            "level": 67,
+            "item": "ITEM_LIFE_ORB",
+            "moves": [
+                "MOVE_PROTECT",
+                "MOVE_WATERFALL",
+                "MOVE_CRUNCH",
+                "MOVE_ICE_FANG"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_NAUGHTY",
+            "ball_seal": 0,
+            "ability": 3
         }
     ],
     "messages": [

@@ -2,6 +2,8 @@
 @ Byte-exact but machine-shaped: labels are offsets and operands are mostly
 @ numbers. Rewrite in the repo's idiom when this map gets proper attention.
 #include "macros/scrcmd.inc"
+#include "res/text/bank/route_224.h"
+#include "res/field/events/events_route_224.h"
 
 
     ScriptEntry Route224_Entry0
@@ -11,9 +13,16 @@
     ScriptEntry Route224_Entry4
     ScriptEntry Route224_Entry5
     ScriptEntry Route224_Entry6
+    ScriptEntry Route224_Palmer
+    ScriptEntry Route224_CoordEvent_PalmerTurnsBack
     ScriptEntryEnd
 
 Route224_Entry0:
+    @ Platinum Oxide (Ian, 2026-12-22): until the player is Champion, Palmer
+    @ turns them back at the neck north of the cave. The trigger reads a
+    @ map-local variable, which the game clears on every map change, so it
+    @ costs the save nothing.
+    CallIfUnset FLAG_GAME_COMPLETED, Route224_CloseTheRoad
     CompareVarToValue VAR_SHAYMIN_EVENT_STATE, 1
     CallIf 1, Route224_0242
     CheckFlag FLAG_WROTE_ON_ROUTE_224_TABLET
@@ -138,6 +147,74 @@ Route224_Entry6:
     CompareVarToValue VAR_0x800C, 0
     GoToIf 1, Route224_065E
     GoTo Route224_0690
+
+Route224_CloseTheRoad:
+    SetVar VAR_MAP_LOCAL_0x01, 1
+    Return
+
+@ Palmer, the Tower Tycoon, the fifth Frontier Brain and Barry's father, is
+@ the last optional boss before the Elite Four (Ian, 2026-12-22;
+@ docs/oxide/league-build.md). He asks before the fight and gives nothing yet:
+@ the prize is Ian's to name.
+Route224_Palmer:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    BufferPlayerName 0
+    BufferRivalName 1
+    GoToIfDefeated TRAINER_DUMMY_125, Route224_PalmerBeaten
+    Message Route224_Text_PalmerIntro
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Route224_PalmerDeclined
+    Message Route224_Text_PalmerBegin
+    CloseMessage
+    StartTrainerBattle TRAINER_DUMMY_125
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route224_PalmerBlackOut
+    SetTrainerFlag TRAINER_DUMMY_125
+    BufferRivalName 1
+    Message Route224_Text_PalmerWin
+    GoTo Route224_PalmerBeaten
+    End
+
+Route224_PalmerBeaten:
+    GoToIfSet FLAG_GAME_COMPLETED, Route224_PalmerChampion
+    Message Route224_Text_PalmerBeaten
+    GoTo Route224_PalmerEnd
+    End
+
+Route224_PalmerChampion:
+    Message Route224_Text_PalmerChampion
+    GoTo Route224_PalmerEnd
+    End
+
+Route224_PalmerDeclined:
+    Message Route224_Text_PalmerDeclined
+Route224_PalmerEnd:
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route224_PalmerBlackOut:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
+@ The neck is two tiles wide, and he stands just west of it.
+Route224_CoordEvent_PalmerTurnsBack:
+    LockAll
+    ApplyMovement LOCALID_TOWER_TYCOON_PALMER, Route224_Movement_PalmerFaceEast
+    ApplyMovement LOCALID_PLAYER, Route224_Movement_PlayerFaceWest
+    WaitMovement
+    Message Route224_Text_PalmerTurnsBack
+    WaitButton
+    CloseMessage
+    ApplyMovement LOCALID_PLAYER, Route224_Movement_PlayerStepSouth
+    WaitMovement
+    ReleaseAll
+    End
+
 Route224_0242:
     SetVarFromValue VAR_SHAYMIN_EVENT_STATE, 2
     SetVarFromValue VAR_ROUTE_224_STATE, 1
@@ -579,3 +656,19 @@ Route224_Movement_085E:
     WalkOnSpotNormalNorth 1
     EndMovement
 
+    .balign 4, 0
+Route224_Movement_PalmerFaceEast:
+    EmoteExclamationMark 1
+    WalkOnSpotNormalEast 1
+    EndMovement
+
+    .balign 4, 0
+Route224_Movement_PlayerFaceWest:
+    Delay8 2
+    WalkOnSpotNormalWest 1
+    EndMovement
+
+    .balign 4, 0
+Route224_Movement_PlayerStepSouth:
+    WalkNormalSouth 1
+    EndMovement
