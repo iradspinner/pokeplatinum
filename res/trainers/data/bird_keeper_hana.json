@@ -10,51 +10,54 @@
     "double_battle": false,
     "party": [
         {
+            "species": "SPECIES_PIDGEOT",
+            "form": 0,
+            "level": 67,
+            "item": "ITEM_SHARP_BEAK",
+            "moves": [
+                "MOVE_AIR_SLASH",
+                "MOVE_HEAT_WAVE",
+                "MOVE_U_TURN",
+                "MOVE_TAILWIND"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_TIMID",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
             "species": "SPECIES_DODRIO",
             "form": 0,
-            "level": 63,
-            "item": null,
+            "level": 67,
+            "item": "ITEM_LIFE_ORB",
             "moves": [
-                "MOVE_MIRROR_MOVE",
-                "MOVE_QUICK_ATTACK",
-                "MOVE_DRILL_PECK",
-                "MOVE_ROOST"
+                "MOVE_BRAVE_BIRD",
+                "MOVE_RETURN",
+                "MOVE_KNOCK_OFF",
+                "MOVE_STOMPING_TANTRUM"
             ],
-            "iv_scale": 223,
+            "iv_scale": 255,
+            "nature": "NATURE_JOLLY",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 2,
             "gender": null
         },
         {
             "species": "SPECIES_TOGEKISS",
             "form": 0,
-            "level": 63,
-            "item": null,
+            "level": 68,
+            "item": "ITEM_SITRUS_BERRY",
             "moves": [
-                "MOVE_SHOCK_WAVE",
-                "MOVE_WATER_PULSE",
+                "MOVE_THUNDER_WAVE",
+                "MOVE_AIR_SLASH",
                 "MOVE_AURA_SPHERE",
-                "MOVE_AIR_SLASH"
+                "MOVE_NASTY_PLOT"
             ],
-            "iv_scale": 199,
+            "iv_scale": 255,
+            "nature": "NATURE_CALM",
             "ball_seal": 0,
-            "ability": 0,
-            "gender": null
-        },
-        {
-            "species": "SPECIES_PIDGEOT",
-            "form": 0,
-            "level": 63,
-            "item": null,
-            "moves": [
-                "MOVE_ROOST",
-                "MOVE_HEAT_WAVE",
-                "MOVE_MIRROR_MOVE",
-                "MOVE_AIR_SLASH"
-            ],
-            "iv_scale": 234,
-            "ball_seal": 0,
-            "ability": 0,
+            "ability": 1,
             "gender": null
         }
     ],

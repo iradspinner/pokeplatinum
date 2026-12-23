@@ -5,25 +5,60 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT"
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_CHECK_HP",
+        "AI_FLAG_HARRASSMENT"
     ],
     "double_battle": false,
     "party": [
         {
+            "species": "SPECIES_QWILFISH",
+            "form": 0,
+            "level": 63,
+            "item": "ITEM_BLACK_SLUDGE",
+            "moves": [
+                "MOVE_THUNDER_WAVE",
+                "MOVE_WATERFALL",
+                "MOVE_POISON_JAB",
+                "MOVE_TAUNT"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_IMPISH",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
             "species": "SPECIES_LANTURN",
             "form": 0,
-            "level": 59,
-            "item": null,
+            "level": 64,
+            "item": "ITEM_LEFTOVERS",
             "moves": [
+                "MOVE_THUNDER_WAVE",
+                "MOVE_SCALD",
                 "MOVE_DISCHARGE",
-                "MOVE_AQUA_RING",
-                "MOVE_HYDRO_PUMP",
-                "MOVE_CHARGE"
+                "MOVE_ICE_BEAM"
             ],
-            "iv_scale": 238,
+            "iv_scale": 255,
+            "nature": "NATURE_CALM",
             "ball_seal": 0,
-            "ability": 0,
-            "gender": null
+            "ability": 1
+        },
+        {
+            "species": "SPECIES_KINGLER",
+            "form": 0,
+            "level": 64,
+            "item": "ITEM_MYSTIC_WATER",
+            "moves": [
+                "MOVE_CRABHAMMER",
+                "MOVE_ROCK_SLIDE",
+                "MOVE_X_SCISSOR",
+                "MOVE_SUPERPOWER"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 1
         }
     ],
     "messages": [

@@ -1,9 +1,7 @@
 {
     "name": "Tiera",
     "class": "TRAINER_CLASS_SCHOOL_KID_FEMALE",
-    "items": [
-        "ITEM_HYPER_POTION"
-    ],
+    "items": [],
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
@@ -14,16 +12,50 @@
         {
             "species": "SPECIES_PACHIRISU",
             "form": 0,
-            "level": 59,
-            "item": null,
+            "level": 64,
+            "item": "ITEM_SITRUS_BERRY",
             "moves": [
-                "MOVE_THUNDER_PUNCH",
                 "MOVE_SUPER_FANG",
-                "MOVE_SEED_BOMB",
-                "MOVE_SWEET_KISS"
+                "MOVE_VOLT_SWITCH",
+                "MOVE_PLAY_ROUGH",
+                "MOVE_THUNDER_PUNCH"
             ],
-            "iv_scale": 248,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_IMPISH",
+            "ball_seal": 0,
+            "ability": 1
+        },
+        {
+            "species": "SPECIES_EMOLGA",
+            "form": 0,
+            "level": 64,
+            "item": "ITEM_FOCUS_SASH",
+            "moves": [
+                "MOVE_TAUNT",
+                "MOVE_ACROBATICS",
+                "MOVE_NUZZLE",
+                "MOVE_VOLT_SWITCH"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_JOLLY",
+            "ball_seal": 0,
+            "ability": 3
+        },
+        {
+            "species": "SPECIES_TOGEDEMARU",
+            "form": 0,
+            "level": 65,
+            "item": "ITEM_SHUCA_BERRY",
+            "moves": [
+                "MOVE_FAKE_OUT",
+                "MOVE_ZING_ZAP",
+                "MOVE_IRON_HEAD",
+                "MOVE_U_TURN"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 1
         }
     ],
     "messages": [

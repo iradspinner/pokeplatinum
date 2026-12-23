@@ -10,32 +10,52 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_HONCHKROW",
-            "form": 0,
-            "level": 78,
-            "item": null,
-            "moves": [
-                "MOVE_SWAGGER",
-                "MOVE_SUPERPOWER",
-                "MOVE_NIGHT_SLASH",
-                "MOVE_BRAVE_BIRD"
-            ],
-            "iv_scale": 251,
-            "ball_seal": 0
-        },
-        {
             "species": "SPECIES_XATU",
             "form": 0,
-            "level": 78,
-            "item": null,
+            "level": 69,
+            "item": "ITEM_FOCUS_SASH",
             "moves": [
-                "MOVE_OMINOUS_WIND",
+                "MOVE_TAILWIND",
+                "MOVE_PSYCHIC",
                 "MOVE_HEAT_WAVE",
-                "MOVE_HIDDEN_POWER",
-                "MOVE_PSYCHIC"
+                "MOVE_AIR_SLASH"
             ],
-            "iv_scale": 239,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_TIMID",
+            "ball_seal": 0,
+            "ability": 3
+        },
+        {
+            "species": "SPECIES_HONCHKROW",
+            "form": 0,
+            "level": 70,
+            "item": "ITEM_BLACKGLASSES",
+            "moves": [
+                "MOVE_BRAVE_BIRD",
+                "MOVE_NIGHT_SLASH",
+                "MOVE_SUCKER_PUNCH",
+                "MOVE_HEAT_WAVE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 1
+        },
+        {
+            "species": "SPECIES_CROBAT",
+            "form": 0,
+            "level": 69,
+            "item": "ITEM_BLACK_SLUDGE",
+            "moves": [
+                "MOVE_TAILWIND",
+                "MOVE_BRAVE_BIRD",
+                "MOVE_CROSS_POISON",
+                "MOVE_TAUNT"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_JOLLY",
+            "ball_seal": 0,
+            "ability": 1
         }
     ],
     "messages": [

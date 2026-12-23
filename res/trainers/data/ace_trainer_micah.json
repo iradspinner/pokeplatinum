@@ -10,32 +10,52 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_METAGROSS",
-            "form": 0,
-            "level": 78,
-            "item": null,
-            "moves": [
-                "MOVE_BULLET_PUNCH",
-                "MOVE_ZEN_HEADBUTT",
-                "MOVE_PURSUIT",
-                "MOVE_METEOR_MASH"
-            ],
-            "iv_scale": 236,
-            "ball_seal": 0
-        },
-        {
             "species": "SPECIES_LUDICOLO",
             "form": 0,
-            "level": 78,
-            "item": null,
+            "level": 68,
+            "item": "ITEM_SITRUS_BERRY",
             "moves": [
-                "MOVE_WATERFALL",
-                "MOVE_ZEN_HEADBUTT",
-                "MOVE_SEED_BOMB",
-                "MOVE_FAKE_OUT"
+                "MOVE_FAKE_OUT",
+                "MOVE_HYDRO_PUMP",
+                "MOVE_GIGA_DRAIN",
+                "MOVE_ICE_BEAM"
             ],
-            "iv_scale": 243,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 3
+        },
+        {
+            "species": "SPECIES_GYARADOS",
+            "form": 0,
+            "level": 69,
+            "item": "ITEM_YACHE_BERRY",
+            "moves": [
+                "MOVE_DRAGON_DANCE",
+                "MOVE_WATERFALL",
+                "MOVE_ICE_FANG",
+                "MOVE_THUNDER_WAVE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 1
+        },
+        {
+            "species": "SPECIES_METAGROSS",
+            "form": 0,
+            "level": 69,
+            "item": "ITEM_METAL_COAT",
+            "moves": [
+                "MOVE_METEOR_MASH",
+                "MOVE_ZEN_HEADBUTT",
+                "MOVE_BULLET_PUNCH",
+                "MOVE_ROCK_SLIDE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_BRAVE",
+            "ball_seal": 0,
+            "ability": 1
         }
     ],
     "messages": [

@@ -5,57 +5,59 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT",
-        "AI_FLAG_PRIORITIZE_EXTREMES"
+        "AI_FLAG_EXPERT"
     ],
     "double_battle": false,
     "party": [
         {
+            "species": "SPECIES_HITMONTOP",
+            "form": 0,
+            "level": 67,
+            "item": "ITEM_FOCUS_SASH",
+            "moves": [
+                "MOVE_FAKE_OUT",
+                "MOVE_CLOSE_COMBAT",
+                "MOVE_BULLET_PUNCH",
+                "MOVE_RAPID_SPIN"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_IMPISH",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
             "species": "SPECIES_HITMONCHAN",
             "form": 0,
-            "level": 63,
-            "item": null,
+            "level": 68,
+            "item": "ITEM_PUNCHING_GLOVE",
             "moves": [
+                "MOVE_BULK_UP",
+                "MOVE_DRAIN_PUNCH",
                 "MOVE_ICE_PUNCH",
-                "MOVE_THUNDER_PUNCH",
-                "MOVE_ICE_PUNCH",
-                "MOVE_CLOSE_COMBAT"
+                "MOVE_MACH_PUNCH"
             ],
-            "iv_scale": 230,
+            "iv_scale": 255,
+            "nature": "NATURE_ADAMANT",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 2,
             "gender": null
         },
         {
             "species": "SPECIES_HITMONLEE",
             "form": 0,
-            "level": 63,
-            "item": null,
+            "level": 68,
+            "item": "ITEM_WHITE_HERB",
             "moves": [
-                "MOVE_BLAZE_KICK",
-                "MOVE_MEGA_KICK",
-                "MOVE_CLOSE_COMBAT",
+                "MOVE_FAKE_OUT",
+                "MOVE_HI_JUMP_KICK",
+                "MOVE_KNOCK_OFF",
                 "MOVE_EARTHQUAKE"
             ],
-            "iv_scale": 249,
+            "iv_scale": 255,
+            "nature": "NATURE_JOLLY",
             "ball_seal": 0,
-            "ability": 0,
-            "gender": null
-        },
-        {
-            "species": "SPECIES_HITMONTOP",
-            "form": 0,
-            "level": 63,
-            "item": null,
-            "moves": [
-                "MOVE_BULLET_PUNCH",
-                "MOVE_SUCKER_PUNCH",
-                "MOVE_CLOSE_COMBAT",
-                "MOVE_MACH_PUNCH"
-            ],
-            "iv_scale": 236,
-            "ball_seal": 0,
-            "ability": 0,
+            "ability": 3,
             "gender": null
         }
     ],

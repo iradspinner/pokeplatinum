@@ -10,18 +10,52 @@
     "double_battle": false,
     "party": [
         {
+            "species": "SPECIES_POLITOED",
+            "form": 0,
+            "level": 67,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_PERISH_SONG",
+                "MOVE_HYPNOSIS",
+                "MOVE_HAZE",
+                "MOVE_SCALD"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 1
+        },
+        {
             "species": "SPECIES_GOLDUCK",
             "form": 0,
-            "level": 61,
-            "item": null,
+            "level": 67,
+            "item": "ITEM_WISE_GLASSES",
             "moves": [
-                "MOVE_ICE_PUNCH",
-                "MOVE_ZEN_HEADBUTT",
-                "MOVE_AQUA_JET",
-                "MOVE_WATERFALL"
+                "MOVE_CALM_MIND",
+                "MOVE_SURF",
+                "MOVE_PSYCHIC",
+                "MOVE_ICE_BEAM"
             ],
-            "iv_scale": 251,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_TIMID",
+            "ball_seal": 0,
+            "ability": 3
+        },
+        {
+            "species": "SPECIES_PRIMARINA",
+            "form": 0,
+            "level": 67,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_HYPER_VOICE",
+                "MOVE_MOONBLAST",
+                "MOVE_PERISH_SONG",
+                "MOVE_AQUA_JET"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 3
         }
     ],
     "messages": [

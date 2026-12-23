@@ -10,36 +10,54 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_CHIMECHO",
+            "species": "SPECIES_BRONZONG",
             "form": 0,
-            "level": 78,
-            "item": null,
+            "level": 69,
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_EXTRASENSORY",
-                "MOVE_SHADOW_BALL",
-                "MOVE_ENERGY_BALL",
-                "MOVE_CHARGE_BEAM"
+                "MOVE_TRICK_ROOM",
+                "MOVE_GYRO_BALL",
+                "MOVE_BODY_PRESS",
+                "MOVE_HYPNOSIS"
             ],
-            "iv_scale": 243,
+            "iv_scale": 255,
+            "nature": "NATURE_SASSY",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 1,
             "gender": null
         },
         {
-            "species": "SPECIES_GENGAR",
+            "species": "SPECIES_COFAGRIGUS",
             "form": 0,
-            "level": 78,
-            "item": null,
+            "level": 69,
+            "item": "ITEM_SPELL_TAG",
             "moves": [
+                "MOVE_TRICK_ROOM",
                 "MOVE_SHADOW_BALL",
-                "MOVE_DARK_PULSE",
-                "MOVE_CONFUSE_RAY",
-                "MOVE_SLUDGE_BOMB"
+                "MOVE_BODY_PRESS",
+                "MOVE_WILL_O_WISP"
             ],
-            "iv_scale": 239,
+            "iv_scale": 255,
+            "nature": "NATURE_QUIET",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 1,
             "gender": null
+        },
+        {
+            "species": "SPECIES_CHIMECHO",
+            "form": 0,
+            "level": 69,
+            "item": "ITEM_COLBUR_BERRY",
+            "moves": [
+                "MOVE_HELPING_HAND",
+                "MOVE_PSYCHIC",
+                "MOVE_DAZZLING_GLEAM",
+                "MOVE_RECOVER"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 1
         }
     ],
     "messages": [

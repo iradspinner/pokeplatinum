@@ -5,57 +5,94 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT"
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_CHECK_HP",
+        "AI_FLAG_HARRASSMENT"
     ],
     "double_battle": false,
     "party": [
         {
             "species": "SPECIES_STARAPTOR",
             "form": 0,
-            "level": 63,
-            "item": null,
+            "level": 67,
+            "item": "ITEM_SHARP_BEAK",
             "moves": [
                 "MOVE_BRAVE_BIRD",
-                "MOVE_QUICK_ATTACK",
-                "MOVE_DOUBLE_TEAM",
-                "MOVE_CLOSE_COMBAT"
+                "MOVE_CLOSE_COMBAT",
+                "MOVE_U_TURN",
+                "MOVE_ROOST"
             ],
             "iv_scale": 255,
+            "nature": "NATURE_JOLLY",
             "ball_seal": 0,
-            "ability": 0,
-            "gender": null
-        },
-        {
-            "species": "SPECIES_LICKILICKY",
-            "form": 0,
-            "level": 63,
-            "item": null,
-            "moves": [
-                "MOVE_SLAM",
-                "MOVE_POWER_WHIP",
-                "MOVE_EARTHQUAKE",
-                "MOVE_BRICK_BREAK"
-            ],
-            "iv_scale": 249,
-            "ball_seal": 0,
-            "ability": 0,
+            "ability": 3,
             "gender": null
         },
         {
             "species": "SPECIES_RELICANTH",
             "form": 0,
-            "level": 63,
-            "item": null,
+            "level": 67,
+            "item": "ITEM_RINDO_BERRY",
             "moves": [
+                "MOVE_DOUBLE_EDGE",
                 "MOVE_STONE_EDGE",
                 "MOVE_WATERFALL",
-                "MOVE_EARTHQUAKE",
                 "MOVE_YAWN"
             ],
-            "iv_scale": 252,
+            "iv_scale": 255,
+            "nature": "NATURE_ADAMANT",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 2,
             "gender": null
+        },
+        {
+            "species": "SPECIES_UMBREON",
+            "form": 0,
+            "level": 68,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_TOXIC",
+                "MOVE_FOUL_PLAY",
+                "MOVE_WISH",
+                "MOVE_PROTECT"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_SKARMORY",
+            "form": 0,
+            "level": 68,
+            "item": "ITEM_ROCKY_HELMET",
+            "moves": [
+                "MOVE_IRON_DEFENSE",
+                "MOVE_BODY_PRESS",
+                "MOVE_ROOST",
+                "MOVE_WHIRLWIND"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_IMPISH",
+            "ball_seal": 0,
+            "ability": 1
+        },
+        {
+            "species": "SPECIES_LICKILICKY",
+            "form": 0,
+            "level": 69,
+            "item": "ITEM_TOXIC_ORB",
+            "moves": [
+                "MOVE_SWORDS_DANCE",
+                "MOVE_BODY_SLAM",
+                "MOVE_KNOCK_OFF",
+                "MOVE_POWER_WHIP"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_CAREFUL",
+            "ball_seal": 0,
+            "ability": 1
         }
     ],
     "messages": [

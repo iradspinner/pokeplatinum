@@ -5,94 +5,105 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT",
-        "AI_FLAG_PRIORITIZE_EXTREMES"
+        "AI_FLAG_EXPERT"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_STARAPTOR",
+            "species": "SPECIES_TOGEDEMARU",
             "form": 0,
             "level": 70,
-            "item": null,
+            "item": "ITEM_FOCUS_SASH",
             "moves": [
-                "MOVE_CLOSE_COMBAT",
-                "MOVE_BRAVE_BIRD",
-                "MOVE_DOUBLE_EDGE",
+                "MOVE_FAKE_OUT",
+                "MOVE_NUZZLE",
+                "MOVE_IRON_HEAD",
                 "MOVE_U_TURN"
             ],
-            "iv_scale": 245,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_JOLLY",
+            "ball_seal": 0,
+            "ability": 2
         },
         {
-            "species": "SPECIES_STARMIE",
+            "species": "SPECIES_FLORGES",
             "form": 0,
             "level": 70,
-            "item": null,
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_HYDRO_PUMP",
-                "MOVE_PSYCHIC",
-                "MOVE_THUNDERBOLT",
-                "MOVE_RECOVER"
-            ],
-            "iv_scale": 254,
-            "ball_seal": 0
-        },
-        {
-            "species": "SPECIES_DRAGONITE",
-            "form": 0,
-            "level": 70,
-            "item": null,
-            "moves": [
-                "MOVE_OUTRAGE",
-                "MOVE_FIRE_PUNCH",
-                "MOVE_EARTHQUAKE",
-                "MOVE_ROOST"
+                "MOVE_MOONBLAST",
+                "MOVE_HELPING_HAND",
+                "MOVE_WISH",
+                "MOVE_ENERGY_BALL"
             ],
             "iv_scale": 255,
-            "ball_seal": 0
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 1
         },
         {
-            "species": "SPECIES_NINETALES",
+            "species": "SPECIES_GRENINJA",
             "form": 0,
             "level": 70,
-            "item": null,
+            "item": "ITEM_EXPERT_BELT",
             "moves": [
+                "MOVE_HYDRO_PUMP",
+                "MOVE_ICE_BEAM",
+                "MOVE_DARK_PULSE",
+                "MOVE_WATER_SHURIKEN"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_RASH",
+            "ball_seal": 0,
+            "ability": 3
+        },
+        {
+            "species": "SPECIES_TURTONATOR",
+            "form": 0,
+            "level": 70,
+            "item": "ITEM_ROCKY_HELMET",
+            "moves": [
+                "MOVE_DRAGON_PULSE",
                 "MOVE_FIRE_BLAST",
-                "MOVE_ENERGY_BALL",
-                "MOVE_HYPNOSIS",
-                "MOVE_WILL_O_WISP"
+                "MOVE_BODY_PRESS",
+                "MOVE_RAPID_SPIN"
             ],
-            "iv_scale": 234,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_QUIET",
+            "ball_seal": 0,
+            "ability": 1
         },
         {
-            "species": "SPECIES_SNORLAX",
+            "species": "SPECIES_STAKATAKA",
             "form": 0,
             "level": 70,
-            "item": null,
+            "item": "ITEM_SHUCA_BERRY",
             "moves": [
-                "MOVE_BODY_SLAM",
-                "MOVE_FIRE_PUNCH",
-                "MOVE_EARTHQUAKE",
-                "MOVE_REST"
+                "MOVE_WIDE_GUARD",
+                "MOVE_ROCK_SLIDE",
+                "MOVE_GYRO_BALL",
+                "MOVE_BODY_PRESS"
             ],
-            "iv_scale": 246,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_LAX",
+            "ball_seal": 0,
+            "ability": 1
         },
         {
             "species": "SPECIES_TORTERRA",
             "form": 0,
             "level": 71,
-            "item": null,
+            "item": "ITEM_YACHE_BERRY",
             "moves": [
                 "MOVE_WOOD_HAMMER",
-                "MOVE_EARTHQUAKE",
-                "MOVE_CRUNCH",
-                "MOVE_LEECH_SEED"
+                "MOVE_HEADLONG_RUSH",
+                "MOVE_ROCK_SLIDE",
+                "MOVE_CRUNCH"
             ],
-            "iv_scale": 252,
-            "ball_seal": 24
+            "iv_scale": 255,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 2
         }
     ],
     "messages": []

@@ -10,46 +10,52 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_SLOWBRO",
+            "species": "SPECIES_PELIPPER",
             "form": 0,
-            "level": 59,
-            "item": null,
+            "level": 66,
+            "item": "ITEM_DAMP_ROCK",
             "moves": [
-                "MOVE_SURF",
-                "MOVE_SLACK_OFF",
-                "MOVE_AMNESIA",
-                "MOVE_PSYCHIC"
+                "MOVE_HURRICANE",
+                "MOVE_SCALD",
+                "MOVE_TAILWIND",
+                "MOVE_U_TURN"
             ],
-            "iv_scale": 238,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_BOLD",
+            "ball_seal": 0,
+            "ability": 3
         },
         {
             "species": "SPECIES_OCTILLERY",
             "form": 0,
-            "level": 59,
-            "item": null,
+            "level": 66,
+            "item": "ITEM_LIFE_ORB",
             "moves": [
-                "MOVE_SURF",
-                "MOVE_SIGNAL_BEAM",
+                "MOVE_HYDRO_PUMP",
                 "MOVE_ICE_BEAM",
-                "MOVE_HYPER_BEAM"
+                "MOVE_ENERGY_BALL",
+                "MOVE_FIRE_BLAST"
             ],
-            "iv_scale": 229,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 2
         },
         {
-            "species": "SPECIES_PELIPPER",
+            "species": "SPECIES_SLOWBRO",
             "form": 0,
-            "level": 59,
-            "item": null,
+            "level": 66,
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_FLY",
-                "MOVE_ICE_BEAM",
-                "MOVE_TAILWIND",
-                "MOVE_HYDRO_PUMP"
+                "MOVE_SCALD",
+                "MOVE_PSYCHIC",
+                "MOVE_SLACK_OFF",
+                "MOVE_THUNDER_WAVE"
             ],
-            "iv_scale": 229,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_RELAXED",
+            "ball_seal": 0,
+            "ability": 1
         }
     ],
     "messages": [

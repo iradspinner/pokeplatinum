@@ -10,46 +10,52 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_LAPRAS",
-            "form": 0,
-            "level": 59,
-            "item": null,
-            "moves": [
-                "MOVE_BRINE",
-                "MOVE_SAFEGUARD",
-                "MOVE_HYDRO_PUMP",
-                "MOVE_SHEER_COLD"
-            ],
-            "iv_scale": 212,
-            "ball_seal": 0
-        },
-        {
             "species": "SPECIES_DEWGONG",
             "form": 0,
-            "level": 59,
-            "item": null,
+            "level": 66,
+            "item": "ITEM_SITRUS_BERRY",
             "moves": [
-                "MOVE_DIVE",
-                "MOVE_AQUA_TAIL",
+                "MOVE_FAKE_OUT",
+                "MOVE_REST",
                 "MOVE_ICE_BEAM",
-                "MOVE_SAFEGUARD"
+                "MOVE_SURF"
             ],
-            "iv_scale": 236,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 2
         },
         {
             "species": "SPECIES_SLOWKING",
             "form": 0,
-            "level": 59,
-            "item": null,
+            "level": 66,
+            "item": "ITEM_COLBUR_BERRY",
             "moves": [
-                "MOVE_HYDRO_PUMP",
+                "MOVE_SCALD",
                 "MOVE_PSYCHIC",
-                "MOVE_POWER_GEM",
-                "MOVE_FLAMETHROWER"
+                "MOVE_ICE_BEAM",
+                "MOVE_SLACK_OFF"
             ],
-            "iv_scale": 229,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_QUIET",
+            "ball_seal": 0,
+            "ability": 1
+        },
+        {
+            "species": "SPECIES_LAPRAS",
+            "form": 0,
+            "level": 67,
+            "item": "ITEM_NEVERMELTICE",
+            "moves": [
+                "MOVE_SING",
+                "MOVE_ICE_BEAM",
+                "MOVE_THUNDER",
+                "MOVE_HYDRO_PUMP"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 2
         }
     ],
     "messages": [

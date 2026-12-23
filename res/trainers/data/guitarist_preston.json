@@ -5,25 +5,60 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT"
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_CHECK_HP",
+        "AI_FLAG_HARRASSMENT"
     ],
     "double_battle": false,
     "party": [
         {
+            "species": "SPECIES_VOLBEAT",
+            "form": 0,
+            "level": 65,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_THUNDER_WAVE",
+                "MOVE_CONFUSE_RAY",
+                "MOVE_BUG_BUZZ",
+                "MOVE_ROOST"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_LANTURN",
+            "form": 0,
+            "level": 65,
+            "item": "ITEM_RINDO_BERRY",
+            "moves": [
+                "MOVE_SCALD",
+                "MOVE_DISCHARGE",
+                "MOVE_ICE_BEAM",
+                "MOVE_CONFUSE_RAY"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_BOLD",
+            "ball_seal": 0,
+            "ability": 1
+        },
+        {
             "species": "SPECIES_AMPHAROS",
             "form": 0,
-            "level": 60,
-            "item": null,
+            "level": 66,
+            "item": "ITEM_LIFE_ORB",
             "moves": [
                 "MOVE_THUNDERBOLT",
-                "MOVE_SIGNAL_BEAM",
-                "MOVE_LIGHT_SCREEN",
-                "MOVE_POWER_GEM"
+                "MOVE_DRAGON_PULSE",
+                "MOVE_POWER_GEM",
+                "MOVE_FOCUS_BLAST"
             ],
-            "iv_scale": 236,
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
             "ball_seal": 0,
-            "ability": 0,
-            "gender": null
+            "ability": 1
         }
     ],
     "messages": [

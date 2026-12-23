@@ -5,23 +5,58 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT"
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_SETUP_FIRST_TURN"
     ],
     "double_battle": false,
     "party": [
         {
+            "species": "SPECIES_MASQUERAIN",
+            "form": 0,
+            "level": 66,
+            "item": "ITEM_FOCUS_SASH",
+            "moves": [
+                "MOVE_QUIVER_DANCE",
+                "MOVE_HYDRO_PUMP",
+                "MOVE_BUG_BUZZ",
+                "MOVE_AIR_SLASH"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_TIMID",
+            "ball_seal": 0,
+            "ability": 1
+        },
+        {
             "species": "SPECIES_LUMINEON",
             "form": 0,
-            "level": 61,
-            "item": null,
+            "level": 66,
+            "item": "ITEM_MYSTIC_WATER",
             "moves": [
-                "MOVE_SWEET_KISS",
-                "MOVE_AIR_CUTTER",
+                "MOVE_TAILWIND",
                 "MOVE_SURF",
-                "MOVE_SILVER_WIND"
+                "MOVE_ICE_BEAM",
+                "MOVE_DAZZLING_GLEAM"
             ],
-            "iv_scale": 249,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 3
+        },
+        {
+            "species": "SPECIES_FROSMOTH",
+            "form": 0,
+            "level": 66,
+            "item": "ITEM_NEVERMELTICE",
+            "moves": [
+                "MOVE_QUIVER_DANCE",
+                "MOVE_ICE_BEAM",
+                "MOVE_BUG_BUZZ",
+                "MOVE_GIGA_DRAIN"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 1
         }
     ],
     "messages": [

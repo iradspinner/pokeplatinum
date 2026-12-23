@@ -12,16 +12,50 @@
         {
             "species": "SPECIES_OCTILLERY",
             "form": 0,
-            "level": 58,
-            "item": null,
+            "level": 65,
+            "item": "ITEM_EXPERT_BELT",
             "moves": [
-                "MOVE_WRING_OUT",
-                "MOVE_SIGNAL_BEAM",
+                "MOVE_SURF",
                 "MOVE_ICE_BEAM",
-                "MOVE_HYPER_BEAM"
+                "MOVE_FIRE_BLAST",
+                "MOVE_ENERGY_BALL"
             ],
             "iv_scale": 255,
-            "ball_seal": 0
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 2
+        },
+        {
+            "species": "SPECIES_WAILORD",
+            "form": 0,
+            "level": 65,
+            "item": "ITEM_MYSTIC_WATER",
+            "moves": [
+                "MOVE_WATER_SPOUT",
+                "MOVE_SURF",
+                "MOVE_ICE_BEAM",
+                "MOVE_IRON_HEAD"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_RASH",
+            "ball_seal": 0,
+            "ability": 2
+        },
+        {
+            "species": "SPECIES_BLASTOISE",
+            "form": 0,
+            "level": 65,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_SURF",
+                "MOVE_ICE_BEAM",
+                "MOVE_AURA_SPHERE",
+                "MOVE_FAKE_OUT"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_QUIET",
+            "ball_seal": 0,
+            "ability": 3
         }
     ],
     "messages": [

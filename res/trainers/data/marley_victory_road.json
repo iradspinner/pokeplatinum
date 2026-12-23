@@ -10,51 +10,54 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_ARCANINE",
+            "species": "SPECIES_WEAVILE",
             "form": 0,
-            "level": 78,
-            "item": null,
+            "level": 69,
+            "item": "ITEM_EXPERT_BELT",
             "moves": [
-                "MOVE_EXTREME_SPEED",
-                "MOVE_FLARE_BLITZ",
-                "MOVE_CRUNCH",
-                "MOVE_THUNDER_FANG"
+                "MOVE_FAKE_OUT",
+                "MOVE_ICE_PUNCH",
+                "MOVE_KNOCK_OFF",
+                "MOVE_BRICK_BREAK"
             ],
-            "iv_scale": 249,
+            "iv_scale": 255,
+            "nature": "NATURE_JOLLY",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 2,
             "gender": null
         },
         {
             "species": "SPECIES_STARMIE",
             "form": 0,
-            "level": 77,
-            "item": null,
+            "level": 69,
+            "item": "ITEM_LIFE_ORB",
             "moves": [
                 "MOVE_SURF",
                 "MOVE_PSYCHIC",
                 "MOVE_THUNDERBOLT",
                 "MOVE_ICE_BEAM"
             ],
-            "iv_scale": 247,
+            "iv_scale": 255,
+            "nature": "NATURE_TIMID",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 3,
             "gender": null
         },
         {
-            "species": "SPECIES_WEAVILE",
+            "species": "SPECIES_ARCANINE",
             "form": 0,
-            "level": 77,
-            "item": null,
+            "level": 70,
+            "item": "ITEM_SITRUS_BERRY",
             "moves": [
-                "MOVE_ICE_SHARD",
-                "MOVE_NIGHT_SLASH",
-                "MOVE_ICE_PUNCH",
-                "MOVE_AERIAL_ACE"
+                "MOVE_EXTREME_SPEED",
+                "MOVE_FLARE_BLITZ",
+                "MOVE_CRUNCH",
+                "MOVE_WILD_CHARGE"
             ],
             "iv_scale": 255,
+            "nature": "NATURE_ADAMANT",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 1,
             "gender": null
         }
     ],
