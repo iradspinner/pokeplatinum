@@ -254,10 +254,10 @@ Also for Ian: the early cast rests on the widened starter-adjacent tier (`EARLY_
 | Phione | gate | non-wild |  |  |  |  | bred from Manaphy, pokemon_day_care |  |  |  |
 | Piplup | gate | non-wild |  |  |  |  | gift fuego_ironworks_building; gift, ironworks_hall_thorton, starter, starter | starter at Route 201; gift at Ironworks Hall |  |  |
 | Poipole | gate | pool |  |  |  | pool |  |  |  |  |
-| Regice | gate | non-wild |  |  |  |  | static iceberg_ruins; static, iceberg_regice | static battle at Iceberg Ruins |  |  |
+| Regice | gate | non-wild |  |  |  |  | static iceberg_ruins | static battle at Iceberg Ruins |  |  |
 | Regigigas | gate | non-wild |  |  |  |  | static snowpoint_temple_b5f; static, snowpoint_temple_regigigas | static battle at Snowpoint Temple |  |  |
-| Regirock | gate | non-wild |  |  |  |  | static rock_peak_ruins; static, rock_peak_regirock | static battle at Rock Peak Ruins |  |  |
-| Registeel | gate | non-wild |  |  |  |  | static iron_ruins; static, iron_ruins_registeel | static battle at Iron Ruins |  |  |
+| Regirock | gate | non-wild |  |  |  |  | static rock_peak_ruins | static battle at Rock Peak Ruins |  |  |
+| Registeel | gate | non-wild |  |  |  |  | static iron_ruins | static battle at Iron Ruins |  |  |
 | Rotom | gate | non-wild |  |  |  |  | static old_chateau_back_middle_west_room; static, old_chateau_rotom | static battle at Old Chateau |  |  |
 | Scorbunny | gate | non-wild |  |  |  |  | gift fuego_ironworks_building; gift, ironworks_hall_thorton, starter, starter | starter at Route 201; gift at Ironworks Hall |  |  |
 | Shaymin | gate | non-wild |  |  |  |  | static flower_paradise | static battle at Flower Paradise |  |  |
