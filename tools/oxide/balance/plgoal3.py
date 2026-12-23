@@ -81,8 +81,8 @@ cap, the Elite Four at their aces, every other boss at its own ace's level
 and an Ace Trainer at the soft cap in force where it stands: the ace of
 the next boss or tag battle of its split not yet beaten, else the split's
 cap. Never above the split's cap. A boss fights.json marks no_own_cap is
-read at its split's cap, whatever its ace (Mars 3 and Jupiter 2, whom the
-player meets at 65; Ian, 2026-12-22).
+read at its split's cap, whatever its ace: Mars 3 and Jupiter 2, and the
+four officers on Mt. Coronet after them, all met at 65 (Ian, 2026-12-22).
 
 The items: what the run holds by the end of the fight's split
 (fightsim.player_items): type boosters, Leftovers and Sitrus Berries.
@@ -206,9 +206,12 @@ def closes(f):
 
 
 def no_own_cap(f):
-    """Whether fights.json says this boss is met at its split's cap though
-    its ace stands under it."""
-    return any(x["key"] == f["story"] and x.get("no_own_cap") for x in data.fights()["fights"])
+    """Whether fights.json says this boss or officer is met at its split's
+    cap though its ace stands under it."""
+    if f["story"]:
+        return any(x["key"] == f["story"] and x.get("no_own_cap") for x in data.fights()["fights"])
+    officers, ox = data.fights()["no_own_cap"]["trainers"], data.oxide_trainers()
+    return any(ox[i]["constant"] in officers for i in f["ids"])
 
 
 # ---- where a fight stands, and its level --------------------------------------------------------------------

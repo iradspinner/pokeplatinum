@@ -565,10 +565,11 @@ def check_hidden_and_level(results):
                     and all(a == b for a, b in met.values())
                     and "Dialga" in met["cyrus_3"][0] and "Palkia" in met["cyrus_3:minds"][0] and not unknown,
                     ", ".join(f["name"] for f in listed.values())))
-    at = {s: lt.reading_box(s, 1)["level"] for s in ("mars_3", "jupiter_2", "saturn_2")}
+    at = {s: lt.reading_box(s, 1)["level"] for s in ("mars_3", "jupiter_2", "galactic_grunt_mt_coronet_5f_1", "galactic_grunt_mt_coronet_5f_2",
+                                                "galactic_grunt_mt_coronet_6f", "dummy_834", "saturn_2")}
     caps = lt.bpool.caps()
-    results.append(("Mars 3 and Jupiter 2 are met at the split's cap, and Saturn 2 keeps his level",
-                    at["mars_3"] == at["jupiter_2"] == caps["Galactic"] and at["saturn_2"] == caps["HQ"], str(at)))
+    results.append(("Mars 3, Jupiter 2 and Mt. Coronet's officers are met at the split's cap, and Saturn 2 keeps his level",
+                    at.pop("saturn_2") == caps["HQ"] and set(at.values()) == {caps["Galactic"]}, str(at)))
 
 
 def check_setup_screen(results):

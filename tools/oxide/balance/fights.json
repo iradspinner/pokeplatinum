@@ -6,6 +6,10 @@
         "Roark": 16, "Gardenia": 26, "Fantina": 33, "Maylene": 39, "Wake": 44, "Byron": 53,
         "Candice": 56, "HQ": 60, "Galactic": 65, "Volkner": 68, "Barry": 71, "League": 78
     },
+    "no_own_cap": {
+        "_comment": "Officers who are no story fight below, and whom the player likewise meets at the split's cap though their aces are at 60 and 61: Moira, Somnu, Hesperid and Argo on Mt. Coronet, fought after Stark Mountain, where the player can already be 65 (Ian, 2026-12-22).",
+        "trainers": ["TRAINER_GALACTIC_GRUNT_MT_CORONET_5F_1", "TRAINER_GALACTIC_GRUNT_MT_CORONET_5F_2", "TRAINER_GALACTIC_GRUNT_MT_CORONET_6F", "TRAINER_DUMMY_834"]
+    },
     "overrides": {
         "vanilla": {
             "_note": "Oxide's Lucas and Dawn fights live in slots vanilla leaves unused, so vanilla has no seat for them. Somnu and Moira are Oxide's officers in vanilla's Lake Verity grunt slots, compared with nothing, and so are Tyche and Hermes in the Veilstone and Spear Pillar grunt slots, and Phobos and Deimos in the Jubilife grunt slots, and Officers Argo and Hesperid in the Celestic Town and Lake Valor grunt slots. Thorton, a Frontier Brain, is in a free slot, so no hack has a seat for him. Cyrus 3's second hidden team is in a free slot too, so every hack's Cyrus 3 is his first slot alone.",
