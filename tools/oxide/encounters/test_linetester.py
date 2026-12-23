@@ -546,7 +546,7 @@ def check_weights(results):
 def check_hidden_and_level(results):
     """A boss with two hidden teams is offered once for each, and the battle
     fields the one picked. A boss that sets no cap of its own is met at the
-    split's, though the scorer still reads it at its ace."""
+    split's."""
     listed = {f["slug"]: f for f in lt.reading_fights() if f["slug"].startswith("cyrus_3")}
     met = {}
     for slug in listed:
@@ -566,12 +566,9 @@ def check_hidden_and_level(results):
                     and "Dialga" in met["cyrus_3"][0] and "Palkia" in met["cyrus_3:minds"][0] and not unknown,
                     ", ".join(f["name"] for f in listed.values())))
     at = {s: lt.reading_box(s, 1)["level"] for s in ("mars_3", "jupiter_2", "saturn_2")}
-    row = next(f for f in lt.plgoal3.fights() if f["slug"] == "mars_3")
-    scorer = lt.plgoal3.level(row, lt.plgoal3.trainers_of(row)[0])
     caps = lt.bpool.caps()
-    results.append(("Mars 3 and Jupiter 2 are met at the split's cap, and other bosses and the scorer keep their level",
-                    at["mars_3"] == at["jupiter_2"] == caps["Galactic"] and at["saturn_2"] == caps["HQ"]
-                    and scorer < caps["Galactic"], f"{at}; the scorer reads Mars 3 at {scorer}"))
+    results.append(("Mars 3 and Jupiter 2 are met at the split's cap, and Saturn 2 keeps his level",
+                    at["mars_3"] == at["jupiter_2"] == caps["Galactic"] and at["saturn_2"] == caps["HQ"], str(at)))
 
 
 def check_setup_screen(results):

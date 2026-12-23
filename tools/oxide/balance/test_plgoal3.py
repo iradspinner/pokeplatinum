@@ -833,8 +833,8 @@ def main():
     rows = g.fights()
     bosses = [f for f in rows if f["kind"] != g.ACE]
     aces = [f for f in rows if f["kind"] == g.ACE]
-    results.append(("goal 3 reads its 83 single battles: 42 bosses and 41 Ace Trainers",
-                    (len(bosses), len(aces)) == (42, 41), f"{len(bosses)} bosses, {len(aces)} Ace Trainers"))
+    results.append(("goal 3 reads its 85 single battles: 44 bosses and 41 Ace Trainers",
+                    (len(bosses), len(aces)) == (44, 41), f"{len(bosses)} bosses, {len(aces)} Ace Trainers"))
 
     # The team each starter meets: Barry's slots by the player's starter
     # (Scorbunny meets the _CHIMCHAR slot), Lucas and Dawn's by the
@@ -857,13 +857,16 @@ def main():
         lvl, cap = g.level(f, t), pool.caps()[f["split"]]
         if g.closes(f):
             want = fs.fight_cap(f["split"], f["story"])
+        elif f["slug"] in ("mars_3", "jupiter_2"):      # no cap of their own (Ian, 2026-12-22)
+            want = cap
         elif f["kind"] != g.ACE:
             want = min(g.ace([t]), cap)
         else:
             want = None
         if (want is not None and lvl != want) or lvl > cap:
             bad.append(f"{f['slug']} {lvl} (want {want}, cap {cap})")
-    results.append(("closing fights at the cap, the Elite Four at their aces, other bosses at their ace",
+    results.append(("closing fights at the cap, the Elite Four at their aces, other bosses at their ace, "
+                    "Mars 3 and Jupiter 2 at the cap",
                     not bad, "; ".join(bad[:5]) or f"{len(rows)} fights"))
     e4 = {k: g.level(by[k], g.met(by[k], "SPECIES_TURTWIG")[2]) for k in ("aaron", "lucian", "cynthia")}
     results.append(("the Elite Four's levels are their aces", e4 == {"aaron": 72, "lucian": 75, "cynthia": 78},
