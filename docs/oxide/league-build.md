@@ -1,6 +1,6 @@
 # Volkner through the League, the part that is built
 
-Built on 2026-12-22 to Ian's picks from [the plan](league-plan.md). The ROM builds and the trainers' teams pass every legality check. Nobody has played any of it in the game, and it is not on `oxide` yet.
+Built on 2026-12-22 to Ian's picks from [the plan](league-plan.md). The ROM builds and the trainers' teams pass every legality check. It landed the same day on Ian's word ("Go ahead and land it, we'll leave the palmer, volkner, E4 and Cynthia plans for another day"). Nobody has played any of it in the game yet.
 
 ## What Ian decided
 
@@ -8,7 +8,7 @@ Ian, 2026-12-22: "Approve recommendations for 2 and 3, 9B, 10B, 11A, and 12. I w
 
 So the teams of Volkner, Aaron, Bertha, Flint and Lucian wait for Ian and are untouched. Cynthia's does too: he chose "Yes, she is mine too" on a card the same evening. Lucas or Dawn 3 is his finished design and stays.
 
-What waits on Ian:
+What waits for another day, by his choice:
 
 - Palmer's sets, which are a first draft for his six, and his prize. He gives nothing today.
 - The tag's two halves use ideas he may want for his own Volkner and Flint: electric Pokemon that boost and hit, and a sun team. If he does, his fights win and the tag changes.
