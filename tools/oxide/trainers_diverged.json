@@ -557,6 +557,9 @@
     "party": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): Officer Hesperid in the laboratory, by the door to Saturn"
   },
   "dummy_125": {
+    "name": "Palmer, the optional boss on Route 224, in a free slot (Ian, 2026-12-22, 10B; docs/oxide/league-build.md)",
+    "class": "Palmer, the optional boss on Route 224, in a free slot (Ian, 2026-12-22, 10B; docs/oxide/league-build.md)",
+    "messages": "Palmer, the optional boss on Route 224, in a free slot (Ian, 2026-12-22, 10B; docs/oxide/league-build.md)",
     "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
@@ -1172,6 +1175,7 @@
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
   "rich_boy_trey": {
+    "items": "no bag items, as every worked Trainer (Ian's picks of 2026-12-22, 12A; docs/oxide/league-build.md)",
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "riley_iron_island": {
@@ -1292,6 +1296,7 @@
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
   "school_kid_forrest": {
+    "items": "no bag items, as every worked Trainer (Ian's picks of 2026-12-22, 12A; docs/oxide/league-build.md)",
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "school_kid_harrison": {
@@ -1301,6 +1306,7 @@
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
   "school_kid_tiera": {
+    "items": "no bag items, as every worked Trainer (Ian's picks of 2026-12-22, 12A; docs/oxide/league-build.md)",
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "scientist_darrius": {
