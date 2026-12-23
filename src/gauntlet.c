@@ -41,6 +41,7 @@ enum GauntletSectionID {
     GAUNTLET_MT_CORONET_CLIMB,
     GAUNTLET_VICTORY_ROAD_NEAR,
     GAUNTLET_VICTORY_ROAD_FAR,
+    GAUNTLET_LEAGUE,
     GAUNTLET_SECTION_COUNT,
 };
 
@@ -64,7 +65,7 @@ typedef struct GauntletTrainer {
     u16 hideFlag;
 } GauntletTrainer;
 
-#define GAUNTLET_MAX_MAPS     8
+#define GAUNTLET_MAX_MAPS     10
 #define GAUNTLET_MAX_WARPS    4
 #define GAUNTLET_MAX_TRAINERS 5
 
@@ -236,6 +237,25 @@ static const GauntletSection sGauntletSections[GAUNTLET_SECTION_COUNT] = {
             { TRAINER_DRAGON_TAMER_CLINTON, 0 },
             { TRAINER_VETERAN_EDGAR, 0 },
             END_TRAINERS,
+        },
+    },
+    // The Elite Four and Cynthia are fought with one six (Ian, 2026-12-22):
+    // the Pocket PC is shut from Aaron's door, and healing is left to the
+    // player's own medicine. Each room's door shuts behind the player, so no
+    // way back needs refusing. These five are beaten by a script that sets no
+    // trainer flag, so the list never empties and only leaving the maps (the
+    // hallway to the Hall of Fame, or a whiteout) closes the section. It
+    // opens again on every later visit, rematches included.
+    [GAUNTLET_LEAGUE] = {
+        .maps = { MAP_HEADER_POKEMON_LEAGUE_AARON_ROOM, MAP_HEADER_POKEMON_LEAGUE_ELEVATOR_TO_BERTHA_ROOM, MAP_HEADER_POKEMON_LEAGUE_BERTHA_ROOM, MAP_HEADER_POKEMON_LEAGUE_ELEVATOR_TO_FLINT_ROOM, MAP_HEADER_POKEMON_LEAGUE_FLINT_ROOM, MAP_HEADER_POKEMON_LEAGUE_ELEVATOR_TO_LUCIAN_ROOM, MAP_HEADER_POKEMON_LEAGUE_LUCIAN_ROOM, MAP_HEADER_POKEMON_LEAGUE_ELEVATOR_TO_CHAMPION_ROOM, MAP_HEADER_POKEMON_LEAGUE_CHAMPION_ROOM, END_MAPS },
+        .waysIn = { { MAP_HEADER_POKEMON_LEAGUE_AARON_ROOM, 1, ITEM_NONE, ITEM_NONE }, END_WARPS },
+        .waysBack = { END_WARPS },
+        .trainers = {
+            { TRAINER_ELITE_FOUR_AARON, 0 },
+            { TRAINER_ELITE_FOUR_BERTHA, 0 },
+            { TRAINER_ELITE_FOUR_FLINT, 0 },
+            { TRAINER_ELITE_FOUR_LUCIAN, 0 },
+            { TRAINER_CHAMPION_CYNTHIA, 0 },
         },
     },
 };

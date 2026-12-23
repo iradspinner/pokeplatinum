@@ -3,7 +3,7 @@
 Attrition lives in gauntlets (Ian, 2026-09-27). The Pocket PC heals anywhere
 except in chosen one-way stretches of the game's dungeons, where the player
 beats a run of trainers before leaving to heal. The balance plan chose twelve
-sections, and Ian took all twelve. On 2026-09-29 he ruled how they work. A
+sections, and Ian took all twelve; the League became one more on 2026-12-22. On 2026-09-29 he ruled how they work. A
 section blocks only its way back, so a player may push on without beating
 everyone. While it is open, the Pocket PC, the Escape Rope and Dig refuse. It
 closes when the player leaves by the way forward, or has beaten all its listed
@@ -129,6 +129,17 @@ modelled, which matters only on Victory Road 2F.
 | 8 | Mt. Coronet 3F and 4F | the 3F and 4F grunts | the stairs from 2F | those stairs, and the north ledge's cave mouth into the tunnel | 4F's third room's stairs to 5F | the outside ledges, 4F's rooms, 2F's pocket |
 | 9 | Victory Road, near half | Bryce, Hana, Mariah | from the League's south gate | back to the gate | north across the line | 2F and B1F |
 | 10 | Victory Road, far half | Miles, Clinton, Edgar | across the line | south across the line, and the back rooms' exit to Route 224 | the exit to the League | 2F, B1F, the back rooms |
+| 11 | The League | the Elite Four and Cynthia | the door to Aaron's room | none | the hall past the Champion's room | the four rooms, the Champion's and the lifts between |
+
+Section 11 is Ian's of 2026-12-22 ("9B": one six for the whole League), and it
+is unlike the others. Its trainers are bosses, it has no way back to refuse,
+because the League's own doors already shut behind the player, and only the
+lock matters: the Pocket PC, the Escape Rope and Dig refuse, so the six is
+fixed at Aaron's door. Nothing in it heals the party. Ian, the same day: "We
+don't need to hard code this in as the player can just bring potions to heal
+themselves there." The League's battles are started by scripts and set no
+trainer flag, so in practice the section closes when the player leaves its
+rooms, by the hall past Cynthia or by blacking out.
 
 ## Where the walk differs from the balance plan's sections
 
