@@ -59,7 +59,7 @@ A simulated pair of simple players with random strong sixes won 65 percent of it
 
 ## Barry 6
 
-Staraptor's Tailwind, then setup. The three versions follow the player's starter.
+Staraptor's Tailwind, then setup. The three versions follow the player's starter. In about 30 battles against the real game's AI every dance, Shell Smash, Agility, Spikes, Glare and Leech Seed came up, while Tailwind, Infernape's Bulk Up and Torterra's Rock Polish never did. The AI marks Tailwind down when Staraptor is already the faster one, so expect it only against a faster lead. The other two are held back by the setting taken off Palmer, which is the dial if Barry should set up more.
 
 ### For a player who chose Turtwig
 
@@ -111,7 +111,7 @@ Palmer asks before the fight, as the other Frontier Brains do. Until the player 
 | Rhyperior | 70 | Passho Berry | Solid Rock | Adamant | Rock Polish, Earthquake, Stone Edge, Megahorn |
 | Dragonite | 71 | Yache Berry | Multiscale | Jolly | Dragon Dance, Dragon Claw, Fire Punch, Extreme Speed |
 
-The six are Ian's (2026-09-27) and the sets are Claude's. Tail Glow is on Xurkitree's egg list for this fight only, which no player reaches. The simple simulated player won 52 percent on one box and 12 on the other, so he reads clearly harder than Barry. Cresselia has the largest share of knockouts, 28 percent. Goal 3's fight list leaves him out, because it drops a fight whose only map is after the League; the reading was made around that.
+The six are Ian's (2026-09-27) and the sets are Claude's. Tail Glow is on Xurkitree's egg list for this fight only, which no player reaches. The simple simulated player won 38 percent on each of two boxes, so he reads clearly harder than Barry. He leaves out the AI setting that marks setup down once the player's Pokemon is hurt (Barry keeps it): with it on, the real game's AI never used Tail Glow or Calm Mind in 22 battles. With it off, ten battles had Rock Polish six times and Calm Mind twice, and still no Tail Glow. Cresselia has the largest share of knockouts, 28 percent. Goal 3's fight list leaves him out, because it drops a fight whose only map is after the League; the reading was made around that.
 
 He is in trainer slot `dummy_125`. The slot named after him is the Battleground's, at level 90.
 
