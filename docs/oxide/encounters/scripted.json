@@ -11,7 +11,9 @@
     "where it hatches, which the player picks, so it has no capture area of",
     "its own, unless Ian made it the giver's capture (the Manaphy egg, the",
     "Mansion's): then `egg_location` is the special place the save shows it",
-    "given at. `after` names the trainer whose win gives a reward; its",
+    "given at. `met_as` is the place the save shows where that differs from",
+    "the capture area: the Regis' ruins count as the area their door is in",
+    "(Ian, 2026-12-22). `after` names the trainer whose win gives a reward; its",
     "`order` sits after that fight's place, so goal 3's walking order never",
     "puts it in the fight's own box. `order` places a source with a",
     "location of its own in play order; one that shares a table's location",
@@ -270,31 +272,37 @@
       "id": "rock_peak_regirock",
       "label": "Rock Peak Ruins, Regirock",
       "kind": "static",
-      "capture_area": "Rock Peak Ruins",
-      "split": "Post",
-      "order": 158,
+      "capture_area": "Route 228",
+      "met_as": "Rock Peak Ruins",
+      "split": "Volkner",
       "from": {"file": "scripts_rock_peak_ruins.s"},
-      "pick": "random"
+      "pick": "random",
+      "simulate": false,
+      "note": "A Regi spends the catch of the area its ruin's door is in (Ian, 2026-12-22), so it is one more thing to choose there. The ruins open after the Distortion World, with a Wailord and a Relicanth in the party."
     },
     {
       "id": "iceberg_regice",
       "label": "Iceberg Ruins, Regice",
       "kind": "static",
-      "capture_area": "Iceberg Ruins",
-      "split": "Post",
-      "order": 158.1,
+      "capture_area": "Mt. Coronet B1F",
+      "met_as": "Iceberg Ruins",
+      "split": "Volkner",
       "from": {"file": "scripts_iceberg_ruins.s"},
-      "pick": "random"
+      "pick": "random",
+      "simulate": false,
+      "note": "A Regi spends the catch of the area its ruin's door is in (Ian, 2026-12-22), so it is one more thing to choose there. The ruins open after the Distortion World, with a Wailord and a Relicanth in the party."
     },
     {
       "id": "iron_ruins_registeel",
       "label": "Iron Ruins, Registeel",
       "kind": "static",
-      "capture_area": "Iron Ruins",
-      "split": "Post",
-      "order": 158.2,
+      "capture_area": "Iron Island",
+      "met_as": "Iron Ruins",
+      "split": "Volkner",
       "from": {"file": "scripts_iron_ruins.s"},
-      "pick": "random"
+      "pick": "random",
+      "simulate": false,
+      "note": "A Regi spends the catch of the area its ruin's door is in (Ian, 2026-12-22), so it is one more thing to choose there. The ruins open after the Distortion World, with a Wailord and a Relicanth in the party."
     }
   ]
 }

@@ -447,12 +447,12 @@ REACH_ANCHORS = [("LAKE_VERITY", "ITEM_LUM_BERRY", "Byron", "Surf"),
                  ("WAYWARD_CAVE_B1F", "ITEM_HABAN_BERRY", "Fantina", "Bicycle"),
                  ("VICTORY_ROAD_B1F", "ITEM_SITRUS_BERRY", "Barry", "Waterfall"),
                  ("AMITY_SQUARE", "ITEM_SPOOKY_PLATE", "Fantina", "foot"),
-                 ("VICTORY_ROAD_2F", "ITEM_MAX_ELIXIR", "Barry", "Strength")]
+                 ("VICTORY_ROAD_2F", "ITEM_TM18", "Barry", "Strength")]
 # The items the flood cannot reach with every way open, named so a new one
 # is noticed and goes on Ian's in-game checklist; the census gives them no
 # split. None since Ian's answers of 2026-09-29: Wayward Cave's basement by
 # ramp jumps, Amity Square's plate through the ruins' teleporters, Victory
-# Road 2F's Max Elixir by a slow-gear ramp jump, and B1F's TM59 once
+# Road 2F's TM18 (a Max Elixir's ball until 2026-12-22) by a slow-gear ramp jump, and B1F's TM59 once
 # waterfalls were read before the collision bit.
 UNREACHED = set()
 

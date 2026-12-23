@@ -53,6 +53,7 @@ from . import model
 from . import pokedex
 from . import savefile
 from . import savewatch
+from . import scripted
 from . import trainers
 from ..balance import gates
 from ..balance import required
@@ -476,6 +477,9 @@ def encounters_view(sv, zone, header, caught):
     mons = [m for m in sv.save["party"] + sv.save["boxes"] if m["species"].startswith("SPECIES_")]
     owned = dex.expand_caught(root, {m["species"] for m in mons} | set(caught.values()))
     plain = lambda s: (s or "").replace("’", "'")
+    # A Regi's ruin counts as the area its door is in (Ian, 2026-12-22), so
+    # one met there has spent that area's catch.
+    met_as = {plain(s["met_as"]): s["capture_area"] for s in scripted.load(root) if s.get("met_as")}
     tables, moves = [], sv.moves()
     stems = sorted(_tables_of(zone), key=lambda s: (header not in _tables_of(zone)[s], s))
     for stem in stems:
@@ -484,7 +488,7 @@ def encounters_view(sv, zone, header, caught):
             continue
         area = locations.location(stem) or zone
         spent = [m for m in mons if not m.get("egg_location") and
-                 (plain(m["met_location"]) == plain(area) or
+                 (plain(met_as.get(plain(m["met_location"]), m["met_location"])) == plain(area) or
                   (plain(area).startswith(plain(m["met_location"]) + " ") and m["met_location"] and
                    dex.line_of(root, m["species"]) in {dex.line_of(root, s) for k in a.kinds_present()
                                                        for s, _l, _h in a.kind_slots(k)}))]

@@ -250,6 +250,20 @@ def check_mansion_egg(results):
                     f"egg location {shown!r}, counted at {start['members'][0]['area']}"))
 
 
+def check_regi_areas(results):
+    """Ian, 2026-12-22: a Regi's ruin counts as the area its door is in, so a
+    Regi met in the ruin spends that area's catch, not one of its own."""
+    root = model.repo_root()
+    want = {"Iceberg Ruins": "Mt. Coronet B1F", "Iron Ruins": "Iron Island", "Rock Peak Ruins": "Route 228"}
+    met = {src["met_as"]: src["capture_area"] for src in scripted.load(root) if src.get("met_as")}
+    regi = {"species": "SPECIES_REGISTEEL", "name": "Registeel", "met_location": "Iron Ruins", "slot": "party 1"}
+    start = simulate.start_from_save({"party": [regi], "boxes": [], "box_count": 30}, {}, "Volkner", root)
+    results.append(("each Regi spends the catch of the area its ruin's door is in",
+                    met == want and start["members"][0]["area"] == "Iron Island"
+                    and "Iron Island" in start["used"] and not start["unmatched"],
+                    f"Registeel counted at {start['members'][0]['area']}"))
+
+
 def check_thorton_prize(results):
     """Ian, 2026-09-27: straight after beating Thorton the player picks one of
     the two starter lines they did not choose, fully evolved at level 40, a
@@ -295,7 +309,7 @@ def rank_of(split):
 def main():
     results = []
     for check in (check_runs, check_scarcity, check_areas, check_requests, check_stones,
-                  check_mansion_egg, check_thorton_prize):
+                  check_mansion_egg, check_regi_areas, check_thorton_prize):
         check(results)
     width = max(len(l) for l, _, _ in results)
     failed = 0

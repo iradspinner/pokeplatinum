@@ -839,6 +839,10 @@ ADDED = [
         "the game's second Ability Capsule, a new ball in 3F west's locked room, past both of 3F "
         "west's optional grunts and the Galactic Key's door, under FLAG_UNUSED_0x03CD (Ian, "
         "2026-11-02; docs/oxide/hq-split.md)"),
+    Row("ITEM_ABILITY_CAPSULE", "1", "ball", "Barry", "MAP_HEADER_VICTORY_ROAD_2F", "", "ITEM_MAX_ELIXIR", "", "",
+        "the game's third Ability Capsule, in Victory Road 2F's east dead end past Ace Trainer Sydney "
+        "and the Double Team Al and Kay, all optional (Ian, 2026-10-31 and 2026-12-22); the Max Elixir's "
+        "ball today, which trades places with TM18's (docs/oxide/league-build.md)"),
     # The held items that lost their last source when the Battle Frontier went
     # out of scope (Ian, 2026-12-22). The luck items come early, while players
     # have little better to hold; the Quick Claw stays the gift in Jubilife's

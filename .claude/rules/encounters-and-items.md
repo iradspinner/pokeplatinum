@@ -30,6 +30,8 @@ Ian's standing rulings, as they hold today.
   the regional forms.
 - Vulpix, Koffing and Ponyta each count as one family with their regional form
   for the dupes clause.
+- Each Regi spends the catch of the area its ruin's door is in: Regice Mt.
+  Coronet B1F, Registeel Iron Island, Regirock Route 228 (Ian, 2026-12-22).
 - A line guaranteed by a gift, a trade or an egg stays out of the wild tables.
 - The encounter tool's tiers are availability labels, not intended power.
 
