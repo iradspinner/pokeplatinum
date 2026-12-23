@@ -1011,6 +1011,30 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   and talk to him again: it is the same team. After the win his scene and
   Cynthia's play as before. OxiDex Live shows both teams until the second
   Pokemon is out, then the real one.
+- [ ] **The League's lock** (`claude/project-thread-jdhqw1`, Ian, 2026-12-22,
+  "9B"): the Pocket PC, the Escape Rope and Dig work outside Aaron's room and
+  refuse inside it, in the lifts and in every room up to Cynthia's; medicine
+  from the bag still works between fights; after a loss, or after the Hall of
+  Fame, all three work again.
+- [ ] **Palmer's way in**: before Barry 6 the Collector blocks the side door in
+  Victory Road 1F. Beaten, Barry says his father is on Route 224, and the
+  Collector is gone. Marley joins in the second room and its fourteen Trainers
+  come in pairs.
+- [ ] **Palmer on Route 224**: he asks first; "No" ends the talk and he asks
+  again later. Walking north past him, on either of the two tiles, turns the
+  player back one step. That still happens after he is beaten and until the
+  player is Champion, when the way opens and his line changes. The boss music
+  and his portrait play.
+- [ ] **Route 222's and 223's mandatory fights**: Fisherman Brett, Sailor
+  Luther and Fisherman Cole in that order at the east end of Route 222, and
+  Oscar, Colton with Paige as one double, Zachariah and Gabrielle on Route 223.
+  Each sees the player, walks or swims up, and leaves the way open afterwards.
+- [ ] **The third Ability Capsule**: the ball at the east dead end of Victory
+  Road 2F, past Sydney and Al and Kay, gives it, and the ball behind the
+  boulders gives TM18.
+- [ ] **The Fight Area tag's new teams**: Raichu and Infernape both use Fake
+  Out, and Torkoal's sun is up before the others' Solar Beams.
+
 ## 5. The ordinary ROM, after the League
 
 On a save with the National Dex and the game beaten:
