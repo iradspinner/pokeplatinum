@@ -1081,15 +1081,6 @@ def find_fight(slug):
     raise Refused(f"goal 3 has no single battle {slug}")
 
 
-def box_level(f, trainer):
-    """The level the player's box stands at: the scorer's rule, but the
-    split's cap where fights.json says a boss sets no cap of its own though
-    its ace stands under the split's ("no_own_cap")."""
-    if story_fight(f).get("no_own_cap"):
-        return fs.fight_cap(f["split"], f["story"])
-    return plgoal3.level(f, trainer)
-
-
 def reading_fights():
     """Goal 3's single battles, the fights a reading reads, each with its
     trainers' files so the Trainers tab can open one. A boss's hidden teams
@@ -1130,8 +1121,8 @@ def latest_reading(slug, seed, labels):
 
 
 def reading_box(slug, seed):
-    """A reading's box as plgoal3 reads it (roll, cut, met, records), at
-    box_level's level, with the reading's six and movesets where one has chosen them."""
+    """A reading's box as plgoal3 reads it (roll, cut, met, level, records),
+    with the reading's six and movesets where one has chosen them."""
     k = (slug, int(seed))
     if k in _BOXES:
         return _BOXES[k]
@@ -1143,7 +1134,7 @@ def reading_box(slug, seed):
     if team is not None:
         v, trainer = team, plgoal3.trainers_of(f)[team]
         name = next(f"{name}, {n}" for _s, n, i in hidden_teams(f) if i == team)
-    lvl = box_level(f, trainer)
+    lvl = plgoal3.level(f, trainer)
     recs = plgoal3.records(caught, f, lvl, int(seed))
     labels = [r["label"] for r in recs]
     stock = fs.player_items(f["split"])
@@ -2695,7 +2686,7 @@ def setup_from_calc(req):
     f = next((x for x in plgoal3.fights() if x["slug"] == slug), None) if slug else None
     if f is not None:
         try:
-            level = box_level(f, fight_trainers(key)[1][v])
+            level = plgoal3.level(f, fight_trainers(key)[1][v])
         except Exception:
             level = None
     return {"source": "calc", "fight": key, "variant": v, "branch": req.get("branch") or None,
