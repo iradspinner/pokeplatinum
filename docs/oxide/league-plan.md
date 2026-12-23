@@ -1,6 +1,6 @@
 # Volkner through the League: a plan to pick from
 
-Ian answered on 2026-12-22: "Approve recommendations for 2 and 3, 9B, 10B, 11A, and 12. I want to have a personal hand in crafting Volkner's and the E4's teams", and that nothing should heal the party inside the League, since "the player can just bring potions". What was built from it is in [league-build.md](league-build.md). The teams below for 1 and 4 to 7 are ideas for him to use or not; 8, Cynthia, he did not mention. The rest of this page is the plan as he read it.
+Ian answered on 2026-12-22: "Approve recommendations for 2 and 3, 9B, 10B, 11A, and 12. I want to have a personal hand in crafting Volkner's and the E4's teams", and that nothing should heal the party inside the League, since "the player can just bring potions". What was built from it is in [league-build.md](league-build.md). The teams below for 1 and 4 to 8 are ideas for him to use or not; 8, Cynthia, he added on a card the same evening. The rest of this page is the plan as he read it.
 
 Eight boss fights are left: Volkner, the Fight Area tag, Barry 6, the Elite Four and Cynthia. Lucas or Dawn 3 is Ian's own finished design and stays. Every boss below has two or three directions with one recommended, and the recommended one is written out in full so that it can be judged.
 
