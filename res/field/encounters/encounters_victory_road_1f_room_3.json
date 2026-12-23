@@ -11,14 +11,10 @@
         },
         {
             "level": 48,
-            "species": "SPECIES_TOXICROAK"
-        },
-        {
-            "level": 48,
             "species": "SPECIES_HAWLUCHA"
         },
         {
-            "level": 49,
+            "level": 48,
             "species": "SPECIES_GRAPPLOCT"
         },
         {
@@ -27,6 +23,10 @@
         },
         {
             "level": 49,
+            "species": "SPECIES_WORMADAM"
+        },
+        {
+            "level": 49,
             "species": "SPECIES_TOXICROAK"
         },
         {
@@ -34,16 +34,16 @@
             "species": "SPECIES_GRAPPLOCT"
         },
         {
-            "level": 49,
-            "species": "SPECIES_WORMADAM"
-        },
-        {
-            "level": 49,
-            "species": "SPECIES_WORMADAM"
+            "level": 50,
+            "species": "SPECIES_TOXICROAK"
         },
         {
             "level": 50,
-            "species": "SPECIES_WORMADAM"
+            "species": "SPECIES_TOXICROAK"
+        },
+        {
+            "level": 50,
+            "species": "SPECIES_WEAVILE"
         },
         {
             "level": 50,

@@ -1595,6 +1595,13 @@ for _i, _why in ((147, "Dahlia's lines for her one Mint"),
     _why += " (Ian, 2026-12-22)"
     TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
                               if _i in TEXT_BANKS_SKIPPED else _why)
+# Palmer's lines at Route 224's mouth, and Barry's hint after his League fight
+# that his father is there (Ian, 2026-12-22; docs/oxide/league-build.md).
+for _i, _why in ((521, "Palmer's lines"),
+                 (184, "Barry says where his father is")):
+    _why += " (Ian, 2026-12-22)"
+    TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
+                              if _i in TEXT_BANKS_SKIPPED else _why)
 
 
 def text_bank_names():

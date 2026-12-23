@@ -12,9 +12,11 @@
 VictoryRoad_OnTransition:
     SetFlag FLAG_FIRST_ARRIVAL_VICTORY_ROAD
     Call VictoryRoad1F_SetCounterpartGraphics
-    GoToIfUnset FLAG_GAME_COMPLETED, VictoryRoad_DontHideCollector
-    GetNationalDexEnabled VAR_MAP_LOCAL_0x00
-    GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, VictoryRoad_DontHideCollector
+    @ Oxide: the Collector leaves once Barry is beaten at the League's door, so
+    @ the way to Palmer on Route 224 opens before the Elite Four (Ian,
+    @ 2026-12-22). In vanilla he waited for the game to be completed and the
+    @ National Dex, which Oxide gives with the first Pokedex.
+    GoToIfEq VAR_RIVAL_BEAT_SUNYSHORE_GYM, 0, VictoryRoad_DontHideCollector
     SetFlag FLAG_HIDE_VICTORY_ROAD_1F_COLLECTOR
 VictoryRoad_DontHideCollector:
     End

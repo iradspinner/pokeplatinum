@@ -9557,11 +9557,11 @@
     "encounters_victory_road_1f_room_1": {
       "archetype": "A11",
       "band": "late",
-      "intent": "Victory Road's post-champion first side room, the rock crushers: Garganacl leads, Glimmora, Crustle, Hippowdon and Rhyperior. Reached only on the way to Route 224.",
+      "intent": "Victory Road's first side room, the rock crushers: Garganacl leads, Glimmora, Crustle, Hippowdon and Rhyperior. Reached only on the way to Palmer on Route 224, open once Barry is beaten at the League's door (Ian, 2026-12-22).",
       "locked": [],
       "base_level": 47,
       "order": 155,
-      "split": "Post",
+      "split": "Barry",
       "cast": [
         "SPECIES_GARGANACL",
         "SPECIES_GLIMMORA",
@@ -9581,11 +9581,11 @@
     "encounters_victory_road_1f_room_2": {
       "archetype": "A17",
       "band": "late",
-      "intent": "Victory Road's post-champion wet room: Sliggoo leads, Ferrothorn and the sun and moon pair, Garchomp and Metagross as the 4% and 1%. Reached only on the way to Route 224.",
+      "intent": "Victory Road's wet side room: Sliggoo leads, Ferrothorn and the sun and moon pair, Garchomp and Metagross as the 4% and 1%. Reached only on the way to Palmer on Route 224, open once Barry is beaten at the League's door (Ian, 2026-12-22).",
       "locked": [],
       "base_level": 47,
       "order": 156,
-      "split": "Post",
+      "split": "Barry",
       "cast": [
         "SPECIES_FERROTHORN",
         "SPECIES_TSAREENA",
@@ -9729,16 +9729,16 @@
         ]
       },
       "water_biome": "cave_pool",
-      "water_biome_why": "the cave river's side room, post-game (draft, 2026-09-29)"
+      "water_biome_why": "the cave river's side room (draft, 2026-09-29)"
     },
     "encounters_victory_road_1f_room_3": {
       "archetype": "A13",
       "band": "late",
-      "intent": "Victory Road's post-champion last room, the fighters: Kommo-o leads, Hawlucha, Grapploct, Weavile and Scizor. Reached only on the way to Route 224.",
+      "intent": "Victory Road's last side room, the fighters: Kommo-o leads, Hawlucha, Grapploct, Weavile and Scizor. Reached only on the way to Palmer on Route 224, open once Barry is beaten at the League's door (Ian, 2026-12-22).",
       "locked": [],
       "base_level": 47,
       "order": 157,
-      "split": "Post",
+      "split": "Barry",
       "cast": [
         "SPECIES_TOXICROAK",
         "SPECIES_HAWLUCHA",

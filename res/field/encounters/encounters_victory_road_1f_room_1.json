@@ -11,7 +11,7 @@
         },
         {
             "level": 48,
-            "species": "SPECIES_GARGANACL"
+            "species": "SPECIES_CRUSTLE"
         },
         {
             "level": 48,
@@ -19,11 +19,11 @@
         },
         {
             "level": 49,
-            "species": "SPECIES_CRUSTLE"
+            "species": "SPECIES_DONPHAN"
         },
         {
             "level": 49,
-            "species": "SPECIES_DONPHAN"
+            "species": "SPECIES_RHYPERIOR"
         },
         {
             "level": 49,
@@ -34,16 +34,16 @@
             "species": "SPECIES_DONPHAN"
         },
         {
-            "level": 49,
-            "species": "SPECIES_RHYPERIOR"
-        },
-        {
-            "level": 49,
-            "species": "SPECIES_RHYPERIOR"
+            "level": 50,
+            "species": "SPECIES_GARGANACL"
         },
         {
             "level": 50,
-            "species": "SPECIES_RHYPERIOR"
+            "species": "SPECIES_GARGANACL"
+        },
+        {
+            "level": 50,
+            "species": "SPECIES_DONPHAN"
         },
         {
             "level": 50,

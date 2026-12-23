@@ -111,7 +111,9 @@
             "TM86"
         ],
         "by_tutor": [],
-        "egg_moves": []
+        "egg_moves": [
+            "MOVE_TAIL_GLOW"
+        ]
     },
     "evolutions": [],
     "offspring": "SPECIES_XURKITREE",

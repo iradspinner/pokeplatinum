@@ -15,10 +15,9 @@ the fights are scripted once the teams are final.
 | Darach, Castle Valet | Wake (44) | The Pokemon Mansion on Route 212 | Access to the Mansion | A double battle as one trainer, Darach's own class (his sprite already shows Caitlin beside him) |
 | Thorton, Factory Head | Byron (53) | The heart of Fuego Ironworks, in the building now named "Ironworks Hall" (the name Ian approved) | The player picks one of the two starter lines they did not choose, fully evolved at level 40, a capture of its own | Opens in a permanent Trick Room (Saturn 2's mechanism) |
 | Argenta, Hall Matron | Byron (53), in Barry 5's stretch | Pal Park lobby's north gallery, once the Pal Park partner double is won | Three Bottle Caps, once (Ian, 2026-12-22, who took out the Gold one; `archive/splits/argenta-place.md`) | Ordinary |
-| Palmer, Tower Tycoon (undecided, Ian 2026-10-31) | Galactic (65) or League (78) | The Battle Zone, or a Route 224 opened as the last optional boss before the Champion | Large rewards | Ordinary |
+| Palmer, Tower Tycoon | Barry (71), the last optional boss before the Elite Four | The mouth of Route 224, through Victory Road's side rooms, once Barry 6 is beaten (Ian, 2026-12-22; `league-build.md`) | Ian's to name; nothing yet | Ordinary |
 
-Dahlia's, Darach's, Thorton's and Argenta's placements are settled;
-Palmer's is tentative.
+All five placements are settled.
 
 ## Ian's draft teams (2026-09-27)
 
@@ -26,7 +25,7 @@ Levels are placeholders until Ian sets them.
 
 | Brain | Pokemon |
 |---|---|
-| Palmer | Dragonite, Heatran, Cresselia, Milotic, Rhyperior, Xurkitree |
+| Palmer | Dragonite, Heatran, Cresselia, Milotic, Rhyperior, Xurkitree, at 70 and 71 (Claude's draft sets, 2026-12-22, `league-build.md`; free slot `dummy_125`) |
 | Thorton | Toxapex, Bronzong, Dusclops, Ferrothorn, Turtonator, Guzzlord, all at 47 (Ian's six and his answers, 2026-10-31, `archive/splits/byron-brains-check.md`; free slot `dummy_077`) |
 | Dahlia | Cloyster, Slowbro, Rapidash, Togekiss, Leafeon, Lopunny, all at 40 (Ian's six, 2026-10-31, `archive/splits/dahlia-check.md`; free slot `dummy_007`) |
 | Darach (double) | Galarian Rapidash, Corviknight, Sinistcha, Armarouge, Galarian Articuno, Entei, all at 44 (Ian's six, 2026-10-31, `archive/splits/darach-check.md`; free slot `dummy_008`), at about Wake's difficulty |
@@ -69,6 +68,10 @@ Galarian Articuno replaces Sigilyph, which is not in the game (Ian,
   ordinary single battle. Her six are Ian's, all at 50. Her win gives
   three Bottle Caps once, under `FLAG_UNUSED_0x054D` (Ian, 2026-12-22; the
   Gold one of 2026-11-01 is gone). Needs: Ian's in-game check.
+- Palmer: placed (2026-12-22, `league-build.md`). He asks before his fight, an
+  ordinary single battle, and turns the player back at the neck north of him
+  until they are Champion. Needs: Ian's word on his sets, his prize, and the
+  in-game check.
 - Dahlia, Darach and Argenta joined Thorton in `fights.json` (Ian,
   2026-11-01: "Add her along with Dahlia and Darach"), each in its split's
   story order with no honour cap of its own. Goal 3 reads Dahlia and

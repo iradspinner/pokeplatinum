@@ -102,13 +102,12 @@ def main():
                     str(sorted(hits))))
     groups = progression.group_of(sidecar)
     # Its three floors are in the Barry split since 2026-09-27 (cap 71, after
-    # Volkner and before the Elite Four), with the rest of the post-Volkner way.
-    results.append(("Victory Road's side rooms are post-game and its three floors are in "
-                    "the Barry split",
-                    all(entries["encounters_victory_road_" + s]["split"] == "Post"
-                        for s in ("1f_room_1", "1f_room_2", "1f_room_3"))
-                    and all(entries["encounters_victory_road_" + s]["split"] == "Barry"
-                            for s in ("1f", "2f", "b1f"))
+    # Volkner and before the Elite Four), with the rest of the post-Volkner way,
+    # and its side rooms with them since 2026-12-22, when the way to Palmer on
+    # Route 224 opened before the League.
+    results.append(("Victory Road's three floors and its side rooms are in the Barry split",
+                    all(entries["encounters_victory_road_" + s]["split"] == "Barry"
+                        for s in ("1f", "2f", "b1f", "1f_room_1", "1f_room_2", "1f_room_3"))
                     and groups["encounters_victory_road_1f"] == ("Victory Road", "distinct"), ""))
 
     # -- the top rung (Ian, 2026-09-26) ---------------------------------------

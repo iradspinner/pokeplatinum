@@ -126,6 +126,8 @@ STORY_REVISITS = {
                     "on the way from Eterna to Hearthome (its aces are 30)",
     "flint_volkner": "the Fight Area, first reached in the Galactic split, fought in the "
                      "Barry split once the Beacon Badge is won",
+    "palmer": "Route 224's mouth, whose own table and trainers stay past the League, fought in "
+              "the Barry split through Victory Road's side rooms (2026-12-22)",
 }
 
 _HEADER = re.compile(r"\[(MAP_HEADER_\w+)\] = \{(.*?)\n    \},", re.S)
