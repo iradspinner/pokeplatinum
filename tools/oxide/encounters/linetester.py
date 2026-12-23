@@ -1052,12 +1052,58 @@ def build(setup):
 _BOXES = {}
 
 
+def story_fight(f):
+    """The fights.json entry of a goal 3 row, or {} for an Ace Trainer."""
+    return next((x for x in bdata.fights()["fights"] if x["key"] == f["story"]), {}) if f["story"] else {}
+
+
+def hidden_teams(f):
+    """[(slug, name, variant)] for a boss with hidden teams (Cyrus 3), whose
+    team follows the save file and not the starter: each is a fight of its
+    own here. The first keeps the plain slug, which its readings and saved
+    drafts use."""
+    names = story_fight(f).get("hidden")
+    if not names:
+        return []
+    return [(f["slug"] + (f":{names[t['constant']].lower()}" if v else ""), names[t["constant"]], v)
+            for v, t in enumerate(plgoal3.trainers_of(f)) if t["constant"] in names]
+
+
+def find_fight(slug):
+    """(goal 3's row, the hidden team's variant or None) for a slug the fight
+    list gave."""
+    f = next((x for x in plgoal3.fights() if x["slug"] == slug.split(":")[0]), None)
+    if f is not None:
+        teams = hidden_teams(f)
+        v = next((v for s, _n, v in teams if s == slug), None)
+        if v is not None or (not teams and slug == f["slug"]):
+            return f, v
+    raise Refused(f"goal 3 has no single battle {slug}")
+
+
+def box_level(f, trainer):
+    """The level the player's box stands at: the scorer's rule, but the
+    split's cap where fights.json says a boss sets no cap of its own though
+    its ace stands under the split's ("no_own_cap")."""
+    if story_fight(f).get("no_own_cap"):
+        return fs.fight_cap(f["split"], f["story"])
+    return plgoal3.level(f, trainer)
+
+
 def reading_fights():
     """Goal 3's single battles, the fights a reading reads, each with its
-    trainers' files so the Trainers tab can open one."""
+    trainers' files so the Trainers tab can open one. A boss's hidden teams
+    are listed one by one."""
     stems = {t["tr_id"]: t["stem"] for t in bdata.oxide_trainers().values()}
-    return [{"slug": f["slug"], "name": f["name"], "split": f["split"], "kind": f["kind"],
-             "stems": [stems[i] for i in f["ids"] if i in stems]} for f in plgoal3.fights()]
+    out = []
+    for f in plgoal3.fights():
+        row = {"slug": f["slug"], "name": f["name"], "split": f["split"], "kind": f["kind"],
+               "stems": [stems[i] for i in f["ids"] if i in stems]}
+        teams = hidden_teams(f)
+        ts = plgoal3.trainers_of(f) if teams else []
+        out += [dict(row, slug=slug, name=f"{f['name']}, {name}", stems=[ts[v]["stem"]])
+                for slug, name, v in teams] or [row]
+    return out
 
 
 def latest_reading(slug, seed, labels):
@@ -1084,22 +1130,24 @@ def latest_reading(slug, seed, labels):
 
 
 def reading_box(slug, seed):
-    """A reading's box as plgoal3 reads it (roll, cut, met, level, records),
-    with the reading's six and movesets where one has chosen them."""
+    """A reading's box as plgoal3 reads it (roll, cut, met, records), at
+    box_level's level, with the reading's six and movesets where one has chosen them."""
     k = (slug, int(seed))
     if k in _BOXES:
         return _BOXES[k]
-    f = next((x for x in plgoal3.fights() if x["slug"] == slug), None)
-    if f is None:
-        raise Refused(f"goal 3 has no single battle {slug}")
+    f, team = find_fight(slug)
     whole = plgoal3.roll(f["split"], int(seed))
     caught = plgoal3.cut(whole, f)
     key, v, trainer = plgoal3.met(f, whole[0].species)
-    lvl = plgoal3.level(f, trainer)
+    name = f["name"]
+    if team is not None:
+        v, trainer = team, plgoal3.trainers_of(f)[team]
+        name = next(f"{name}, {n}" for _s, n, i in hidden_teams(f) if i == team)
+    lvl = box_level(f, trainer)
     recs = plgoal3.records(caught, f, lvl, int(seed))
     labels = [r["label"] for r in recs]
     stock = fs.player_items(f["split"])
-    out = {"slug": slug, "seed": int(seed), "fight": key, "variant": v, "name": f["name"], "split": f["split"],
+    out = {"slug": slug, "seed": int(seed), "fight": key, "variant": v, "name": name, "split": f["split"],
            "level": lvl, "trainer": trainer.get("name"), "starter": whole[0].species,
            "foes": [f"{m['species']} {m['level']}" for m in trainer["party"]],
            "members": [{"label": r["label"], "species": r["species"], "constant": r["constant"],
@@ -1273,7 +1321,7 @@ def full_box(slug, seed):
     if k in _FULL:
         return _FULL[k]
     box = reading_box(slug, seed)
-    f = next(x for x in plgoal3.fights() if x["slug"] == slug)
+    f, _team = find_fight(slug)
     split, cap, places = f["split"], box["level"], plgoal3.places(f)
     names, blob, have = plteam.move_names(), fs.calc.blob()["poks"], copies(split)
     machines, tutors = pokedex.machines(bdata.ROOT), bpool._tutor_splits()
@@ -2647,7 +2695,7 @@ def setup_from_calc(req):
     f = next((x for x in plgoal3.fights() if x["slug"] == slug), None) if slug else None
     if f is not None:
         try:
-            level = plgoal3.level(f, fight_trainers(key)[1][v])
+            level = box_level(f, fight_trainers(key)[1][v])
         except Exception:
             level = None
     return {"source": "calc", "fight": key, "variant": v, "branch": req.get("branch") or None,
