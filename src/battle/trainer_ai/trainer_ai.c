@@ -4364,6 +4364,12 @@ static BOOL AI_HasPartyMemberWithSuperEffectiveMove(BattleSystem *battleSys, Bat
         return FALSE;
     }
 
+    // Oxide, vanilla fix (Ian, 2026-12-24). In doubles the last hit can come from our own
+    // partner (Discharge, Earthquake), and vanilla then brought in a counter to that partner.
+    if (BattleSystem_GetBattlerSide(battleSys, battleCtx->moveHitBattler[battler]) == BattleSystem_GetBattlerSide(battleSys, battler)) {
+        return FALSE;
+    }
+
     aiSlot1 = battler;
     if ((BattleSystem_GetBattleType(battleSys) & BATTLE_TYPE_TAG) || (BattleSystem_GetBattleType(battleSys) & BATTLE_TYPE_2vs2)) {
         aiSlot2 = aiSlot1;
