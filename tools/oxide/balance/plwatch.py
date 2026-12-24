@@ -38,6 +38,7 @@ TABLE = "docs/oxide/last-reading.md"
 STORE = "tools/oxide/balance/difficulty.json"
 AT = "02:30"                                                # the timer's hour, by the PC's clock
 MOVED = 0.10                                                # a change in the share won worth a line, new sixes and all
+LEAGUE = False       # whether the League is read as one fight too: once its picker plays it well enough to trust (tracker)
 
 
 # ---- what was read ---------------------------------------------------------------------------------------
@@ -146,8 +147,8 @@ def quick(last, tip):
     run = f"quick-{tip[:9]}"
     tree(tip)
     code, _out = reading("tools.oxide.balance.plreread", "--was", last["run"], "--run", run)
-    if not code and os.path.isdir(os.path.join(RUNS, last["run"], "league")):
-        reading("tools.oxide.balance.plleague", "--was", last["run"], "--run", run, "--procs", "22")
+    if LEAGUE and not code and os.path.isdir(os.path.join(RUNS, last["run"], "league")):
+        reading("tools.oxide.balance.plleague", "--was", last["run"], "--run", run, "--procs", "16")
     return run, code
 
 
@@ -159,7 +160,9 @@ def night(last, tip):
         return run, code
     # The League as one fight, which the bosses' own readings are not. If it
     # stops, the bosses are still stored.
-    league, _out = reading("tools.oxide.balance.plleague", "--run", run, "--procs", "22")
+    league = 1
+    if LEAGUE:
+        league, _out = reading("tools.oxide.balance.plleague", "--run", run, "--procs", "16")
     text = side_by_side(each_boss(last["run"]), each_boss(run),
                         f"The bosses on {tip[:9]}, against {last['commit'][:9]} ({datetime.date.today().isoformat()})")
     code, _out = reading("tools.oxide.balance.plgoal3", "--run", run, "--store", "--commit", tip[:9])

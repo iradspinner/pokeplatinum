@@ -94,7 +94,8 @@ def a_night(home):
             a_result(runs, run, "roark", 1, "Roark", 0.75, 2.0)
             a_result(runs, run, "roark", 2, "Roark", 0.85, 1.0)
         return 0, ""
-    kept = pw.ROOT, pw.RUNS, pw.TREE, pw.reading, pw.can_change, pw.git
+    kept = pw.ROOT, pw.RUNS, pw.TREE, pw.reading, pw.can_change, pw.git, pw.LEAGUE
+    pw.LEAGUE = True
     git = pw.git
     pw.ROOT, pw.RUNS, pw.TREE = repo, runs, os.path.join(home, "tree")
     pw.reading, pw.can_change, pw.git = reading, lambda *_a: True, lambda *a, at=repo: git(*a, at=at)
@@ -102,7 +103,7 @@ def a_night(home):
         code = pw.go("night")
         again = pw.go("night")
     finally:
-        pw.ROOT, pw.RUNS, pw.TREE, pw.reading, pw.can_change, pw.git = kept
+        pw.ROOT, pw.RUNS, pw.TREE, pw.reading, pw.can_change, pw.git, pw.LEAGUE = kept
     branch = f"claude/reading-{tip[:9]}"
     table = sh("git", "show", f"{branch}:{pw.TABLE}", at=os.path.join(home, "origin"))
     check("a night reads the whole game and stores it, once",

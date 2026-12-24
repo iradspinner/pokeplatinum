@@ -53,7 +53,7 @@ LAST = len(SLUGS) - 1
 RUNS, UNLUCKY = 300, 100             # whole runs a reading plays
 RACE = dict(top=24, first=((3, 16), (8, 12)), new=((3, 12), (8, 8)), breed=24, generations=5,
             last=((32, 12),), keep=12, step=3)         # each "fight" of the race is all five
-CLIMB = dict(generations=5, breed=40, look=3, new=10, keep=5)
+CLIMB = dict(generations=12, breed=100, look=5, new=10, keep=6)
 KEEP = 0.6                           # what of the odds a member lost leaves, before they are read
 LOSS = 0.06                          # the most the search makes of a lost fight, for the damage done
 SCREENED = 28                        # catches the sixes on paper are drawn from, the best against each enemy added
@@ -302,14 +302,18 @@ def arriving(six, mask):
 
 def worths(i, onward):
     """What the search is to make of this fight's endings (Search.result): a
-    loss next to nothing, a win what `onward` says of the survivors. The odds of
-    finishing with all six are stretched to 1, because the search is set for
-    worths between 0 and 1: at Aaron's door the odds themselves can be so small
-    that it would see no difference between a good turn and a bad one."""
+    loss next to nothing, a win by what `onward` says of the survivors. The
+    odds of finishing with all six are stretched to 1, because the search is set
+    for worths between 0 and 1. And where one member lost costs more than KEEP
+    says, which it does at every door but the last, the odds are bent until it
+    costs that much: they keep their order, but a player taught that three wins
+    in four are worth nothing learns nothing from them."""
     if i == LAST:
         return {"lost": 0.0, "hurt": LOSS, "onward": None}
     top = max(onward[i])
-    return {"lost": 0.0, "hurt": LOSS, "onward": [LOSS + (1 - LOSS) * x / top for x in onward[i]]}
+    one_down = float(np.mean([onward[i][63 & ~(1 << j)] for j in range(6)])) / top
+    bend = min(1.0, float(np.log(KEEP) / np.log(min(one_down, 0.999)))) if one_down > 0 else 1.0
+    return {"lost": 0.0, "hurt": LOSS, "onward": [LOSS + (1 - LOSS) * (x / top) ** bend for x in onward[i]]}
 
 
 def chance(i, r, onward):
@@ -784,6 +788,7 @@ def numbers(rows):
     n = len(rows)
     out = pick.numbers(rows)
     out["difficulty"] = round(out["faints"] + 40 * (1 - out["won"]), 2)
+    out["doors"] = sum(f["won"] for r in rows for f in r["fights"]) / n      # of the five, beaten in a run
     out["used"] = sum(r["used"] for r in rows) / n
     out["each"] = []
     for i, slug in enumerate(SLUGS):
@@ -892,8 +897,8 @@ def written(out_dir, six, player, onward, real, unlucky, took, t0, log, **more):
     with open(path + ".part", "w") as fh:
         json.dump(out, fh, indent=1)
     os.replace(path + ".part", path)
-    log(f"  the League, box {out['seed']}: {r['won']:.0%} of runs beat all five, {r['faints']:.2f} faints a run, difficulty "
-        f"{r['difficulty']}; very unlucky {u['won']:.0%}; {out['minutes']} minutes: " + ", ".join(names))
+    log(f"  the League, box {out['seed']}: {r['won']:.0%} of runs beat all five, {r['doors']:.2f} of them on average, "
+        f"{r['faints']:.2f} faints a run; very unlucky {u['won']:.0%}; {out['minutes']} minutes: " + ", ".join(names))
     for e in r["each"]:
         log(f"    {e['boss'].title()}: walked up to with {e['walked_in']:.1f}, won {e['won']:.0%}, {e['faints']:.2f} faints, "
             f"{e['lost_here']:.0%} of runs end here")

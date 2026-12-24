@@ -74,6 +74,10 @@ def the_worth(st, six):
     check("a loss is worth less than any win, however few are left", w["lost"] + w["hurt"] < min(w["onward"][1:]))
     check("small odds are stretched until all six standing are worth 1", w["onward"][63] == 1
           and abs((w["onward"][7] - league.LOSS) / (1 - league.LOSS) - 0.5) < 1e-9)
+    steep = [[0.0] + [0.1 ** (6 - league.SIZE[m]) for m in range(1, 64)] for _ in range(4)]
+    bent = league.worths(0, steep)["onward"]
+    check("where a member lost costs nine tenths, the player is told KEEP, and the order stays",
+          abs((bent[31] - league.LOSS) / (1 - league.LOSS) - league.KEEP) < 1e-9 and bent[63] > bent[31] > bent[15] > bent[7])
     s, bases = league.seated(0, six)
     b = league.door(bases, six.fights[0], league.arriving(six, 0b000111), s)[0][1]
     for m in b.b.mons:
