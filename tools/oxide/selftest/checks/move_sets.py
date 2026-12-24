@@ -97,7 +97,7 @@ def belch(t):
 
 @check("7/32", "Electro Ball by Speed ratio")
 def electro_ball(t):
-    slow, even = wall(ivs=0), mon("mew", ["splash"], level=70, ability="battle armor")
+    even = mon("mew", ["splash"], level=70, ability="battle armor")
     for foe, low, high, what in ((mon("shuckle", ["splash"], ability="battle armor"), 1.4, 1.9, "four times as fast, 150 against 90"),):
         t.ratio(t.average(mew("electro ball"), foe, 3), t.average(mew("thunderbolt"), foe, 3), low, high, what)
     t.ratio(t.average(mew("electro ball"), even, 3), t.average(mew("thunderbolt"), even, 3), .35, .75, "slower than the foe, 40 against 90")

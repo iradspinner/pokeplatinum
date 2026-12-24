@@ -155,11 +155,6 @@ def range_to_platinum(value):
     return value.bit_length()
 
 
-def platinum_to_range(index):
-    """The inverse, for writing a donor-shaped value back out."""
-    return 0 if index == 0 else 1 << (index - 1)
-
-
 def type_to_oxide(value):
     """A donor type id as an Oxide one. Only ever call this on a donor record:
     Platinum's own Curse really is type 9, TYPE_MYSTERY."""

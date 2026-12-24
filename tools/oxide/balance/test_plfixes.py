@@ -7584,7 +7584,7 @@ def main():
     b.dice, b.rng = pl.RunDice(rng, True), rng
     geo = boss(b, "Geodude")
     geo.turns_in = 1
-    rollout, throw = mv(geo, "Rollout"), mv(geo, "Rock Throw")
+    rollout = mv(geo, "Rollout")
     plain = [b.damage(geo, b.p.cur(), rollout, crit=False, roll=15)]
     geo.curled = True
     fs.rollout_after(geo, rollout, True)

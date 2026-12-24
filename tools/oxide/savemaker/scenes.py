@@ -124,11 +124,13 @@ scene("Toxic Orb from Clayton", ("cynthia", "victory_road_2f", 23, 27, "down"), 
       beats=["TRAINER_VETERAN_CLAYTON"], gets={"ITEM_TOXIC_ORB": 1})
 scene("Ability Patch and TM64 from Jose", ("volkner", "route_228", 777, 330, "up"), "&ACE_TRAINER_JOSE &ACE_TRAINER_JOSE",
       beats=["TRAINER_ACE_TRAINER_JOSE"], gets={"ITEM_ABILITY_PATCH": 1, "ITEM_TM64": 1})
-# Evan and Mary float side by side, so one tile brings both, and each prize still comes.
+# Evan and Mary float side by side, so one tile brings both, and each prize still comes. Haley and
+# Sheltin swim up and down, so it is chance who is met first and whether Evan and Mary fight one by one
+# or as a pair. The prizes are the check, since only a win gives them.
 scene("the Dragon Scale and DeepSeaScale from Evan and Mary", ("byron", "route_213", 663, 836, "down"), "&SWIMMER_MARY &SWIMMER_MARY",
-      beats=["TRAINER_SWIMMER_HALEY", "TRAINER_SWIMMER_EVAN", "TRAINER_SWIMMER_MARY"], gets={"ITEM_DRAGON_SCALE": 1, "ITEM_DEEPSEASCALE": 1})
+      gets={"ITEM_DRAGON_SCALE": 1, "ITEM_DEEPSEASCALE": 1})
 scene("the DeepSeaTooth from Sheltin", ("byron", "route_213", 663, 836, "down"), "&SWIMMER_SHELTIN*4",
-      beats=["TRAINER_SWIMMER_SHELTIN"], gets={"ITEM_DEEPSEATOOTH": 1})
+      gets={"ITEM_DEEPSEATOOTH": 1})
 scene("the two Brine TMs on Route 210", ("byron@celestic_town", "route_210_north", 570, 537, "up"), "&BLACK_BELT &BLACK_BELT",
       says=["How does Defog work?"], gets={"ITEM_TM55": 2}, undo=["FLAG_UNUSED_0x03CE"])
 scene("the Lum Berry in Eterna's flats", ("fantina@cycle_shop", "eterna_city_condominiums_2f", 8, 5, "down"),
@@ -347,9 +349,10 @@ scene("Victory Road's section", ("barry 6@victory_road_1f", "pokemon_league", 85
       "%851,597 play" + PC + "down*4 wait talk", says=SHUT, ends="victory_road_1f", **ON_Y)
 
 # -- Barry and Dawn answer each starter --------------------------------------
+# On Route 203 Youngster Rory's eye is on the tile before Barry's.
 for _pick, _theirs, _hers in (("SCORBUNNY", "Piplup", ""), ("PIPLUP", "Turtwig", "")):
-    scene(f"Barry on Route 203 against {_pick.title()}", ("roark@route_203", "route_203", 194, 758, "right"), "right*2 play",
-          beats=[f"TRAINER_RIVAL_ROUTE_203_{'CHIMCHAR' if _pick == 'SCORBUNNY' else _pick}"], starter="SPECIES_" + _pick)
+    scene(f"Barry on Route 203 against {_pick.title()}", ("roark@route_203", "route_203", 194, 758, "right"), "right play right play",
+          beats=["TRAINER_DUMMY_495", f"TRAINER_RIVAL_ROUTE_203_{'CHIMCHAR' if _pick == 'SCORBUNNY' else _pick}"], starter="SPECIES_" + _pick)
 for _pick, _name in (("TURTWIG", "TURTWIG"), ("SCORBUNNY", "CHIMCHAR")):
     scene(f"Barry in Pastoria against {_pick.title()}", ("wake@pastoria_city", "pastoria_city", 589, 830, "up"), "up*2 play",
           beats=[f"TRAINER_RIVAL_PASTORIA_CITY_{_name}"], undo=[("VAR_PASTORIA_CITY_STATE", 1), ("FLAG_HIDE_PASTORIA_CITY_RIVAL", 1)], starter="SPECIES_" + _pick)

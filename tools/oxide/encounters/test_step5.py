@@ -162,8 +162,6 @@ def check_audit(results):
 
 
 def check_per_area(results):
-    root = model.repo_root()
-    listed = audit.on_list(root)
     areas = [a for a in model.load_all() if a.has_land]
     # Swarms, the Poke Radar and the GBA dual slots are turned off in Oxide
     # (Ian, 2026-09-26): the lists keep their shape, since the format and

@@ -200,7 +200,7 @@ def check_caught_is_global(results):
                     f"{len(improved)} tables, e.g. "
                     f"{improved[0] if improved else '-'}"))
 
-    d = get(f"/api/area/encounters_route_201")
+    d = get("/api/area/encounters_route_201")
     bidoof = [s for s in d["slots"] if s["species"] == "SPECIES_FLETCHLING"]
     results.append(("slots report caught state",
                     bidoof and all(s["caught"] for s in bidoof), ""))
@@ -346,14 +346,14 @@ def check_lines_dupe_out(results):
 def check_plan_endpoint(results):
     """The planner over HTTP, the way the page calls it."""
     post("/api/caught", {"clear": True})
-    d = get("/api/plan?area=encounters_route_214&species=SPECIES_GROWLITHE"
-            "&kind=land")
+    # A species the table holds today, since the tables are redesigned.
+    species = model.load_area("encounters_route_214").slots[0][0]
+    d = get(f"/api/plan?area=encounters_route_214&species={species}&kind=land")
     results.append(("GET /api/plan returns a front with prose",
                     d.get("front") and len(d["lines"]) == len(d["front"]),
                     f"{len(d.get('front', []))} points"))
     results.append(("plan prose names species, not constants",
                     all("SPECIES_" not in s for s in d.get("lines", [])), ""))
-    code, err = post("/api/caught", {"clear": True})
     d2 = get("/api/plan?area=encounters_route_214&species=SPECIES_NOPE")
     results.append(("plan for an absent species has no front",
                     not d2.get("front"), ""))
@@ -687,7 +687,7 @@ def main():
     results = []
     try:
         for check in (check_endpoints, check_display_names,
-                      check_caught_is_global, check_lines_dupe_out,
+                      check_caught_is_global, check_lines_dupe_out, check_plan_endpoint,
                       check_water_tables, check_time_layers, check_time_layer_catch, check_rejections,
                       check_edit_is_local, check_no_colour_literals, check_dim_theme,
                       check_faces_and_switch, check_team_sheet, check_alpha, check_alpha_notes):

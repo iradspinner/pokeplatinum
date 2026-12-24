@@ -528,7 +528,6 @@ def check_pairs(results, root):
     import tempfile
     entries = trainers.pair_entries()
     rows = trainers.pair_rows(root)
-    by_label = {r["label"]: r for r in rows}
     files = set(trainers.stems(root))
     unmatched = sorted({st for p in entries for st in p["stems"] if st not in files})
     results.append(("every pair the finder names has a row, so the tab and the scores agree "

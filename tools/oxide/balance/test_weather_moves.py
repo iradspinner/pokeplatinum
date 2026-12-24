@@ -8,7 +8,6 @@ own layout.
 Writes nothing.
 """
 import json
-import os
 import sys
 
 from .. import verify_narcs

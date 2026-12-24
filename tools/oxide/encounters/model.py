@@ -116,18 +116,23 @@ class _RefReader:
 _READERS = {}
 
 
+def ref_text(root, path, ref):
+    """A file as a git ref has it, or None when the ref has no such file."""
+    reader = _READERS.get(root)
+    if reader is None or not reader.alive():
+        reader = _READERS[root] = _RefReader(root)
+    return reader.read(f"{ref}:{path}")
+
+
 def _read(path, ref=None):
     """Read a repo-relative path from the working tree, or from a git ref."""
     root = repo_root()
     if ref is None:
         with open(os.path.join(root, path), encoding="utf-8") as f:
             return f.read()
-    reader = _READERS.get(root)
-    if reader is None or not reader.alive():
-        reader = _READERS[root] = _RefReader(root)
-    spec = f"{ref}:{path}"
-    text = reader.read(spec)
+    text = ref_text(root, path, ref)
     if text is None:
+        spec = f"{ref}:{path}"
         raise subprocess.CalledProcessError(128, ["git", "show", spec],
                                             stderr=f"fatal: no file at {spec}")
     return text

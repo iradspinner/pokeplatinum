@@ -279,7 +279,6 @@ input.lv { width: 48px; font-family: var(--mono); font-variant-numeric: tabular-
 .finding { padding: 5px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
 .finding .rule { font-family: var(--mono); color: var(--warn); margin-right: 5px; }
 .finding.error .rule { color: var(--error); }
-.finding .asp { color: var(--faint); }
 
 
 
@@ -751,8 +750,6 @@ table.facts td { padding: 1px 0; }
 .met b { font-weight: 600; }
 .met .sub { color: var(--dim); font-size: 14.5px; }
 .met .share { font-family: var(--mono); color: var(--mass); }
-.mx { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
-.mx span { font-size: 14px; }
 
 /* ---- the calculator view ----------------------------------------------- */
 /* One column, the frame filling it under the save bar. Still a grid, so
@@ -930,7 +927,6 @@ table.was td.old { color: var(--dim); text-decoration: line-through; }
 .tile .k { font-size: 13px; color: var(--dim); }
 .tile .v { font: 600 26px/1.25 var(--mono); }
 .tile .v.words { font: 700 17px/1.4 var(--sans); margin-top: 4px; }
-.flagchips { display: flex; flex-wrap: wrap; gap: 6px; }
 #movemid .card h3 { margin: 4px 0 0; font-size: 15px; color: var(--dim); }
 .learners { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 2px 18px; }
@@ -1079,16 +1075,10 @@ table.was td.old { color: var(--dim); text-decoration: line-through; }
 .hpbar span { display: block; height: 100%; background: var(--mass); }
 .hpbar span.low { background: var(--act); }
 .hpbar span.crit { background: var(--error); }
-.btbench { display: flex; flex-wrap: wrap; gap: 4px; font-size: 14.5px; }
-.btbench span { padding: 0 6px; border: 1px solid var(--rule); border-radius: 3px; white-space: nowrap; }
-.btbench .down { color: var(--faint); text-decoration: line-through; }
 #btmain table.grid td, #btmain table.grid th { font-size: 15.5px; padding: 3px 8px; }
 #btmain table.grid td.p { font-family: var(--mono); color: var(--mass); font-weight: 600; text-align: right; }
 #btmain details summary { cursor: pointer; color: var(--dim); font-size: 15px; }
 .btrolls { font: 14px/1.5 var(--mono); color: var(--dim); }
-.btmenu { display: flex; flex-wrap: wrap; gap: 6px; }
-.btmenu button.on { background: var(--place-bg); border-color: var(--place-ink); color: var(--place-ink);
-  font-weight: 700; }
 .btcheck { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 4px 0;
   border-bottom: 1px solid var(--rule); font-size: 15.5px; align-items: center; }
 .btcheck select { max-width: 260px; font-size: 14.5px; }
@@ -1100,10 +1090,6 @@ table.was td.old { color: var(--dim); text-decoration: line-through; }
 .btout .pc { font-family: var(--mono); color: var(--mass); font-weight: 600; }
 .btout .ev { color: var(--dim); }
 .btout.on { background: var(--place-bg); }
-.btpick { flex-direction: row !important; align-items: center; gap: 6px !important; color: var(--ink) !important; }
-.btset { border-top: 1px solid var(--rule); padding-top: 6px; display: flex; flex-direction: column; gap: 3px; }
-.btset select { font-size: 14.5px; }
-.btset .mvs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
 /* The turn list (Ian, 2026-12-23: the tree's text was gone past about 20
    turns). The line being played runs flat down the column, one turn a row,
    and a row may take two lines. Only a second way tried from the same
@@ -2901,10 +2887,6 @@ try { TRSORT = localStorage.getItem("oxidex-trainer-order") === "score" ? "score
 let TRPANE = "trainer";
 // A move constant's type, for its colour.
 let TRTYPE = new Map();
-const moveStyle = c => {
-  const t = TRTYPE.get(c);
-  return t ? ` style="--t: var(--type-${t.toLowerCase()})"` : "";
-};
 // A move constant's numbers and description, for its hover text.
 let TRMOVE = new Map();
 const MOVEKIND = { PHYSICAL: "physical", SPECIAL: "special", STATUS: "status" };

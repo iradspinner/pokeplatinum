@@ -4,7 +4,6 @@ put() replaces a reading in place; the formula is Ian's.
 
     PYTHONPATH=. python3 -m tools.oxide.balance.test_difficulty
 """
-import json
 import os
 import shutil
 import sys

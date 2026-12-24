@@ -439,9 +439,6 @@ def sweep_leftovers(buf, decoded, movements, header_end):
         j = i
         while j < len(buf) and not covered[j]:
             j += 1
-        region = (i, j)
-        # a region often opens with the `.balign 4, 0` that precedes whatever
-        # follows, and closes with more of the same before the next block
         # a region often opens with the `.balign 4, 0` that precedes whatever
         # follows, and can close with more padding before the next block. Only
         # leading zeros are skipped outright; trailing ones are allowed for by
@@ -710,9 +707,6 @@ def main():
                     help="use the base ROM's command meanings (see BASE_ROM_OVERRIDES)")
     a = ap.parse_args()
     use_base_rom_table(a.base_rom)
-
-    import ndspy.narc
-    import ndspy.rom
 
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from import_base_rom import Rom

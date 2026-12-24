@@ -123,16 +123,6 @@ def save_records(path, split, lift=False):
     return out
 
 
-def box_from(source, split, rng):
-    """One box by its source: "random" (a random run), "planned" (the
-    simulator's best-play run) or "save:<path>" (a real save)."""
-    if source == "planned":
-        return planned_box(split)
-    if source.startswith(("save:", "savecap:")):
-        return _SAVE_BOX.get(split) or save_box(source.split(":", 1)[1], split)
-    return random_box(split, rng)
-
-
 def random_box(split, rng):
     """[species constant] of one run's box by the split's end, each at the
     stage it reaches by the cap, the starter first."""
