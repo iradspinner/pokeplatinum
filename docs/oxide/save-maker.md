@@ -44,3 +44,8 @@ the player on each column before Maylene's badge and on none after it; Psychic
 Abigail stops the player on the straight way down, and the way opens once she
 is beaten; and Snowpoint's move tutor froze the game, the fault the code check
 of the same day had found by reading.
+
+Later that day it played the Lost Tower's keeper and graves with up
+to 58 Pokemon lost. `make()` takes an `edit` that can add boxed Pokemon, fallen marks,
+nicknames and a battle log, and `Game.said` reads the text of the message on
+screen.

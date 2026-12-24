@@ -18,6 +18,75 @@
         "and you have no business here, there\f",
         "is no need to go up."
       ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Keeper_ITendTheStones",
+      "en_US": [
+        "I tend the stones of the departed, so\n",
+        "that none of them are forgotten.\r"
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Keeper_NoneOfYours",
+      "en_US": [
+        "None of yours are among them.\n",
+        "May I never have to carve one."
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Keeper_OneOfYours",
+      "en_US": [
+        "One of your own rests here.\n",
+        "The stone is on this floor.\r"
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Keeper_SomeOfYours",
+      "en_US": [
+        "{STRVAR_1 50, 0, 0} of your own rest here.\n",
+        "The last stone is on floor {STRVAR_1 50, 1, 0}.\r"
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Keeper_GoTheRest",
+      "en_US": [
+        "They went as far as they could with\n",
+        "you. Go the rest of the way for them."
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Grave_Nickname",
+      "en_US": [
+        "{STRVAR_1 1, 0, 0} the {STRVAR_1 0, 1, 0}, level {STRVAR_1 50, 2, 0}.\n",
+        "First met: {STRVAR_1 4, 3, 0}."
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Grave_Species",
+      "en_US": [
+        "{STRVAR_1 0, 1, 0}, level {STRVAR_1 50, 2, 0}.\n",
+        "First met: {STRVAR_1 4, 3, 0}."
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Grave_FellToFoe",
+      "en_US": [
+        "Fell to the {STRVAR_1 0, 4, 0} of\n",
+        "{STRVAR_1 14, 5, 0} {STRVAR_1 28, 6, 0}."
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Grave_FellInBattle",
+      "en_US": [
+        "Fell in battle against\n",
+        "{STRVAR_1 14, 5, 0} {STRVAR_1 28, 6, 0}."
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Grave_Blank",
+      "en_US": [
+        "Nothing is carved on this stone."
+      ]
     }
   ]
 }

@@ -98,6 +98,12 @@ class Game:
         at = self._at(writer.VARS, 2 * self.lay["num_vars"] + n // 8)
         return self.emu.memory.unsigned.read_byte(at) >> n % 8 & 1
 
+    def said(self, lines):
+        """Those of these lines of text, names filled in, that the message on
+        screen holds. The next message writes over it, so ask at each one."""
+        ram = bytes(self.emu.memory.unsigned[0x02200000:0x02400000])    # the heaps; a read takes a second
+        return {line for line in lines if writer.text(line, len(line) + 1)[:-2] in ram}
+
     def beaten(self, trainer):
         with open("generated/trainers.txt", encoding="utf-8") as f:
             ids = [line.split("=")[0].strip() for line in f]

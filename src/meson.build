@@ -195,6 +195,7 @@ pokeplatinum_c = files(
     'scrcmd_fossil.c',
     'scrcmd_game_corner_prize.c',
     'scrcmd_nuzlocke_spin.c',
+    'scrcmd_nuzlocke_memorial.c',
     'scrcmd_system_flags.c',
     'scrcmd_item.c',
     'scrcmd_underground_inventory.c',
