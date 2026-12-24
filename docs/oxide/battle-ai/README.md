@@ -1,5 +1,7 @@
 # How Platinum's trainer AI chooses a move
 
+To see every rule the AI runs on a move, use the lookup: `python3 tools/oxide/ai_lookup.py show "Will-O-Wisp"`, or [its web page](https://claude.ai/artifact/KM2MR8rvD2U2soDNqU8JVn), which also loads a trainer's flags and shows Platinum's rule beside Oxide's (Ian, 2026-12-24). [how-the-ai-plays.md](how-the-ai-plays.md) is its background: scoring, what the AI knows, switching, and every change from vanilla. This folder is the technical write-up behind both.
+
 Phase 4 element 6, first step: understand the AI well enough to predict a change before it is made (tracker, element 6). This file is the engine and the map; the flag routines and the switching logic each have their own file, listed at the end. Everything here was read from the code before element 6's fixes, when `script.s` and the AI's C were still vanilla, so **every line number in these files is vanilla's, on `main`**. The fixes and changes since have shifted lines by about a thousand in `script.s` and by hundreds in `trainer_ai.c`; find a routine by its label, not its number, and read the README's later sections for what each routine now does. The code is the ground truth; where Ian's two references (pokemow.com's Gen 4 Trainer AI pages and lhearachel's gist) disagree with it, the part files say so.
 
 The AI lives in two files. `src/battle/trainer_ai/trainer_ai.c` is the interpreter: it sets up the scores, runs the script, picks the move, and holds the switching and item logic, which are plain C. `src/battle/trainer_ai/script.s` is the script itself, about 9,300 lines (8,100 in vanilla) of commands such as "if the target is asleep, add minus 10", one routine per AI flag. The commands are the `AICmd_*` functions in the C file. The game asks for a move from `src/battle/battle_display.c` line 3590, through `TrainerAI_Main`, but only for a trainer's Pokemon, a roaming legendary, the tutorial battle, or a partner on the player's side (lines 3586 to 3589). **Every other wild Pokemon picks a usable move at random** (lines 3600 to 3612) and never reaches anything described here. That would include both Pokemon in a wild double battle, but Oxide has none: Ian dropped wild double battles on 2026-09-29.
@@ -358,10 +360,19 @@ The Air Balloon. Every check that goes through the type chart already saw it: `I
 
 The simulator does not run `TagStrategy_Gravity` at all, so that row has no mirror there. Two Levitate tests are left: Skill Swap's in Tag Strategy, which is about swapping the ability itself, and the roaming Pokemon's escape test, which no trainer reaches. On 2026-11-02 seven trainers hold an Air Balloon (Leader Wake, Ace Trainer Ernest, Cyclist Kayla, Worker Noel, Picnicker Summer, Ninja Boy Brennan and Scientist Shaun), all in single battles, and Ninja Boy Matthew's Shedinja holds Safety Goggles.
 
+## Taunt into a taunted target, 2026-12-24
+
+Ian, on the Volkner drafts: "you can never put taunt on an enemy Pokemon because they're just going to taunt over and over and over again". The engine fails Taunt into a target already taunted, and Basic never looked, in vanilla or in Oxide, so an AI with nothing better to do chose it again every turn until the first one ran out, 3 to 5 turns later. `Basic_CheckTaunt` now scores it -10, as `Basic_CheckTorment` does for Torment: a VANILLA FIX, ahead of the Oblivious check and outside its Mold Breaker gate. Expert has no Taunt routine and no other flag asks. Two AI Pokemon in a double can still both choose Taunt for the same target on one turn, since each chooses before either moves. `fightai._basic_effect` mirrors it, and the self-playing kit's check `taunt` holds it.
+
+## A hit from its own partner, 2026-12-24
+
+In doubles the AI judged whether to switch by the last move that hit its Pokemon, whoever used it, and then brought in a teammate that resisted that move and could hurt its user. When the user was its own partner (Discharge, Earthquake, Surf), it pulled out a Pokemon that was in no danger, to bring in a counter to its own side. `AI_HasPartyMemberWithSuperEffectiveMove` now answers no to a hit from its own side: a VANILLA FIX (Ian: "Fix it"), switching bug 11, held by the kit's check `ownhit`. The switch to an absorber is a separate rule and unchanged. The simulator's copy of the rule still reads a partner's hit; that matters only in a double battle, which no reading reads yet, so it waits with the other doubles gaps in the tracker's Scheduled list.
+
 ## The parts
 
 | File | Covers |
 |---|---|
+| `how-the-ai-plays.md` | **the player's guide**, shown on the lookup page: scoring, what the AI knows, switching and baiting, and every change from vanilla. Any change to the AI updates it in the same commit, and the page is rebuilt with `ai_lookup.py page` |
 | `basic.md` | the Basic flag: refusing moves that cannot work |
 | `expert-1.md` | the Expert flag, its dispatch and its first half |
 | `expert-2.md` | the Expert flag, second half |
