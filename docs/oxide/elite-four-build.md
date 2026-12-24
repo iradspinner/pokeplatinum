@@ -7,6 +7,16 @@ Ian designs these five teams himself, one after another (from 2026-12-24). They 
 | Aaron | locked in by Ian on 2026-12-24 ("lock it in as shown"), built on `claude/project-thread-mks9wx`, not landed |
 | Bertha, Flint, Lucian, Cynthia | waiting on Ian's designs |
 
+## How the five are judged
+
+Ian's rule, 2026-12-24. The five fights are read as one thing: how hard it is to beat all of them with the same six.
+
+- Between fights the player may heal, restore PP with Leppa Berries, Ethers and Elixirs while they last, and teach TMs over moves. Nothing else: no PC, no replacement, and what faints stays fainted.
+- The player may walk in with a Pokemon already poisoned or burned on purpose, for Guts, Quick Feet and the like. A picker of sixes has to know that.
+- An unplanned death to Aaron, Bertha or even Flint is close to a loss later on. So each fight alone may read easy, and none is compared with a fight like Cyrus 3.
+
+Until all five teams exist, each is read alone, by how often a six comes through with nobody down. That flatters the player, who picks a new six for each reading.
+
 ## Aaron
 
 A single battle, cap 72. The tags are Basic, Evaluate Attack, Expert and Baton Pass. The Baton Pass tag stays because it gets the web down: on turn 1 in 66 of 84 fights with it, 26 of 84 without.
@@ -32,4 +42,6 @@ A single battle, cap 72. The tags are Basic, Evaluate Attack, Expert and Baton P
 
 The quick player is weak, so its numbers only put fights in a rough order.
 
-**Open.** The player has nowhere to get the boots yet. The simulator does not know them, so its fights let rocks hurt Vespiquen. The AI heals only while it is the slower one, so the web, which makes her faster, keeps her from using Heal Order much.
+**The boots for the player** (Ian, 2026-12-24, on a card): Ace Trainer Omar in Victory Road 2F gives a pair when beaten. He is optional, and his Aerodactyl leads with the Stealth Rock they keep off. Played from a made save. The simulator knows the boots too, on his yes the same day.
+
+**Open.** The AI heals only while it is the slower one, so the web, which makes her faster, keeps her from using Heal Order much.
