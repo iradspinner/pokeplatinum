@@ -802,15 +802,21 @@ class Companion:
             time.sleep(POLL_SECONDS if live else IDLE_SECONDS)
 
     def _warm(self):
+        """The slow reads, once: the items and the checks. It returns, since
+        the text command calls it and waits."""
         try:
             self._items = areaitems.build()
         except Exception as exc:
             print(f"the companion has no items: {type(exc).__name__}: {exc}")
-        # The checks follow their files: a check ticked in the checklist
-        # during a playtest shows here within the minute.
+        self.load_checks()
+
+    def _follow(self):
+        """The server's own thread. The checks follow their files: a check
+        ticked in the checklist during a playtest shows here within the minute."""
+        self._warm()
         while True:
-            self.load_checks()
             time.sleep(CHECKS_SECONDS)
+            self.load_checks()
 
     def load_checks(self):
         """Builds the checks again when a file they come from has changed.
@@ -828,7 +834,7 @@ class Companion:
         if self._thread is None:
             self._thread = threading.Thread(target=self._loop, daemon=True, name="companion")
             self._thread.start()
-            threading.Thread(target=self._warm, daemon=True).start()
+            threading.Thread(target=self._follow, daemon=True).start()
         return self
 
     # -- the answer -----------------------------------------------------------------
