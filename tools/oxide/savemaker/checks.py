@@ -261,6 +261,14 @@ for _what in MENU:
             game, "You can\u2019t use that here" if what == "Dig" else REFUSAL)
 
 
+for _what in ("Escape Rope", "Dig"):
+    @check(f"Mt. Coronet's tunnel refuses the {_what}", ("candice@mt_coronet_1f_tunnel_room", "mt_coronet_1f_north_room_1", 21, 60, "down"), **KIT)
+    def tunnel_lock(game, what=_what):
+        act(game, "mt_coronet_1f_north_room_1", "%21,61")
+        use(game, what)
+        return [("the tunnel is reached", game.header() == "mt_coronet_1f_tunnel_room")] + ask(game, "use that here yet!")
+
+
 @check("Mars and Jupiter with a hurt party", ("stark@stark_mountain_room_1", "stark_mountain_room_1", 20, 28, "up"), level=100, quick=True, party=[
     ("SPECIES_MEWTWO", ["MOVE_ERUPTION", "MOVE_HEAT_WAVE", "MOVE_EARTH_POWER"], "ABILITY_MOLD_BREAKER"),
     ("SPECIES_GARCHOMP", None, None, 20, 8), ("SPECIES_LUCARIO", None, None, 0), ("SPECIES_GYARADOS", None, None, 50)])
@@ -530,6 +538,17 @@ def grave_blank(game):
 @check("the Lost Tower's graves, the lowest level on the first stone", tower(1, 7, 10, FALLEN))
 def grave_first(game):
     return hear(game, ["LUXRAY, level 20.", "First met: Route 201.", "Fell in battle against"], "Leader Gardenia.")
+
+
+@check("the Lost Tower's graves, a loss in this very tower", ("fantina", "route_209_lost_tower_2f", 8, 11, "up"), level=60, undo=[("FLAG_NUZLOCKE_RULES", 1)],
+       party=[("SPECIES_MAGIKARP", ["MOVE_SPLASH"], None, 1), ("SPECIES_SNORLAX", ["MOVE_BODY_SLAM"])])
+def grave_real(game):
+    act(game, "route_209_lost_tower_2f", "a linger wait linger %11,3")
+    act(game, "route_209_lost_tower_1f", "@7,10")
+    game.step("up")
+    fell = [m["hp"] for m in game.look()["party"]]
+    return [(f"beside {game.fought} the Magikarp falls: {fell}", fell[0][0] == 0 and bool(game.fought))] + hear(
+        game, ["MAGIKARP, level 60.", "First met:", "Fell to the"], "Youngster Oliver.")
 
 
 @check("the Lost Tower's graves, the seventh on the second floor", tower(2, 13, 6, FALLEN))

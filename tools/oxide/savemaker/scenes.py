@@ -16,8 +16,8 @@ STRONG = ("SPECIES_TURTWIG", 0, "strong")
 SCENES = {}
 
 
-def scene(name, save, do, says=(), never=(), beats=None, gets=None, ends=None, sets=(), party_is=None, boxes=None, absent=None, there=(), at=None, **more):
-    SCENES[name] = (save, do, dict(says=says, never=never, beats=beats, gets=gets or {}, ends=ends, sets=sets, party=party_is or {}, boxes=boxes or {}, absent=absent, there=there, at=at), more)
+def scene(name, save, do, says=(), never=(), after=None, beats=None, gets=None, ends=None, sets=(), party_is=None, boxes=None, absent=None, there=(), at=None, **more):
+    SCENES[name] = (save, do, dict(says=says, never=never, after=after or {}, beats=beats, gets=gets or {}, ends=ends, sets=sets, party=party_is or {}, boxes=boxes or {}, absent=absent, there=there, at=at), more)
 
 
 def act(game, header, do):
@@ -73,6 +73,9 @@ def judge(game, header, do, want):
     fought = game.fought
     found = [(f"says: {w}", game.said(w)) for w in want["says"]]
     found += [(f"never says: {w}", not game.said(w)) for w in want["never"]]
+    for late, first in want["after"].items():       # never, or only once something else was said
+        told = [next((i for i, h in enumerate(game.heard) if w in h), None) for w in (first, late)]
+        found.append((f"{late} only after {first}, heard at {told[1]} and {told[0]}", told[1] is None or told[0] is not None and told[0] < told[1]))
     if want["beats"] is not None:
         found.append((f"battles: {' '.join(want['beats']) or 'none'}, seen {' '.join(fought) or 'none'}", fought == list(want["beats"])))
     for item, gain in want["gets"].items():
@@ -316,6 +319,8 @@ for _where, _save in (("a cave", ("gardenia", "oreburgh_mine_b1f", 16, 18, "up")
                       ("the Great Marsh", ("byron", "great_marsh_1", 57, 35, "up")), ("the Distortion World", ("cyrus 3@distortion_world_b7f#5", "distortion_world_b7f", 85, 78, "up"))):
     scene(f"the Pocket PC in {_where}", _save, ("play " if "Dist" in _where else "") + "y wait*2 a wait a wait*2 a wait*2 b wait*2 b wait b wait*2 up*2",
           says=["Tester booted up the PC.", "Withdraw Pokémon"], **POCKET_PC)
+scene("the Pocket PC outside Aaron's room", ("cynthia", "pokemon_league_north_pokecenter_1f", 11, 5, "up"), "y wait*2 a wait a wait*2 a wait*2 b wait*2 b wait b wait*2",
+      says=["Tester booted up the PC.", "Withdraw Pokémon"], **POCKET_PC)
 scene("the Hidden Power APP", TOWN, "y wait*2 a wait down*3 a wait*2 down a wait*2 a wait*3 a wait*2 a wait*2 a wait*2", party=["SPECIES_KOFFING"], **POCKET_PC)
 scene("a TM bought once", ("cynthia", "veilstone_store_3f", 5, 4, "left"), "a wait*2 a wait*2 a wait*2 a wait*2 a wait*2 a wait*2", **POCKET_PC)
 
@@ -396,6 +401,18 @@ scene("Roark lays rocks, salts and heals", ROARK, "~ROARK", says=["Leader Roark 
 scene("Roark's Lileep drinks a Water move", ROARK, "~ROARK", says=["Storm Drain raised its Sp. Atk!"], party=bystander("SPECIES_VAPOREON", "WATER_GUN", count=3), level=22, **UNBEATEN)
 scene("Hesperid and Argo below the peak", ("spear pillar@mt_coronet_6f", "mt_coronet_6f", 10, 23, "up"), "@7,6 wait", says=["Back into the rock with us..."],
       beats=["TRAINER_GALACTIC_GRUNT_MT_CORONET_6F", "TRAINER_DUMMY_834"], party="strong")
+for _after, _line in (("fantina", "The road ahead is badly chewed up"), ("maylene", "Go on through, and mind your step!")):
+    scene(f"Route 214's policeman after {_after.title()}", (_after, "route_214_gate_to_veilstone_city", 5, 2, "down"), "&POLICEMAN", says=[_line])
+for _stone, _into in (("ICE", "ALOLAN_NINETALES"), ("FIRE", "NINETALES")):
+    scene(f"{'an Ice' if _stone == 'ICE' else 'a Fire'} Stone on Vulpix", TOWN, BAG + "a wait a wait*2 a " + EVOLVE, party_is={0: {"species": "SPECIES_" + _into}},
+          bag={f"ITEM_{_stone}_STONE": 1}, party=["SPECIES_VULPIX", "SPECIES_LITTEN"], level=20)
+for _orb, _line in (("FLAME", "got a burn from the Flame Orb!"), ("TOXIC", "badly poisoned by the Toxic Orb!")):
+    scene(f"a held {_orb.title()} Orb", ROARK, "~ROARK", says=[_line], party=bystander("SPECIES_STARAPTOR", "BODY_SLAM", item=f"ITEM_{_orb}_ORB"), level=40, **UNBEATEN)
+scene("the Lum Berry on Route 215", ("maylene@route_215", "route_215", 661, 588, "up"), "&ITEM_TM34", gets={"ITEM_LUM_BERRY": 1}, party="strong")
+scene("the fossil man after Cycling Road", ("fantina", "mining_museum", 6, 4, "up"), "a wait*3 a wait*3 a wait*3 a wait*3 a wait*3", says=["Shall I turn it into a Pokémon?"], bag={"ITEM_SKULL_FOSSIL": 1})
+for _open, _line in ((6, "no time to rest now!"), (0, "bed")):      # the section's number in gauntlet.c, or none open
+    scene(f"the bed in HQ's tower{'' if _open else ' afterwards'}", ("saturn 2@galactic_hq_2f", "galactic_hq_2f", 41, 5, "left"), "a wait*2 a wait", says=[_line],
+          undo=[("VAR_GAUNTLET_SECTION", _open)])
 scene("Dawn on Route 202", ("roark@route_202", "route_202", 181, 827, "left"), "left play", says=["Trainer Dawn sent out"], beats=["TRAINER_DUMMY_787"], party="strong")
 scene("Thief takes nothing from a trainer", ROARK, "~ROARK", says=["used Thief!"], never=["stole"], party_is={0: {"item": None}}, party=bystander("SPECIES_SNORLAX", "THIEF"), level=25, **UNBEATEN)
 scene("Trick fails on a trainer", ROARK, "~ROARK", says=["used Trick!", "But it failed!"], never=["switched items"], party=bystander("SPECIES_ALAKAZAM", "TRICK", item="ITEM_ORAN_BERRY"), level=60, **UNBEATEN)
@@ -408,9 +425,9 @@ scene("Saturn at HQ", ("saturn 2@galactic_hq_control_room", "galactic_hq_control
       says=["Commander Saturn sent out UXIE!", "The dimensions became distorted!", "sent out WAILORD!", "sent out STAKATAKA!", "sent out RHYPERIOR!", "sent out DHELMISE!"], never=["The twisted dimensions"],
       party=bystander("SPECIES_SNORLAX", "BODY_SLAM", count=6), level=66)
 scene("Thorton's Trick Room never ends", ("volkner", "fuego_ironworks_building", 31, 20, "up"), "~FACTORY_HEAD_THORTON",
-      says=["The dimensions became distorted!", "SNORLAX used Trick Room! But it failed!", "Not making me happy at all, losing."], never=["The twisted dimensions"], party=bystander("SPECIES_SNORLAX", "TRICK_ROOM", "SPLASH", count=3), level=90)
+      says=["The dimensions became distorted!", "SNORLAX used Trick Room!", "But it failed!", "Not making me happy at all, losing."], never=["The twisted dimensions"], party=bystander("SPECIES_SNORLAX", "TRICK_ROOM", "SPLASH", count=3), level=90)
 scene("Mars and Jupiter beside Barry", ("spear pillar@spear_pillar", "spear_pillar", 31, 33, "up"), "up linger",
-      says=["Commander Mars sent out SLAKING! Commander Jupiter sent out G-WEEZING!", "sent out DRAGONITE!", "VOLCARONA"], never=["loafing around"], party=bystander("SPECIES_SNORLAX", "BODY_SLAM", count=6), level=72,
+      says=["Commander Mars sent out SLAKING! Commander Jupiter sent out G-WEEZING!", "sent out DRAGONITE!", "VOLCARONA"], after={"loafing around": "G-WEEZING fainted!"}, party=bystander("SPECIES_SNORLAX", "BODY_SLAM", count=6), level=72,
       undo=[("VAR_SPEAR_PILLAR_STATE", 1)])
 scene("Volkner and Flint against you and Barry", ("fight area tag@fight_area", "fight_area", 651, 428, "up"), "~RIVAL",
       says=["TORKOAL\u2019s Drought intensified the sun", "RAICHU used Fake Out!", "sent out INFERNAPE!", "used SolarBeam!"], party=bystander("SPECIES_SNORLAX", "BODY_SLAM", count=6), level=75)

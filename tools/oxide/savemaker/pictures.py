@@ -103,6 +103,8 @@ picture("the trade with Mindy", ("candice", "snowpoint_city_west_house", 5, 6, "
 picture("the title", PLACE, "", meet="title")
 picture("names in the party", PLACE, PARTY + "!party a wait*2 a wait*4 !summary", party=["SPECIES_ALOLAN_NINETALES", "SPECIES_GALARIAN_WEEZING"])
 picture("names in the dex", PLACE, "x wait a wait*4 !list a wait*4 !page", party=["SPECIES_ALOLAN_NINETALES", "SPECIES_GALARIAN_WEEZING"])
+picture("the national listing", ("roark", "oreburgh_city", 300, 752, "up"), "x wait a wait*4 !regional select wait*3 !national select wait*3 !back select wait*3 b wait*3 b wait*3 x wait a wait*4 !again", party=["SPECIES_WOOLOO", "SPECIES_BIDOOF"])
+picture("the battle style stays SET", PLACE, "x wait down*5 wait a wait*3 " + "down*3 wait !at right wait !right left*2 wait !left")
 picture("Meloetta turns", GRASS, "wait*3 !aria a wait a wait*5 !fight a " + " ".join(f"wait !{n}" for n in range(12)), meet=(None, "left", "right"), party=[("SPECIES_MELOETTA", ["MOVE_RELIC_SONG"])], level=8)
 
 
@@ -110,6 +112,9 @@ def egg(made, level, trainer):
     made.party([writer.pokemon("SPECIES_STARAPTOR", level, trainer), writer.pokemon("SPECIES_HIPPOPOTAS", 1, trainer, 1, egg=True)])
 
 
+picture("Meloetta after the battle", GRASS, "wait*3 a wait a wait*8 linger wait*2 " + SUMMARY + "!summary", meet=(None, "left", "right"), party=[("SPECIES_MELOETTA", ["MOVE_RELIC_SONG"])], level=8)
+picture("the banner after a catch", GRASS, "wait*3 #40,170 wait #190,40 wait #60,40 wait #100,170 wait*14 b wait b wait b wait b wait*2 %111,863 down*6 " + " ".join(f"up !{n}" for n in range(8)), meet=(None, "left", "right"),
+        bag={"ITEM_MASTER_BALL": 5}, party=["SPECIES_SNORLAX"], **RULES)
 picture("an egg hatches", PLACE, "left right " * 150 + "wait !a wait !b a wait !c wait !d wait !e wait !f wait !g wait !h wait !i b wait*2 !j", edit=egg)
 picture("into the contest", ("fantina", "contest_hall_lobby", 27, 6, "up"), " ".join(f"a wait*2 !{n:02}" for n in range(34)), party=[("SPECIES_CORVIKNIGHT", ["MOVE_FLY", "MOVE_ROOST"])])
 
