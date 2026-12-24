@@ -1,0 +1,1612 @@
+{
+ "trainers": {
+  "TRAINER_COMMANDER_JUPITER_STARK_MOUNTAIN": {
+   "enemies": [
+    [
+     "Claydol",
+     0.699
+    ],
+    [
+     "Hawlucha",
+     0.363
+    ],
+    [
+     "Weezing-Galar",
+     0.493
+    ],
+    [
+     "Crawdaunt",
+     0.421
+    ],
+    [
+     "Tangrowth",
+     0.45
+    ],
+    [
+     "Skuntank",
+     0.167
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "ba74659d70c9",
+   "date": "2026-12-23"
+  },
+  "TRAINER_COMMANDER_JUPITER_TEAM_GALACTIC_ETERNA_BUILDING": {
+   "enemies": [
+    [
+     "Pelipper",
+     0.506
+    ],
+    [
+     "Emolga",
+     0.259
+    ],
+    [
+     "Lanturn",
+     0.222
+    ],
+    [
+     "Tangela",
+     0.284
+    ],
+    [
+     "Weezing-Galar",
+     0.198
+    ],
+    [
+     "Skuntank",
+     0.037
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "411cd0cec0dc",
+   "date": "2026-12-23"
+  },
+  "TRAINER_COMMANDER_MARS_LAKE_VERITY": {
+   "enemies": [
+    [
+     "Liepard",
+     0.466
+    ],
+    [
+     "Crobat",
+     0.148
+    ],
+    [
+     "Incineroar",
+     0.114
+    ],
+    [
+     "Zapdos-Galar",
+     0.091
+    ],
+    [
+     "Mesprit",
+     0.216
+    ],
+    [
+     "Purugly",
+     0.097
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "f1bd78aac2f4",
+   "date": "2026-12-23"
+  },
+  "TRAINER_COMMANDER_MARS_STARK_MOUNTAIN": {
+   "enemies": [
+    [
+     "Persian",
+     0.637
+    ],
+    [
+     "Raikou",
+     0.163
+    ],
+    [
+     "Luxray",
+     0.038
+    ],
+    [
+     "Meowscarada",
+     0.292
+    ],
+    [
+     "Incineroar",
+     0.168
+    ],
+    [
+     "Purugly",
+     0.665
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "4cd63ad81734",
+   "date": "2026-12-23"
+  },
+  "TRAINER_COMMANDER_MARS_VALLEY_WINDWORKS": {
+   "enemies": [
+    [
+     "Liepard",
+     0.349
+    ],
+    [
+     "Torracat",
+     0.175
+    ],
+    [
+     "Floragato",
+     0.317
+    ],
+    [
+     "Golbat",
+     0.159
+    ],
+    [
+     "Purugly",
+     0.079
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "5611840cce42",
+   "date": "2026-12-23"
+  },
+  "TRAINER_COMMANDER_SATURN_GALACTIC_HQ": {
+   "enemies": [
+    [
+     "Uxie",
+     0.377
+    ],
+    [
+     "Wailord",
+     0.058
+    ],
+    [
+     "Stakataka",
+     0.042
+    ],
+    [
+     "Rhyperior",
+     0.005
+    ],
+    [
+     "Dhelmise",
+     0.052
+    ],
+    [
+     "Toxicroak",
+     0.162
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "e306eeb58816",
+   "date": "2026-12-23"
+  },
+  "TRAINER_COMMANDER_SATURN_VALOR_CAVERN": {
+   "enemies": [
+    [
+     "Glimmora",
+     0.301
+    ],
+    [
+     "Mantine",
+     0.364
+    ],
+    [
+     "Naganadel",
+     0.125
+    ],
+    [
+     "Tropius",
+     0.5
+    ],
+    [
+     "Azelf",
+     0.108
+    ],
+    [
+     "Salazzle",
+     0.284
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "39d4c7518457",
+   "date": "2026-12-23"
+  },
+  "TRAINER_DUMMY_007": {
+   "enemies": [
+    [
+     "Cloyster",
+     0.02
+    ],
+    [
+     "Slowbro",
+     0.137
+    ],
+    [
+     "Rapidash",
+     0.029
+    ],
+    [
+     "Togekiss",
+     0.284
+    ],
+    [
+     "Leafeon",
+     0.088
+    ],
+    [
+     "Lopunny-Mega",
+     0.0
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "7ed83f154229",
+   "date": "2026-12-23"
+  },
+  "TRAINER_DUMMY_077": {
+   "enemies": [
+    [
+     "Toxapex",
+     0.571
+    ],
+    [
+     "Bronzong",
+     0.174
+    ],
+    [
+     "Dusclops",
+     0.1
+    ],
+    [
+     "Ferrothorn",
+     0.193
+    ],
+    [
+     "Turtonator",
+     0.087
+    ],
+    [
+     "Guzzlord",
+     0.398
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "2ed7ff127384",
+   "date": "2026-12-23"
+  },
+  "TRAINER_DUMMY_086": {
+   "enemies": [
+    [
+     "Skarmory",
+     0.21
+    ],
+    [
+     "Annihilape",
+     0.125
+    ],
+    [
+     "Dubwool",
+     0.125
+    ],
+    [
+     "Diancie",
+     0.191
+    ],
+    [
+     "Meowscarada",
+     0.164
+    ],
+    [
+     "Pheromosa",
+     0.145
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "b8d1e07e08dd",
+   "date": "2026-12-23"
+  },
+  "TRAINER_DUMMY_123": {
+   "enemies": [
+    [
+     "Tyranitar",
+     0.299
+    ],
+    [
+     "Runerigus",
+     0.503
+    ],
+    [
+     "Blastoise",
+     0.204
+    ],
+    [
+     "Crustle",
+     0.215
+    ],
+    [
+     "Sinistcha",
+     0.272
+    ],
+    [
+     "Rampardos",
+     0.052
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "70b5cc06796d",
+   "date": "2026-12-23"
+  },
+  "TRAINER_DUMMY_124": {
+   "enemies": [
+    [
+     "Electrode",
+     0.654
+    ],
+    [
+     "Garganacl",
+     0.806
+    ],
+    [
+     "Blaziken",
+     0.136
+    ],
+    [
+     "Nidoking",
+     0.016
+    ],
+    [
+     "Meowscarada",
+     0.173
+    ],
+    [
+     "Exploud",
+     0.031
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "cb9ba6159de0",
+   "date": "2026-12-23"
+  },
+  "TRAINER_DUMMY_779": {
+   "enemies": [
+    [
+     "Nidoqueen",
+     0.148
+    ],
+    [
+     "Umbreon",
+     0.84
+    ],
+    [
+     "Tangrowth",
+     0.099
+    ],
+    [
+     "Lickilicky",
+     0.247
+    ],
+    [
+     "Typhlosion",
+     0.235
+    ],
+    [
+     "Empoleon",
+     0.457
+    ]
+   ],
+   "boxes": [
+    1
+   ],
+   "team": "da8865180fab",
+   "date": "2026-12-23"
+  },
+  "TRAINER_DUMMY_780": {
+   "enemies": [
+    [
+     "Nidoqueen",
+     0.16
+    ],
+    [
+     "Slowbro",
+     0.247
+    ],
+    [
+     "Umbreon",
+     0.79
+    ],
+    [
+     "Lickilicky",
+     0.235
+    ],
+    [
+     "Typhlosion",
+     0.235
+    ],
+    [
+     "Torterra",
+     0.111
+    ]
+   ],
+   "boxes": [
+    2
+   ],
+   "team": "775a8488ee68",
+   "date": "2026-12-23"
+  },
+  "TRAINER_DUMMY_781": {
+   "enemies": [
+    [
+     "Nidoqueen",
+     0.185
+    ],
+    [
+     "Slowbro",
+     0.272
+    ],
+    [
+     "Umbreon",
+     0.753
+    ],
+    [
+     "Tangrowth",
+     0.062
+    ],
+    [
+     "Lickilicky",
+     0.259
+    ],
+    [
+     "Infernape",
+     0.086
+    ]
+   ],
+   "boxes": [
+    3
+   ],
+   "team": "0e6524baf914",
+   "date": "2026-12-23"
+  },
+  "TRAINER_DUMMY_787": {
+   "enemies": [
+    [
+     "Piplup",
+     0.571
+    ]
+   ],
+   "boxes": [
+    1
+   ],
+   "team": "897b7668317f",
+   "date": "2026-12-23"
+  },
+  "TRAINER_DUMMY_788": {
+   "enemies": [
+    [
+     "Turtwig",
+     0.571
+    ]
+   ],
+   "boxes": [
+    2
+   ],
+   "team": "db05afe1aeed",
+   "date": "2026-12-23"
+  },
+  "TRAINER_DUMMY_789": {
+   "enemies": [
+    [
+     "Chimchar",
+     0.429
+    ]
+   ],
+   "boxes": [
+    3
+   ],
+   "team": "a5e02dfc8d90",
+   "date": "2026-12-23"
+  },
+  "TRAINER_DUMMY_793": {
+   "enemies": [
+    [
+     "Umbreon",
+     0.36
+    ],
+    [
+     "Scyther",
+     0.04
+    ],
+    [
+     "Lopunny",
+     0.24
+    ],
+    [
+     "Pachirisu",
+     0.36
+    ],
+    [
+     "Gastrodon",
+     0.2
+    ],
+    [
+     "Grotle",
+     0.12
+    ]
+   ],
+   "boxes": [
+    2
+   ],
+   "team": "b33fe722a222",
+   "date": "2026-12-23"
+  },
+  "TRAINER_DUMMY_794": {
+   "enemies": [
+    [
+     "Umbreon",
+     0.32
+    ],
+    [
+     "Scyther",
+     0.08
+    ],
+    [
+     "Lopunny",
+     0.36
+    ],
+    [
+     "Pachirisu",
+     0.32
+    ],
+    [
+     "Gastrodon",
+     0.12
+    ],
+    [
+     "Monferno",
+     0.08
+    ]
+   ],
+   "boxes": [
+    3
+   ],
+   "team": "efafa7ea80b1",
+   "date": "2026-12-23"
+  },
+  "TRAINER_DUMMY_799": {
+   "enemies": [
+    [
+     "Umbreon",
+     0.24
+    ],
+    [
+     "Scyther",
+     0.0
+    ],
+    [
+     "Lopunny",
+     0.28
+    ],
+    [
+     "Pachirisu",
+     0.36
+    ],
+    [
+     "Gastrodon",
+     0.16
+    ],
+    [
+     "Prinplup",
+     0.24
+    ]
+   ],
+   "boxes": [
+    1
+   ],
+   "team": "bbd37982b666",
+   "date": "2026-12-23"
+  },
+  "TRAINER_ELITE_FOUR_AARON": {
+   "enemies": [
+    [
+     "Forretress",
+     0.864
+    ],
+    [
+     "Vespiquen",
+     0.309
+    ],
+    [
+     "Yanmega",
+     0.284
+    ],
+    [
+     "Heracross",
+     0.136
+    ],
+    [
+     "Scizor",
+     0.148
+    ],
+    [
+     "Drapion",
+     0.148
+    ]
+   ],
+   "boxes": [
+    1
+   ],
+   "team": "a21f05df3b5c",
+   "date": "2026-12-23"
+  },
+  "TRAINER_GALACTIC_BOSS_CYRUS_CELESTIC_TOWN_RUINS": {
+   "enemies": [
+    [
+     "Swampert",
+     0.193
+    ],
+    [
+     "Honchkrow",
+     0.032
+    ],
+    [
+     "Porygon-Z",
+     0.084
+    ],
+    [
+     "Electivire",
+     0.039
+    ],
+    [
+     "Magmortar",
+     0.213
+    ],
+    [
+     "Salamence",
+     0.026
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "f1f187021803",
+   "date": "2026-12-23"
+  },
+  "TRAINER_GALACTIC_BOSS_CYRUS_DISTORTION_WORLD": {
+   "enemies": [
+    [
+     "Dusknoir",
+     0.138
+    ],
+    [
+     "Dialga",
+     0.031
+    ],
+    [
+     "Tapu Bulu",
+     0.161
+    ],
+    [
+     "Ceruledge",
+     0.071
+    ],
+    [
+     "Nidoking",
+     0.004
+    ],
+    [
+     "Gyarados",
+     0.134
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "b3409b201c2c",
+   "date": "2026-12-23"
+  },
+  "TRAINER_GALACTIC_BOSS_CYRUS_GALACTIC_HQ": {
+   "enemies": [
+    [
+     "Deoxys-Attack",
+     0.036
+    ],
+    [
+     "Tyranitar",
+     0.112
+    ],
+    [
+     "Houndoom",
+     0.208
+    ],
+    [
+     "Xurkitree",
+     0.071
+    ],
+    [
+     "Yveltal",
+     0.076
+    ],
+    [
+     "Weavile",
+     0.015
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "8608f58732cb",
+   "date": "2026-12-23"
+  },
+  "TRAINER_GALACTIC_GRUNT_CELESTIC_TOWN": {
+   "enemies": [
+    [
+     "Claydol",
+     0.252
+    ],
+    [
+     "Bronzong",
+     0.419
+    ],
+    [
+     "Cofagrigus",
+     0.671
+    ],
+    [
+     "Relicanth",
+     0.251
+    ],
+    [
+     "Aerodactyl",
+     0.232
+    ],
+    [
+     "Polteageist",
+     0.123
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "4c406908af9d",
+   "date": "2026-12-23"
+  },
+  "TRAINER_GALACTIC_GRUNT_LAKE_VALOR_2": {
+   "enemies": [
+    [
+     "Weezing",
+     0.364
+    ],
+    [
+     "Sceptile",
+     0.358
+    ],
+    [
+     "Girafarig",
+     0.455
+    ],
+    [
+     "Sudowoodo",
+     0.477
+    ],
+    [
+     "Wigglytuff",
+     0.148
+    ],
+    [
+     "Chatot",
+     0.114
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "0f860128d080",
+   "date": "2026-12-23"
+  },
+  "TRAINER_LEADER_BYRON": {
+   "enemies": [
+    [
+     "Magearna",
+     0.079
+    ],
+    [
+     "Galvantula",
+     0.296
+    ],
+    [
+     "Goodra-Hisui",
+     0.324
+    ],
+    [
+     "Kartana",
+     0.114
+    ],
+    [
+     "Empoleon",
+     0.244
+    ],
+    [
+     "Celesteela",
+     0.136
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "7255f5342372",
+   "date": "2026-12-23"
+  },
+  "TRAINER_LEADER_CANDICE": {
+   "enemies": [
+    [
+     "Frosmoth",
+     0.424
+    ],
+    [
+     "Castform",
+     0.052
+    ],
+    [
+     "Walrein",
+     0.183
+    ],
+    [
+     "Articuno",
+     0.215
+    ],
+    [
+     "Mamoswine",
+     0.01
+    ],
+    [
+     "Froslass",
+     0.204
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "6848489b4a06",
+   "date": "2026-12-23"
+  },
+  "TRAINER_LEADER_FANTINA": {
+   "enemies": [
+    [
+     "Runerigus",
+     0.559
+    ],
+    [
+     "Drifblim",
+     0.255
+    ],
+    [
+     "Rotom",
+     0.029
+    ],
+    [
+     "Decidueye",
+     0.088
+    ],
+    [
+     "Gothitelle",
+     0.127
+    ],
+    [
+     "Mismagius",
+     0.167
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "6ec2bd75d99a",
+   "date": "2026-12-23"
+  },
+  "TRAINER_LEADER_GARDENIA": {
+   "enemies": [
+    [
+     "Solrock",
+     0.093
+    ],
+    [
+     "Cherrim",
+     0.187
+    ],
+    [
+     "Lumineon",
+     0.053
+    ],
+    [
+     "Exeggutor",
+     0.107
+    ],
+    [
+     "Breloom",
+     0.04
+    ],
+    [
+     "Roserade",
+     0.053
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "0b86cdea206e",
+   "date": "2026-12-23"
+  },
+  "TRAINER_LEADER_MAYLENE": {
+   "enemies": [
+    [
+     "Pawmot",
+     0.285
+    ],
+    [
+     "Heracross",
+     0.211
+    ],
+    [
+     "Medicham",
+     0.041
+    ],
+    [
+     "Cacturne",
+     0.252
+    ],
+    [
+     "Hakamo-o",
+     0.211
+    ],
+    [
+     "Lucario",
+     0.041
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "a84dd226bae2",
+   "date": "2026-12-23"
+  },
+  "TRAINER_LEADER_ROARK": {
+   "enemies": [
+    [
+     "Naclstack",
+     0.51
+    ],
+    [
+     "Lileep",
+     0.059
+    ],
+    [
+     "Anorith",
+     0.098
+    ],
+    [
+     "Sandshrew",
+     0.157
+    ],
+    [
+     "Cranidos",
+     0.02
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "f6a0b85905cc",
+   "date": "2026-12-23"
+  },
+  "TRAINER_LEADER_VOLKNER": {
+   "enemies": [
+    [
+     "Forretress",
+     0.741
+    ],
+    [
+     "Jolteon",
+     0.318
+    ],
+    [
+     "Lanturn",
+     0.204
+    ],
+    [
+     "Rotom",
+     0.199
+    ],
+    [
+     "Magnezone",
+     0.127
+    ],
+    [
+     "Electivire",
+     0.0
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "1863b85db27f",
+   "date": "2026-12-23"
+  },
+  "TRAINER_LEADER_WAKE": {
+   "enemies": [
+    [
+     "Clodsire",
+     0.474
+    ],
+    [
+     "Ludicolo",
+     0.079
+    ],
+    [
+     "Jellicent",
+     0.461
+    ],
+    [
+     "Gyarados-Mega",
+     0.052
+    ],
+    [
+     "Goodra",
+     0.303
+    ],
+    [
+     "Floatzel",
+     0.026
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "2f8764302a54",
+   "date": "2026-12-23"
+  },
+  "TRAINER_RIVAL_CANALAVE_CITY_CHIMCHAR": {
+   "enemies": [
+    [
+     "Staraptor",
+     0.054
+    ],
+    [
+     "Primeape",
+     0.321
+    ],
+    [
+     "Serperior",
+     0.357
+    ],
+    [
+     "Snorlax",
+     0.161
+    ],
+    [
+     "Turtonator",
+     0.232
+    ],
+    [
+     "Empoleon",
+     0.054
+    ]
+   ],
+   "boxes": [
+    2
+   ],
+   "team": "cb2fca35d723",
+   "date": "2026-12-23"
+  },
+  "TRAINER_RIVAL_CANALAVE_CITY_PIPLUP": {
+   "enemies": [
+    [
+     "Staraptor",
+     0.107
+    ],
+    [
+     "Primeape",
+     0.321
+    ],
+    [
+     "Greninja",
+     0.232
+    ],
+    [
+     "Snorlax",
+     0.25
+    ],
+    [
+     "Turtonator",
+     0.232
+    ],
+    [
+     "Torterra",
+     0.071
+    ]
+   ],
+   "boxes": [
+    3
+   ],
+   "team": "8a71c4f152ec",
+   "date": "2026-12-23"
+  },
+  "TRAINER_RIVAL_CANALAVE_CITY_TURTWIG": {
+   "enemies": [
+    [
+     "Staraptor",
+     0.055
+    ],
+    [
+     "Primeape",
+     0.327
+    ],
+    [
+     "Serperior",
+     0.382
+    ],
+    [
+     "Snorlax",
+     0.236
+    ],
+    [
+     "Greninja",
+     0.218
+    ],
+    [
+     "Infernape",
+     0.018
+    ]
+   ],
+   "boxes": [
+    1
+   ],
+   "team": "bad01fd190ce",
+   "date": "2026-12-23"
+  },
+  "TRAINER_RIVAL_PASTORIA_CITY_CHIMCHAR": {
+   "enemies": [
+    [
+     "Staraptor",
+     0.021
+    ],
+    [
+     "Turtonator",
+     0.277
+    ],
+    [
+     "Luxray",
+     0.149
+    ],
+    [
+     "Serperior",
+     0.617
+    ],
+    [
+     "Snorlax",
+     0.106
+    ],
+    [
+     "Empoleon",
+     0.085
+    ]
+   ],
+   "boxes": [
+    2
+   ],
+   "team": "cfb35e8159c0",
+   "date": "2026-12-23"
+  },
+  "TRAINER_RIVAL_PASTORIA_CITY_PIPLUP": {
+   "enemies": [
+    [
+     "Staraptor",
+     0.021
+    ],
+    [
+     "Turtonator",
+     0.234
+    ],
+    [
+     "Luxray",
+     0.298
+    ],
+    [
+     "Greninja",
+     0.383
+    ],
+    [
+     "Snorlax",
+     0.17
+    ],
+    [
+     "Torterra",
+     0.064
+    ]
+   ],
+   "boxes": [
+    3
+   ],
+   "team": "6f9d9f78e092",
+   "date": "2026-12-23"
+  },
+  "TRAINER_RIVAL_PASTORIA_CITY_TURTWIG": {
+   "enemies": [
+    [
+     "Staraptor",
+     0.022
+    ],
+    [
+     "Serperior",
+     0.696
+    ],
+    [
+     "Luxray",
+     0.109
+    ],
+    [
+     "Greninja",
+     0.37
+    ],
+    [
+     "Snorlax",
+     0.065
+    ],
+    [
+     "Infernape",
+     0.0
+    ]
+   ],
+   "boxes": [
+    1
+   ],
+   "team": "57f062859cd6",
+   "date": "2026-12-23"
+  },
+  "TRAINER_RIVAL_POKEMON_LEAGUE_CHIMCHAR": {
+   "enemies": [
+    [
+     "Staraptor",
+     0.049
+    ],
+    [
+     "Serperior",
+     0.444
+    ],
+    [
+     "Turtonator",
+     0.284
+    ],
+    [
+     "Volcarona",
+     0.16
+    ],
+    [
+     "Dragonite",
+     0.259
+    ],
+    [
+     "Empoleon",
+     0.198
+    ]
+   ],
+   "boxes": [
+    2
+   ],
+   "team": "804685bd4756",
+   "date": "2026-12-23"
+  },
+  "TRAINER_RIVAL_POKEMON_LEAGUE_PIPLUP": {
+   "enemies": [
+    [
+     "Staraptor",
+     0.074
+    ],
+    [
+     "Greninja",
+     0.296
+    ],
+    [
+     "Turtonator",
+     0.296
+    ],
+    [
+     "Volcarona",
+     0.16
+    ],
+    [
+     "Dragonite",
+     0.272
+    ],
+    [
+     "Torterra",
+     0.025
+    ]
+   ],
+   "boxes": [
+    3
+   ],
+   "team": "2e2d063578f8",
+   "date": "2026-12-23"
+  },
+  "TRAINER_RIVAL_POKEMON_LEAGUE_TURTWIG": {
+   "enemies": [
+    [
+     "Staraptor",
+     0.049
+    ],
+    [
+     "Serperior",
+     0.457
+    ],
+    [
+     "Greninja",
+     0.296
+    ],
+    [
+     "Volcarona",
+     0.198
+    ],
+    [
+     "Dragonite",
+     0.272
+    ],
+    [
+     "Infernape",
+     0.062
+    ]
+   ],
+   "boxes": [
+    1
+   ],
+   "team": "e91518bb5ff3",
+   "date": "2026-12-23"
+  },
+  "TRAINER_RIVAL_ROUTE_203_CHIMCHAR": {
+   "enemies": [
+    [
+     "Starly",
+     0.0
+    ],
+    [
+     "Buizel",
+     0.333
+    ],
+    [
+     "Munchlax",
+     0.0
+    ],
+    [
+     "Piplup",
+     0.111
+    ]
+   ],
+   "boxes": [
+    2
+   ],
+   "team": "48e577090561",
+   "date": "2026-12-23"
+  },
+  "TRAINER_RIVAL_ROUTE_203_PIPLUP": {
+   "enemies": [
+    [
+     "Starly",
+     0.111
+    ],
+    [
+     "Buizel",
+     0.111
+    ],
+    [
+     "Munchlax",
+     0.111
+    ],
+    [
+     "Turtwig",
+     0.333
+    ]
+   ],
+   "boxes": [
+    3
+   ],
+   "team": "dba12cda36ae",
+   "date": "2026-12-23"
+  },
+  "TRAINER_RIVAL_ROUTE_203_TURTWIG": {
+   "enemies": [
+    [
+     "Starly",
+     0.0
+    ],
+    [
+     "Buizel",
+     0.333
+    ],
+    [
+     "Munchlax",
+     0.111
+    ],
+    [
+     "Chimchar",
+     0.222
+    ]
+   ],
+   "boxes": [
+    1
+   ],
+   "team": "9a001bb72f66",
+   "date": "2026-12-23"
+  },
+  "TRAINER_RIVAL_ROUTE_209_CHIMCHAR": {
+   "enemies": [
+    [
+     "Staraptor",
+     0.114
+    ],
+    [
+     "Primeape",
+     0.229
+    ],
+    [
+     "Serperior",
+     0.543
+    ],
+    [
+     "Snorlax",
+     0.314
+    ],
+    [
+     "Turtonator",
+     0.229
+    ],
+    [
+     "Empoleon",
+     0.114
+    ]
+   ],
+   "boxes": [
+    2
+   ],
+   "team": "89bfb45c22c6",
+   "date": "2026-12-23"
+  },
+  "TRAINER_RIVAL_ROUTE_209_PIPLUP": {
+   "enemies": [
+    [
+     "Staraptor",
+     0.171
+    ],
+    [
+     "Primeape",
+     0.143
+    ],
+    [
+     "Greninja",
+     0.029
+    ],
+    [
+     "Snorlax",
+     0.314
+    ],
+    [
+     "Turtonator",
+     0.2
+    ],
+    [
+     "Torterra",
+     0.171
+    ]
+   ],
+   "boxes": [
+    3
+   ],
+   "team": "27676278f63b",
+   "date": "2026-12-23"
+  },
+  "TRAINER_RIVAL_ROUTE_209_TURTWIG": {
+   "enemies": [
+    [
+     "Staraptor",
+     0.114
+    ],
+    [
+     "Primeape",
+     0.143
+    ],
+    [
+     "Serperior",
+     0.486
+    ],
+    [
+     "Snorlax",
+     0.229
+    ],
+    [
+     "Greninja",
+     0.086
+    ],
+    [
+     "Infernape",
+     0.086
+    ]
+   ],
+   "boxes": [
+    1
+   ],
+   "team": "6cf7f34d7cc0",
+   "date": "2026-12-23"
+  }
+ }
+}

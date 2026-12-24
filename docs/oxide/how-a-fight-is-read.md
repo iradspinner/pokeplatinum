@@ -44,6 +44,23 @@ improved: the enemies that made it lose Pokemon point to the box members
 that answer them, and sixes built with those are read too. The best six by
 wins, then faints, is the boss's six.
 
+**Safe switch-ins, moves and leads** (Ian, 2026-12-23, after his own sixes were
+set beside the scorer's). The scoring on paper now asks two questions of each
+member against each enemy: who wins starting level, and who still wins after
+switching into the enemy's best hit. Half a six's paper score is each answer.
+In a permanent Trick Room it lets the slower side move first. Then the best two
+sixes are tuned by playing. Each member leads a few fights, and the lead that
+does best stays. At positions from real fights, every useful move a member
+could know is tried beside its four. Changed moves are kept only if they do
+better on fresh fights. No rule says to heal or to lead with anything.
+
+**The planning count.** For each of a boss's Pokemon, it is the share of the
+player's box that can switch into its best hit and still beat it one on one,
+healing allowed. A few percent means the player has to plan the fight around
+that Pokemon. It plays no fight, so it is a guide to where the planning is, not
+to how often the fight is won. The Trainers tab shows it on the difficulty card
+as "Hard to plan for", and `tools/oxide/balance/plplanning.py` counts it.
+
 **The box.** Since 2026-10-15 each box is one run through the game, each
 capture area rolled once at the run's first visit. A boss's box also offers
 each pre-evolution held back wherever holding it reaches a move sooner than
