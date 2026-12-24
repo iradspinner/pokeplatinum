@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Oxide's trainer AI plays</title>
+<meta name="claude:search" content="Look up any move in Platinum Oxide, a Pokemon Platinum hack, and read every rule the trainer AI runs on it, with the points each adds. Load a trainer's AI flags and team or set the flags by hand, compare with vanilla Platinum, and read exactly when the AI switches and who comes in.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--pan:light-dark(#fff,#1f2124);--ink:light-dark(#111214,#f1f1f2);--mut:light-dark(#54575d,#a9acb3);--line:light-dark(#c9cbd0,#3a3d42);--acc:#ff4f00;--acct:light-dark(#b83800,#ff8a57);--up:light-dark(#0b6b3a,#7fd6a3);--dn:light-dark(#a3231b,#ff9a90);--dk:#111214}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Geist,system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+header{background:var(--dk);color:#f1f1f2;padding:22px max(4vw,16px) 0}
+header>*{max-width:1180px;margin-inline:auto}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.1;font-weight:500;letter-spacing:-.015em;margin:0 auto 12px}
+nav{display:flex;gap:22px;overflow-x:auto}
+nav a{color:#c9cbd0;flex:none;text-decoration:none;line-height:44px;border-bottom:3px solid transparent}
+nav a[aria-current]{color:#fff;border-color:var(--acc);font-weight:500}
+main{max-width:1180px;margin:0 auto;padding:24px max(1.2vw,16px) 64px}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.12;font-weight:500;letter-spacing:-.01em;margin:0 0 6px}
+h3{font-size:18px;font-weight:600;margin:0}
+a{color:var(--acct)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+input{font-size:16px;width:100%;min-height:46px;padding:0 12px;border:1px solid var(--mut);border-radius:4px;background:var(--pan)}
+:focus-visible{outline:3px solid #6aabf1;outline-offset:2px}
+.look{display:grid;gap:24px}
+@media(min-width:900px){.look{grid-template-columns:340px 1fr;gap:36px}}
+.set>*+*{margin-top:20px}
+.lab{display:block;font-weight:600;margin-bottom:6px}
+.combo{position:relative}
+.combo ul{position:absolute;z-index:5;inset:100% 0 auto;margin:4px 0 0;padding:4px;list-style:none;background:var(--pan);border:1px solid var(--mut);border-radius:4px;max-height:min(340px,55vh);overflow:auto;box-shadow:0 8px 24px #0003}
+.combo li{padding:9px 10px;border-radius:3px;display:flex;justify-content:space-between;gap:12px;cursor:pointer}
+.combo li small{color:var(--mut);flex:none}
+.combo li[aria-selected=true],.combo li:hover{background:var(--bg)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--mut);background:none;border-radius:4px;padding:0 11px;min-height:38px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:disabled{opacity:.75;cursor:default}
+.txt{border:0;background:none;padding:6px 0;color:var(--acct);text-decoration:underline;text-underline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:0 16px;align-items:center;justify-content:space-between}
+.mut{color:var(--mut)}
+.seg{display:flex;border:1px solid var(--mut);border-radius:4px;overflow:hidden}
+.seg button{flex:1;border:0;background:none;min-height:42px;padding:4px 6px;line-height:1.2;font-size:15px}
+.seg button+button{border-left:1px solid var(--mut)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mon{padding:12px 0;border-top:1px solid var(--line)}
+.mon b{font-weight:600}
+.mon .mv{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.mon .mv button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid var(--line);border-radius:4px;background:var(--pan);padding:6px 9px;line-height:1.3;min-height:48px}
+.mon .mv button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.mon .mv small{color:var(--mut);font-variant-numeric:tabular-nums}
+.sum{margin:14px 0 22px;padding:14px 16px;background:var(--pan);border-radius:6px}
+.sum strong{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.flag{background:var(--pan);border-radius:6px;padding:16px;margin-top:12px}
+.flag>.top{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-bottom:8px}
+.rng{color:var(--mut);font-variant-numeric:tabular-nums}
+.new{color:var(--acct);font-weight:600;font-size:15px}
+.rules{font-size:16px}
+.rules .in{border-left:2px solid var(--line);padding-left:14px;margin:4px 0 8px 5px}
+.rules p{margin:5px 0;overflow-wrap:anywhere}
+.rules .c{font-weight:600}
+.rules ul{margin:4px 0;padding-left:20px}.rules li{margin:3px 0}.rules li::marker{color:var(--mut)}
+.pt{display:inline-block;font-weight:600;font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.dn{color:var(--dn)}
+.frac{color:var(--mut);font-size:14px}
+.lst{border:0;background:none;padding:0;color:var(--acct);text-decoration:underline;text-underline-offset:3px}
+.lsx{display:block;margin:4px 0 6px;padding:8px 12px;background:var(--bg);border-radius:4px;font-size:15px}
+details>summary{cursor:pointer;padding:8px 0;color:var(--acct)}
+.was{margin-top:10px;border-top:1px solid var(--line)}
+.off{margin-top:20px}
+.grp{background:var(--pan);border-radius:6px;padding:4px 16px;margin-top:8px}
+.grp summary{color:var(--ink);padding:10px 0;overflow-wrap:anywhere}
+.grp .chips{margin:4px 0 14px}.grp .chip{min-height:34px;font-size:15px}
+.doc h2{margin:44px 0 12px}.doc h2:first-child{margin-top:0}
+.doc p,.doc li{max-width:76ch;text-wrap:pretty}.doc li{margin:0 0 9px}
+.doc code{overflow-wrap:anywhere;font-size:.92em}
+.wide{background:var(--pan);border-radius:6px;padding:4px 16px;margin:16px 0 22px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:10px 14px 10px 0;text-align:left;vertical-align:top;border-top:1px solid var(--line)}thead th{border-top:0;color:var(--mut);font-weight:600;font-size:14px}
+td:first-child{font-weight:500}
+@media(max-width:640px){.wide.stack thead{display:none}.wide.stack tr{display:block;padding:10px 0;border-top:1px solid var(--line)}.wide.stack tr:first-child{border-top:0}.wide.stack td{display:block;border:0;padding:2px 0;text-align:left!important}.wide.stack td:empty{display:none}.wide.stack td[data-h]:not(:first-child)::before{content:attr(data-h) ": ";color:var(--mut)}th,td{padding-right:8px}}
+</style></head><body>
+<header><h1>How Oxide's trainer AI plays</h1>
+<nav aria-label="Views"><a href="#moves">Look up a move</a><a href="#flags">What each flag does</a><a href="#switching">When it switches</a><a href="#scoring">Background and changes</a></nav></header>
+<main>
+<section id="v-moves" class="look">
+<div class="set">
+<div class="combo"><label class="lab" for="mq">Move</label><input id="mq" type="text" placeholder="Growl, Protect, Taunt" autocomplete="off"><ul id="ml" hidden></ul></div>
+<div class="combo"><label class="lab" for="tq">Trainer <span class="mut" style="font-weight:400">(sets the flags)</span></label><input id="tq" type="text" placeholder="Volkner, Byron, a class or a town boss" autocomplete="off"><ul id="tl" hidden></ul></div>
+<div><div class="row"><span class="lab" id="fl">AI flags</span><span><button class="txt" id="usual">Usual three</button> &nbsp; <button class="txt" id="none">Clear</button></span></div><div class="chips" id="flags" role="group" aria-labelledby="fl"></div></div>
+<div><span class="lab" id="bl">Battle</span><div class="seg" id="mode" role="group" aria-labelledby="bl"><button data-m="0">Single</button><button data-m="1">Double, at you</button><button data-m="2">Double, at its partner</button></div></div>
+<div id="team"></div>
+</div>
+<div id="out" aria-live="polite"><p class="mut">Loading the rules.</p></div>
+</section>
+<section id="v-flags" hidden>
+<div class="chips" id="fpick" role="group" aria-label="Flag"></div>
+<div id="fout" style="margin-top:22px"></div>
+</section>
+<section id="v-switching" class="doc" hidden><!--SWITCHING--></section>
+<section id="v-scoring" class="doc" hidden><!--SCORING--></section>
+</main>
+<script>
+const SAYS=/*FLAGTEXT*/{};
+const $=s=>document.querySelector(s),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+let D,slug,st={move:0,flags:7,mode:0,trainer:null,flag:2};
+const sign=n=>n>0?'+'+n:n<0?'\u2212'+-n:'0';
+const TAG=7,nf=()=>D.flags.length;
+// Tag Strategy runs in every double battle.
+const on=()=>st.flags|(st.mode?1<<TAG:0);
+const ruleOf=(m,f,mode=st.mode)=>D.rules[D.moves[m].r[mode*nf()+f]];
+const oldOf=(m,f,mode=st.mode)=>D.moves[m].v?D.rules[D.moves[m].v[mode*nf()+f]]:null;
+function range(m){let a=100,b=100;for(let f=0;f<nf();f++)if(on()>>f&1){const r=ruleOf(m,f);a=Math.max(0,a+r[0]);b+=r[1]}return[a,b]}
+const span=([a,b])=>a==b?`${a}`:`${a} to ${b}`;
+
+// One condition in words. [[n]] is a long list, folded behind a button.
+function words(text,to){
+  text.split(/(\[\[\d+\]\])/).forEach((part,i,all)=>{
+    const m=part.match(/^\[\[(\d+)\]\]$/);
+    if(!m){to.append(part);return}
+    const names=D.lists[m[1]],b=el('button','lst',(/ of $/.test(all[i-1]||'')?'these ':'any of these ')+names.length),x=el('span','lsx',names.join(', '));
+    b.type='button';b.setAttribute('aria-expanded','false');x.hidden=true;
+    b.onclick=()=>{x.hidden=!x.hidden;b.setAttribute('aria-expanded',String(!x.hidden))};
+    to.append(b);(to._late||(to._late=[])).push(x)});
+}
+function cond(parts){const u=el('ul');for(const p of parts){const l=el('li');if(typeof p=='string'){words(p,l);(l._late||[]).forEach(x=>l.append(x))}else{l.append(p[0]=='any'?'any of:':'all of:');l.append(cond(p[1]))}u.append(l)}return u}
+function rules(lines){
+  const root=el('div','rules'),at=[root];let last=null;
+  for(const[d,k,v]of lines){
+    const box=at[d];at.length=d+1;
+    if(k=='add'){last=el('p');last.append('Score ',el('span','pt '+(v>0?'up':'dn'),sign(v)));last._d=d;box.append(last);continue}
+    if(k=='stop'){if(last&&last._d==d&&box.lastChild==last)last.append(', then this flag stops');else box.append(el('p','','This flag stops here'));last=null;continue}
+    last=null;const p=el('p');let list=null;
+    if(k=='else')p.append(el('span','c','Otherwise'),':');
+    else if(k=='chance'){const[pc,fr]=v.split(' (');p.append(el('span','c',pc+' chance'));if(fr)p.append(' ',el('span','frac','('+fr));p.append(':')}
+    else{p.append(el('span','c',k=='elif'?'Otherwise, if ':'If '));
+      if(typeof v=='string'){words(v,p);p.append(':')}else{p.append(v[0]=='any'?'any of these is true:':'all of these are true:');list=cond(v[1])}}
+    box.append(p);(p._late||[]).forEach(x=>box.append(x));if(list)box.append(list);
+    const inn=el('div','in');box.append(inn);at[d+1]=inn;
+  }
+  return root;
+}
+function platinum(m,f){
+  const now=D.moves[m].r[st.mode*nf()+f],was=D.moves[m].v&&D.moves[m].v[st.mode*nf()+f];
+  if(was==null||was==now)return null;
+  const d=el('details','was'),r=D.rules[was];d.append(el('summary','','Changed in Oxide. Show Platinum\u2019s rule'));
+  d.append(r[2].length?rules(r[2]):el('p','','Platinum has no rule here.'));return d;
+}
+function draw(){
+  const m=st.move,M=D.moves[m],out=$('#out');out.textContent='';
+  out.append(el('h2','',M.n));
+  const facts=[M.t,M.c,...(M.c=='Status'?[]:[M.p>1?M.p+' power':'power varies']),M.a?M.a+'% accuracy':'never misses'];
+  if(M.pr)facts.push('priority '+sign(M.pr));
+  if(M.c!='Status')facts.push(M.e?'the AI estimates its damage':'the AI never estimates its damage');
+  out.append(el('p','mut',facts.join(', ')+(M.v?'.':'. New in Oxide, so there is no Platinum rule to compare.')));
+  const s=el('div','sum'),r=range(m);
+  s.append(r[0]==r[1]?'With these flags the score is always ':'It starts at 100. With these flags it ends no lower than ',el('strong','',r[0]==r[1]?`${r[0]}`:`${r[0]}`));if(r[0]!=r[1])s.append(' and no higher than ',el('strong','',`${r[1]}`));s.append('.');
+  s.append(' The highest of its four moves is used. In the rules, the user is the AI\u2019s Pokemon and the target is '+(st.mode==2?'its partner.':'yours.'));
+  if(st.mode==2)s.append(' It aims at its own partner only at 100 or more, and only if that beats its best move on you.');
+  out.append(s);
+  const quiet=[],off=[];
+  for(let f=0;f<nf();f++){
+    const R=ruleOf(m,f),was=oldOf(m,f),has=R[2].length;
+    if(!(on()>>f&1)){if(has)off.push(f);continue}
+    if(!has&&(!was||!was[2].length)){quiet.push(D.flags[f][1]);continue}
+    const b=el('section','flag'),t=el('div','top');t.append(el('h3','',D.flags[f][1]),el('span','rng',has?`${sign(R[0])} to ${sign(R[1])}`:'no rule in Oxide'));b.append(t);
+    if(has)b.append(rules(R[2]));const p=platinum(m,f);if(p)b.append(p);out.append(b);
+  }
+  if(!on())out.append(el('p','','With no flags every move scores 100, and the AI picks at random.'));
+  if(quiet.length)out.append(el('p','off mut','No rule for this move: '+quiet.join(', ')+'.'));
+  if(off.length){const p=el('div','off');p.append(el('p','','Flags that are off but have a rule for it. Tap one to add it:'));const c=el('div','chips');for(const f of off){const b=el('button','chip',D.flags[f][1]);b.onclick=()=>{st.flags|=1<<f;all()};c.append(b)}p.append(c);out.append(p)}
+}
+function chips(){
+  const c=$('#flags');c.textContent='';
+  D.flags.forEach(([,n],f)=>{const b=el('button','chip',n);b.setAttribute('aria-pressed',String(!!(on()>>f&1)));if(f==TAG&&st.mode){b.disabled=true;b.title='Always on in a double battle'}b.onclick=()=>{st.flags^=1<<f;all()};c.append(b)});
+  document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.m==st.mode)));
+}
+function team(){
+  const box=$('#team');box.textContent='';if(st.trainer==null)return;
+  const[label,sp,flags,dbl,party]=D.trainers[st.trainer],h=el('div','row');
+  h.append(el('h3','',label));const x=el('button','txt','Remove');x.onclick=()=>{st.trainer=null;$('#tq').value='';all()};h.append(x);box.append(h);
+  const own=D.flags.filter((_,f)=>flags>>f&1).map(f=>f[1]).join(', ')||'no flags';
+  box.append(el('p','mut',`${D.splits[sp]} split, ${dbl==1?'double battle':dbl==2?'fights beside another trainer':'single battle'}. Flags: ${own}.`+(flags!=st.flags?' You have changed them.':'')));
+  if(flags!=st.flags){const b=el('button','txt','Put their flags back');b.onclick=()=>{st.flags=flags;all()};box.append(b)}
+  for(const[n,lv,item,ab,mv]of party){
+    const d=el('div','mon');d.append(el('b','',n),` ${lv}`,el('span','mut',[item,ab].filter(Boolean).map(z=>', '+z).join('')));
+    const g=el('div','mv');for(const i of mv){const b=el('button');b.append(D.moves[i].n,el('small','',span(range(i))));b.setAttribute('aria-pressed',String(i==st.move));b.onclick=()=>{go(i);if(innerWidth<900)$('#out').scrollIntoView()};g.append(b)}
+    d.append(g);box.append(d)}
+}
+function flagView(){
+  const c=$('#fpick');c.textContent='';D.flags.forEach(([,n],f)=>{const b=el('button','chip',n);b.setAttribute('aria-pressed',String(f==st.flag));b.onclick=()=>{st.flag=f;flagView()};c.append(b)});
+  const o=$('#fout'),f=st.flag;o.textContent='';o.append(el('h2','',D.flags[f][1]),el('p','',(SAYS[D.flags[f][1]]||'')+'.'));
+  const modes=el('div','seg');modes.style.maxWidth='520px';['Single','Double, at you','Double, at its partner'].forEach((t,m)=>{const b=el('button','',t);b.setAttribute('aria-pressed',String(m==st.mode));b.onclick=()=>{st.mode=m;all();flagView()};modes.append(b)});o.append(modes);
+  const by=new Map;D.moves.forEach((M,i)=>{const r=M.r[st.mode*nf()+f];if(D.rules[r][2].length)(by.get(r)||by.set(r,[]).get(r)).push(i)});
+  const gs=[...by].sort((a,b)=>b[1].length-a[1].length),n=gs.reduce((s,g)=>s+g[1].length,0);
+  o.append(el('p','mut',n?`It has a rule for ${n} of ${D.moves.length} moves, in ${gs.length} different set${gs.length>1?'s':''}. Moves that share the same rules are together.`:'It has no rule here.'));
+  for(const[r,ms]of gs){const d=el('details','grp'),names=ms.map(i=>D.moves[i].n),R=D.rules[r];
+    d.append(el('summary','',names.slice(0,5).join(', ')+(names.length>5?` and ${names.length-5} more`:'')+` (${sign(R[0])} to ${sign(R[1])})`));
+    d.addEventListener('toggle',()=>{if(!d.open||d._f)return;d._f=1;d.append(rules(R[2]));const c=el('div','chips');for(const i of ms){const b=el('button','chip',D.moves[i].n);b.onclick=()=>{st.flags|=1<<f;go(i)};c.append(b)}d.append(c)});
+    o.append(d)}
+}
+function all(){chips();team();draw()}
+function go(i){st.move=i;$('#mq').value=D.moves[i].n;if(location.hash!='#'+slug[i])location.hash=slug[i];else route()}
+function combo(input,list,find,pick){
+  let rows=[],sel=0;
+  input.setAttribute('role','combobox');input.setAttribute('aria-expanded','false');input.setAttribute('aria-controls',list.id);list.setAttribute('role','listbox');
+  const shut=()=>{list.hidden=true;input.setAttribute('aria-expanded','false');input.removeAttribute('aria-activedescendant')};
+  const mark=()=>[...list.children].forEach((l,i)=>{l.setAttribute('aria-selected',String(i==sel));if(i==sel){input.setAttribute('aria-activedescendant',l.id);l.scrollIntoView({block:'nearest'})}});
+  const show=()=>{rows=find(input.value.trim().toLowerCase());sel=0;list.textContent='';rows.forEach(([id,a,b],i)=>{const l=el('li');l.id=list.id+i;l.setAttribute('role','option');l.append(a,el('small','',b));l.onpointerdown=e=>e.preventDefault();l.onclick=()=>{shut();pick(id);input.blur()};list.append(l)});
+    if(!rows.length)list.append(el('li','mut','Nothing by that name'));list.hidden=false;input.setAttribute('aria-expanded','true');if(rows.length)mark()};
+  input.onfocus=()=>{input.select();show()};input.oninput=show;input.onblur=shut;
+  input.onkeydown=e=>{if(e.key=='Escape')return shut();if(list.hidden&&e.key.startsWith('Arrow'))show();if(e.key=='ArrowDown'){sel=Math.min(sel+1,rows.length-1);mark();e.preventDefault()}if(e.key=='ArrowUp'){sel=Math.max(sel-1,0);mark();e.preventDefault()}if(e.key=='Enter'&&!list.hidden&&rows[sel]){shut();pick(rows[sel][0]);input.blur()}};
+}
+const plain=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1)),i=h?slug.indexOf(h):-1;
+  const view=['flags','switching','scoring'].includes(h)?h:'moves';
+  for(const v of['moves','flags','switching','scoring'])$('#v-'+v).hidden=v!=view;
+  document.querySelectorAll('nav a').forEach(a=>a.getAttribute('href')=='#'+view?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  if(i>=0)st.move=i;
+  if(view=='moves'){$('#mq').value=D.moves[st.move].n;all()}
+  if(view=='flags')flagView();
+}
+document.querySelectorAll('.wide').forEach(w=>{const h=[...w.querySelectorAll('th')].map(t=>t.textContent);if([...w.querySelectorAll('td')].some(c=>c.textContent.length>24)){w.classList.add('stack');w.querySelectorAll('tr').forEach(r=>[...r.querySelectorAll('td')].forEach((c,i)=>{if(h[i])c.dataset.h=h[i]}))}});
+fetch('data.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  D=d;const seen={};slug=D.moves.map(m=>m.n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,''));
+  st.move=Math.max(0,slug.indexOf('protect'));
+  const mk=D.moves.map(m=>plain(m.n)),tk=D.trainers.map(t=>plain(t[0]));
+  const best=(keys,q)=>{const k=plain(q),r=[];keys.forEach((x,i)=>{const p=x.indexOf(k);if(p>=0)r.push([p?1:0,i])});return r.sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[1])};
+  combo($('#mq'),$('#ml'),q=>best(mk,q).slice(0,40).map(i=>[i,D.moves[i].n,D.moves[i].t]),i=>{go(i);if(innerWidth<900)$('#out').scrollIntoView()});
+  combo($('#tq'),$('#tl'),q=>best(tk,q).slice(0,60).map(i=>[i,D.trainers[i][0],D.splits[D.trainers[i][1]]+', '+Math.max(...D.trainers[i][4].map(p=>p[1]))]),i=>{const t=D.trainers[i];st.trainer=i;st.flags=t[2];st.mode=t[3]?1:0;$('#tq').value=t[0];go(t[4][t[4].length-1][4][0]??st.move)});
+  $('#mode').onclick=e=>{const b=e.target.closest('button');if(b){st.mode=+b.dataset.m;all()}};
+  $('#usual').onclick=()=>{st.flags=7;all()};$('#none').onclick=()=>{st.flags=0;all()};
+  addEventListener('hashchange',()=>{route();if(!innerWidth||location.hash.match(/#(flags|switching|scoring|moves)$/))scrollTo(0,0)});route();
+}).catch(()=>{$('#out').textContent='The rules did not load. Reload the page to try again.'});
+</script></body></html>

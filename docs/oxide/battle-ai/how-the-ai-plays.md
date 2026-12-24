@@ -1,223 +1,162 @@
 # How Oxide's trainer AI plays
 
-This is the player's guide to the trainer AI in Platinum Oxide: what it does, with its odds, what it knows about you, and every way it differs from vanilla Platinum. It describes the game as of 2026-12-24. If a trainer does something this page says it cannot do, that is a bug: report it.
+[Look up any move, or load a trainer's flags](https://claude.ai/artifact/KM2MR8rvD2U2soDNqU8JVn): the page writes out every rule the AI runs on a move, straight from the game's AI script. In the repo, `python3 tools/oxide/ai_lookup.py show "Will-O-Wisp"` prints the same. This file is the background to those rules: how a score is used, what the AI knows, exactly when it switches, and what Oxide changed. It describes the game as of 2026-12-24.
 
-The technical write-up behind it is the rest of `docs/oxide/battle-ai/`. A change to the AI changes this page in the same commit, and the self-playing kit's `guide` checks play its main claims in the real game.
+## How a turn is decided
 
-## The rules to plan around
+The AI first asks whether to switch. Only if it stays does it score its moves.
 
-1. **It never sees the move you pick this turn.** It chooses from what is on the field and what you have already shown.
-2. **If it can knock you out, assume it will.** A trainer with the Evaluate Attack flag takes a knockout it can see 99 percent of the time.
-3. **It judges a knockout at the top damage roll, without a critical hit.** It clicks a move that only sometimes knocks you out as if it always did.
-4. **It ignores accuracy.** Hydro Pump is simply a stronger Surf to it.
-5. **It attacks the Pokemon in front of it now.** It never predicts a switch.
-6. **It never switches because of low HP or a bad matchup.** It switches for the short list of reasons below, and most need your last hit to be one a teammate shrugs off.
-7. **A slower Pokemon heals, a faster one does not.** Below 70 percent HP a slower user heals about 19 times in 20.
-8. **It forgets.** When your Pokemon leaves the field, the AI loses the moves, item and ability it had seen on it.
-9. **It guesses abilities.** Until yours has shown, it picks one of the species' two normal abilities at random, again at each check. A species with only one is known from the start.
-10. **Trainers never use items from a bag.** Healing in battle comes from moves, abilities and held items.
+Every move that can be used starts at 100. A move that cannot be used (no PP, Disabled, Taunted, locked by a Choice item) starts at 0. Each flag the trainer has then runs its own rules on each move and adds or takes points. The flags do not see each other's results, and "stop" ends only the flag it is written in. A score cannot fall below 0. The highest total is used, and a tie is broken at random. A lead of 1 decides it as surely as a lead of 10.
 
-## How it picks a move
+The AI never sees the move or switch you pick this turn. It never weighs accuracy.
 
-Each turn the AI decides whether to switch, and only if it stays does it pick a move. Every usable move starts at 100 points. Each AI flag the trainer carries adds or takes points, the highest total is used, and ties are broken at random. There is no floor: if all four moves are bad, it uses the least bad one.
+In a double battle each AI Pokemon scores every move against each other living Pokemon on its own, its partner included. It takes the best move for each target, then the best target. It aims at its own partner only if that score is 100 or more. The two Pokemon choose alone, so both can aim at the same target. Tag Strategy is always on in a double battle, whatever flags the trainer carries.
 
-A one-point lead decides it as surely as a ten-point lead. So "+2, half the time" below means the move wins about half the time against moves that gained nothing.
+## What it knows
 
-The usual trainer carries three flags: Basic, Evaluate Attack and Expert. They are 441 of the 927 trainer files, rematches and unused files included. Another 280 carry Basic alone, mostly ordinary trainers, and those pick at random among the moves that would work.
+| Thing | What it knows |
+|---|---|
+| Your HP, status, stat stages and types | Always, exactly |
+| Who moves first | Always, from the real stats, items, stages, status, Tailwind and Trick Room. On a Speed tie, "faster" and "tie" each come up half the time, and "slower" never does. A Quick Claw makes it guess wrong 1 time in 5, whether or not the claw goes off |
+| Your held item | Always |
+| Your moves | Only the ones it has seen since you came in |
+| Your ability | Once it has shown. Until then it picks one of the species' two normal abilities at random, again for each rule. A species with one ability is known. A hidden ability is never guessed. Shadow Tag, Arena Trap and Magnet Pull are known from the start |
+| Its own side | Everything, its partner's moves and ability included |
 
-| Flag | Trainer files | What it does |
-|---|---:|---|
-| Basic | 927 | Rules out moves that would fail |
-| Expert | 632 | Knows when each kind of move is worth using, by HP, Speed and what you did last |
-| Evaluate Attack | 594 | Takes knockouts and prefers the strongest attack |
-| Prioritize Extremes | 77 | +2, 61 percent of the time, to status moves and moves whose damage it cannot estimate |
-| Check HP | 47 | Holds back setup, healing and exploding at the wrong HP |
-| Setup First Turn | 43 | +2, 69 percent of the time, to setup, status and hazard moves on the battle's first turn |
-| Harassment | 36 | +2, half the time, to status, stat drops, hazards, Encore and Knock Off |
-| Tag Strategy | 23 | Plays around a partner. Every double battle turns it on by itself |
-| Risky | 21 | +2, half the time, to gambles: Explosion, one-hit KO moves, high-critical moves, Destiny Bond |
-| Weather | 10 | +5 to a weather move on the battle's first turn |
-| Baton Pass | 4 | Boosts while healthy, then passes |
+A rule that says "certainly has" does not guess: the ability must have shown, or be the only one the species can have. When your Pokemon leaves the field, the AI forgets its moves and ability.
 
-[What each mix does in practice](https://claude.ai/artifact/XDfj9KDTvCcJvWdnrew5w1) was measured in the real game, and [flags-guide.md](flags-guide.md) covers four of the flags in depth.
+## The damage estimate
 
-### Knockouts and damage (Evaluate Attack)
+Rules that say "the AI's damage estimate" use the game's own damage formula at the top roll. Stats, stages, screens, weather, abilities, Choice items, type-boosting items, Expert Belt and Eviolite all count, and so does your real ability, even one it has not seen. Sturdy counts at full HP. A two to five hit move counts as 3.1 hits, or 5 with Skill Link. Two and three hit moves count every hit.
 
-A move that knocks you out at its top roll gains 4. The common +1 priority attacks gain 6 for a knockout: Quick Attack, Extreme Speed, Mach Punch, Bullet Punch, Ice Shard, Aqua Jet, Jet Punch, Shadow Sneak, Vacuum Wave and Accelerock. If several moves knock you out and none has priority, it picks among them at random, so it can choose the weaker or less accurate one.
-
-With no knockout in sight, the strongest attack keeps its 100 and every weaker one loses 1. That single point is why it repeats its best attack. A move that hits you for four times damage gains 2, 69 percent of the time.
-
-A few things beat a knockout: Trick with a Choice item (+5), a weather move under the Weather flag (+5), and now and then two bonuses landing together on one status move, such as Thunder Wave from a slower Pokemon into a Water and Flying type.
-
-The estimate is the real damage formula with stats, stages, weather, screens, abilities, Choice items, type-boosting items, Expert Belt, Eviolite and Assault Vest. It counts Sturdy at full HP. A two to five hit move counts as 3.1 hits, or 5 with Skill Link. It leaves out these:
-
-| Not in the estimate | What that means for you |
+| Left out | What it means for you |
 |---|---|
 | Critical hits | A critical knockout was luck, never the plan |
-| Focus Sash and resist Berries | It goes for the knockout anyway, so both work on it |
-| Its own Life Orb | It hits 30 percent harder than it planned, so it can knock you out with a move it did not expect to |
-| Moves it never estimates | They never count as a knockout, and never lose the point for being weaker |
+| Focus Sash and resist Berries | It goes for the knockout anyway |
+| Its own Life Orb and Metronome | It hits harder than it planned |
+| Power that doubles in the right case | Facade with a status, Hex, Venoshock, Barb Barrage, Infernal Parade, Acrobatics, Brine, Assurance, SmellingSalt, Wake-Up Slap, Fickle Beam, and hits on a target using Fly, Dig or Dive are seen at their listed power |
+| Reckless | Its recoil moves hit a fifth harder than it planned |
 
-The moves it never estimates are Explosion, Self-Destruct, Misty Explosion, Focus Punch, Sucker Punch, Thunderclap, Superpower, Solar Beam, Solar Blade, Skull Bash, Razor Wind, Dream Eater, Eruption, Water Spout, Dragon Energy, Eternabeam, Meteor Assault, Prismatic Laser, Spit Up, and the moves with no fixed power such as Counter, Mirror Coat, Metal Burst, Flail, Reversal, Endeavor, Super Fang, Fling and the one-hit KO moves. Future Sight takes its knockout bonus only one time in three.
+Some moves are never estimated, so they never count as a knockout and never as the weaker move. The lookup marks them. They are Explosion, Self-Destruct, Misty Explosion, Focus Punch, Sucker Punch, Thunderclap, Superpower, Solar Beam, Solar Blade, Skull Bash, Razor Wind, Dream Eater, Eruption, Water Spout, Dragon Energy, Eternabeam, Meteor Assault, Prismatic Laser and Spit Up, and the moves with no fixed power, such as Counter, Flail, Fling, Super Fang and the one-hit KO moves.
 
-### Moves it refuses (Basic)
+## Effectiveness
 
-Basic takes 8 to 12 points from a move that would do nothing, which rules it out unless every other move is as bad:
+Rules that say "the move is 2x" or "4x" use the type chart with your real types, Levitate, Air Balloon, Magnet Rise, Gravity, Scrappy, Mold Breaker and Wonder Guard. Status moves are read by their type too, so Thunder Wave is 4x into a Water and Flying type.
 
-- an attack or Thunder Wave into a type that is immune, or into an ability it knows or guesses would absorb it, Lightning Rod, Storm Drain and Sap Sipper included
-- sound moves into Soundproof, ball and bomb moves into Bulletproof, powder into a Grass type, Overcoat or Safety Goggles, a Prankster status move into a Dark type, a reflectable move into Magic Bounce
-- a status on a Pokemon that has one or cannot get it, or behind Safeguard (Infiltrator passes it)
-- Taunt on a Pokemon already taunted, or with Oblivious
-- a stat already at its limit, a screen or weather already up, hazards already at their maximum or against your last Pokemon
-- healing at full HP, a second Substitute, or one at a quarter HP or less
-- Fake Out and First Impression after the first turn out
-- Knock Off, Trick and Poltergeist into a Pokemon with no item (it reads your real item here)
-- Speed boosts and Tailwind under Trick Room, and Trick Room when it is already the faster side
-- Upper Hand until you have shown a priority move
+The same-type bonus is taken back out, but nothing else is, and that skews a few cases. An Expert Belt holder's super-effective moves match neither "2x" nor "4x". Into Filter or Solid Rock, 4x reads as 2x and 2x reads as neither. With Adaptability, a same-type 2x move reads as 4x.
 
-One exception catches people out: **it does not check for your Substitute.** It keeps throwing Thunder Wave and Toxic at one.
-
-## What it does with each kind of move (Expert)
-
-The number is the chance the move is picked over the trainer's best attack, for the usual three flags, in a single battle, when no knockout is in sight and nothing hits for four times damage. "Slower" and "faster" compare the AI's Pokemon with yours now, Trick Room counted. A Speed tie counts as not slower.
-
-| Move | When | Chance |
-|---|---|---:|
-| Recover, Roost, Soft-Boiled, Slack Off, Strength Sap, Life Dew | slower, below 70% HP | 96% |
-| | slower, 70 to 99% | 11% |
-| | not slower, or at full HP | 0% |
-| Rest | slower and below 60%, or not slower and below 40% | 98% |
-| | not slower, 41 to 50% | 27% |
-| | not slower and above 50%, or slower and above 70% | 0% |
-| Swords Dance, Howl | full HP | 75% |
-| | 71 to 99% | 50% |
-| | 40 to 70% | 8% |
-| | below 40% | 0% |
-| Nasty Plot | as Swords Dance, but 40 to 70% | 14% |
-| Dragon Dance, Quiver Dance, Shell Smash, Shift Gear | slower | 75% |
-| | not slower, above 50% | 50% |
-| | not slower, 50% or below | 14% |
-| Agility, Rock Polish, Autotomize | slower | 86% |
-| | not slower | 0% |
-| Thunder Wave, Stun Spore, Glare | slower | 96% |
-| | not slower, above 70% HP | 50% |
-| | not slower, 70% or below | 0% |
-| Toxic, Leech Seed | both Pokemon above 50% HP | 50% |
-| | the same, and it also knows Protect | 88% |
-| | either at 50% or below | 10% or less |
-| Will-O-Wisp, Yawn, Taunt, Torment, sleep moves | any time they would work | 50% |
-| Confuse Ray | you above 70% | 50% |
-| | you at 50% or below | 0% |
-| Stealth Rock, Spikes, Toxic Spikes, Sticky Web | while a layer can still go down | 75% |
-| Reflect, Light Screen | 90% HP or more, your last move of the class it halves | 94% |
-| | 90% or more otherwise | 75% |
-| | below 50% | 0% |
-| Substitute | above 90% HP | 50% |
-| | 71 to 90% | 20% |
-| | 70% or below | 8% or less |
-| Protect, first use | nothing special | 50% |
-| | you are badly poisoned, seeded, cursed or drowsy from Yawn | 100% |
-| | it is badly poisoned, seeded, cursed or drowsy itself | 0% |
-| Protect again, straight after one that worked | nothing special | 17%, then 0% a third time |
-| Encore | faster, and your last move was a status move it lists | 94% |
-| | slower, or your last move was an attack | 0% |
-| Roar, Whirlwind | you have been in more than 3 turns | 94% |
-| | hazards lie on your side, or you are at +3 in a stat other than Speed | 75% |
-| | otherwise | 0% |
-| Trick Room | slower | 88% |
-| | not slower | 0% |
-| Trick, Switcheroo | it holds a Choice item, Toxic Orb or the like, and you do not | 100% |
-| Destiny Bond | not slower, 30% HP or below | 80% |
-| | not slower, 31 to 50% | 50% |
-| | slower, or above 70% | 0% |
-| Explosion | above 50% HP | 2% |
-| | 31 to 50% | 15% |
-| | 30% or below | 35% |
-
-Attacks move by a point or two, enough to change which attack it picks:
-
-| Attack | What changes |
-|---|---|
-| Icy Wind, Rock Tomb, Mud Shot, Bulldoze, Low Sweep, Electroweb, Pounce, Drum Beating | Slower: +2, 73 percent of the time, so it often opens with these. Already faster: -3 |
-| Fake Out, First Impression | +2 on the first turn out, so nearly certain unless another move knocks you out |
-| Sucker Punch | +1 three times in four, but Evaluate Attack takes 2 four times in five |
-| U-turn, Volt Switch, Flip Turn, Parting Shot | +1 to +3 when a teammate would hit you harder. -2 three times in four when no teammate would, and again when it already has a super-effective move. Resisted attacks -1 |
-| Close Combat, Overheat, Draco Meteor, Leaf Storm and kin | -1 when resisted, when slower at 80% HP or below, or when faster at 60% or below |
-| Giga Drain and kin, Thunder, Hurricane, Blizzard | -3 four times in five when resisted. Thunder and Hurricane +1 in rain and the same -3 in sun, Blizzard +1 in hail |
-| Moves with a high critical rate | +1 half the time when super-effective, a quarter of the time when neutral |
-| Hex, Venoshock, Acrobatics, Bolt Beak and kin | +1 when their power doubles, -1 when resisted |
-| Knock Off | +1 two times in three while you hold an item and have 30% HP or more |
-| Rapid Spin | +2 when it is seeded, bound, or its side has hazards and a teammate is left |
-| Salt Cure | +2, 73 percent of the time, while both Pokemon are above half HP |
-| Counter, Mirror Coat | Knowing both: +4, 61 percent of the time. Knowing one: -1 unless your last move was the class it returns |
-
-## What it knows about you
-
-| It always knows | It learns by seeing, and forgets when you switch | It never knows |
-|---|---|---|
-| Your exact HP, status and stat stages | Your moves, once used | The move or switch you are choosing |
-| Who moves first, by the real stats | Your ability, once shown. Before that it guesses | Your other Pokemon |
-| Your typing | Your last move, and its class | Your hidden ability, until it shows |
-| Your real item, where a move or its damage depends on it | | Your Substitute |
-
-Shadow Tag, Arena Trap and Magnet Pull are known from the start. The guess is between the species' two normal ability slots, made fresh at each check, so it can use Earthquake into Levitate one turn and avoid it the next. The damage estimate and Sturdy use your real ability, so a guess never changes how hard it thinks it hits.
+Water Absorb, Flash Fire, Volt Absorb and the like are not part of this check. The rules ask about them separately, by the ability it knows or guesses.
 
 ## When it switches
 
-The AI switches only for one of these reasons, checked in this order each turn. The chances are for single battles; the third row is 2 in 3, then 1 in 2, in doubles. It cannot switch while it believes it is trapped. Ghost types are never trapped.
+All trainers share these rules, whatever their flags. It checks them in this order at the start of each turn, and the first that says yes decides. "For each move" means each such move on the teammate gets its own roll, going through the party in order.
 
-| Reason | Who comes in | Chance |
+| # | Reason | Chance | Who comes in |
+|---|---|---|---|
+| 1 | Perish Song will take it at the end of this turn | Certain | The best replacement, as after a knockout |
+| 2 | You have Wonder Guard and it has no super-effective move. Single battles only | 2 in 3 for each super-effective move | That teammate |
+| 3 | It has two or more attacks, and the type chart makes you immune to all of them | Single: 8 in 9 for each super-effective attack, then 3 in 4 for each neutral one. Double: 2 in 3, then 1 in 2, for each foe the attack works on | That teammate |
+| 4 | Your last hit was a Fire, Water, Electric or Grass attack | 1 in 2 for each teammate whose ability absorbs it. If it has a super-effective move on you, it skips this rule 2 times in 3 | That teammate |
+| 5 | It is asleep with Natural Cure and has at least half its HP | See the next table | See the next table |
+| stop | It has a super-effective attack on you | It stays, 9 times in 10 for each such attack | |
+| stop | Its raised stat stages add up to 4 or more | It always stays | |
+| 6 | A teammate is immune to your last hit and has a super-effective move on you | 1 in 2 for each such move | That teammate |
+| 7 | A teammate resists your last hit and has a super-effective move on you | 1 in 3 for each such move | That teammate |
+
+| Natural Cure: what last hit it | Chance | Who comes in |
 |---|---|---|
-| Perish Song is about to take it | The best replacement (next section) | Certain |
-| You have Wonder Guard and nothing it has gets through | A teammate with a super-effective move | 2 in 3 for each such move |
-| It has two or more attacks and you are immune to all of them | A teammate with a super-effective move, then one with a neutral move | 8 in 9, then 3 in 4, for each such move |
-| Your last hit was Fire, Water, Electric or Grass | A teammate whose ability absorbs it | 1 in 2 for each. If it has a super-effective move on you, it skips this 2 times in 3 |
-| It is asleep with Natural Cure, at half HP or more | The best replacement | At least 1 in 2 |
-| Your last hit does nothing to a teammate, and that teammate has a super-effective move on you | That teammate | 1 in 2 for each such move |
-| Your last hit is resisted by a teammate, and that teammate has a super-effective move on you | That teammate | 1 in 3 for each such move |
+| Nothing since it last acted | 7 in 8 | The best replacement |
+| A status move | 3 in 4 | The best replacement |
+| An attack that a teammate is immune to or resists, if that teammate has a super-effective move on you | Certain | That teammate |
+| Any other attack | 1 in 2 | The best replacement |
 
-Two things stop the last two reasons. A super-effective move on you keeps it in, 9 times in 10 for each. Four or more stat boosts in total keep it in always.
+It cannot switch while it believes it is trapped: by a binding move, Mean Look, its own Ingrain, your Shadow Tag or Arena Trap, or Magnet Pull on a Steel type. It ignores the ways out, so Shed Shell, Flying types and Levitate still count as trapped. A Ghost type is never trapped, except while Sky Drop holds it.
 
-"Your last hit" counts only if it landed after the AI's Pokemon last acted. So these switches come from a Pokemon that moved before you, or one you hit as it came in. **A Pokemon that always moves after you almost never switches.**
+It has no rule for low HP, lowered stats, Toxic, Encore, a bad matchup, or a Choice item locked into a weak move.
 
-It does not switch because of low HP, lowered stats, Toxic, Encore, or a Choice item locked into a bad move, unless one of the reasons above also holds. You can use that: a resisted or absorbed hit is what invites a switch, so hit with a type its bench does not want.
+## Baiting a switch
+
+Rules 4, 6 and 7 are the ones you can use, and all three turn on your last hit.
+
+"Last hit" means an attack of yours that landed after the AI's Pokemon last acted. So you get one from a Pokemon that moves after it, or by hitting it as it comes in. When your Pokemon moves first, the AI's Pokemon acts afterwards and the hit is forgotten, so a Pokemon slower than yours almost never switches.
+
+The attack does not have to do anything. One the target is immune to still counts, and so by the code does one that misses. A status move does not. Hidden Power and Judgment count for rule 4 as Normal, whatever their real type.
+
+These are the odds that a teammate comes in under rules 6 and 7:
+
+| Super-effective moves the teammate has on you | It is immune to your hit | It resists your hit |
+|---|---:|---:|
+| 1 | 50% | 33% |
+| 2 | 75% | 56% |
+| 3 | 88% | 70% |
+
+A super-effective attack on the active Pokemon cuts those odds to a tenth, and two cut them to a hundredth. So bait from a Pokemon whose weakness the active Pokemon does not carry.
+
+On the bench a status move counts as super-effective by its type. A teammate whose only answer is Will-O-Wisp into your Grass type can still be called in. It also misreads a few immune types as weak: Electric into Gligar and Gliscor, Ground into Skarmory, Corviknight, Celesteela and Aerodactyl, Ghost into Girafarig and Meloetta, and Poison into Mawile, Klefki and Magearna all count as super-effective.
 
 ## Who comes in after a knockout
 
-It looks first for a teammate that has a super-effective move on you, and among those takes the one whose own types match up best against yours. If no teammate has one, it takes the one it thinks hits hardest. Party order breaks a tie.
+The same choice follows a knockout, U-turn and its kin, and the "best replacement" rows above. In a double battle it first picks one of your Pokemon at random and compares against that one.
 
-It does not look at Speed, HP, or what you would do to the newcomer, so it will send a frail Pokemon into a boosted sweeper. The same choice follows U-turn and its kin.
+First it scores each teammate's own types against yours. Each of its two types earns points, and a single type counts twice. Ties go to party order.
 
-## Double battles
+| Its type into yours | 4x | 2x | 1x | 1/2x | 1/4x | 0x |
+|---|---:|---:|---:|---:|---:|---:|
+| Points | 160 | 80 | 40 | 20 | 10 | 0 |
 
-Each AI Pokemon scores every move against every other Pokemon on the field, its own partner included, and uses the best score it finds. The two choose alone, so both may aim at the same Pokemon, or both may use Taunt.
+Going down from the best score, the first teammate with a super-effective move comes in. Status moves count here too. A teammate that would score 320 (4x on both types) wraps round to 64, so it ranks below a neutral one.
 
-It prefers the move that hits hardest, counting its partner's moves too, and a super-effective one. Protect gains 2 on its first use, so a Pokemon that has it protects often.
+If no teammate has a super-effective move, it picks the one whose move does the most damage. This sum is faulty in two ways. It uses the stats, ability and item of the Pokemon that just fainted, so only the teammate's move list matters. And it counts to 255 and starts again at 0, so a hit of 260 ranks as 4.
 
-| Move | Beside its partner |
+It does not look at Speed, HP, or what you would do to the newcomer.
+
+## The flags
+
+| Flag | What it does |
 |---|---|
-| Earthquake, Magnitude, Bulldoze | +2 if the partner is immune, -10 if it is weak, -3 otherwise |
-| Discharge, Parabolic Charge, Surf, Lava Plume and kin | +2 or +3 beside a partner that takes no damage, -10 beside a weak one, -3 otherwise |
-| Explosion, Self-Destruct | -10, but -3 beside a Rock or Steel type and nothing beside a Ghost |
-| A single-target Electric or Water move | -10 while your other Pokemon is known or guessed to have Lightning Rod or Storm Drain |
-| Trick Room | +5 three times in four when its side is the slow one, ruled out otherwise |
-
-It will also attack its own partner on purpose, when the partner's ability turns the hit into healing or a boost: Volt Absorb and Water Absorb when hurt, Motor Drive, Lightning Rod, Storm Drain and Sap Sipper.
+| Basic | Rules out moves that would fail or do nothing, by taking 8 to 12 points |
+| Evaluate Attack | Adds 4 to a knockout (6 for the common priority moves), and takes 1 from any attack that is not its strongest |
+| Expert | Has rules for most kinds of move: when to heal, set up, use status, use Protect, by HP, Speed and what you did last |
+| Setup First Turn | Adds 2, 69 percent of the time, to setup, status and hazard moves on the battle's first turn |
+| Risky | Adds 2, half the time, to gambles: Explosion, one-hit KO moves, high-critical moves, Destiny Bond |
+| Prioritize Extremes | Adds 2, 61 percent of the time, to status moves and to moves it cannot estimate |
+| Baton Pass | Boosts while healthy, then passes. It works without the move Baton Pass |
+| Tag Strategy | Plays around a partner. Always on in double battles |
+| Check HP | Takes 2, 80 percent of the time, from setup, healing or exploding at the wrong HP |
+| Weather | Adds 5 to a weather move on the battle's first turn |
+| Harassment | Adds 2, half the time, to status, stat drops, hazards, Encore and Knock Off |
 
 ## Looks like a bug, but is not
-
-Each of these is the AI working as written, and nearly all of it is vanilla's.
 
 - **A faster Pokemon sits at low HP and never heals.** Expert wants to heal only when slower.
 - **It uses status moves on a Substitute.** It never checks for one.
 - **It uses Earthquake into Levitate, then stops.** It guessed the other ability until yours showed.
-- **It uses Thunder Wave on a Pokemon it could have knocked out.** Into a Gyarados or Pelipper, Thunder Wave can gain 3 for its user being slower and 2 for a type weak four times over, one more than a knockout.
-- **It swaps in a Pokemon whose only answer is Will-O-Wisp or Thunder Wave.** On the bench, status moves count as super-effective by type.
-- **It swaps in an Electric type against Gligar.** On the bench, an immunity followed by a weakness reads as a weakness: Electric into Ground and Flying, Ground into Steel and Flying, Poison into Steel and Fairy.
-- **It sends in something odd after a knockout.** Its damage guess for the bench uses the fainted Pokemon's stats.
+- **It uses Thunder Wave on a Pokemon it could have knocked out.** Into a Water and Flying type that move can reach 105, one more than a knockout.
+- **It sends in something odd after a knockout.** Its damage sum for the bench uses the fainted Pokemon's stats.
 - **It hits its own partner.** The partner's ability wanted the hit.
 - **It chose a 70 percent move over a sure one.** It never weighs accuracy.
-- **It stayed in on a hopeless matchup.** It has no rule for leaving one.
+
+## Where Oxide differs from the pages written for Platinum
+
+[pokemow's move page](https://pokemow.com/Gen4/TrainerAI/), its [switching page](https://pokemow.com/Gen4/TrainerAI/switching.html) and [lhearachel's flag list](https://gist.github.com/lhearachel/ff61af1f58c84c96592b0b8184dba096) describe vanilla Platinum. Each claim about switching and damage was read against Oxide's code. These are the ones that do not hold here:
+
+| The pages say | In Oxide |
+|---|---|
+| Fire, Water and Electric hits call Flash Fire, Water Absorb and Volt Absorb | Also Dry Skin, Storm Drain, Motor Drive and Lightning Rod, and Sap Sipper for Grass |
+| Rules 6 and 7 answer whoever hit it last | A hit from its own partner is ignored |
+| A Pokemon can be trapped whatever its type | A Ghost type cannot |
+| Weather Ball is judged as a 50-power Normal move | It is judged at its weather's type and power |
+| A multi-hit move is judged on one hit | On all its expected hits |
+| Head Smash is never estimated | It is, as an ordinary attack |
+
+And these do not hold in vanilla either, from reading both versions of the code:
+
+| The pages say | The code |
+|---|---|
+| The switch odds are for each teammate | They are for each super-effective move, so a teammate with two has two chances |
+| Natural Cure with no hit switches half the time | 7 times in 8, because a second and third roll follow |
+| A move that missed or failed does not count as the last hit | It counts. In the game, an attack that did nothing brought in the immune teammate in 4 of 8 fights |
+| A Speed tie is a coin flip between faster and slower | "Faster" half the time and "tie" the other half. Rules that ask for "slower" never fire on a tie |
 
 ## Every change from vanilla
 
@@ -254,8 +193,8 @@ Three kinds. A **fix** repairs what vanilla plainly meant to do. **In step** tea
 
 Trainers also carry more flags than in vanilla, so more of them play with Evaluate Attack and Expert. And they no longer use bag items, which vanilla's gym leaders did.
 
-## Where the numbers come from
+## Where this comes from
 
-The odds are worked out from the AI's own script, `src/battle/trainer_ai/script.s`, and the switching rules from `trainer_ai.c`, as they stood on 2026-12-24. The kit's `guide`, `taunt` and `ownhit` checks play these in the real game: knockout scores, accuracy, Focus Sash and Sturdy, Substitute, healing by Speed, staying in at low HP, the immune switch, the replacement after a knockout, the ability guess, Thunder Wave over a knockout, and both fixes of that day.
+`tools/oxide/ai_lookup.py` walks the AI's own script, `src/battle/trainer_ai/script.s`, for every move, flag and kind of target, and writes out what is left for the battle to decide. Its `check` command reads the written rules back and compares them with the script. The kit's `guide/lookup` check compares them with the scores the running game gives. Switching, the damage estimate and the send-in rules are read from `trainer_ai.c` and `battle_lib.c`, and [switching-and-items.md](switching-and-items.md) has them line by line.
 
-[basic.md](basic.md), [expert-1.md](expert-1.md), [expert-2.md](expert-2.md), [other-flags.md](other-flags.md) and [switching-and-items.md](switching-and-items.md) have every rule in full.
+To rebuild the page after any change to the AI: `python3 tools/oxide/ai_lookup.py page <folder>`, then publish the folder to the same address.

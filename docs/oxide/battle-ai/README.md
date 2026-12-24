@@ -1,6 +1,6 @@
 # How Platinum's trainer AI chooses a move
 
-For what the AI does in plain words, with its odds and every change from vanilla, read [how-the-ai-plays.md](how-the-ai-plays.md) (Ian, 2026-12-24). This folder is the technical write-up behind it.
+To see every rule the AI runs on a move, use the lookup: `python3 tools/oxide/ai_lookup.py show "Will-O-Wisp"`, or [its web page](https://claude.ai/artifact/KM2MR8rvD2U2soDNqU8JVn), which also loads a trainer's flags and shows Platinum's rule beside Oxide's (Ian, 2026-12-24). [how-the-ai-plays.md](how-the-ai-plays.md) is its background: scoring, what the AI knows, switching, and every change from vanilla. This folder is the technical write-up behind both.
 
 Phase 4 element 6, first step: understand the AI well enough to predict a change before it is made (tracker, element 6). This file is the engine and the map; the flag routines and the switching logic each have their own file, listed at the end. Everything here was read from the code before element 6's fixes, when `script.s` and the AI's C were still vanilla, so **every line number in these files is vanilla's, on `main`**. The fixes and changes since have shifted lines by about a thousand in `script.s` and by hundreds in `trainer_ai.c`; find a routine by its label, not its number, and read the README's later sections for what each routine now does. The code is the ground truth; where Ian's two references (pokemow.com's Gen 4 Trainer AI pages and lhearachel's gist) disagree with it, the part files say so.
 
@@ -372,7 +372,7 @@ In doubles the AI judged whether to switch by the last move that hit its Pokemon
 
 | File | Covers |
 |---|---|
-| `how-the-ai-plays.md` | **the player's guide**: what a trainer will and won't do, with odds, and every change from vanilla. Any change to the AI updates it in the same commit |
+| `how-the-ai-plays.md` | **the player's guide**, shown on the lookup page: scoring, what the AI knows, switching and baiting, and every change from vanilla. Any change to the AI updates it in the same commit, and the page is rebuilt with `ai_lookup.py page` |
 | `basic.md` | the Basic flag: refusing moves that cannot work |
 | `expert-1.md` | the Expert flag, its dispatch and its first half |
 | `expert-2.md` | the Expert flag, second half |
