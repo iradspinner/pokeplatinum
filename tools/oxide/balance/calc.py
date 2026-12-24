@@ -12,6 +12,7 @@ calculator's names.
 These lived in pressure.py and teamscore.py, the first scoring system, until
 that system was retired on 2026-10-13; they moved here unchanged.
 """
+import copy
 import functools
 import json
 import os
@@ -191,6 +192,76 @@ def run_node(blob_path, jobs):
             k: dict(p, can_evolve=evolves[p["species"]])
             if p.get("item") == "Eviolite" and p.get("species") in evolves else p
             for k, p in pokemon.items()})
+    return _remembered(blob_path, jobs) if KNOWN is not None else _run_all(blob_path, jobs)
+
+
+# What this process has been told already, where it asked to keep it
+# (remember): {"for": the engine's own tables, "mons": {Pokemon: its stats},
+# "rows": {(attacker, defender, weather): {"speeds", (move, its record): roll}}}.
+KNOWN = None
+# Everything the runner reads of a Pokemon, its moves' own records apart.
+READS = ("species", "level", "ability", "ability_on", "calc_gender", "item", "nature", "ivs", "evs", "boosts",
+         "species_data", "can_evolve")
+
+
+def remember(on=True):
+    """Ask the calculator nothing twice in this process. A reading prepares
+    its box once to see which TMs are fought over and again with the spare
+    versions in it, which is the same question and was half of what setting
+    a boss up cost."""
+    global KNOWN
+    KNOWN = {} if on else None
+
+
+def _remembered(blob_path, jobs):
+    """_run_all's answer, asking only for what is not known. The Eviolite's
+    and the exact types' entries are written into the engine's own tables,
+    so what was learned under other entries is dropped."""
+    pokemon = jobs["pokemon"]
+    text = lambda x: json.dumps(x, sort_keys=True)
+    under = (frozenset((p["species"], p["can_evolve"]) for p in pokemon.values() if "can_evolve" in p),
+             frozenset((p["species"], text(p["species_data"])) for p in pokemon.values()
+                       if (p.get("species_data") or {}).get("exact_types")))
+    if KNOWN.get("for") != under:
+        KNOWN.clear()
+        KNOWN.update({"for": under, "mons": {}, "rows": {}})
+    mons, rows = KNOWN["mons"], KNOWN["rows"]
+    who = {k: text([p.get(f) for f in READS]) for k, p in pokemon.items()}
+    own = {k: {m: text(r) for m, r in (p.get("move_data") or {}).items()} for k, p in pokemon.items()}
+    ask, asked = [], set()
+    for a, d, names, w in jobs["pairs"]:
+        at = (who[a], who[d], w)
+        new = [m for m in names if (m, own[a].get(m)) not in rows.get(at, ()) and (at, m, own[a].get(m)) not in asked]
+        if new or (at not in rows and at not in asked):
+            asked.add(at)
+            asked.update((at, m, own[a].get(m)) for m in new)
+            ask.append([a, d, new, w])
+    seconds = 0.0
+    if ask:
+        got = _run_all(blob_path, dict(jobs, pairs=ask))
+        seconds = got.get("seconds", 0.0)
+        for (a, d, _new, w), r in zip(ask, got["results"]):
+            kept = rows.setdefault((who[a], who[d], w), {})
+            kept["speeds"] = r["speeds"]
+            kept.update({(m, own[a].get(m)): row for m, row in r["moves"].items()})
+        for k, info in got["pokemon"].items():
+            mons[who[k]] = info
+    out = {"pokemon": {}, "results": [], "seconds": seconds}
+    for a, d, names, w in jobs["pairs"]:
+        kept = rows[(who[a], who[d], w)]
+        out["results"].append({"a": a, "d": d, "weather": w or None, "speeds": list(kept["speeds"]),
+                               "moves": {m: _copy(kept[(m, own[a].get(m))]) for m in names}})
+        for k in (a, d):
+            if k not in out["pokemon"]:
+                out["pokemon"][k] = copy.deepcopy(mons[who[k]])
+    return out
+
+
+def _copy(row):
+    return dict(row, rolls=list(row["rolls"])) if "rolls" in row else dict(row)
+
+
+def _run_all(blob_path, jobs):
     runs = batches(jobs.get("pairs") or [], BATCH_MOVES)
     if len(runs) == 1:
         return _run_once(blob_path, jobs)

@@ -10,6 +10,7 @@ scores, which this file also checked, were retired with it on 2026-10-13.
 """
 import json
 import os
+import re
 import sys
 import tempfile
 
@@ -124,6 +125,42 @@ def check_ref_overrides(results, blob):
                     f"Earthquake {plain['Earthquake']['rolls'][0]}-{plain['Earthquake']['rolls'][-1]}, "
                     f"at 200 power {own_row['Earthquake']['rolls'][0]}, "
                     f"into a Flying Clefairy {bird['Earthquake']['rolls'][-1]}"))
+
+
+def check_remembering(results, blob):
+    """A process that asks calc to remember gets the same answers, and is
+    not told anything twice: a second question that shares Pokemon and moves
+    with the first, one of them under another key, one with a move's own
+    record, one with an item more."""
+    iv = {k: 31 for k in STATS}
+    mon = lambda sp, **more: dict({"species": sp, "level": 50, "nature": "Hardy", "ivs": iv, "evs": {k: 0 for k in iv}}, **more)
+    pk = {"a": mon("Garchomp"), "b": mon("Machamp"), "c": mon("Clefairy"), "d": mon("Bronzor"),
+          "a2": mon("Garchomp", label="spare"), "a3": mon("Garchomp", item="Soft Sand"),
+          "a4": mon("Garchomp", move_data={"Earthquake": {"type": "Ground", "category": "Physical", "basePower": 40}})}
+    first = {"pokemon": pk, "pairs": [["a", "c", ["Earthquake", "Crunch"], None], ["b", "d", ["Crunch"], "Rain"]]}
+    second = {"pokemon": pk, "pairs": [["a2", "c", ["Crunch"], None], ["a", "c", ["Earthquake", "Dragon Claw"], None],
+                                       ["a3", "c", ["Earthquake"], None], ["a4", "c", ["Earthquake", "Crunch"], None],
+                                       ["b", "d", ["Crunch"], "Rain"], ["b", "d", ["Crunch"], None]]}
+    want, asked, really = [_run(blob, q) for q in (first, second)], [], calc._run_all
+    calc.remember()
+    calc._run_all = lambda path, jobs: asked.append(jobs["pairs"]) or really(path, jobs)
+    try:
+        got = [_run(blob, q) for q in (first, second, second)]
+    finally:
+        calc._run_all = really
+        calc.remember(False)
+    same = all((g["pokemon"], g["results"]) == (w["pokemon"], w["results"]) and list(g["pokemon"]) == list(w["pokemon"])
+               for g, w in zip(got, want + want[1:]))
+    # By what the calculator reads, a2 is a: its Crunch is known.
+    fresh = [["a", "c", ["Dragon Claw"], None], ["a3", "c", ["Earthquake"], None], ["a4", "c", ["Earthquake"], None],
+             ["b", "d", ["Crunch"], None]]
+    results.append(("a process that remembers gets the same answers and asks nothing twice",
+                    same and len(asked) == 2 and asked[1] == fresh, f"asked {asked[1:]}"))
+    with open(calc.RUNNER, encoding="utf-8") as f:
+        text = f.read()
+    read = {n for n in re.findall(r"\bp\.([a-z_]+)", text)} - {"max", "stats", "types"}       # the calculator's own
+    results.append(("what is remembered goes by everything the runner reads of a Pokemon", read == set(calc.READS),
+                    ", ".join(sorted(read ^ set(calc.READS)))))
 
 
 def check_steel_neutral(results, blob):
@@ -385,6 +422,7 @@ def main():
     blob = calc_export.build()
     check_engine(results)
     check_damage(results, blob)
+    check_remembering(results, blob)
     check_steel_neutral(results, blob)
     check_ice_resists_water(results, blob)
     check_snow_defense(results, blob)

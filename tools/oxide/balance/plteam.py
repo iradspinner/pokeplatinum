@@ -201,18 +201,19 @@ def move_pool(sp, caught, cap, holds=None, magnetic=False, known=None, places=()
     moves a record already has), and every level-up move learned after it up
     to the cap, along its evolutions (chain's, with its places, gender,
     coin, items and take). A stage that evolves by an item keeps its own
-    moves up to the cap, since the player picks when to use it, and the next
-    stage brings the moves it learns by evolving."""
+    moves up to the cap, since the player picks when to use it. Each stage
+    evolved into brings the moves it learns by evolving (level 0 of its
+    list). Until 2026-12-24 only one reached by an item did, so a Naclstack
+    had no Salt Cure (Ian approved the fix)."""
     names = move_names()
     path = chain(sp, caught, cap, holds, magnetic, places, gender, coin, items, take)
     by_name = {v: k for k, v in names.items()}
     first = ([by_name[m] for m in known if m in by_name] if known is not None else
              [mv for l, mv in mon_data(sp)["learnset"]["by_level"] if l <= caught][-4:])
     later = []
-    by_item = False
     for k, (s, frm) in enumerate(path):
         to = path[k + 1][1] if k + 1 < len(path) else cap
-        if by_item:
+        if k:
             later += [mv for l, mv in mon_data(s)["learnset"]["by_level"] if l == 0]
         by_item = bool(path_items(path[k:k + 2], items, gender))
         to = cap if by_item else to
@@ -341,7 +342,11 @@ def overspent(st, costs):
     have = st.get("copies")
     if have is None:
         return 0
-    return sum(max(0, n - have.get(it, 0)) for it, n in sum(costs, collections.Counter()).items())
+    need = {}
+    for c in costs:
+        for it, n in c.items():
+            need[it] = need.get(it, 0) + n
+    return sum(max(0, n - have.get(it, 0)) for it, n in need.items())
 
 
 class Slots:
@@ -434,7 +439,8 @@ class Slots:
                 combos = list(itertools.product(*opts))
                 if any(self.cost[k] for o in opts for k in o):
                     short = [over(c) for c in combos]
-                    combos = [c for c, n in zip(combos, short) if n == min(short)]
+                    least = min(short)
+                    combos = [c for c, n in zip(combos, short) if n == least]
                 scores = score_rows(self.M[np.array([[self.pos[k] for k in c] for c in combos])])
                 j = int(np.argmax(scores))
                 got = (float(scores[j]), combos[j])
@@ -790,6 +796,10 @@ def score_sixes(M, size=6, depth=0.3, hole=2.0, keep=None, index=False):
     100,000 take 0.2)."""
     n = M.shape[0]
     size = min(size, n)
+    found = QUICK_SIXES(M, size, depth, hole, keep) if QUICK_SIXES and keep is not None else None
+    if found:
+        C, I = found
+        return _listed(score_rows(M[C], depth, hole), C, I, keep, index)
     it = itertools.combinations(range(n), size)
     Ss, Cs, Is = [], [], []          # the blocks held so far: scores, sixes, the order they were drawn in
     held, drawn = 0, 0
@@ -813,7 +823,12 @@ def score_sixes(M, size=6, depth=0.3, hole=2.0, keep=None, index=False):
             held = int(ok.sum())
     if not Ss:
         return []
-    S, C, I = np.concatenate(Ss), np.concatenate(Cs), np.concatenate(Is)
+    return _listed(np.concatenate(Ss), np.concatenate(Cs), np.concatenate(Is), keep, index)
+
+
+def _listed(S, C, I, keep, index):
+    """score_sixes' list from the scores, the sixes and the order they were
+    drawn up in."""
     order = np.lexsort((I, -S))
     if keep is not None:
         order = order[:keep]
@@ -821,6 +836,11 @@ def score_sixes(M, size=6, depth=0.3, hole=2.0, keep=None, index=False):
         return [(float(S[j]), tuple(C[j].tolist()), int(I[j])) for j in order]
     return [(float(S[j]), tuple(C[j].tolist())) for j in order]
 
+
+# The fast search's quicker way to the best `keep` sixes and any close enough
+# to tie with them, in C (plengine), once it is on: (sixes, the order each
+# was drawn up in), scored and ordered here all the same.
+QUICK_SIXES = None
 
 # The sixes the screen holds while it looks for its top ones (score_sixes'
 # `keep`); it looks again over more of them in the rare case these run out.

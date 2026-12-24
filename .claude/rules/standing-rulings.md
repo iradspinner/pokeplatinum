@@ -100,9 +100,10 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
   called available because the Frontier has it. The Frontier Brains Ian placed
   elsewhere as optional bosses are not part of this.
 - **Teams are designed by judgement with cheap checks**, and the playtest is
-  the real measure of difficulty. The scorer reads only fights Ian names or
-  ones that look clearly off. The simulator, its AI and the scorer change only
-  with Ian's approval of each fix (`fights.md` has what is already approved).
+  the real measure of difficulty. The scorer reads every boss after a landing
+  that can change one, and other fights when Ian names them or they look clearly
+  off. The simulator, its AI and the scorer change only with Ian's approval of
+  each fix (`fights.md` has what is already approved).
 - **A loss of any kind ends the run**, so every fight is designed as a first
   and only attempt. The one exception is the first battle with Barry on Route
   201.

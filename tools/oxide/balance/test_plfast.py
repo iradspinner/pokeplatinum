@@ -1,0 +1,248 @@
+"""The fast search (plfast, plfastlearn, plfastpick), on Mars with the hand six.
+
+    PYTHONPATH=. python3 -m tools.oxide.balance.test_plfast
+"""
+import contextlib
+import inspect
+import io
+import math
+import os
+import random
+import sys
+import tempfile
+
+from . import plfast, plfastlearn, plfastpick as pick, plgoal3, plplan, plstep3
+from . import fightsim as fs, plteam
+import numpy as np
+
+RESULTS = []
+
+
+def check(name, ok, detail=""):
+    RESULTS.append(bool(ok))
+    print(f"  {'ok  ' if ok else 'FAIL'}  {name:78} {detail}", flush=True)
+
+
+def fight():
+    f = plstep3.FIGHTS["mars"]
+    prep = plstep3.prepare(f, f["six"], f["items"])
+    boss_keys, flags, _s = prep["variants"][0]
+    return prep["st"], tuple(f"p{i}" for i in range(6)), list(boss_keys), flags
+
+
+def same_battle(a, b):
+    """Whether two battles agree on everything a turn reads."""
+    skip = {"p", "b", "log", "dice", "rng"}
+    def side(x, y):
+        return ({k: v for k, v in x.__dict__.items() if k != "mons"} == {k: v for k, v in y.__dict__.items() if k != "mons"}
+                and all(m.__dict__ == n.__dict__ for m, n in zip(x.mons, y.mons)))
+    return ({k: v for k, v in a.__dict__.items() if k not in skip} == {k: v for k, v in b.__dict__.items() if k not in skip}
+            and side(a.p, b.p) and side(a.b, b.b))
+
+
+def plain(rows):
+    return [(r["won"], r["deaths"], r["turns"], round(r["worth"], 9)) for r in rows]
+
+
+def the_player(st, team, boss_keys, flags):
+    was = fs.player_replacement
+    rows = plfast.read(st, team, boss_keys, flags, 1, 12)
+    again = plfast.read(st, team, boss_keys, flags, 1, 12)
+    s = plfast.summary(rows)
+    check("a reading repeats, dice for dice", plain(rows) == plain(again))
+    check("the shared player wins Mars with the hand six, with no practice", s["won"] >= 0.9,
+          f"won {s['won']:.0%}, {s['faints']:.2f} faints")
+    check("today's planner still picks its own replacements afterwards",
+          was is plplan._player_replacement and fs.player_replacement is was)
+    check("every faint is listed with the enemy out", all(len(r["faints"]) == r["deaths"] for r in rows))
+    hard = plfast.summary(plfast.read(st, team, boss_keys, flags, 1, 12, luck="unlucky"))
+    check("very unlucky dice are no kinder", hard["worth"] <= s["worth"] + 0.1,
+          f"worth {hard['worth']:.2f} against {s['worth']:.2f}")
+
+
+def positions(st, team, boss_keys, flags):
+    """A few real positions of a fight, waiting ones among them."""
+    start = plfast.opening(st, team, boss_keys, flags, 0)
+    features = plfast.RaceFeatures(st, team, boss_keys)
+    s = plfast.Search(start, features, plfast.SharedValue(features), seed=3, keep=True)
+    for seed in range(3):
+        plfast.play(s, start, seed)
+    return start, features, s
+
+
+def the_graph(st, team, boss_keys, flags):
+    start, features, s = positions(st, team, boss_keys, flags)
+    nodes = [nd for nd in s.nodes.values() if type(nd.b) is not plfast.Packed]
+    before = [plplan.clone(nd.b) for nd in nodes]
+    s.pack()
+    after = [s.packer.unpack(nd.b) for nd in nodes]
+    check("a packed position comes back whole", len(nodes) > 500 and all(map(same_battle, before, after)),
+          f"{len(nodes)} positions, {sum(nd.waiting for nd in nodes)} waiting for a replacement")
+    rows = np.stack([nd.x for nd in nodes[:300]])
+    many = s.value.many(rows)
+    check("the shared player values a position the same alone as in a batch",
+          max(abs(s.value.one(x) - v) for x, v in zip(rows, many)) < 1e-5)
+    b = plplan.clone(start)
+    x = np.array(features(b), np.float32)
+    plain_ = plfast.Features(st, team, boss_keys)
+    base = len(plain_(start))
+    rowsets = []
+    for w in (None,) + plfast.WEATHERS:
+        b.weather, b.weather_turns = w, 0
+        rowsets.append(plain_(b))
+    check("each weather has its own row, where the trial's never did", len(set(map(tuple, rowsets))) == 5)
+    front = np.array(x)
+    front[:base] = rowsets[1]
+    check("and the shared player, taught without it, pays it no heed", abs(s.value.one(x) - s.value.one(front)) < 1e-6)
+
+
+def the_lessons():
+    """settle on a graph small enough to work by hand: A's first option leads
+    to B or to a win, its second to a loss; B's only option always wins."""
+    class Stub:
+        def many(self, rows):
+            return np.full(len(rows), 0.5)
+
+    def node(outs):
+        nd = plfast.Node()
+        nd.x, nd.v, nd.v0, nd.waiting = np.zeros(1, np.float32), 0.0, 0.0, False
+        nd.acts, nd.out, nd.q = list(range(len(outs))), outs, [0.0] * len(outs)
+        return nd
+    b = node([[1.0, 1.0, 1.0]])
+    a = node([[b, 1.0], [0.0]])
+    leaf = node([])
+    leaf.acts = None
+
+    class Graph:
+        nodes = {1: a, 2: b, 3: leaf}
+    plfastlearn.settle(Graph, Stub())
+    d = plfast.DISCOUNT
+    vb = 3 / 4 * d + 1 / 4 * 0.5
+    qa = d * (vb + 1) / 2
+    va = 2 / 3 * qa + 1 / 3 * 0.5
+    check("values passed back through the graph match the sum by hand",
+          abs(b.v - vb) < 1e-6 and abs(a.q[0] - qa) < 1e-6 and abs(a.v - va) < 1e-6 and leaf.v == 0.5,
+          f"{a.v:.4f} against {va:.4f}")
+    got = plfastlearn.luck_free({"worth": 0.9, "turns": 10, "luck": 0.3, "at": [(4, 0.1), (10, 0.3)]})
+    check("an ending has the luck after each choice taken out", abs(got[0] - (0.9 * d ** 6 - 0.2)) < 1e-9
+          and abs(got[1] - 0.9) < 1e-9, str(got))
+    rng = np.random.default_rng(1)
+    x = rng.normal(size=(3000, 6)).astype(np.float32)
+    y = (1 / (1 + np.exp(-2 * x[:, 0] + x[:, 1] * x[:, 2]))).astype(np.float32)
+    net = plfast.OwnValue(6)
+    first = net.fit(x, y, np.ones(3000, np.float32), epochs=1)
+    last = net.fit(x, y, np.ones(3000, np.float32), epochs=20)
+    check("the fight's own network learns", last < first / 3, f"error {first:.4f} to {last:.4f}")
+
+
+def practice(st, team, boss_keys, flags):
+    small = dict(rounds=2, fights=4, endgames=4)
+    t = plfastlearn.practise(st, team, boss_keys, flags, 0, **small)
+    rows = plfastlearn.read(t, 6)
+    setup = pick.Setup(team, tuple(tuple(st["moves"][k]) for k in team), tuple(st["held"][k] for k in team), 0)
+    player = {"setup": setup, "weights": t.value.w, "hints": t.search.hints}
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "player.npz")
+        pick.save_player(path, player)
+        kept = pick.load_player(path)
+    check("a saved player comes back with its six, and plays the same fights",
+          kept["setup"] == setup and plain(pick.read_again(st, boss_keys, flags, kept, range(3000, 3006))) == plain(
+              pick.read_again(st, boss_keys, flags, player, range(3000, 3006))))
+    # Two practices joined: one network that answers with the average.
+    size = len(t.search.features(t.search.start))
+    nets = [plfast.OwnValue(size, seed=i) for i in (5, 6)]
+    for n in nets:
+        n.w[4], n.w[5] = np.linspace(-1, 1, len(n.w[4])).astype(np.float32), np.array([0.3 * n.w[0][0, 0]], np.float32)
+    both = pick.joined([dict(player, weights=n.w, worth=w, seconds=1.0, hints={"a": [w, 10.0]}) for n, w in zip(nets, (0.5, 0.7))])
+    one, logit = plfast.OwnValue(size), lambda v: math.log(v / (1 - v))
+    one.w, x = both["weights"], np.random.default_rng(2).normal(size=size).astype(np.float32)
+    check("players joined answer with the average of what each would say",
+          abs(logit(one.one(x)) - (logit(nets[0].one(x)) + logit(nets[1].one(x))) / 2) < 1e-4
+          and abs(both["hints"]["a"][0] - 0.6) < 1e-9, f"{one.one(x):.4f}")
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "player.npz")
+        pick.save_player(path, dict(both, hints={}))
+        wide = pick.load_player(path)
+    check("and play whole fights, saved or not", plain(pick.read_again(st, boss_keys, flags, wide, range(3000, 3004)))
+          == plain(pick.read_again(st, boss_keys, flags, dict(both, hints={}), range(3000, 3004))))
+    shared = {"setup": setup, "weights": [], "hints": {}}
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "player.npz")
+        pick.save_player(path, shared)
+        kept = pick.load_player(path)
+    check("a player with no weights of its own is the shared one, saved or not",
+          plain(pick.read_again(st, boss_keys, flags, kept, range(3000, 3004)))
+          == plain(plfast.read(st, team, boss_keys, flags, 0, 4)))
+    check("a fresh graph after practice plays whole fights", len(rows) == 6 and all(r["turns"] for r in rows))
+
+
+def the_choice(st, team, boss_keys, flags):
+    moves = tuple(tuple(st["moves"][k]) for k in team)
+    setup = pick.Setup(team, moves, tuple(st["held"][k] for k in team), 0)
+    pick._start(st, list(team), boss_keys, flags, {k: list(st["moves"][k]) for k in team})
+    other = setup._replace(lead=1)
+    got = []
+    for procs in (1, 3):
+        with plplan.fork_pool(procs) as pool:
+            got.append(pick.play_all(pool, [setup, other], 500, 14))
+    check("a comparison does not depend on the number of workers", got[0] == got[1] and len(got[0][1]) == 14)
+    # Items: one Miracle Seed between two, and a count of the rest.
+    s = {"split": "Roark", "pokemon": {"a": {}, "b": {}}, "item_stock": {"boosters": {"Grass": "Miracle Seed"}, "Leftovers": 0, "Sitrus Berry": 2,
+                                          "Macho Brace": 1}}
+    two = pick.Setup(("a", "b"), (("Giga Drain",), ("Giga Drain", "Tackle")), ("Miracle Seed", "Sitrus Berry"), 0)
+    items = {c.held for c in pick._item_changes(s, two)}
+    check("an item another member holds is swapped, and a spare copy is not",
+          items == {("Sitrus Berry", "Sitrus Berry"), ("Macho Brace", "Sitrus Berry"), ("Sitrus Berry", "Miracle Seed"),
+                    ("Miracle Seed", "Macho Brace")}, str(sorted(items)))
+    s["pokemon"] = {"a": {"evolved_with": ["ITEM_MIRACLE_SEED"]}, "b": {}}
+    s["item_stock"]["copies"] = {"Miracle Seed": 1, "Meadow Plate": 1}
+    items = {it for c in pick._item_changes(s, two._replace(held=("Meadow Plate", None))) for it in c.held}
+    check("an item a member evolved holding is not offered again, the type's next one is",
+          items == {"Meadow Plate", "Sitrus Berry", "Macho Brace", None}, str(items))
+    s = {"moves": {}, "copies": {"ITEM_TM06": 1}, "pokemon": {k: {"by_machine": {"Toxic": "ITEM_TM06"}} for k in "ab"}}
+    one = pick.Setup(("a", "b"), (("Toxic",), ("Tackle",)), (None, None), 0)
+    check("one copy of a TM goes to one member", not pick.too_many(s, one)
+          and pick.too_many(s, one._replace(moves=(("Toxic",), ("Toxic",)))))
+
+
+def switched_over():
+    """The fast search reads the bosses, and the old one's numbers stay apart
+    from its own (Ian, 2026-12-24)."""
+    p = inspect.signature(plgoal3.read_box).parameters
+    check("a boss is read by the fast search unless the old one is asked for", p["old"].default is False)
+
+    def refused(how, job):
+        kept = plgoal3.results
+        plgoal3.results = lambda run: {"roark": [{"how": how, "kind": "gym leader"}]}
+        try:
+            job()
+            return False
+        except SystemExit:
+            return True
+        finally:
+            plgoal3.results = kept
+    check("the difficulty store takes no reading by the old search",
+          refused(plgoal3.OLD, lambda: plgoal3.store("x", "x", path=os.devnull)))
+    with contextlib.redirect_stdout(io.StringIO()):
+        mixed = [refused(how, lambda: plgoal3.run_all("x", [], 1, 1, args))
+                 for how in (plgoal3.OLD, plgoal3.FAST) for args in ((), ("--old",))]
+    check("a run holds the readings of one search only", mixed == [True, False, False, True], str(mixed))
+    src = "\n".join(inspect.getsource(m) for m in (plplan, plteam))
+    check("the old planner and team search never call the fast one", "plfast" not in src)
+
+
+def main():
+    random.seed(0)
+    f = fight()
+    the_player(*f)
+    the_graph(*f)
+    the_lessons()
+    practice(*f)
+    the_choice(*f)
+    switched_over()
+    print(f"\n{sum(RESULTS)}/{len(RESULTS)} passed")
+    return 0 if all(RESULTS) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
