@@ -395,12 +395,14 @@ static const WindowTemplate sExtraWindowTemplates_Info[] = {
     },
     [SUMMARY_WINDOW_SPECIES_NAME] = {
         .bgLayer = BG_LAYER_MAIN_1,
-        .tilemapLeft = 23,
+        // Platinum Oxide: a tile wider on each side, for names of 11 letters.
+        // Its tiles follow the last ones this page uses.
+        .tilemapLeft = 22,
         .tilemapTop = 7,
-        .width = 8,
+        .width = 10,
         .height = 2,
         .palette = 15,
-        .baseTile = 0x247,
+        .baseTile = 0x28B,
     },
     [SUMMARY_WINDOW_OT_NAME] = {
         .bgLayer = BG_LAYER_MAIN_1,

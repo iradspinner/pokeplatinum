@@ -103,6 +103,22 @@ picture("the trade with Mindy", ("candice", "snowpoint_city_west_house", 5, 6, "
 picture("the title", PLACE, "", meet="title")
 picture("names in the party", PLACE, PARTY + "!party a wait*2 a wait*4 !summary", party=["SPECIES_ALOLAN_NINETALES", "SPECIES_GALARIAN_WEEZING"])
 picture("names in the dex", PLACE, "x wait a wait*4 !list a wait*4 !page", party=["SPECIES_ALOLAN_NINETALES", "SPECIES_GALARIAN_WEEZING"])
+# Species names of 11 letters, a letter more than the stored name (src/pokemon.c, UsesSpeciesName)
+LONG = ["SPECIES_" + n for n in ("CORVIKNIGHT", "MEOWSCARADA", "POLTEAGEIST", "BLACEPHALON", "FLETCHINDER", "CORVISQUIRE")]
+picture("long names in the party", PLACE, PARTY + "!party a wait*2 !choose a wait*4 " + " ".join(f"!{n} down wait*2" for n in range(6)), party=LONG)
+picture("long names in the dex", PLACE, "x wait a wait*4 !list a wait*4 !page", party=LONG)
+picture("long names in a double battle", ("fantina", "route_209_lost_tower_4f", 4, 6, "down"), "down*2 " + " ".join(f"a wait*2 !{n:02}" for n in range(12)), undo=["TRAINER_YOUNG_COUPLE_MIKE_AND_NAT"], party=LONG)
+picture("a long name on a trainer's side", ("fantina", "route_211_west", 367, 526, "up"), "up " + " ".join(f"a wait*2 !{n:02}" for n in range(5)) + " #210,170 wait*3 !party #60,40 wait*2 !choose #60,170 wait*3 !summary", undo=["TRAINER_BIRD_KEEPER_ALEXANDRA"], party=LONG)
+
+
+def boxed(made, level, trainer):
+    made.box([writer.pokemon(m, level, trainer, i) for i, m in enumerate(LONG)])
+
+
+picture("long names in the PC", PLACE, "y wait*2 a wait a wait*2 a wait down*2 a wait*5 " + " ".join(f"!{n} right wait" for n in range(3)) + " a wait*2 !ask", edit=boxed, bag={"ITEM_VS_SEEKER": 1}, register="ITEM_VS_SEEKER")
+picture("a long name from an evolution", PLACE, BAG + "right wait a wait a wait*2 !choose a wait*3 a wait*2 " + " ".join(f"!{n:02} a wait*2" for n in range(16)), bag={"ITEM_RARE_CANDY": 1},
+        level=15, party=[("SPECIES_FLETCHLING", ["MOVE_TACKLE"]), "SPECIES_SNORLAX"])
+picture("a long name at the Name Rater", ("maylene", "eterna_city_condominiums_1f", 8, 11, "up"), " ".join(f"a wait*2 !{n:02}" for n in range(12)), party=LONG)
 picture("the national listing", ("roark", "oreburgh_city", 300, 752, "up"), "x wait a wait*4 !regional select wait*3 !national select wait*3 !back select wait*3 b wait*3 b wait*3 x wait a wait*4 !again", party=["SPECIES_WOOLOO", "SPECIES_BIDOOF"])
 picture("the battle style stays SET", PLACE, "x wait down*5 wait a wait*3 " + "down*3 wait !at right wait !right left*2 wait !left")
 picture("Meloetta turns", GRASS, "wait*3 !aria a wait a wait*5 !fight a " + " ".join(f"wait !{n}" for n in range(12)), meet=(None, "left", "right"), party=[("SPECIES_MELOETTA", ["MOVE_RELIC_SONG"])], level=8)
@@ -146,9 +162,17 @@ def tinted_team(made, level, trainer):
                 for i, m in enumerate(STRONG)])
 
 
+def long_team(made, level, trainer):
+    """The same with two names of 11 letters in it, which the Hall of Fame stores cut to 10."""
+    team = [m for m in STRONG[:4]] + [("SPECIES_CORVIKNIGHT",), ("SPECIES_BLACEPHALON",)]
+    made.party([writer.pokemon(m[0], 100, trainer, i, *m[1:2], ability=m[2] if len(m) > 2 else None, pp=60) for i, m in enumerate(team)])
+
+
 FAME = ("cynthia@pokemon_league_champion_room", "pokemon_league_champion_room", 8, 13, "up")
 picture("Hall of Fame", FAME, "play*4 %8,4 %6,10 " + SUMMARY + "!s0 down wait*2 !s1 down wait*2 !s2 b wait*2 b wait*2 b wait b wait " + FLY.replace("x wait down", "x wait")
         + "right wait right wait up wait a wait*5 %177,842 @12,4 up a wait*2 a wait down*4 a wait*2 down*3 a wait*3 !p0 down wait !p1 down wait !p2", party="strong", edit=tinted_team)
+picture("long names in the Hall of Fame", FAME, "play*4 %8,4 %6,10 " + FLY + "right wait right wait up wait a wait*5 %177,842 @12,4 up a wait*2 a wait down*4 a wait*2 down*3 a wait*3 " + "!p0 down wait "
+        + "!p1 down wait !p2 down wait !p3 down wait !p4 down wait !p5", party="strong", edit=long_team)
 
 # -- the test kit's menus --------------------------------------------------------
 KIT = ("roark", "twinleaf_town_player_house_2f", 3, 10, "left")

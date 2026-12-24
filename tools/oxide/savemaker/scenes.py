@@ -440,7 +440,7 @@ scene("Saturn at HQ", ("saturn 2@galactic_hq_control_room", "galactic_hq_control
 scene("Thorton's Trick Room never ends", ("volkner", "fuego_ironworks_building", 31, 20, "up"), "~FACTORY_HEAD_THORTON",
       says=["The dimensions became distorted!", "SNORLAX used Trick Room!", "But it failed!", "Not making me happy at all, losing."], never=["The twisted dimensions"], party=bystander("SPECIES_SNORLAX", "TRICK_ROOM", "SPLASH", count=3), level=90)
 scene("Mars and Jupiter beside Barry", ("spear pillar@spear_pillar", "spear_pillar", 31, 33, "up"), "up linger",
-      says=["Commander Mars sent out SLAKING! Commander Jupiter sent out G-WEEZING!", "sent out DRAGONITE!", "VOLCARONA"], after={"loafing around": "G-WEEZING fainted!"}, party=bystander("SPECIES_SNORLAX", "BODY_SLAM", count=6), level=72,
+      says=["Commander Mars sent out SLAKING! Commander Jupiter sent out WEEZING!", "sent out DRAGONITE!", "VOLCARONA"], after={"loafing around": "WEEZING fainted!"}, party=bystander("SPECIES_SNORLAX", "BODY_SLAM", count=6), level=72,
       undo=[("VAR_SPEAR_PILLAR_STATE", 1)])
 scene("Volkner and Flint against you and Barry", ("fight area tag@fight_area", "fight_area", 651, 428, "up"), "~RIVAL",
       says=["TORKOAL\u2019s Drought intensified the sun", "RAICHU used Fake Out!", "sent out INFERNAPE!", "used SolarBeam!"], party=bystander("SPECIES_SNORLAX", "BODY_SLAM", count=6), level=75)
