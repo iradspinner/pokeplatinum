@@ -153,11 +153,14 @@ def night(last, tip):
     run = f"whole-{tip[:9]}"
     tree(tip)
     code, _out = reading("tools.oxide.balance.plgoal3", "--run", run, "--parallel", "3", "--procs", "8")
+    if not code:                                     # the League as one fight, which the bosses' own readings are not
+        code, _out = reading("tools.oxide.balance.plleague", "--run", run, "--procs", "22")
     if code:
         return run, code
     text = side_by_side(each_boss(last["run"]), each_boss(run),
                         f"The bosses on {tip[:9]}, against {last['commit'][:9]} ({datetime.date.today().isoformat()})")
     code, _out = reading("tools.oxide.balance.plgoal3", "--run", run, "--store", "--commit", tip[:9])
+    code = code or reading("tools.oxide.balance.plleague", "--run", run, "--store", "--commit", tip[:9])[0]
     with open(os.path.join(TREE, TABLE), "w", encoding="utf-8") as fh:
         fh.write(text)
     print(text)

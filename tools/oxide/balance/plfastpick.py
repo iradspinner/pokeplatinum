@@ -183,26 +183,28 @@ class _Racer:
         return collections.Counter(r[3] for r in self.rows).most_common(1)[0][0]
 
 
-def race(st, sixes, slots, moves, pool, seed=0, log=print, how=RACE):
+def race(st, sixes, slots, moves, pool, seed=0, log=print, how=RACE, job=_race_job, make=None):
     """[the race's best sixes as Setups, best first]. `slots` (plteam.Slots)
     keeps a catch's versions from sharing a six, `moves` are the screen's four
-    for each member."""
+    for each member. A run of fights (plleague) hands in its own `job`, and
+    `make`, which readies a six for it."""
     rng, field = random.Random(seed), {}
     keys = slots.keys
+    make = make or (lambda team: with_items(st, team, {k: moves[k] for k in team}))
     name = lambda k: plteam.member_name(st["pokemon"][k])
 
     def add(team):
         team = tuple(sorted(team, key=keys.index))
         if team in field:
             return None
-        r = field[team] = _Racer(with_items(st, team, {k: moves[k] for k in team}))
+        r = field[team] = _Racer(make(team))
         return r
 
     def halve(racers, schedule):
         """Every racer up to so many fights, then only the best so many go on."""
         for fights, keep in schedule:
             jobs = [(r, range(40_000 + len(r.rows), 40_000 + fights)) for r in racers if len(r.rows) < fights]
-            for (r, _s), (rows, hints) in zip(jobs, pool.imap(_race_job, [(r.setup, s, r.hints) for r, s in jobs])):
+            for (r, _s), (rows, hints) in zip(jobs, pool.imap(job, [(r.setup, s, r.hints) for r, s in jobs])):
                 r.rows += rows
                 r.hints = hints
             racers = sorted(racers, key=lambda r: -r.worth())[:keep]
@@ -371,7 +373,7 @@ def _probe_job(args):
     return out
 
 
-def _best_sets(search, member, which, often, four, pool_):
+def _best_sets(search, member, which, often, four, pool_, keep=200):
     """The sets of four from this pool, by what they are worth at these
     positions. Two dice pick each position's best option and two others say
     what it is worth, both ways round, since the best of many rough numbers
@@ -401,7 +403,7 @@ def _best_sets(search, member, which, often, four, pool_):
         one, two = cols[pick[0][:, cols].argmax(1)], cols[pick[1][:, cols].argmax(1)]
         sets.append((often * float((value[1][rows, one] + value[0][rows, two]).mean() / 2), tuple(names[i] for i in c)))
     own = next(v for v, c in sets if set(c) >= set(four))
-    return sorted(((v - own, c) for v, c in sets), key=lambda t: -t[0])[:200]
+    return sorted(((v - own, c) for v, c in sets), key=lambda t: -t[0])[:keep]
 
 
 def play_all(pool, setups, seed0, fights):
@@ -550,6 +552,18 @@ def tm_prices(st, setup, pool, fights=48, seed0=2_000_000):
 
 # ---- 3 and 4. practice and the reading ---------------------------------------------------------------------
 
+def played_by(player, s, team, boss_keys, start):
+    """A search with what this player learned and an empty graph."""
+    if player["weights"]:
+        features = plfast.Features(s, team, boss_keys)
+        value = plfast.OwnValue(len(features(start)))
+        value.w = [np.asarray(w, np.float32) for w in player["weights"]]
+    else:
+        features = plfast.RaceFeatures(s, team, boss_keys)
+        value = plfast.SharedValue(features)
+    return plfast.new_search(start, features, value, {k: list(v) for k, v in player["hints"].items()}, seed=1)
+
+
 def read_again(st, boss_keys, flags, player, seeds, luck="real"):
     """[plfast.play's result] of a trained player on these dice, in this
     state of the game. With the player saved before a patch and the state
@@ -559,16 +573,8 @@ def read_again(st, boss_keys, flags, player, seeds, luck="real"):
     s = state(st, setup)
     plplan.reset()
     start = plfast.opening(s, setup.team, boss_keys, flags, setup.lead)
-    if player["weights"]:
-        features = plfast.Features(s, setup.team, boss_keys)
-        value = plfast.OwnValue(len(features(start)))
-        value.w = [np.asarray(w, np.float32) for w in player["weights"]]
-    else:
-        features = plfast.RaceFeatures(s, setup.team, boss_keys)
-        value = plfast.SharedValue(features)
-    hints = {k: list(v) for k, v in player["hints"].items()}
-    search = plfast.new_search(start, features, value, hints, seed=1)
-    return [plfast.read_one(search, start, seed, plfast.READ_LOOKS, luck) for seed in seeds]
+    search = plfast.for_reading(played_by(player, s, setup.team, boss_keys, start))
+    return [plfast.read_one(search, start, seed, plfast.READING["looks"], luck) for seed in seeds]
 
 
 def save_player(path, player):

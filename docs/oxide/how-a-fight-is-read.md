@@ -88,6 +88,24 @@ first and faints second; the clean rate is reported, not ranked on. One
 fight in 25 moves a rate by four points, so differences of a few points
 between readings are noise.
 
+**The League.** The Elite Four and Cynthia are read as one fight, with one six
+(Ian, 2026-12-24), by `plleague.py`. Between two doors the living are healed
+whole and the fallen stay down. PP comes back only from the run's 18 Ethers and
+Elixirs. Held items and the lead may change, and a single-use TM may be written
+over a move, which is then gone. A member may walk in already poisoned or burned,
+which the picker tries for Guts, Poison Heal and the like and for anyone with
+Facade. Berries are left as they are until they are looked at.
+
+Winning a door is worth the odds of finishing with whoever is left standing, so
+the player spends a Pokemon on Aaron only where that costs Cynthia little. Those
+odds are found backwards: Cynthia is practised first, from every number of
+members a six may bring, then Lucian against what his survivors are worth to her,
+and so on to the first door. A box plays 300 whole runs at real odds and 100 very
+unlucky ones. The number is the share of runs that beat all five and the faints
+of a whole run, with each door's share of the lost runs beside it. The five are
+still read one at a time with the other bosses, which shows a change to one of
+them, but those readings are not how hard the League is.
+
 **What the numbers look like.** Readings on the simulator of 2026-10-03,
 real odds, with the six the scorer chose (before the Roark and Gardenia
 redesigns, every simulator fix since and the new search, so they show the kind
