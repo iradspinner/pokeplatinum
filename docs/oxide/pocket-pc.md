@@ -59,6 +59,7 @@ Misc.:
 | Name Rater APP | Renames a Pokemon | Always |
 | Hidden Power APP | Says a Pokemon's Hidden Power type | Always |
 | Happiness Up | Sets a Pokemon's friendship to the maximum, free | Always |
+| Nuzlocke Rules | Turns the nuzlocke rules' display on or off, and explains them ([nuzlocke-rules.md](nuzlocke-rules.md); Ian, 2026-12-23) | Always |
 | Hall of Fame | Vanilla's Hall of Fame viewer | After the League |
 | Legendary Reset | Re-arms Giratina, Arceus, Dialga, Palkia, Heatran, Regigigas, Rotom, Uxie, Azelf, Darkrai, Shaymin and the three Regi ruins, and releases the Moltres, Zapdos, Articuno, Mesprit and Cresselia roamers again | After the Champion |
 | Superbosses/Gyms Reset | Lets the eight gym leaders and five superbosses be fought again: May (Resort Area), Steven (Stark Mountain), Cyrus (Turnback Cave), and Red and Gold (Mt. Coronet) | After the Champion |

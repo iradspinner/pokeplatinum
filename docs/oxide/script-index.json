@@ -214,42 +214,43 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_common:1121", "scripts_common:1123", "scripts_common:1554"], "daily": false, "flag": 31, "name": "FLAG_MAP_LOCAL_SAVE_EXTRA_BLOCK", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_common:552"], "daily": false, "flag": 105, "name": "FLAG_POKECENTER_GOLD_TRAINER_CARD_SEEN", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_common:586"], "daily": false, "flag": 106, "name": "FLAG_POKECENTER_IDENTIFIED_POKERUS", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_common:486"], "daily": false, "flag": 137, "name": "FLAG_OBTAINED_ALL_BATTLE_FRONTIER_GOLD_PRINTS", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_common:231", "scripts_common:233"], "daily": false, "flag": 144, "name": "FLAG_HAS_POKEDEX", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_common:978"], "daily": false, "flag": 286, "name": "FLAG_CAUGHT_ARCEUS", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_common:1261"], "daily": false, "flag": 2404, "name": "FLAG_GAME_COMPLETED", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_common:1461"], "daily": false, "flag": 2424, "name": "FLAG_CONTEST_HALL_VISITED", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_common:799", "scripts_common:802", "scripts_common:1249"], "commit": "4e6209dab", "daily": false, "flag": 2656, "name": "FLAG_POCKET_PC_OPEN", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_common:139", "scripts_common:1741"], "daily": false, "flag": 31, "name": "FLAG_MAP_LOCAL_SAVE_EXTRA_BLOCK", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_common:204"], "commit": "4e6209dab", "daily": false, "flag": 2656, "name": "FLAG_POCKET_PC_OPEN", "op": "clear", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_common:145"], "daily": false, "flag": 31, "name": "FLAG_MAP_LOCAL_SAVE_EXTRA_BLOCK", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_common:554"], "daily": false, "flag": 105, "name": "FLAG_POKECENTER_GOLD_TRAINER_CARD_SEEN", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_common:1391"], "daily": false, "flag": 106, "name": "FLAG_POKECENTER_IDENTIFIED_POKERUS", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_common:498"], "daily": false, "flag": 137, "name": "FLAG_OBTAINED_ALL_BATTLE_FRONTIER_GOLD_PRINTS", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_common:515"], "commit": "4e6209dab", "daily": false, "flag": 2656, "name": "FLAG_POCKET_PC_OPEN", "op": "set", "origin": "added", "reached": true, "source": "Oxide"}
+     {"at": ["scripts_common:1126", "scripts_common:1128", "scripts_common:1582"], "daily": false, "flag": 31, "name": "FLAG_MAP_LOCAL_SAVE_EXTRA_BLOCK", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_common:557"], "daily": false, "flag": 105, "name": "FLAG_POKECENTER_GOLD_TRAINER_CARD_SEEN", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_common:591"], "daily": false, "flag": 106, "name": "FLAG_POKECENTER_IDENTIFIED_POKERUS", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_common:491"], "daily": false, "flag": 137, "name": "FLAG_OBTAINED_ALL_BATTLE_FRONTIER_GOLD_PRINTS", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_common:236", "scripts_common:238"], "daily": false, "flag": 144, "name": "FLAG_HAS_POKEDEX", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_common:983"], "daily": false, "flag": 286, "name": "FLAG_CAUGHT_ARCEUS", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_common:1289"], "daily": false, "flag": 2404, "name": "FLAG_GAME_COMPLETED", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_common:1269"], "commit": "53aa32118", "daily": false, "flag": 2420, "name": "FLAG_NUZLOCKE_RULES", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_common:1489"], "daily": false, "flag": 2424, "name": "FLAG_CONTEST_HALL_VISITED", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_common:804", "scripts_common:807", "scripts_common:1255"], "commit": "4e6209dab", "daily": false, "flag": 2656, "name": "FLAG_POCKET_PC_OPEN", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_common:144", "scripts_common:1769"], "daily": false, "flag": 31, "name": "FLAG_MAP_LOCAL_SAVE_EXTRA_BLOCK", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_common:209"], "commit": "4e6209dab", "daily": false, "flag": 2656, "name": "FLAG_POCKET_PC_OPEN", "op": "clear", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_common:150"], "daily": false, "flag": 31, "name": "FLAG_MAP_LOCAL_SAVE_EXTRA_BLOCK", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_common:559"], "daily": false, "flag": 105, "name": "FLAG_POKECENTER_GOLD_TRAINER_CARD_SEEN", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_common:1419"], "daily": false, "flag": 106, "name": "FLAG_POKECENTER_IDENTIFIED_POKERUS", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_common:503"], "daily": false, "flag": 137, "name": "FLAG_OBTAINED_ALL_BATTLE_FRONTIER_GOLD_PRINTS", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_common:520"], "commit": "4e6209dab", "daily": false, "flag": 2656, "name": "FLAG_POCKET_PC_OPEN", "op": "set", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "items": [
-     {"command": "AddItem", "count": [{"by": [], "match": "set elsewhere", "name": "set elsewhere", "value": null, "when": ""}], "file": "scripts_common", "how": "AddItem", "item": [{"by": [], "match": "set elsewhere", "name": "set elsewhere", "value": null, "when": ""}], "line": 772, "mode": "variable", "origin": "vanilla", "reached": true},
-     {"command": "AddItem", "commit": "a09cb6669", "count": [{"by": [], "name": "set by SubVar", "value": null, "when": ""}], "file": "scripts_common", "how": "AddItem", "item": [{"name": "ITEM_RARE_CANDY", "value": 50, "when": ""}], "line": 835, "mode": "name", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "AddItem", "count": [{"by": [], "match": "set elsewhere", "name": "set elsewhere", "value": null, "when": ""}], "file": "scripts_common", "how": "AddItem", "item": [{"by": [], "match": "set elsewhere", "name": "set elsewhere", "value": null, "when": ""}], "line": 1016, "mode": "variable", "origin": "vanilla", "reached": true}
+     {"command": "AddItem", "count": [{"by": [], "match": "set elsewhere", "name": "set elsewhere", "value": null, "when": ""}], "file": "scripts_common", "how": "AddItem", "item": [{"by": [], "match": "set elsewhere", "name": "set elsewhere", "value": null, "when": ""}], "line": 777, "mode": "variable", "origin": "vanilla", "reached": true},
+     {"command": "AddItem", "commit": "a09cb6669", "count": [{"by": [], "name": "set by SubVar", "value": null, "when": ""}], "file": "scripts_common", "how": "AddItem", "item": [{"name": "ITEM_RARE_CANDY", "value": 50, "when": ""}], "line": 840, "mode": "name", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "AddItem", "count": [{"by": [], "match": "set elsewhere", "name": "set elsewhere", "value": null, "when": ""}], "file": "scripts_common", "how": "AddItem", "item": [{"by": [], "match": "set elsewhere", "name": "set elsewhere", "value": null, "when": ""}], "line": 1021, "mode": "variable", "origin": "vanilla", "reached": true}
     ],
     "statics": [
-     {"command": "StartHoneyTreeBattle", "file": "scripts_common", "how": "StartHoneyTreeBattle", "level": [], "line": 673, "mode": "engine", "origin": "vanilla", "reached": true, "species": [{"name": "the honey tree's Pokemon", "value": null, "when": ""}]}
+     {"command": "StartHoneyTreeBattle", "file": "scripts_common", "how": "StartHoneyTreeBattle", "level": [], "line": 678, "mode": "engine", "origin": "vanilla", "reached": true, "species": [{"name": "the honey tree's Pokemon", "value": null, "when": ""}]}
     ],
     "vars": [
-     {"at": ["scripts_common:973", "scripts_common:976"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
-     {"at": ["scripts_common:496"], "name": "VAR_BATTLE_TOWER_PRINT_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16463},
-     {"at": ["scripts_common:488"], "name": "VAR_BATTLE_FACTORY_PRINT_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16464},
-     {"at": ["scripts_common:490"], "name": "VAR_BATTLE_HALL_PRINT_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16465},
-     {"at": ["scripts_common:492"], "name": "VAR_BATTLE_CASTLE_PRINT_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16466},
-     {"at": ["scripts_common:494"], "name": "VAR_BATTLE_ARCADE_PRINT_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16467},
-     {"at": ["scripts_common:947", "scripts_common:949", "scripts_common:951", "scripts_common:953", "scripts_common:955", "scripts_common:957", "scripts_common:959", "scripts_common:961", "scripts_common:963"], "name": "VAR_NUM_PLATES_OBTAINED", "op": "check", "origin": "vanilla", "reached": true, "var": 16661},
-     {"at": ["scripts_common:992", "scripts_common:995"], "commit": "81d02e28e", "name": "32767", "op": "check", "origin": "added", "reached": true, "source": "base ROM", "var": 32767},
-     {"at": ["scripts_common:147", "scripts_common:972", "scripts_common:975"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384},
-     {"at": ["scripts_common:946", "scripts_common:1356"], "name": "VAR_NUM_PLATES_OBTAINED", "op": "set", "origin": "vanilla", "reached": true, "var": 16661}
+     {"at": ["scripts_common:978", "scripts_common:981"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
+     {"at": ["scripts_common:501"], "name": "VAR_BATTLE_TOWER_PRINT_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16463},
+     {"at": ["scripts_common:493"], "name": "VAR_BATTLE_FACTORY_PRINT_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16464},
+     {"at": ["scripts_common:495"], "name": "VAR_BATTLE_HALL_PRINT_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16465},
+     {"at": ["scripts_common:497"], "name": "VAR_BATTLE_CASTLE_PRINT_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16466},
+     {"at": ["scripts_common:499"], "name": "VAR_BATTLE_ARCADE_PRINT_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16467},
+     {"at": ["scripts_common:952", "scripts_common:954", "scripts_common:956", "scripts_common:958", "scripts_common:960", "scripts_common:962", "scripts_common:964", "scripts_common:966", "scripts_common:968"], "name": "VAR_NUM_PLATES_OBTAINED", "op": "check", "origin": "vanilla", "reached": true, "var": 16661},
+     {"at": ["scripts_common:997", "scripts_common:1000"], "commit": "81d02e28e", "name": "32767", "op": "check", "origin": "added", "reached": true, "source": "base ROM", "var": 32767},
+     {"at": ["scripts_common:152", "scripts_common:977", "scripts_common:980"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384},
+     {"at": ["scripts_common:951", "scripts_common:1384"], "name": "VAR_NUM_PLATES_OBTAINED", "op": "set", "origin": "vanilla", "reached": true, "var": 16661}
     ]
    },
    "file": "scripts_common",
@@ -268,42 +269,42 @@
    "unreached": [
     {
      "label": "Common_Entry4",
-     "line": 131,
+     "line": 136,
      "number": 5
     },
     {
      "label": "Common_Entry7",
-     "line": 150,
+     "line": 155,
      "number": 8
     },
     {
      "label": "Common_Entry10",
-     "line": 170,
+     "line": 175,
      "number": 11
     },
     {
      "label": "Common_Entry11",
-     "line": 172,
+     "line": 177,
      "number": 12
     },
     {
      "label": "Common_Entry22",
-     "line": 265,
+     "line": 270,
      "number": 23
     },
     {
      "label": "Common_Entry23",
-     "line": 267,
+     "line": 272,
      "number": 24
     },
     {
      "label": "Common_Entry24",
-     "line": 274,
+     "line": 279,
      "number": 25
     },
     {
      "label": "Common_Entry26",
-     "line": 287,
+     "line": 292,
      "number": 27
     }
    ]
@@ -2570,17 +2571,17 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_jubilife_tv_1f:35"], "daily": true, "flag": 2729, "name": "FLAG_DAILY_CHECKED_LUCKY_NUMBER", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_jubilife_tv_1f:34"], "daily": true, "flag": 2739, "name": "FLAG_DAILY_RECEIVED_LOTTERY_PRIZE", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_jubilife_tv_1f:63"], "daily": true, "flag": 2729, "name": "FLAG_DAILY_CHECKED_LUCKY_NUMBER", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_jubilife_tv_1f:173"], "daily": true, "flag": 2739, "name": "FLAG_DAILY_RECEIVED_LOTTERY_PRIZE", "op": "set", "origin": "vanilla", "reached": true}
+     {"at": ["scripts_jubilife_tv_1f:41"], "daily": true, "flag": 2729, "name": "FLAG_DAILY_CHECKED_LUCKY_NUMBER", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_jubilife_tv_1f:40"], "daily": true, "flag": 2739, "name": "FLAG_DAILY_RECEIVED_LOTTERY_PRIZE", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_jubilife_tv_1f:84"], "daily": true, "flag": 2729, "name": "FLAG_DAILY_CHECKED_LUCKY_NUMBER", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_jubilife_tv_1f:194"], "daily": true, "flag": 2739, "name": "FLAG_DAILY_RECEIVED_LOTTERY_PRIZE", "op": "set", "origin": "vanilla", "reached": true}
     ],
     "items": [
-     {"command": "Common_GiveItemQuantity", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_jubilife_tv_1f", "how": "Common_GiveItemQuantity", "item": [{"by": ["VAR_0x8008"], "name": "ITEM_MASTER_BALL", "value": 1, "when": "VAR_0x8008 == 5"}, {"by": ["VAR_0x8008"], "name": "ITEM_ULTRA_BALL", "value": 2, "when": "VAR_0x8008 == 1"}, {"by": ["VAR_0x8008"], "name": "ITEM_EXP_SHARE", "value": 216, "when": "VAR_0x8008 == 3"}, {"by": ["VAR_0x8008"], "name": "ITEM_MAX_REVIVE", "value": 29, "when": "VAR_0x8008 == 4"}, {"by": ["VAR_0x8008"], "name": "ITEM_PP_UP", "value": 51, "when": "VAR_0x8008 == 2"}], "line": 154, "mode": "variable", "origin": "vanilla", "reached": true}
+     {"command": "Common_GiveItemQuantity", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_jubilife_tv_1f", "how": "Common_GiveItemQuantity", "item": [{"by": ["VAR_0x8008"], "name": "ITEM_MASTER_BALL", "value": 1, "when": "VAR_0x8008 == 5"}, {"by": ["VAR_0x8008"], "name": "ITEM_ULTRA_BALL", "value": 2, "when": "VAR_0x8008 == 1"}, {"by": ["VAR_0x8008"], "name": "ITEM_EXP_SHARE", "value": 216, "when": "VAR_0x8008 == 3"}, {"by": ["VAR_0x8008"], "name": "ITEM_MAX_REVIVE", "value": 29, "when": "VAR_0x8008 == 4"}, {"by": ["VAR_0x8008"], "name": "ITEM_PP_UP", "value": 51, "when": "VAR_0x8008 == 2"}], "line": 175, "mode": "variable", "origin": "vanilla", "reached": true}
     ],
     "vars": [
-     {"at": ["scripts_jubilife_tv_1f:33", "scripts_jubilife_tv_1f:168"], "name": "VAR_LOTTERY_PRIZE_ITEM", "op": "check", "origin": "vanilla", "reached": true, "var": 16626},
-     {"at": ["scripts_jubilife_tv_1f:158", "scripts_jubilife_tv_1f:172"], "name": "VAR_LOTTERY_PRIZE_ITEM", "op": "set", "origin": "vanilla", "reached": true, "var": 16626}
+     {"at": ["scripts_jubilife_tv_1f:39", "scripts_jubilife_tv_1f:189"], "name": "VAR_LOTTERY_PRIZE_ITEM", "op": "check", "origin": "vanilla", "reached": true, "var": 16626},
+     {"at": ["scripts_jubilife_tv_1f:179", "scripts_jubilife_tv_1f:193"], "name": "VAR_LOTTERY_PRIZE_ITEM", "op": "set", "origin": "vanilla", "reached": true, "var": 16626}
     ]
    },
    "events": "events_jubilife_tv_1f",
@@ -2607,7 +2608,7 @@
     },
     {
      "label": "JubilifeTV1F_Dummy7",
-     "line": 188,
+     "line": 209,
      "number": 7
     }
    ]
@@ -5638,28 +5639,28 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_game_corner:297"], "daily": false, "flag": 214, "name": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_game_corner:206"], "daily": false, "flag": 302, "name": "FLAG_RECEIVED_GAME_CORNER_20_COINS_OLD_MAN", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_game_corner:239"], "daily": false, "flag": 303, "name": "FLAG_RECEIVED_GAME_CORNER_50_COINS_FARMER", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_game_corner:382"], "commit": "db3d896ed", "daily": false, "flag": 975, "name": "FLAG_UNUSED_0x03CF", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_game_corner:325"], "commit": "36da16866", "daily": false, "flag": 1367, "name": "FLAG_DEFEATED_TRAINER_DUMMY_007", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_game_corner:298"], "daily": false, "flag": 214, "name": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_game_corner:207"], "daily": false, "flag": 302, "name": "FLAG_RECEIVED_GAME_CORNER_20_COINS_OLD_MAN", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_game_corner:240"], "daily": false, "flag": 303, "name": "FLAG_RECEIVED_GAME_CORNER_50_COINS_FARMER", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_game_corner:383"], "commit": "db3d896ed", "daily": false, "flag": 975, "name": "FLAG_UNUSED_0x03CF", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_game_corner:326"], "commit": "36da16866", "daily": false, "flag": 1367, "name": "FLAG_DEFEATED_TRAINER_DUMMY_007", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["events_game_corner:234"], "daily": false, "flag": 419, "name": "FLAG_HIDE_GAME_CORNER_LOOKER", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_game_corner:208"], "daily": false, "flag": 302, "name": "FLAG_RECEIVED_GAME_CORNER_20_COINS_OLD_MAN", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_game_corner:241"], "daily": false, "flag": 303, "name": "FLAG_RECEIVED_GAME_CORNER_50_COINS_FARMER", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_game_corner:360"], "commit": "db3d896ed", "daily": false, "flag": 975, "name": "FLAG_UNUSED_0x03CF", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_game_corner:334"], "commit": "36da16866", "daily": false, "flag": 1367, "name": "FLAG_DEFEATED_TRAINER_DUMMY_007", "op": "set", "origin": "added", "reached": true, "source": "Oxide"}
+     {"at": ["scripts_game_corner:209"], "daily": false, "flag": 302, "name": "FLAG_RECEIVED_GAME_CORNER_20_COINS_OLD_MAN", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_game_corner:242"], "daily": false, "flag": 303, "name": "FLAG_RECEIVED_GAME_CORNER_50_COINS_FARMER", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_game_corner:361"], "commit": "db3d896ed", "daily": false, "flag": 975, "name": "FLAG_UNUSED_0x03CF", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_game_corner:335"], "commit": "36da16866", "daily": false, "flag": 1367, "name": "FLAG_DEFEATED_TRAINER_DUMMY_007", "op": "set", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "items": [
-     {"command": "Common_GiveItemQuantity", "commit": "db3d896ed", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_game_corner", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "set by AddVar", "value": null, "when": ""}], "line": 359, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"}
+     {"command": "Common_GiveItemQuantity", "commit": "db3d896ed", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_game_corner", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "set by AddVar", "value": null, "when": ""}], "line": 360, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "trainers": [
      {"commit": "483932033", "event": "object_events", "file": "events_game_corner", "how": "sees the player", "line": 250, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_GAME_CORNER_CHALLENGER", "value": 6, "when": ""}]}], "source": "Oxide"},
-     {"command": "StartTrainerBattle", "commit": "36da16866", "file": "scripts_game_corner", "how": "StartTrainerBattle", "line": 331, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_007", "value": 7, "when": ""}]}], "source": "Oxide"}
+     {"command": "StartTrainerBattle", "commit": "36da16866", "file": "scripts_game_corner", "how": "StartTrainerBattle", "line": 332, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_007", "value": 7, "when": ""}]}], "source": "Oxide"}
     ],
     "vars": [
-     {"at": ["scripts_game_corner:283", "scripts_game_corner:284"], "name": "VAR_CONSECUTIVE_BONUS_ROUND_WINS", "op": "check", "origin": "vanilla", "reached": true, "var": 16448},
-     {"at": ["scripts_game_corner:346", "scripts_game_corner:347"], "commit": "db3d896ed", "name": "VAR_UNUSED_0x40AF", "op": "check", "origin": "added", "reached": true, "source": "Oxide", "var": 16559},
-     {"at": ["scripts_game_corner:367", "scripts_game_corner:368"], "commit": "db3d896ed", "name": "VAR_UNUSED_0x40AF", "op": "set", "origin": "added", "reached": true, "source": "Oxide", "var": 16559}
+     {"at": ["scripts_game_corner:284", "scripts_game_corner:285"], "name": "VAR_CONSECUTIVE_BONUS_ROUND_WINS", "op": "check", "origin": "vanilla", "reached": true, "var": 16448},
+     {"at": ["scripts_game_corner:347", "scripts_game_corner:348"], "commit": "db3d896ed", "name": "VAR_UNUSED_0x40AF", "op": "check", "origin": "added", "reached": true, "source": "Oxide", "var": 16559},
+     {"at": ["scripts_game_corner:368", "scripts_game_corner:369"], "commit": "db3d896ed", "name": "VAR_UNUSED_0x40AF", "op": "set", "origin": "added", "reached": true, "source": "Oxide", "var": 16559}
     ]
    },
    "events": "events_game_corner",
@@ -11948,32 +11949,32 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_route_202:212"], "daily": false, "flag": 143, "name": "FLAG_RECEIVED_PARCEL", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_202:242", "scripts_route_202:244", "scripts_route_202:250", "scripts_route_202:252"], "daily": false, "flag": 277, "name": "FLAG_TALKED_TO_ROUTE_202_COUNTERPART", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_202:207"], "daily": false, "flag": 375, "name": "FLAG_HIDE_SANDGEM_TOWN_COUNTERPART", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_202:214"], "daily": false, "flag": 143, "name": "FLAG_RECEIVED_PARCEL", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_202:244", "scripts_route_202:246", "scripts_route_202:252", "scripts_route_202:254"], "daily": false, "flag": 277, "name": "FLAG_TALKED_TO_ROUTE_202_COUNTERPART", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_202:209"], "daily": false, "flag": 375, "name": "FLAG_HIDE_SANDGEM_TOWN_COUNTERPART", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["events_route_202:54"], "daily": false, "flag": 392, "name": "FLAG_HIDE_ROUTE_202_COUNTERPART", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_202:357"], "daily": false, "flag": 277, "name": "FLAG_TALKED_TO_ROUTE_202_COUNTERPART", "op": "set", "origin": "vanilla", "reached": true}
+     {"at": ["scripts_route_202:359"], "daily": false, "flag": 277, "name": "FLAG_TALKED_TO_ROUTE_202_COUNTERPART", "op": "set", "origin": "vanilla", "reached": true}
     ],
     "items": [
-     {"command": "CallCommonScript", "count": [{"by": [], "name": "5", "value": 5, "when": ""}], "file": "scripts_route_202", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_POKE_BALL", "value": 4, "when": ""}], "line": 389, "mode": "variable", "origin": "vanilla", "reached": true}
+     {"command": "CallCommonScript", "count": [{"by": [], "name": "5", "value": 5, "when": ""}], "file": "scripts_route_202", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_POKE_BALL", "value": 4, "when": ""}], "line": 391, "mode": "variable", "origin": "vanilla", "reached": true}
     ],
     "trainers": [
      {"event": "object_events", "file": "events_route_202", "how": "sees the player", "line": 10, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_YOUNGSTER_TRISTAN", "value": 1, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_202", "how": "sees the player", "line": 25, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_LASS_NATALIE", "value": 3, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_202", "how": "sees the player", "line": 40, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_YOUNGSTER_LOGAN", "value": 2, "when": ""}]}]},
-     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_202", "how": "StartTrainerBattle", "line": 298, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_787", "value": 787, "when": ""}]}], "source": "base ROM"},
-     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_202", "how": "StartTrainerBattle", "line": 301, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_788", "value": 788, "when": ""}]}], "source": "base ROM"},
-     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_202", "how": "StartTrainerBattle", "line": 304, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_789", "value": 789, "when": ""}]}], "source": "base ROM"},
-     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_202", "how": "StartTrainerBattle", "line": 307, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_790", "value": 790, "when": ""}]}], "source": "base ROM"},
-     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_202", "how": "StartTrainerBattle", "line": 310, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_791", "value": 791, "when": ""}]}], "source": "base ROM"},
-     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_202", "how": "StartTrainerBattle", "line": 313, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_792", "value": 792, "when": ""}]}], "source": "base ROM"}
+     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_202", "how": "StartTrainerBattle", "line": 300, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_787", "value": 787, "when": ""}]}], "source": "base ROM"},
+     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_202", "how": "StartTrainerBattle", "line": 303, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_788", "value": 788, "when": ""}]}], "source": "base ROM"},
+     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_202", "how": "StartTrainerBattle", "line": 306, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_789", "value": 789, "when": ""}]}], "source": "base ROM"},
+     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_202", "how": "StartTrainerBattle", "line": 309, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_790", "value": 790, "when": ""}]}], "source": "base ROM"},
+     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_202", "how": "StartTrainerBattle", "line": 312, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_791", "value": 791, "when": ""}]}], "source": "base ROM"},
+     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_202", "how": "StartTrainerBattle", "line": 315, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_792", "value": 792, "when": ""}]}], "source": "base ROM"}
     ],
     "vars": [
-     {"at": ["scripts_route_202:20", "scripts_route_202:22"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
-     {"at": ["events_route_202:135", "scripts_route_202:17"], "name": "VAR_ROUTE_202_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16519},
-     {"at": ["scripts_route_202:19"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384},
-     {"at": ["scripts_route_202:128", "scripts_route_202:131"], "name": "VAR_OBJ_GFX_ID_0", "op": "set", "origin": "vanilla", "reached": true, "var": 16416},
-     {"at": ["scripts_route_202:208", "scripts_route_202:408"], "name": "VAR_ROUTE_202_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16519}
+     {"at": ["scripts_route_202:22", "scripts_route_202:24"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
+     {"at": ["events_route_202:135", "scripts_route_202:19"], "name": "VAR_ROUTE_202_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16519},
+     {"at": ["scripts_route_202:21"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384},
+     {"at": ["scripts_route_202:130", "scripts_route_202:133"], "name": "VAR_OBJ_GFX_ID_0", "op": "set", "origin": "vanilla", "reached": true, "var": 16416},
+     {"at": ["scripts_route_202:210", "scripts_route_202:427"], "name": "VAR_ROUTE_202_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16519}
     ]
    },
    "events": "events_route_202",
@@ -12604,7 +12605,7 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_route_209_lost_tower_1f:11"], "daily": false, "flag": 2536, "name": "FLAG_FIRST_ARRIVAL_LOST_TOWER", "op": "set", "origin": "vanilla", "reached": true}
+     {"at": ["scripts_route_209_lost_tower_1f:12"], "daily": false, "flag": 2536, "name": "FLAG_FIRST_ARRIVAL_LOST_TOWER", "op": "set", "origin": "vanilla", "reached": true}
     ]
    },
    "events": "events_route_209_lost_tower_1f",
@@ -12623,16 +12624,16 @@
   {
    "entries": {
     "flags": [
-     {"at": ["events_route_209_lost_tower_2f:18"], "daily": false, "flag": 1105, "name": "FLAG_OBTAINED_ROUTE_209_LOST_TOWER_2F_OVAL_STONE", "op": "hides", "origin": "vanilla", "reached": true}
+     {"at": ["events_route_209_lost_tower_2f:314"], "daily": false, "flag": 1105, "name": "FLAG_OBTAINED_ROUTE_209_LOST_TOWER_2F_OVAL_STONE", "op": "hides", "origin": "vanilla", "reached": true}
     ],
     "hidden_items": [
      {"count": 3, "daily": false, "event": "bg_events", "file": "events_route_209_lost_tower_2f", "flag": 917, "flag_name": "FLAG_OBTAINED_HIDDEN_ROUTE_209_LOST_TOWER_2F_HONEY", "item": "ITEM_HONEY", "item_id": 94, "line": 4, "origin": "vanilla", "reached": true}
     ],
     "item_balls": [
-     {"count": 1, "daily": false, "event": "object_events", "file": "events_route_209_lost_tower_2f", "flag": 1105, "flag_name": "FLAG_OBTAINED_ROUTE_209_LOST_TOWER_2F_OVAL_STONE", "item": "ITEM_OVAL_STONE", "item_id": 110, "line": 19, "origin": "vanilla", "reached": true}
+     {"count": 1, "daily": false, "event": "object_events", "file": "events_route_209_lost_tower_2f", "flag": 1105, "flag_name": "FLAG_OBTAINED_ROUTE_209_LOST_TOWER_2F_OVAL_STONE", "item": "ITEM_OVAL_STONE", "item_id": 110, "line": 315, "origin": "vanilla", "reached": true}
     ],
     "trainers": [
-     {"event": "object_events", "file": "events_route_209_lost_tower_2f", "how": "sees the player", "line": 34, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_YOUNGSTER_OLIVER", "value": 532, "when": ""}]}]}
+     {"event": "object_events", "file": "events_route_209_lost_tower_2f", "how": "sees the player", "line": 330, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_YOUNGSTER_OLIVER", "value": 532, "when": ""}]}]}
     ]
    },
    "events": "events_route_209_lost_tower_2f",
@@ -12651,14 +12652,14 @@
   {
    "entries": {
     "flags": [
-     {"at": ["events_route_209_lost_tower_3f:9"], "daily": false, "flag": 1107, "name": "FLAG_OBTAINED_ROUTE_209_LOST_TOWER_3F_REVIVE", "op": "hides", "origin": "vanilla", "reached": true}
+     {"at": ["events_route_209_lost_tower_3f:282"], "daily": false, "flag": 1107, "name": "FLAG_OBTAINED_ROUTE_209_LOST_TOWER_3F_REVIVE", "op": "hides", "origin": "vanilla", "reached": true}
     ],
     "item_balls": [
-     {"commit": "be5a05bed", "count": 1, "daily": false, "event": "object_events", "file": "events_route_209_lost_tower_3f", "flag": 1107, "flag_name": "FLAG_OBTAINED_ROUTE_209_LOST_TOWER_3F_REVIVE", "item": "ITEM_KASIB_BERRY", "item_id": 196, "line": 10, "origin": "added", "reached": true, "replaces": "ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_TOWER_3F_REVIVE", "source": "Oxide"}
+     {"commit": "be5a05bed", "count": 1, "daily": false, "event": "object_events", "file": "events_route_209_lost_tower_3f", "flag": 1107, "flag_name": "FLAG_OBTAINED_ROUTE_209_LOST_TOWER_3F_REVIVE", "item": "ITEM_KASIB_BERRY", "item_id": 196, "line": 283, "origin": "added", "reached": true, "replaces": "ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_TOWER_3F_REVIVE", "source": "Oxide"}
     ],
     "trainers": [
-     {"event": "object_events", "file": "events_route_209_lost_tower_3f", "how": "sees the player", "line": 25, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_POKEFAN_LEONARD", "value": 530, "when": ""}]}]},
-     {"event": "object_events", "file": "events_route_209_lost_tower_3f", "how": "sees the player", "line": 40, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ROUGHNECK_KIRBY", "value": 529, "when": ""}]}]}
+     {"event": "object_events", "file": "events_route_209_lost_tower_3f", "how": "sees the player", "line": 298, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_POKEFAN_LEONARD", "value": 530, "when": ""}]}]},
+     {"event": "object_events", "file": "events_route_209_lost_tower_3f", "how": "sees the player", "line": 313, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ROUGHNECK_KIRBY", "value": 529, "when": ""}]}]}
     ]
    },
    "events": "events_route_209_lost_tower_3f",
@@ -12681,17 +12682,17 @@
   {
    "entries": {
     "flags": [
-     {"at": ["events_route_209_lost_tower_4f:9"], "daily": false, "flag": 1108, "name": "FLAG_OBTAINED_ROUTE_209_LOST_TOWER_4F_TM27", "op": "hides", "origin": "vanilla", "reached": true}
+     {"at": ["events_route_209_lost_tower_4f:306"], "daily": false, "flag": 1108, "name": "FLAG_OBTAINED_ROUTE_209_LOST_TOWER_4F_TM27", "op": "hides", "origin": "vanilla", "reached": true}
     ],
     "item_balls": [
-     {"commit": "03a50f7fd", "count": 2, "daily": false, "event": "object_events", "file": "events_route_209_lost_tower_4f", "flag": 1108, "flag_name": "FLAG_OBTAINED_ROUTE_209_LOST_TOWER_4F_TM27", "item": "ITEM_TM17", "item_id": 344, "line": 10, "origin": "added", "reached": true, "replaces": "ITEM_TM27 x1, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_TOWER_4F_TM27", "source": "base ROM"}
+     {"commit": "03a50f7fd", "count": 2, "daily": false, "event": "object_events", "file": "events_route_209_lost_tower_4f", "flag": 1108, "flag_name": "FLAG_OBTAINED_ROUTE_209_LOST_TOWER_4F_TM27", "item": "ITEM_TM17", "item_id": 344, "line": 307, "origin": "added", "reached": true, "replaces": "ITEM_TM27 x1, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_TOWER_4F_TM27", "source": "base ROM"}
     ],
     "trainers": [
-     {"event": "object_events", "file": "events_route_209_lost_tower_4f", "how": "sees the player", "line": 25, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_POKEFAN_REBEKAH", "value": 531, "when": ""}]}]},
-     {"event": "object_events", "file": "events_route_209_lost_tower_4f", "how": "sees the player", "line": 40, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_YOUNG_COUPLE_MIKE_AND_NAT", "value": 534, "when": ""}]}]},
-     {"event": "object_events", "file": "events_route_209_lost_tower_4f", "how": "sees the player, double battle", "line": 55, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_YOUNG_COUPLE_MIKE_AND_NAT", "value": 534, "when": ""}]}]},
-     {"event": "object_events", "file": "events_route_209_lost_tower_4f", "how": "sees the player", "line": 71, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_BELLE_AND_PA_BETH_AND_BOB", "value": 533, "when": ""}]}]},
-     {"event": "object_events", "file": "events_route_209_lost_tower_4f", "how": "sees the player, double battle", "line": 86, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_BELLE_AND_PA_BETH_AND_BOB", "value": 533, "when": ""}]}]}
+     {"event": "object_events", "file": "events_route_209_lost_tower_4f", "how": "sees the player", "line": 322, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_POKEFAN_REBEKAH", "value": 531, "when": ""}]}]},
+     {"event": "object_events", "file": "events_route_209_lost_tower_4f", "how": "sees the player", "line": 337, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_YOUNG_COUPLE_MIKE_AND_NAT", "value": 534, "when": ""}]}]},
+     {"event": "object_events", "file": "events_route_209_lost_tower_4f", "how": "sees the player, double battle", "line": 352, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_YOUNG_COUPLE_MIKE_AND_NAT", "value": 534, "when": ""}]}]},
+     {"event": "object_events", "file": "events_route_209_lost_tower_4f", "how": "sees the player", "line": 368, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_BELLE_AND_PA_BETH_AND_BOB", "value": 533, "when": ""}]}]},
+     {"event": "object_events", "file": "events_route_209_lost_tower_4f", "how": "sees the player, double battle", "line": 383, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_BELLE_AND_PA_BETH_AND_BOB", "value": 533, "when": ""}]}]}
     ]
    },
    "events": "events_route_209_lost_tower_4f",
@@ -19754,10 +19755,10 @@
    "vanilla": 1
   },
   "flags": {
-   "Oxide": 202,
+   "Oxide": 203,
    "base ROM": 211,
    "gone": 262,
-   "total": 3220,
+   "total": 3221,
    "vanilla": 2807
   },
   "hidden_items": {

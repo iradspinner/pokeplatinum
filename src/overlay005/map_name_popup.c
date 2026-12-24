@@ -9,19 +9,28 @@
 #include "field/field_system_sub2_t.h"
 
 #include "bg_window.h"
+#include "font.h"
 #include "graphics.h"
 #include "heap.h"
 #include "map_header.h"
 #include "map_header_util.h"
 #include "message.h"
+#include "nuzlocke.h"
+#include "savedata.h"
 #include "string_gf.h"
 #include "sys_task.h"
 #include "sys_task_manager.h"
 #include "text.h"
 
+#include "res/text/bank/poketch_nuzlocke.h"
+
 #define POPUP_WIDTH_TILES  17
 #define POPUP_HEIGHT_TILES 5
 #define POPUP_SIZE_TILES   (POPUP_WIDTH_TILES * POPUP_HEIGHT_TILES)
+
+// The part of the frame text can use, in pixels.
+#define FRAME_INSIDE_LEFT  6
+#define FRAME_INSIDE_WIDTH 122
 
 enum MapNamePopUpState {
     MAP_NAME_POPUP_STATE_END,
@@ -62,6 +71,19 @@ static void MapNamePopUp_LoadAreaGfx(MapNamePopUp *mapPopUp, u8 bgLayer, u16 til
 
     MapNamePopUp_LoadPalette(paletteData->pRawData, 1, plttOffset);
     Heap_Free(ptr);
+}
+
+// Platinum Oxide: with the nuzlocke rules on, a place that has a catch says
+// after its name whether that catch is open or used, as in "Route 202: open".
+static String *MapNamePopUp_NewCatchStatus(const MapNamePopUp *mapPopUp)
+{
+    SaveData *saveData = SaveData_Ptr();
+
+    if (mapPopUp->place == NUZLOCKE_PLACE_NONE || !Nuzlocke_IsOn(saveData)) {
+        return NULL;
+    }
+
+    return MessageBank_GetNewStringFromNARC(NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_POKETCH_NUZLOCKE, Nuzlocke_IsPlaceUsed(saveData, mapPopUp->place) ? PoketchNuzlocke_Text_BannerUsed : PoketchNuzlocke_Text_BannerOpen, HEAP_ID_FIELD1);
 }
 
 static void MapNamePopUp_DrawWindowFrame(MapNamePopUp *mapPopUp, s32 strWidth)
@@ -108,6 +130,7 @@ static void MapNamePopUp_Reset(MapNamePopUp *mapPopUp)
     mapPopUp->timer = 0;
     mapPopUp->shouldSlideIn = FALSE;
     mapPopUp->entryID = 0;
+    mapPopUp->place = NUZLOCKE_PLACE_NONE;
     mapPopUp->bgConfig = NULL;
 }
 
@@ -181,6 +204,19 @@ static void SysTask_MapNamePopUpWindow(SysTask *task, void *data)
 static void MapNamePopUp_PrintMapName(MapNamePopUp *mapPopUp, const String *string)
 {
     TextColor color = TEXT_COLOR(3, 2, 0);
+    String *status = MapNamePopUp_NewCatchStatus(mapPopUp);
+
+    if (status != NULL) {
+        // The two go side by side in the middle of the frame.
+        int nameWidth = Font_CalcStringWidth(FONT_SYSTEM, string, 0);
+        int width = nameWidth + Font_CalcStringWidth(FONT_SYSTEM, status, 0);
+        int x = FRAME_INSIDE_LEFT + (FRAME_INSIDE_WIDTH - width) / 2;
+
+        mapPopUp->xOffset = x < FRAME_INSIDE_LEFT ? FRAME_INSIDE_LEFT : x;
+        Text_AddPrinterWithParamsAndColor(&mapPopUp->window, FONT_SYSTEM, status, mapPopUp->xOffset + nameWidth, 8 * 2, TEXT_SPEED_NO_TRANSFER, color, NULL);
+        String_Free(status);
+    }
+
     Text_AddPrinterWithParamsAndColor(&mapPopUp->window, FONT_SYSTEM, string, mapPopUp->xOffset, 8 * 2, TEXT_SPEED_INSTANT, color, NULL);
 }
 
@@ -212,11 +248,12 @@ void MapNamePopUp_Destroy(MapNamePopUp *mapPopUp)
     mapPopUp = NULL;
 }
 
-void MapNamePopUp_Show(MapNamePopUp *mapPopUp, s32 mapLabelTextID, s32 mapLabelWindowID)
+void MapNamePopUp_Show(MapNamePopUp *mapPopUp, s32 mapLabelTextID, s32 mapLabelWindowID, u32 place)
 {
     u32 strWidth;
 
     mapPopUp->entryID = mapLabelTextID;
+    mapPopUp->place = place;
 
     if (mapPopUp->isInited == FALSE) {
         mapPopUp->isInited = TRUE;
@@ -279,6 +316,6 @@ void FieldSystem_RequestLocationName(FieldSystem *fieldSystem)
             mapLabelWindowID--;
         }
 
-        MapNamePopUp_Show(fieldSystem->unk_04->mapPopup, mapLabelTextID, mapLabelWindowID);
+        MapNamePopUp_Show(fieldSystem->unk_04->mapPopup, mapLabelTextID, mapLabelWindowID, Nuzlocke_GetPlaceOfMap(fieldSystem->location->mapHeaderID));
     }
 }

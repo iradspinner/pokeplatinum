@@ -5,57 +5,59 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT",
-        "AI_FLAG_PRIORITIZE_EXTREMES"
+        "AI_FLAG_EXPERT"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_MACHAMP",
+            "species": "SPECIES_BLAZIKEN",
             "form": 0,
             "level": 60,
-            "item": null,
+            "item": "ITEM_LUM_BERRY",
             "moves": [
-                "MOVE_CROSS_CHOP",
-                "MOVE_FIRE_PUNCH",
-                "MOVE_ICE_PUNCH",
-                "MOVE_THUNDER_PUNCH"
+                "MOVE_WILL_O_WISP",
+                "MOVE_BULK_UP",
+                "MOVE_FLARE_BLITZ",
+                "MOVE_SKY_UPPERCUT"
             ],
-            "iv_scale": 243,
+            "iv_scale": 228,
+            "nature": "NATURE_IMPISH",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 3,
             "gender": null
         },
         {
             "species": "SPECIES_POLIWRATH",
             "form": 0,
             "level": 60,
-            "item": null,
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_DYNAMIC_PUNCH",
+                "MOVE_DRAIN_PUNCH",
                 "MOVE_WATERFALL",
-                "MOVE_ICE_PUNCH",
-                "MOVE_HEADBUTT"
+                "MOVE_HYPNOSIS",
+                "MOVE_BULK_UP"
             ],
             "iv_scale": 249,
+            "nature": "NATURE_CAREFUL",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 2,
             "gender": null
         },
         {
-            "species": "SPECIES_BLAZIKEN",
+            "species": "SPECIES_MACHAMP",
             "form": 0,
             "level": 60,
-            "item": null,
+            "item": "ITEM_PUNCHING_GLOVE",
             "moves": [
-                "MOVE_FLARE_BLITZ",
-                "MOVE_BRAVE_BIRD",
-                "MOVE_SKY_UPPERCUT",
-                "MOVE_THUNDER_PUNCH"
+                "MOVE_CROSS_CHOP",
+                "MOVE_ICE_PUNCH",
+                "MOVE_ROCK_SLIDE",
+                "MOVE_ENCORE"
             ],
-            "iv_scale": 228,
+            "iv_scale": 243,
+            "nature": "NATURE_BRAVE",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 1,
             "gender": null
         }
     ],

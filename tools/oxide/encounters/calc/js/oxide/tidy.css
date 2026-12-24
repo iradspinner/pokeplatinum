@@ -1,0 +1,29 @@
+/* Oxide patch 24 (VENDORED.md): what the calculator carried over from the
+   page it was built from and Oxide has no use for. Hidden here, not cut out
+   of index.html, so an update from upstream needs only this file loaded
+   again. Loaded after oxide-skin.css. */
+
+/* The "More" button opened upstream's list of other romhacks' calculators,
+   with box art that was never vendored (eight broken pictures). */
+#open-romhack-modal, #romhack-browser-modal, .header-settings > select.calc-select { display: none !important; }
+
+/* The link to upstream's Discord server, under the left panel. */
+#footer .credits a.pokeweb-link { display: none !important; }
+
+/* Settings with nothing behind them here: the analytics switch (the send is
+   removed, patch 24), the three phone-layout switches, and the dex overlay
+   (Oxide's title shows no dex panel, patch 2). */
+#toggle-analytics, #toggle-mobile-dual-panel, #toggle-mobile-party-moves, #toggle-mobile-move-ui,
+#toggle-dex-species-modal, .menu-section-header.oxide-empty-section { display: none !important; }
+
+/* Less air above the calculator: it sits under the OxiDex's own two bars. */
+.wrapper.app-shell { margin-top: 6px !important; }
+.header-settings.app-header-shell { padding-top: 4px !important; }
+
+/* With no Pokemon chosen on either side there is nothing to calculate. The
+   placeholder result ("possibly the worst move ever") and the trainer AI
+   chips give way to one line saying how to start. */
+body.oxide-nothing-chosen .move-result-group, body.oxide-nothing-chosen .main-result-group { display: none; }
+body.oxide-nothing-chosen #ai-tags { visibility: hidden; }
+#oxide-start-hint { display: none; margin: 10px 0 0; font-size: 17px; line-height: 1.5; }
+body.oxide-nothing-chosen #oxide-start-hint { display: block; }

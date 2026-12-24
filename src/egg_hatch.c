@@ -23,6 +23,7 @@
 #include "heap.h"
 #include "map_header.h"
 #include "narc.h"
+#include "nuzlocke.h"
 #include "overlay_manager.h"
 #include "palette.h"
 #include "pokemon.h"
@@ -196,6 +197,7 @@ static BOOL FieldTask_HatchEgg(FieldTask *fieldTask)
 
         Pokemon_SetValue(mon, MON_DATA_IS_EGG, &isEgg);
         UpdateMonStatusAndTrainerInfo(mon, trainerInfo, 6, location, HEAP_ID_FIELD2);
+        Nuzlocke_OnHatched(FieldSystem_GetSaveData(fieldSystem), mon, fieldSystem->location->mapHeaderID);
         Pokemon_SetValue(mon, MON_DATA_SPECIES_NAME, NULL);
 
         SaveData_UpdateCatchRecords(FieldSystem_GetSaveData(fieldSystem), app->args.mon);

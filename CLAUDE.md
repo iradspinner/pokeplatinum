@@ -56,8 +56,9 @@ emulator.
 ## Build
 
 `make rom` rebuilds after edits; `make` is the checked build of the unmodified
-tree. The output is `build/pokeplatinum.us.nds`. Run `make rom` twice after
-editing any `res/text/*.json`. Setup is in `docs/oxide/setup-fork-and-wsl2.md`.
+tree. The output is `build/pokeplatinum.us.nds`. Once is
+enough after any edit: it makes the second pass that text needs by itself.
+Setup is in `docs/oxide/setup-fork-and-wsl2.md`.
 
 On the PC, run any heavy or parallel job under `tools/oxide/capped`, which
 stops it at a memory cap instead of letting it take WSL down.
@@ -90,7 +91,8 @@ own branch. It never pushes to `oxide`.
   skips the checks that need them (Ian, 2026-09-25). They run when the PC lands
   the branch.
 - After a battle change, play it with the self-playing test kit
-  (`docs/oxide/self-test.md`), the one emulator a cloud thread may run.
+  (`docs/oxide/self-test.md`), and a story, event or item change from a made
+  save (`docs/oxide/save-maker.md`). No other emulator is allowed.
 - Gate a branch with `bash tools/oxide/integrate.sh --verify-only`, which lists
   what it skipped.
 - Report failures first, then what was done and checked, then what waits on
@@ -110,6 +112,8 @@ facts; each skill's description says when to use it. Helpers' types are in
   against the base ROM; their `--dry-run` is the check. `mapdiff.py` and
   `checkmap.py` work one map at a time.
 - `encounters/` is the encounter tool, the Platinum OxiDex (OxiDex for short).
+- `test_rulings.py` holds the data to Ian's rulings on every landing, and
+  `weekly_check.py` gathers the weekly page's facts (`weekly-check`).
 - `live_watch.py` attaches to Ian's melonDS while he drives (`debug-live`).
 
 All are under `tools/oxide/`. The reference ROMs are pinned on the PC:

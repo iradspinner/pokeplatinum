@@ -1977,8 +1977,15 @@ class Line:
         try:
             c, play = run_turn(n.b, action, pins, seed)
         except NeedReplacement as exc:
+            # The position as it stands at the stop goes with it, so the page
+            # shows the hit that made the hole and not the turn's start.
+            c = exc.play.battle
             return {"needs": {"key": exc.key, "why": exc.why,
-                              "options": [{"index": i, "species": n.b.p.mons[i].species} for i in exc.options]},
+                              "options": [{"index": i, "species": n.b.p.mons[i].species, "hp": n.b.p.mons[i].hp,
+                                           "maxhp": n.b.p.mons[i].maxhp} for i in exc.options],
+                              "now": {"player": side_view(c, c.p), "trainer": side_view(c, c.b),
+                                      "field": field_view(c),
+                                      "account": turn_account(n.b, c, list(action), exc.play.checks)}},
                     "checks": exc.play.checks, "seed": seed, "pins": dict(pins or {}), "followed": followed}
         outcome, chance = self.classify(n, action, play)
         child = self.add(n.id, "turn", c, action=list(action), pins=dict(pins or {}), seed=seed,
@@ -2130,6 +2137,8 @@ class Line:
                "finished": finished(b), "warnings": self.warnings, "path": self.path(n.id),
                "checks": n.checks, "dropped": n.dropped, "chance": n.chance, "path_chance": self.path_chance(n.id),
                "action": n.action,
+               "account": turn_account(self.nodes[n.parent].b, b, n.action, n.checks, self.foe_action(n))
+               if n.kind == "turn" else None,
                "pins": n.pins, "edits": n.edits, "followed": n.followed}
         if not finished(b):
             if not self.blind:
@@ -2173,6 +2182,23 @@ class Line:
             n = self.nodes[n.parent]
         return p
 
+    def foe_action(self, n):
+        """What the trainer did on a node's turn, for the turn list: the
+        choice its check recorded, or its only choice where it had no other
+        (worked out once, since the list is drawn after every turn)."""
+        if n.kind != "turn":
+            return None
+        if not hasattr(n, "foe_did"):
+            did = next((ch.get("value") for ch in n.checks if ch["kind"] == "ai"), None)
+            if did is None:
+                try:
+                    mixed = ai_odds(self.nodes[n.parent].b)[0]
+                    did = next(iter(mixed)) if len(mixed) == 1 else None
+                except Exception:        # a position the AI cannot be asked about
+                    did = None
+            n.foe_did = did
+        return n.foe_did
+
     def tree_view(self):
         rows = []
         for nid in sorted(self.nodes):
@@ -2180,11 +2206,11 @@ class Line:
             rows.append({"id": n.id, "parent": n.parent, "kind": n.kind, "turn": n.b.turn,
                          "action": None if n.action is None else action_text(self.nodes[n.parent].b, n.action)
                          if n.parent is not None else None,
-                         "ai": next((ch.get("value") for ch in n.checks if ch["kind"] == "ai"), None),
+                         "ai": self.foe_action(n),
                          "summary": turn_summary(n), "chance": n.chance, "path": self.path_chance(nid),
                          "finished": finished(n.b),
-                         "me": f"{n.b.p.cur().species} {n.b.p.cur().hp}/{n.b.p.cur().maxhp}",
-                         "foe": f"{n.b.b.cur().species} {n.b.b.cur().hp}/{n.b.b.cur().maxhp}",
+                         "me": f"{n.b.p.cur().species} {round(n.b.p.cur().hp)}/{n.b.p.cur().maxhp}",
+                         "foe": f"{n.b.b.cur().species} {round(n.b.b.cur().hp)}/{n.b.b.cur().maxhp}",
                          "faints": sum(1 for m in n.b.p.mons if not m.alive()), "note": n.note})
         return {"nodes": rows, "summary": self.coverage()}
 
@@ -2453,6 +2479,70 @@ def turn_summary(n):
         if probs[o] < 0.5 and len(probs) == 2:
             bits.append(ch["label"].split(": ")[-1] + ": " + ch["options"][o])
     return "; ".join(bits[:3])
+
+
+def turn_account(before, after, action, checks, ai=None):
+    """A played turn in plain words, for the page: what each side did, each
+    Pokemon whose HP or status changed, who fainted and who came in. It reads
+    the position before and the one after, so it also tells a turn that
+    stopped for a replacement as far as it got."""
+    mine, theirs = before.p.cur(), before.b.cur()
+    if action[0] == "switch":
+        you = f"You switched {mine.species} out for {before.p.mons[int(action[1])].species}."
+    else:
+        you = f"Your {mine.species} used {action_text(before, action)}."
+    ai = next((ch.get("value") for ch in checks if ch["kind"] == "ai"), None) if ai is None else ai
+    if ai is None:
+        try:
+            mixed = ai_odds(before)[0]
+            ai = next(iter(mixed)) if len(mixed) == 1 else None
+        except Exception:        # a position the AI cannot be asked about: say nothing
+            ai = None
+    if ai is None:
+        them = None
+    elif ai.startswith("switch to "):
+        them = f"The trainer switched {theirs.species} out for {ai[len('switch to '):]}."
+    else:
+        them = f"The trainer's {theirs.species} used {ai}."
+    notes = []
+    for ch in checks:
+        if ch["kind"] in ("ai", "replacement", "roll") or not ch.get("options") or ch["outcome"] == 0:
+            continue
+        label, opt = ch["label"], ch["options"][ch["outcome"]]
+        if label.endswith(" hits") and opt == "misses":
+            notes.append(label[:-len(" hits")] + " missed.")
+        elif ch["kind"] == "quickclaw":
+            notes.append(label + ".")
+        else:
+            notes.append(f"{label.split(': ')[0]}: {opt}.")
+    hp, changes = [], []
+    for who, s0, s1 in (("p", before.p, after.p), ("b", before.b, after.b)):
+        own = "Your" if who == "p" else "The trainer's"
+        whose = "your" if who == "p" else "the trainer's"
+        whose = "your" if who == "p" else "the trainer's"
+        for m0, m1 in zip(s0.mons, s1.mons):
+            if m0.hp != m1.hp:
+                hp.append({"side": who, "species": m1.species, "before": m0.hp, "after": m1.hp, "maxhp": m1.maxhp,
+                           "fainted": not m1.alive()})
+            if m0.status != m1.status and m1.alive():
+                changes.append(f"{own} {m1.species} is {STATUS_WORDS.get(m1.status, m1.status)}." if m1.status
+                               else f"{own} {m1.species} is healthy again.")
+        was, now = s0.mons[s0.active], s1.mons[s1.active]
+        chosen = who == "p" and action[0] == "switch" and int(action[1]) == s1.active
+        told = who == "b" and ai is not None and ai == "switch to " + now.species
+        if s0.active != s1.active and not chosen and not told:
+            changes.append((f"You sent in {now.species}" if who == "p" else f"The trainer sent in {now.species}")
+                           + (f" after {was.species} fainted." if not s1.mons[s0.active].alive() else "."))
+        for k, word in (("rocks", "Stealth Rock"), ("spikes", "Spikes"), ("tspikes", "Toxic Spikes")):
+            a, z = s0.hazards.get(k, 0), s1.hazards.get(k, 0)
+            if z > a:
+                changes.append(f"{word} went down on {whose} side"
+                               + (f" ({z} layers)." if z > 1 else "."))
+            elif z < a:
+                changes.append(f"{word} left {whose} side.")
+    if before.weather != after.weather:
+        changes.append(f"The weather turned to {after.weather}." if after.weather else "The weather cleared.")
+    return {"you": you, "them": them, "notes": notes, "hp": hp, "changes": changes}
 
 
 def apply_edits(c, edits):

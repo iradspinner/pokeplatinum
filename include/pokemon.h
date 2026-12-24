@@ -557,6 +557,13 @@ BoxPokemon *Pokemon_GetBoxPokemon(Pokemon *mon);
 BOOL Pokemon_ShouldLevelUp(Pokemon *mon);
 u16 Pokemon_GetEvolutionTargetSpecies(Party *party, Pokemon *mon, u8 evoClass, u16 evoParam, int *evoTypeResult);
 u16 Pokemon_GetBaseSpeciesFromPersonalData(const u16 species);
+
+/**
+ * @brief Platinum Oxide: reads every species' base species at once, for a check over the whole party and PC
+ *
+ * @param[out] dest Holds NATIONAL_DEX_COUNT + 1 entries, indexed by species
+ */
+void Pokemon_LoadBaseSpeciesTable(u16 *dest);
 u16 Pokemon_GetBaseSpeciesForBattle(const u16 species);
 
 /**

@@ -10,7 +10,10 @@
 
 #include "overlay005/daycare.h"
 
+#include "field_overworld_state.h"
 #include "heap.h"
+#include "location.h"
+#include "nuzlocke.h"
 #include "party.h"
 #include "pokemon.h"
 #include "save_catchrecords.h"
@@ -27,6 +30,16 @@ static void GiveHiddenAbilityIfFlagged(SaveData *saveData, Pokemon *mon)
     if (SystemFlag_TakeNextMonHiddenAbility(SaveData_GetVarsFlags(saveData))) {
         Pokemon_TryGiveHiddenAbility(mon);
     }
+}
+
+// Platinum Oxide: a gift uses up the place it is given in, once it has joined
+// the party's end.
+static void CountGiftAsCatch(SaveData *saveData, Party *party)
+{
+    Pokemon *mon = Party_GetPokemonBySlotIndex(party, Party_GetCurrentCount(party) - 1);
+    Location *location = FieldOverworldState_GetPlayerLocation(SaveData_GetFieldOverworldState(saveData));
+
+    Nuzlocke_OnObtained(saveData, Pokemon_GetBoxPokemon(mon), location->mapHeaderID);
 }
 
 BOOL Pokemon_CanBattle(Pokemon *mon)
@@ -61,6 +74,7 @@ BOOL Pokemon_GiveMonFromScript(enum HeapID heapID, SaveData *saveData, u16 speci
 
     if (result) {
         SaveData_UpdateCatchRecords(saveData, mon);
+        CountGiftAsCatch(saveData, party);
     }
 
     Heap_Free(mon);
@@ -135,6 +149,7 @@ BOOL Pokemon_GiveDesignedMonFromScript(enum HeapID heapID, SaveData *saveData, u
 
     if (result) {
         SaveData_UpdateCatchRecords(saveData, mon);
+        CountGiftAsCatch(saveData, party);
     }
 
     Heap_Free(mon);

@@ -28,6 +28,7 @@
     ScriptEntry GameCorner_BgSignBonusRounds
     ScriptEntry GameCorner_Looker
     ScriptEntry GameCorner_Dahlia
+    ScriptEntry GameCorner_SpinMachine
     ScriptEntryEnd
 
 GameCorner_SlotMachine_0:
@@ -397,6 +398,50 @@ GameCorner_Dahlia_End:
 
 GameCorner_Dahlia_BlackOut:
     BlackOutFromBattle
+    ReleaseAll
+    End
+
+@ Platinum Oxide (Ian, 2026-12-23): the comeback spin's machine, which any
+@ Trainer may use before Dahlia is beaten: the run that needs it is the one
+@ least able to beat her. Jubilife TV's lottery corner has the same spin.
+GameCorner_SpinMachine:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GetNuzlockeSpin VAR_0x8004, VAR_0x8005
+    GoToIfEq VAR_0x8004, NUZLOCKE_SPIN_CLEAN, GameCorner_SpinMachine_Clean
+    GoToIfEq VAR_0x8004, NUZLOCKE_SPIN_COUNTING, GameCorner_SpinMachine_Flickers
+    GoToIfEq VAR_0x8004, NUZLOCKE_SPIN_READY, GameCorner_SpinMachine_Lit
+    GoToIfEq VAR_0x8004, NUZLOCKE_SPIN_SPENT, GameCorner_SpinMachine_Spent
+    Message GameCorner_Text_SpinMachineDark
+    GoTo GameCorner_SpinMachine_End
+    End
+
+GameCorner_SpinMachine_Clean:
+    Message GameCorner_Text_SpinMachineClean
+    GoTo GameCorner_SpinMachine_End
+    End
+
+GameCorner_SpinMachine_Flickers:
+    BufferNumber 0, VAR_0x8005
+    Message GameCorner_Text_SpinMachineFlickers
+    GoTo GameCorner_SpinMachine_End
+    End
+
+GameCorner_SpinMachine_Lit:
+    Message GameCorner_Text_SpinMachineLit
+    Common_NuzlockeSpin
+    GoToIfEq VAR_RESULT, FALSE, GameCorner_SpinMachine_Close
+    Message GameCorner_Text_SpinMachineEnd
+    GoTo GameCorner_SpinMachine_End
+    End
+
+GameCorner_SpinMachine_Spent:
+    Message GameCorner_Text_SpinMachineSpent
+GameCorner_SpinMachine_End:
+    WaitButton
+GameCorner_SpinMachine_Close:
+    CloseMessage
     ReleaseAll
     End
 

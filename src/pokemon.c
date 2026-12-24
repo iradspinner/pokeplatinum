@@ -954,7 +954,7 @@ static u32 BoxPokemon_GetDataInternal(BoxPokemon *boxMon, enum PokemonDataParam 
     case MON_DATA_CARNIVAL_RIBBON:
     case MON_DATA_CLASSIC_RIBBON:
     case MON_DATA_PREMIER_RIBBON:
-    case MON_DATA_UNUSED_RIBBON_53:
+    case MON_DATA_FALLEN:
         result = GetRibbon(monDataBlockA->ribbonsDS1, param, MON_DATA_SINNOH_CHAMP_RIBBON);
         break;
 
@@ -1100,8 +1100,8 @@ static u32 BoxPokemon_GetDataInternal(BoxPokemon *boxMon, enum PokemonDataParam 
         }
         break;
 
-    case MON_DATA_UNUSED_121:
-        result = monDataBlockC->unused;
+    case MON_DATA_NUZLOCKE_PLACE:
+        result = monDataBlockC->nuzlockePlace;
         break;
 
     case MON_DATA_MET_GAME:
@@ -1513,7 +1513,7 @@ static void BoxPokemon_SetDataInternal(BoxPokemon *boxMon, enum PokemonDataParam
     case MON_DATA_CARNIVAL_RIBBON:
     case MON_DATA_CLASSIC_RIBBON:
     case MON_DATA_PREMIER_RIBBON:
-    case MON_DATA_UNUSED_RIBBON_53: {
+    case MON_DATA_FALLEN: {
         u64 bit = 1 << (param - MON_DATA_SINNOH_CHAMP_RIBBON);
 
         if (*u8Value) {
@@ -1667,8 +1667,8 @@ static void BoxPokemon_SetDataInternal(BoxPokemon *boxMon, enum PokemonDataParam
         String_ToChars(value, monDataBlockC->nickname, NELEMS(monDataBlockC->nickname));
         break;
 
-    case MON_DATA_UNUSED_121:
-        monDataBlockC->unused = *u8Value;
+    case MON_DATA_NUZLOCKE_PLACE:
+        monDataBlockC->nuzlockePlace = *u8Value;
         break;
 
     case MON_DATA_MET_GAME:
@@ -2061,7 +2061,7 @@ static void BoxPokemon_IncreaseDataInternal(BoxPokemon *boxMon, enum PokemonData
     case MON_DATA_CARNIVAL_RIBBON:
     case MON_DATA_CLASSIC_RIBBON:
     case MON_DATA_PREMIER_RIBBON:
-    case MON_DATA_UNUSED_RIBBON_53:
+    case MON_DATA_FALLEN:
     case MON_DATA_MOVE1:
     case MON_DATA_MOVE2:
     case MON_DATA_MOVE3:
@@ -2108,7 +2108,7 @@ static void BoxPokemon_IncreaseDataInternal(BoxPokemon *boxMon, enum PokemonData
     case MON_DATA_NICKNAME:
     case MON_DATA_NICKNAME_STRING:
     case MON_DATA_NICKNAME_STRING_AND_FLAG:
-    case MON_DATA_UNUSED_121:
+    case MON_DATA_NUZLOCKE_PLACE:
     case MON_DATA_MET_GAME:
     case MON_DATA_SUPER_COOL_RIBBON:
     case MON_DATA_SUPER_COOL_RIBBON_GREAT:
@@ -3935,6 +3935,15 @@ u16 Pokemon_GetBaseSpeciesFromPersonalData(const u16 species)
     FS_CloseFile(&file);
 
     return result;
+}
+
+void Pokemon_LoadBaseSpeciesTable(u16 *dest)
+{
+    FSFile file;
+    FS_InitFile(&file);
+    FS_OpenFile(&file, "poketool/personal/pms.narc");
+    FS_ReadFile(&file, dest, sizeof(u16) * (NATIONAL_DEX_COUNT + 1));
+    FS_CloseFile(&file);
 }
 
 u16 Pokemon_GetBaseSpeciesForBattle(const u16 species)

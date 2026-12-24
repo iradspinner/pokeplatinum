@@ -13,6 +13,7 @@
 #include "graphics.h"
 #include "heap.h"
 #include "narc.h"
+#include "nuzlocke.h"
 #include "pokemon.h"
 #include "pokemon_icon.h"
 #include "sprite.h"
@@ -133,6 +134,7 @@ void ov19_021DA428(UnkStruct_ov19_021DA384 *param0, BoxPokemon *boxMon, s32 para
     param7->unk_2C = PokeIconPaletteIndex(species, form, isEgg);
     param7->unk_30 = BoxPokemon_GetValue(boxMon, MON_DATA_HELD_ITEM, NULL);
     param7->unk_2E = BoxPokemon_GetValue(boxMon, MON_DATA_MARKINGS, NULL);
+    param7->isFallen = Nuzlocke_IsFallen(boxMon);
 
     NNS_G2dInitImageProxy(&(param7->unk_04));
     NARC_ReadFromMember(param0->unk_48, param7->unk_28, 0, ((4 * 4) * 0x20 + 0x80), param0->unk_4C);
@@ -168,6 +170,7 @@ void ov19_021DA548(UnkStruct_ov19_021DA384 *param0, BoxPokemon *boxMon, u32 para
     param10->unk_2C = PokeIconPaletteIndex(param2, form, isEgg);
     param10->unk_30 = BoxPokemon_GetValue(boxMon, MON_DATA_HELD_ITEM, NULL);
     param10->unk_2E = BoxPokemon_GetValue(boxMon, MON_DATA_MARKINGS, NULL);
+    param10->isFallen = Nuzlocke_IsFallen(boxMon);
 
     NNS_G2dInitImageProxy(&(param10->unk_04));
     NNS_G2dGetUnpackedCharacterData(param4, &v0);
@@ -189,6 +192,12 @@ void ov19_021DA548(UnkStruct_ov19_021DA384 *param0, BoxPokemon *boxMon, u32 para
 
 void ov19_021DA63C(UnkStruct_ov19_021DA384 *param0, UnkStruct_ov19_021DCD18 *param1, u32 param2)
 {
+    // Platinum Oxide: a fallen Pokemon is a ghost in the boxes.
+    if (param1->isFallen) {
+        Sprite_SetExplicitOAMMode(param1->unk_00, GX_OAM_MODE_XLU);
+        return;
+    }
+
     if (param2 != 0) {
         int v0;
 

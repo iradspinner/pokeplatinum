@@ -318,8 +318,21 @@ def pair_detail(root, key):
     return {"key": key, "how": p["how"], "story": p.get("story"), "maps": p["maps"],
             "split": split, "cap": caps().get(split),
             "partners": [calc_trainers.trainer_name(root, load(root, st), st) for st in p["partners"]],
+            # Who fights beside the player, with the team they bring: a pair
+            # read without it looks like the player's six against both teams
+            # (Ian read Stark Mountain's pairs that way, 2026-12-24).
+            "partner_teams": _partner_teams(root, p["partners"]),
             "shared_tiles": p.get("shared_tiles"), "each_alone": p.get("each_alone"),
             "sides": sides}
+
+
+def _partner_teams(root, stems):
+    """[{stem, label, version, party: [{species, level}]}] for the partners'
+    own trainer files, in the finder's order. A partner whose team follows
+    the player's starter or gender has one entry for each."""
+    by_stem = {r["stem"]: r for r in summary(root)}
+    return [{"stem": st, "label": by_stem[st]["label"], "version": by_stem[st]["version"],
+             "party": by_stem[st]["party"]} for st in stems if st in by_stem]
 
 
 def _pair_edits(key, edits):

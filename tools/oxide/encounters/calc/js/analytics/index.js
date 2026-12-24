@@ -1,6 +1,10 @@
 // ==== SUPABASE / TELEMETRY CONFIG ====
-window.SUPABASE_PROJECT_REF = "tmtxxtngxgqsikfahhix";
-window.SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRtdHh4dG5neGdxc2lrZmFoaGl4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Njg5NDcwOTUsImV4cCI6MjA4NDUyMzA5NX0.Dnx73Xp97wikHiiQh8iX-O_o_SSV7znWH8OHLR7sKl8"
+// Oxide patch 24: upstream's project and key are taken out, and the post
+// below returns before it sends. With the switch on (upstream's default) the
+// page posted the party, the box and the save's trainer ID to upstream's
+// server whenever one trainer's Pokemon were clicked through four times.
+window.SUPABASE_PROJECT_REF = "";
+window.SUPABASE_ANON_KEY = "";
 
 
 function supabaseUsageUrl() {
@@ -129,6 +133,8 @@ function getSnapshot() {
 // ==== NEW: POST SNAPSHOT TO SUPABASE EDGE FUNCTION ====
 
 async function postSnapshotToSupabase(snapshot) {
+	// Oxide patch 24: nothing is sent.
+	return { ok: false, skipped: true, reason: "analytics removed in Platinum Oxide" };
 	// Throttle (avoid accidental double-posts from UI)
 	const now = Date.now();
 	if (now - window.__lastUsagePostMs < window.USAGE_MIN_INTERVAL_MS) {

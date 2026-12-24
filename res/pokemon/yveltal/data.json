@@ -137,7 +137,9 @@
             "TM89",
             "HM02"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_SUCKER_PUNCH"
+        ],
         "egg_moves": []
     },
     "evolutions": [],

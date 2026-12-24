@@ -103,7 +103,12 @@ debug: setup_debug rom
 check: rom
 	$(MESON) test -C $(BUILD)
 
+# Platinum Oxide: two passes. The build writes the text banks' headers of message
+# ids after ninja has judged the objects that include them, so when an id moves,
+# the first pass links old ids and the second puts them right. With nothing left
+# to do the second pass takes under a second.
 rom: $(BUILD)/build.ninja
+	$(NINJA) -C $(BUILD) pokeplatinum.us.nds
 	$(NINJA) -C $(BUILD) pokeplatinum.us.nds
 
 format: $(BUILD)/build.ninja

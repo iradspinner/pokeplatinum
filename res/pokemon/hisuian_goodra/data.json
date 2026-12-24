@@ -151,7 +151,9 @@
             "TM91",
             "HM03"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_IRON_HEAD"
+        ],
         "egg_moves": []
     },
     "evolutions": [],

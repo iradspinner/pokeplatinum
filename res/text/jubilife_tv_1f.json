@@ -191,6 +191,32 @@
         "I’d also like to hear about the tough\n",
         "Elite Four of the Pokémon League."
       ]
+    },
+    {
+      "id": "JubilifeTV1F_Text_SpecialDrawIsReady",
+      "en_US": [
+        "This is the Pokémon Lottery Corner.\n",
+        "I’m Felicity, your attendant today.\r",
+        "I’m so sorry about your Pokémon.\r",
+        "We hold a special draw for Trainers\n",
+        "who’ve lost some, and it’s your turn.\r"
+      ]
+    },
+    {
+      "id": "JubilifeTV1F_Text_SpecialDrawNeedsMore",
+      "en_US": [
+        "We hold a special draw, for\n",
+        "Trainers who’ve lost their Pokémon.\r",
+        "It opens to you if you lose {STRVAR_1 50, 0, 0} more.\n",
+        "I do hope I never see you there.\r"
+      ]
+    },
+    {
+      "id": "JubilifeTV1F_Text_TakeGoodCareOfIt",
+      "en_US": [
+        "Please take good care of it.\n",
+        "Good-bye from Felicity, your attendant!"
+      ]
     }
   ]
 }

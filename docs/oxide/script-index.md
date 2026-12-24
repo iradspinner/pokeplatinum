@@ -18,7 +18,7 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 | Items given | 220 | 101 | 24 | 95 | 0 | 35 |
 | Item balls | 234 | 123 | 61 | 50 | 0 | 206 |
 | Hidden items | 112 | 105 | 0 | 7 | 0 | 157 |
-| Flags | 3220 | 2807 | 211 | 202 | 0 | 262 |
+| Flags | 3221 | 2807 | 211 | 203 | 0 | 262 |
 | Variables | 1109 | 1051 | 26 | 32 | 0 | 63 |
 
 Events or init scripts that name a script number past the end of their map's script file; if one runs, the engine reads its script's address from beyond the file's table:
@@ -395,16 +395,16 @@ Trainer battles:
 - TRAINER_YOUNGSTER_TRISTAN (Tristan, level 7, 2 Pokemon), sees the player. Vanilla. `events_route_202.json:10`
 - TRAINER_LASS_NATALIE (Natalie, level 8, 2 Pokemon), sees the player. Vanilla. `events_route_202.json:25`
 - TRAINER_YOUNGSTER_LOGAN (Logan, level 8, 2 Pokemon), sees the player. Vanilla. `events_route_202.json:40`
-- StartTrainerBattle: against TRAINER_DUMMY_787 (Dawn, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:298`
-- StartTrainerBattle: against TRAINER_DUMMY_788 (Dawn, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:301`
-- StartTrainerBattle: against TRAINER_DUMMY_789 (Dawn, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:304`
-- StartTrainerBattle: against TRAINER_DUMMY_790 (Lucas, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:307`
-- StartTrainerBattle: against TRAINER_DUMMY_791 (Lucas, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:310`
-- StartTrainerBattle: against TRAINER_DUMMY_792 (Lucas, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:313`
+- StartTrainerBattle: against TRAINER_DUMMY_787 (Dawn, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:300`
+- StartTrainerBattle: against TRAINER_DUMMY_788 (Dawn, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:303`
+- StartTrainerBattle: against TRAINER_DUMMY_789 (Dawn, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:306`
+- StartTrainerBattle: against TRAINER_DUMMY_790 (Lucas, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:309`
+- StartTrainerBattle: against TRAINER_DUMMY_791 (Lucas, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:312`
+- StartTrainerBattle: against TRAINER_DUMMY_792 (Lucas, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:315`
 
 Items given:
 
-- ITEM_POKE_BALL x5. Vanilla. `scripts_route_202.s:389`
+- ITEM_POKE_BALL x5. Vanilla. `scripts_route_202.s:391`
 
 Flags:
 
@@ -2257,11 +2257,11 @@ Flags:
 
 Trainer battles:
 
-- TRAINER_YOUNGSTER_OLIVER (Oliver, level 34, 3 Pokemon), sees the player. Vanilla. `events_route_209_lost_tower_2f.json:34`
+- TRAINER_YOUNGSTER_OLIVER (Oliver, level 34, 3 Pokemon), sees the player. Vanilla. `events_route_209_lost_tower_2f.json:330`
 
 Item balls:
 
-- ITEM_OVAL_STONE x1, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_TOWER_2F_OVAL_STONE. Vanilla. `events_route_209_lost_tower_2f.json:19`
+- ITEM_OVAL_STONE x1, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_TOWER_2F_OVAL_STONE. Vanilla. `events_route_209_lost_tower_2f.json:315`
 
 Hidden items:
 
@@ -2318,12 +2318,12 @@ Scripts nothing reaches: script 4 `PokemonDayCare_Entry3` (line 40).
 
 Trainer battles:
 
-- TRAINER_POKEFAN_LEONARD (Leonard, level 34, 3 Pokemon), sees the player. Vanilla. `events_route_209_lost_tower_3f.json:25`
-- TRAINER_ROUGHNECK_KIRBY (Kirby, level 35, 3 Pokemon), sees the player. Vanilla. `events_route_209_lost_tower_3f.json:40`
+- TRAINER_POKEFAN_LEONARD (Leonard, level 34, 3 Pokemon), sees the player. Vanilla. `events_route_209_lost_tower_3f.json:298`
+- TRAINER_ROUGHNECK_KIRBY (Kirby, level 35, 3 Pokemon), sees the player. Vanilla. `events_route_209_lost_tower_3f.json:313`
 
 Item balls:
 
-- ITEM_KASIB_BERRY x1, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_TOWER_3F_REVIVE. Added by Oxide (be5a05bed). Replaces vanilla's ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_TOWER_3F_REVIVE. `events_route_209_lost_tower_3f.json:10`
+- ITEM_KASIB_BERRY x1, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_TOWER_3F_REVIVE. Added by Oxide (be5a05bed). Replaces vanilla's ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_TOWER_3F_REVIVE. `events_route_209_lost_tower_3f.json:283`
 
 Flags:
 
@@ -2337,15 +2337,15 @@ Gone from vanilla: ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_T
 
 Trainer battles:
 
-- TRAINER_POKEFAN_REBEKAH (Rebekah, level 35, 3 Pokemon), sees the player. Vanilla. `events_route_209_lost_tower_4f.json:25`
-- TRAINER_YOUNG_COUPLE_MIKE_AND_NAT (Mike & Nat, level 35, 4 Pokemon), sees the player. Vanilla. `events_route_209_lost_tower_4f.json:40`
-- TRAINER_YOUNG_COUPLE_MIKE_AND_NAT (Mike & Nat, level 35, 4 Pokemon), sees the player, double battle. Vanilla. `events_route_209_lost_tower_4f.json:55`
-- TRAINER_BELLE_AND_PA_BETH_AND_BOB (Beth & Bob, level 35, 4 Pokemon), sees the player. Vanilla. `events_route_209_lost_tower_4f.json:71`
-- TRAINER_BELLE_AND_PA_BETH_AND_BOB (Beth & Bob, level 35, 4 Pokemon), sees the player, double battle. Vanilla. `events_route_209_lost_tower_4f.json:86`
+- TRAINER_POKEFAN_REBEKAH (Rebekah, level 35, 3 Pokemon), sees the player. Vanilla. `events_route_209_lost_tower_4f.json:322`
+- TRAINER_YOUNG_COUPLE_MIKE_AND_NAT (Mike & Nat, level 35, 4 Pokemon), sees the player. Vanilla. `events_route_209_lost_tower_4f.json:337`
+- TRAINER_YOUNG_COUPLE_MIKE_AND_NAT (Mike & Nat, level 35, 4 Pokemon), sees the player, double battle. Vanilla. `events_route_209_lost_tower_4f.json:352`
+- TRAINER_BELLE_AND_PA_BETH_AND_BOB (Beth & Bob, level 35, 4 Pokemon), sees the player. Vanilla. `events_route_209_lost_tower_4f.json:368`
+- TRAINER_BELLE_AND_PA_BETH_AND_BOB (Beth & Bob, level 35, 4 Pokemon), sees the player, double battle. Vanilla. `events_route_209_lost_tower_4f.json:383`
 
 Item balls:
 
-- ITEM_TM17 x2, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_TOWER_4F_TM27. Added from the base ROM (03a50f7fd). Replaces vanilla's ITEM_TM27 x1, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_TOWER_4F_TM27. `events_route_209_lost_tower_4f.json:10`
+- ITEM_TM17 x2, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_TOWER_4F_TM27. Added from the base ROM (03a50f7fd). Replaces vanilla's ITEM_TM27 x1, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_TOWER_4F_TM27. `events_route_209_lost_tower_4f.json:307`
 
 Flags:
 
@@ -4408,7 +4408,7 @@ Trainer battles:
 
 - TRAINER_SWIMMER_LYDIA (Lydia, level 55, 3 Pokemon), sees the player. Vanilla. `events_route_226.json:142`
 - TRAINER_ACE_TRAINER_GRAHAM (Graham, level 58, 6 Pokemon), sees the player. Vanilla. `events_route_226.json:177`
-- TRAINER_BIRD_KEEPER_GENEVA (Geneva, level 56, 2 Pokemon), sees the player. Vanilla. `events_route_226.json:194`
+- TRAINER_BIRD_KEEPER_GENEVA (Geneva, level 56, 3 Pokemon), sees the player. Vanilla. `events_route_226.json:194`
 - TRAINER_DRAGON_TAMER_STANLEY (Stanley, level 58, 1 Pokemon), sees the player. Vanilla. `events_route_226.json:211`
 - TRAINER_SWIMMER_WADE (Wade, level 56, 2 Pokemon), sees the player. Vanilla. `events_route_226.json:261`
 
@@ -4623,7 +4623,7 @@ Trainer battles:
 - TRAINER_ACE_TRAINER_MOIRA (Moira, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_228.json:275`
 - TRAINER_RANGER_KYLER (Kyler, level 57, 3 Pokemon), sees the player. Vanilla. `events_route_228.json:290`
 - TRAINER_RANGER_KRISTA (Krista, level 58, 2 Pokemon), sees the player. Vanilla. `events_route_228.json:305`
-- TRAINER_DRAGON_TAMER_KEEGAN (Keegan, level 57, 2 Pokemon), sees the player. Vanilla. `events_route_228.json:320`
+- TRAINER_DRAGON_TAMER_KEEGAN (Keegan, level 58, 3 Pokemon), sees the player. Vanilla. `events_route_228.json:320`
 - TRAINER_PSYCHIC_CORBIN (Corbin, level 58, 2 Pokemon), sees the player. Vanilla. `events_route_228.json:335`
 - TRAINER_ACE_TRAINER_MEAGAN (Meagan, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_228.json:350`
 - TRAINER_BLACK_BELT_DAVON (Davon, level 57, 3 Pokemon), sees the player. Vanilla. `events_route_228.json:365`
@@ -4935,8 +4935,8 @@ Trainer battles:
 - TRAINER_SWIMMER_JOANNA (Joanna, level 55, 2 Pokemon), sees the player. Vanilla. `events_route_230.json:170`
 - TRAINER_SWIMMER_KURT (Kurt, level 55, 2 Pokemon), sees the player. Vanilla. `events_route_230.json:187`
 - TRAINER_SWIMMER_SOPHIA (Sophia, level 55, 2 Pokemon), sees the player. Vanilla. `events_route_230.json:204`
-- TRAINER_SWIMMER_SAM (Sam, level 55, 2 Pokemon), sees the player. Vanilla. `events_route_230.json:221`
-- TRAINER_SWIMMER_MALLORY (Mallory, level 55, 2 Pokemon), sees the player. Vanilla. `events_route_230.json:238`
+- TRAINER_SWIMMER_SAM (Sam, level 55, 3 Pokemon), sees the player. Vanilla. `events_route_230.json:221`
+- TRAINER_SWIMMER_MALLORY (Mallory, level 55, 3 Pokemon), sees the player. Vanilla. `events_route_230.json:238`
 
 Item balls:
 
@@ -7201,11 +7201,11 @@ Scripts nothing reaches: script 1 `GalacticHQLaboratory_ScientistM` (line 10).
 Trainer battles:
 
 - TRAINER_GAME_CORNER_CHALLENGER (Rocco, level 37, 3 Pokemon), sees the player. Added by Oxide (483932033). `events_game_corner.json:250`
-- StartTrainerBattle: against TRAINER_DUMMY_007 (Dahlia, level 40, 6 Pokemon), by name. Added by Oxide (36da16866). `scripts_game_corner.s:331`
+- StartTrainerBattle: against TRAINER_DUMMY_007 (Dahlia, level 40, 6 Pokemon), by name. Added by Oxide (36da16866). `scripts_game_corner.s:332`
 
 Items given:
 
-- set by AddVar x1. Added by Oxide (db3d896ed). `scripts_game_corner.s:359`
+- set by AddVar x1. Added by Oxide (db3d896ed). `scripts_game_corner.s:360`
 
 Flags:
 
@@ -7342,7 +7342,7 @@ Gone from vanilla: flag FLAG_CAUGHT_ARCEUS (check).
 
 Items given:
 
-- ITEM_MASTER_BALL if VAR_0x8008 == 5, ITEM_ULTRA_BALL if VAR_0x8008 == 1, ITEM_EXP_SHARE if VAR_0x8008 == 3, ITEM_MAX_REVIVE if VAR_0x8008 == 4, ITEM_PP_UP if VAR_0x8008 == 2 x1. Vanilla. `scripts_jubilife_tv_1f.s:154`
+- ITEM_MASTER_BALL if VAR_0x8008 == 5, ITEM_ULTRA_BALL if VAR_0x8008 == 1, ITEM_EXP_SHARE if VAR_0x8008 == 3, ITEM_MAX_REVIVE if VAR_0x8008 == 4, ITEM_PP_UP if VAR_0x8008 == 2 x1. Vanilla. `scripts_jubilife_tv_1f.s:175`
 
 Flags:
 
@@ -7354,7 +7354,7 @@ Variables:
 - Set: VAR_LOTTERY_PRIZE_ITEM.
 - Checked: VAR_LOTTERY_PRIZE_ITEM.
 
-Scripts nothing reaches: script 1 `JubilifeTV1F_Dummy1` (line 19), script 3 `JubilifeTV1F_Dummy3` (line 26), script 7 `JubilifeTV1F_Dummy7` (line 188).
+Scripts nothing reaches: script 1 `JubilifeTV1F_Dummy1` (line 19), script 3 `JubilifeTV1F_Dummy3` (line 26), script 7 `JubilifeTV1F_Dummy7` (line 209).
 
 ### Jubilife Tv 2F
 
@@ -8263,19 +8263,19 @@ A shared script file: other scripts, events and the engine start it by number.
 
 Static and legendary battles:
 
-- StartHoneyTreeBattle: the honey tree's Pokemon. Vanilla. `scripts_common.s:673`
+- StartHoneyTreeBattle: the honey tree's Pokemon. Vanilla. `scripts_common.s:678`
 
 Items given:
 
-- set elsewhere xset elsewhere. Vanilla. `scripts_common.s:772`
-- ITEM_RARE_CANDY xset by SubVar. Added by Oxide (a09cb6669). `scripts_common.s:835`
-- set elsewhere xset elsewhere. Vanilla. `scripts_common.s:1016`
+- set elsewhere xset elsewhere. Vanilla. `scripts_common.s:777`
+- ITEM_RARE_CANDY xset by SubVar. Added by Oxide (a09cb6669). `scripts_common.s:840`
+- set elsewhere xset elsewhere. Vanilla. `scripts_common.s:1021`
 
 Flags:
 
 - Set: FLAG_MAP_LOCAL_SAVE_EXTRA_BLOCK, FLAG_POKECENTER_GOLD_TRAINER_CARD_SEEN, FLAG_POKECENTER_IDENTIFIED_POKERUS, FLAG_OBTAINED_ALL_BATTLE_FRONTIER_GOLD_PRINTS, FLAG_POCKET_PC_OPEN (added, Oxide).
 - Cleared: FLAG_MAP_LOCAL_SAVE_EXTRA_BLOCK, FLAG_POCKET_PC_OPEN (added, Oxide).
-- Checked: FLAG_MAP_LOCAL_SAVE_EXTRA_BLOCK, FLAG_POKECENTER_GOLD_TRAINER_CARD_SEEN, FLAG_POKECENTER_IDENTIFIED_POKERUS, FLAG_OBTAINED_ALL_BATTLE_FRONTIER_GOLD_PRINTS, FLAG_HAS_POKEDEX, FLAG_CAUGHT_ARCEUS, FLAG_GAME_COMPLETED, FLAG_CONTEST_HALL_VISITED, FLAG_POCKET_PC_OPEN (added, Oxide).
+- Checked: FLAG_MAP_LOCAL_SAVE_EXTRA_BLOCK, FLAG_POKECENTER_GOLD_TRAINER_CARD_SEEN, FLAG_POKECENTER_IDENTIFIED_POKERUS, FLAG_OBTAINED_ALL_BATTLE_FRONTIER_GOLD_PRINTS, FLAG_HAS_POKEDEX, FLAG_CAUGHT_ARCEUS, FLAG_GAME_COMPLETED, FLAG_NUZLOCKE_RULES (added, Oxide), FLAG_CONTEST_HALL_VISITED, FLAG_POCKET_PC_OPEN (added, Oxide).
 
 Variables:
 
@@ -8284,7 +8284,7 @@ Variables:
 
 Gone from vanilla: flag FLAG_MET_BEBE (check).
 
-Scripts nothing reaches: script 5 `Common_Entry4` (line 131), script 8 `Common_Entry7` (line 150), script 11 `Common_Entry10` (line 170), script 12 `Common_Entry11` (line 172), script 23 `Common_Entry22` (line 265), script 24 `Common_Entry23` (line 267), script 25 `Common_Entry24` (line 274), script 27 `Common_Entry26` (line 287).
+Scripts nothing reaches: script 5 `Common_Entry4` (line 136), script 8 `Common_Entry7` (line 155), script 11 `Common_Entry10` (line 175), script 12 `Common_Entry11` (line 177), script 23 `Common_Entry22` (line 270), script 24 `Common_Entry23` (line 272), script 25 `Common_Entry24` (line 279), script 27 `Common_Entry26` (line 292).
 
 Could not read: 8 commands with no name, 4 variables set elsewhere.
 

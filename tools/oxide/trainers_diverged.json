@@ -99,7 +99,8 @@
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
   },
   "aroma_lady_angela": {
-    "party": "edited in the OxiDex team builder, 2026-10-30"
+    "party": "edited in the OxiDex team builder, 2026-10-30",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "aroma_lady_elizabeth": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
@@ -108,7 +109,8 @@
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
   "aroma_lady_jenna": {
-    "party": "edited in the OxiDex team builder, 2026-10-30"
+    "party": "edited in the OxiDex team builder, 2026-10-30",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "aroma_lady_taylor": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
@@ -117,10 +119,12 @@
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
   "battle_girl_helen": {
-    "party": "edited in the OxiDex team builder, 2026-10-29"
+    "party": "edited in the OxiDex team builder, 2026-10-29",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "battle_girl_kelsey": {
-    "party": "edited in the OxiDex team builder, 2026-10-29"
+    "party": "edited in the OxiDex team builder, 2026-10-29",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "battle_girl_tyler": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
@@ -147,11 +151,17 @@
   "bird_keeper_alexandra": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
   },
+  "bird_keeper_audrey": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
   "bird_keeper_autumn": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "bird_keeper_brianna": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "bird_keeper_geneva": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "bird_keeper_hana": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
@@ -159,6 +169,9 @@
   "bird_keeper_katherine": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "bird_keeper_krystal": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "black_belt_adam": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
@@ -174,6 +187,10 @@
     "party": "edited in the OxiDex team builder, 2026-10-31",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
   },
+  "black_belt_davon": {
+    "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
   "black_belt_derek": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
@@ -188,6 +205,10 @@
     "ai_flags": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22",
     "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
   },
+  "black_belt_jarrett": {
+    "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
   "black_belt_jeffery": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
@@ -196,7 +217,8 @@
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
   },
   "black_belt_kyle": {
-    "party": "edited in the OxiDex team builder, 2026-10-29"
+    "party": "edited in the OxiDex team builder, 2026-10-29",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "black_belt_luke": {
     "ai_flags": "edited in the OxiDex team builder, 2026-11-01",
@@ -213,7 +235,11 @@
     "party": "edited in the OxiDex team builder, 2026-11-01"
   },
   "black_belt_rafael": {
-    "party": "edited in the OxiDex team builder, 2026-10-29"
+    "party": "edited in the OxiDex team builder, 2026-10-29",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
+  },
+  "black_belt_ray": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "black_belt_ricky": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
@@ -249,10 +275,12 @@
     "party": "edited in the OxiDex team builder, 2026-10-30"
   },
   "bug_catcher_jack": {
-    "party": "edited in the OxiDex team builder, 2026-10-30"
+    "party": "edited in the OxiDex team builder, 2026-10-30",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "bug_catcher_phillip": {
-    "party": "edited in the OxiDex team builder, 2026-10-30"
+    "party": "edited in the OxiDex team builder, 2026-10-30",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "camper_anthony": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
@@ -332,10 +360,12 @@
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
   "cyclist_axel": {
-    "party": "edited in the OxiDex team builder, 2026-10-29"
+    "party": "edited in the OxiDex team builder, 2026-10-29",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "cyclist_james": {
-    "party": "edited in the OxiDex team builder, 2026-10-29"
+    "party": "edited in the OxiDex team builder, 2026-10-29",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "cyclist_john": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
@@ -347,13 +377,15 @@
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
   "cyclist_nicole": {
-    "party": "edited in the OxiDex team builder, 2026-10-29"
+    "party": "edited in the OxiDex team builder, 2026-10-29",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "cyclist_rachel": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
   "cyclist_ryan": {
-    "party": "edited in the OxiDex team builder, 2026-10-29"
+    "party": "edited in the OxiDex team builder, 2026-10-29",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "dawn_jubilife_city_chimchar": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
@@ -385,14 +417,33 @@
   "dragon_tamer_clinton": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
+  "dragon_tamer_darien": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
+  "dragon_tamer_drake": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
+  "dragon_tamer_geoffrey": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
   "dragon_tamer_joe": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "dragon_tamer_keegan": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
+  "dragon_tamer_kenny": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "dragon_tamer_ondrej": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "dragon_tamer_patrick": {
     "party": "edited in the OxiDex team builder, 2026-11-02"
+  },
+  "dragon_tamer_stanley": {
+    "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "dummy_007": {
     "name": "edited in the OxiDex team builder, 2026-10-30",
@@ -623,7 +674,8 @@
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "fisherman_andrew": {
-    "party": "edited in the OxiDex team builder, 2026-10-30"
+    "party": "edited in the OxiDex team builder, 2026-10-30",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "fisherman_brett": {
     "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
@@ -646,7 +698,8 @@
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "fisherman_joseph": {
-    "party": "edited in the OxiDex team builder, 2026-10-30"
+    "party": "edited in the OxiDex team builder, 2026-10-30",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "fisherman_josh": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
@@ -809,20 +862,25 @@
   "galactic_grunt_spear_pillar_1": {
     "name": "Ian renamed the Veilstone and Spear Pillar grunts Officers Tyche and Hermes, 2026-10-29",
     "messages": "Tyche's defeat line calls her an officer, not a grunt (Ian, 2026-10-29)",
-    "party": "the climb's lower levels, on Ian's answer (docs/oxide/galactic-split-plan.md), 2026-12-22"
+    "party": "the climb's lower levels, on Ian's answer (docs/oxide/galactic-split-plan.md), 2026-12-22",
+    "ai_flags": "Check HP off, so they explode more (Ian, 2026-12-24)"
   },
   "galactic_grunt_spear_pillar_2": {
     "name": "Ian renamed the Veilstone and Spear Pillar grunts Officers Tyche and Hermes, 2026-10-29",
-    "party": "the climb's lower levels, on Ian's answer (docs/oxide/galactic-split-plan.md), 2026-12-22"
+    "party": "the climb's lower levels, on Ian's answer (docs/oxide/galactic-split-plan.md), 2026-12-22",
+    "ai_flags": "Check HP off, so they explode more (Ian, 2026-12-24)"
   },
   "galactic_grunt_team_galactic_eterna_building_1f_1": {
-    "party": "edited in the OxiDex team builder, 2026-10-29"
+    "party": "edited in the OxiDex team builder, 2026-10-29",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "galactic_grunt_team_galactic_eterna_building_1f_2": {
-    "party": "edited in the OxiDex team builder, 2026-10-29"
+    "party": "edited in the OxiDex team builder, 2026-10-29",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "galactic_grunt_team_galactic_eterna_building_2f_1": {
-    "party": "edited in the OxiDex team builder, 2026-10-29"
+    "party": "edited in the OxiDex team builder, 2026-10-29",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "galactic_grunt_team_galactic_eterna_building_2f_2": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
@@ -877,38 +935,45 @@
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
   },
   "hiker_daniel": {
-    "party": "edited in the OxiDex team builder, 2026-10-30"
+    "party": "edited in the OxiDex team builder, 2026-10-30",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "hiker_jonathan": {
-    "party": "edited in the OxiDex team builder, 2026-10-29"
+    "party": "edited in the OxiDex team builder, 2026-10-29",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "hiker_justin": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
   "hiker_kevin": {
-    "party": "edited in the OxiDex team builder, 2026-10-29"
+    "party": "edited in the OxiDex team builder, 2026-10-29",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "hiker_lorenzo": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
   "hiker_louis": {
-    "party": "edited in the OxiDex team builder, 2026-10-30"
+    "party": "edited in the OxiDex team builder, 2026-10-30",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "hiker_maurice": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
   },
   "hiker_nicholas": {
-    "party": "edited in the OxiDex team builder, 2026-10-30"
+    "party": "edited in the OxiDex team builder, 2026-10-30",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "hiker_reginald": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
   "hiker_robert": {
-    "party": "edited in the OxiDex team builder, 2026-10-29"
+    "party": "edited in the OxiDex team builder, 2026-10-29",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "hiker_theodore": {
-    "party": "edited in the OxiDex team builder, 2026-10-29"
+    "party": "edited in the OxiDex team builder, 2026-10-29",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "jogger_craig": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
@@ -937,7 +1002,8 @@
     "party": "edited in the OxiDex team builder, 2026-10-30"
   },
   "lass_caroline": {
-    "party": "edited in the OxiDex team builder, 2026-10-30"
+    "party": "edited in the OxiDex team builder, 2026-10-30",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "lass_cassidy": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
@@ -1056,7 +1122,8 @@
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
   },
   "ninja_boy_zach": {
-    "party": "edited in the OxiDex team builder, 2026-10-30"
+    "party": "edited in the OxiDex team builder, 2026-10-30",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "parasol_lady_alexa": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
@@ -1125,6 +1192,16 @@
   "psychic_bryce": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
+  "psychic_chelsey": {
+    "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
+  "psychic_corbin": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
+  "psychic_daisy": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
   "psychic_deandre": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
@@ -1132,25 +1209,33 @@
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "psychic_elijah": {
-    "party": "edited in the OxiDex team builder, 2026-10-30"
+    "party": "edited in the OxiDex team builder, 2026-10-30",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "psychic_kendra": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "psychic_kody": {
-    "party": "edited in the OxiDex team builder, 2026-10-30"
+    "party": "edited in the OxiDex team builder, 2026-10-30",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "psychic_landon": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "psychic_lindsey": {
-    "party": "edited in the OxiDex team builder, 2026-10-30"
+    "party": "edited in the OxiDex team builder, 2026-10-30",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "psychic_mitchell": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
   "psychic_rachael": {
-    "party": "edited in the OxiDex team builder, 2026-10-30"
+    "party": "edited in the OxiDex team builder, 2026-10-30",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
+  },
+  "psychic_sterling": {
+    "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "psychic_valencia": {
     "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
@@ -1162,11 +1247,27 @@
   "ranger_allison": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
+  "ranger_ashlee": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
+  "ranger_deshawn": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
   "ranger_dwayne": {
     "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
   },
+  "ranger_felicia": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
   "ranger_jeffrey": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "ranger_krista": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
+  "ranger_kyler": {
+    "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "ranger_taylor": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
@@ -1322,7 +1423,8 @@
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
   "scientist_travon": {
-    "party": "edited in the OxiDex team builder, 2026-10-29"
+    "party": "edited in the OxiDex team builder, 2026-10-29",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "skier_andrea": {
     "party": "edited in the OxiDex team builder, 2026-11-01"
@@ -1391,15 +1493,33 @@
   "swimmer_gabrielle": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
+  "swimmer_glenn": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
   "swimmer_haley": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
   "swimmer_jessica": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
+  "swimmer_joanna": {
+    "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
   "swimmer_katelyn": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "swimmer_kurt": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
+  "swimmer_lydia": {
+    "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
+  "swimmer_mallory": {
+    "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "swimmer_mary": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
@@ -1418,8 +1538,14 @@
     "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
+  "swimmer_sam": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
   "swimmer_sheltin": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "swimmer_sophia": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "swimmer_troy": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
@@ -1430,6 +1556,9 @@
   "swimmer_vincent": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "swimmer_wade": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "swimmer_wesley": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
@@ -1489,6 +1618,10 @@
   "veteran_grant": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "veteran_harlan": {
+    "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "veteran_terrell": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
@@ -1572,7 +1705,8 @@
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
   "youngster_tyler": {
-    "party": "edited in the OxiDex team builder, 2026-10-30"
+    "party": "edited in the OxiDex team builder, 2026-10-30",
+    "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "youngster_wayne": {
     "party": "edited in the OxiDex team builder, 2026-10-29"

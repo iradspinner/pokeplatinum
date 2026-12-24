@@ -13,29 +13,49 @@
             "species": "SPECIES_FEAROW",
             "form": 0,
             "level": 56,
-            "item": null,
+            "item": "ITEM_SCOPE_LENS",
             "moves": [
-                "MOVE_AGILITY",
-                "MOVE_ASSURANCE",
-                "MOVE_ROOST",
-                "MOVE_DRILL_PECK"
+                "MOVE_DRILL_PECK",
+                "MOVE_DRILL_RUN",
+                "MOVE_U_TURN",
+                "MOVE_FOCUS_ENERGY"
             ],
             "iv_scale": 208,
-            "ball_seal": 0
+            "ball_seal": 0,
+            "nature": "NATURE_NAIVE",
+            "ability": 1
         },
         {
             "species": "SPECIES_XATU",
             "form": 0,
             "level": 56,
-            "item": null,
+            "item": "ITEM_COLBUR_BERRY",
             "moves": [
-                "MOVE_OMINOUS_WIND",
-                "MOVE_SIGNAL_BEAM",
+                "MOVE_PSYCHIC",
                 "MOVE_HEAT_WAVE",
-                "MOVE_PSYCHIC"
+                "MOVE_SIGNAL_BEAM",
+                "MOVE_ROOST"
             ],
             "iv_scale": 251,
-            "ball_seal": 0
+            "ball_seal": 0,
+            "nature": "NATURE_RASH",
+            "ability": 3
+        },
+        {
+            "species": "SPECIES_TROPIUS",
+            "form": 0,
+            "level": 56,
+            "item": "ITEM_YACHE_BERRY",
+            "moves": [
+                "MOVE_GRASS_KNOT",
+                "MOVE_AIR_SLASH",
+                "MOVE_LEECH_SEED",
+                "MOVE_ROOST"
+            ],
+            "iv_scale": 208,
+            "ball_seal": 0,
+            "nature": "NATURE_CALM",
+            "ability": 1
         }
     ],
     "messages": [
