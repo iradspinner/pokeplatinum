@@ -92,4 +92,5 @@ By the egg-list rule (Ian, 2026-10-29) these went on the first stage's egg list 
 | Self-playing test kit, `charon/recover` | Porygon2 and Galarian Articuno heal once hurt. The AI heals only while it is the slower one, so Porygon2 stops healing against a target its Thunder Wave has paralysed |
 | test_companion, test_alpha, test_trainers | 61 of 61, 29 of 29, 46 of 46 |
 | test_rulings, test_level_caps | 16 of 16, 27 of 27 |
+| The gate, `integrate.sh --verify-only`, with `oxide` at b433ea721d merged in | 44 passed, none failed |
 | test_b1, test_plfixes, the base-ROM checks | need the PC's reference files; they run at the landing |
