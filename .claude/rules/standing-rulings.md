@@ -40,9 +40,10 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
   cloud session he started by hand says so in its branch's last commit.
 - **Never launch an emulator, with one exception.** Ian runs melonDS and drives
   it. A thread on the PC may attach over the GDB stub (`debug-live`). The
-  exception (Ian, 2026-12-22): a cloud thread may run the self-playing test
-  kit, and the emulator inside it, whenever a battle change needs checking
-  (`docs/oxide/self-test.md`). What the kit cannot show goes into
+  exception: a cloud thread may run the server-side emulator, for battles with
+  the self-playing test kit (Ian, 2026-12-22; `docs/oxide/self-test.md`), and
+  for story, event and item checks from made saves (Ian, 2026-12-24;
+  `docs/oxide/save-maker.md`). What neither can show goes into
   `docs/oxide/ingame-checklist.md`.
 - **No GitHub Actions, for good**, in any of Ian's repos. Every ROM is built
   locally and goes to Ian as soon as the local gate passes. A build that looks
