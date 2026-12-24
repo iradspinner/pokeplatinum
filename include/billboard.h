@@ -8,7 +8,6 @@
 
 #include "billboard_gfx_sequence.h"
 #include "billboard_vram_transfer.h"
-#include "field_smooth.h"
 
 enum BillboardAnimType {
     BILLBOARD_ANIM_TYPE_LOOP = 0,
@@ -50,7 +49,6 @@ typedef struct Billboard {
     fx32 frameNum;
     Billboard *next;
     Billboard *prev;
-    SmoothSlot smoothSlot;
 } Billboard;
 
 typedef struct BillboardList {

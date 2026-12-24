@@ -3,7 +3,6 @@
 
 #include <nitro/fx/fx.h>
 
-#include "field_smooth.h"
 #include "heap.h"
 #include "sys_task.h"
 
@@ -64,7 +63,6 @@ struct OverworldAnimManager {
     OverworldAnimManager_ExitFunc exitFunc;
     OverworldAnimManager_Unused1Func unused1Func;
     OverworldAnimManager_Unused2Func unused2Func;
-    SmoothSlot smoothSlot; // for the one model a manager draws itself
 };
 
 OverworldAnimManagerList *OverworldAnimManagerList_New(enum HeapID heapID, int managerCount);

@@ -99,7 +99,6 @@ void Billboard_Reset(Billboard *billboard)
     billboard->prev = NULL;
     billboard->draw = FALSE;
     billboard->callback = NULL;
-    billboard->smoothSlot.step = 0;
 }
 
 void BillboardLists_Create(int count, enum HeapID heapID)
@@ -268,9 +267,9 @@ static void BillboardList_Draw(BillboardList *list)
                 rotMatrix = &identityMatrix;
             }
 
-            FieldSmooth_SetSlot(&billboard->smoothSlot);
+            FieldSmooth_SetOwner(billboard);
             Easy3D_DrawRenderObj(&billboard->renderObj, &billboard->pos, rotMatrix, &billboard->scale);
-            FieldSmooth_SetSlot(NULL);
+            FieldSmooth_SetOwner(NULL);
             ReleaseVRAMKeysAndModelSet(billboard);
         }
 
@@ -473,7 +472,7 @@ Billboard *BillboardList_Append(const BillboardTemplate *template)
     billboard->animNum = 0;
     billboard->draw = TRUE;
     billboard->state = BILLBOARD_STATE_INITIALIZED;
-    billboard->smoothSlot.step = 0;
+    FieldSmooth_Forget(billboard);
 
     SetAndAppendBillboard(billboard, template->resources);
 

@@ -165,9 +165,9 @@ void OverworldAnimManagerList_Render(OverworldAnimManagerList *managerList)
         u32 flags = OverworldAnimManager_GetFlags(iter, OVERWORLD_ANIM_MANAGER_ACTIVE_FLAG | OVERWORLD_ANIM_MANAGER_TICKING_FLAG);
 
         if (flags == (OVERWORLD_ANIM_MANAGER_ACTIVE_FLAG | OVERWORLD_ANIM_MANAGER_TICKING_FLAG)) {
-            FieldSmooth_SetSlot(&iter->smoothSlot);
+            FieldSmooth_SetOwner(iter);
             OverworldAnimManager_CallRenderFunc(iter);
-            FieldSmooth_SetSlot(NULL);
+            FieldSmooth_SetOwner(NULL);
         }
 
         iter++;

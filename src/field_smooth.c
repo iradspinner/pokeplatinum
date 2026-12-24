@@ -35,6 +35,20 @@
 #define FIRST_VBLANK_LINE 192
 #define SPARE_LINES       10 // for the 3D hardware to finish what it was sent
 
+// More than the field can have in sight at once: up to 64 people and signs, and
+// their shadows, grass and the like.
+#define MAX_SLOTS 128 // a power of two
+
+// Where something was when it was last drawn, by the address of the thing. Kept
+// here and not in the things themselves, because the field's heap has no room to
+// spare: 16 bytes more in each was enough to crash the starters' scene on Route
+// 201 (2026-12-24).
+typedef struct SmoothSlot {
+    const void *owner;
+    u32 step; // the step it was drawn in
+    VecFx32 pos;
+} SmoothSlot;
+
 enum FieldSmoothPhase {
     PHASE_NONE = 0,
     PHASE_HALFWAY,
@@ -55,7 +69,7 @@ typedef struct FieldSmooth {
     int realEnd;
     int realCost; // how long the last real picture took
     int tasksCost; // and everything after it in the step
-    SmoothSlot *slot;
+    const void *owner;
     FieldSmoothDrawFunc realDraw;
     void *realDrawContext;
     u32 halfwayCount; // these three are read by tools/oxide/savemaker/smooth.py only
@@ -64,6 +78,7 @@ typedef struct FieldSmooth {
 } FieldSmooth;
 
 static FieldSmooth sFieldSmooth = { .step = 1, .lateHoldOff = HOLD_OFF_LATE_MIN };
+static SmoothSlot sSlots[MAX_SLOTS];
 
 // Called as each pass of the main loop begins.
 void FieldSmooth_SetEnabled(BOOL enabled)
@@ -130,7 +145,7 @@ void FieldSmooth_EndDraw(void)
     }
 
     sFieldSmooth.phase = PHASE_NONE;
-    sFieldSmooth.slot = NULL;
+    sFieldSmooth.owner = NULL;
 }
 
 // Leaves the real picture for the main loop to draw after the next refresh.
@@ -205,9 +220,49 @@ void FieldSmooth_HoldOff(void)
 }
 
 // Names the thing that is about to be drawn, or NULL for what never moves.
-void FieldSmooth_SetSlot(SmoothSlot *slot)
+void FieldSmooth_SetOwner(const void *owner)
 {
-    sFieldSmooth.slot = slot;
+    sFieldSmooth.owner = owner;
+}
+
+// The thing's slot from the last real picture, or NULL if it was not in it. With
+// `claim`, a free slot instead, for this picture. A slot is free once it misses
+// a picture, so nothing has to be cleaned up.
+static SmoothSlot *FindSlot(const void *owner, BOOL claim)
+{
+    u32 first = ((u32)owner >> 2) * 0x9E3779B1 >> 25; // spreads the addresses over the 128
+    SmoothSlot *spare = NULL;
+
+    for (int i = 0; i < MAX_SLOTS; i++) {
+        SmoothSlot *slot = &sSlots[(first + i) % MAX_SLOTS];
+
+        if (slot->owner == owner) {
+            return slot;
+        }
+
+        if (slot->owner == NULL || sFieldSmooth.step - slot->step > 1) {
+            if (spare == NULL) {
+                spare = slot;
+            }
+
+            if (slot->owner == NULL) {
+                break; // never used, so nothing was ever placed past it
+            }
+        }
+    }
+
+    return claim ? spare : NULL;
+}
+
+// For a thing that starts over at an address that may have been in use: until
+// its next real picture it is new.
+void FieldSmooth_Forget(const void *owner)
+{
+    SmoothSlot *slot = FindSlot(owner, FALSE);
+
+    if (slot != NULL) {
+        slot->step = sFieldSmooth.step - 2;
+    }
 }
 
 static BOOL IsNear(fx32 from, fx32 to)
@@ -235,7 +290,8 @@ BOOL FieldSmooth_Halfway(const VecFx32 *from, const VecFx32 *to, VecFx32 *out)
 // new in this step, and its texture may still be on its way.
 const VecFx32 *FieldSmooth_Place(const VecFx32 *pos, VecFx32 *buffer)
 {
-    SmoothSlot *slot = sFieldSmooth.slot;
+    const void *owner = sFieldSmooth.owner;
+    SmoothSlot *slot;
 
     switch (sFieldSmooth.phase) {
     case PHASE_NONE:
@@ -243,11 +299,13 @@ const VecFx32 *FieldSmooth_Place(const VecFx32 *pos, VecFx32 *buffer)
         return pos;
 
     case PHASE_HALFWAY:
-        if (slot == NULL) {
+        if (owner == NULL) {
             return pos;
         }
 
-        if (slot->step != sFieldSmooth.step) {
+        slot = FindSlot(owner, FALSE);
+
+        if (slot == NULL || slot->step != sFieldSmooth.step) {
             return NULL;
         }
 
@@ -255,9 +313,14 @@ const VecFx32 *FieldSmooth_Place(const VecFx32 *pos, VecFx32 *buffer)
         return buffer;
 
     default:
-        if (slot != NULL) {
-            slot->pos = *pos;
-            slot->step = sFieldSmooth.step;
+        if (sFieldSmooth.enabled && owner != NULL) {
+            slot = FindSlot(owner, TRUE);
+
+            if (slot != NULL) {
+                slot->owner = owner;
+                slot->pos = *pos;
+                slot->step = sFieldSmooth.step;
+            }
         }
 
         return pos;

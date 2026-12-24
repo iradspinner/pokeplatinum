@@ -11,13 +11,6 @@
 // one. Nothing but the drawing knows about it, so walking, scripts, timers and
 // music keep their speed. src/field_smooth.c has the details.
 
-// Where something was when it was last drawn. Everything that moves in the
-// field carries one, and it must start out zeroed.
-typedef struct SmoothSlot {
-    VecFx32 pos;
-    u32 step; // the step it was drawn in; 0 for never
-} SmoothSlot;
-
 typedef void (*FieldSmoothDrawFunc)(void *context);
 
 void FieldSmooth_SetEnabled(BOOL enabled);
@@ -33,7 +26,8 @@ void FieldSmooth_DrawRealNow(void);
 void FieldSmooth_DropReal(void);
 void FieldSmooth_EndStep(void);
 void FieldSmooth_HoldOff(void);
-void FieldSmooth_SetSlot(SmoothSlot *slot);
+void FieldSmooth_SetOwner(const void *owner);
+void FieldSmooth_Forget(const void *owner);
 const VecFx32 *FieldSmooth_Place(const VecFx32 *pos, VecFx32 *buffer);
 BOOL FieldSmooth_Halfway(const VecFx32 *from, const VecFx32 *to, VecFx32 *out);
 

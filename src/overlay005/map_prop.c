@@ -28,11 +28,6 @@ typedef struct {
     int dummy28[2];
 } MapPropFile;
 
-// Platinum Oxide: the props a script places can move (the Great Marsh tram, a
-// lift), and the overworld may draw them between steps (field_smooth.h). There
-// is one list of them, so its slots are kept here and not in every MapProp.
-static SmoothSlot sPropSmoothSlots[MAX_LOADED_MAP_PROPS];
-
 MapPropManager *MapPropManager_New(const u8 heapID)
 {
     MapPropManager *mapPropManager = Heap_Alloc(heapID, sizeof(MapPropManager));
@@ -307,7 +302,7 @@ u8 MapPropManager_LoadOne(MapPropManager *mapPropManager, AreaDataManager *const
 
             loadedProp->scale = scale;
             loadedProp->modelID = modelID;
-            sPropSmoothSlots[i].step = 0;
+            FieldSmooth_Forget(loadedProp);
 
             MapPropManager_InitRenderObj(loadedProp->modelID, areaDataManager, &loadedProp->renderObj, &loadedProp->model);
             MapPropAnimationManager_AddAnimationToRenderObj(loadedProp->modelID, 0, FALSE, &loadedProp->renderObj, mapPropAnimMan);
@@ -342,7 +337,9 @@ void MapPropManager_Render2(MapPropManager *mapPropManager, AreaDataManager *con
                 continue;
             }
 
-            FieldSmooth_SetSlot(&sPropSmoothSlots[i]);
+            // Platinum Oxide: the props a script places can move (the Great Marsh
+            // tram, a lift).
+            FieldSmooth_SetOwner(loadedProp);
 
             const MapPropMaterialShape *propMatShp = AreaDataManager_GetMapPropMaterialShape(areaDataManager);
             u16 propMatShpIDsCount;
@@ -365,7 +362,7 @@ void MapPropManager_Render2(MapPropManager *mapPropManager, AreaDataManager *con
                 }
             }
 
-            FieldSmooth_SetSlot(NULL);
+            FieldSmooth_SetOwner(NULL);
         }
     }
 }
