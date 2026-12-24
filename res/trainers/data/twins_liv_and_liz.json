@@ -11,6 +11,23 @@
     "double_battle": true,
     "party": [
         {
+            "species": "SPECIES_SHINX",
+            "form": 0,
+            "level": 14,
+            "item": "ITEM_CHERI_BERRY",
+            "moves": [
+                "MOVE_SPARK",
+                "MOVE_DOUBLE_KICK",
+                "MOVE_QUICK_ATTACK",
+                "MOVE_SCARY_FACE"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_HARDY",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
             "species": "SPECIES_PLUSLE",
             "form": 0,
             "level": 16,

@@ -84,7 +84,7 @@ def can_change(old, new):
     the game itself, or a tool file they use."""
     said = subprocess.run([sys.executable, os.path.join(ROOT, "tools/oxide/gate_scope.py"), old, "--to", new],
                           capture_output=True, text=True, check=True, cwd=ROOT).stdout
-    return said.startswith("full") or READER in said.splitlines()
+    return said.startswith(("full", "game")) or READER in said.splitlines()
 
 
 # ---- reading -------------------------------------------------------------------------------------------------

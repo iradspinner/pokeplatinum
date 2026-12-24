@@ -415,7 +415,7 @@ def eats(name, item, hp, level, words):
         game.press("a", after=60)
         game.fight(hurry=False)
         first = game.look()["party"][0]
-        return ask(game, words) + [(f"never asks to switch", not game.said("Will you switch")), (f"fought {game.fought}", len(game.fought) == 1),
+        return ask(game, words) + [("never asks to switch", not game.said("Will you switch")), (f"fought {game.fought}", len(game.fought) == 1),
                                    (f"it holds {first['item']} again", (first["item"] or "").replace(" ", "_").upper() == item[5:])]
 
 

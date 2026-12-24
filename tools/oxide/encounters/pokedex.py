@@ -78,12 +78,9 @@ def _read(root, rel, ref=None):
                 return json.load(f)
         except (FileNotFoundError, ValueError):
             return None
-    out = subprocess.run(["git", "-C", root, "show", f"{ref}:{rel}"],
-                         capture_output=True, text=True)
-    if out.returncode != 0:
-        return None
+    text = model.ref_text(root, rel, ref)
     try:
-        return json.loads(out.stdout)
+        return None if text is None else json.loads(text)
     except ValueError:
         return None
 

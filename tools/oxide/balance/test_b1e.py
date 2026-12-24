@@ -81,7 +81,14 @@ from . import required as R
 # turn from avoidable to required.
 # 102 since 2026-12-24: nobody climbs with Buck following, and the way round
 # in Stark Mountain meets Drake and Jarrett, one eye-contact double (played).
-TOTALS = {"required": 102, "avoidable": 117, "never reached": 12}
+# 121 on 2026-12-24: the nineteen new trainers for the Pokemon no trainer used
+# (docs/oxide/unused-pokemon.md), with Oreburgh Mine B1F, Ravaged Path and
+# Mt. Coronet 1F's south half added to the crossings to read four of them.
+TOTALS = {"required": 121, "avoidable": 117, "never reached": 12}
+
+# Their free slots.
+NEW = {f"TRAINER_DUMMY_{n}" for n in (169, 238, 239, 241, 252, 253, 254, 255, 321, 375, 385, 402,
+                                      449, 467, 468, 484, 485, 495, 502)}
 
 
 def check_crossings_resolve(results):
@@ -117,11 +124,13 @@ def check_route_202(results):
     """Route 202, traced by hand on its collision map: coming north from
     Sandgem, the ledges send the player through the west grass, and each of
     the three trainers watches the only way on (Tristan's column, then
-    Natalie's, then Logan's). All three are required."""
+    Natalie's, then Logan's). Bug Catcher Joey and School Kid Milo, new on
+    2026-12-24, stand on the same way (docs/oxide/unused-pokemon.md). All
+    five are required."""
     got = {t["script"]: v for t, v in R.crossing("Roark", "ROUTE_202", "SANDGEM_TOWN",
                                                  "JUBILIFE_CITY")}
-    ok = set(got.values()) == {"required"} and len(got) == 3
-    results.append(("Route 202's three trainers are required", ok, str(got)))
+    ok = set(got.values()) == {"required"} and len(got) == 5
+    results.append(("Route 202's five trainers are required", ok, str(got)))
 
 
 def check_ian_examples(results):
@@ -132,9 +141,10 @@ def check_ian_examples(results):
     (docs/oxide/archive/splits/mandatory-fights-early.md), so the check holds for its other
     three. Route 218's Tony and Skyler moved to its west neck in Byron's
     split's pass (2026-10-31, docs/oxide/archive/splits/byron-split.md), so it holds for
-    its other two."""
+    its other two. The new trainers of 2026-12-24 (NEW) stand at necks on
+    purpose, so they are left out here."""
     moved = {"TRAINER_YOUNGSTER_SEBASTIAN", "TRAINER_LASS_MADELINE",
-             "TRAINER_GUITARIST_TONY", "TRAINER_SAILOR_SKYLER"}
+             "TRAINER_GUITARIST_TONY", "TRAINER_SAILOR_SKYLER"} | NEW
 
     def verdicts(split, header):
         row = next(c for c in R.CROSSINGS if c[:2] == (split, header))

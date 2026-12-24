@@ -1,21 +1,82 @@
 {
-    "name": "Mickey",
+    "name": "Rory",
     "class": "TRAINER_CLASS_YOUNGSTER",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_RATTATA",
+            "species": "SPECIES_SPEAROW",
             "form": 0,
-            "level": 5,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 10,
+            "item": "ITEM_ORAN_BERRY",
+            "moves": [
+                "MOVE_PLUCK",
+                "MOVE_ASTONISH",
+                "MOVE_LEER"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_LONELY",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_TAILLOW",
+            "form": 0,
+            "level": 10,
+            "item": "ITEM_PECHA_BERRY",
+            "moves": [
+                "MOVE_AERIAL_ACE",
+                "MOVE_QUICK_ATTACK",
+                "MOVE_FOCUS_ENERGY"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_NAIVE",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_SEEDOT",
+            "form": 0,
+            "level": 10,
+            "item": "ITEM_RAWST_BERRY",
+            "moves": [
+                "MOVE_BULLET_SEED",
+                "MOVE_FAKE_OUT",
+                "MOVE_HARDEN"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_RELAXED",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
         }
     ],
-    "messages": []
+    "messages": [
+        {
+            "type": "TRMSG_PRE_BATTLE",
+            "en_US": [
+                "Look up! No, higher!\r"
+            ]
+        },
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "Down they come!"
+            ]
+        },
+        {
+            "type": "TRMSG_POST_BATTLE",
+            "en_US": [
+                "The acorn doesn’t fly. It fell on\n",
+                "my head and stayed with the team."
+            ]
+        }
+    ]
 }

@@ -25,18 +25,33 @@
             "gender": null
         },
         {
-            "species": "SPECIES_BUIZEL",
+            "species": "SPECIES_FROAKIE",
             "form": 0,
             "level": 11,
             "item": "ITEM_PECHA_BERRY",
             "moves": [
-                "MOVE_CHILLING_WATER",
-                "MOVE_WATER_PULSE"
+                "MOVE_WATER_PULSE",
+                "MOVE_QUICK_ATTACK"
             ],
             "iv_scale": 200,
             "nature": "NATURE_HASTY",
             "ball_seal": 0,
             "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_POLIWAG",
+            "form": 0,
+            "level": 11,
+            "item": "ITEM_CHESTO_BERRY",
+            "moves": [
+                "MOVE_CHILLING_WATER",
+                "MOVE_MUD_SHOT"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_BASHFUL",
+            "ball_seal": 0,
+            "ability": 2,
             "gender": null
         },
         {

@@ -74,15 +74,15 @@
             "ability": 2
         },
         {
-            "species": "SPECIES_GOTHITELLE",
+            "species": "SPECIES_GOTHORITA",
             "form": 0,
             "level": 39,
             "item": "ITEM_KINGS_ROCK",
             "moves": [
-                "MOVE_PSYCHIC",
-                "MOVE_THUNDERBOLT",
+                "MOVE_PSYSHOCK",
                 "MOVE_SHADOW_BALL",
-                "MOVE_THUNDER_WAVE"
+                "MOVE_FAKE_TEARS",
+                "MOVE_HYPNOSIS"
             ],
             "iv_scale": 249,
             "nature": "NATURE_MILD",

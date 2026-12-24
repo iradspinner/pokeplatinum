@@ -322,7 +322,6 @@ def check_map_headers(built, ref):
     a, b = built.arm9, ref.arm9
     count = sum(1 for line in open(os.path.join("include", "data", "map_headers.h"))
                 if line.startswith("    [MAP_HEADER_"))
-    size = count * imp.MAP_HEADER_SIZE
     oa, ob = imp.find_map_header_table(a, count), imp.find_map_header_table(b, count)
     maps = imp.load_enum("map_headers")
     bad, intended = [], []

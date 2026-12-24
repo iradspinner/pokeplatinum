@@ -23,7 +23,7 @@ import sys
 from . import plthreads  # noqa: F401  (one numpy thread per process, before numpy loads)
 import numpy as np
 
-from . import fightsim as fs, perfectline as pl, plfast, plfastlearn, plfastpick, plplan, plteam
+from . import fightsim as fs, perfectline as pl, plfast, plfastpick, plplan, plteam
 from .simc import engine, translate
 
 

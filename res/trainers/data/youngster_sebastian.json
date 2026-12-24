@@ -41,18 +41,34 @@
             "gender": null
         },
         {
-            "species": "SPECIES_MAKUHITA",
+            "species": "SPECIES_BOUNSWEET",
             "form": 0,
-            "level": 12,
+            "level": 11,
             "item": "ITEM_SITRUS_BERRY",
             "moves": [
-                "MOVE_ARM_THRUST",
-                "MOVE_VITAL_THROW"
+                "MOVE_RAPID_SPIN",
+                "MOVE_LEAFAGE",
+                "MOVE_CHARM"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_DOCILE",
+            "nature": "NATURE_JOLLY",
             "ball_seal": 0,
-            "ability": 3,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_SCORBUNNY",
+            "form": 0,
+            "level": 11,
+            "item": "ITEM_RAWST_BERRY",
+            "moves": [
+                "MOVE_FLAME_CHARGE",
+                "MOVE_QUICK_ATTACK"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_NAIVE",
+            "ball_seal": 0,
+            "ability": 1,
             "gender": null
         }
     ],

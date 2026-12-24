@@ -613,10 +613,6 @@ def render(out):
                 spec = e.get(kind)
                 if isinstance(spec, dict) and spec.get("cast"):
                     for sp in spec["cast"]:
-                        lid = None
-                        for r in rows:
-                            if sp in (r["line"],):
-                                lid = r["line"]
                         planned.setdefault(dex.display_name(sp) + f" ({kind.replace('_', ' ')})", None)
         tables = ", ".join(short(n) + (" (no capture)" if n in out["no_capture"] else "") for n in areas)
         lines.append(f"| {loc} | {', '.join(splits)} | {tables} | {', '.join(planned)} |")

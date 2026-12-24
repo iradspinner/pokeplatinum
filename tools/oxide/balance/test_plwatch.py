@@ -42,6 +42,8 @@ def what_reaches():
     """On this repo's own history and files."""
     tip = pw.git("rev-parse", "HEAD")
     check("no change, nothing reached", not pw.can_change(tip, tip))
+    was = pw.git("log", "-1", "--format=%H", "--", "res/trainers/data")
+    check("a change to a trainer's team can change a fight", pw.can_change(was + "~1", was))
     check("the reader the scope is asked about is there, and so is the store",
           os.path.exists(os.path.join(pw.ROOT, pw.READER)) and os.path.join(pw.ROOT, pw.STORE) == pldifficulty.PATH)
     check("the runs are where the readers keep them", pw.RUNS == plgoal3.OUT)

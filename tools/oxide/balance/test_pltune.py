@@ -9,7 +9,7 @@ import tempfile
 
 import numpy as np
 
-from . import fightsim as fs, plplanning, plplan, plteam as pt, pltune
+from . import plplanning, plplan, plteam as pt, pltune
 
 ROARK = [("Geodude", "SPECIES_GEODUDE", "Sturdy", ["Rock Throw", "Defense Curl", "Magnitude", "Tackle"]),
          ("Budew", "SPECIES_BUDEW", "Natural Cure", ["Absorb", "Growth", "Stun Spore", "Synthesis", "Mega Drain"]),

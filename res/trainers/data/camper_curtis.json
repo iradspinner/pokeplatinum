@@ -40,6 +40,22 @@
             "gender": null
         },
         {
+            "species": "SPECIES_NIDORAN_M",
+            "form": 0,
+            "level": 12,
+            "item": "ITEM_PERSIM_BERRY",
+            "moves": [
+                "MOVE_DOUBLE_KICK",
+                "MOVE_PECK",
+                "MOVE_LEER"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_NAUGHTY",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
             "species": "SPECIES_PHANPY",
             "form": 0,
             "level": 13,

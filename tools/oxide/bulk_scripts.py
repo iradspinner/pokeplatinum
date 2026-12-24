@@ -119,6 +119,11 @@ DIVERGED["scripts_stark_mountain_room_1"] = (
     "the party is healed between Mars and Jupiter, and fainted Pokemon stay down "
     "(Ian, 2026-12-22, docs/oxide/galactic-build.md)")
 
+# The seven trainers who visit Pokemon Centers by the day of the week stay away
+# in alpha 1 (Ian, 2026-12-24), because their teams are still vanilla's.
+DIVERGED["scripts_pokemon_center_daily_trainers"] = (
+    "nobody is placed until these trainers have Oxide's teams (Ian, 2026-12-24)")
+
 # The level caps (Phase 4 element 8): each split's closing fight raises the
 # cap with RaiseLevelCap once it is won, the eight gym leaders just before
 # their badge. Regenerating any of these would leave the cap stuck.

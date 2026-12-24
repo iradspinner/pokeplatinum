@@ -27,18 +27,35 @@
             "gender": null
         },
         {
-            "species": "SPECIES_GLIMMET",
+            "species": "SPECIES_PURRLOIN",
             "form": 0,
             "level": 17,
             "item": "ITEM_AGUAV_BERRY",
             "moves": [
-                "MOVE_STEALTH_ROCK",
-                "MOVE_ACID_SPRAY",
-                "MOVE_SMACK_DOWN",
-                "MOVE_HARDEN"
+                "MOVE_FAKE_OUT",
+                "MOVE_THUNDER_WAVE",
+                "MOVE_FAINT_ATTACK",
+                "MOVE_TORMENT"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_BRAVE",
+            "nature": "NATURE_NAIVE",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_ZIGZAGOON",
+            "form": 0,
+            "level": 17,
+            "item": "ITEM_IAPAPA_BERRY",
+            "moves": [
+                "MOVE_HEADBUTT",
+                "MOVE_PURSUIT",
+                "MOVE_SAND_ATTACK",
+                "MOVE_ICY_WIND"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_HASTY",
             "ball_seal": 0,
             "ability": 1,
             "gender": null

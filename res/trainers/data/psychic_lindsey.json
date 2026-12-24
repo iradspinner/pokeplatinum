@@ -10,6 +10,23 @@
     "double_battle": false,
     "party": [
         {
+            "species": "SPECIES_HOOTHOOT",
+            "form": 0,
+            "level": 19,
+            "item": "ITEM_WIDE_LENS",
+            "moves": [
+                "MOVE_HYPNOSIS",
+                "MOVE_AIR_CUTTER",
+                "MOVE_CONFUSION",
+                "MOVE_FEATHER_DANCE"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
+        },
+        {
             "species": "SPECIES_DOTTLER",
             "form": 0,
             "level": 21,
@@ -24,23 +41,6 @@
             "nature": "NATURE_SASSY",
             "ball_seal": 0,
             "ability": 2,
-            "gender": null
-        },
-        {
-            "species": "SPECIES_NATU",
-            "form": 0,
-            "level": 21,
-            "item": "ITEM_STICKY_BARB",
-            "moves": [
-                "MOVE_NIGHT_SHADE",
-                "MOVE_THUNDER_WAVE",
-                "MOVE_PLUCK",
-                "MOVE_CONFUSE_RAY"
-            ],
-            "iv_scale": 200,
-            "nature": "NATURE_IMPISH",
-            "ball_seal": 0,
-            "ability": 1,
             "gender": null
         },
         {

@@ -44,6 +44,23 @@
             "gender": null
         },
         {
+            "species": "SPECIES_LEDYBA",
+            "form": 0,
+            "level": 17,
+            "item": "ITEM_LIGHT_CLAY",
+            "moves": [
+                "MOVE_REFLECT",
+                "MOVE_LIGHT_SCREEN",
+                "MOVE_BUG_BITE",
+                "MOVE_MACH_PUNCH"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_JOLLY",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
             "species": "SPECIES_VULLABY",
             "form": 0,
             "level": 18,

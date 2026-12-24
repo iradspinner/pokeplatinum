@@ -39,7 +39,6 @@ BATTLE_COMMANDS = ("StartWildBattle", "StartLegendaryBattle",
 SCRIPT_COMMANDS = GIVE_COMMANDS + BATTLE_COMMANDS
 _SCRIPT_RE = re.compile(r"^\s*(" + "|".join(SCRIPT_COMMANDS) + r")\s+(SPECIES_[A-Z0-9_]+)")
 
-GIFTS_CSV = os.path.join("docs", "oxide", "pokemon-gifts.csv")
 TRADES_DIR = os.path.join("res", "npc_trades")
 
 # Scripts that hand over a species chosen at runtime, which the grep cannot
@@ -510,7 +509,6 @@ def availability(ref=None):
 
 def coverage(ref=None):
     root = model.repo_root()
-    listed = on_list(root)
     line_of = dex.lines(root)
     rows = dex.pick_list(root)
 

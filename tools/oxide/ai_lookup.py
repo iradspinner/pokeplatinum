@@ -20,7 +20,6 @@ the page marks what Oxide changed.
 """
 
 import argparse
-import functools
 import json
 import re
 import subprocess
@@ -495,7 +494,6 @@ class Phrases:
     def __call__(self, c, yes=True):
         name, a = c[0], c[1:]
         no = "" if yes else "not "
-        have = "" if yes else "do not "
 
         if name == "val":
             return self.value(a[0], a[1], a[2], yes)
@@ -1088,7 +1086,7 @@ def merge_parts(e, w):
     want = "is" if e[0] == "any" else "not"
     yes = want == "is"
     plain = [p[1] for p in e[1] if p[0] == want]
-    out, done = [], set()
+    done = set()
 
     # "Its first type is Fire" with "its second type is Fire" is "it is a Fire type".
     slots = {}

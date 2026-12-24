@@ -53,7 +53,6 @@ from ..balance import plplan
 from ..balance import plscore
 from ..balance import plteam
 from ..balance import pool as bpool
-from ..balance import splits as bsplits
 from . import calc_trainers
 from . import pokedex
 
@@ -2245,8 +2244,8 @@ class Line:
 
     def transcript(self):
         out = [f"{self.setup.get('label') or fight_label(self.setup['fight'])}: line {self.name}",
-               f"Party: " + ", ".join(f"{m.species} {m.level}" for m in self.nodes[0].b.p.mons),
-               f"Against: " + ", ".join(f"{m.species} {m.level}" for m in self.nodes[0].b.b.mons), ""]
+               "Party: " + ", ".join(f"{m.species} {m.level}" for m in self.nodes[0].b.p.mons),
+               "Against: " + ", ".join(f"{m.species} {m.level}" for m in self.nodes[0].b.b.mons), ""]
 
         def walk(nid, depth):
             n = self.nodes[nid]

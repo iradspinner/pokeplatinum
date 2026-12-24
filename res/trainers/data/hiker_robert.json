@@ -45,6 +45,23 @@
             "gender": null
         },
         {
+            "species": "SPECIES_ARON",
+            "form": 0,
+            "level": 29,
+            "item": "ITEM_QUICK_CLAW",
+            "moves": [
+                "MOVE_TAKE_DOWN",
+                "MOVE_IRON_HEAD",
+                "MOVE_DIG",
+                "MOVE_ROCK_POLISH"
+            ],
+            "iv_scale": 220,
+            "nature": "NATURE_LONELY",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
             "species": "SPECIES_NACLSTACK",
             "form": 0,
             "level": 30,

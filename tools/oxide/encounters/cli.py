@@ -877,12 +877,6 @@ def cmd_battlelog(args):
     return 0
 
 
-def cmd_later(args):
-    print(f"'{args.command}' arrives with a later milestone; see "
-          f"docs/oxide/encounter-tool-build-plan.md", file=sys.stderr)
-    return 2
-
-
 def main(argv=None):
     p = argparse.ArgumentParser(prog="encounters")
     p.add_argument("--ref", default=None,

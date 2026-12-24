@@ -389,6 +389,16 @@ for _m, _why in (("route_222", "Fishermen Brett and Cole at necks of the east en
     DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; then " + _why
                                 if f"events_{_m}" in DIVERGED else _why)
 
+# The Pokemon no trainer used get required trainers (Ian, 2026-12-24;
+# docs/oxide/unused-pokemon.md): nineteen new trainers in free slots, each the
+# last object of its map, so no local id moves.
+for _m in ("route_202", "route_203", "oreburgh_mine_b1f", "oreburgh_mine_b2f", "ravaged_path",
+           "route_204_north", "route_205_south", "route_206", "mt_coronet_1f_south", "route_208",
+           "route_209", "route_213", "route_214", "route_215"):
+    _why = "a new required trainer for the never-used Pokemon (Ian, 2026-12-24)"
+    DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; then " + _why
+                                if f"events_{_m}" in DIVERGED else _why)
+
 
 def render(record, existing, index):
     """One object event as the repo spells it, keeping the existing id."""

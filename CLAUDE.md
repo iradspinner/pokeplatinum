@@ -65,8 +65,8 @@ stops it at a memory cap instead of letting it take WSL down.
 
 A ROM for Ian is built on his PC from a pushed commit, once the local gate
 passes, and copied to `~/oxide-playtest` as
-`pokeplatinum-oxide-<commit>.nds` (the test kit, from `make testkit`, as
-`pokeplatinum-oxide-testkit-<commit>.nds`), the names his saves follow. His
+`pokeplatinum-oxide-<commit>.nds`, the name his saves follow. The test kit's
+ROM (`make testkit`) is built only when he asks for one (Ian, 2026-12-24). His
 melonDS fork is built there too, with
 `C:\Users\Ian\src\build-melonds.sh`. Open no pull request: it would start a
 GitHub Actions build.
@@ -75,9 +75,10 @@ GitHub Actions build.
 
 `tools/oxide/merge-branch.sh <branch>`, run on the PC, merges a branch, builds
 the merged tree, runs the gate, and pushes `oxide` only on a pass. The gate
-runs the checks the change can reach; `--full` runs them all, as for the alpha
-ROM. The `land-branch` skill has the steps, and `docs/oxide/restart-checks.md`
-shows what a clean gate looks like.
+runs the checks the change can reach, the scorer's own only when the scorer
+changes (Ian, 2026-12-24); `--full` runs them all, as for the alpha ROM. The
+`land-branch` skill has the steps, and `docs/oxide/restart-checks.md` shows
+what a clean gate looks like.
 
 ## Cloud threads
 
@@ -93,8 +94,8 @@ own branch. It never pushes to `oxide`.
 - After a battle change, play it with the self-playing test kit
   (`docs/oxide/self-test.md`), and a story, event or item change from a made
   save (`docs/oxide/save-maker.md`). No other emulator is allowed.
-- Gate a branch with `bash tools/oxide/integrate.sh --verify-only`, which lists
-  what it skipped.
+- Gate a branch with `bash tools/oxide/integrate.sh --verify-only --since
+  origin/oxide`, the checks its landing will run. It lists what it skipped.
 - Report failures first, then what was done and checked, then what waits on
   Ian.
 

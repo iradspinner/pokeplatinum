@@ -566,14 +566,6 @@ def script_pairs():
     return pairs
 
 
-def platinum_subscript_file(enum_name):
-    """The file behind a Platinum BATTLE_SUBSCRIPT_ name, or None."""
-    enum, order = lines_of(SUBSCRIPT_ENUM), lines_of(SUBSCRIPT_ORDER)
-    if enum_name not in enum:
-        return None
-    return os.path.join(PLAT_SUBSCRIPTS, order[enum.index(enum_name)] + ".s")
-
-
 def hg_pointer_targets():
     """hg-engine's side-effect pointer to subscript table, from its moves.c."""
     text = open(HG_POINTER_TABLE, encoding="utf-8", errors="replace").read()

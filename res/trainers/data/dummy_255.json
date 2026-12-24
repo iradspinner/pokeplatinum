@@ -1,21 +1,120 @@
 {
-    "name": "Mickey",
-    "class": "TRAINER_CLASS_CAMPER",
+    "name": "Bertram",
+    "class": "TRAINER_CLASS_HIKER",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_SETUP_FIRST_TURN"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_RATTATA",
+            "species": "SPECIES_SWINUB",
             "form": 0,
-            "level": 5,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 28,
+            "item": "ITEM_SOFT_SAND",
+            "moves": [
+                "MOVE_STEALTH_ROCK",
+                "MOVE_ICICLE_SPEAR",
+                "MOVE_DIG",
+                "MOVE_ICE_SHARD"
+            ],
+            "iv_scale": 220,
+            "nature": "NATURE_LONELY",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_SLUGMA",
+            "form": 0,
+            "level": 28,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_EMBER",
+                "MOVE_ANCIENT_POWER",
+                "MOVE_YAWN",
+                "MOVE_RECOVER"
+            ],
+            "iv_scale": 220,
+            "nature": "NATURE_QUIET",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_LOUDRED",
+            "form": 0,
+            "level": 28,
+            "item": "ITEM_KINGS_ROCK",
+            "moves": [
+                "MOVE_HOWL",
+                "MOVE_SECRET_POWER",
+                "MOVE_BITE",
+                "MOVE_BRICK_BREAK"
+            ],
+            "iv_scale": 220,
+            "nature": "NATURE_BRAVE",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_TEDDIURSA",
+            "form": 0,
+            "level": 28,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_COVET",
+                "MOVE_SEED_BOMB",
+                "MOVE_SHADOW_CLAW",
+                "MOVE_CHARM"
+            ],
+            "iv_scale": 220,
+            "nature": "NATURE_HASTY",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_SNOM",
+            "form": 0,
+            "level": 28,
+            "item": "ITEM_EVIOLITE",
+            "moves": [
+                "MOVE_STRUGGLE_BUG",
+                "MOVE_ICY_WIND",
+                "MOVE_STUN_SPORE"
+            ],
+            "iv_scale": 220,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
         }
     ],
-    "messages": []
+    "messages": [
+        {
+            "type": "TRMSG_PRE_BATTLE",
+            "en_US": [
+                "Cold side of the mountain, hot side\n",
+                "of the mountain. I like both.\r"
+            ]
+        },
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "Brr! And ouch!"
+            ]
+        },
+        {
+            "type": "TRMSG_POST_BATTLE",
+            "en_US": [
+                "East of here it’s all water and\n",
+                "bridges. This side suits me better."
+            ]
+        }
+    ]
 }
