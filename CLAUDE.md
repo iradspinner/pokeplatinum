@@ -76,8 +76,9 @@ GitHub Actions build.
 `tools/oxide/merge-branch.sh <branch>`, run on the PC, merges a branch, builds
 the merged tree, runs the gate, and pushes `oxide` only on a pass. The gate
 runs the checks the change can reach, the scorer's own only when the scorer
-changes (Ian, 2026-12-24); `--full` runs them all, as for the alpha ROM. The `land-branch` skill has the steps, and `docs/oxide/restart-checks.md`
-shows what a clean gate looks like.
+changes (Ian, 2026-12-24); `--full` runs them all, as for the alpha ROM. The
+`land-branch` skill has the steps, and `docs/oxide/restart-checks.md` shows
+what a clean gate looks like.
 
 ## Cloud threads
 

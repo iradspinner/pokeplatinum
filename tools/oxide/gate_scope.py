@@ -37,9 +37,10 @@ run.
 
 prints "full <reason>", or "game <reason>" or "scoped <summary>" followed by
 every tools/oxide module whose checks must run, one path per line;
-integrate.sh runs a check when its module is on that list. --to compares REF with COMMIT instead of HEAD
-(closures still come from the tree checked out), and --explain prints what
-each changed file reaches, for a person reading why a check ran.
+integrate.sh runs a check when its module is on that list. --to compares REF
+with COMMIT instead of HEAD (closures still come from the tree checked out),
+and --explain prints what each changed file reaches, for a person reading why
+a check ran.
 """
 import argparse
 import ast
