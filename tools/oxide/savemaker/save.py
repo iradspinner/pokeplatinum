@@ -61,7 +61,7 @@ def move_pp(move):
         return json.load(f)["pp"]
 
 
-def pokemon(species, level, trainer, slot=0, moves=None, item=None, ability=None, pp=None, hp=None, status=0):
+def pokemon(species, level, trainer, slot=0, moves=None, item=None, ability=None, pp=None, hp=None, status=0, met=None):
     """One party Pokemon, healthy unless given `hp` and `status`: 20 in every
     IV, a neutral nature, the last four moves its species learns by its level."""
     t, data = savefile._tables(), species_data(species)
@@ -74,6 +74,7 @@ def pokemon(species, level, trainer, slot=0, moves=None, item=None, ability=None
     pp = [pp or move_pp(m) for m in moves] + [0] * (4 - len(moves))
     abilities = [a for a in data["abilities"][:2] if a != "ABILITY_NONE"]
     ability = t["abilities"].index(ability or (abilities[pv & 1] if len(abilities) > 1 else abilities[0]))
+    hidden = data["abilities"][2:3] == [t["abilities"][ability]]
     ratio = data["gender_ratio"]
     female = {"GENDER_RATIO_FEMALE_ONLY": 254, "GENDER_RATIO_FEMALE_50": 127, "GENDER_RATIO_FEMALE_25": 63,
               "GENDER_RATIO_FEMALE_75": 191, "GENDER_RATIO_FEMALE_12_5": 31}.get(ratio, 0)
@@ -81,11 +82,12 @@ def pokemon(species, level, trainer, slot=0, moves=None, item=None, ability=None
     exp = t["exp"][data["exp_rate"].replace("EXP_RATE_", "").lower()][level]
     ivs = sum(20 << (5 * i) for i in range(6))
     held = t["items"].index(item) if item else 0
-    a = struct.pack("<HHII", t["species"].index(species), held, trainer["id"], exp) + bytes([120, 0, 0, ENGLISH]) + bytes(16)
+    a = struct.pack("<HHII", t["species"].index(species), held, trainer["id"], exp) + bytes([120, hidden, 0, ENGLISH]) + bytes(16)
     b = (struct.pack("<4H4B4BI", *ids, *pp, 0, 0, 0, 0, ivs) + bytes(4) + bytes([gender << 1, 0])
-         + struct.pack("<HHH", ability, 0, trainer["met"]))
+         + struct.pack("<HHH", ability, 0, met or trainer["met"]))
+    met = met or trainer["met"]
     c = text(t["tidy"](species, "SPECIES_").upper()[:10], 11) + bytes([0, PLATINUM]) + bytes(8)
-    d = (text(trainer["name"], 8) + bytes([0, 0, 0, 26, 1, 1]) + struct.pack("<HH", 0, trainer["met"])
+    d = (text(trainer["name"], 8) + bytes([0, 0, 0, 26, 1, 1]) + struct.pack("<HH", 0, met)
          + bytes([0, BALL_POKE, 5 | trainer["gender"] << 7, 0, 0, 0]))
     order, blocks = savefile.BLOCK_POSITIONS[((pv & 0x3E000) >> 13) % 24], [None] * 4
     for block, p in zip((a, b, c, d), order):

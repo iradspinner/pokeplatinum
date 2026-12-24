@@ -31,7 +31,8 @@ FIELDS = {
     "Mailbox": ["mail[1]", "mail[0].mailType", "mail[0].trainerName", "mail[0].iconData"],
     "SpecialEncounter": ["trophyGarden.slot1", "treeStates.lastSlatheredTree", "repelSteps"],
     "RecordMixedRNG": ["playerName"],
-    "BattleContext": ["battleMons[0].curHP", "battleMons[1].curHP", "battleMons[0].maxHP"],
+    "BattleContext": ["battleMons[0].curHP", "battleMons[1].curHP", "battleMons[0].maxHP", "battleMons[1].species",
+                      "battleMons[1].personality"],
     "PCBoxes": ["currentBoxID", "boxMons", "names", "wallpapers"],
 }
 HEADERS = ["system_data.h", "save_player.h", "bag.h", "poketch.h", "field_overworld_state.h", "pokedex.h",

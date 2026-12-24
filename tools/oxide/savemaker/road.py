@@ -161,6 +161,7 @@ class Road:
                 break
             self.game.step(way)
             self.game.run(60)
+            self.game.listen()                  # a door that refuses says why
             self.game.settle()
         self.game.settle()
         return self.game.where()[0] != home

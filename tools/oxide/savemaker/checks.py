@@ -6,15 +6,18 @@ A check makes its save, plays the ordinary ROM and returns a list of
 (what was looked at, whether it held). `--sheets` keeps the screens it saw.
 """
 import argparse
+import json
 import os
+import re
 import sys
 import traceback
 from concurrent.futures import ProcessPoolExecutor, as_completed
 
+from tools.oxide.savemaker import wild
 from tools.oxide.savemaker.make import make
 from tools.oxide.savemaker.play import Game
 from tools.oxide.savemaker.road import Road
-from tools.oxide.savemaker.scenes import SCENES, judge
+from tools.oxide.savemaker.scenes import SCENES, act, judge
 
 CHECKS = {}
 VEILSTONE_GATE = "route_214_gate_to_veilstone_city"
@@ -264,6 +267,75 @@ def hurt_party(game):
     second = game.parties.get("TRAINER_COMMANDER_JUPITER_STARK_MOUNTAIN", [])
     return [(f"the hurt are whole for Jupiter, {second}", len(second) == 4 and all(second[i][0] == second[i][1] for i in (1, 3))),
             ("the fallen one stays down", len(second) == 4 and second[2][0] == 0)]
+
+
+# -- wild Pokemon ------------------------------------------------------------
+def table(name):
+    """Every species the map's own encounter table can give on foot."""
+    with open(f"res/field/encounters/encounters_{name}.json", encoding="utf-8") as f:
+        return set(re.findall(r"SPECIES_\w+", json.dumps({k: v for k, v in json.load(f).items() if "rod" not in k and "surf" not in k})))
+
+
+for _map, _x, _z in (("amity_square", 38, 27), ("verity_lakefront", 88, 847), ("sandgem_town", 177, 847), ("jubilife_city", 169, 763),
+                     ("floaroma_town", 172, 642), ("solaceon_town", 554, 658)):
+    @check(f"the new grass in {_map}", ("wake", _map, _x, _z, "up"))
+    def grass(game, name=_map):
+        met = [who for who, _ in wild.meet(game, "down", "up", 4)]
+        return [(f"4 walks meet the table's own: {' '.join(met)}", len(met) == 4 and set(met) <= table(name))]
+
+
+@check("the Lakefront's grass before the starter", ("roark@verity_lakefront", "verity_lakefront", 88, 847, "up"), party=[])
+def bare_grass(game):
+    return [("nothing is met in 150 steps", not wild.meet(game, "down", "up", 1, steps=150))]
+
+
+def share(game, wanted, ways, count=8):
+    met = wild.meet(game, *ways, count)
+    return met, sum(who == wanted or sex == wanted for who, sex in met)
+
+
+# Each with its Pokemon in front, and once without: (map, tile, the lead, its ability, what it draws)
+DRAWN = {"Flash Fire": (("gardenia", "oreburgh_mine_b1f", 16, 18, "up"), "SPECIES_VULPIX", "SPECIES_MAGBY"),
+         "Lightning Rod": (("gardenia", "route_203", 233, 748, "up"), "SPECIES_RHYHORN", "SPECIES_SHINX")}
+for _ability, (_save, _lead, _wanted) in DRAWN.items():
+    for _with in (True, False):
+        @check(f"{_ability} {'in front' if _with else 'away'}", _save, level=20,
+               party=[(_lead, None, "ABILITY_" + _ability.upper().replace(" ", "_"), 0)] * _with + ["SPECIES_SNORLAX"])
+        def drawn(game, wanted=_wanted, there=_with):
+            met, seen = share(game, wanted, ("down", "up"))
+            return [(f"{seen} of {len(met)} are {wanted}", len(met) == 8 and (seen >= 2 if there else seen <= 2))]
+
+
+# -- battles fought in earnest, with nobody's HP touched ------------------------
+def eats(name, item, hp, level, words):
+    @check(name, ("gardenia", "route_202", 166, 814, "up"), level=level, undo=["TRAINER_YOUNGSTER_TRISTAN"],
+           party=[("SPECIES_SNORLAX", ["MOVE_TACKLE"], None, hp, 0, item), ("SPECIES_MEWTWO", ["MOVE_CONFUSION"], None)])
+    def held(game):
+        game.press("a", after=60)
+        game.fight(hurry=False)
+        first = game.look()["party"][0]
+        return ask(game, words) + [(f"never asks to switch", not game.said("Will you switch")), (f"fought {game.fought}", len(game.fought) == 1),
+                                   (f"it holds {first['item']} again", (first["item"] or "").replace(" ", "_").upper() == item[5:])]
+
+
+eats("a Sitrus Berry comes back", "ITEM_SITRUS_BERRY", 25, 9, "Sitrus Berry")
+
+
+@check("the comeback spin from real deaths", ("gardenia", "route_202", 166, 814, "up"), level=9, undo=["TRAINER_YOUNGSTER_TRISTAN"],
+       party=[("SPECIES_MAGIKARP", ["MOVE_SPLASH"], None, 1, 0, None, met) for met in (17, 18, 19)] + [("SPECIES_MEWTWO", ["MOVE_CONFUSION"], None)])
+def spin(game):
+    game.press("a", after=60)
+    game.fight(hurry=False)
+    fell = [m["hp"][0] for m in game.look()["party"]]
+    act(game, "route_202", "%166,800")
+    game.fight()
+    act(game, "jubilife_city", "%164,751")
+    game.forget()
+    act(game, "jubilife_tv_1f", "&BEAUTY play")
+    game.run(200)
+    game.listen()
+    return [(f"three fell: {fell}, fought {game.fought}", fell[:3] == [0, 0, 0]),
+            (f"at {game.header()}: {' / '.join(h for h in game.heard if len(h) > 14)[:900]}", len(game.look()["party"]) != 4)]
 
 
 for _name, (_save, _do, _want, _more) in SCENES.items():

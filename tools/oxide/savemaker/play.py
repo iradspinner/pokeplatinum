@@ -102,6 +102,23 @@ class Game:
         self.press("b")
         self.run(250)
 
+    def save(self):
+        """Saves through the start menu, over the made save."""
+        self.press("x", after=60)
+        for _ in range(4):
+            self.press("down", after=20)
+        for _ in range(3):
+            self.press("a", after=150)
+        for _ in range(60):             # a changed box is "a lot of data", and takes most of a minute
+            if self.free():
+                break
+            self.press("b", after=60)
+
+    def reload(self):
+        """Turns the game off and on, and goes on from the last save."""
+        self.emu.reset()
+        self.boot()
+
     def shot(self):
         self.shots.append(self.emu.screenshot().convert("RGB"))
 
@@ -319,11 +336,13 @@ class Game:
 
     def next_member(self, battle):
         """From a refusal on the party screen to the next who can still fight."""
+        fainted = self.said(self.REFUSED[0])
         self.heard = [line for line in self.heard if not any(w in line for w in self.REFUSED)]
         fit = [i for i, m in enumerate(battle["player_party"]) if m and m["hp"][0] > 0] or [0]
         self.sent += 1
         alive = fit[self.sent % len(fit)]
-        self.press("b", after=40)
+        for _ in range(2 if fainted else 1):    # out of the words, then out of SHIFT and SUMMARY
+            self.press("b", after=40)
         for way, count in (("left", 1), ("up", 2), ("down", alive // 2), ("right", alive % 2)):
             for _ in range(count):
                 self.press(way, after=10)

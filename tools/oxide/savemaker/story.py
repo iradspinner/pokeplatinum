@@ -247,6 +247,8 @@ class World:
                 self.compare = 1 if self.trainer_flag(v("trainerID")) in self.flags else 0
             elif c == "SetFlag":
                 self.flags.add(n("flagID"))
+            elif c == "ClearGame":                  # src/clear_game.c, as the credits begin
+                self.flags |= {self.values["FLAG_GAME_COMPLETED"], self.values["FLAG_COMMUNICATION_CLUB_ACCESSIBLE"]}
             elif c == "ClearFlag":
                 self.flags.discard(n("flagID"))
             elif c == "SetFlagFromVar":

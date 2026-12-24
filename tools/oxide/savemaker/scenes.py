@@ -1,13 +1,13 @@
 """The short checks, one entry each: where to stand, what to do, what to see.
 
 `do` is a line of moves, played in order: up, down, left and right (up*3 for
-three steps), a key's name, `wait`, `talk` (A until free), `no` (talk and turn it down), `play` (talk and
+three steps), a key's name, `wait`, `save` and `reload` (off and on again), `talk` (A until free), `no` (talk and turn it down), `play` (talk and
 battle until free), &NAME (walk up to that object of the map and talk, &NAME+
-across a counter, and battle if it comes to that) and @x,z (walk there).
+across a counter, and battle if it comes to that) @x,z (walk there) and %x,z (out by that door or stair).
 Then `says` must have been said and `never` must not, `beats` are the trainers
 fought in order, `gets` what the bag gained, `ends` the map stood on, and
 `party_is` is {slot: {field: value}} as the OxiDex reads the party afterwards
-(`moves+` for a move among the four).
+(`moves+` for a move among the four). `absent` and `there` name objects.
 """
 from tools.oxide.savemaker.road import Road
 
@@ -15,8 +15,8 @@ STRONG = ("SPECIES_TURTWIG", 0, "strong")
 SCENES = {}
 
 
-def scene(name, save, do, says=(), never=(), beats=None, gets=None, ends=None, sets=(), party_is=None, **more):
-    SCENES[name] = (save, do, dict(says=says, never=never, beats=beats, gets=gets or {}, ends=ends, sets=sets, party=party_is or {}), more)
+def scene(name, save, do, says=(), never=(), beats=None, gets=None, ends=None, sets=(), party_is=None, boxes=None, absent=None, there=(), at=None, **more):
+    SCENES[name] = (save, do, dict(says=says, never=never, beats=beats, gets=gets or {}, ends=ends, sets=sets, party=party_is or {}, boxes=boxes or {}, absent=absent, there=there, at=at), more)
 
 
 def act(game, header, do):
@@ -30,16 +30,23 @@ def act(game, header, do):
             elif word == "no":              # B turns the pages and says no
                 game.press("a", after=40)
                 game.talk(key="b")
+            elif word in ("save", "reload"):
+                getattr(game, word)()
             elif word == "wait":
                 game.run(120)
             elif word in ("up", "down", "left", "right"):
                 game.step(word)
+            elif word[0] == "%":
+                Road(game, game.header().upper(), "Barry").leave({tuple(map(int, word[1:].split(",")))})
+                game.settle(300)
             elif word[0] in "&@":
-                road = Road(game, header, "Barry")
+                road = Road(game, game.header().upper(), "Barry")
                 if word[0] == "@":
                     road.travel({tuple(map(int, word[1:].split(",")))})
                 else:
                     road.meet(word[1:].rstrip("+"), counter=word.endswith("+"))
+                    game.fight(shots=True)
+                    game.run(60)                # the map stands still for a moment before a win's last words
                     game.fight(shots=True)
             else:
                 game.press(word, after=40)
@@ -59,11 +66,20 @@ def judge(game, header, do, want):
         now = game.count(item) - before[item]
         found.append((f"{gain} {item}, seen {now}", now == gain))
     found += [(f"{flag} is set", bool(game.flag(flag))) for flag in want["sets"]]
-    team = game.look()["party"] if want["party"] else []
+    seen = game.look() if want["party"] or want["boxes"] else {}
+    team, stored = seen.get("party"), {m["slot"]: m["species"] for m in seen.get("boxes", [])}
+    found += [(f"{slot} holds {who}, seen {stored}", stored.get(slot) == who) for slot, who in want["boxes"].items()]
     for slot, fields in want["party"].items():
         for field, value in fields.items():
             now = team[slot][field.rstrip("+")] if slot < len(team) else None
             found.append((f"party {slot}: {field} {value}, seen {now}", value in (now or ()) if field[-1] == "+" else now == value))
+    if want["absent"] is not None:
+        events = Road(game, header, "Barry").events["object_events"]
+        here = {e["id"].replace("LOCALID_", "") for i, e in enumerate(events) if i in game.objects()}
+        found += [(f"{who} is not there", who not in here) for who in want["absent"]]
+        found += [(f"{who} is there", who in here) for who in want["there"]]
+    if want["at"]:
+        found.append((f"ends at {want['at']}, seen {game.where()[1:]}", game.where()[1:] == want["at"]))
     if want["ends"]:
         found.append((f"ends on {want['ends']}", game.header() == want["ends"]))
     if not all(held for _, held in found):
@@ -147,7 +163,10 @@ for _way, _at in (("west", (880, 558)), ("east", (881, 558))):
 scene("Palmer asks first", ("cynthia", "route_224", 879, 558, "up"), "&TOWER_TYCOON_PALMER &TOWER_TYCOON_PALMER",
       beats=["TRAINER_DUMMY_125"])
 scene("the storage key's grunt", ("saturn 2@veilstone_city", "veilstone_city", 721, 595, "up"), "&GRUNT_M_STORAGE_KEY",
-      says=["I don’t know anything about any Storage Key!"], gets={"ITEM_STORAGE_KEY": 1})
+      says=["I don’t know anything about any Storage Key!", "The Storage Key for entering the Team Galactic hideout, I have right here."],
+      sets=["FLAG_AGREED_WITH_LOOKER_TO_ENTER_HIDEOUT"])
+scene("Looker opens HQ's door in the warehouse", ("saturn 2@veilstone_city_galactic_warehouse", "veilstone_city_galactic_warehouse", 8, 10, "up"), "up*2 play %13,3",
+      ends="galactic_hq_b2f", absent=[])
 scene("the grunt on HQ's B1F", ("saturn 2@galactic_hq_b1f", "galactic_hq_b1f", 4, 7, "right"), "play",
       says=["They finally gave me some Pokémon!"])
 scene("Lucas in Victory Road for a girl", ("barry 6@victory_road_1f", "victory_road_1f", 15, 78, "up"), "up play",
@@ -158,8 +177,8 @@ scene("Uxie's stand-in", ("volkner", "acuity_cavern", 14, 12, "up"), "&UXIE")
 scene("Mesprit's stand-in", ("volkner", "verity_cavern", 12, 15, "up"), "&MESPRIT play")
 scene("Mindy's trade", ("candice", "snowpoint_city_west_house", 4, 7, "up"), "&MINDY", says=["SUICUNE"], party=["SPECIES_SNOVER"] * 2)
 scene("the Meister's trade", ("volkner", "route_226_house", 4, 7, "up"), "&MEISTER &MEISTER", says=["MELOETTA"], party=["SPECIES_FINNEON"] * 2)
-for _n in (1, 2, 3, 4):
-    scene(f"the Battleground's gift, partner {_n}", ("hall of fame", "battleground", 7, 10, "up"), f"&TRAINER_{_n}", gets={"ITEM_SITRUS_BERRY": 5})
+for _who, _n in (("Buck", "BUCK"), ("Barry", "OBJECT_7"), ("Cheryl", "TRAINER_2"), ("Riley", "TRAINER_3"), ("Marley", "TRAINER_4"), ("Mira", "OBJECT_6")):
+    scene(f"the Battleground's gift from {_who}", ("hall of fame", "battleground", 7, 10, "up"), f"&{_n}", gets={"ITEM_SITRUS_BERRY": 5})
 scene("the Battleground is shut before the League", ("volkner", "survival_area", 652, 339, "up"), "up*2 play", ends="survival_area")
 
 # -- field moves by badge, with nobody in the party who knows them ------------
@@ -199,3 +218,84 @@ for _name, _save, _do, _who in (
           bag={"ITEM_GALACTIC_KEY": 1})
 scene("the Ability Capsule on HQ's 3F", ("saturn 2@galactic_hq_4f", "galactic_hq_3f", 27, 21, "up"), "up talk up*3 &ITEM_ABILITY_CAPSULE",
       gets={"ITEM_ABILITY_CAPSULE": 1}, bag={"ITEM_GALACTIC_KEY": 1})
+
+# The menus. A bag's one item stands first in its pocket, and the Pocket PC is on Y.
+TOWN = ("roark", "oreburgh_city", 300, 752, "up")
+BAG, POCKET_PC = "x wait down*2 a wait*2 ", dict(bag={"ITEM_VS_SEEKER": 1, "ITEM_RARE_CANDY": 3}, register="ITEM_VS_SEEKER")
+MEDICINE, MACHINES = "right wait ", "right*3 wait "
+EVOLVE = "wait*9 " + "a wait*2 " * 9
+for _mon, _into in (("KOFFING", "GALARIAN_WEEZING"), ("PONYTA", "GALARIAN_RAPIDASH")):
+    scene(f"a Moon Stone on {_mon.title()}", TOWN, BAG + "a wait a wait*2 a " + EVOLVE,
+          party_is={0: {"species": "SPECIES_" + _into}}, bag={"ITEM_MOON_STONE": 1}, party=["SPECIES_" + _mon, "SPECIES_LITTEN"], level=20)
+for _mon, _level, _into, _more in (
+        ("KOFFING", 34, "WEEZING", {}), ("PONYTA", 39, "RAPIDASH", {}), ("NACLI", 23, "NACLSTACK", {"moves+": "Salt Cure"}),
+        ("SWADLOON", 29, "LEAVANNY", {"moves+": "Slash"}), ("LITTEN", 15, "TORRACAT", {"ability": "Intimidate"})):
+    scene(f"a Rare Candy makes {_mon.title()} evolve", TOWN, BAG + MEDICINE + "a wait a wait*2 a wait*3 a wait*2 " + EVOLVE,
+          party_is={0: {"species": "SPECIES_" + _into, "level": _level + 1, **_more}}, bag={"ITEM_RARE_CANDY": 1}, level=_level,
+          party=[("SPECIES_" + _mon, ["MOVE_TACKLE"], "ABILITY_INTIMIDATE" if _mon == "LITTEN" else None)])
+scene("Rare Candies past the cap", ("roark", "jubilife_city", 170, 750, "down"), BAG + MEDICINE + "a wait a wait*2 a wait*3 a wait*2 a wait*2 a wait*2 a wait*3 a wait*2 a wait*2",
+      party_is={0: {"level": 28}}, bag={"ITEM_RARE_CANDY": 5}, level=26, party=["SPECIES_SNORLAX"])
+scene("a TM is used up", TOWN, BAG + MACHINES + "a wait a wait*2 a wait*2 a wait*2 a wait*3 a wait*2", gets={"ITEM_TM26": -1},
+      party_is={0: {"moves+": "Earthquake"}}, bag={"ITEM_TM26": 2}, party=[("SPECIES_GEODUDE", ["MOVE_TACKLE"], None)])
+scene("the last copy of an HM is used up", TOWN, BAG + MACHINES + "a wait a wait*2 a wait*2 a wait*2 a wait*3 a wait*2", gets={"ITEM_HM04": -1},
+      party_is={0: {"moves+": "Strength"}}, bag={"ITEM_HM04": 1}, party=[("SPECIES_MACHOP", ["MOVE_TACKLE"], None)])
+scene("the Pocket PC heals", TOWN, "y wait*2 a wait down a wait*4 a wait*2", says=["Your Pokémon are now back to health!"],
+      party_is={0: {"hp": (97, 97)}, 1: {"hp": (77, 77)}}, party=[("SPECIES_GARCHOMP", None, None, 20, 8), ("SPECIES_LUCARIO", None, None, 0)], **POCKET_PC)
+scene("the Pocket PC fills the Rare Candies", TOWN, "y wait*2 a wait down*2 a wait*2 a wait", says=["Your Rare Candy stock was filled to 999."],
+      gets={"ITEM_RARE_CANDY": 996}, **POCKET_PC)
+scene("a deposit in BOX 30", TOWN, "y wait*2 a wait a wait*2 a wait a wait*2 a wait a wait*2 l wait a wait*2 b wait down a wait*2 b wait*2 b wait*2 b wait*2",
+      says=["BOX30"], boxes={"box 30 slot 1": "SPECIES_KOFFING"}, party=["SPECIES_KOFFING", "SPECIES_PONYTA"], **POCKET_PC)
+for _i, (_pick, _barry) in enumerate((("TURTWIG", "CHIMCHAR"), ("SCORBUNNY", "PIPLUP"), ("PIPLUP", "TURTWIG"))):
+    scene(f"{_pick.title()} from the briefcase", ("roark@route_201/1", "route_201", 110, 858, "up"),
+          "up play left a wait*4 a wait*3 " + "right wait " * _i + "a wait*3 a wait*2 play", says=[_pick, f"I’m picking this {_barry}!"],
+          party_is={0: {"species": "SPECIES_" + _pick, "met_location": "Rowan’s Briefcase"}}, party=[])
+
+scene("Palmer takes no for an answer", ("cynthia", "route_224", 879, 558, "up"), "@880,558 up no &TOWER_TYCOON_PALMER", beats=["TRAINER_DUMMY_125"])
+scene("past Palmer as Champion", ("hall of fame", "route_224", 881, 558, "up"), "&TOWER_TYCOON_PALMER @881,558 up*4", at=(881, 554), beats=["TRAINER_DUMMY_125"])
+scene("Palmer as Champion", ("hall of fame", "route_224", 879, 558, "up"), "&TOWER_TYCOON_PALMER &TOWER_TYCOON_PALMER", beats=["TRAINER_DUMMY_125"])
+scene("Argenta waits for the Pal Park double", ("byron@pal_park_lobby", "pal_park_lobby", 7, 18, "up"), "", there=["POKEFAN_M", "YOUNGSTER"],
+      absent=["HALL_MATRON_ARGENTA"])
+scene("Argenta comes with the double's win", ("byron@pal_park_lobby", "pal_park_lobby", 7, 18, "up"), "up play @2,5", there=["HALL_MATRON_ARGENTA"], absent=[])
+for _room, _x, _to in (("Trophy Garden", 33, "trophy_garden"), ("office", 48, "pokemon_mansion_office"), ("maids' middle room", 21, "pokemon_mansion_maids_room")):
+    scene(f"after Darach, the {_room}", ("cynthia", "pokemon_mansion", 33, 14, "up"), f"@{_x},{3 if _x == 33 else 6} up*2 wait*3", ends=_to)
+scene("the Hall of Fame on a Center's PC", ("hall of fame", "oreburgh_city_pokecenter_1f", 12, 4, "up"), "a wait*2 a wait a wait up a wait*2 a wait*3 a wait*3")
+scene("Dig out of a cave", ("gardenia", "oreburgh_city", 282, 775, "down"), "wait x wait down a wait*2 a wait down a wait*8", ends="oreburgh_city",
+      party=[("SPECIES_GARCHOMP", ["MOVE_DIG", "MOVE_TACKLE"], None)])
+
+# -- the gauntlets: in by the door, the Pocket PC and the way back refuse, and past the end it opens --
+PC = " y wait*2 a wait a wait*2 b wait*2 b wait b wait*2 "
+SHUT = ["You can’t use that here yet!", "There’s no turning back now!"]
+OPEN = SHUT + ["Tester booted up the PC."]
+ON_Y = dict(party="strong", bag={"ITEM_VS_SEEKER": 1}, register="ITEM_VS_SEEKER")
+scene("the Eterna building's section", ("fantina@team_galactic_eterna_building_1f", "eterna_city", 305, 520, "up"),
+      "%305,519" + PC + "%11,15 talk %14,6 %20,3" + PC, says=OPEN, **ON_Y)
+scene("Galactic HQ's basement section", ("saturn 2@galactic_hq_b2f", "veilstone_city_galactic_warehouse", 13, 5, "up"),
+      "%13,3" + PC + "left wait talk", says=SHUT, ends="galactic_hq_b2f", **ON_Y)
+scene("the way out of HQ's basement with the key", ("saturn 2@galactic_hq_b2f", "veilstone_city_galactic_warehouse", 13, 5, "up"),
+      "%13,3 wait &GRUNT_M %3,16", ends="veilstone_city_galactic_warehouse", never=SHUT, party="strong", bag={"ITEM_GALACTIC_KEY": 1})
+scene("Galactic HQ's tower section", ("saturn 2@galactic_hq_2f", "galactic_hq_1f", 19, 16, "up"),
+      "%19,14" + PC + "%10,11 talk", says=SHUT, ends="galactic_hq_2f", party="strong", bag={"ITEM_VS_SEEKER": 1, "ITEM_GALACTIC_KEY": 1}, register="ITEM_VS_SEEKER")
+scene("Mt. Coronet's tunnel section", ("candice@mt_coronet_1f_tunnel_room", "mt_coronet_1f_north_room_1", 21, 60, "down"),
+      "%21,61" + PC + "up*3 wait talk", says=SHUT, ends="mt_coronet_1f_tunnel_room", **ON_Y)
+scene("Mt. Coronet's upper section", ("spear pillar@mt_coronet_3f", "mt_coronet_2f", 11, 6, "up"),
+      "%11,4" + PC + "left wait talk", says=SHUT, ends="mt_coronet_3f", **ON_Y)
+scene("Victory Road's section", ("barry 6@victory_road_1f", "pokemon_league", 851, 598, "up"),
+      "%851,597 play" + PC + "down*4 wait talk", says=SHUT, ends="victory_road_1f", **ON_Y)
+
+# -- Barry and Dawn answer each starter --------------------------------------
+for _pick, _theirs, _hers in (("SCORBUNNY", "Piplup", ""), ("PIPLUP", "Turtwig", "")):
+    scene(f"Barry on Route 203 against {_pick.title()}", ("roark@route_203", "route_203", 194, 758, "right"), "right*2 play",
+          beats=[f"TRAINER_RIVAL_ROUTE_203_{'CHIMCHAR' if _pick == 'SCORBUNNY' else _pick}"], starter="SPECIES_" + _pick)
+for _pick, _name in (("TURTWIG", "TURTWIG"), ("SCORBUNNY", "CHIMCHAR")):
+    scene(f"Barry in Pastoria against {_pick.title()}", ("wake@pastoria_city", "pastoria_city", 589, 830, "up"), "up*2 play",
+          beats=[f"TRAINER_RIVAL_PASTORIA_CITY_{_name}"], undo=[("VAR_PASTORIA_CITY_STATE", 1), ("FLAG_HIDE_PASTORIA_CITY_RIVAL", 1)], starter="SPECIES_" + _pick)
+
+# -- eggs, drops and the rest of the ordinary road ---------------------------
+scene("BOX 30 through a save", TOWN, "y wait*2 a wait a wait*2 a wait a wait*2 a wait a wait*2 l wait a wait*2 b wait down a wait*2 b wait*2 b wait*3 b wait*3 b wait*2 save reload wait*3",
+      boxes={"box 30 slot 1": "SPECIES_KOFFING"}, party=["SPECIES_KOFFING", "SPECIES_PONYTA"], **POCKET_PC)
+for _where, _save in (("a cave", ("gardenia", "oreburgh_mine_b1f", 16, 18, "up")), ("a building", ("gardenia", "jubilife_tv_1f", 9, 15, "up")),
+                      ("the Great Marsh", ("byron", "great_marsh_1", 57, 35, "up")), ("the Distortion World", ("cyrus 3@distortion_world_b7f#5", "distortion_world_b7f", 85, 78, "up"))):
+    scene(f"the Pocket PC in {_where}", _save, ("play " if "Dist" in _where else "") + "y wait*2 a wait a wait*2 a wait*2 b wait*2 b wait b wait*2 up*2",
+          says=["Tester booted up the PC.", "Withdraw Pokémon"], **POCKET_PC)
+scene("the Hidden Power APP", TOWN, "y wait*2 a wait down*3 a wait*2 down a wait*2 a wait*3 a wait*2 a wait*2 a wait*2", party=["SPECIES_KOFFING"], **POCKET_PC)
+scene("a TM bought once", ("cynthia", "veilstone_store_3f", 5, 4, "left"), "a wait*2 a wait*2 a wait*2 a wait*2 a wait*2 a wait*2", **POCKET_PC)
