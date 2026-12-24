@@ -2878,7 +2878,7 @@
     "encounters_oreburgh_gate_1f": {
       "archetype": "A15",
       "band": "early",
-      "intent": "Oreburgh Gate's passage, its own floor (Ian, 2026-09-26): Zubat under the roof, Nacli and Nosepass at home in the salt, Onix and Larvitar as the 4% and 1%.",
+      "intent": "Oreburgh Gate's passage, its own floor (Ian, 2026-09-26): Zubat under the roof, Nacli and Nosepass at home in the salt, Onix and Bonsly as the 4% and 1%. No Gligar before Route 206: a repel with Purrloin owned made it certain before Roark.",
       "locked": [],
       "base_level": 5,
       "order": 10,
@@ -2890,7 +2890,7 @@
         "SPECIES_NIDORAN_M",
         "SPECIES_PURRLOIN",
         "SPECIES_ONIX",
-        "SPECIES_GLIGAR"
+        "SPECIES_BONSLY"
       ],
       "shares": [
         20,
