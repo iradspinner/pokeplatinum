@@ -15,10 +15,10 @@
             "level": 64,
             "item": "ITEM_SILVERPOWDER",
             "moves": [
-                "MOVE_THUNDERBOLT",
+                "MOVE_AIR_SLASH",
+                "MOVE_DISCHARGE",
                 "MOVE_BUG_BUZZ",
-                "MOVE_ENERGY_BALL",
-                "MOVE_THUNDER_WAVE"
+                "MOVE_STRING_SHOT"
             ],
             "iv_scale": 255,
             "nature": "NATURE_MODEST",

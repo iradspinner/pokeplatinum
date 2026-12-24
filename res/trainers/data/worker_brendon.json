@@ -15,10 +15,10 @@
             "level": 49,
             "item": "ITEM_MENTAL_HERB",
             "moves": [
-                "MOVE_TRICK_ROOM",
                 "MOVE_GYRO_BALL",
-                "MOVE_EARTHQUAKE",
-                "MOVE_HYPNOSIS"
+                "MOVE_ZEN_HEADBUTT",
+                "MOVE_CONFUSE_RAY",
+                "MOVE_LIGHT_SCREEN"
             ],
             "iv_scale": 243,
             "nature": "NATURE_RELAXED",
@@ -49,10 +49,10 @@
             "level": 50,
             "item": "ITEM_METAL_COAT",
             "moves": [
-                "MOVE_IRON_TAIL",
-                "MOVE_EARTHQUAKE",
-                "MOVE_STONE_EDGE",
-                "MOVE_CRUNCH"
+                "MOVE_HARD_PRESS",
+                "MOVE_BULLDOZE",
+                "MOVE_THUNDER_FANG",
+                "MOVE_SCREECH"
             ],
             "iv_scale": 243,
             "nature": "NATURE_LONELY",

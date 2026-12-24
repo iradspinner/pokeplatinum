@@ -31,10 +31,10 @@
             "level": 66,
             "item": "ITEM_EXPERT_BELT",
             "moves": [
-                "MOVE_WILD_CHARGE",
+                "MOVE_NUZZLE",
                 "MOVE_CLOSE_COMBAT",
-                "MOVE_ICE_PUNCH",
-                "MOVE_MACH_PUNCH"
+                "MOVE_PLAY_ROUGH",
+                "MOVE_DIG"
             ],
             "iv_scale": 255,
             "nature": "NATURE_ADAMANT",
@@ -47,10 +47,10 @@
             "level": 66,
             "item": "ITEM_LIFE_ORB",
             "moves": [
-                "MOVE_NASTY_PLOT",
-                "MOVE_THUNDERBOLT",
-                "MOVE_FOCUS_BLAST",
-                "MOVE_SURF"
+                "MOVE_DISCHARGE",
+                "MOVE_GRASS_KNOT",
+                "MOVE_SIGNAL_BEAM",
+                "MOVE_SWEET_KISS"
             ],
             "iv_scale": 255,
             "nature": "NATURE_TIMID",

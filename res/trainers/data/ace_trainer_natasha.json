@@ -12,7 +12,7 @@
         {
             "species": "SPECIES_WIGGLYTUFF",
             "form": 0,
-            "level": 62,
+            "level": 60,
             "item": "ITEM_LEFTOVERS",
             "moves": [
                 "MOVE_HYPER_VOICE",
@@ -29,13 +29,13 @@
         {
             "species": "SPECIES_LOPUNNY",
             "form": 0,
-            "level": 62,
+            "level": 60,
             "item": "ITEM_SILK_SCARF",
             "moves": [
                 "MOVE_FAKE_OUT",
-                "MOVE_JUMP_KICK",
+                "MOVE_THUNDEROUS_KICK",
                 "MOVE_DIZZY_PUNCH",
-                "MOVE_ICE_PUNCH"
+                "MOVE_HELPING_HAND"
             ],
             "iv_scale": 255,
             "nature": "NATURE_JOLLY",
@@ -46,13 +46,13 @@
         {
             "species": "SPECIES_MEDICHAM",
             "form": 0,
-            "level": 62,
+            "level": 60,
             "item": "ITEM_BLACK_BELT",
             "moves": [
-                "MOVE_HI_JUMP_KICK",
+                "MOVE_AXE_KICK",
                 "MOVE_ZEN_HEADBUTT",
-                "MOVE_ICE_PUNCH",
-                "MOVE_BULLET_PUNCH"
+                "MOVE_ROCK_SLIDE",
+                "MOVE_MEDITATE"
             ],
             "iv_scale": 255,
             "nature": "NATURE_ADAMANT",
@@ -63,13 +63,13 @@
         {
             "species": "SPECIES_ALAKAZAM",
             "form": 0,
-            "level": 63,
+            "level": 61,
             "item": "ITEM_TWISTEDSPOON",
             "moves": [
-                "MOVE_PSYCHIC",
-                "MOVE_FOCUS_BLAST",
-                "MOVE_SHADOW_BALL",
-                "MOVE_ENERGY_BALL"
+                "MOVE_LUSTER_PURGE",
+                "MOVE_DAZZLING_GLEAM",
+                "MOVE_CHARGE_BEAM",
+                "MOVE_RECOVER"
             ],
             "iv_scale": 255,
             "nature": "NATURE_TIMID",
