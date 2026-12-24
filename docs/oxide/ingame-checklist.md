@@ -1062,6 +1062,20 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   boulders gives TM18.
 - [ ] **The Fight Area tag's new teams**: Raichu and Infernape both use Fake
   Out, and Torkoal's sun is up before the others' Solar Beams.
+- [ ] **A move tutor's menu opens** (`claude/project-thread-7padtc`, Ian,
+  2026-12-24). In the house on Route 212, talk to the Hiker, say yes and pick a
+  Pokemon: the list of moves shows, with right names, and B backs out. Read the
+  price board in the same house too. Save first: before this fix the menu was
+  expected to crash.
+- [ ] **An item handed over with Trick is not doubled** (the same branch). Give
+  a Pokemon that knows Trick or Switcheroo an item, use the move on a wild
+  Pokemon holding nothing, and catch it. After the battle your Pokemon holds
+  the item and the caught one holds nothing, in the party and, with a full
+  party, in the box.
+- [ ] **The new defeat lines** (the same branch): Officer Argo on Mt. Coronet
+  6F, Dawn or Lucas on Routes 202 and 207 and Victory Road, Cheryl, Mira,
+  Riley, Buck, Marley and Palmer as each is beaten, and Cyrus beside Giratina.
+  Each says a line, and none is cut off.
 
 ## 5. The ordinary ROM, after the League
 
