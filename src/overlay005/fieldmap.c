@@ -53,6 +53,7 @@
 #include "field_map_change.h"
 #include "field_message.h"
 #include "field_overworld_state.h"
+#include "field_smooth.h"
 #include "field_system.h"
 #include "field_task.h"
 #include "game_overlay.h"
@@ -102,7 +103,8 @@ static void ov5_021D1524(BgConfig *bgl);
 static void ov5_021D154C(void);
 static void ov5_021D1570(void);
 static void FieldMap_InitModelAttributes(ModelAttributes *modelAttrs);
-static void ov5_021D15F4(FieldSystem *fieldSystem);
+static void FieldMap_Draw(FieldSystem *fieldSystem, BOOL halfway, BOOL followed);
+static void FieldMap_DrawRealAfterHalfway(void *context);
 static void ov5_021D173C(FieldSystem *fieldSystem);
 static void ov5_021D1414(void);
 static void ov5_021D15B4(void);
@@ -495,7 +497,21 @@ static void ov5_021D134C(FieldSystem *fieldSystem, u8 param1)
     }
 
     if ((param1 & 4) != 0) {
-        ov5_021D15F4(fieldSystem);
+        // Platinum Oxide: a halfway picture first, and the real one after the
+        // next refresh (field_smooth.h). The Distortion World turns its camera
+        // and its sprites as it draws, and a battle's opening wipe is timed to one
+        // picture per step, so both stay at that. So does a step that is reading in
+        // the next piece of map, which needs the time.
+        if (FieldSmooth_CanDrawHalfway()
+            && fieldSystem->unk_20 != 1
+            && !FieldMap_InDistortionWorld(fieldSystem)
+            && !LandDataManager_IsLoading(fieldSystem->landDataMan)
+            && !HBlankSystem_IsBendingPicture(fieldSystem->unk_04->hBlankSystem)) {
+            FieldMap_Draw(fieldSystem, TRUE, FALSE);
+            FieldSmooth_DrawRealLater(FieldMap_DrawRealAfterHalfway, fieldSystem);
+        } else {
+            FieldMap_Draw(fieldSystem, FALSE, FALSE);
+        }
     }
 }
 
@@ -673,9 +689,22 @@ void ov5_021D15E8(void)
     PlttTransfer_Free();
 }
 
-static void ov5_021D15F4(FieldSystem *fieldSystem)
+static void FieldMap_DrawRealAfterHalfway(void *context)
+{
+    FieldMap_Draw(context, FALSE, TRUE);
+}
+
+// halfway: draw everything between the last step and this one.
+// followed: the halfway picture has already moved the camera for this step.
+static void FieldMap_Draw(FieldSystem *fieldSystem, BOOL halfway, BOOL followed)
 {
     MtxFx44 v0, v1;
+
+    if (halfway) {
+        FieldSmooth_BeginHalfway();
+    } else {
+        FieldSmooth_BeginReal();
+    }
 
     G3_ResetG3X();
 
@@ -685,11 +714,18 @@ static void ov5_021D15F4(FieldSystem *fieldSystem)
         }
 
         Camera_ComputeViewMatrixWithRoll();
+    } else if (halfway) {
+        Camera_ComputeHalfwayViewMatrix();
+    } else if (followed) {
+        Camera_ReapplyViewMatrix();
     } else {
         Camera_ComputeViewMatrix();
     }
 
-    PokeRadar_ClearIfAllOutOfView(fieldSystem);
+    if (!halfway) {
+        PokeRadar_ClearIfAllOutOfView(fieldSystem);
+    }
+
     LandDataManager_RenderLoadedMaps(fieldSystem->landDataMan, fieldSystem->areaModelAttrs);
 
     if (FieldMap_InDistortionWorld(fieldSystem) == TRUE) {
@@ -722,7 +758,13 @@ static void ov5_021D15F4(FieldSystem *fieldSystem)
         NNS_G3dGlbFlush();
     }
 
-    ov5_021D1B18(fieldSystem->unk_04->unk_04);
+    FieldSmooth_EndDraw();
+
+    // These are cutscene models with steps of their own, so they are drawn once.
+    if (!halfway) {
+        ov5_021D1B18(fieldSystem->unk_04->unk_04);
+    }
+
     G3_RequestSwapBuffers(GX_SORTMODE_AUTO, gBufferMode);
 }
 

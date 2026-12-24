@@ -72,6 +72,7 @@ Static main
 	Object main.nef.p/src_heap.c.o
 	Object main.nef.p/src_bg_window.c.o
 	Object main.nef.p/src_easy3d.c.o
+	Object main.nef.p/src_field_smooth.c.o
 	Object main.nef.p/src_sys_task_manager.c.o
 	Object main.nef.p/src_gfx_box_test.c.o
 	Object main.nef.p/src_charcode.c.o

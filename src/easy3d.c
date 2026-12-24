@@ -6,6 +6,7 @@
 
 #include "constants/graphics.h"
 
+#include "field_smooth.h"
 #include "g3d_pipeline.h"
 #include "gx_layers.h"
 #include "system.h"
@@ -59,6 +60,14 @@ BOOL Easy3D_IsTextureUploadedToVRAM(NNSG3dResTex *texture)
 
 void Easy3D_DrawRenderObj(NNSG3dRenderObj *renderObj, const VecFx32 *pos, const MtxFx33 *rot, const VecFx32 *scale)
 {
+    // Platinum Oxide: a moving thing in the overworld may be drawn between steps.
+    VecFx32 smoothPos;
+    pos = FieldSmooth_Place(pos, &smoothPos);
+
+    if (pos == NULL) {
+        return;
+    }
+
     NNS_G3dGlbSetBaseTrans(pos);
     NNS_G3dGlbSetBaseRot(rot);
     NNS_G3dGlbSetBaseScale(scale);
@@ -68,6 +77,14 @@ void Easy3D_DrawRenderObj(NNSG3dRenderObj *renderObj, const VecFx32 *pos, const 
 
 void Easy3D_DrawRenderObjSimple(NNSG3dRenderObj *renderObj, const VecFx32 *pos, const MtxFx33 *rot, const VecFx32 *scale)
 {
+    // Platinum Oxide: a moving thing in the overworld may be drawn between steps.
+    VecFx32 smoothPos;
+    pos = FieldSmooth_Place(pos, &smoothPos);
+
+    if (pos == NULL) {
+        return;
+    }
+
     NNS_G3dGlbSetBaseTrans(pos);
     NNS_G3dGlbSetBaseRot(rot);
     NNS_G3dGlbSetBaseScale(scale);

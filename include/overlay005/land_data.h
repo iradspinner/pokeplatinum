@@ -45,6 +45,7 @@ void LandDataManager_GetOffset(const LandDataManager *landDataMan, VecFx32 *offs
 void LandDataManager_SetSkipMapProps(LandDataManager *landDataMan, BOOL skipMapProps);
 void LandDataManager_SetMapMatrix(LandDataManager *landDataMan, MapMatrix *mapMatrix);
 void LandDataManager_SetLoadedMapValid(LandDataManager *landDataMan, int index, BOOL valid);
+BOOL LandDataManager_IsLoading(const LandDataManager *landDataMan);
 
 void LandDataManager_DistortionWorldNewLoadedMapsWithoutAttributesAndModel(LandDataManager *landDataMan);
 LandDataManager *LandDataManager_DistortionWorldNew(MapMatrix *mapMatrix, AreaDataManager *areaDataMan, NARC *landDataNARC);

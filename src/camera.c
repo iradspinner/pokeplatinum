@@ -4,6 +4,7 @@
 #include <nnsys.h>
 #include <string.h>
 
+#include "field_smooth.h"
 #include "fx_util.h"
 #include "heap.h"
 
@@ -12,6 +13,7 @@
 GXBufferMode gBufferMode = GX_BUFFERMODE_W;
 
 static Camera *sActiveCamera = NULL;
+static CameraLookAt sLastLookAt; // the view of the last real picture
 
 static void Camera_AdjustPositionAroundTarget(Camera *camera)
 {
@@ -179,12 +181,8 @@ void Camera_ClearActive(void)
     sActiveCamera = NULL;
 }
 
-void Camera_ComputeViewMatrix(void)
+static void Camera_FollowTarget(void)
 {
-    if (sActiveCamera == NULL) {
-        return;
-    }
-
     if (sActiveCamera->targetPos != NULL) {
         VecFx32 targetPosDelta;
         VecFx32 resultPos;
@@ -197,7 +195,48 @@ void Camera_ComputeViewMatrix(void)
 
         sActiveCamera->prevTargetPos = *sActiveCamera->targetPos;
     }
+}
 
+void Camera_ComputeViewMatrix(void)
+{
+    if (sActiveCamera == NULL) {
+        return;
+    }
+
+    Camera_FollowTarget();
+    Camera_ReapplyViewMatrix();
+}
+
+// Platinum Oxide: follows the target as above, but looks from halfway between
+// the last view and the new one (field_smooth.h). The real picture then takes
+// the new view from Camera_ReapplyViewMatrix.
+void Camera_ComputeHalfwayViewMatrix(void)
+{
+    if (sActiveCamera == NULL) {
+        return;
+    }
+
+    Camera_FollowTarget();
+
+    VecFx32 position, target;
+    BOOL blended = FieldSmooth_Halfway(&sLastLookAt.position, &sActiveCamera->lookAt.position, &position);
+    blended &= FieldSmooth_Halfway(&sLastLookAt.target, &sActiveCamera->lookAt.target, &target);
+
+    if (!blended) {
+        position = sLastLookAt.position;
+        target = sLastLookAt.target;
+    }
+
+    NNS_G3dGlbLookAt(&position, &sActiveCamera->lookAt.up, &target);
+}
+
+void Camera_ReapplyViewMatrix(void)
+{
+    if (sActiveCamera == NULL) {
+        return;
+    }
+
+    sLastLookAt = sActiveCamera->lookAt;
     NNS_G3dGlbLookAt(&sActiveCamera->lookAt.position, &sActiveCamera->lookAt.up, &sActiveCamera->lookAt.target);
 }
 

@@ -5,6 +5,7 @@
 #include <string.h>
 
 #include "camera.h"
+#include "field_smooth.h"
 #include "fx_util.h"
 #include "heap.h"
 #include "narc.h"
@@ -410,6 +411,8 @@ void ParticleSystem_RegisterPaletteKey(NNSGfdPlttKey key)
 
 void ParticleSystem_Draw(ParticleSystem *particleSystem)
 {
+    FieldSmooth_HoldOff();
+
     if (particleSystem->camera != NULL) {
         Camera_ComputeProjectionMatrix(particleSystem->cameraProjection, particleSystem->camera);
         Camera_SetAsActive(particleSystem->camera);

@@ -3,6 +3,7 @@
 #include <nitro.h>
 #include <string.h>
 
+#include "field_smooth.h"
 #include "sys_task.h"
 #include "sys_task_extensions.h"
 #include "sys_task_manager.h"
@@ -60,6 +61,9 @@ void MotionBlur_Delete(MotionBlur **motionBlur, GXDispMode displayMode, GXBGMode
 static void MotionBlur_SetCapture(SysTask *task, void *param)
 {
     MotionBlur *motionBlur = param;
+
+    // The blur captures one picture per step of the game.
+    FieldSmooth_HoldOff();
 
     if (motionBlur->initialized) {
         GX_SetCapture(

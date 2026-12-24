@@ -18,7 +18,9 @@ typedef struct MapProp {
     int modelID;
     BOOL loaded;
     BOOL hidden;
-    BOOL applyRotation;
+    u8 applyRotation;
+    u8 inView; // Platinum Oxide: passed the view test for the last real picture
+    u16 padding_0E;
     NNSG3dRenderObj renderObj;
     NNSG3dResMdl *model;
     VecFx32 position;
