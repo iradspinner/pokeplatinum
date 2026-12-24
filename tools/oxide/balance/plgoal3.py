@@ -255,7 +255,7 @@ def place(slug):
         if z not in zo:
             continue
         known = True
-        if own and lo <= zo[z] <= hi:
+        if own and lo <= int(zo[z]) <= hi:    # a zone with no catch of its own sits just after the one before
             at.append(zo[z])
             continue
         same = [o for o, n in own if n.startswith(z)]

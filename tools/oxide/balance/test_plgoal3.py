@@ -887,6 +887,10 @@ def main():
                     p["mars_2"] == g.START and p["saturn_2"] == g.START and p["mars_1"] not in (None, g.START)
                     and p["galactic_grunt_mt_coronet_6f"] >= min(o for o, _n in g.own_areas("Galactic")), str(p)))
 
+    size = {k: len(g.cut(g.roll(by[k]["split"], 1), by[k])) for k in ("dahlia", "maylene", "argenta", "byron")}
+    results.append(("a fight just past its split's last catches has them all (Dahlia, Argenta)",
+                    size["dahlia"] == size["maylene"] and size["argenta"] == size["byron"], str(size)))
+
     # The boxes.
     starters = [g.roll("Gardenia", s)[0].species for s in g.SEEDS]
     pool_ = g.pboxes.context("Gardenia")["starter_src"]["pool"]
