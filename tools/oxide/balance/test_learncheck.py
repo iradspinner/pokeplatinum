@@ -83,13 +83,14 @@ def check_r1(results):
 
 def check_r2(results):
     """Check 8, by bands of eight levels (2026-10-06): Charmeleon learns only
-    Scary Face from 17 to 24 ("farcical" in Gardenia's split); Onix, waiting
-    on a Metal Coat, is read past its on-time evolution, DragonBreath at 33
-    in the short band its hold ends with."""
+    Scary Face from 17 to 24 ("farcical" in Gardenia's split); Onix waits on
+    a Metal Coat, which is Byron's since a wild Bronzor's stopped counting
+    (Ian, 2026-12-24), so it is held through Curse at 38 and on to 56."""
     cm = lc.check8(O)["SPECIES_CHARMELEON"]
     onix = lc.check8(O)["SPECIES_ONIX"]["bands"]
     ok = (cm["verdict"] == "fail" and cm["short"] == ("17-24",) and names(cm["bands"]["17-24"]) == ["Scary Face"]
-          and names(onix.get("17-24", ())) == ["Rock Tomb"] and names(onix.get("33-33", ())) == ["DragonBreath"])
+          and names(onix.get("17-24", ())) == ["Rock Tomb"] and names(onix.get("33-40", ())) == ["DragonBreath", "Curse"]
+          and max(int(band.split("-")[1]) for band in onix) == 56)
     results.append(("check 8 (R2) reads Charmeleon's first band and Onix's hold", ok,
                     f"Charmeleon {names(cm['bands'].get('17-24', ()))}, "
                     f"Onix {dict((b, names(m)) for b, m in onix.items())}"))
