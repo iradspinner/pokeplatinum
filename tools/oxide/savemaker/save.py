@@ -70,15 +70,16 @@ def places():
 
 
 def pokemon(species, level, trainer, slot=0, moves=None, item=None, ability=None, pp=None, hp=None, status=0, met=None,
-            nickname=None, fallen=False):
+            nickname=None, fallen=False, pv=None, egg=False):
     """One party Pokemon, healthy unless given `hp` and `status`: 20 in every
     IV, a neutral nature, the last four moves its species learns by its level.
     `met` is a location's number, and counts as that place's catch. `fallen`
     gives it the nuzlocke mark; the first BOX_RECORD bytes are the same Pokemon
-    in a box."""
+    in a box. `pv` is its personality; an `egg` hatches after 256 steps or so."""
     t, data = savefile._tables(), species_data(species)
-    pv = 0x01020300 + slot * 0x101          # an odd and even mix, so not shiny
-    pv -= pv % 25                           # Hardy
+    if pv is None:
+        pv = 0x01020300 + slot * 0x101      # an odd and even mix, so not shiny
+        pv -= pv % 25                       # Hardy
     if moves is None:
         learnt = [m for at, m in data["learnset"]["by_level"] if at <= level]
         moves = list(dict.fromkeys(reversed(learnt)))[:4]
@@ -92,9 +93,9 @@ def pokemon(species, level, trainer, slot=0, moves=None, item=None, ability=None
               "GENDER_RATIO_FEMALE_75": 191, "GENDER_RATIO_FEMALE_12_5": 31}.get(ratio, 0)
     gender = 2 if ratio == "GENDER_RATIO_NO_GENDER" else int((pv & 0xFF) < female)
     exp = t["exp"][data["exp_rate"].replace("EXP_RATE_", "").lower()][level]
-    ivs = sum(20 << (5 * i) for i in range(6)) | (nickname is not None) << 31
+    ivs = sum(20 << (5 * i) for i in range(6)) | (nickname is not None) << 31 | egg << 30
     held = t["items"].index(item) if item else 0
-    a = struct.pack("<HHII", t["species"].index(species), held, trainer["id"], exp) + bytes([120, hidden, 0, ENGLISH]) + bytes(12)
+    a = struct.pack("<HHII", t["species"].index(species), held, trainer["id"], exp) + bytes([0 if egg else 120, hidden, 0, ENGLISH]) + bytes(12)
     a += struct.pack("<I", fallen << FALLEN_BIT)
     b = (struct.pack("<4H4B4BI", *ids, *pp, 0, 0, 0, 0, ivs) + bytes(4) + bytes([gender << 1, 0])
          + struct.pack("<HHH", ability, 0, met or trainer["met"]))

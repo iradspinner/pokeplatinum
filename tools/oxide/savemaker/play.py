@@ -93,7 +93,7 @@ class Game:
         os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
         os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
         from desmume.emulator import DeSmuME
-        self.lay, self.shots, self.heard, self._ram_at = savefile._vars_layout(), [], [], None
+        self.lay, self.shots, self.snaps, self.heard, self._ram_at = savefile._vars_layout(), [], {}, [], None
         self.fought, self.parties, self.sent, self.hurt = [], {}, 0, None
         self.folder = tempfile.mkdtemp(prefix="savemaker-")
         rom, sav = os.path.join(self.folder, f"play{os.getpid()}.nds"), os.path.join(self.folder, "made.sav")

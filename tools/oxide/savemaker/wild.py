@@ -103,3 +103,23 @@ def catch(game):
         game.press("b" if game.said("nickname") or not game.said("added to the") else "a", after=40)       # A leaves the Pokedex page
         game.listen()
         game.shot() if _ % 6 == 0 else None
+
+
+def find(game, species, there, back, tries=60, start=0):
+    """Walks until that species comes, and stays in the battle. True when it did."""
+    state = os.path.join(game.folder, "before.dst")
+    game.emu.savestate.save_file(state)
+    for i in range(start, start + tries):
+        game.emu.savestate.load_file(state)
+        game.emu.memory.write_long(symbol("sLCRNGState"), random.Random(i).getrandbits(32))
+        for n in range(200):
+            if not game.step((there, back)[n % 2]) and not game.free():
+                break
+        for _ in range(60):
+            if found := foe(game):
+                break
+            game.run(20)
+        if found and species in (None, found[0]):
+            game.run(300)
+            return True
+    return False

@@ -1,7 +1,7 @@
 """The short checks, one entry each: where to stand, what to do, what to see.
 
 `do` is a line of moves, played in order: up, down, left and right (up*3 for
-three steps), a key's name, `wait`, `save` and `reload` (off and on again), `talk` (A until free), `no` (talk and turn it down), `play` (talk and
+three steps), a key's name, `wait`, #x,y (tap there), !name (keep the screen under that name), `save` and `reload` (off and on again), `talk` (A until free), `no` (talk and turn it down), `play` (talk and
 battle until free), &NAME (walk up to that object of the map and talk, &NAME+
 across a counter, and battle if it comes to that) @x,z (walk there) and %x,z (out by that door or stair).
 Then `says` must have been said and `never` must not, `beats` are the trainers
@@ -36,6 +36,8 @@ def act(game, header, do):
                 game.run(120)
             elif word in ("up", "down", "left", "right"):
                 game.step(word)
+            elif word[0] == "!":            # keep this screen for a person to look at
+                game.snaps[word[1:]] = game.emu.screenshot().convert("RGB")
             elif word[0] == "#":            # a tap on the bottom screen
                 game.touch(*map(int, word[1:].split(",")))
             elif word[0] == "%":
