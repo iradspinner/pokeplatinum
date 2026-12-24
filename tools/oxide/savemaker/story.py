@@ -31,7 +31,9 @@ OPS = {0: lambda c: c < 1, 1: lambda c: c == 1, 2: lambda c: c > 1,
        3: lambda c: c <= 1, 4: lambda c: c >= 1, 5: lambda c: c != 1}
 
 # The road through the story: each stop is the maps walked since the last one.
-# A map comes up again wherever the story sends the player back to it.
+# A map comes up again wherever the story sends the player back to it. In the
+# Distortion World the engine starts some scripts itself: map#5 runs script 5
+# there and nothing else, and +FLAG sets a flag that only the engine sets.
 PATH = [
     ("roark",
      "twinleaf_town_player_house_2f twinleaf_town_player_house_1f twinleaf_town twinleaf_town_rival_house_1f "
@@ -64,7 +66,7 @@ PATH = [
      "pastoria_city_gym pastoria_city pastoria_city_observatory_gate_1f route_213 grand_lake_route_213_lobby "
      "valor_lakefront route_210_south route_210_north celestic_town celestic_town_north_house celestic_town "
      "celestic_town_cave celestic_town sandgem_town route_219 route_220 route_221 pal_park_lobby jubilife_city "
-     "route_218_gate_to_jubilife_city route_218 route_218_gate_to_canalave_city canalave_city canalave_city_gym "
+     "route_218_gate_to_jubilife_city route_218 route_218_gate_to_canalave_city canalave_city canalave_city_gym#8 "
      "canalave_city iron_island iron_island_house iron_island_1f iron_island_b1f_left_room "
      "iron_island_b1f_right_room iron_island_b2f_right_room iron_island_b2f_left_room iron_island canalave_city "
      "canalave_city_gym canalave_city "),
@@ -87,6 +89,28 @@ PATH = [
      "route_211_east mt_coronet_1f_north_room_1 mt_coronet_1f_tunnel_room mt_coronet_2f mt_coronet_3f "
      "mt_coronet_4f_rooms_1_and_2 mt_coronet_4f_room_3 mt_coronet_5f mt_coronet_6f spear_pillar "
      "spear_pillar_distorted "),
+    ("cyrus 3",
+     "distortion_world_1f distortion_world_b1f distortion_world_b2f#2 distortion_world_b3f "
+     "+FLAG_DISTORTION_WORLD_PUZZLE_FINISHED distortion_world_b6f#2 distortion_world_b7f distortion_world_b7f#5 "
+     "distortion_world_giratina_room distortion_world_giratina_room#5 distortion_world_giratina_room#3 "
+     "sendoff_spring spring_path "),
+    ("rowan's report",
+     "sandgem_town sandgem_town_pokemon_research_lab sandgem_town "),
+    ("volkner",
+     "valor_lakefront route_222 route_222_gate_to_sunyshore_city sunyshore_city vista_lighthouse sunyshore_city "
+     "sunyshore_city_gym_room_1 sunyshore_city_gym_room_2 sunyshore_city_gym_room_3 sunyshore_city "),
+    ("fight area tag",
+     "snowpoint_city fight_area "),
+    ("barry 6",
+     "sunyshore_city route_223 pokemon_league victory_road_1f victory_road_2f victory_road_b1f victory_road_1f "
+     "pokemon_league pokemon_league_north_pokecenter_1f "),
+    ("cynthia",
+     "pokemon_league_elevator_to_aaron_room pokemon_league_aaron_room pokemon_league_elevator_to_bertha_room "
+     "pokemon_league_bertha_room pokemon_league_elevator_to_flint_room pokemon_league_flint_room "
+     "pokemon_league_elevator_to_lucian_room pokemon_league_lucian_room "
+     "pokemon_league_elevator_to_champion_room pokemon_league_champion_room "),
+    ("hall of fame",
+     "pokemon_league_hallway_to_hall_of_fame pokemon_league_hall_of_fame "),
 ]
 
 
@@ -101,10 +125,14 @@ class World:
         for name in ("badges", "poketch_apps", "accessories", "genders", "backdrops", "time_of_day"):
             self.values.update(scriptindex.metang(self.index.tree.read(f"generated/{name}.txt")))
         self.values.update({"MENU_YES": 0, "MENU_NO": 1, "DIR_NORTH": 0, "DIR_SOUTH": 1, "DIR_WEST": 2, "DIR_EAST": 3,
-                            "MAX_PARTY_SIZE": 6})
+                            "MAX_PARTY_SIZE": 6, "BATTLE_RESULT_WIN": 1, "BATTLE_RESULT_LOSE": 2, "BATTLE_RESULT_DRAW": 3,
+                            "BATTLE_RESULT_CAPTURED_MON": 4, "BATTLE_RESULT_PLAYER_FLED": 5, "BATTLE_RESULT_ENEMY_FLED": 6})
         self.values.update({name: int(value) for name, value in re.findall(
             r"#define (LEVEL_CAP_SPLIT_\w+)\s+(\d+)", self.index.tree.read("include/constants/level_caps.h"))})
         self.spawns = self._spawns()
+        steps = re.findall(r"(DIST_WORLD_PROGRESS_\w+)", self.index.tree.read("include/constants/distortion_world.h"))
+        self.values.update({name: i for i, name in enumerate(steps)})
+        self.engine_events = self._engine_events()
         self.gender, self.starter = gender, self.values[starter]
         self.flags, self.vars = set(), collections.defaultdict(int)
         self.items, self.badges = collections.Counter(), set()
@@ -116,6 +144,23 @@ class World:
         self.unread = collections.Counter()     # commands that answer into a variable nobody here models
         self.engine = collections.Counter()     # commands that change the save outside flags and variables
         self.resolvers, self.unknown = {}, collections.Counter()
+
+    def _engine_events(self):
+        """{map: [(progress it waits for, script or None, progress it sets)]}, the
+        Distortion World's tile events, from the overlay's own tables."""
+        source = self.index.tree.read("src/overlay009/ov9_02249960.c")
+        params = {name: (field, value) for name, field, value in re.findall(
+            r"static const \w+ (sMapEventCmdParams\w+) = \{\s*\.(scriptID|progress) = (\w+)\s*\};", source)}
+        commands = {}
+        for name, block in re.findall(r"static const DistWorldEventCmd (\w+)\[\] = \{(.*?)\n\};", source, re.S):
+            found = dict(params[p] for p in re.findall(r"sMapEventCmdParams\w+", block) if p in params)
+            if "progress" in found:
+                commands[name] = int(found.get("scriptID", "0"), 0), found["progress"]
+        tables = {}
+        for name, block in re.findall(r"static const DistWorldEvent (sMapEvents\w+)\[\] = \{(.*?)\n\};", source, re.S):
+            tables[name] = [(wait, *commands[c]) for wait, c in re.findall(
+                r"FLAG_COND_WORLD_PROGRESS_EQ,\s*\.flagCondVal = (\w+),\s*\.cmds = (\w+)", block) if c in commands]
+        return {header: tables[t] for header, t in re.findall(r"\{ (MAP_HEADER_DISTORTION_WORLD_\w+), (sMapEvents\w+) \}", source)}
 
     def _spawns(self):
         """{map: the flag its first visit sets}, from sSpawnLocations."""
@@ -237,6 +282,11 @@ class World:
         elif c == "GetLeagueVictories":
             for p in a:
                 self.vars[n(p)] = 0
+        elif c == "GetBattleResult":
+            answer(self.values["BATTLE_RESULT_WIN"])
+        elif c == "StartGiratinaOriginBattle":
+            for _, number, *_ in self.init("OnLoad"):       # the map loads again after the battle
+                self.run_id(number, self.map)
         elif c in ("StartTrainerBattle", "StartFirstBattle", "StartTagBattle"):
             foes = [v(p) for p in ("trainerID", "enemyTrainer1", "enemyTrainer2") if p in a]
             self.battles.append([self.index.consts.name("trainer", f) for f in foes if f])
@@ -288,6 +338,7 @@ class World:
             self.remove(a["localID"].strip())
         elif c == "Warp":
             self.arrive(self.index.consts.name("header", v("mapID")))
+            self.at = (n("x"), n("z"))
         else:
             for p in a:
                 if scriptindex.is_write(p) and p != "countdownVarID" and n(p) >= 0x4000:
@@ -329,13 +380,22 @@ class World:
         self.compare, self.steps = compare, steps
 
     def visit(self, header, talk=True, skip=()):
-        """One stop on the way: arrive, then let everything happen that can."""
+        """One stop on the way: arrive by the door from the map before, then
+        let everything happen that can."""
         self.arrive(header)
+        doors = (self.index.events.get(self.index.headers[header]["events"]) or {}).get("warp_events", [])
+        self.at = next(((int(w["x"]), int(w["z"])) for w in doors if w["dest_header_id"] == self.previous), self.at)
         for _ in range(8):
             before, here = self.state(), self.map
             for _, number, var, value, _ in self.init("FrameTable"):
                 if self.map == here and var is not None and self.get(var) == value:
                     self.run_id(number, here)
+            progress = self.values["VAR_DISTORTION_WORLD_PROGRESS"]
+            for wait, number, then in self.engine_events.get(here, ()):
+                if self.vars[progress] == self.values[wait]:
+                    self.vars[progress] = self.values[then]
+                    if number:
+                        self.run_id(number, here)
             events = self.index.events.get(self.index.headers[here]["events"]) or {}
             for e in events.get("coord_events", []):
                 if self.map == here and self.vars[self.number_of(e["var"])] == int(e["value"]) and e["script"] not in skip:
@@ -351,6 +411,20 @@ class World:
                 self.arrive(here)
             if self.state() == before:
                 break
+
+    def step(self, step):
+        """One word of PATH."""
+        if step.startswith("+"):
+            self.flags.add(self.values[step[1:]])
+            return
+        header, _, number = step.partition("#")
+        header = "MAP_HEADER_" + header.upper()
+        if number:
+            if self.map != header:
+                self.arrive(header)
+            self.run_id(int(number), header)
+        else:
+            self.visit(header)
 
     def number_of(self, name):
         return name if isinstance(name, int) else self.values[name]
@@ -379,13 +453,24 @@ def markers():
 
 
 def replay(stop, **player):
-    """The world just after the named stop of PATH."""
+    """The world just after the named stop of PATH, or on the way to it:
+    "gardenia@route_205_south" is just before that map is first visited on the
+    road to Gardenia, and "gardenia@route_205_south/2" before the second time."""
+    name, _, place = stop.partition("@")
+    place, _, nth = place.partition("/")
+    left = int(nth or 1)
     world = World(**player)
     world.flags.add(world.values["FLAG_BAG_ACQUIRED"])      # StartNewSave, src/game_start.c
     world.run_id(9600, "MAP_HEADER_TWINLEAF_TOWN")
-    for name, maps in PATH:
-        for header in maps.split():
-            world.visit("MAP_HEADER_" + header.upper())
-        if name == stop:
+    for here, maps in PATH:
+        for step in maps.split():
+            if here == name and step == place:
+                left -= 1
+                if not left:
+                    return world
+            world.step(step)
+        if here == name:
+            if place:
+                raise KeyError(f"the road to {name} does not visit {place} that often")
             return world
-    raise KeyError(f"no stop called {stop!r}; the stops are {', '.join(n for n, _ in PATH)}")
+    raise KeyError(f"no stop called {name!r}; the stops are {', '.join(n for n, _ in PATH)}")

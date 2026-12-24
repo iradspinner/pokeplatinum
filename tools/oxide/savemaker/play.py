@@ -7,27 +7,50 @@ Ian allowed it on 2026-12-24, for story, event and item checks. The ROM has to
 be this tree's own build. Each game runs in its own folder, because the
 emulator keeps the save under the ROM's name and two at once would share it.
 """
+import ctypes
+import json
 import functools
 import os
 import re
 import shutil
 import struct
+import sys
 import tempfile
+from importlib.metadata import version
 
 from tools.oxide import save_budget
-from tools.oxide.encounters import savefile
+from tools.oxide.encounters import livegame, savefile
 from tools.oxide.savemaker import layout
 from tools.oxide.savemaker import save as writer
 
 ROM = os.path.join(os.path.abspath(save_budget.BUILD), "pokeplatinum.us.nds")
 BODY = 20       # SaveData's fields ahead of its body
+RAM, RAM_SIZE = livegame.RAM_BASE, 0x400000
+STRING_LIVE = struct.pack("<I", 0xB6F8D2EC)         # STRING_MAGIC_NUMBER, on every String in use
+# MapObjectManager and MapObject (src/map_object.c), with livegame's offsets.
+MANAGER_COUNT, MANAGER_OBJECTS, OBJECT_SIZE, OBJECT_ID = 0x04, 0x124, 0x128, 0x08
+FIELD_OBJECTS = 0x38
+STEP = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
+
+
+@functools.lru_cache(maxsize=None)
+def symbol(name):
+    """Where this build keeps a variable, from the linker's map."""
+    with open(os.path.join(save_budget.BUILD, "main.nef.xMAP"), encoding="latin-1") as f:
+        return int(re.search(rf"^\s*([0-9A-F]{{8}}) \S+ \.bss\s+{name}\b", f.read(), re.M).group(1), 16)
 
 
 @functools.lru_cache(maxsize=1)
-def save_pointer():
-    """Where this build keeps its pointer to the save, from the linker's map."""
-    with open(os.path.join(save_budget.BUILD, "main.nef.xMAP"), encoding="latin-1") as f:
-        return int(re.search(r"^\s*([0-9A-F]{8}) \S+ \.bss\s+sSaveDataPtr\b", f.read(), re.M).group(1), 16)
+def letters():
+    return {code: char for char, code in writer.charmap().items()}
+
+
+def translate(emu):
+    """Turns on DeSmuME's translator, as the self-playing kit does (selftest/engine.py)."""
+    if os.environ.get("SELFTEST_JIT") == "0" or version("py-desmume") != "0.0.9" or sys.platform != "linux":
+        return
+    settings = ctypes.addressof(ctypes.c_char.in_dll(emu.lib, "CommonSettings"))
+    ctypes.c_uint8.from_address(settings + 0x40E5).value = 1
 
 
 class Game:
@@ -35,13 +58,15 @@ class Game:
         os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
         os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
         from desmume.emulator import DeSmuME
-        self.lay, self.shots = savefile._vars_layout(), []
+        self.lay, self.shots, self.heard, self._ram_at = savefile._vars_layout(), [], [], None
+        self.fought, self.sent = [], 0
         self.folder = tempfile.mkdtemp(prefix="savemaker-")
         rom, sav = os.path.join(self.folder, f"play{os.getpid()}.nds"), os.path.join(self.folder, "made.sav")
         os.symlink(ROM, rom)
         with open(sav, "wb") as f:
             f.write(data)
         self.emu = DeSmuME()
+        translate(self.emu)
         self.emu.open(rom, False)
         if not self.emu.backup.import_file(sav):
             raise RuntimeError("the emulator refused the save")
@@ -55,7 +80,9 @@ class Game:
         shutil.rmtree(self.folder, ignore_errors=True)
 
     def run(self, frames):
-        for _ in range(frames):
+        for i in range(frames):
+            if i < frames - 2 and i % 8:
+                self.emu.skip_next_frame()      # nothing looks at the picture
             self.emu.cycle(False)
 
     def press(self, key, hold=6, after=20):
@@ -90,7 +117,7 @@ class Game:
     def _at(self, entry, offset):
         block, start, _ = layout.entries()[0][entry]
         assert block == 0, "only the normal block is read"
-        return self.emu.memory.unsigned.read_long(save_pointer()) + BODY + start + offset
+        return self.emu.memory.unsigned.read_long(symbol("sSaveDataPtr")) + BODY + start + offset
 
     def flag(self, name):
         """A flag by name or number, as the running game holds it now."""
@@ -98,13 +125,240 @@ class Game:
         at = self._at(writer.VARS, 2 * self.lay["num_vars"] + n // 8)
         return self.emu.memory.unsigned.read_byte(at) >> n % 8 & 1
 
+    def cycling(self):
+        """None on foot, else the bicycle's gear: 1 is the fast one."""
+        read, at = self.emu.memory.unsigned, layout.offsets()
+        if read.read_long(self._at(writer.FIELD, at["FieldOverworldState.playerData.playerState"])) != 1:
+            return None
+        return read.read_short(self._at(writer.FIELD, at["FieldOverworldState.playerData.cyclingGear"]))
+
+    def count(self, item):
+        """How many of an item the bag holds, whatever its pocket."""
+        items, at = savefile._tables()["items"], layout.offsets()
+        with open(f"res/items/data/{item[5:].lower()}.json", encoding="utf-8") as f:
+            pocket = at["Bag." + writer.FIELD_POCKETS[json.load(f)["fieldPocket"]]]
+        end = min((o for k, o in at.items() if k.startswith("Bag.") and o > pocket), default=pocket + 400)
+        start = self._at(writer.BAG, pocket)
+        raw = struct.unpack(f"<{(end - pocket) // 4 * 2}H", bytes(self.emu.memory.unsigned[start:start + (end - pocket) // 4 * 4]))
+        return sum(n for i, n in zip(raw[::2], raw[1::2]) if i == items.index(item))
+
     def beaten(self, trainer):
         with open("generated/trainers.txt", encoding="utf-8") as f:
             ids = [line.split("=")[0].strip() for line in f]
         return self.flag(self.lay["values"]["TRAINER_DEFEATED_FLAGS_START"] + ids.index(trainer))
 
+    # -- reading the running game
+    def ram(self):
+        """A copy of main memory. The emulator's own reads take a second for
+        all of it, so its buffer is found once and then copied whole."""
+        if self._ram_at is None:
+            mmu = ctypes.addressof(ctypes.c_char.in_dll(self.emu.lib, "MMU"))
+            head = bytes(self.emu.memory.unsigned[RAM:RAM + 256])
+            self._ram_at = mmu + ctypes.string_at(mmu, 0x20000).index(head)
+        return livegame.Ram(ctypes.string_at(self._ram_at, RAM_SIZE))
+
+    def free(self, ram=None):
+        """Whether the player stands on the map with nothing going on."""
+        ram = ram or self.ram()
+        field = ram.get(symbol("sFieldSystem"), "I")
+        return bool(field and ram.get(field + livegame.FS_RUNNING, "I") and not ram.get(field + livegame.FS_TASK, "I"))
+
+    def objects(self, ram=None):
+        """{local id: (x, z, facing)} of everybody on the map; the player is 255."""
+        ram = ram or self.ram()
+        field = ram.get(symbol("sFieldSystem"), "I")
+        manager = field and ram.get(field + FIELD_OBJECTS, "I")
+        if not manager or not ram.get(field + livegame.FS_RUNNING, "I"):
+            return {}
+        out, first = {}, ram.get(manager + MANAGER_OBJECTS, "I")
+        for i in range(ram.get(manager + MANAGER_COUNT, "i")):
+            at = first + i * OBJECT_SIZE
+            if ram.get(at, "I") & 1:
+                out[ram.get(at + OBJECT_ID, "I")] = (ram.get(at + livegame.OBJECT_X, "i"), ram.get(at + livegame.OBJECT_Z, "i"),
+                                                     livegame.FACING[ram.get(at + livegame.OBJECT_FACING, "i") & 3])
+        return out
+
     def where(self):
         """(map header id, x, z) of the player."""
-        at = self._at(writer.FIELD, layout.offsets()["FieldOverworldState.player"])
-        header, _, x, z = struct.unpack("<4i", bytes(self.emu.memory.unsigned.read_byte(at + i) for i in range(16)))
-        return header, x, z
+        ram = self.ram()
+        location = ram.get(ram.get(symbol("sFieldSystem"), "I") + livegame.FS_LOCATION, "I")
+        header, _, x, z = ram.get(location, "4i")
+        return header, *self.objects(ram).get(255, (x, z))[:2]
+
+    def header(self):
+        with open("generated/map_headers.txt", encoding="utf-8") as f:
+            return [line.strip() for line in f][self.where()[0]][11:].lower()
+
+    def battle(self):
+        """{"trainer_ids", "player_party"} while a battle is on, else None."""
+        ram = self.ram()
+        beacon = livegame.beacon(ram)
+        return livegame.battle_parties(ram, beacon) if beacon else None
+
+    def listen(self):
+        """Notes every new text the game holds, with its line breaks as spaces."""
+        data, at = self.ram().data, -1
+        while (at := data.find(STRING_LIVE, at + 1)) >= 0:
+            if at % 4 or at < 4:
+                continue
+            size = struct.unpack_from("<H", data, at - 2)[0]
+            if not 2 < size < 1024:
+                continue
+            codes = struct.unpack_from(f"<{size}H", data, at + 4)
+            line = " ".join("".join(letters().get(c, " ") for c in codes).split())
+            if line and line not in self.heard:
+                self.heard.append(line)
+
+    def said(self, words):
+        """Whether a text with these words has come up since the last forget()."""
+        want = " ".join(words.split())
+        return any(want in line for line in self.heard)
+
+    def forget(self):
+        self.heard, self.sent = [], 0
+
+    # -- playing
+    def repel(self):
+        """No wild battles below the lead's level for the next 250 steps."""
+        self.emu.memory.unsigned[self._at(writer.ENCOUNTERS, layout.offsets()["SpecialEncounter.repelSteps"])] = 250
+
+    def settle(self, frames=600):
+        """Runs until the player is free, or gives up. True when free."""
+        for _ in range(frames // 10):
+            if self.free():
+                return True
+            self.run(10)
+        return self.free()
+
+    def step(self, way, run=False):
+        """One tile. False when something stood in the way or took over."""
+        from desmume.controls import Keys, keymask
+        before, mask = self.where(), keymask(getattr(Keys, "KEY_" + way.upper()))
+        mask |= keymask(Keys.KEY_B) if run else 0
+        self.emu.input.keypad_add_key(mask)
+        moved = False
+        for _ in range(12):
+            self.run(4)
+            if self.where() != before:
+                moved = True
+                break
+            if not self.free():
+                break
+        self.emu.input.keypad_rm_key(mask)
+        self.run(8 if run else 16)
+        return moved
+
+    def walk(self, *ways):
+        """Steps in order, as "down" or ("down", 4). Stops when something takes
+        over, and says how many tiles were walked."""
+        done = 0
+        for way in ways:
+            way, count = (way, 1) if isinstance(way, str) else way
+            for _ in range(count):
+                if not self.free() or not self.step(way):
+                    return done
+                done += 1
+        return done
+
+    def go(self, *tiles):
+        """Along neighbouring tiles, each (x, z). A ledge can be two away."""
+        done = 0
+        for x, z in tiles:
+            _, px, pz = self.where()
+            if (px, pz) == (x, z):
+                continue
+            way = next(w for w, (dx, dz) in STEP.items()
+                       if (dx and (x - px) * dx > 0 and z == pz) or (dz and (z - pz) * dz > 0 and x == px))
+            if not self.free() or not self.step(way):
+                return done
+            done += 1
+        return done
+
+    def talk(self, presses=60, key="a", shots=True):
+        """Presses on until the player is free again, noting what is said."""
+        self.press(key, after=30)
+        for _ in range(presses):
+            self.listen()
+            if shots:
+                self.shot()
+            if self.settle(40):
+                return True
+            if self.battle():
+                self.fight(shots=shots)
+                continue
+            self.press(key, after=50)
+        return self.settle(60)
+
+    def hurry(self):
+        """Every foe on the field down to 1 HP and the player's side at full,
+        for checks about what a battle leads to and not about the battle."""
+        ram, at = self.ram(), layout.offsets()
+        context = livegame.beacon(ram)["context"]
+        first, size = at["BattleContext.battleMons[0].curHP"], at["BattleContext.battleMons[1].curHP"]
+        full = at["BattleContext.battleMons[0].maxHP"] - first
+        for battler in range(4):
+            spot = context + first + battler * (size - first)
+            now, most = ram.get(spot, "i"), ram.get(spot + full, "I")
+            want = 1 if battler % 2 else most
+            if now > 0 and now != want and most < 1000:
+                self.emu.memory.write_long(spot, want)
+
+    REFUSED = ("has no energy left to battle", "is already in battle")
+
+    def next_member(self, battle):
+        """From a refusal on the party screen to the next who can still fight."""
+        self.heard = [line for line in self.heard if not any(w in line for w in self.REFUSED)]
+        fit = [i for i, m in enumerate(battle["player_party"]) if m and m["hp"][0] > 0] or [0]
+        self.sent += 1
+        alive = fit[self.sent % len(fit)]
+        self.press("b", after=40)
+        for way, count in (("left", 1), ("up", 2), ("down", alive // 2), ("right", alive % 2)):
+            for _ in range(count):
+                self.press(way, after=10)
+        self.press("a", after=40)
+        self.press("a", after=40)
+
+    def other_move(self, turn):
+        """From wherever the battle's menus are, the second or third move."""
+        for _ in range(3):
+            self.press("b", after=15)
+        self.press("a", after=40)
+        for way in ("left", "up", "right" if turn % 2 else "down"):
+            self.press(way, after=10)
+        self.press("a", after=30)
+        self.press("a", after=30)
+
+    def fight(self, presses=400, shots=False, hurry=True):
+        """From a trainer's first words to standing on the map again: the first
+        move every turn, and foes brought down to 1 HP with `hurry`. Returns the
+        trainers fought, by name."""
+        with open("generated/trainers.txt", encoding="utf-8") as f:
+            names = [line.split("=")[0].strip() for line in f]
+        fought, quiet, stall, known = [], 0, 0, 0
+        for _ in range(presses):
+            if self.settle(30):
+                break
+            battle = self.battle()
+            if battle:
+                quiet = 0
+                self.listen()
+                if hurry:
+                    self.hurry()
+                if any(self.said(w) for w in self.REFUSED):
+                    self.next_member(battle)
+                    continue
+                stall, known = (0, len(self.heard)) if len(self.heard) != known else (stall + 1, known)
+                if stall and stall % 10 == 0:       # a move that cannot be used: the next one, then
+                    self.other_move(stall // 10)
+                for t in battle["trainer_ids"]:
+                    if names[t] not in fought:
+                        fought.append(names[t])
+                        self.fought.append(names[t])
+                        self.shot()
+            else:
+                self.listen()
+                quiet += 1
+                if shots and quiet % 3 == 0:
+                    self.shot()
+            self.press("a", after=30)
+        return fought

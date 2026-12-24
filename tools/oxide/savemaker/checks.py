@@ -9,19 +9,22 @@ import argparse
 import os
 import sys
 import traceback
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, as_completed
 
 from tools.oxide.savemaker.make import make
 from tools.oxide.savemaker.play import Game
+from tools.oxide.savemaker.road import Road
+from tools.oxide.savemaker.scenes import SCENES, judge
 
 CHECKS = {}
 VEILSTONE_GATE = "route_214_gate_to_veilstone_city"
+STRONG = ("SPECIES_TURTWIG", 0, "strong")
 
 
-def check(name, *saves):
-    """Registers a check under `name`; `saves` are the arguments of make()."""
+def check(name, save, **more):
+    """Registers a check under `name`; `save` and `more` are make()'s arguments."""
     def add(body):
-        CHECKS[name] = (body, saves)
+        CHECKS[name] = (body, save, more)
         return body
     return add
 
@@ -31,44 +34,42 @@ def header(name):
         return [line.strip() for line in f].index("MAP_HEADER_" + name.upper())
 
 
-def talk(game, presses):
-    for _ in range(presses):
-        game.press("a", after=100)
-        game.shot()
+def ask(game, *words):
+    """Whether each of these was said since the last look, and a clean slate."""
+    found = [(f"says: {w}", game.said(w)) for w in words]
+    game.forget()
+    return found
 
 
-def walk(game, key, steps):
-    for _ in range(steps):
-        game.press(key, hold=16, after=4)
-
-
+# -- the ferry ---------------------------------------------------------------
 @check("ferry before HQ", ("candice", "snowpoint_city", 356, 246, "down"))
 def ferry_before(game):
-    talk(game, 8)
+    game.talk()
     return [("the sailor keeps you in Snowpoint", game.where()[0] == header("snowpoint_city")),
             ("no voyage is recorded", not game.flag("FLAG_SAILED_TO_BATTLE_ZONE"))]
 
 
 @check("ferry after HQ", ("saturn 2", "snowpoint_city", 356, 246, "down"))
 def ferry_after(game):
-    talk(game, 32)
+    game.fight(shots=True)
     return [("the ship reaches the Fight Area", game.where()[0] == header("fight_area")),
             ("the voyage is recorded", game.flag("FLAG_SAILED_TO_BATTLE_ZONE"))]
 
 
+# -- gates and people who hold the road --------------------------------------
 def gate(game, column, opens):
-    walk(game, "down", 3)
-    game.shot()
-    if not opens:
-        talk(game, 4)
-    for _ in range(30):             # a man wanders the east column and can stand in the way
-        walk(game, "down", 1)
+    for _ in range(40):             # a man wanders the east column and can stand in the way
+        game.step("down")
+        if not game.free():
+            game.talk()
+            break
         if game.where()[2] > 6:
             break
         game.run(60)
     game.shot()
-    z = game.where()[2]
-    return [(f"column {column}: " + ("the corridor is open" if opens else "the policeman stops you"), (z > 6) == opens)]
+    held = ask(game, "Only Trainers with Veilstone") if not opens else []
+    return held + [(f"column {column}: " + ("the corridor is open" if opens else "the policeman stops you"),
+                    (game.where()[2] > 6) == opens)]
 
 
 for _column in (4, 5, 6):
@@ -77,34 +78,142 @@ for _column in (4, 5, 6):
             lambda game, column=_column, opens=_opens: gate(game, column, opens))
 
 
-STRONG = [("SPECIES_GARCHOMP", ["MOVE_DRAGON_CLAW", "MOVE_EARTHQUAKE"])] * 3
+@check("the fossil man waits for Cycling Road", ("fantina@cycle_shop", "mining_museum", 6, 4, "up"))
+def fossils_wait(game):
+    game.talk()
+    return ask(game, "Come back after riding that road")
 
 
-@check("Abigail cannot be missed", ("maylene", "route_214", 718, 647, "down", "SPECIES_TURTWIG", 0, STRONG, 100))
-def abigail(game):
-    before = game.beaten("TRAINER_PSYCHIC_ABIGAIL")
-    walk(game, "down", 16)
-    game.shot()
-    stopped = game.where()
-    presses = 0
-    while presses < 120 and not game.beaten("TRAINER_PSYCHIC_ABIGAIL"):
-        game.press("a", after=100)
-        presses += 1
-        if presses % 6 == 0:
-            game.shot()
-    for _ in range(6):
-        game.press("b", after=100)
-    walk(game, "down", 6)
-    game.shot()
-    return [("she stops you on the straight way down", stopped[2] == 660 and not before),
-            ("her fight is won and recorded", game.beaten("TRAINER_PSYCHIC_ABIGAIL")),
-            ("the way is open afterwards", game.where()[2] > 660)]
+@check("Psyduck and the SecretPotion", ("byron@route_210_south", "route_210_south", 560, 588, "up", *STRONG))
+def psyduck(game):
+    game.talk()
+    found = ask(game, "Would you like to use the SecretPotion?", "deliver this Old Charm")
+    game.walk(("up", 4))
+    return found + [("the way north is open", game.where()[2] == 584)]
+
+
+@check("Pal Park's double", ("byron@pal_park_lobby", "pal_park_lobby", 7, 18, "up", *STRONG))
+def pal_park(game):
+    fought = game.fight()
+    found = [("Phobos and Deimos are fought together", fought == ["TRAINER_DUMMY_009", "TRAINER_DUMMY_050"]),
+             ("both are recorded as beaten", all(game.beaten(t) for t in fought))]
+    found += ask(game, "This is Pal Park!", "Dawn: Team Galactic, here too?", "Trainer Dawn sent out")
+    game.walk(("up", 2))
+    return found + [("the lobby is free again", game.where()[2] == 15 and game.free())]
+
+
+for _row in (723, 724, 725, 726):
+    @check(f"Barry holds Canalave's bridge, row {_row}", ("byron@pal_park_lobby", "canalave_city", 49, _row, "left", *STRONG))
+    def bridge_held(game):
+        game.walk(("left", 2))
+        fought = game.fight()
+        return ask(game, "Have you been to Pal Park yet?") + [
+            ("he does not battle", not fought), ("you are put back east", game.where()[1] == 48)]
+
+
+@check("Barry battles on Canalave's bridge", ("byron@canalave_city", "canalave_city", 49, 724, "left", *STRONG))
+def bridge_battle(game):
+    game.walk(("left", 2))
+    fought = game.fight()
+    game.walk(("left", 2))
+    return [("he battles", fought == ["TRAINER_RIVAL_CANALAVE_CITY_TURTWIG"]), ("the bridge is open", game.where()[1] == 45)]
+
+
+@check("Byron's gym before Iron Island", ("byron@iron_island", "canalave_city_gym", 16, 27, "up", *STRONG))
+def gym_shut(game):
+    game.step("up")
+    game.fight()
+    return ask(game, "Byron only takes challengers who", "Ask the sailor at the harbor") + [
+        ("you are put back at the door", game.where()[2] == 27)]
+
+
+@check("Byron's gym after Iron Island", ("byron@canalave_city_gym", "canalave_city_gym", 16, 27, "up", *STRONG))
+def gym_open(game):
+    return [("nobody stops you", game.walk(("up", 3)) == 3)]
+
+
+# -- the ferry's far side, Stark Mountain and Mt. Coronet ---------------------
+@check("Fight Area without the Beacon Badge", ("stark@fight_area", "fight_area", 620, 436, "right", *STRONG))
+def fight_area(game):
+    fought = game.fight()
+    return [("no battle", not fought)] + ask(
+        game, "Come with me, will ya?", "win my Beacon Badge first", "go get that Badge", "The name") + [
+        ("Buck has gone", game.flag("FLAG_HIDE_FIGHT_AREA_BUCK"))]
+
+
+@check("Volkner and Flint at the Fight Area", ("fight area tag@fight_area", "fight_area", 651, 428, "up", *STRONG))
+def fight_area_tag(game):
+    Road(game, "FIGHT_AREA", "Barry").meet("RIVAL")
+    game.fight()
+    found = [(f"{t} is beaten", game.beaten(t)) for t in ("TRAINER_LEADER_VOLKNER_FIGHT_AREA", "TRAINER_ELITE_FOUR_FLINT_FIGHT_AREA")]
+    return found + ask(game, "Trainer Barry sent out", "Palmer: Huh? Ah! If it isn", "Battle Frontier challenge?") + [
+        ("Buck's part does not play twice", not game.said("The name\u2019s Buck")), ("you can walk on", game.free())]
+
+
+@check("the painted wall before Stark Mountain", ("stark@fight_area", "mt_coronet_2f", 7, 24, "up", *STRONG))
+def wall_whole(game):
+    game.talk()
+    return ask(game, "seals off the way to the summit") + [("the way is shut", not game.step("up"))]
+
+
+@check("Mars, then Jupiter", ("stark@stark_mountain_room_1", "stark_mountain_room_1", 20, 28, "up", *STRONG))
+def commanders(game):
+    fought = game.fight()
+    return [("Mars, then Jupiter", fought == ["TRAINER_COMMANDER_MARS_STARK_MOUNTAIN", "TRAINER_COMMANDER_JUPITER_STARK_MOUNTAIN"])
+            ] + ask(game, "But whatever she put down stays down", "still standing were restored to full health") + [
+        ("they are gone", game.flag("FLAG_HIDE_STARK_MOUNTAIN_ROOM_1_TEAM_GALACTIC"))]
+
+
+@check("Charon's arrest", ("stark@stark_mountain_room_3", "stark_mountain_room_3", 7, 16, "up", *STRONG))
+def arrest(game):
+    game.fight()
+    game.step("up")
+    game.fight()
+    cap = game.said("90")
+    return ask(game, "he has shattered a wall in Mt. Coronet", "The way to the summit, it is open!") + [
+        ("no level cap is announced", not cap)]
+
+
+@check("Looker at the broken wall", ("spear pillar@mt_coronet_2f", "mt_coronet_2f", 10, 24, "right", *STRONG))
+def wall_broken(game):
+    game.step("right")
+    game.fight()
+    return ask(game, "It lies in pieces", "Obtained the Black Flute!", "You must stop Team Galactic!")
+
+
+# -- Victory Road and Route 224 -----------------------------------------------
+@check("Dawn in Victory Road", ("barry 6@victory_road_1f", "victory_road_1f", 15, 78, "up", *STRONG))
+def victory_road(game):
+    game.step("up")
+    fought = game.fight()
+    found = ask(game, "you\u2019ll have to get past me first!", "Go show the Elite Four your stuff!")
+    game.step("up")
+    return [("she battles", fought == ["TRAINER_DUMMY_779"])] + found + [("the way is open", game.where()[2] == 76)]
+
+
+@check("Victory Road's side door before Barry 6", ("barry 6@pokemon_league/2", "victory_road_1f", 45, 34, "up", *STRONG))
+def side_door_shut(game):
+    game.talk()
+    return ask(game, "Aim for the Pok\u00e9mon League!") + [("he does not move", not game.step("up"))]
+
+
+@check("Victory Road's side door after Barry 6",
+       ("cynthia@pokemon_league_elevator_to_aaron_room", "victory_road_1f", 45, 34, "up", *STRONG))
+def side_door_open(game):
+    game.walk(("up", 2))
+    game.settle()
+    return [("the door is free", game.where()[0] != header("victory_road_1f") or game.where()[2] < 34)]
+
+
+for _name, (_save, _do, _want, _more) in SCENES.items():
+    check(_name, _save, **{"party": "strong", **_more})(
+        lambda game, header=_save[1], do=_do, want=_want: judge(game, header, do, want))
 
 
 def play(name, sheets):
-    body, saves = CHECKS[name]
+    body, save, more = CHECKS[name]
     try:
-        with Game(make(*saves[0])[0]) as game:
+        with Game(make(*save, **more)[0]) as game:
             game.boot()
             game.shot()
             found = body(game)
@@ -119,13 +228,14 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("names", nargs="*", help="part of a check's name; none plays them all")
     ap.add_argument("--sheets")
+    ap.add_argument("--jobs", type=int, default=os.cpu_count())
     args = ap.parse_args()
     wanted = [n for n in CHECKS if not args.names or any(p.lower() in n.lower() for p in args.names)]
     if args.sheets:
         os.makedirs(args.sheets, exist_ok=True)
     bad = 0
-    with ProcessPoolExecutor(max_workers=os.cpu_count(), max_tasks_per_child=1) as pool:
-        for name, found in pool.map(play, wanted, [args.sheets] * len(wanted)):
+    with ProcessPoolExecutor(max_workers=args.jobs, max_tasks_per_child=1) as pool:
+        for name, found in (job.result() for job in as_completed([pool.submit(play, n, args.sheets) for n in wanted])):
             for what, held in found:
                 bad += not held
                 print(f"{'ok  ' if held else 'FAIL'}  {name}: {what}", flush=True)

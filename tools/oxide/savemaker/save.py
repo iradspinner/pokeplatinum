@@ -61,9 +61,9 @@ def move_pp(move):
         return json.load(f)["pp"]
 
 
-def pokemon(species, level, trainer, slot=0, moves=None, item=None):
-    """One healthy party Pokemon: 20 in every IV, a neutral nature, the last
-    four moves its species learns by its level."""
+def pokemon(species, level, trainer, slot=0, moves=None, item=None, ability=None, pp=None, hp=None, status=0):
+    """One party Pokemon, healthy unless given `hp` and `status`: 20 in every
+    IV, a neutral nature, the last four moves its species learns by its level."""
     t, data = savefile._tables(), species_data(species)
     pv = 0x01020300 + slot * 0x101          # an odd and even mix, so not shiny
     pv -= pv % 25                           # Hardy
@@ -71,9 +71,9 @@ def pokemon(species, level, trainer, slot=0, moves=None, item=None):
         learnt = [m for at, m in data["learnset"]["by_level"] if at <= level]
         moves = list(dict.fromkeys(reversed(learnt)))[:4]
     ids = [t["moves"].index(m) for m in moves] + [0] * (4 - len(moves))
-    pp = [move_pp(m) for m in moves] + [0] * (4 - len(moves))
+    pp = [pp or move_pp(m) for m in moves] + [0] * (4 - len(moves))
     abilities = [a for a in data["abilities"][:2] if a != "ABILITY_NONE"]
-    ability = t["abilities"].index(abilities[pv & 1] if len(abilities) > 1 else abilities[0])
+    ability = t["abilities"].index(ability or (abilities[pv & 1] if len(abilities) > 1 else abilities[0]))
     ratio = data["gender_ratio"]
     female = {"GENDER_RATIO_FEMALE_ONLY": 254, "GENDER_RATIO_FEMALE_50": 127, "GENDER_RATIO_FEMALE_25": 63,
               "GENDER_RATIO_FEMALE_75": 191, "GENDER_RATIO_FEMALE_12_5": 31}.get(ratio, 0)
@@ -95,11 +95,14 @@ def pokemon(species, level, trainer, slot=0, moves=None, item=None):
     checksum = sum(struct.unpack("<64H", plain)) & 0xFFFF
     base = data["base_stats"]
     stat = lambda k: (2 * base[k] + 20) * level // 100 + 5
-    hp = 1 if species == "SPECIES_SHEDINJA" else (2 * base["hp"] + 20) * level // 100 + level + 10
-    party = struct.pack("<IBBHHHHHHH", 0, level, 0, hp, hp, stat("attack"), stat("defense"), stat("speed"),
+    most = 1 if species == "SPECIES_SHEDINJA" else (2 * base["hp"] + 20) * level // 100 + level + 10
+    party = struct.pack("<IBBHHHHHHH", status, level, 0, most if hp is None else hp, most, stat("attack"), stat("defense"), stat("speed"),
                         stat("special_attack"), stat("special_defense"))
     party += bytes(savefile.PARTY_RECORD - savefile.BOX_RECORD - len(party))
     return struct.pack("<IHH", pv, 0, checksum) + savefile._decode(plain, checksum) + savefile._decode(party, pv)
+
+
+OPTIONS = 2 | 0 << 4 | 1 << 6         # fast text, stereo, Set
 
 
 class Save:
@@ -123,7 +126,7 @@ class Save:
         self.word(SYSTEM, "SystemData.gameTime.canary", 1)
         for part, value in (("year", 26), ("month", 1), ("day", 1)):
             self.word(SYSTEM, "SystemData.gameTime.date." + part, value)
-        self.word(PLAYER, "PlayerSave.options", 2 | 0 << 4 | 1 << 6, "<H")      # fast text, stereo, Set
+        self.word(PLAYER, "PlayerSave.options", OPTIONS, "<H")
         self.put(PLAYER, "PlayerSave.info.language", bytes([ENGLISH]))
         self.word(PARTY, 0, 6)
         for i in range(6):
@@ -172,6 +175,8 @@ class Save:
             slot = at.get(pocket, 0)
             self.put(BAG, self.at[pocket] + 4 * slot, struct.pack("<HH", item, min(items[item], 999)))
             at[pocket] = slot + 1
+            if name == "ITEM_BICYCLE":
+                self.word(BAG, "Bag.registeredItem", item)
 
     def story(self, world, name, gender, trainer_id, money):
         """What the replay of the story left behind."""

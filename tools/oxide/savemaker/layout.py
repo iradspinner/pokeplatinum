@@ -18,10 +18,10 @@ FIELDS = {
     "SystemData": ["gameTime.canary", "gameTime.date.year", "gameTime.date.month", "gameTime.date.day"],
     "PlayerSave": ["options", "info.name", "info.id", "info.money", "info.gender", "info.language",
                    "info.badgeMask", "info.appearance", "coins", "playTime"],
-    "Bag": ["items", "keyItems", "tmHms", "mail", "medicine", "berries", "pokeballs", "battleItems"],
+    "Bag": ["items", "keyItems", "tmHms", "mail", "medicine", "berries", "pokeballs", "battleItems", "registeredItem"],
     "Poketch": ["appCount", "appIndex", "appRegistry", "calendarMonth"],
     "FieldOverworldState": ["player", "entrance", "previous", "special", "exit", "blackOutWarpId",
-                            "playerData.runningShoes"],
+                            "playerData.runningShoes", "playerData.playerState", "playerData.cyclingGear"],
     "Pokedex": ["magic", "caughtPokemon", "seenPokemon", "shellosFormsSeen", "gastrodonFormsSeen",
                 "burmyFormsSeen", "wormadamFormsSeen", "unownFormsSeen", "pokedexObtained",
                 "nationalDexObtained", "rotomFormsSeen", "shayminFormsSeen", "giratinaFormsSeen"],
@@ -29,13 +29,15 @@ FIELDS = {
     "GameRecords": ["seed"],
     "Daycare": ["mons[0]", "mons[1]"],
     "Mailbox": ["mail[1]", "mail[0].mailType", "mail[0].trainerName", "mail[0].iconData"],
-    "SpecialEncounter": ["trophyGarden.slot1", "treeStates.lastSlatheredTree"],
+    "SpecialEncounter": ["trophyGarden.slot1", "treeStates.lastSlatheredTree", "repelSteps"],
     "RecordMixedRNG": ["playerName"],
+    "BattleContext": ["battleMons[0].curHP", "battleMons[1].curHP", "battleMons[0].maxHP"],
     "PCBoxes": ["currentBoxID", "boxMons", "names", "wallpapers"],
 }
 HEADERS = ["system_data.h", "save_player.h", "bag.h", "poketch.h", "field_overworld_state.h", "pokedex.h",
            "savedata_misc.h", "game_records.h", "pc_boxes.h", "struct_defs/player_data.h", "struct_defs/daycare.h", "mail.h",
-           "struct_defs/special_encounter.h", "record_mixed_rng.h"]
+           "struct_defs/special_encounter.h", "record_mixed_rng.h",
+           "battle/battle_context.h"]
 
 
 @functools.lru_cache(maxsize=1)

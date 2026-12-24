@@ -1,0 +1,156 @@
+"""The short checks, one entry each: where to stand, what to do, what to see.
+
+`do` is a line of moves, played in order: up, down, left and right (up*3 for
+three steps), a key's name, `wait`, `talk` (A until free), `no` (talk and turn it down), `play` (talk and
+battle until free), &NAME (walk up to that object of the map and talk, &NAME+
+across a counter, and battle if it comes to that) and @x,z (walk there).
+Then `says` must have been said and `never` must not, `beats` are the trainers
+fought in order, `gets` what the bag gained, and `ends` the map stood on.
+"""
+from tools.oxide.savemaker.road import Road
+
+STRONG = ("SPECIES_TURTWIG", 0, "strong")
+SCENES = {}
+
+
+def scene(name, save, do, says=(), never=(), beats=None, gets=None, ends=None, sets=(), **more):
+    SCENES[name] = (save, do, dict(says=says, never=never, beats=beats, gets=gets or {}, ends=ends, sets=sets), more)
+
+
+def act(game, header, do):
+    for word in do.split():
+        word, _, times = word.partition("*")
+        for _ in range(int(times or 1)):
+            if word == "play":
+                game.fight(shots=True)
+            elif word == "talk":
+                game.talk()
+            elif word == "no":              # B turns the pages and says no
+                game.press("a", after=40)
+                game.talk(key="b")
+            elif word == "wait":
+                game.run(120)
+            elif word in ("up", "down", "left", "right"):
+                game.step(word)
+            elif word[0] in "&@":
+                road = Road(game, header, "Barry")
+                if word[0] == "@":
+                    road.travel({tuple(map(int, word[1:].split(",")))})
+                else:
+                    road.meet(word[1:].rstrip("+"), counter=word.endswith("+"))
+                    game.fight(shots=True)
+            else:
+                game.press(word, after=40)
+        game.listen()
+        game.shot()
+
+
+def judge(game, header, do, want):
+    before = {item: game.count(item) for item in want["gets"]}
+    act(game, header, do)
+    fought = game.fought
+    found = [(f"says: {w}", game.said(w)) for w in want["says"]]
+    found += [(f"never says: {w}", not game.said(w)) for w in want["never"]]
+    if want["beats"] is not None:
+        found.append((f"battles: {' '.join(want['beats']) or 'none'}, seen {' '.join(fought) or 'none'}", fought == list(want["beats"])))
+    for item, gain in want["gets"].items():
+        now = game.count(item) - before[item]
+        found.append((f"{gain} {item}, seen {now}", now == gain))
+    found += [(f"{flag} is set", bool(game.flag(flag))) for flag in want["sets"]]
+    if want["ends"]:
+        found.append((f"ends on {want['ends']}", game.header() == want["ends"]))
+    if not all(held for _, held in found):
+        found.append((f"stood at {game.where()}, last heard: " + " / ".join(h for h in game.heard if len(h) > 14)[-600:], False))
+    return found
+
+
+# -- gifts and trainers' prizes ----------------------------------------------
+scene("BrightPowder from Dallas", ("maylene@route_209", "route_203", 215, 757, "up"), "&YOUNGSTER_DALLAS &YOUNGSTER_DALLAS",
+      beats=["TRAINER_YOUNGSTER_DALLAS"], gets={"ITEM_BRIGHTPOWDER": 1})
+scene("Focus Band from Colin", ("gardenia@jubilife_city", "oreburgh_mine_b2f", 15, 2, "down"), "&WORKER_COLIN &WORKER_COLIN",
+      gets={"ITEM_FOCUS_BAND": 1})
+scene("Flame Orb from Trey", ("volkner@route_222_gate_to_sunyshore_city", "route_222", 755, 782, "left"),
+      "&RICH_BOY_TREY &RICH_BOY_TREY", beats=["TRAINER_RICH_BOY_TREY"], gets={"ITEM_FLAME_ORB": 1})
+scene("Toxic Orb from Clayton", ("cynthia", "victory_road_2f", 23, 27, "down"), "&VETERAN_CLAYTON &VETERAN_CLAYTON",
+      beats=["TRAINER_VETERAN_CLAYTON"], gets={"ITEM_TOXIC_ORB": 1})
+scene("Ability Patch and TM64 from Jose", ("volkner", "route_228", 777, 330, "up"), "&ACE_TRAINER_JOSE &ACE_TRAINER_JOSE",
+      beats=["TRAINER_ACE_TRAINER_JOSE"], gets={"ITEM_ABILITY_PATCH": 1, "ITEM_TM64": 1})
+scene("the two Brine TMs on Route 210", ("byron@celestic_town", "route_210_north", 570, 537, "up"), "&BLACK_BELT &BLACK_BELT",
+      says=["How does Defog work?"], gets={"ITEM_TM55": 2}, undo=["FLAG_UNUSED_0x03CE"])
+scene("the Lum Berry in Eterna's flats", ("fantina@cycle_shop", "eterna_city_condominiums_2f", 8, 5, "down"),
+      "&EXPERT_F &EXPERT_F", gets={"ITEM_LUM_BERRY": 1})
+scene("the Defog HMs in Floaroma", ("gardenia@route_205_south", "floaroma_town_middle_house", 4, 7, "up"),
+      "&TWIN &TWIN", gets={"ITEM_HM05": 2})
+scene("the Quick Claw in Jubilife", ("gardenia@route_204_south", "jubilife_city_condominiums_1f", 4, 7, "up"),
+      "&BEAUTY &BEAUTY", gets={"ITEM_QUICK_CLAW": 1})
+scene("the Sitrus Berry in Veilstone", ("wake@route_214", "veilstone_city", 709, 614, "up"), "&ROUGHNECK_1 &ROUGHNECK_1",
+      says=["take this Berry"], gets={"ITEM_SITRUS_BERRY": 1}, undo=["FLAG_RECEIVED_VEILSTONE_CITY_TM63"])
+scene("the Silk Scarf on Route 221", ("byron@canalave_city", "route_221_house", 4, 7, "up"), "&EXPERT_M",
+      gets={"ITEM_SILK_SCARF": 1}, undo=[("VAR_ROUTE_221_HOUSE_REWARD_INDEX", 2), ("VAR_DAILY_RANDOM_LEVEL", 100)])
+scene("the Chilan Berry on Route 203", ("gardenia@jubilife_city", "route_203", 215, 757, "up"), "&ITEM_CHILAN_BERRY",
+      gets={"ITEM_CHILAN_BERRY": 1})
+scene("the third Ability Capsule", ("cynthia", "victory_road_2f", 42, 12, "right"), "&ITEM_ABILITY_CAPSULE",
+      gets={"ITEM_ABILITY_CAPSULE": 1})
+scene("the Rock Tomb man at Oreburgh Gate", ("gardenia@jubilife_city", "oreburgh_gate_1f", 6, 22, "right"), "right play &HIKER",
+      gets={"ITEM_TM86": 0})
+
+# -- the optional bosses -----------------------------------------------------
+scene("Argenta asks, battles and pays once", ("byron@canalave_city", "pal_park_lobby", 3, 5, "left"),
+      "&HALL_MATRON_ARGENTA &HALL_MATRON_ARGENTA", beats=["TRAINER_DUMMY_086"], gets={"ITEM_BOTTLE_CAP": 3},
+      says=["I came to see the", "Raise each one with care"], undo=["TRAINER_DUMMY_086", "FLAG_UNUSED_0x054D"])
+scene("Argenta says not today", ("byron@canalave_city", "pal_park_lobby", 3, 5, "left"), "left no",
+      beats=[], says=["Not today?"], undo=["TRAINER_DUMMY_086", "FLAG_UNUSED_0x054D"])
+scene("Thorton asks, battles and gives a starter", ("volkner", "fuego_ironworks_building", 31, 20, "up"),
+      "&FACTORY_HEAD_THORTON &FACTORY_HEAD_THORTON", beats=["TRAINER_DUMMY_085"],
+      says=["Beat me, and you can pick one", "So, the CINDERACE it is?"])
+scene("Thorton keeps the gift from a full party", ("volkner", "fuego_ironworks_building", 31, 20, "up"),
+      "&FACTORY_HEAD_THORTON", says=["full"], party=[("SPECIES_MEWTWO", ["MOVE_ERUPTION", "MOVE_HEAT_WAVE", "MOVE_EARTH_POWER"],
+      "ABILITY_MOLD_BREAKER")] * 6, level=100)
+scene("Dahlia's battle opens the prize counter and gives a Mint", ("volkner", "game_corner", 5, 10, "up"),
+      "&ARCADE_STAR_DAHLIA &ARCADE_STAR_DAHLIA", says=["The prize counter next door trades only", "Defense and Sp. Def stats are swapped"])
+scene("the prize counter points to Dahlia", ("volkner", "veilstone_city_prize_exchange", 4, 7, "up"), "&RECEPTIONIST+", says=["Dahlia"])
+scene("Darach stops you, battles and gives the egg", ("volkner", "pokemon_mansion", 33, 15, "up"),
+      "up play up*3 &MAID_TROPHY_GARDEN", beats=["TRAINER_DUMMY_008"], says=["Hold, please! I am Darach", "Egg"])
+scene("the maids' knockout", ("volkner", "pokemon_mansion", 3, 7, "left"), "&MAID_FAR_WEST &MAID_FAR_WEST",
+      gets={"ITEM_ABILITY_CAPSULE": 1})
+scene("Rocco by the coins clerk", ("wake@route_214", "game_corner", 5, 10, "up"), "&ROUGHNECK_ROCCO &ROUGHNECK_ROCCO",
+      beats=["TRAINER_GAME_CORNER_CHALLENGER"])
+
+# -- the Seven Stars ---------------------------------------------------------
+scene("the restaurant is closed before Rowan's report", ("spear pillar", "restaurant", 9, 11, "up"), "play",
+      says=["We are closed for now"], ends="valor_lakefront")
+scene("a meal at the restaurant", ("volkner@route_222", "restaurant", 9, 11, "up"), "&WAITER &WAITER",
+      says=["five dishes in five flavors", "Its Mint raises Attack"])
+scene("the chef's special", ("volkner@route_222", "restaurant", 5, 10, "down"), "&CHEF_BASIL &CHEF_BASIL",
+      gets={"ITEM_LEFTOVERS": 1})
+
+# -- the story ---------------------------------------------------------------
+scene("Saturn's button names the way on", ("saturn 2@galactic_hq_control_room", "galactic_hq_control_room", 8, 12, "up"),
+      "&SATURN @8,6 up talk", beats=["TRAINER_COMMANDER_SATURN_GALACTIC_HQ"],
+      says=["Stark Mountain. Mars and Jupiter went along", "There’s a ferry from Snowpoint City"])
+scene("Cynthia, the Hall of Fame and the reload", ("cynthia@pokemon_league_champion_room", "pokemon_league_champion_room", 8, 13, "up"),
+      "play play", beats=["TRAINER_CHAMPION_CYNTHIA"], says=["Special Thanks"], ends="twinleaf_town_player_house_2f")
+scene("Barry on Route 209", ("maylene@route_209_gate_to_hearthome_city", "route_209_gate_to_hearthome_city", 3, 7, "right"),
+      "right*2 play right*3", beats=["TRAINER_RIVAL_ROUTE_209_TURTWIG"], says=["sent out STARAPTOR", "sent out SERPERIOR"])
+scene("Tyche and Hermes in Veilstone", ("maylene@veilstone_city/2", "veilstone_city", 700, 597, "left"), "wait &GRUNT_M_WAREHOUSE_SOUTH",
+      says=["Tyche:", "Hermes:", "And make ourselves scarce"])
+scene("Barry at Canalave's library", ("candice@canalave_library_1f", "canalave_city", 38, 722, "up"), "&RIVAL_LIBRARY")
+for _way, _at in (("west", (880, 558)), ("east", (881, 558))):
+    scene(f"Palmer turns you back, {_way} tile", ("cynthia", "route_224", *_at, "up"), "up play", beats=[])
+scene("Palmer asks first", ("cynthia", "route_224", 879, 558, "up"), "&TOWER_TYCOON_PALMER &TOWER_TYCOON_PALMER",
+      beats=["TRAINER_DUMMY_084"])
+scene("the storage key's grunt", ("saturn 2@galactic_hq_1f", "veilstone_city", 721, 595, "up"), "&GRUNT_M_STORAGE_KEY",
+      says=["I don’t know anything about any Storage Key!"], gets={"ITEM_STORAGE_KEY": 1})
+scene("the grunt on HQ's B1F", ("saturn 2@galactic_hq_b1f", "galactic_hq_b1f", 4, 7, "right"), "play",
+      says=["They finally gave me some Pokémon!"])
+scene("Lucas in Victory Road for a girl", ("barry 6@victory_road_1f", "victory_road_1f", 15, 78, "up"), "up play",
+      beats=["TRAINER_DUMMY_782"], says=["Lucas"], gender=1)
+scene("Cyrus in the Distortion World", ("cyrus 3@distortion_world_b7f#5", "distortion_world_b7f", 85, 78, "up"), "up*2 play up talk play",
+      says=["I accept"])
+scene("Uxie's stand-in", ("volkner", "acuity_cavern", 14, 12, "up"), "&UXIE")
+scene("Mesprit's stand-in", ("volkner", "verity_cavern", 12, 15, "up"), "&MESPRIT play")
+scene("Mindy's trade", ("candice", "snowpoint_city_west_house", 4, 7, "up"), "&MINDY", says=["SUICUNE"], party=["SPECIES_SNOVER"] * 2)
+scene("the Meister's trade", ("volkner", "route_226_house", 4, 7, "up"), "&MEISTER &MEISTER", says=["MELOETTA"], party=["SPECIES_FINNEON"] * 2)
+for _n in (1, 2, 3, 4):
+    scene(f"the Battleground's gift, partner {_n}", ("hall of fame", "battleground", 7, 10, "up"), f"&TRAINER_{_n}", gets={"ITEM_SITRUS_BERRY": 5})
+scene("the Battleground is shut before the League", ("volkner", "survival_area", 652, 339, "up"), "up*2 play", ends="survival_area")

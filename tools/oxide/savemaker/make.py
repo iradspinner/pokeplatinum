@@ -15,13 +15,34 @@ from tools.oxide.savemaker import story
 
 FACING = {"up": 0, "down": 1, "left": 2, "right": 3}
 FINAL = {"SPECIES_TURTWIG": "SPECIES_TORTERRA", "SPECIES_SCORBUNNY": "SPECIES_CINDERACE", "SPECIES_PIPLUP": "SPECIES_EMPOLEON"}
+# For walking checks: nothing lives through these, and nothing blocks them.
+STRONG = [("SPECIES_MEWTWO", ["MOVE_ERUPTION", "MOVE_HEAT_WAVE", "MOVE_EARTH_POWER"], "ABILITY_MOLD_BREAKER")] * 3
 FRIENDS = ["SPECIES_STARAPTOR", "SPECIES_GARCHOMP", "SPECIES_GYARADOS", "SPECIES_LUCARIO", "SPECIES_GARDEVOIR"]
 
 
-def make(after, header, x, z, face="down", starter="SPECIES_TURTWIG", gender=0, party=None, level=None, money=50000):
+def trainer_ids():
+    with open("generated/trainers.txt", encoding="utf-8") as f:
+        return [line.split("=")[0].strip() for line in f]
+
+
+def make(after, header, x, z, face="down", starter="SPECIES_TURTWIG", gender=0, party=None, level=None, money=50000,
+         undo=(), bag=None, register=None):
     """(the save's bytes, the world it came from). `party` lists species, or
-    (species, moves) pairs; without a level they stand at the cap in force."""
+    (species, moves, ability, hp, status); without a level they stand at the cap
+    in force. "strong" is a party that wins any battle on the road. `undo`
+    names trainers and flags the road went through and the check wants back,
+    or (var, value). `bag` ({item: count}) replaces the bag; `register` puts an
+    item on Y."""
     world = story.replay(after, starter=starter, gender=gender)
+    for back in undo:
+        if isinstance(back, tuple):
+            world.vars[world.values[back[0]]] = back[1]
+        elif back.startswith("TRAINER_"):
+            world.flags.discard(world.trainer_flag(trainer_ids().index(back)))
+        else:
+            world.flags.discard(world.values[back])
+    if bag is not None:
+        world.items = {savefile._tables()["items"].index(i): n for i, n in bag.items()}
     lay = savefile._vars_layout()
     split = lay["splits"][world.vars[lay["values"]["VAR_LEVEL_CAP_SPLIT"]]]
     level = level or lay["caps"][split]
@@ -30,8 +51,16 @@ def make(after, header, x, z, face="down", starter="SPECIES_TURTWIG", gender=0, 
     made.blank()
     made.story(world, trainer["name"], gender, trainer["id"], money)
     made.place(world.values["MAP_HEADER_" + header.upper()], x, z, FACING[face])
-    members = [(m, None) if isinstance(m, str) else m for m in party or [FINAL[starter]] + FRIENDS]
-    made.party([writer.pokemon(species, level, trainer, i, moves) for i, (species, moves) in enumerate(members)])
+    pp = None
+    if party == "strong":
+        made.word(writer.PLAYER, "PlayerSave.options", writer.OPTIONS | 1 << 7, "<H")       # no move animations
+        party, level, pp = STRONG, 100, 60
+    if register:
+        made.word(writer.BAG, "Bag.registeredItem", savefile._tables()["items"].index(register))
+    members = [(m,) if isinstance(m, str) else m for m in party or [FINAL[starter]] + FRIENDS]
+    made.party([writer.pokemon(m[0], level, trainer, i, *m[1:2], ability=m[2] if len(m) > 2 else None, pp=pp,
+                               hp=m[3] if len(m) > 3 else None, status=m[4] if len(m) > 4 else 0)
+                for i, m in enumerate(members)])
     return made.write(), world
 
 
