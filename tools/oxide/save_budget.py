@@ -23,7 +23,7 @@ import subprocess
 import sys
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(__file__), "..", ".."))
-BUILD = os.path.join(ROOT, "build")
+BUILD = os.path.join(ROOT, os.environ.get("OXIDE_BUILD", "build"))          # another build folder, such as the test kit's
 
 ARM9_BASE = 0x02000000
 # The ARM9's share of main memory ends here (NitroSDK's HW_MAIN_MEM_MAIN_END

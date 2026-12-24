@@ -101,7 +101,7 @@ def pokemon(species, level, trainer, slot=0, moves=None, item=None, ability=None
          + struct.pack("<HHH", ability, 0, met or trainer["met"]))
     place = places().get(t["places"][met], 0) if met else 0
     met = met or trainer["met"]
-    c = text(nickname or t["tidy"](species, "SPECIES_").upper()[:10], 11) + bytes([place, PLATINUM]) + bytes(8)
+    c = text(nickname or data["pokedex_data"]["en"]["name"], 11) + bytes([place, PLATINUM]) + bytes(8)
     d = (text(trainer["name"], 8) + bytes([0, 0, 0, 26, 1, 1]) + struct.pack("<HH", 0, met)
          + bytes([0, BALL_POKE, 5 | trainer["gender"] << 7, 0, 0, 0]))
     order, blocks = savefile.BLOCK_POSITIONS[((pv & 0x3E000) >> 13) % 24], [None] * 4

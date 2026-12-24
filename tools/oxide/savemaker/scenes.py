@@ -25,6 +25,8 @@ def act(game, header, do):
         for _ in range(int(times or 1)):
             if word == "play":
                 game.fight(shots=True)
+            elif word == "linger":          # the battle in front of you at its own pace, nobody brought down or healed
+                game.fight(hurry=False, shots=True)
             elif word == "talk":
                 game.talk()
             elif word == "no":              # B turns the pages and says no
@@ -34,6 +36,8 @@ def act(game, header, do):
                 getattr(game, word)()
             elif word == "wait":
                 game.run(120)
+            elif word == "tick":            # a short wait, to follow an animation
+                game.run(10)
             elif word in ("up", "down", "left", "right"):
                 game.step(word)
             elif word[0] == "!":            # keep this screen for a person to look at
@@ -43,6 +47,9 @@ def act(game, header, do):
             elif word[0] == "%":
                 Road(game, game.header().upper(), "Barry").leave({tuple(map(int, word[1:].split(",")))})
                 game.settle(300)
+            elif word[0] == "~":            # meets somebody and fights at the battle's own pace
+                Road(game, game.header().upper(), "Barry").meet(word[1:])
+                game.fight(hurry=False, shots=True)
             elif word[0] in "&@":
                 road = Road(game, game.header().upper(), "Barry")
                 if word[0] == "@":
@@ -373,3 +380,31 @@ scene("Fantina's two Strengths", ("fantina@hearthome_city_gym_leader_room", "hea
       beats=["TRAINER_LEADER_FANTINA"], gets={"ITEM_HM04": 2})
 scene("the Route 204 teacher's Lum Berry", ("fantina", "route_204_north", 191, 678, "up"), "&ACE_TRAINER_F &ACE_TRAINER_F", gets={"ITEM_LUM_BERRY": 1},
       undo=["FLAG_RECEIVED_ROUTE_204_NORTH_TM78"])
+
+# -- the bosses at their own pace, against a bystander: do they do what they were built for? --
+def bystander(species, *moves, count=1, item=None):
+    return [(species, ["MOVE_" + m for m in moves], None, None, 0, item)] * count
+
+
+ROARK = ("roark@oreburgh_city_gym/2", "oreburgh_city_gym", 5, 5, "up")
+UNBEATEN = dict(undo=["TRAINER_LEADER_ROARK", "BADGE_ID_COAL"])
+scene("Roark lays rocks, salts and heals", ROARK, "~ROARK", says=["Leader Roark sent out NACLSTACK!", "NACLSTACK used Stealth Rock!", "is being salt cured!", "NACLSTACK used Recover!", "CRANIDOS has Mold Breaker!"],
+      party=bystander("SPECIES_SCIZOR", "FALSE_SWIPE"), level=30, **UNBEATEN)
+scene("Roark's Lileep drinks a Water move", ROARK, "~ROARK", says=["Storm Drain raised its Sp. Atk!"], party=bystander("SPECIES_VAPOREON", "WATER_GUN", count=3), level=22, **UNBEATEN)
+scene("Thief takes nothing from a trainer", ROARK, "~ROARK", says=["used Thief!"], never=["stole"], party_is={0: {"item": None}}, party=bystander("SPECIES_SNORLAX", "THIEF"), level=25, **UNBEATEN)
+scene("Trick fails on a trainer", ROARK, "~ROARK", says=["used Trick!", "But it failed!"], never=["switched items"], party=bystander("SPECIES_ALAKAZAM", "TRICK", item="ITEM_ORAN_BERRY"), level=60, **UNBEATEN)
+scene("Gardenia fights in the sun", ("fantina@eterna_city_gym", "eterna_city_gym", 11, 5, "up"), "~GARDENIA",
+      says=["Leader Gardenia sent out SOLROCK!", "Drought intensified the sun", "CHERRIM transformed!"], never=["The sunlight faded"], party=bystander("SPECIES_SNORLAX", "BODY_SLAM", count=3), level=38,
+      undo=["TRAINER_LEADER_GARDENIA", "BADGE_ID_FOREST"])
+scene("Dawn at Mt. Coronet's mouth", ("fantina@route_207", "route_207", 339, 713, "right"), "right linger", says=["sent out UMBREON!", "UMBREON used Foul Play!", "sent out MONFERNO!"], never=["used Payback"],
+      party=bystander("SPECIES_SNORLAX", "BODY_SLAM", count=6), level=36, starter="SPECIES_PIPLUP")
+scene("Saturn at HQ", ("saturn 2@galactic_hq_control_room", "galactic_hq_control_room", 8, 12, "up"), "~SATURN",
+      says=["Commander Saturn sent out UXIE!", "The dimensions became distorted!", "WAILORD used Water Spout!", "sent out STAKATAKA!", "sent out RHYPERIOR!", "sent out DHELMISE!"], never=["The twisted dimensions"],
+      party=bystander("SPECIES_SNORLAX", "BODY_SLAM", count=6), level=66)
+scene("Thorton's Trick Room never ends", ("volkner", "fuego_ironworks_building", 31, 20, "up"), "~FACTORY_HEAD_THORTON",
+      says=["The dimensions became distorted!", "SNORLAX used Trick Room! But it failed!", "Not making me happy at all, losing."], never=["The twisted dimensions"], party=bystander("SPECIES_SNORLAX", "TRICK_ROOM", "SPLASH", count=3), level=90)
+scene("Mars and Jupiter beside Barry", ("spear pillar@spear_pillar", "spear_pillar", 31, 33, "up"), "up linger",
+      says=["Commander Mars sent out SLAKING! Commander Jupiter sent out G-WEEZING!", "sent out DRAGONITE!", "VOLCARONA"], never=["loafing around"], party=bystander("SPECIES_SNORLAX", "BODY_SLAM", count=6), level=72,
+      undo=[("VAR_SPEAR_PILLAR_STATE", 1)])
+scene("Volkner and Flint against you and Barry", ("fight area tag@fight_area", "fight_area", 651, 428, "up"), "~RIVAL",
+      says=["TORKOAL\u2019s Drought intensified the sun", "RAICHU used Fake Out!", "sent out INFERNAPE!", "used SolarBeam!"], party=bystander("SPECIES_SNORLAX", "BODY_SLAM", count=6), level=75)
