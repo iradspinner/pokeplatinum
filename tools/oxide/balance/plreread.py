@@ -5,7 +5,7 @@ an earlier fast reading left.
         [--only slugs] [--boxes 1,2,3] [--procs 24]
         [--practise reached|never|always] [--python]
 
-A reading by the fast search (plgoal3 --fast) leaves each boss's six with its
+A boss's reading (plgoal3) leaves each boss's six with its
 moves, items and lead, and the player trained on it. This builds each box as
 the game stands now, finds that six in it, and has the same player play the
 same dice. Where every fight comes out as it did, the change did not reach
@@ -17,7 +17,7 @@ boss, reached or not, which with no change made is how far practice alone
 moves a number.
 
 It does not look for a better six. A six that lost a member or a move, or
-whose number moved a lot, is worth a new pick (plgoal3 --fast), and the table
+whose number moved a lot, is worth a new pick (plgoal3), and the table
 says so. The results are kept like any run's, so the next change can be set
 against this one.
 """

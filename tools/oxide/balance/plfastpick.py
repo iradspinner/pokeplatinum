@@ -15,7 +15,7 @@ each spread over a pool of workers:
 3. Practice (plfastlearn), twice each for the best two, since practice comes
    out a few points better or worse each time. The best player of them reads
    the fight; the shared player does where no practice beats it.
-4. The reading: 75 fights at real odds and 25 very unlucky ones, as today's.
+4. The reading: 75 fights at real odds and 25 very unlucky ones.
 
 The result does not depend on how many workers there are: a job is a fixed
 batch of fights on fixed dice. Practice is the one exception between machines,

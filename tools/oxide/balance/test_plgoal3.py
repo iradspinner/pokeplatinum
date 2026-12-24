@@ -326,7 +326,7 @@ def stubbed_read(run, slug, seed, screen_held, win_held=True):
                                                                        lambda *_a, **_k: {"carried_by": []})
         try:
             with contextlib.redirect_stdout(io.StringIO()):
-                r = g.read_box(run, slug, seed, 1)
+                r = g.read_box(run, slug, seed, 1, old=True)
         finally:
             g.OUT, g.plteam.search, g.plteam.full_reading, g.web_report = keep
     return r, calls

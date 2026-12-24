@@ -1,10 +1,10 @@
-"""The fast search: a second player for the scorer, beside plplan's play-outs.
+"""The fast search's player, which reads every boss since 2026-12-24.
 
-plplan judges an option by playing the rest of the fight out many times, which
+plplan, the player before it, judges an option by playing the rest of the fight out many times, which
 costs one to five minutes of a core a fight. This one looks a few turns ahead
 and asks a small network what the position it reached is worth, so a fight
-takes about half a second. Nothing here is used unless it is asked for
-(plgoal3's --fast); Ian approved building it, switched off, on 2026-12-24.
+takes about half a second, and in C (plengine) a few hundredths. Ian saw ten
+bosses read both ways that day and switched the scorer over.
 
 How a decision is made (Search.sim):
 

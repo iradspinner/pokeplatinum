@@ -2,7 +2,9 @@
 
     PYTHONPATH=. python3 -m tools.oxide.balance.test_plfast
 """
+import contextlib
 import inspect
+import io
 import os
 import random
 import sys
@@ -180,21 +182,30 @@ def the_choice(st, team, boss_keys, flags):
           and pick.too_many(s, one._replace(moves=(("Toxic",), ("Toxic",)))))
 
 
-def switched_off():
+def switched_over():
+    """The fast search reads the bosses, and the old one's numbers stay apart
+    from its own (Ian, 2026-12-24)."""
     p = inspect.signature(plgoal3.read_box).parameters
-    check("a reading uses today's planner unless told otherwise", p["fast"].default is False)
-    kept = plgoal3.results
-    plgoal3.results = lambda run: {"roark": [{"how": plgoal3.FAST}]}
-    try:
-        plgoal3.store("x", "x", path=os.devnull)
-        refused = False
-    except SystemExit:
-        refused = True
-    finally:
-        plgoal3.results = kept
-    check("the difficulty store takes no reading by the fast search", refused)
+    check("a boss is read by the fast search unless the old one is asked for", p["old"].default is False)
+
+    def refused(how, job):
+        kept = plgoal3.results
+        plgoal3.results = lambda run: {"roark": [{"how": how, "kind": "gym leader"}]}
+        try:
+            job()
+            return False
+        except SystemExit:
+            return True
+        finally:
+            plgoal3.results = kept
+    check("the difficulty store takes no reading by the old search",
+          refused(plgoal3.OLD, lambda: plgoal3.store("x", "x", path=os.devnull)))
+    with contextlib.redirect_stdout(io.StringIO()):
+        mixed = [refused(how, lambda: plgoal3.run_all("x", [], 1, 1, args))
+                 for how in (plgoal3.OLD, plgoal3.FAST) for args in ((), ("--old",))]
+    check("a run holds the readings of one search only", mixed == [True, False, False, True], str(mixed))
     src = "\n".join(inspect.getsource(m) for m in (plplan, plteam))
-    check("today's planner and team search never call the fast one", "plfast" not in src)
+    check("the old planner and team search never call the fast one", "plfast" not in src)
 
 
 def main():
@@ -205,7 +216,7 @@ def main():
     the_lessons()
     practice(*f)
     the_choice(*f)
-    switched_off()
+    switched_over()
     print(f"\n{sum(RESULTS)}/{len(RESULTS)} passed")
     return 0 if all(RESULTS) else 1
 

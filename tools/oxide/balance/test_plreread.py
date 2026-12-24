@@ -25,7 +25,7 @@ def quiet(*_a, **_k):
 
 
 def a_run():
-    """A run called `was` with one short reading in it, made as plgoal3 --fast
+    """A run called `was` with one short reading in it, made as plgoal3
     makes one: six of the box's members, the shared player, every fight."""
     s = goal.setup("none", "roark", 1, spares=False)
     recs = s["built"]["records"]
