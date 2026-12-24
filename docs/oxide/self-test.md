@@ -1,7 +1,8 @@
 # The self-playing test kit
 
 Ian kept it on 2026-12-22, after a trial: a cloud thread may run it whenever a
-battle change needs checking. It is the only emulator a thread may launch.
+battle change needs checking. The save maker
+(`save-maker.md`) is the only other use of an emulator a thread may make.
 
 `make selftest` builds a separate ROM that boots into an empty screen, waits
 for a battle to be described to it, and fights it. A Python script describes

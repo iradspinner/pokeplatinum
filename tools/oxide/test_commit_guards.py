@@ -21,6 +21,10 @@ def main():
     passed = 0
     # A test run from inside a hook would inherit git's own variables.
     env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    # Nor may the machine's own git settings reach the scratch repository: a
+    # cloud session turns the hooks on in /etc/gitconfig, which refused the
+    # old doc below before the guards were meant to be on.
+    env.update(GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull)
     with tempfile.TemporaryDirectory() as repo:
         def git(*args):
             return subprocess.run(

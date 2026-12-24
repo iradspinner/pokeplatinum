@@ -111,33 +111,92 @@ entry_of() {
     done
 }
 
-# Run a check. $1 is the label, the rest is the command. Passes when the exit
-# code is 0 and, if CHECK_EXPECT is set, when the output contains that text.
-# The last lines of output are printed either way so a failure is readable,
-# and any output line starting "gate warning: " becomes one of the gate's
-# warnings. On a scoped run a check whose module the landing does not reach
-# is counted as not needed and not run.
+# Checks run side by side, up to OXIDE_GATE_JOBS at once (one per core, at most
+# 8, unless it is set). They ran one after another until 2026-12-23, a habit
+# from the PC's failing CPU, replaced on 2026-09-29. Each check's output goes
+# to a file and `settle` reports them in the order they were started, so the
+# log reads the same as before. OXIDE_GATE_JOBS=1 gives the old behaviour.
+cores="$(nproc 2>/dev/null || echo 1)"
+JOBS="${OXIDE_GATE_JOBS:-$(( cores < 8 ? cores : 8 ))}"
+case "$JOBS" in ''|*[!0-9]*|0) die "OXIDE_GATE_JOBS must be a number from 1 up, not '$JOBS'" ;; esac
+JOB_DIR="$(mktemp -d "${TMPDIR:-/tmp}/gate-jobs.XXXX")"
+SCRATCH_TREE=""
+cleanup() {
+    [ -z "$SCRATCH_TREE" ] || git worktree remove --force "$SCRATCH_TREE" 2>/dev/null
+    rm -rf "$JOB_DIR"
+    [ -z "$SCOPE_FILE" ] || rm -f "$SCOPE_FILE"
+}
+trap cleanup EXIT
+STARTED=0; REPORTED=0; LABELS=(); EXPECTS=()
+
+# Start a check. $1 is the label, the rest is the command. It passes when the
+# exit code is 0 and, if CHECK_EXPECT is set, when the output contains that
+# text. On a scoped run a check whose module the landing does not reach is
+# counted as not needed and not run.
 check() {
     local label="$1"; shift
-    local entry out rc line
+    local entry
     entry="$(entry_of "$@")"
     if [ -n "$entry" ] && ! needed "$entry"; then
         NOT_NEEDED+=("$label"); return 0
     fi
-    out="$("$@" 2>&1)"; rc=$?
-    printf '%s\n' "$out" | tail -n 3 | sed 's/^/      /'
-    while IFS= read -r line; do
-        warn "${line#gate warning: }"
-    done < <(printf '%s\n' "$out" | grep '^gate warning: ')
-    # The expected text is looked for in a here-string, not through a pipe:
-    # under pipefail, grep -q exiting at its first match kills a printf still
-    # writing an output larger than the pipe's 64 KB, and the check failed on
-    # a test that passed (test_fightsim's 65,892 bytes, 2026-10-15).
-    if [ $rc -eq 0 ] && { [ -z "${CHECK_EXPECT:-}" ] || grep -q -- "$CHECK_EXPECT" <<< "$out"; }; then
-        ok "$label"
-    else
-        bad "$label (exit $rc${CHECK_EXPECT:+, expected \"$CHECK_EXPECT\"})"
-    fi
+    while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n; done
+    STARTED=$((STARTED + 1))
+    LABELS[STARTED]="$label"; EXPECTS[STARTED]="${CHECK_EXPECT:-}"
+    run_job "$STARTED" "$@" &
+}
+# Run one command, keeping its output, exit code and seconds for `settle`.
+run_job() {
+    local n="$1" rc t=$SECONDS; shift
+    "$@" >"$JOB_DIR/$n.out" 2>&1; rc=$?
+    echo "$rc $((SECONDS - t))" >"$JOB_DIR/$n.rc"
+}
+# Four encounter suites edit files under res/ and put them back, which any other
+# check running then would read half-way. They run one after another in a
+# scratch worktree of this commit, sharing this checkout's build/, beside the
+# rest. $@ is the suites' names.
+check_writers() {
+    local name n first=$((STARTED + 1)) names=()
+    for name in "$@"; do
+        needed "tools/oxide/encounters/$name.py" || { NOT_NEEDED+=("encounter tool $name"); continue; }
+        names+=("$name")
+        STARTED=$((STARTED + 1))
+        LABELS[STARTED]="encounter tool $name"; EXPECTS[STARTED]="passed"
+    done
+    [ ${#names[@]} -gt 0 ] || return 0
+    SCRATCH_TREE="$JOB_DIR/tree"
+    (
+        git worktree add -q --detach "$SCRATCH_TREE" HEAD && ln -s "$REPO/build" "$SCRATCH_TREE/build" \
+            && cd "$SCRATCH_TREE" || exit 1
+        n=$first
+        for name in "${names[@]}"; do
+            run_job "$n" "$PY" -m "tools.oxide.encounters.$name"
+            n=$((n + 1))
+        done
+    ) >"$JOB_DIR/writers.out" 2>&1 &
+}
+# Wait for every check started so far and report each one. The last lines of
+# output are printed either way so a failure is readable, and any output line
+# starting "gate warning: " becomes one of the gate's warnings. A check that
+# left no exit code was killed, and fails.
+settle() {
+    local n rc secs line label expect out
+    wait
+    while [ $REPORTED -lt $STARTED ]; do
+        REPORTED=$((REPORTED + 1)); n=$REPORTED
+        label="${LABELS[n]}"; expect="${EXPECTS[n]}"; out="$JOB_DIR/$n.out"
+        rc="killed"; secs="?"
+        [ ! -s "$JOB_DIR/$n.rc" ] || read -r rc secs <"$JOB_DIR/$n.rc"
+        tail -n 3 "$out" | sed 's/^/      /'
+        while IFS= read -r line; do
+            warn "${line#gate warning: }"
+        done < <(grep '^gate warning: ' "$out")
+        if [ "$rc" = 0 ] && { [ -z "$expect" ] || grep -q -- "$expect" "$out"; }; then
+            ok "$label (${secs}s)"
+        else
+            bad "$label (exit $rc${expect:+, expected \"$expect\"})"
+        fi
+    done
 }
 
 # ---------------------------------------------------------------- 1. preconditions
@@ -370,7 +429,6 @@ if [ -n "$SINCE" ] && [ $FULL -eq 0 ]; then
         full\ *) echo "scope: everything, because ${scope_out#full }" ;;
         scoped\ *)
             SCOPE_FILE="$(mktemp "${TMPDIR:-/tmp}/gate-scope.XXXX")"
-            trap 'rm -f "$SCOPE_FILE"' EXIT
             printf '%s\n' "$scope_out" | tail -n +2 > "$SCOPE_FILE"
             echo "scope: $(printf '%s\n' "$scope_out" | head -n 1 | cut -d' ' -f2-), so only the checks they reach run"
             ;;
@@ -395,6 +453,7 @@ if [ $BUILD -eq 1 ]; then
     else
         check "make rom" make rom
     fi
+    settle   # everything below reads what the build made
     if [ -f "$ROM" ]; then
         refcheck "verify_narcs (species/moves/evo/learnsets)" "$PY" tools/oxide/verify_narcs.py --built "$ROM" --ref "$BASE"
         # The encounter tables are checked against their source JSON (M7), not
@@ -418,7 +477,9 @@ else
     warn "build skipped (--no-build); ROM-dependent checks not run"
 fi
 
-# The importer must find nothing left to import: every count 0.
+# The importer must find nothing left to import: every count 0. Its dry run
+# rewrites a tracked report, so it waits for the checks above and runs alone.
+settle
 if ! needed tools/oxide/import_base_rom.py; then
     NOT_NEEDED+=("import_base_rom --dry-run")
 elif [ $REFS -eq 1 ]; then
@@ -445,6 +506,11 @@ export PYTHONPATH=.
 # given, so fetch main's tip if it is missing (six checks failed without it on
 # the first cloud run, 2026-09-25).
 git rev-parse --verify -q main >/dev/null || git fetch -q --depth=1 origin main:main || warn "could not fetch main; the encounter checks that read vanilla will fail"
+# The reward placer's test takes its fixtures from one old commit, which a
+# cloud session's shallow clone lacks (it failed falsely there until 2026-12-23).
+FIXTURES=6d4cc53c965d8881f75a0e3356f83ce43928ecc2
+git cat-file -e "$FIXTURES^{commit}" 2>/dev/null || git fetch -q --depth=1 origin "$FIXTURES" \
+    || warn "could not fetch $FIXTURES; the reward placements' test will fail"
 # The commit guards git runs (.githooks) and the two rule files they share
 # with Claude Code's own hooks. Under two seconds.
 CHECK_EXPECT="passed" check "commit guards refuse what they should" "$PY" tools/oxide/test_commit_guards.py
@@ -452,6 +518,9 @@ CHECK_EXPECT="passed" check "Claude Code guard hook" "$PY" .claude/hooks/test_ox
 # The engine's level caps (element 8) against the balance track's fights.json,
 # so a cap moved in one and not the other fails here.
 CHECK_EXPECT="passed" check "level caps: engine table, fights.json and closing scripts agree" "$PY" tools/oxide/test_level_caps.py
+# Ian's standing rulings against the game's data (Ian, 2026-12-24): exact
+# numbers, bans and things that exist once. About a second.
+CHECK_EXPECT="rulings passed" check "Ian's rulings hold in the game's data" "$PY" tools/oxide/test_rulings.py
 # The nuzlocke rules the game shows: its tables against the encounter and
 # balance data they come from, then src/nuzlocke.c run rule by rule.
 CHECK_EXPECT="match" check "nuzlocke tables match their data" "$PY" tools/oxide/nuzlocke_tables.py --check
@@ -459,8 +528,11 @@ CHECK_EXPECT="0 failed" check "nuzlocke rules: src/nuzlocke.c, rule by rule" "$P
 # The reward placer's own test (alpha readiness, step 9), so a change to the
 # placement tool or the scripts it hooks into fails here.
 CHECK_EXPECT="passed" check "reward placements: place_rewards.py's own test" "$PY" tools/oxide/test_place_rewards.py
+WRITERS=(test_m4 test_m8 test_step0 test_step5)
+check_writers "${WRITERS[@]}"
 for t in tools/oxide/encounters/test_*.py; do
     name="$(basename "$t" .py)"
+    case " ${WRITERS[*]} " in *" $name "*) continue ;; esac
     CHECK_EXPECT="passed" check "encounter tool $name" "$PY" -m "tools.oxide.encounters.$name"
 done
 # The balance track's reference suite reads data kept outside the repo (the
@@ -498,7 +570,7 @@ fi
 # audit, the stored-score fingerprints) were retired on 2026-10-13.
 # test_plplan, the planner's exact odds and turns (about 30 seconds), came
 # back on 2026-10-13 once it found Roark's Lileep by species. test_plfixes,
-# the mechanics the Roark fight showed missing (about 45 seconds), reads its
+# the mechanics the Roark fight showed missing (on four processes), reads its
 # Roark from a saved copy of the team before his redesign and one box from
 # ~/oxide-trials/three-gym-run, so it runs only where that folder is;
 # test_plgoal3 reads ~/oxide-trials too and stays out.
@@ -557,6 +629,7 @@ fi
 # checked against today's state before it is done. An entry without its
 # reason, one past due, or a dated deferral anywhere else fails here.
 check "deferred instructions (deferred_check.py)" "$PY" tools/oxide/deferred_check.py
+settle
 
 # ---------------------------------------------------------------- 5. push, summary
 if [ $PUSH -eq 1 ] && [ ${#FAIL[@]} -eq 0 ]; then

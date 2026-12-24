@@ -573,12 +573,25 @@ def move_delta(now, was):
 
 def machines(root):
     """{"TM02": MOVE_DRAGON_CLAW, ...}: a species' by_tm list names machines,
-    and each machine's item record says what it teaches."""
+    and each machine's item record says what it teaches.
+
+    The scorer asks once for every Pokemon in a box, so the hundred files are
+    read again only when one of them has changed. Each caller gets its own
+    copy."""
     base = os.path.join(root, "res", "items", "data")
+    with os.scandir(base) as entries:
+        stamp = []
+        for e in entries:
+            if re.fullmatch(r"(tm|hm)\d+\.json", e.name):
+                st = e.stat()
+                stamp.append((e.name, st.st_mtime_ns, st.st_size))
+    return dict(_machines(root, tuple(sorted(stamp))))
+
+
+@functools.lru_cache(maxsize=8)
+def _machines(root, stamp):
     out = {}
-    for name in sorted(os.listdir(base)):
-        if not re.fullmatch(r"(tm|hm)\d+\.json", name):
-            continue
+    for name, _mtime, _size in stamp:
         raw = _read(root, f"res/items/data/{name}") or {}
         if raw.get("teachesMove"):
             out[name[:-5].upper()] = raw["teachesMove"]

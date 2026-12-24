@@ -92,7 +92,9 @@
             "TM85",
             "TM86"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_SYNTHESIS"
+        ],
         "egg_moves": []
     },
     "evolutions": [

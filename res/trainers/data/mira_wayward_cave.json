@@ -42,5 +42,12 @@
             "gender": null
         }
     ],
-    "messages": []
+    "messages": [
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "Mira did her very best!\n"
+            ]
+        }
+    ]
 }

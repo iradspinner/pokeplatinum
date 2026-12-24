@@ -94,5 +94,12 @@
             "ability": 1
         }
     ],
-    "messages": []
+    "messages": [
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "Heeheehee! You’re burning me up!\n"
+            ]
+        }
+    ]
 }
