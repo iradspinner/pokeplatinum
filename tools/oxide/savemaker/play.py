@@ -157,6 +157,11 @@ class Game:
             self._ram_at = mmu + ctypes.string_at(mmu, 0x20000).index(head)
         return livegame.Ram(ctypes.string_at(self._ram_at, RAM_SIZE))
 
+    def look(self):
+        """The running game's save as the OxiDex reads it: party, boxes, box names, progress."""
+        ram = self.ram()
+        return savefile.parse(livegame.save_image(ram, livegame.beacon(ram)))
+
     def free(self, ram=None):
         """Whether the player stands on the map with nothing going on."""
         ram = ram or self.ram()

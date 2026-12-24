@@ -16,6 +16,8 @@ from tools.oxide.balance import required, world
 # Read and left alone.
 KNOWN = {
     ("ROUTE_212_NORTH", "TRAINER_POLICEMAN_CALEB"): "vanilla's own: a dead-end nook beside the beat he walks",
+    ("ROUTE_214", "TRAINER_PI_CARLOS"): "leaving the map and coming back clears it, so it stays (Ian, 2026-12-24)",
+    ("LAKE_VALOR_DRAINED", "TRAINER_GALACTIC_GRUNT_LAKE_VALOR_1"): "left in, as Carlos",
 }
 
 

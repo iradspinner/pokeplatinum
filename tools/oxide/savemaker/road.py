@@ -155,6 +155,8 @@ class Road:
         home = self.game.where()[0]
         self.travel(doors)
         for way in ("down", "up", "left", "right"):
+            if self.game.where()[0] == home and self.game.where()[1:] not in doors:
+                self.travel(doors)          # the last push only walked off the mat
             if self.game.where()[0] != home:
                 break
             self.game.step(way)
@@ -162,6 +164,21 @@ class Road:
             self.game.settle()
         self.game.settle()
         return self.game.where()[0] != home
+
+    def out_and_back(self, doors):
+        """Off the map the way in and onto it again, which puts everybody back."""
+        home, back = self.game.where()[0], {"up": "down", "down": "up", "left": "right", "right": "left"}
+        if not self.leave(doors):
+            return False
+        facing = self.game.objects()[255][2]
+        facing = {"north": "up", "south": "down", "west": "left", "east": "right"}[facing]
+        for way in [facing] * 8 + [back[facing]] * 12:      # far enough for the map to be put away
+            self.game.step(way)
+            if way != facing and self.game.where()[0] == home:
+                break
+        self.game.settle()
+        self.shut = set()
+        return self.game.where()[0] == home
 
     def through(self):
         """Through a building with two doors onto this map, such as a gate,

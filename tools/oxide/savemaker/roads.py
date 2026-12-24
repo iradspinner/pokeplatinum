@@ -59,9 +59,12 @@ def crossing(row):
     with Game(make(place, name, x, z, party="strong")[0]) as game:
         game.boot()
         road = Road(game, name, split)
-        arrived = road.travel(goal)
+        arrived, around = road.travel(goal), False
+        if not arrived and road.fights:         # a beaten trainer can stand in the way until the map is left
+            around = arrived = road.out_and_back(start) and road.travel(goal)
         met = {t for fight in road.fights for t in fight}
         found = [(f"from {source} to {target}, {len(road.fights)} battles, {road.scenes} scenes, ends at {game.where()}"
+                  + (", by leaving the map and coming back" if around else "")
                   + (f", blocked at {sorted(road.shut)[:4]}" if not arrived else ""), arrived)]
         found += [(f"{t} is met and beaten", t in met and bool(game.beaten(t))) for t in sorted(must)]
         found += [("fought: " + " + ".join(f), True) for f in road.fights]

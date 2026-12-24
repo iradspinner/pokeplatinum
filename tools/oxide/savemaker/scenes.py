@@ -5,7 +5,9 @@ three steps), a key's name, `wait`, `talk` (A until free), `no` (talk and turn i
 battle until free), &NAME (walk up to that object of the map and talk, &NAME+
 across a counter, and battle if it comes to that) and @x,z (walk there).
 Then `says` must have been said and `never` must not, `beats` are the trainers
-fought in order, `gets` what the bag gained, and `ends` the map stood on.
+fought in order, `gets` what the bag gained, `ends` the map stood on, and
+`party_is` is {slot: {field: value}} as the OxiDex reads the party afterwards
+(`moves+` for a move among the four).
 """
 from tools.oxide.savemaker.road import Road
 
@@ -13,8 +15,8 @@ STRONG = ("SPECIES_TURTWIG", 0, "strong")
 SCENES = {}
 
 
-def scene(name, save, do, says=(), never=(), beats=None, gets=None, ends=None, sets=(), **more):
-    SCENES[name] = (save, do, dict(says=says, never=never, beats=beats, gets=gets or {}, ends=ends, sets=sets), more)
+def scene(name, save, do, says=(), never=(), beats=None, gets=None, ends=None, sets=(), party_is=None, **more):
+    SCENES[name] = (save, do, dict(says=says, never=never, beats=beats, gets=gets or {}, ends=ends, sets=sets, party=party_is or {}), more)
 
 
 def act(game, header, do):
@@ -57,6 +59,11 @@ def judge(game, header, do, want):
         now = game.count(item) - before[item]
         found.append((f"{gain} {item}, seen {now}", now == gain))
     found += [(f"{flag} is set", bool(game.flag(flag))) for flag in want["sets"]]
+    team = game.look()["party"] if want["party"] else []
+    for slot, fields in want["party"].items():
+        for field, value in fields.items():
+            now = team[slot][field.rstrip("+")] if slot < len(team) else None
+            found.append((f"party {slot}: {field} {value}, seen {now}", value in (now or ()) if field[-1] == "+" else now == value))
     if want["ends"]:
         found.append((f"ends on {want['ends']}", game.header() == want["ends"]))
     if not all(held for _, held in found):
