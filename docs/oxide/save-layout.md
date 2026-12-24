@@ -466,6 +466,23 @@ spare story flag, when he gives his two TM55. The base ROM's script, on Route
 Survival Area's TM25. The flag keeps its pret name, so the reward placer counts
 it as taken. No save has taken this TM55, because nobody could reach its giver.
 
+## The nuzlocke rules take spare variables and spare Pokemon bits (2026-12-23)
+
+Nothing moves and an older save carries on. What each piece holds is in
+[nuzlocke-rules.md](nuzlocke-rules.md).
+
+| Where | Was | Is |
+|---|---|---|
+| Variables 0x40EA, 0x40EB, 0x40EC, 0x40EE, 0x40FA, 0x4109 | unused | `VAR_NUZLOCKE_PLACES_0` to `_5`, a bit for each place that has used its catch |
+| Flag 0x0974 | unused | `FLAG_NUZLOCKE_RULES`, set while the rules are shown |
+| A Pokemon's block C, byte 0x16 | unused | the place's number, and bit 7 for a second catch |
+| Bit 28 of `ribbonsDS1` in block A | a ribbon nothing gives | the Pokemon fainted in a battle |
+
+No script or code of vanilla, the base ROM or Oxide read or wrote any of
+them, so an older save reads zero. Places are kept by the numbers in
+`tools/oxide/nuzlocke_places.tsv`, which are never reused or moved. The
+Poketch app takes registry slot 25 of the 32 the save already had.
+
 ## Not yet moved, but expected to
 
 Listed so the next change can be planned rather than discovered:

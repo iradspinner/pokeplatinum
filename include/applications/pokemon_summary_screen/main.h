@@ -489,5 +489,6 @@ u32 PokemonSummaryScreen_StatusIconPltt(void);
 u32 PokemonSummaryScreen_StatusIconCell(void);
 u32 PokemonSummaryScreen_StatusIconAnim(void);
 u32 PokemonSummaryScreen_StatusIconAnimIdx(Pokemon *mon);
+u32 PokemonSummaryScreen_MenuStatusIconAnimIdx(Pokemon *mon);
 
 #endif // POKEPLATINUM_POKEMON_SUMMARY_SCREEN_MAIN_H

@@ -30,6 +30,7 @@
 #include "move_table.h"
 #include "narc.h"
 #include "network_icon.h"
+#include "nuzlocke.h"
 #include "overlay_manager.h"
 #include "palette.h"
 #include "party.h"
@@ -1168,7 +1169,7 @@ static void SetMonDataFromMon(PokemonSummaryScreen *summaryScreen, Pokemon *mon,
 
     monData->markings = Pokemon_GetValue(mon, MON_DATA_MARKINGS, NULL);
     monData->form = Pokemon_GetValue(mon, MON_DATA_FORM, NULL);
-    monData->status = PokemonSummaryScreen_StatusIconAnimIdx(mon);
+    monData->status = PokemonSummaryScreen_MenuStatusIconAnimIdx(mon);
 
     if (Pokemon_HasCuredPokerus(mon) == TRUE) {
         monData->pokerus = SUMMARY_POKERUS_CURED;
@@ -2256,4 +2257,16 @@ u32 PokemonSummaryScreen_StatusIconAnimIdx(Pokemon *mon)
     }
 
     return SUMMARY_CONDITION_NONE;
+}
+
+// Platinum Oxide: the icon for the party menu and the summary, where a Pokemon
+// that has fainted under the nuzlocke rules still says FNT once it is healed.
+// Battles use the function above, since the rules show nothing there.
+u32 PokemonSummaryScreen_MenuStatusIconAnimIdx(Pokemon *mon)
+{
+    if (Nuzlocke_IsFallen(Pokemon_GetBoxPokemon(mon))) {
+        return SUMMARY_CONDITION_FAINTED;
+    }
+
+    return PokemonSummaryScreen_StatusIconAnimIdx(mon);
 }

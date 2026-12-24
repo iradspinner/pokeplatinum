@@ -2,6 +2,8 @@
 @ Byte-exact but machine-shaped: labels are offsets and operands are mostly
 @ numbers. Rewrite in the repo's idiom when this map gets proper attention.
 #include "macros/scrcmd.inc"
+#include "generated/text_banks.h"
+#include "res/text/bank/poketch_nuzlocke.h"
 
 
     ScriptEntry Route202_Entry0
@@ -387,12 +389,29 @@ Route202_05E3:
     SetVarFromValue VAR_0x8004, 4
     SetVarFromValue VAR_0x8005, 5
     CallCommonScript 2044
+    Call Route202_OfferNuzlockeRules
     GetPlayerGender VAR_0x800C
     CompareVarToValue VAR_0x800C, 0
     GoToIf 1, Route202_0613
     CompareVarToValue VAR_0x800C, 1
     GoToIf 1, Route202_061F
     End
+
+@ Platinum Oxide: whoever gives the first Poke Balls explains the nuzlocke
+@ rules and asks whether the game should show them (Ian, 2026-12-23). Counting
+@ starts when this scene ends, whatever the answer. The PC can change it later.
+Route202_OfferNuzlockeRules:
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_Offer
+    ShowYesNoMenu VAR_0x800C
+    GoToIfEq VAR_0x800C, MENU_NO, Route202_DeclineNuzlockeRules
+    SetNuzlockeRules TRUE
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_Rules
+    Return
+
+Route202_DeclineNuzlockeRules:
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_Declined
+    Return
+
 Route202_0613:
     BufferPlayerName 0
     Message 4

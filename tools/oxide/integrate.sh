@@ -452,6 +452,10 @@ CHECK_EXPECT="passed" check "Claude Code guard hook" "$PY" .claude/hooks/test_ox
 # The engine's level caps (element 8) against the balance track's fights.json,
 # so a cap moved in one and not the other fails here.
 CHECK_EXPECT="passed" check "level caps: engine table, fights.json and closing scripts agree" "$PY" tools/oxide/test_level_caps.py
+# The nuzlocke rules the game shows: its tables against the encounter and
+# balance data they come from, then src/nuzlocke.c run rule by rule.
+CHECK_EXPECT="match" check "nuzlocke tables match their data" "$PY" tools/oxide/nuzlocke_tables.py --check
+CHECK_EXPECT="0 failed" check "nuzlocke rules: src/nuzlocke.c, rule by rule" "$PY" tools/oxide/test_nuzlocke.py
 # The reward placer's own test (alpha readiness, step 9), so a change to the
 # placement tool or the scripts it hooks into fails here.
 CHECK_EXPECT="passed" check "reward placements: place_rewards.py's own test" "$PY" tools/oxide/test_place_rewards.py

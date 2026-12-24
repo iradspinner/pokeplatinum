@@ -538,6 +538,24 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   City): most catches are the opposite gender. Fished Shellos match the sea of
   their map: pink in the west (Route 218), blue in the east (Route 222).
 
+- [ ] **The nuzlocke rules** (`claude/project-thread-50rf3n`, Ian, 2026-12-23;
+  [nuzlocke-rules.md](nuzlocke-rules.md)). None of the screens has been seen.
+  On a new game: the Route 202 scene explains the rules after the Poke Balls,
+  asks once, and ends as before with either answer. On any save: the PC's
+  Misc. menu has "Nuzlocke Rules", which turns them on and off.
+  With the rules on, walk onto a route: the banner says "open" after the name,
+  inside the frame, and "used" after a catch or a new Pokemon that fainted or
+  got away. Mt. Coronet's banner fits too.
+- [ ] **The Nuzlocke app** (same branch): it comes with the Poketch, or at once
+  when the rules are turned on later. The first page fits, names the right cap
+  and fight, and follows the player from route to route. The right half turns
+  the page forward, the left half back, and each place has the right catch.
+- [ ] **The mark of the fallen** (same branch): let a Pokemon faint, win, and heal
+  it. It still says FNT in the party and the summary, with "Fallen: can't
+  battle" on the memo's last line, and it is see-through in the boxes with its
+  name in red. In the next battle it looks like any other. Catch a second
+  Pokemon on one route: its memo says "2nd catch: can't battle".
+
 ## 4. The ordinary ROM, mid-game
 
 - [ ] **Barry 3 at the Route 209 gate** (`overseer-barry-pool`, `archive/splits/barry-pool.md`,

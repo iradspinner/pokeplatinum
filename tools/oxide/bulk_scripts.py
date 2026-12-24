@@ -426,6 +426,15 @@ for _stem, _why in (
 DIVERGED["scripts_veilstone_city_northeast_house"] += (
     "; then the man's Elekid gift was removed too (Ian, 2026-11-02)")
 
+# The nuzlocke rules (Ian, 2026-12-23; docs/oxide/nuzlocke-rules.md): whoever
+# gives the first Poke Balls explains them and asks whether to show them, and
+# the PC's Misc. menu can change the answer.
+for _stem, _why in (
+        ("scripts_route_202", "the nuzlocke rules explained and offered with the Poke Balls"),
+        ("scripts_common", "the PC's Misc. menu has the nuzlocke rules' switch")):
+    _why += " (Ian, 2026-12-23)"
+    DIVERGED[_stem] = DIVERGED[_stem] + "; then " + _why if _stem in DIVERGED else _why
+
 # Vitamins leave the game (Ian, 2026-12-22): no Pokemon in Oxide has EVs, and
 # every fight is built on that. Veilstone's counter goes, the Battleground's
 # partners give Mints and Bottle Caps instead, and the finds on the map that

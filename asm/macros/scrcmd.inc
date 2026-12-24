@@ -5304,6 +5304,14 @@
     .short SCRCMD_HEALLIVINGPARTY
     .endm
 
+    /* Platinum Oxide: show the nuzlocke rules (\on is 1) or hide them (0):
+       the place banner, the death mark and the Poketch app. Nothing is ever
+       enforced (src/nuzlocke.c). FLAG_NUZLOCKE_RULES says which it is. */
+    .macro SetNuzlockeRules on
+    .short SCRCMD_SETNUZLOCKERULES
+    .short \on
+    .endm
+
 #ifdef OXIDE_TESTKIT
     /* Platinum Oxide test kit only (make testkit): puts the Pokemon in
        \partySlot into \form. Rotom takes the game's own form change, which
