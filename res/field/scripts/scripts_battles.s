@@ -1271,9 +1271,12 @@ Battles_TrainerRewards:
     GoToIfEq VAR_0x8004, TRAINER_SKIER_LEXIE, Battles_TrainerReward_SkierLexie
     GoToIfEq VAR_0x8004, TRAINER_SWIMMER_ADRIAN, Battles_TrainerReward_SwimmerAdrian
     GoToIfEq VAR_0x8004, TRAINER_SWIMMER_CRYSTAL, Battles_TrainerReward_SwimmerCrystal
+    GoToIfEq VAR_0x8004, TRAINER_SWIMMER_EVAN, Battles_TrainerReward_SwimmerEvan
     GoToIfEq VAR_0x8004, TRAINER_SWIMMER_JESSICA, Battles_TrainerReward_SwimmerJessica
     GoToIfEq VAR_0x8004, TRAINER_SWIMMER_MALLORY, Battles_TrainerReward_SwimmerMallory
+    GoToIfEq VAR_0x8004, TRAINER_SWIMMER_MARY, Battles_TrainerReward_SwimmerMary
     GoToIfEq VAR_0x8004, TRAINER_SWIMMER_SAM, Battles_TrainerReward_SwimmerSam
+    GoToIfEq VAR_0x8004, TRAINER_SWIMMER_SHELTIN, Battles_TrainerReward_SwimmerSheltin
     GoToIfEq VAR_0x8004, TRAINER_TUBER_HOLLY, Battles_TrainerReward_TuberHolly
     GoToIfEq VAR_0x8004, TRAINER_TUBER_MARIEL, Battles_TrainerReward_TuberMariel
     GoToIfEq VAR_0x8004, TRAINER_TUBER_TRENTON, Battles_TrainerReward_TuberTrenton
@@ -1737,6 +1740,17 @@ Battles_TrainerReward_SwimmerCrystal:
     CloseMessage
     Return
 
+@ TRAINER_SWIMMER_EVAN: ITEM_DRAGON_SCALE x1, under FLAG_UNUSED_0x03D7
+Battles_TrainerReward_SwimmerEvan:
+    GoToIfSet FLAG_UNUSED_0x03D7, Battles_TrainerRewardsDone
+    SetVar VAR_0x8004, ITEM_DRAGON_SCALE
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
+    Common_GiveItemQuantity
+    SetFlag FLAG_UNUSED_0x03D7
+    CloseMessage
+    Return
+
 @ TRAINER_SWIMMER_JESSICA: ITEM_MIRROR_HERB x1, under FLAG_UNUSED_0x02D2
 Battles_TrainerReward_SwimmerJessica:
     GoToIfSet FLAG_UNUSED_0x02D2, Battles_TrainerRewardsDone
@@ -1759,6 +1773,17 @@ Battles_TrainerReward_SwimmerMallory:
     CloseMessage
     Return
 
+@ TRAINER_SWIMMER_MARY: ITEM_DEEPSEASCALE x1, under FLAG_UNUSED_0x03D8
+Battles_TrainerReward_SwimmerMary:
+    GoToIfSet FLAG_UNUSED_0x03D8, Battles_TrainerRewardsDone
+    SetVar VAR_0x8004, ITEM_DEEPSEASCALE
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
+    Common_GiveItemQuantity
+    SetFlag FLAG_UNUSED_0x03D8
+    CloseMessage
+    Return
+
 @ TRAINER_SWIMMER_SAM: ITEM_HM07 x1, under FLAG_UNUSED_0x02D4
 Battles_TrainerReward_SwimmerSam:
     GoToIfSet FLAG_UNUSED_0x02D4, Battles_TrainerRewardsDone
@@ -1767,6 +1792,17 @@ Battles_TrainerReward_SwimmerSam:
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
     Common_GiveItemQuantity
     SetFlag FLAG_UNUSED_0x02D4
+    CloseMessage
+    Return
+
+@ TRAINER_SWIMMER_SHELTIN: ITEM_DEEPSEATOOTH x1, under FLAG_UNUSED_0x03D9
+Battles_TrainerReward_SwimmerSheltin:
+    GoToIfSet FLAG_UNUSED_0x03D9, Battles_TrainerRewardsDone
+    SetVar VAR_0x8004, ITEM_DEEPSEATOOTH
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
+    Common_GiveItemQuantity
+    SetFlag FLAG_UNUSED_0x03D9
     CloseMessage
     Return
 

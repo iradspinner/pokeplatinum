@@ -111,8 +111,8 @@
     },
     "evolutions": [
         [
-            "EVO_USE_ITEM",
-            "ITEM_MOON_STONE",
+            "EVO_LEVEL_KNOW_MOVE",
+            "MOVE_CHARM",
             "SPECIES_DELCATTY"
         ]
     ],
