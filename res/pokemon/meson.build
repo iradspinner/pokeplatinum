@@ -307,8 +307,10 @@ pl_pokegra_narc = custom_target('pl_pokegra.narc',
     input: pokegra_files,
     env: species_env,
     depends: [ py_consts_generators ],
+    depfile: 'pl_pokegra.d', # the palettes, which the sprite files above do not name
     command: [
         make_pl_pokegra_py,
+        '--depfile', '@DEPFILE@',
         '--nitrogfx', nitrogfx_exe,
         '--narc', nitroarc_exe,
         '--source-dir', '@CURRENT_SOURCE_DIR@',
