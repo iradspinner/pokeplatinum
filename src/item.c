@@ -433,7 +433,9 @@ u8 Item_IsHerbalMedicine(u16 item)
 
 void *ItemTable_Load(enum HeapID heapID)
 {
-    int maxItem = Item_FileID(NUM_ITEMS, ITEM_FILE_TYPE_DATA);
+    // Platinum Oxide: one past the last item's entry, so that the last item (TM94)
+    // is loaded too. Vanilla stopped at its own last item, which nothing could hold.
+    int maxItem = Item_FileID(NUM_ITEMS, ITEM_FILE_TYPE_DATA) + 1;
     return NARC_AllocAndReadFromMemberByIndexPair(NARC_INDEX_ITEMTOOL__ITEMDATA__PL_ITEM_DATA, 0, heapID, 0, sizeof(ItemData) * maxItem);
 }
 

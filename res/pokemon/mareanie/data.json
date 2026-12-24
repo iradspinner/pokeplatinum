@@ -117,7 +117,9 @@
             "TM84",
             "HM03"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_ICY_WIND"
+        ],
         "egg_moves": [
             "MOVE_BANEFUL_BUNKER"
         ]

@@ -122,7 +122,10 @@
             "TM91",
             "HM02"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_SUPERPOWER",
+            "MOVE_IRON_HEAD"
+        ],
         "egg_moves": [
             "MOVE_ACROBATICS",
             "MOVE_AIR_SLASH"

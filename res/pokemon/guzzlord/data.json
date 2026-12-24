@@ -139,7 +139,9 @@
             "TM80",
             "TM84"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_IRON_HEAD"
+        ],
         "egg_moves": [
             "MOVE_PROTECT",
             "MOVE_BODY_PRESS"

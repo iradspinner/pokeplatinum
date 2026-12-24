@@ -115,5 +115,12 @@
             "gender": "female"
         }
     ],
-    "messages": []
+    "messages": [
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "That was everything we had!\n"
+            ]
+        }
+    ]
 }

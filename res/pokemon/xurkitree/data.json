@@ -110,7 +110,9 @@
             "TM73",
             "TM86"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_MAGNET_RISE"
+        ],
         "egg_moves": [
             "MOVE_TAIL_GLOW"
         ]

@@ -113,7 +113,9 @@
             "TM84",
             "TM91"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_IRON_HEAD"
+        ],
         "egg_moves": [
             "MOVE_SELFDESTRUCT",
             "MOVE_EXPLOSION",
