@@ -492,9 +492,9 @@ def check_wild_held_items(results):
     or won, never from a wild Pokemon that might hold it (Ian, 2026-12-24)."""
     first = pool.evolution_items_first()
     got = {it: first.get("ITEM_" + it) for it in ("METAL_COAT", "MOON_STONE", "DRAGON_SCALE")}
-    results.append(("a wild Pokemon's held item opens no evolution: the Metal Coat and Moon Stone are "
-                    "Byron's, and the Dragon Scale is had nowhere",
-                    got == {"METAL_COAT": "Byron", "MOON_STONE": "Byron", "DRAGON_SCALE": None}
+    results.append(("a wild Pokemon's held item opens no evolution: the Metal Coat, the Moon Stone "
+                    "and the Dragon Scale are Byron's",
+                    got == {"METAL_COAT": "Byron", "MOON_STONE": "Byron", "DRAGON_SCALE": "Byron"}
                     and not pool.reachable(0, "ITEM_METAL_COAT", "Maylene"), str(got)))
 
 

@@ -124,6 +124,11 @@ scene("Toxic Orb from Clayton", ("cynthia", "victory_road_2f", 23, 27, "down"), 
       beats=["TRAINER_VETERAN_CLAYTON"], gets={"ITEM_TOXIC_ORB": 1})
 scene("Ability Patch and TM64 from Jose", ("volkner", "route_228", 777, 330, "up"), "&ACE_TRAINER_JOSE &ACE_TRAINER_JOSE",
       beats=["TRAINER_ACE_TRAINER_JOSE"], gets={"ITEM_ABILITY_PATCH": 1, "ITEM_TM64": 1})
+# Evan and Mary float side by side, so one tile brings both, and each prize still comes.
+scene("the Dragon Scale and DeepSeaScale from Evan and Mary", ("byron", "route_213", 663, 836, "down"), "&SWIMMER_MARY &SWIMMER_MARY",
+      beats=["TRAINER_SWIMMER_HALEY", "TRAINER_SWIMMER_EVAN", "TRAINER_SWIMMER_MARY"], gets={"ITEM_DRAGON_SCALE": 1, "ITEM_DEEPSEASCALE": 1})
+scene("the DeepSeaTooth from Sheltin", ("byron", "route_213", 663, 836, "down"), "&SWIMMER_SHELTIN*4",
+      beats=["TRAINER_SWIMMER_SHELTIN"], gets={"ITEM_DEEPSEATOOTH": 1})
 scene("the two Brine TMs on Route 210", ("byron@celestic_town", "route_210_north", 570, 537, "up"), "&BLACK_BELT &BLACK_BELT",
       says=["How does Defog work?"], gets={"ITEM_TM55": 2}, undo=["FLAG_UNUSED_0x03CE"])
 scene("the Lum Berry in Eterna's flats", ("fantina@cycle_shop", "eterna_city_condominiums_2f", 8, 5, "down"),
@@ -262,6 +267,10 @@ for _mon, _level, _into, _more in (
     scene(f"a Rare Candy makes {_mon.title()} evolve", TOWN, BAG + MEDICINE + "a wait a wait*2 a wait*3 a wait*2 " + EVOLVE,
           party_is={0: {"species": "SPECIES_" + _into, "level": _level + 1, **_more}}, bag={"ITEM_RARE_CANDY": 1}, level=_level,
           party=[("SPECIES_" + _mon, ["MOVE_TACKLE"], "ABILITY_INTIMIDATE" if _mon == "LITTEN" else None)])
+scene("Skitty evolves by levelling up knowing Charm", TOWN, BAG + MEDICINE + "a wait a wait*2 a wait*3 a wait*2 " + EVOLVE,
+      party_is={0: {"species": "SPECIES_DELCATTY", "level": 26}}, bag={"ITEM_RARE_CANDY": 1}, level=25, party=[("SPECIES_SKITTY", ["MOVE_CHARM"], None)])
+scene("Skitty without Charm stays Skitty", TOWN, BAG + MEDICINE + "a wait a wait*2 a wait*3 a wait*2 " + EVOLVE,
+      party_is={0: {"species": "SPECIES_SKITTY", "level": 27}}, bag={"ITEM_RARE_CANDY": 1}, level=26, party=[("SPECIES_SKITTY", ["MOVE_TACKLE"], None)])
 scene("Rare Candies past the cap", ("roark", "jubilife_city", 170, 750, "down"), BAG + MEDICINE + "a wait a wait*2 a wait*3 a wait*2 a wait*2 a wait*2 a wait*3 a wait*2 a wait*2",
       party_is={0: {"level": 28}}, bag={"ITEM_RARE_CANDY": 5}, level=26, party=["SPECIES_SNORLAX"])
 scene("a TM is used up", TOWN, BAG + MACHINES + "a wait a wait*2 a wait*2 a wait*2 a wait*3 a wait*2", gets={"ITEM_TM26": -1},
