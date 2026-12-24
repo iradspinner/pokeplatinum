@@ -389,6 +389,12 @@ def trainer_ids():
     return {t["constant"]: tr_id for tr_id, t in data.oxide_trainers().items()}
 
 
+# Where somebody walks behind the player all the way, by the map's script. The
+# field moves refuse to climb or surf then ("scripts_field_moves"), so the way
+# is the one on foot.
+FOLLOWED = {"STARK_MOUNTAIN_ROOM_2"}
+
+
 def crossing(split, header, src, dst):
     """[(trainer object, verdict)] for one crossing. The verdict is
     'required' or 'avoidable' (a trainer on HONOUR_REQUIRED is required once
@@ -396,7 +402,7 @@ def crossing(split, header, src, dst):
     near it on this crossing (it belongs to a later one); or 'no path',
     when even with no trainer in the way the ends do not connect, which is
     a limit of the model worth reading."""
-    f = Field(header, split)
+    f = Field(header, split, abilities(split) - {"rock_climb", "surf"} if header in FOLLOWED else None)
     start, goal = f.ends(src), f.ends(dst)
     if not start or not goal:
         raise ValueError(f"{header}: no tiles for {src if not start else dst}")
