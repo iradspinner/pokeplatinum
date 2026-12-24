@@ -222,6 +222,9 @@
         "And every big battle has a level cap.\n",
         "When it begins, your Pokémon can’t be\f",
         "above it.\r",
+        "If you lose three Pokémon, stop by the\n",
+        "lottery corner in Jubilife TV. A spin\f",
+        "there can bring you a new one.\r",
         "The Nuzlocke app on a Pokétch keeps\n",
         "track of all this for you.\r",
         "It won’t stop you from breaking a rule,\n",
@@ -264,6 +267,95 @@
     {
       "id": "PoketchNuzlocke_Text_BannerUsed",
       "en_US": ": used"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Spin_Explain",
+      "en_US": [
+        "Each Pokémon you’ve lost sets a reel.\r",
+        "It holds the wild Pokémon of the place\n",
+        "where you met the one you lost.\r"
+      ]
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Spin_SomeLit",
+      "en_US": [
+        "Reels lit: {STRVAR_1 50, 0, 0} of 3\r",
+        "Each Gym Badge you win before you\n",
+        "spin lights one more.\r"
+      ]
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Spin_AllLit",
+      "en_US": [
+        "All three reels are lit.\r"
+      ]
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Spin_Ask",
+      "en_US": [
+        "You can keep only one Pokémon.\n",
+        "Would you like to spin now?"
+      ]
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Spin_Wait",
+      "en_US": [
+        "Your spin will wait for you.\r"
+      ]
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Spin_PartyIsFull",
+      "en_US": [
+        "Oh, but your party is full. Please make\n",
+        "room for one more, then come back.\r"
+      ]
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Spin_Nothing",
+      "en_US": [
+        "...The reels came up empty.\r",
+        "Your spin is still yours. Please try\n",
+        "again another time.\r"
+      ]
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Spin_ReelTurns",
+      "en_US": [
+        "The reel for {STRVAR_1 1, 1, 0}\n",
+        "is turning..."
+      ]
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Spin_ReelStops",
+      "en_US": [
+        "It stopped on {STRVAR_1 0, 0, 0}!\r"
+      ]
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Spin_Choose",
+      "en_US": [
+        "Which one will you take?"
+      ]
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Spin_Received",
+      "en_US": [
+        "{STRVAR_1 3, 2, 0} received {STRVAR_1 0, 0, 0}!\r"
+      ]
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Spin_TakesPlace",
+      "en_US": [
+        "It takes the place of the Pokémon\n",
+        "you lost from {STRVAR_1 1, 1, 0}.\r"
+      ]
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Spin_Nickname",
+      "en_US": [
+        "Would you like to give a nickname\n",
+        "to {STRVAR_1 0, 0, 0}?"
+      ]
     }
   ]
 }

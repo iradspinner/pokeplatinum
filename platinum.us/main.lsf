@@ -206,6 +206,7 @@ Static main
 	Object main.nef.p/src_scrcmd_party.c.o
 	Object main.nef.p/src_scrcmd_fossil.c.o
 	Object main.nef.p/src_scrcmd_game_corner_prize.c.o
+	Object main.nef.p/src_scrcmd_nuzlocke_spin.c.o
 	Object main.nef.p/src_scrcmd_system_flags.c.o
 	Object main.nef.p/src_scrcmd_item.c.o
 	Object main.nef.p/src_scrcmd_underground_inventory.c.o
@@ -226,6 +227,7 @@ Static main
 	Object main.nef.p/src_field_map_change.c.o
 	Object main.nef.p/src_gauntlet.c.o
 	Object main.nef.p/src_nuzlocke.c.o
+	Object main.nef.p/src_nuzlocke_spin.c.o
 	Object main.nef.p/src_unk_02054884.c.o
 	Object main.nef.p/src_terrain_attributes.c.o
 	Object main.nef.p/src_terrain_collision_manager.c.o

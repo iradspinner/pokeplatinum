@@ -1,9 +1,10 @@
-// The rules of docs/oxide/nuzlocke-rules.md, one check for each, run against
-// the game's own src/nuzlocke.c. Built and run by tools/oxide/test_nuzlocke.py.
+// The rules of docs/oxide/nuzlocke-rules.md and comeback-spin.md, one check for
+// each, run against the game's own src/nuzlocke.c and nuzlocke_spin.c. Built and run by tools/oxide/test_nuzlocke.py.
 #include <stdio.h>
 #include <string.h>
 
 #include "../../../src/nuzlocke.c"
+#include "../../../src/nuzlocke_spin.c"
 
 #include "test_data.h" // sTestLevelCaps and sTestMapLabels, read from the game's own tables
 
@@ -112,8 +113,12 @@ static Pokemon *Catch(enum MapHeaderID map, u16 species)
     return mon;
 }
 
+#include "spin.h"
+
 int main(void)
 {
+    CheckSpin();
+
     NewGame();
     Check(!Nuzlocke_IsPlaceUsed(&sSave, PLACE_ROUTE_201), "the starter does not use Route 201 up");
     Check(!Nuzlocke_IsPlaceUsed(&sSave, PLACE_ROUTE_202), "a place starts open");

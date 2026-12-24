@@ -1,16 +1,18 @@
 """Write the nuzlocke tables the game reads, from the encounter tool's data.
 
 The game marks a place as used, lists the places in a Poketch app and shows
-the level cap in force (src/nuzlocke.c). What counts as a place, which split
+the level cap in force (src/nuzlocke.c). The comeback spin rolls a wild Pokemon of
+a place (src/nuzlocke_spin.c). What counts as a place, which split
 it belongs to and what the mini-bosses' honour caps are is already decided in
-the encounter and balance tools, so this writes include/data/nuzlocke_tables.h
-from them rather than keeping a second copy by hand.
+the encounter and balance tools, so this writes include/constants/nuzlocke_places.h,
+include/data/nuzlocke_tables.h and include/data/nuzlocke_spin_tables.h from
+them rather than keeping a second copy by hand.
 
 A place's number is stored in the save (a bit per place, and a byte on each
 Pokemon), so it can never change: tools/oxide/nuzlocke_places.tsv is the
 record of the numbers given out, and a new place takes the next one.
 
-    python3 tools/oxide/nuzlocke_tables.py           # write both files
+    python3 tools/oxide/nuzlocke_tables.py           # write the files
     python3 tools/oxide/nuzlocke_tables.py --check   # fail if they are stale
 """
 import json
@@ -23,6 +25,8 @@ sys.path.insert(0, ROOT)
 
 from tools.oxide.encounters import dex, locations, model, progression, scripted  # noqa: E402
 
+PLACES_HEADER = os.path.join(ROOT, "include", "constants", "nuzlocke_places.h")
+SPIN_HEADER = os.path.join(ROOT, "include", "data", "nuzlocke_spin_tables.h")
 HEADER = os.path.join(ROOT, "include", "data", "nuzlocke_tables.h")
 NUMBERS = os.path.join(ROOT, "tools", "oxide", "nuzlocke_places.tsv")
 FIGHTS = os.path.join(ROOT, "tools", "oxide", "balance", "fights.json")
@@ -30,6 +34,10 @@ SPECIES = os.path.join(ROOT, "res", "pokemon")
 
 # The bits the game sets aside: NUZLOCKE_PLACE_VARS variables of 16 each.
 PLACE_VARS = 6
+
+# The last number is the starter's, which has a place of its own
+# (NUZLOCKE_PLACE_STARTER in include/nuzlocke.h).
+STARTER_NUMBER = PLACE_VARS * 16 - 1
 
 # The starter has a place of its own that is never open or used, the
 # Distortion World's Giratina is not a legal catch, and Valor Cavern is empty
@@ -132,11 +140,83 @@ def honour_caps():
     return [(x["key"], x["split"], x["honour_cap"], x["beaten"]) for x in fights if x.get("honour_cap")]
 
 
+def split_constant(split):
+    return f"LEVEL_CAP_SPLIT_{SPLIT_CONSTANTS.get(split, split.upper())}"
+
+
+def check_wild_lines(stems):
+    """Stop if a wild table holds a line that some gift, trade or static
+    always gives: the comeback spin promises never to give one (Ian,
+    2026-12-23), and it leaves nothing out by itself but the Ghosts."""
+    sure = {}
+    for source in scripted.load():
+        if source["pick"] == "choice" or len(source["pool"]) == 1:
+            sure.update({dex.line_of(ROOT, s): source["label"] for s in source["pool"]})
+    for stem in stems:
+        area = model.load_area(stem)
+        for kind in area.kinds_present():
+            for species, _low, _high in area.kind_slots(kind):
+                if dex.line_of(ROOT, species) in sure:
+                    raise SystemExit(f"{stem}: {species} is also {sure[dex.line_of(ROOT, species)]}, "
+                                     "so src/nuzlocke_spin.c needs a rule that leaves it out")
+
+
+def spin_tables(live):
+    """[(encounter file, place, its split, its water's split)] of every wild
+    table in the game, by place."""
+    sidecar = model.load_sidecar()
+    split_of = progression.split_of(sidecar)
+    number = numbers([])
+    out = []
+    for name, stems in locations.by_location().items():
+        for stem in stems:
+            if name in live and stem in split_of and stem in locations.header_uses():
+                out.append((stem, name, split_of[stem], sidecar["areas"][stem].get("water_split") or split_of[stem]))
+    check_wild_lines([row[0] for row in out])
+    return sorted(out, key=lambda row: (number[row[1]], row[0]))
+
+
+def render_places(number):
+    out = [
+        "#ifndef POKEPLATINUM_CONSTANTS_NUZLOCKE_PLACES_H",
+        "#define POKEPLATINUM_CONSTANTS_NUZLOCKE_PLACES_H",
+        "",
+        "// Written by tools/oxide/nuzlocke_tables.py from the encounter tool's data.",
+        "// Change the data and run it again rather than editing this.",
+        "",
+        "// The number the save keeps for each place. A number is never reused or moved.",
+        "enum {",
+    ]
+    out += [f"    PLACE_{constant(name)} = {n}," for name, n in sorted(number.items(), key=lambda kv: kv[1])]
+    return "\n".join(out + ["};", "", "#endif // POKEPLATINUM_CONSTANTS_NUZLOCKE_PLACES_H", ""])
+
+
+def render_spin(live):
+    sidecar = model.load_sidecar()
+    out = [
+        "#ifndef POKEPLATINUM_DATA_NUZLOCKE_SPIN_TABLES_H",
+        "#define POKEPLATINUM_DATA_NUZLOCKE_SPIN_TABLES_H",
+        "",
+        "// Written by tools/oxide/nuzlocke_tables.py from the encounter tool's data.",
+        "// Change the data and run it again rather than editing this.",
+        "",
+        "// The split each way of catching in water opens in.",
+    ]
+    out += [f"#define {f'SPIN_{kind.upper()}_SPLIT':<20} {split_constant(progression.rod_split(sidecar, kind))}"
+            for kind in ("old_rod", "good_rod", "super_rod", "surf")]
+    out += ["", "// Every wild table: its place, and the splits its grass and its water are",
+            "// first reached in.",
+            "static const NuzlockeWildTable sWildTables[] = {"]
+    out += [f"    {{ {stem}, PLACE_{constant(place)}, {split_constant(split)}, {split_constant(water)} }},"
+            for stem, place, split, water in spin_tables(live)]
+    return "\n".join(out + ["};", "", "#endif // POKEPLATINUM_DATA_NUZLOCKE_SPIN_TABLES_H", ""])
+
+
 def render():
     rows = places()
     number = numbers([name for name, _, _ in rows])
-    if max(number.values()) >= PLACE_VARS * 16:
-        raise SystemExit(f"{max(number.values())} places do not fit in {PLACE_VARS} variables")
+    if max(number.values()) >= STARTER_NUMBER:
+        raise SystemExit(f"{max(number.values())} places do not fit in {PLACE_VARS} variables beside the starter's")
     names = {}
     for label, text in locations.label_names().items():
         names.setdefault(text, label)
@@ -150,14 +230,10 @@ def render():
         "// Written by tools/oxide/nuzlocke_tables.py from the encounter and balance",
         "// tools' data. Change the data and run it again rather than editing this.",
         "",
-        "// The number the save keeps for each place. A number is never reused or moved.",
-        "enum {",
+        "// Every place, in the order the player reaches them. One whose name the game",
+        "// does not have (Mt. Coronet's five areas) has an entry in the app's own text.",
+        "static const NuzlockePlace sPlaces[] = {",
     ]
-    out += [f"    PLACE_{constant(name)} = {n}," for name, n in sorted(number.items(), key=lambda kv: kv[1])]
-    out += ["};", "",
-            "// Every place, in the order the player reaches them. One whose name the game",
-            "// does not have (Mt. Coronet's five areas) has an entry in the app's own text.",
-            "static const NuzlockePlace sPlaces[] = {"]
     for name, split, _ in rows:
         text = (f"FALSE, {names[name]}" if name in names
                 else f"TRUE, PoketchNuzlocke_Text_{constant(name)}")
@@ -179,7 +255,7 @@ def render():
 
     tsv = ["# The number the save keeps for each nuzlocke place (nuzlocke_tables.py). Never edit a number."]
     tsv += [f"{n}\t{name}" for name, n in sorted(number.items(), key=lambda kv: kv[1])]
-    return {HEADER: "\n".join(out), NUMBERS: "\n".join(tsv) + "\n"}
+    return {PLACES_HEADER: render_places(number), HEADER: "\n".join(out), SPIN_HEADER: render_spin(live), NUMBERS: "\n".join(tsv) + "\n"}
 
 
 def main():

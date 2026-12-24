@@ -171,6 +171,7 @@
 #include "scrcmd_jubilife_lottery.h"
 #include "scrcmd_money.h"
 #include "scrcmd_mystery_gift.h"
+#include "scrcmd_nuzlocke_spin.h"
 #include "scrcmd_party.h"
 #include "scrcmd_party_mon_moves.h"
 #include "scrcmd_shop.h"

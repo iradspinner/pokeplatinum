@@ -202,8 +202,9 @@ static void ReadMon(NuzlockeAppData *data, BoxPokemon *boxMon)
 
     if (species != SPECIES_NONE && !BoxPokemon_GetValue(boxMon, MON_DATA_IS_EGG, NULL)) {
         u32 place = Nuzlocke_GetPlaceOfMon(boxMon);
+        BOOL isFallen = Nuzlocke_IsFallen(boxMon);
 
-        if (Nuzlocke_IsFallen(boxMon)) {
+        if (isFallen) {
             data->fallenCount++;
         }
 
@@ -213,7 +214,8 @@ static void ReadMon(NuzlockeAppData *data, BoxPokemon *boxMon)
             if (place < NUZLOCKE_PLACE_NUMBERS) {
                 data->secondCatches[place]++;
             }
-        } else if (place < NUZLOCKE_PLACE_NUMBERS) {
+        } else if (place < NUZLOCKE_PLACE_NUMBERS && (!isFallen || data->catches[place] == SPECIES_NONE)) {
+            // A comeback spin's prize stands for the fallen one it replaced.
             data->catches[place] = species;
         }
     }

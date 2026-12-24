@@ -483,6 +483,16 @@ them, so an older save reads zero. Places are kept by the numbers in
 `tools/oxide/nuzlocke_places.tsv`, which are never reused or moved. The
 Poketch app takes registry slot 25 of the 32 the save already had.
 
+## The comeback spin takes one spare variable (2026-12-23)
+
+Nothing moves and an older save carries on. Variable 0x40D2, which no script or
+code read or wrote, is now `VAR_NUZLOCKE_SPIN`: the deaths in bits 0 to 7, the
+spins used in bits 8 and 9, and in bits 10 to 13 the Badges the player had when
+the spin now held was earned. An older save reads zero, and is given the count
+of its fallen Pokemon the first time a counter is asked. A Pokemon that took the
+starter's slot carries place number 95 in the byte described above.
+[comeback-spin.md](comeback-spin.md) has the rules.
+
 ## Not yet moved, but expected to
 
 Listed so the next change can be planned rather than discovered:
