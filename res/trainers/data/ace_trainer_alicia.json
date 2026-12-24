@@ -12,13 +12,13 @@
         {
             "species": "SPECIES_DEWGONG",
             "form": 0,
-            "level": 54,
+            "level": 52,
             "item": "ITEM_SITRUS_BERRY",
             "moves": [
-                "MOVE_SURF",
-                "MOVE_ICE_BEAM",
-                "MOVE_ENCORE",
-                "MOVE_TOXIC"
+                "MOVE_WATERFALL",
+                "MOVE_ICICLE_SPEAR",
+                "MOVE_DISABLE",
+                "MOVE_AQUA_RING"
             ],
             "iv_scale": 240,
             "nature": "NATURE_SASSY",
@@ -28,7 +28,7 @@
         {
             "species": "SPECIES_LAPRAS",
             "form": 0,
-            "level": 55,
+            "level": 53,
             "item": "ITEM_LEFTOVERS",
             "moves": [
                 "MOVE_ICE_BEAM",
@@ -44,7 +44,7 @@
         {
             "species": "SPECIES_CLOYSTER",
             "form": 0,
-            "level": 55,
+            "level": 53,
             "item": "ITEM_KINGS_ROCK",
             "moves": [
                 "MOVE_ICICLE_SPEAR",

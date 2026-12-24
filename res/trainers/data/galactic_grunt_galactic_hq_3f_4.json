@@ -32,9 +32,9 @@
             "item": "ITEM_SITRUS_BERRY",
             "moves": [
                 "MOVE_HYPNOSIS",
-                "MOVE_PSYCHIC",
-                "MOVE_THUNDER_WAVE",
-                "MOVE_DRAIN_PUNCH"
+                "MOVE_NIGHTMARE",
+                "MOVE_HEX",
+                "MOVE_PSYBEAM"
             ],
             "iv_scale": 230,
             "nature": "NATURE_CALM",

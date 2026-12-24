@@ -47,10 +47,10 @@
             "level": 42,
             "item": "ITEM_CHARCOAL",
             "moves": [
-                "MOVE_TOXIC",
-                "MOVE_FLAMETHROWER",
-                "MOVE_SLUDGE_BOMB",
-                "MOVE_DRAGON_PULSE"
+                "MOVE_FLAME_BURST",
+                "MOVE_VENOSHOCK",
+                "MOVE_TORMENT",
+                "MOVE_TOXIC"
             ],
             "iv_scale": 251,
             "nature": "NATURE_RASH",
@@ -63,10 +63,10 @@
             "level": 43,
             "item": "ITEM_LIFE_ORB",
             "moves": [
-                "MOVE_DRAIN_PUNCH",
-                "MOVE_SUCKER_PUNCH",
+                "MOVE_REVENGE",
                 "MOVE_POISON_JAB",
-                "MOVE_ICE_PUNCH"
+                "MOVE_FAINT_ATTACK",
+                "MOVE_SCARY_FACE"
             ],
             "iv_scale": 251,
             "nature": "NATURE_LONELY",

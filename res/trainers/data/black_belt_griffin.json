@@ -15,10 +15,10 @@
             "level": 58,
             "item": "ITEM_EXPERT_BELT",
             "moves": [
-                "MOVE_FAKE_OUT",
-                "MOVE_DRAIN_PUNCH",
-                "MOVE_TRIPLE_AXEL",
-                "MOVE_U_TURN"
+                "MOVE_FORCE_PALM",
+                "MOVE_AERIAL_ACE",
+                "MOVE_POISON_JAB",
+                "MOVE_BULK_UP"
             ],
             "iv_scale": 255,
             "nature": "NATURE_NAIVE",
@@ -64,17 +64,17 @@
             "species": "SPECIES_HARIYAMA",
             "form": 0,
             "level": 59,
-            "item": "ITEM_FLAME_ORB",
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_FACADE",
-                "MOVE_CLOSE_COMBAT",
-                "MOVE_KNOCK_OFF",
-                "MOVE_BULLET_PUNCH"
+                "MOVE_FORCE_PALM",
+                "MOVE_SMELLING_SALT",
+                "MOVE_PAYBACK",
+                "MOVE_BULK_UP"
             ],
             "iv_scale": 255,
             "nature": "NATURE_BRAVE",
             "ball_seal": 0,
-            "ability": 2,
+            "ability": 1,
             "gender": "male"
         }
     ],

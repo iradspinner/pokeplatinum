@@ -1,15 +1,19 @@
 {
+  "ace_trainer_abel": {
+    "party": "the late trainers redraft, 2026-12-24"
+  },
   "ace_trainer_alicia": {
-    "party": "edited in the OxiDex team builder, 2026-11-01"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "ace_trainer_allen": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
   "ace_trainer_alyssa": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "ace_trainer_anton": {
-    "party": "edited in the OxiDex team builder, 2026-11-01"
+    "party": "the late trainers redraft, 2026-12-24",
+    "ai_flags": "the late trainers redraft, 2026-12-24"
   },
   "ace_trainer_arthur": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
@@ -21,7 +25,7 @@
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "ace_trainer_breanna": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "ace_trainer_brenda": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
@@ -33,13 +37,15 @@
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
   "ace_trainer_cesar": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24",
+    "ai_flags": "the late trainers redraft, 2026-12-24"
   },
   "ace_trainer_clarice": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "ace_trainer_dalton": {
-    "party": "edited in the OxiDex team builder, 2026-11-01"
+    "party": "the late trainers redraft, 2026-12-24",
+    "ai_flags": "the late trainers redraft, 2026-12-24"
   },
   "ace_trainer_dana": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
@@ -47,8 +53,12 @@
   "ace_trainer_dennis": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
+  "ace_trainer_destiny": {
+    "party": "the late trainers redraft, 2026-12-24",
+    "ai_flags": "the late trainers redraft, 2026-12-24"
+  },
   "ace_trainer_ernest": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "ace_trainer_felix": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
@@ -57,20 +67,31 @@
     "party": "edited in the OxiDex team builder, 2026-11-01"
   },
   "ace_trainer_graham": {
-    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "ace_trainer_isaiah": {
-    "party": "edited in the OxiDex team builder, 2026-11-01"
+    "party": "the late trainers redraft, 2026-12-24",
+    "ai_flags": "the late trainers redraft, 2026-12-24"
   },
   "ace_trainer_jake": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
   },
+  "ace_trainer_jasmin": {
+    "party": "the late trainers redraft, 2026-12-24"
+  },
   "ace_trainer_jonah": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24",
+    "ai_flags": "the late trainers redraft, 2026-12-24"
+  },
+  "ace_trainer_kassandra": {
+    "party": "the late trainers redraft, 2026-12-24"
+  },
+  "ace_trainer_keenan": {
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "ace_trainer_laura": {
-    "party": "edited in the OxiDex team builder, 2026-11-01"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "ace_trainer_maria": {
     "party": "edited in the OxiDex team builder, 2026-11-01"
@@ -81,22 +102,39 @@
   "ace_trainer_micah": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
+  "ace_trainer_monique": {
+    "party": "the late trainers redraft, 2026-12-24"
+  },
+  "ace_trainer_natasha": {
+    "party": "the late trainers redraft, 2026-12-24"
+  },
   "ace_trainer_olivia": {
-    "party": "edited in the OxiDex team builder, 2026-11-01"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "ace_trainer_rodolfo": {
-    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+    "party": "the late trainers redraft, 2026-12-24",
+    "ai_flags": "the late trainers redraft, 2026-12-24"
   },
   "ace_trainer_savannah": {
-    "ai_flags": "edited in the OxiDex team builder, 2026-11-01",
-    "party": "edited in the OxiDex team builder, 2026-11-01"
+    "ai_flags": "the late trainers redraft, 2026-12-24",
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "ace_trainer_sergio": {
     "party": "edited in the OxiDex team builder, 2026-11-01"
   },
   "ace_trainer_shannon": {
-    "party": "edited in the OxiDex team builder, 2026-10-31",
+    "party": "the late trainers redraft, 2026-12-24",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "ace_trainer_skylar": {
+    "party": "the late trainers redraft, 2026-12-24"
+  },
+  "ace_trainer_stefan": {
+    "party": "the late trainers redraft, 2026-12-24"
+  },
+  "ace_trainer_zachery": {
+    "party": "the late trainers redraft, 2026-12-24",
+    "ai_flags": "the late trainers redraft, 2026-12-24"
   },
   "aroma_lady_angela": {
     "party": "edited in the OxiDex team builder, 2026-10-30",
@@ -127,11 +165,11 @@
     "ai_flags": "Evaluate Attack for the early trainers (Ian, 2026-12-24)"
   },
   "battle_girl_tyler": {
-    "party": "edited in the OxiDex team builder, 2026-10-31",
+    "party": "the late trainers redraft, 2026-12-24",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
   },
   "beauty_cyndy": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "beauty_devon": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
@@ -184,7 +222,7 @@
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
   "black_belt_david": {
-    "party": "edited in the OxiDex team builder, 2026-10-31",
+    "party": "the late trainers redraft, 2026-12-24",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
   },
   "black_belt_davon": {
@@ -203,7 +241,7 @@
   },
   "black_belt_griffin": {
     "ai_flags": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22",
-    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "black_belt_jarrett": {
     "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
@@ -213,7 +251,7 @@
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
   "black_belt_kendal": {
-    "party": "edited in the OxiDex team builder, 2026-10-31",
+    "party": "the late trainers redraft, 2026-12-24",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
   },
   "black_belt_kyle": {
@@ -222,7 +260,7 @@
   },
   "black_belt_luke": {
     "ai_flags": "edited in the OxiDex team builder, 2026-11-01",
-    "party": "edited in the OxiDex team builder, 2026-11-01"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "black_belt_miles": {
     "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
@@ -242,7 +280,7 @@
     "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "black_belt_ricky": {
-    "party": "edited in the OxiDex team builder, 2026-10-31",
+    "party": "the late trainers redraft, 2026-12-24",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
   },
   "black_belt_sean": {
@@ -316,7 +354,7 @@
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
   "collector_ivan": {
-    "party": "edited in the OxiDex team builder, 2026-10-31",
+    "party": "the late trainers redraft, 2026-12-24",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
   },
   "collector_terry": {
@@ -412,7 +450,7 @@
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "double_team_zac_and_jen": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "dragon_tamer_clinton": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
@@ -542,28 +580,28 @@
     "class": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): B1F's talking grunt made a trainer at his own tile",
     "messages": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): B1F's talking grunt made a trainer at his own tile",
     "ai_flags": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): B1F's talking grunt made a trainer at his own tile",
-    "party": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): B1F's talking grunt made a trainer at his own tile"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "dummy_101": {
     "name": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): Veilstone's storage-key grunt fights before he drops the key",
     "class": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): Veilstone's storage-key grunt fights before he drops the key",
     "messages": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): Veilstone's storage-key grunt fights before he drops the key",
     "ai_flags": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): Veilstone's storage-key grunt fights before he drops the key",
-    "party": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): Veilstone's storage-key grunt fights before he drops the key"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "dummy_109": {
     "name": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): a new trainer at the foot of Acuity Lakefront's climb",
     "class": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): a new trainer at the foot of Acuity Lakefront's climb",
     "messages": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): a new trainer at the foot of Acuity Lakefront's climb",
     "ai_flags": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): a new trainer at the foot of Acuity Lakefront's climb",
-    "party": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): a new trainer at the foot of Acuity Lakefront's climb"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "dummy_115": {
     "name": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): the laboratory's male scientist made a trainer at its west neck",
     "class": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): the laboratory's male scientist made a trainer at its west neck",
     "messages": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): the laboratory's male scientist made a trainer at its west neck",
     "ai_flags": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): the laboratory's male scientist made a trainer at its west neck",
-    "party": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): the laboratory's male scientist made a trainer at its west neck"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "dummy_116": {
     "name": "HQ's split pass (Ian, 2026-11-02, docs/oxide/hq-split.md): Officer Phobos at the lobby's key door, beside Deimos",
@@ -679,20 +717,20 @@
   },
   "fisherman_brett": {
     "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
-    "party": "edited in the OxiDex team builder, 2026-12-23"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "fisherman_cody": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
   },
   "fisherman_cole": {
-    "party": "edited in the OxiDex team builder, 2026-12-23"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "fisherman_cory": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
   "fisherman_erick": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "fisherman_george": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
@@ -717,10 +755,10 @@
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
   "fisherman_travis": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "fisherman_walter": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "fisherman_zachary": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
@@ -744,7 +782,7 @@
   },
   "galactic_grunt_galactic_hq_1f": {
     "ai_flags": "edited in the OxiDex team builder, 2026-11-02",
-    "party": "edited in the OxiDex team builder, 2026-11-02"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "galactic_grunt_galactic_hq_2f_1": {
     "ai_flags": "edited in the OxiDex team builder, 2026-11-02",
@@ -765,17 +803,17 @@
     "party": "edited in the OxiDex team builder, 2026-11-02"
   },
   "galactic_grunt_galactic_hq_3f_3": {
-    "party": "edited in the OxiDex team builder, 2026-11-02"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "galactic_grunt_galactic_hq_3f_4": {
-    "party": "edited in the OxiDex team builder, 2026-11-02"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "galactic_grunt_galactic_hq_b2f_1": {
     "ai_flags": "edited in the OxiDex team builder, 2026-11-02",
-    "party": "edited in the OxiDex team builder, 2026-11-02"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "galactic_grunt_galactic_hq_b2f_2": {
-    "party": "edited in the OxiDex team builder, 2026-11-02"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "galactic_grunt_iron_island_1": {
     "party": "drafted for Ian, 2026-10-31; Ian's yes, 2026-11-01 (docs/oxide/archive/splits/barry5-riley.md)",
@@ -827,14 +865,14 @@
   },
   "galactic_grunt_mt_coronet_3f_1": {
     "ai_flags": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22",
-    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "galactic_grunt_mt_coronet_3f_2": {
     "ai_flags": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22",
-    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "galactic_grunt_mt_coronet_4f_1": {
-    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "galactic_grunt_mt_coronet_4f_2": {
     "ai_flags": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22",
@@ -854,7 +892,7 @@
     "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
   },
   "galactic_grunt_mt_coronet_tunnel_room_2": {
-    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "galactic_grunt_mt_coronet_tunnel_room_3": {
     "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
@@ -892,7 +930,7 @@
     "party": "edited in the OxiDex team builder, 2026-10-30"
   },
   "galactic_grunt_valor_lakefront": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "galactic_grunt_veilstone_city_1": {
     "party": "edited in the OxiDex team builder, 2026-10-29",
@@ -917,14 +955,14 @@
   },
   "guitarist_lonnie": {
     "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
-    "party": "edited in the OxiDex team builder, 2026-12-23"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "guitarist_preston": {
     "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
-    "party": "edited in the OxiDex team builder, 2026-12-23"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "guitarist_tony": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "hiker_alexander": {
     "ai_flags": "edited in the OxiDex team builder, 2026-11-02",
@@ -1155,7 +1193,7 @@
     "party": "edited in the OxiDex team builder, 2026-10-30"
   },
   "picnicker_summer": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "picnicker_tori": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
@@ -1259,7 +1297,7 @@
     "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "ranger_dwayne": {
-    "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "ranger_felicia": {
     "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
@@ -1375,10 +1413,10 @@
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
   "sailor_damian": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "sailor_luther": {
-    "party": "edited in the OxiDex team builder, 2026-12-23"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "sailor_marc": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
@@ -1390,7 +1428,7 @@
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
   "sailor_skyler": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "sailor_zachariah": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
@@ -1403,7 +1441,7 @@
   },
   "school_kid_forrest": {
     "items": "no bag items, as every worked Trainer (Ian's picks of 2026-12-22, 12A; docs/oxide/league-build.md)",
-    "party": "edited in the OxiDex team builder, 2026-12-23"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "school_kid_harrison": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
@@ -1413,10 +1451,11 @@
   },
   "school_kid_tiera": {
     "items": "no bag items, as every worked Trainer (Ian's picks of 2026-12-22, 12A; docs/oxide/league-build.md)",
-    "party": "edited in the OxiDex team builder, 2026-12-23"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "scientist_darrius": {
-    "party": "edited in the OxiDex team builder, 2026-11-02"
+    "party": "the late trainers redraft, 2026-12-24",
+    "ai_flags": "the late trainers redraft, 2026-12-24"
   },
   "scientist_fredrick": {
     "party": "edited in the OxiDex team builder, 2026-11-02"
@@ -1441,7 +1480,7 @@
     "party": "edited in the OxiDex team builder, 2026-11-01"
   },
   "skier_edward": {
-    "party": "edited in the OxiDex team builder, 2026-11-01"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "skier_kaitlyn": {
     "party": "edited in the OxiDex team builder, 2026-11-01"
@@ -1455,7 +1494,7 @@
     "party": "edited in the OxiDex team builder, 2026-11-01"
   },
   "skier_shawn": {
-    "party": "edited in the OxiDex team builder, 2026-11-01"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "socialite_reina": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
@@ -1527,7 +1566,7 @@
     "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "swimmer_mary": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "swimmer_miranda": {
     "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
@@ -1559,7 +1598,7 @@
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
   "swimmer_vincent": {
-    "party": "edited in the OxiDex team builder, 2026-10-31",
+    "party": "the late trainers redraft, 2026-12-24",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
   },
   "swimmer_wade": {
@@ -1573,10 +1612,10 @@
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "tuber_caitlyn": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "tuber_chelsea": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "tuber_conner": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
@@ -1586,7 +1625,7 @@
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "tuber_jacky": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "tuber_jared": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
@@ -1610,7 +1649,7 @@
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "veteran_brian": {
-    "party": "edited in the OxiDex team builder, 2026-10-31",
+    "party": "the late trainers redraft, 2026-12-24",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
   },
   "veteran_clayton": {
@@ -1639,7 +1678,7 @@
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
   },
   "worker_brendon": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "worker_colin": {
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31",
@@ -1652,7 +1691,7 @@
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
   "worker_gary": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "worker_gerardo": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
@@ -1662,7 +1701,7 @@
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
   "worker_jackson": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "worker_mason": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
@@ -1671,7 +1710,7 @@
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
   "worker_quentin": {
-    "party": "edited in the OxiDex team builder, 2026-10-31"
+    "party": "the late trainers redraft, 2026-12-24"
   },
   "young_couple_mike_and_nat": {
     "party": "edited in the OxiDex team builder, 2026-10-29"

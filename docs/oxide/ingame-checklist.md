@@ -77,7 +77,7 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   ([save-maker.md](save-maker.md), "The pictures").
 - [ ] **Fairy.** A Dragon move does nothing to Clefairy or Ralts, a Poison or
   Steel move does double, the summary screen reads FAIRY, and the Pokedex info
-  page shows the NORMAL plate (the known gap) rather than garbage. The Poketch
+  page shows the FAIRY plate (NORMAL until 2026-12-24). The Poketch
   move tester agrees with the battle engine.
   **The battle parts pass** in the self-playing kit (2026-12-22, check 13).
   Left: the summary's FAIRY, the Pokedex plate and the Poketch move tester.
@@ -1193,8 +1193,8 @@ no game played.
   Tyranitar Dark/Rock, Sceptile Grass/Dragon, Masquerain Bug/Water, Trapinch
   Bug/Ground, Vibrava Bug/Flying, Flygon Bug/Dragon, Milotic Water/Dragon,
   Glalie Ice/Rock, Luxray Electric/Dark, and Uxie, Mesprit and Azelf
-  Psychic/Fairy. The Pokedex's info page shows the NORMAL plate for Fairy, the
-  known gap in Phase 4's Fairy entry.
+  Psychic/Fairy. The Pokedex's info page shows the FAIRY plate
+  since 2026-12-24.
   **Passed in part 2026-12-22** by reading the files: the types, in the built data. Left: how one looks in battle and on its summary.
   **Passed 2026-12-24** in the cloud emulator, from made saves
   (`save-maker.md`).
