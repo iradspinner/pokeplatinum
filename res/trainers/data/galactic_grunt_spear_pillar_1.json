@@ -24,6 +24,7 @@
                 "MOVE_BRAVE_BIRD"
             ],
             "iv_scale": 205,
+            "nature": "NATURE_JOLLY",
             "ball_seal": 0,
             "ability": 1,
             "gender": null
@@ -40,6 +41,7 @@
                 "MOVE_MUDDY_WATER"
             ],
             "iv_scale": 242,
+            "nature": "NATURE_BOLD",
             "ball_seal": 0,
             "ability": 1,
             "gender": null
@@ -56,6 +58,7 @@
                 "MOVE_EXPLOSION"
             ],
             "iv_scale": 251,
+            "nature": "NATURE_HASTY",
             "ball_seal": 0,
             "ability": 1,
             "gender": null

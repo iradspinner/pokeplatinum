@@ -24,6 +24,7 @@
                 "MOVE_LIGHT_SCREEN"
             ],
             "iv_scale": 248,
+            "nature": "NATURE_MILD",
             "ball_seal": 0,
             "ability": 2,
             "gender": null
@@ -40,6 +41,7 @@
                 "MOVE_LEAF_STORM"
             ],
             "iv_scale": 254,
+            "nature": "NATURE_NAUGHTY",
             "ball_seal": 0,
             "ability": 1,
             "gender": null
@@ -56,6 +58,7 @@
                 "MOVE_FLAIL"
             ],
             "iv_scale": 252,
+            "nature": "NATURE_ADAMANT",
             "ball_seal": 0,
             "ability": 1,
             "gender": null

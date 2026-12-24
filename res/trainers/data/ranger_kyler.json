@@ -5,7 +5,8 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT"
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_CHECK_HP"
     ],
     "double_battle": false,
     "party": [
@@ -13,43 +14,49 @@
             "species": "SPECIES_EXEGGUTOR",
             "form": 0,
             "level": 57,
-            "item": null,
+            "item": "ITEM_LIGHT_CLAY",
             "moves": [
+                "MOVE_REFLECT",
                 "MOVE_LIGHT_SCREEN",
-                "MOVE_SYNTHESIS",
                 "MOVE_PSYCHIC",
-                "MOVE_LEAF_STORM"
+                "MOVE_EXPLOSION"
             ],
             "iv_scale": 251,
-            "ball_seal": 0
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 1
         },
         {
             "species": "SPECIES_ZANGOOSE",
             "form": 0,
             "level": 57,
-            "item": null,
+            "item": "ITEM_TOXIC_ORB",
             "moves": [
-                "MOVE_DETECT",
-                "MOVE_SLASH",
+                "MOVE_FACADE",
+                "MOVE_CLOSE_COMBAT",
                 "MOVE_X_SCISSOR",
-                "MOVE_CLOSE_COMBAT"
+                "MOVE_QUICK_ATTACK"
             ],
             "iv_scale": 246,
-            "ball_seal": 0
+            "nature": "NATURE_JOLLY",
+            "ball_seal": 0,
+            "ability": 3
         },
         {
             "species": "SPECIES_FERALIGATR",
             "form": 0,
             "level": 57,
-            "item": null,
+            "item": "ITEM_LUM_BERRY",
             "moves": [
+                "MOVE_DRAGON_DANCE",
+                "MOVE_LIQUIDATION",
                 "MOVE_CRUNCH",
-                "MOVE_AQUA_TAIL",
-                "MOVE_SUPERPOWER",
                 "MOVE_ICE_FANG"
             ],
             "iv_scale": 254,
-            "ball_seal": 0
+            "nature": "NATURE_LONELY",
+            "ball_seal": 0,
+            "ability": 2
         }
     ],
     "messages": [
