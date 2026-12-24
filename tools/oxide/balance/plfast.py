@@ -27,6 +27,8 @@ a small share for the damage done, so losing counts far above fainting (Ian,
 The trial scripts, the measurements and what did not work are in the project's
 files under reports/tree-search/.
 """
+import functools
+import marshal
 import math
 import os
 import random
@@ -47,6 +49,29 @@ TURN_CAP = 150
 DEPTH_CAP = 80
 CROWDED = 25000      # positions kept before a reading's graph starts afresh
 PLAYER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "plfast_player.npz")
+
+ENGINE = None        # plengine, once it is on: the search in C
+IN_C = []            # the functions below and elsewhere that it runs whole
+
+
+def in_c(fn):
+    """A function of a search that the C engine runs from start to end, where
+    the search it is given is the engine's. Its other arguments and what it
+    returns are plain values and battles, copied across."""
+    IN_C.append(fn)
+
+    @functools.wraps(fn)
+    def run(search, *args, **kw):
+        there = getattr(search, "run", None)
+        return there(fn, args, kw) if there else fn(search, *args, **kw)
+    return run
+
+
+def new_search(start, features, value=None, hints=None, seed=0, keep=False, extra=0, kind=None):
+    """A Search, or its double in C once the engine is on."""
+    s = (kind or Search)(start, features, value, hints, seed, keep, extra)
+    return ENGINE.Search(s) if ENGINE else s
+
 
 STAGES = ("atk", "def", "spa", "spd", "spe")
 WEATHERS = ("Rain", "Sun", "Sand", "Hail")
@@ -472,42 +497,62 @@ class Search:
         theirs = sum(m.hp / m.maxhp for m in b.b.mons if m.hp > 0)
         return 0.15 + 0.7 * mine / (mine + theirs + 1e-9)
 
+    def size(self):
+        return len(self.nodes)
+
+    def forget(self):
+        """Drop the graph, keeping what was learned about the options."""
+        self.nodes.clear()
+
+    def key(self, b, waiting):
+        """What tells this position from others in the graph. A graph of a
+        million positions holds no whole keys but their hashes, taken of the
+        written-out key because Python hashes -1 and -2 alike, and a stat
+        stage can be either."""
+        k = (plplan.merge_key(b), waiting)
+        return hash(marshal.dumps(k, 2)) if self.keep else k
+
     def get(self, b, waiting, parent=None):
         """(this position's node, whether it is new)."""
-        k = (plplan.merge_key(b), waiting)
-        if self.keep:
-            k = hash(k)              # a graph of a million positions holds no whole keys
+        k = self.key(b, waiting)
         nd = self.nodes.get(k)
         if nd is not None:
             return nd, False
         nd = Node()
-        nd.b, nd.waiting, nd.acts, nd.n, nd.odds = share(b, parent), waiting, None, 0, None
-        nd.x = np.array(self.features(b, waiting), np.float32)
-        nd.v = nd.v0 = self.judge(nd.x, b)
+        nd.waiting, nd.acts, nd.n, nd.odds = waiting, None, 0, None
+        x = np.array(self.features(b, waiting), np.float32)
+        nd.v = nd.v0 = self.judge(x, b)
+        self.store(nd, b, x, parent)
         self.nodes[k] = nd
+        return self.nodes[k], True
+
+    def store(self, nd, b, x, parent):
+        """Put a new node's position and its row away."""
+        nd.b, nd.x = share(b, parent), x
         if self.keep:
             self.loose.append(nd)
-        return nd, True
 
-    def _unpacked(self, nd):
+    def row(self, nd):
+        """The row that stands for a node's position."""
+        return nd.x
+
+    def position(self, nd):
+        """A node's position, whole."""
         if type(nd.b) is Packed:
             nd.b = self.packer.unpack(nd.b)
             self.loose.append(nd)
         return nd.b
 
     def pack(self):
-        """Pack the kept positions made or used since the last time, dropping
-        the trainer's odds where a position is hardly used."""
+        """Pack the kept positions made or used since the last time."""
         seen = {}
         for nd in self.loose:
-            if nd.n < 12:
-                nd.odds = None
             nd.b = self.packer.pack(nd.b, seen)
         self.loose = []
 
     def open(self, nd):
         """List a position's options, ranked by how they did elsewhere."""
-        b = self._unpacked(nd)
+        b = self.position(nd)
         nd.acts = ([("rep", i) for i, m in enumerate(b.p.mons) if m.hp > 0 and i != b.p.active] if nd.waiting
                    else plplan.options(b))
         k = len(nd.acts)
@@ -529,7 +574,7 @@ class Search:
         nd.odds = {} if nd.odds is None else nd.odds
         k = tuple(sorted(quick.items()))
         if k not in nd.odds:
-            c = plplan.clone(nd.b)
+            c = plplan.clone(self.position(nd))
             c.quick = quick
             nd.odds[k] = plplan.ai_distribution(c)
         return nd.odds[k]
@@ -537,7 +582,7 @@ class Search:
     def draw(self, nd, i):
         """One new outcome of option i at the game's odds: (a node, whether
         new) or (a finished fight's worth, False)."""
-        a, parent = nd.acts[i], self._unpacked(nd)
+        a, parent = nd.acts[i], self.position(nd)
         c = plplan.clone(parent)
         self.turns += 1
         c.dice, c.rng = pl.RunDice(self.rng, luck="real"), self.rng
@@ -728,7 +773,7 @@ def play(search, start, seed, looks=LOOKS, luck="real", wander=0.0):
 
     while b.turn < TURN_CAP and b.p.alive() and b.b.alive():
         if len(search.nodes) > CROWDED and not search.keep:
-            search.nodes.clear()
+            search.forget()
         nd, i = think(False)
         a = nd.acts[i]
         line.append((b.turn, b.p.cur().species, a[1].name if a[0] == "move" else "to " + b.p.mons[a[1]].species))
@@ -744,6 +789,28 @@ def play(search, start, seed, looks=LOOKS, luck="real", wander=0.0):
             "visited": visited, "at": at, "luck": luck_, "line": line}
 
 
+@in_c
+def read_one(search, start, seed, looks=LOOKS, luck="real"):
+    """One fight of a reading: play's result without the graph's nodes."""
+    return {k: v for k, v in play(search, start, seed, looks, luck).items() if k != "visited"}
+
+
+@in_c
+def race_fight(search, starts, seed, looks):
+    """(worth, won, faints, lead) of one fight led by whoever looks best from
+    these openings, one for each lead, after `looks` looks spread over them."""
+    roots = [search.get(plplan.clone(b), False)[0] for b in starts]
+    tried = [1] * len(roots)
+    for _ in range(looks):
+        lg = math.log(sum(tried) + 1)
+        i = max(range(len(roots)), key=lambda i: roots[i].v + EXPLORE * math.sqrt(lg / tried[i]))
+        search.sim(roots[i])
+        tried[i] += 1
+    lead = max(range(len(roots)), key=lambda i: roots[i].v - CAUTION / math.sqrt(tried[i]))
+    r = play(search, starts[lead], seed)
+    return r["worth"], r["won"], r["deaths"], lead
+
+
 def read(st, team, boss_keys, flags, lead, fights=100, value=None, features=None, hints=None, seed0=3000,
          looks=LOOKS, luck="real"):
     """[play's result for each of `fights` seeds from seed0]: a six read on
@@ -753,9 +820,8 @@ def read(st, team, boss_keys, flags, lead, fights=100, value=None, features=None
     if value is None:
         features = RaceFeatures(st, team, boss_keys)
         value = SharedValue(features)
-    s = Search(start, features, value, hints, seed=1)
-    return [{k: v for k, v in play(s, start, seed, looks, luck).items() if k != "visited"}
-            for seed in range(seed0, seed0 + fights)]
+    s = new_search(start, features, value, hints, seed=1)
+    return [read_one(s, start, seed, looks, luck) for seed in range(seed0, seed0 + fights)]
 
 
 def summary(rows):

@@ -70,11 +70,44 @@ def feed(fight, ends):
         nd.out[i].append(float(z) / plfast.DISCOUNT)
 
 
+@plfast.in_c
+def endgame(search, start, rng, foes):
+    """Look from a made-up position as a decision in a fight does."""
+    nd, _new = search.get(scatter(start, rng, foes), False)
+    for _ in range(plfast.LOOKS):
+        search.sim(nd)
+
+
+@plfast.in_c
+def lesson(search, start, seed):
+    """One practice fight: (won, the rows of the positions it chose at, what
+    each is to be taught as)."""
+    p = plfast.play(search, start, seed, wander=WANDER)
+    ends = luck_free(p)
+    feed(p, ends)
+    return (p["won"], [search.row(nd) for nd, _i in p["visited"]],
+            [ENDING_SHARE * z + (1 - ENDING_SHARE) * nd.v for (nd, _i), z in zip(p["visited"], ends)])
+
+
+def used(search, rng):
+    """(rows, worths) of the graph's positions looked into often enough to
+    teach from, a sample of FIT where there are more."""
+    if hasattr(search, "used"):
+        return search.used(USED, FIT, rng)
+    nodes = [x for x in search.nodes.values() if x.n >= USED]
+    if len(nodes) > FIT:
+        nodes = [nodes[j] for j in rng.choice(len(nodes), FIT, replace=False)]
+    return np.stack([x.x for x in nodes]), np.array([x.v for x in nodes], np.float32)
+
+
 def settle(search, value, sweeps=60, caution=0.04, chunk=20000):
     """Value every stored position by the new network, then pass the values
     back through every stored outcome until they stop moving: each option is
     the average of its outcomes, each position its best option's worth, mixed
     with the network's own word while that option has few outcomes."""
+    if hasattr(search, "settle"):
+        search.settle(value, sweeps, caution)
+        return
     nodes = list(search.nodes.values())
     n, at = len(nodes), {id(x): i for i, x in enumerate(nodes)}
     v0 = np.concatenate([value.many(np.stack([x.x for x in nodes[i:i + chunk]]))
@@ -129,19 +162,11 @@ class Lessons:
         self.search, self.seed, self.rng = search, seed, np.random.default_rng(seed)
         self.rows, self.worth, self.value = [], [], None
 
-    def add(self, fight, ends):
-        for (nd, _i), z in zip(fight["visited"], ends):
-            self.rows.append(nd.x)
-            self.worth.append(ENDING_SHARE * z + (1 - ENDING_SHARE) * nd.v)
-
     def teach(self, epochs, lr):
         """One lesson, then every stored position valued again."""
         del self.rows[:-ENDINGS], self.worth[:-ENDINGS]
-        used = [x for x in self.search.nodes.values() if x.n >= USED]
-        if len(used) > FIT:
-            used = [used[j] for j in self.rng.choice(len(used), FIT, replace=False)]
-        rows, worth = np.stack([x.x for x in used]), np.array([x.v for x in used], np.float32)
-        weight = np.full(len(used), 0.5 if self.rows else 1.0, np.float32)
+        rows, worth = used(self.search, self.rng)
+        weight = np.full(len(rows), 0.5 if self.rows else 1.0, np.float32)
         if self.rows:
             rows = np.concatenate([rows, np.array(self.rows, np.float32)])
             worth = np.concatenate([worth, np.array(self.worth, np.float32)])
@@ -164,7 +189,7 @@ class Trained:
         """A search with what was learned and an empty graph, for this fight
         or, given its opening, for the fight after a patch."""
         s = self.search
-        return plfast.Search(start or s.start, features or s.features, self.value, s.hints, seed=1)
+        return plfast.new_search(start or s.start, features or s.features, self.value, s.hints, seed=1)
 
 
 def practise(st, team, boss_keys, flags, lead, seed=0, rounds=ROUNDS, fights=FIGHTS, endgames=ENDGAMES, log=None):
@@ -173,30 +198,27 @@ def practise(st, team, boss_keys, flags, lead, seed=0, rounds=ROUNDS, fights=FIG
     plplan.reset()
     start = plfast.opening(st, team, boss_keys, flags, lead)
     rng = random.Random(seed)
-    s = plfast.Search(start, plfast.Features(st, team, boss_keys), seed=seed + 1, keep=True, extra=EXTRA)
+    s = plfast.new_search(start, plfast.Features(st, team, boss_keys), seed=seed + 1, keep=True, extra=EXTRA)
     lessons = Lessons(s, seed)
     for foes in range(1, len(start.b.mons) + 1):
         for _ in range(endgames):
-            nd, _new = s.get(scatter(start, rng, foes), False)
-            for _ in range(plfast.LOOKS):
-                s.sim(nd)
+            endgame(s, start, rng, foes)
             s.pack()
         lessons.teach(12 if foes < 3 else 6, RATE[0])
     out, played = Trained(s, None), 0
     for r in range(rounds):
         won = 0
         for _ in range(fights):
-            p = plfast.play(s, start, 10 ** 6 + seed * 10 ** 5 + played, wander=WANDER)
+            w, rows, worth = lesson(s, start, 10 ** 6 + seed * 10 ** 5 + played)
             played += 1
-            won += p["won"]
-            ends = luck_free(p)
-            feed(p, ends)
-            lessons.add(p, ends)
+            won += w
+            lessons.rows += rows
+            lessons.worth += worth
             s.pack()
         err = lessons.teach(6, RATE[0] * (RATE[1] / RATE[0]) ** (r / max(1, rounds - 1)))
         out.rounds.append(won / fights)
         if log:
-            log(f"  practice round {r + 1}: {won} of {fights} won, {len(s.nodes)} positions, error {err:.3f}, "
+            log(f"  practice round {r + 1}: {won} of {fights} won, {s.size()} positions, error {err:.3f}, "
                 f"{time.process_time() - t0:.0f} s")
     out.value, out.seconds = lessons.value, time.process_time() - t0
     s.extra = 0
@@ -207,5 +229,4 @@ def read(trained, fights=100, seed0=3000, luck="real", start=None, features=None
     """[plfast.play's result for each seed] with what practice learned, on a
     fresh graph and dice it has not seen."""
     s = trained.fresh(start, features)
-    return [{k: v for k, v in plfast.play(s, s.start, seed, luck=luck).items() if k != "visited"}
-            for seed in range(seed0, seed0 + fights)]
+    return [plfast.read_one(s, s.start, seed, luck=luck) for seed in range(seed0, seed0 + fights)]

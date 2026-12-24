@@ -85,12 +85,12 @@ def too_many(st, setup):
 
 # ---- the jobs ------------------------------------------------------------------------------------------
 
-def _shared_search(st, setup, starts=None, **how):
+def _shared_search(st, setup, **how):
     """(the six's opening, a search with the shared player on it)."""
     s, j = state(st, setup), _JOB
     start = plfast.opening(s, setup.team, j["boss_keys"], j["flags"], setup.lead or 0)
     features = plfast.RaceFeatures(s, setup.team, j["boss_keys"])
-    return s, start, plfast.Search(start, features, plfast.SharedValue(features), **how)
+    return s, start, plfast.new_search(start, features, plfast.SharedValue(features), **how)
 
 
 def _play_job(args):
@@ -100,7 +100,7 @@ def _play_job(args):
     _s, start, search = _shared_search(_JOB["st"], setup, seed=1)
     out = []
     for seed in seeds:
-        r = plfast.play(search, start, seed)
+        r = plfast.read_one(search, start, seed)
         out.append((r["worth"], r["won"], r["deaths"]))
     return out
 
@@ -113,19 +113,7 @@ def _race_job(args):
     plplan.reset()
     s, _start, search = _shared_search(_JOB["st"], setup, seed=1, hints=hints)
     starts = [plfast.opening(s, setup.team, _JOB["boss_keys"], _JOB["flags"], i) for i in range(len(setup.team))]
-    out = []
-    for seed in seeds:
-        roots = [search.get(plplan.clone(b), False)[0] for b in starts]
-        tried = [1] * len(roots)
-        for _ in range(LEAD_LOOKS):
-            lg = math.log(sum(tried) + 1)
-            i = max(range(len(roots)), key=lambda i: roots[i].v + plfast.EXPLORE * math.sqrt(lg / tried[i]))
-            search.sim(roots[i])
-            tried[i] += 1
-        lead = max(range(len(roots)), key=lambda i: roots[i].v - plfast.CAUTION / math.sqrt(tried[i]))
-        r = plfast.play(search, starts[lead], seed)
-        out.append((r["worth"], r["won"], r["deaths"], lead))
-    return out, search.hints
+    return [plfast.race_fight(search, starts, seed, LEAD_LOOKS) for seed in seeds], search.hints
 
 
 def _practice_job(args):
@@ -227,30 +215,34 @@ def race(st, sixes, slots, moves, pool, seed=0, log=print, how=RACE):
 
 class _Prober(plfast.Search):
     """A search that can also weigh a single turn at a position without adding
-    to its graph."""
-    peeking = False
+    to its graph, and notes where each member chose (`reached`)."""
+
+    def __init__(self, *how):
+        super().__init__(*how)
+        self.peeking, self.reached = False, [[] for _ in self.start.p.mons]
 
     def get(self, b, waiting, parent=None):
         if not self.peeking:
             return super().get(b, waiting, parent)
-        nd = self.nodes.get(hash((plplan.merge_key(b), waiting)))
+        nd = self.nodes.get(self.key(b, waiting))
         if nd is not None and nd.n > 2:
             return nd.v, False
-        return self.value.one(np.array(self.features(b, waiting), np.float32)), False
+        return self.judge(np.array(self.features(b, waiting), np.float32), b), False
 
     def after(self, b, act, seeds):
         """What this option is worth at b on each of these dice, after one
         turn."""
         nd = plfast.Node()
         nd.b, nd.waiting, nd.acts, nd.n, nd.odds = b, False, [act], 0, None
-        rng, self.peeking, out = self.rng, True, []
-        try:
-            for seed in seeds:
-                self.rng = random.Random(seed)
-                out.append(plfast.DISCOUNT * self.draw(nd, 0)[0])
-        finally:
-            self.rng, self.peeking = rng, False
-        return out
+        return [self.once(nd, seed) for seed in seeds]
+
+    def once(self, nd, seed):
+        """One turn of a node's only option on these dice, and what it is
+        worth from there."""
+        rng, self.rng, self.peeking = self.rng, random.Random(seed), True
+        worth = plfast.DISCOUNT * self.draw(nd, 0)[0]
+        self.rng, self.peeking = rng, False
+        return worth
 
 
 def _beside(b, name):
@@ -268,6 +260,58 @@ def _beside(b, name):
     return c, ("move", mv)
 
 
+@plfast.in_c
+def probe_fight(search, start, seed):
+    """Play one fight, noting the positions each member had a free choice at."""
+    p = plfast.play(search, start, seed)
+    plfastlearn.feed(p, plfastlearn.luck_free(p))
+    for nd, _i in p["visited"]:
+        if nd.waiting:
+            continue
+        b = search.position(nd)
+        me = b.p.cur()
+        if fightai.forced_choice(me) is None and me.choice is None and me.encore is None:
+            search.reached[b.p.active].append(search.key(b, False))
+
+
+@plfast.in_c
+def reached(search):
+    """How many positions each member was noted at."""
+    return [len(x) for x in search.reached]
+
+
+@plfast.in_c
+def first_tries(search, member, which, names):
+    """What each of these moves is worth over the option in hand, summed over
+    these of the member's positions, on one die a position."""
+    out = [0.0] * len(names)
+    for j, k in enumerate(which):
+        nd = search.nodes[search.reached[member][k]]
+        b = search.position(nd)
+        now = max((q for q, n in zip(nd.q, nd.tried) if n), default=nd.v)
+        for i, m in enumerate(names):
+            got = _beside(b, m)
+            if got:
+                out[i] += max(-0.05, search.after(got[0], got[1], [j * 31 + 7])[0] - now)
+    return out
+
+
+@plfast.in_c
+def tries(search, member, which, names):
+    """For each of these positions, the worth on four dice of each of these
+    moves (None where it cannot be used), then of the two best switches."""
+    out = []
+    for j, k in enumerate(which):
+        nd, dice, row = search.nodes[search.reached[member][k]], [j * 97 + i for i in range(4)], []
+        b = search.position(nd)
+        for m in names:
+            got = _beside(b, m)
+            row.append(search.after(got[0], got[1], dice) if got else None)
+        switches = sorted((-q, i) for i, (q, t) in enumerate(zip(nd.q, nd.tried)) if t and nd.acts[i][0] == "switch")
+        out.append((row, [search.after(b, nd.acts[i], dice) for _q, i in switches[:2]]))
+    return out
+
+
 def _probe_job(args):
     """{member: [(gain, four moves)] best first}: the sets that would be worth
     most at the positions this six reaches, `gain` against its own set, in
@@ -277,51 +321,37 @@ def _probe_job(args):
     s = state(_JOB["st"], setup)
     start = plfast.opening(s, setup.team, _JOB["boss_keys"], _JOB["flags"], setup.lead)
     features = plfast.RaceFeatures(s, setup.team, _JOB["boss_keys"])
-    search = _Prober(start, features, plfast.SharedValue(features), seed=seed, keep=True)
-    reached = {k: [] for k in setup.team}
+    search = plfast.new_search(start, features, plfast.SharedValue(features), seed=seed, keep=True, kind=_Prober)
     for i in range(PROBE_FIGHTS):
-        p = plfast.play(search, start, 7000 + 100 * seed + i)
-        plfastlearn.feed(p, plfastlearn.luck_free(p))
-        for nd, _i in p["visited"]:
-            me = nd.b.p.cur() if not nd.waiting else None
-            if me and fightai.forced_choice(me) is None and me.choice is None and me.encore is None:
-                reached[setup.team[nd.b.p.active]].append(nd)
+        probe_fight(search, start, 7000 + 100 * seed + i)
+    counts = reached(search)
     rng = random.Random(seed)
     idle = plteam.IDLE | plteam.idle_sports(s, _JOB["boss_keys"])
     out = {}
-    for k, four in zip(setup.team, setup.moves):
-        nodes = reached[k]
-        often = len(nodes) / PROBE_FIGHTS
-        nodes = rng.sample(nodes, POSITIONS) if len(nodes) > POSITIONS else nodes
+    for i, (k, four) in enumerate(zip(setup.team, setup.moves)):
+        which = list(range(counts[i]))
+        often = len(which) / PROBE_FIGHTS
+        which = rng.sample(which, POSITIONS) if len(which) > POSITIONS else which
         pool_ = [m for m in _JOB["pools"][k] if m not in idle or m in four]
-        out[k] = _best_sets(search, nodes, often, list(four), pool_) if len(nodes) >= 4 else []
+        out[k] = _best_sets(search, i, which, often, list(four), pool_) if len(which) >= 4 else []
     return out
 
 
-def _best_sets(search, nodes, often, four, pool_):
+def _best_sets(search, member, which, often, four, pool_):
     """The sets of four from this pool, by what they are worth at these
     positions. Two dice pick each position's best option and two others say
     what it is worth, both ways round, since the best of many rough numbers
     is mostly the luckiest."""
-    first = {m: 0.0 for m in pool_ if m not in four}
-    for j, nd in enumerate(nodes[:36]):
-        now = max((q for q, n in zip(nd.q, nd.tried) if n), default=nd.v)
-        for m in first:
-            got = _beside(nd.b, m)
-            if got:
-                first[m] += max(-0.05, search.after(*got, [j * 31 + 7])[0] - now)
+    others = [m for m in dict.fromkeys(pool_) if m not in four]
+    first = dict(zip(others, first_tries(search, member, which[:36], others)))
     names = sorted(first, key=lambda m: -first[m])[:SHORT] + four
-    n, z = len(nodes), len(names)
+    n, z = len(which), len(names)
     worth = np.full((n, z + 1, 4), np.nan)          # the last column is its best switch
-    for j, nd in enumerate(nodes):
-        dice = [j * 97 + i for i in range(4)]
-        for i, m in enumerate(names):
-            got = _beside(nd.b, m)
-            if got:
-                worth[j, i] = search.after(*got, dice)
-        out = sorted((-q, i) for i, (q, t) in enumerate(zip(nd.q, nd.tried)) if t and nd.acts[i][0] == "switch")
-        for _q, i in out[:2]:
-            w = np.array(search.after(nd.b, nd.acts[i], dice))
+    for j, (row, switches) in enumerate(tries(search, member, which, names)):
+        for i, w in enumerate(row):
+            if w is not None:
+                worth[j, i] = w
+        for w in map(np.array, switches):
             if np.isnan(worth[j, z]).any() or w.mean() > worth[j, z].mean():
                 worth[j, z] = w
     with warnings.catch_warnings():
@@ -501,8 +531,8 @@ def read_again(st, boss_keys, flags, player, seeds, luck="real"):
         features = plfast.RaceFeatures(s, setup.team, boss_keys)
         value = plfast.SharedValue(features)
     hints = {k: list(v) for k, v in player["hints"].items()}
-    search = plfast.Search(start, features, value, hints, seed=1)
-    return [{k: v for k, v in plfast.play(search, start, seed, luck=luck).items() if k != "visited"} for seed in seeds]
+    search = plfast.new_search(start, features, value, hints, seed=1)
+    return [plfast.read_one(search, start, seed, luck=luck) for seed in seeds]
 
 
 def save_player(path, player):
@@ -539,18 +569,24 @@ def _start(st, keys, boss_keys, flags, pools):
 
 
 def search(st, keys, boss_keys, flags, procs=None, out_dir=None, seed=0, sixes=None, log=print, race_how=None,
-           rounds=TUNE_ROUNDS, practice=None, keep=SIXES):
+           rounds=TUNE_ROUNDS, practice=None, keep=SIXES, in_c=True):
     """One fight on one box, start to finish: {"winner", "winner_keys",
     "moves", "items", "lead", "real", "unlucky", "rows", "tuned", "minutes"
-    ...}. `sixes` replaces the screen's top sixes."""
+    ...}. `sixes` replaces the screen's top sixes. The fights are played in C
+    (plengine) unless `in_c` is off or this machine has no compiler."""
+    from . import plengine                           # it reads this module
     t0 = time.time()
+    quick = plengine.start() if in_c else plengine.stop()
     st = dict(st, moves=dict(st["moves"]), pokemon=dict(st["pokemon"]))
     pools = {k: list(st["moves"][k]) for k in keys}
     top, _scores, M, moves = plteam.screen(st, keys, boss_keys)
     slots = plteam.Slots(st, keys, M)
     _start(st, keys, boss_keys, flags, pools)
+    if quick:                                        # what the workers would each work out again
+        plengine.prepare(st)
+        _play_job((with_items(st, top[0], {k: moves[k] for k in top[0]}), [0]))
     name = lambda k: plteam.member_name(st["pokemon"][k])
-    log(f"  screened {len(keys)} in {time.time() - t0:.0f} s")
+    log(f"  screened {len(keys)} in {time.time() - t0:.0f} s; fights are played in {'C' if quick else 'Python'}")
     took = {"screen": time.time() - t0}
     with plplan.fork_pool(procs or plplan.pool_size()) as pool:
         t = time.time()
