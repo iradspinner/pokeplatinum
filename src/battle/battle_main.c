@@ -1088,6 +1088,7 @@ static void BattleSys_New(BattleSystem *battleSys, FieldBattleDTO *dto)
             mon = Party_GetPokemonBySlotIndex(dto->parties[i], slot);
             gender = Pokemon_GetGender(mon);
             Pokemon_SetValue(mon, MON_DATA_GENDER, &gender);
+            battleSys->startingItems[i][slot] = Pokemon_GetValue(mon, MON_DATA_HELD_ITEM, NULL);
         }
     }
 
