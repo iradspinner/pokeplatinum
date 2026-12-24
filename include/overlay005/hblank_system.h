@@ -24,6 +24,7 @@ HBlankSystem *HBlankSystem_New(enum HeapID heapID);
 void HBlankSystem_Delete(HBlankSystem *hBlankSystem);
 void HBlankSystem_Start(HBlankSystem *hBlankSystem);
 void HBlankSystem_Stop(HBlankSystem *hBlankSystem);
+BOOL HBlankSystem_IsBendingPicture(const HBlankSystem *hBlankSystem);
 HBlankTask *HBlankSystem_StartTask(HBlankSystem *hBlankSystem, HBlankCallback callback, void *param);
 void HBlankTask_Delete(HBlankTask *hBlankSystem);
 

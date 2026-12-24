@@ -69,6 +69,19 @@ void HBlankTask_Delete(HBlankTask *task)
     HBlankTask_Init(task);
 }
 
+// Platinum Oxide: whether a battle's opening wipe, or another effect that bends
+// the picture line by line, is on.
+BOOL HBlankSystem_IsBendingPicture(const HBlankSystem *hBlankSystem)
+{
+    int used = 0;
+
+    for (int i = 0; i < MAX_HBLANK_TASKS; i++) {
+        used += hBlankSystem->tasks[i].used == TRUE;
+    }
+
+    return !hBlankSystem->active || used > 0;
+}
+
 static void HBlankSystem_Init(HBlankSystem *hBlankSystem)
 {
     memset(hBlankSystem, 0, sizeof(HBlankSystem));

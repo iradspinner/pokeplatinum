@@ -197,6 +197,20 @@ static BOOL CanOverlayBeLoaded(const FSOverlayID overlayID)
     return TRUE;
 }
 
+// Platinum Oxide: whether an overlay is in memory now, whoever loaded it.
+BOOL Overlay_IsLoaded(const FSOverlayID overlayID)
+{
+    const PMiLoadedOverlay *loadedOverlays = GetLoadedOverlaysInRegion(Overlay_GetLoadDestination(overlayID));
+
+    for (int i = 0; i < 8; i++) {
+        if (loadedOverlays[i].isActive == TRUE && loadedOverlays[i].id == overlayID) {
+            return TRUE;
+        }
+    }
+
+    return FALSE;
+}
+
 static PMiLoadedOverlay *GetLoadedOverlaysInRegion(int region)
 {
     PMiLoadedOverlay *ret;
