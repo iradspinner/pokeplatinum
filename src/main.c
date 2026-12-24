@@ -114,7 +114,9 @@ static BOOL ShouldWaitForVBlank(void)
     switch (Options_ButtonMode(SaveData_GetOptions(sApplication.args.saveData))) {
     case OPTIONS_BUTTON_MODE_START_IS_X: // "BATTLE": uncapped only during battle
     case OPTIONS_BUTTON_MODE_L_IS_A: // "ALWAYS": the same in battle
-        return sApplication.currOverlayID != FS_OVERLAY_ID(battle);
+        // The field runs a battle as an application of its own, so
+        // sApplication.currOverlayID never names it.
+        return CommSys_IsInitialized() || !Overlay_IsLoaded(FS_OVERLAY_ID(battle));
     default: // "OFF"
         return TRUE;
     }
