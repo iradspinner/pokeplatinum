@@ -146,7 +146,7 @@ scene("the grunt on HQ's B1F", ("saturn 2@galactic_hq_b1f", "galactic_hq_b1f", 4
 scene("Lucas in Victory Road for a girl", ("barry 6@victory_road_1f", "victory_road_1f", 15, 78, "up"), "up play",
       beats=["TRAINER_DUMMY_782"], says=["Lucas"], gender=1)
 scene("Cyrus in the Distortion World", ("cyrus 3@distortion_world_b7f#5", "distortion_world_b7f", 85, 78, "up"), "play up*2 play up*4 a play",
-      says=["Dusknoir", "Cyrus"])
+      says=["DUSKNOIR", "Now let\u2019s go meet GIRATINA"])
 scene("Uxie's stand-in", ("volkner", "acuity_cavern", 14, 12, "up"), "&UXIE")
 scene("Mesprit's stand-in", ("volkner", "verity_cavern", 12, 15, "up"), "&MESPRIT play")
 scene("Mindy's trade", ("candice", "snowpoint_city_west_house", 4, 7, "up"), "&MINDY", says=["SUICUNE"], party=["SPECIES_SNOVER"] * 2)

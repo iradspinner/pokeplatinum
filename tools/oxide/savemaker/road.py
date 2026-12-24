@@ -147,6 +147,7 @@ class Road:
         self.travel({spot}, limit=60)
         self.game.run(60)
         self.game.settle(900)           # a lift takes five seconds
+        self.shut = set()
         return True
 
     def leave(self, doors):
