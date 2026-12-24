@@ -195,18 +195,19 @@ def move_pool(sp, caught, cap, holds=None, magnetic=False, known=None, places=()
     moves a record already has), and every level-up move learned after it up
     to the cap, along its evolutions (chain's, with its places, gender,
     coin, items and take). A stage that evolves by an item keeps its own
-    moves up to the cap, since the player picks when to use it, and the next
-    stage brings the moves it learns by evolving."""
+    moves up to the cap, since the player picks when to use it. Each stage
+    evolved into brings the moves it learns by evolving (level 0 of its
+    list). Until 2026-12-24 only one reached by an item did, so a Naclstack
+    had no Salt Cure (Ian approved the fix)."""
     names = move_names()
     path = chain(sp, caught, cap, holds, magnetic, places, gender, coin, items, take)
     by_name = {v: k for k, v in names.items()}
     first = ([by_name[m] for m in known if m in by_name] if known is not None else
              [mv for l, mv in mon_data(sp)["learnset"]["by_level"] if l <= caught][-4:])
     later = []
-    by_item = False
     for k, (s, frm) in enumerate(path):
         to = path[k + 1][1] if k + 1 < len(path) else cap
-        if by_item:
+        if k:
             later += [mv for l, mv in mon_data(s)["learnset"]["by_level"] if l == 0]
         by_item = bool(path_items(path[k:k + 2], items, gender))
         to = cap if by_item else to

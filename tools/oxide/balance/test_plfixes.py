@@ -7327,6 +7327,22 @@ def macho_brace_checks():
     return [("the Macho Brace is handed out in a permanent Trick Room and halves its holder's Speed", ok, str(out))]
 
 
+@b17
+def evolution_move_checks():
+    """A box's move pool (plteam.move_pool) has the moves a Pokemon learns by
+    evolving (level 0 of its new stage's list, Pokemon_LevelUpMove) however
+    it evolved, once each and never those of the stage it was caught as."""
+    from . import plteam
+    pool_ = lambda sp, caught, cap: plteam.move_pool(sp, caught, cap)[1]
+    line = pool_("SPECIES_NACLI", 20, 60)
+    out = {"Nacli to 60": [line.count(m) for m in ("Salt Cure", "Hammer Arm")],
+           "Glimmet to 60": pool_("SPECIES_GLIMMET", 20, 60).count("Mortal Spin"),
+           "Nacli to 21": pool_("SPECIES_NACLI", 20, 21).count("Salt Cure"),
+           "a Garganacl caught": pool_("SPECIES_GARGANACL", 45, 60).count("Hammer Arm")}
+    want = {"Nacli to 60": [1, 1], "Glimmet to 60": 1, "Nacli to 21": 0, "a Garganacl caught": 0}
+    return [("a box's Pokemon has the moves it learned by evolving by level", out == want, str(out))]
+
+
 def run_groups(results):
     """The results with each check function in the list replaced by the results
     it returns, in the list's order. The functions share nothing, so four
