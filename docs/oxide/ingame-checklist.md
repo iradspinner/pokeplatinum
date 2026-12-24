@@ -215,6 +215,11 @@ Played in the cloud emulator from made saves; Ian looked over all 22 the same da
   walks, talks and plays its music at normal speed (`src/field_smooth.c`,
   2026-12-24), and battles run at normal speed.
   Left: Ian's eyes, in his own melonDS.
+- [ ] Jubilife City runs without its old lag in melonDS, at normal speed and on
+  fast-forward, and so do Hearthome and Veilstone. No building, person or
+  shadow pops in late at the edge of the screen (`Easy3D_MayBeInView`,
+  2026-12-24).
+  Left: Ian's eyes, in his own melonDS, during the alpha.
 - [x] A walk through a few bulk-generated maps, the gift houses first.
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
   thread that ran it. Ian looked over the pictures the same day.

@@ -58,6 +58,42 @@ BOOL Easy3D_IsTextureUploadedToVRAM(NNSG3dResTex *texture)
         || (texture->tex4x4Info.flag & NNS_G3D_RESTEX4x4_LOADED);
 }
 
+// Platinum Oxide: on while the overworld draws its people and their shadows,
+// which vanilla draws wherever they are on the loaded maps.
+static BOOL sSkipOutOfView;
+
+void Easy3D_SkipOutOfView(BOOL skip)
+{
+    sSkipOutOfView = skip;
+}
+
+// Platinum Oxide: works out on the processor whether a model can touch the
+// screen. It errs towards yes, and unlike the hardware's box test it does not
+// wait for the drawing already queued.
+BOOL Easy3D_MayBeInView(const NNSG3dResMdl *model, const VecFx32 *pos, const VecFx32 *scale)
+{
+    const MtxFx44 *proj = NNS_G3dGlbGetProjectionMtx();
+
+    if (proj->_23 != -FX32_ONE || proj->_33 != 0) {
+        return TRUE;
+    }
+
+    const NNSG3dResMdlInfo *info = NNS_G3dGetMdlInfo(model);
+    int x = MATH_MAX(MATH_ABS(info->boxX), MATH_ABS(info->boxX + info->boxW));
+    int y = MATH_MAX(MATH_ABS(info->boxY), MATH_ABS(info->boxY + info->boxH));
+    int z = MATH_MAX(MATH_ABS(info->boxZ), MATH_ABS(info->boxZ + info->boxD));
+    fx32 largest = MATH_MAX(MATH_MAX(scale->x, scale->y), scale->z);
+    fx32 radius = FX_Mul(FX_Mul(x + y + z, info->boxPosScale), largest);
+
+    VecFx32 seen;
+    MTX_MultVec43(pos, NNS_G3dGlbGetCameraMtx(), &seen);
+
+    fx32 depth = radius - seen.z;
+
+    return FX_Mul(MATH_ABS(seen.x) - radius, proj->_00) <= depth
+        && FX_Mul(MATH_ABS(seen.y) - radius, proj->_11) <= depth;
+}
+
 void Easy3D_DrawRenderObj(NNSG3dRenderObj *renderObj, const VecFx32 *pos, const MtxFx33 *rot, const VecFx32 *scale)
 {
     // Platinum Oxide: a moving thing in the overworld may be drawn between steps.
@@ -65,6 +101,10 @@ void Easy3D_DrawRenderObj(NNSG3dRenderObj *renderObj, const VecFx32 *pos, const 
     pos = FieldSmooth_Place(pos, &smoothPos);
 
     if (pos == NULL) {
+        return;
+    }
+
+    if (sSkipOutOfView && !Easy3D_MayBeInView(renderObj->resMdl, pos, scale)) {
         return;
     }
 
@@ -82,6 +122,10 @@ void Easy3D_DrawRenderObjSimple(NNSG3dRenderObj *renderObj, const VecFx32 *pos, 
     pos = FieldSmooth_Place(pos, &smoothPos);
 
     if (pos == NULL) {
+        return;
+    }
+
+    if (sSkipOutOfView && !Easy3D_MayBeInView(renderObj->resMdl, pos, scale)) {
         return;
     }
 

@@ -1149,6 +1149,7 @@ Moved by the project check of that day (the thread "Keep the project clean and f
 - [x] **A ported element visibly works in-game**: Fairy and the rest, in `docs/oxide/ingame-checklist.md`
 - [x] **The Poketch move tester and the Pokedex info page on a Fairy Pokemon** (the NORMAL plate is the known gap, not a crash): in `docs/oxide/ingame-checklist.md`
 - [x] **The blind buff review** (2026-09-29): Ian's answers are applied and landed (2026-09-30, 9c8a3f3f5); the entry with all his answers is in the archive. Left: Glaceon's Ice Scales, which Ian sent to testing, is not in the data yet, so it needs the balance track to add it and a test-kit entry before it can be tried. Done on 2026-12-24: Glaceon has it, and the self-playing test kit checks it (`8/ice scales/glaceon`)
+- [x] **A true 60 fps overworld** (Ian's question, 2026-09-27; taken up again at his word, 2026-12-24): built on `claude/project-thread-h5kxts`, to land on his yes of 2026-12-24 ("Land it, smooth without fast battles"). UNLOCK FPS's third choice is SMOOTH, which draws an extra picture between two steps and leaves the game's speed and battles alone (`src/field_smooth.c`; findings log, 2026-12-24), and BATTLE, which never worked, now doubles the speed of battles. Left: his look at it in melonDS (`ingame-checklist.md`). Landed 2026-12-24 at 20ed693af.
 
 ## Scheduled entries met on 2026-12-24, when the scorer came to read every boss
 
