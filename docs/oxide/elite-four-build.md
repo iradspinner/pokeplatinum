@@ -5,7 +5,8 @@ Ian designs these five teams himself, one after another (from 2026-12-24). They 
 | Boss | State |
 |---|---|
 | Aaron | locked in by Ian on 2026-12-24 ("lock it in as shown"), built on `claude/project-thread-mks9wx`, not landed |
-| Bertha, Flint, Lucian, Cynthia | waiting on Ian's designs |
+| Bertha | locked in by Ian on 2026-12-24, 4:54 pm, built on `claude/project-thread-mks9wx`, not landed |
+| Flint, Lucian, Cynthia | waiting on Ian's designs |
 
 ## How the five are judged
 
@@ -45,3 +46,30 @@ The quick player is weak, so its numbers only put fights in a rough order.
 **The boots for the player** (Ian, 2026-12-24, on a card): Ace Trainer Omar in Victory Road 2F gives a pair when beaten. He is optional, and his Aerodactyl leads with the Stealth Rock they keep off. Played from a made save. The simulator knows the boots too, on his yes the same day.
 
 **Open.** The AI heals only while it is the slower one, so the web, which makes her faster, keeps her from using Heal Order much.
+
+## Bertha
+
+A single battle in her room's permanent sandstorm. The tags are Basic, Evaluate Attack and Expert; the old team's Weather tag is gone, since no move here sets weather.
+
+| Pokemon | Level | Item | Ability | Nature | Moves |
+|---|---|---|---|---|---|
+| Flygon | 71 | Eject Button | Levitate | Relaxed | First Impression, U-turn, Boomburst, Dragon Tail |
+| Clodsire | 71 | Leftovers | Unaware | Careful | Toxic Spikes, Bulldoze, Yawn, Recover |
+| Toxapex | 72 | Black Sludge | Regenerator | Bold | Venom Drench, Recover, Baneful Bunker, Liquidation |
+| Sandslash | 72 | Soft Sand | Sand Rush | Jolly | Swords Dance, Earthquake, Knock Off, Rock Slide |
+| Gliscor | 72 | Toxic Orb | Poison Heal | Impish | Earthquake, Toxic, U-turn, Ice Fang |
+| Rhyperior | 73 | Hard Stone | Solid Rock | Adamant | Earthquake, Stone Edge, Poison Jab, Ice Punch |
+
+**What Ian decided.** He wanted "an extremely tanky stall team" and drew the first six himself, with Kleavor and Nihilego. That left two Ground types, which he had not meant, so Sandslash and Rhyperior took their places. Flygon and Toxapex are her two off-type Pokemon. On the sheet he was shown he changed four things: Flygon keeps Levitate (not a new hidden Sand Stream), Toxapex has Venom Drench for Haze, Gliscor U-turn for Protect, and Rhyperior Poison Jab for Megahorn.
+
+**Why Clodsire has Unaware.** With Water Absorb, his first six lost to a single Torterra with Shell Smash. Without Haze on Toxapex, Unaware is the only thing on the team that stops a set-up sweeper.
+
+**Moves off their species' lists**, now on the line's egg list: Boomburst and Dragon Tail (Trapinch).
+
+| Check | Result |
+|---|---|
+| 21 fights in the real engine, in the sandstorm, the player's moves at random | Every member came in. The Eject Button went off 8 times and a teammate came in each time. One fight stopped at the kit's level-up prompt, a known limit of the kit. Poison Jab was the only move that never came out |
+| Toxapex alone, 36 fights of 10 turns | Against a healthy target Venom Drench was used 10 times and failed 10 times; against a poisoned one, 6 times, and worked every time. The AI scores it like Growl and never looks at the target's status |
+| The new scorer's search, playing to lose nobody, boxes 1 and 2 | Nobody down in 59 and 97 fights of 100, in 26 and 22 turns. The sheet before his four changes read 49 and 80; her old team, 50 and 69 |
+
+The simulator does not know the Eject Button, so the search played Flygon as if it held nothing.
