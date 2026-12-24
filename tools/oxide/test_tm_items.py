@@ -12,7 +12,7 @@ What it checks:
    takes that move's description, fitting the Bag's box, and a disc palette
    that exists; a listed HM can be tossed; HM01 and HM06, unlisted, are left
    as they were.
-2. TM93 and TM94 get records, and ids just before MAX_ITEMS with no other id
+2. TM93 and TM94 get records, and ids side by side with no id
    moved, and include/constants/items.h counts them.
 3. A second apply changes nothing.
 4. A list without TM94 takes its id and record back out, and the full list
@@ -87,7 +87,7 @@ def main():
             with open(os.path.join(work, tm.DATA, f"{label.lower()}.json"), encoding="utf-8") as f:
                 before[label] = f.read()
         with open(os.path.join(work, tm.ITEMS_TXT), encoding="utf-8") as f:
-            ids_before = [n for n in f.read().split() if not re.fullmatch(r"ITEM_TM(9[3-9]|1\d\d)", n)]
+            ids_before = f.read().split()
 
         # 1 to 3: apply, read back, apply again.
         code, out = run("apply", "--list", FIXTURE, "--root", work)
@@ -111,8 +111,8 @@ def main():
                 expect(f.read() == text, f"{label}, unlisted, changed")
         with open(os.path.join(work, tm.ITEMS_TXT), encoding="utf-8") as f:
             ids = f.read().split()
-        expect(ids[:ids.index("MAX_ITEMS")] == ids_before[:ids_before.index("MAX_ITEMS")] + ["ITEM_TM93", "ITEM_TM94"],
-               "the new ids are not just before MAX_ITEMS, or another id moved")
+        expect(ids == ids_before and ids.index("ITEM_TM94") == ids.index("ITEM_TM93") + 1,
+               "TM93 and TM94 are not side by side, or an id moved")
         with open(os.path.join(work, tm.ITEMS_H), encoding="utf-8") as f:
             h = f.read()
         expect(re.search(r"#define NUM_EXTRA_TMS\s+2\b", h) and "#define FIRST_EXTRA_TM_IDX ITEM_TM93" in h,

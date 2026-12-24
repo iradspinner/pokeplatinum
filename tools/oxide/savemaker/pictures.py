@@ -92,7 +92,7 @@ picture("the mark of the fallen", PLACE, PARTY + "!party right wait a wait*2 a w
 picture("Move Relearner", ("wake", "pastoria_city_east_house", 8, 5, "up"), "a wait*3 a wait*3 a wait*3 a wait*3 a wait*3 !ask a wait*3 a wait*4 a wait*3 a wait*4 !m1 a wait*4 !m2 down*2 wait !m3 a wait*4 !m4 a wait*4 !m5", bag={"ITEM_HEART_SCALE": 3},
         party=["SPECIES_CORVIKNIGHT"])
 NEW = ("ABILITY_SHIELD ABSORB_BULB AIR_BALLOON ASSAULT_VEST BINDING_BAND CELL_BATTERY CLEAR_AMULET COVERT_CLOAK EJECT_BUTTON EVIOLITE FAIRY_FEATHER LOADED_DICE "
-       "MIRROR_HERB PIXIE_PLATE PUNCHING_GLOVE RED_CARD RING_TARGET ROCKY_HELMET SAFETY_GOGGLES WEAKNESS_POLICY ICE_STONE").split()
+       "MIRROR_HERB PIXIE_PLATE PUNCHING_GLOVE RED_CARD RING_TARGET ROCKY_HELMET SAFETY_GOGGLES WEAKNESS_POLICY ICE_STONE HEAVY_DUTY_BOOTS").split()
 picture("new held items", PLACE, "x wait down*2 a wait*3 !p0 " + " ".join("down " * 7 + f"wait !p{i}" for i in (1, 2, 3)), bag={"ITEM_" + n: 1 for n in NEW})
 CARE = "ABILITY_CAPSULE ABILITY_PATCH BOTTLE_CAP GOLD_BOTTLE_CAP ADAMANT_MINT TIMID_MINT SERIOUS_MINT".split()
 picture("new medicine", PLACE, BAG + "!items right wait !medicine down*4 wait !mints", bag={"ITEM_" + n: 1 for n in CARE})

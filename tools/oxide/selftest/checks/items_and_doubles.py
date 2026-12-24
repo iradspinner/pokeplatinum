@@ -217,3 +217,58 @@ def doubles_moves(t):
     t.ok([r.stage(b, "atk") for b in range(4)] == [1] * 4, "Teatime feeds all four")
     r = double(t, mew("core enforcer", level=100), mew("splash"), wall(ability="pressure", level=60), wall(ability="pressure", level=60), [1], [1])
     t.silent(r, "ability was suppressed")
+
+
+def hazards(t, entering, item, hazard_moves=("stealth rock", "spikes", "toxic spikes", "sticky web"), **kw):
+    """Lays every hazard on the foe's side, then its lead faints and `entering` comes in."""
+    n = len(hazard_moves)
+    lead = mon("blissey", ["splash", "memento"], level=100, ability="battle armor")
+    foe = [lead, mon(*entering, level=100, **({"item": item} if item else {}), **kw)]
+    return t.fight(mew(*hazard_moves, level=60), foe, [*range(1, n + 1), 1, 1], foe_script=[1] * n + [2, 1], trainer=True)
+
+
+@check("boots", "Heavy-Duty Boots keep every entry hazard off the holder")
+def heavy_duty_boots(t):
+    HURT = ("Pointed stones dug into", "is hurt by the spikes!", "caught in a sticky web", "was badly poisoned", "was poisoned")
+    grounded, bee, poison = ("snorlax", ["splash"]), ("vespiquen", ["splash"]), ("arbok", ["splash"])
+
+    r = hazards(t, grounded, None, ability="thick fat")
+    for text in HURT[:3] + ("poisoned",):
+        t.said(r, text)
+    r = hazards(t, grounded, "heavy duty boots", ability="thick fat")
+    t.said(r, "sent out SNORLAX")
+    for text in HURT:
+        t.silent(r, text)
+
+    # Stealth Rock takes half of Vespiquen's HP without them, and nothing with them.
+    r = hazards(t, bee, None, ability="tinted lens")
+    t.said(r, HURT[0])
+    r = hazards(t, bee, "heavy duty boots", ability="tinted lens")
+    t.said(r, "sent out VESPIQUEN")
+    for text in HURT:
+        t.silent(r, text)
+
+    # A Poison type on the ground still soaks up the Toxic Spikes.
+    r = hazards(t, poison, "heavy duty boots", ability="intimidate")
+    t.said(r, "The poison spikes disappeared")
+    for text in HURT:
+        t.silent(r, text)
+
+    # Magic Guard skips the damage but not the web; the boots stop that too.
+    r = hazards(t, ("clefable", ["splash"]), None, ability="magic guard")
+    t.said(r, HURT[2])
+    r = hazards(t, ("clefable", ["splash"]), "heavy duty boots", ability="magic guard")
+    t.silent(r, HURT[2])
+
+    # Embargo and Klutz switch the item off, as they do any other.
+    r = hazards(t, grounded, "heavy duty boots", ability="klutz")
+    for text in HURT[:3]:
+        t.said(r, text)
+
+    # The player's side, on an ordinary switch.
+    foe = mew("stealth rock", "spikes", "toxic spikes", "sticky web", level=60)
+    for item in (None, "heavy duty boots"):
+        r = t.fight([wall("splash"), mon("snorlax", ["splash"], level=100, ability="thick fat", **({"item": item} if item else {}))], foe,
+                    [1, 1, 1, 1, ("switch", 1), 1], foe_script=[1, 2, 3, 4, 1, 1], trainer=True)
+        for text in HURT[:3]:
+            (t.silent if item else t.said)(r, text)
