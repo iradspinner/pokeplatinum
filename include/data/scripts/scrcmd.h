@@ -865,6 +865,8 @@ ScriptCommand(SCRCMD_GETNUZLOCKESPIN,                                      ScrCm
 ScriptCommand(SCRCMD_TURNNUZLOCKEREELS,                                    ScrCmd_TurnNuzlockeReels)
 ScriptCommand(SCRCMD_BUFFERNUZLOCKEREEL,                                   ScrCmd_BufferNuzlockeReel)
 ScriptCommand(SCRCMD_GIVENUZLOCKEPRIZE,                                    ScrCmd_GiveNuzlockePrize)
+ScriptCommand(SCRCMD_COUNTNUZLOCKEFALLEN,                                  ScrCmd_CountNuzlockeFallen)
+ScriptCommand(SCRCMD_BUFFERNUZLOCKEFALLEN,                                 ScrCmd_BufferNuzlockeFallen)
 
 #ifdef OXIDE_TESTKIT
 // The test kit's own commands, built only by `make testkit` (docs/oxide/test-kit.md).

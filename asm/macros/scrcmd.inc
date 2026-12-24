@@ -48,6 +48,7 @@
 #include "constants/level_caps.h"
 #include "constants/map_object.h"
 #include "constants/moves.h"
+#include "constants/nuzlocke_memorial.h"
 #include "constants/nuzlocke_spin.h"
 #include "constants/overworld_weather.h"
 #include "constants/pokemon.h"
@@ -5347,6 +5348,26 @@
     .short SCRCMD_GIVENUZLOCKEPRIZE
     .short \reel
     .short \destSuccess
+    .endm
+
+    /* Platinum Oxide: sets \destCount to how many Pokemon in the party and the
+       boxes have fallen, whether or not the nuzlocke rules are shown. */
+    .macro CountNuzlockeFallen destCount
+    .short SCRCMD_COUNTNUZLOCKEFALLEN
+    .short \destCount
+    .endm
+
+    /* Platinum Oxide: buffers what the Lost Tower's keeper says of the fallen
+       Pokemon numbered \index, from 0: its nickname (0), species (1), level (2)
+       and where it was met (3). \destFate is a NUZLOCKE_FATE_ value. Unless it
+       is NUZLOCKE_FATE_UNKNOWN, the trainer's class (5) and name (6) are
+       buffered, and for NUZLOCKE_FATE_FOE the species that struck (4). */
+    .macro BufferNuzlockeFallen index, destSpecies, destHasNickname, destFate
+    .short SCRCMD_BUFFERNUZLOCKEFALLEN
+    .short \index
+    .short \destSpecies
+    .short \destHasNickname
+    .short \destFate
     .endm
 
 #ifdef OXIDE_TESTKIT

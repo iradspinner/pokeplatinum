@@ -252,6 +252,8 @@ for _m, _why in (("game_corner", "Dahlia, the Arcade Star, added inside the entr
                                 if f"events_{_m}" in DIVERGED else _why)
 # The comeback spin's machine stands by the slot machines (docs/oxide/comeback-spin.md).
 DIVERGED["events_game_corner"] += "; then the comeback spin's worker added (Ian, 2026-12-23)"
+# The Lost Tower's keeper reads out the fallen (docs/oxide/lost-tower-keeper.md).
+DIVERGED["events_route_209_lost_tower_1f"] = "the keeper added (Ian, 2026-12-24)"
 # Route 214's gate from Veilstone is closed until the Cobble Badge (Ian,
 # 2026-10-31; bulk_scripts.py says why): a policeman beside the corridor, and
 # a trigger across its mouth that runs only without the badge. The base ROM
