@@ -16,9 +16,9 @@
             "item": "ITEM_TOXIC_ORB",
             "moves": [
                 "MOVE_FACADE",
-                "MOVE_BRAVE_BIRD",
-                "MOVE_QUICK_ATTACK",
-                "MOVE_U_TURN"
+                "MOVE_DUAL_WINGBEAT",
+                "MOVE_ENDEAVOR",
+                "MOVE_WHIRLWIND"
             ],
             "iv_scale": 245,
             "nature": "NATURE_HASTY",
