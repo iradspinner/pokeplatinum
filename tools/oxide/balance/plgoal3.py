@@ -971,7 +971,7 @@ def run_all(run, todo, parallel, procs):
             os.makedirs(box_dir(run, slug, s), exist_ok=True)
             log = open(os.path.join(box_dir(run, slug, s), "log.txt"), "a")
             cmd = [sys.executable, "-m", "tools.oxide.balance.plgoal3", "--run", run, "--one", slug, str(s),
-                   "--procs", str(procs)]
+                   "--procs", str(procs)] + (["--tune"] if plteam.TUNE else [])
             running.append((slug, s, subprocess.Popen(cmd, cwd=data.ROOT, stdout=log, stderr=subprocess.STDOUT,
                                                       env=dict(os.environ, PYTHONPATH=".")), log))
         if not running:
@@ -1235,6 +1235,8 @@ def main(argv=None):
     p.add_argument("--boxes", default=",".join(map(str, SEEDS)), help="box seeds, comma-separated")
     p.add_argument("--parallel", type=int, default=2)
     p.add_argument("--procs", type=int, default=14, help="workers for each job")
+    p.add_argument("--tune", action="store_true",
+                   help="tune the best two sixes' moves and leads by playing them (pltune; hours more a boss)")
     p.add_argument("--planned", action="store_true",
                    help="also read the planned-box sample: the planning player's box on " + ", ".join(PLANNED_FIGHTS))
     p.add_argument("--one", nargs=2, metavar=("SLUG", "SEED"),
@@ -1247,6 +1249,7 @@ def main(argv=None):
     p.add_argument("--store", action="store_true", help="pool the run's readings into the difficulty store")
     p.add_argument("--commit", help="the commit read, for the store's source (default: the run's name)")
     a = p.parse_args(argv)
+    plteam.TUNE = a.tune
     if a.one:
         read_box(a.run, a.one[0], seed_of(a.one[1]), a.procs)
     elif a.box:

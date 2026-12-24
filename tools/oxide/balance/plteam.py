@@ -31,7 +31,8 @@ search: plan and costs").
    those are read on the same check, and the best is kept, up to three
    rounds.
 7. The tuning (pltune, Ian, 2026-12-23): the finalists' moves and leads are
-   chosen by playing them, before the play-out check reads them.
+   chosen by playing them, before the play-out check reads them. Switched
+   off (TUNE) until the fast search can play its trials.
 
 search() runs them all on one box; plteam_test (the hand run's boxes) and
 plgoal2 (goal 2's fights) call it.
@@ -1299,6 +1300,12 @@ def improve(st, keys, boss_keys, flags, M, best, po, check=25, procs=None, round
 
 # ---- the whole search on one box ----------------------------------------------------------------------
 
+# Whether search() tunes the best two sixes' moves and leads by playing them
+# (pltune). Off: it costs 20 to 40 minutes a six on Ian's PC and its gain is
+# not proven yet. `plgoal3 --tune` turns it on for a run.
+TUNE = False
+
+
 def search(fight, key, recs, stock, out_dir, variant=0, ours=None, bar=None, procs=10, check=25, prepared=None,
            model=None):
     """The five stages on one box, with a log and result.json in `out_dir`.
@@ -1426,11 +1433,14 @@ def search(fight, key, recs, stock, out_dir, variant=0, ours=None, bar=None, pro
     # get their moves and lead by playing them, and are read again on the
     # check's own fights beside the winner as it stood. From here on the
     # winner's tuned moves are the state's own, so that the readings, the
-    # items and the run's TM copies all follow from them.
+    # items and the run's TM copies all follow from them. With TUNE off, the
+    # winner stays as it stood.
     t1 = time.time()
     from . import pltune
-    second = [t for t in po.rows if t != tuple(win) and not overspent(st, [spends(st, k) for k in t])]
-    top_two = [tuple(win)] + ([ian_best(second, po.numbers)] if second else [])
+    top_two = []
+    if TUNE:
+        second = [t for t in po.rows if t != tuple(win) and not overspent(st, [spends(st, k) for k in t])]
+        top_two = [tuple(win)] + ([ian_best(second, po.numbers)] if second else [])
     tuning, trials = [], {("as it stood", tuple(win)): (st, po.numbers(tuple(win)))}
     for t in top_two:
         st2, rec = pltune.tune(st, t, boss_keys, flags, {}, procs, log=log)
@@ -1449,7 +1459,8 @@ def search(fight, key, recs, stock, out_dir, variant=0, ours=None, bar=None, pro
             st["moves"][k] = moves[k] = list(now["moves"][k])
             st["pokemon"][k] = dict(st["pokemon"][k], moves=list(now["moves"][k]))
         st["tuned"] = {kept: {"moves": {}, "lead": lead}}
-    log(f"tuning in {time.time() - t1:.0f} s; kept {', '.join(names[k] for k in win)}, {how}")
+    if TUNE:
+        log(f"tuning in {time.time() - t1:.0f} s; kept {', '.join(names[k] for k in win)}, {how}")
 
     # The winner's line: one fight on the trace seed by the play-out
     # planner, turn by turn, with the lead it chose and why.

@@ -48,8 +48,8 @@ wins, then faints, is the boss's six.
 set beside the scorer's). The scoring on paper now asks two questions of each
 member against each enemy: who wins starting level, and who still wins after
 switching into the enemy's best hit. Half a six's paper score is each answer.
-In a permanent Trick Room it lets the slower side move first. Then the best two
-sixes are tuned by playing. Each member leads a few fights, and another lead
+In a permanent Trick Room it lets the slower side move first. The best two
+sixes can then be tuned by playing (`plgoal3 --tune`, off unless asked for). Each member leads a few fights, and another lead
 takes over only if it does clearly better. At positions from real fights, every
 useful move a member could know is tried beside its four. A new move has to be
 worth more on fights that had no say in choosing it, and then win more on fresh
