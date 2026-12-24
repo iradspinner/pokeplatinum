@@ -47,8 +47,8 @@ picture("Alolan Ninetales", ("candice", "route_211_west", 358, 529, "up"), "wait
 picture("Sinistea", ("fantina", "route_209_lost_tower_4f", 8, 8, "left"), "wait*3 !battle", meet=("SPECIES_SINISTEA", "left", "right"), party=["SPECIES_SNORLAX"])
 
 # -- people and places --------------------------------------------------------
-for _gym, _after, _x, _z in (("canalave", "byron", 16, 26), ("pastoria", "wake", 12, 41), ("snowpoint", "candice", 11, 28), ("veilstone", "maylene", 10, 30)):
-    picture(f"Abra in {_gym}", (_after, _gym + "_city_gym", _x, _z, "up"), f"!beside {'right' if _x == 16 else 'left'} up a wait*2 !asks")
+for _gym, _after, _x, _z in (("canalave", "byron", 16, 26), ("pastoria", "wake", 12, 41), ("snowpoint", "candice", 11, 28), ("veilstone", "maylene", 10, 30), ("sunyshore", "stark", 7, 14)):
+    picture(f"Abra in {_gym}", (_after, _gym + "_city_gym" + ("_room_1" if _x == 7 else ""), _x, _z, "up"), f"!beside {'right' if _x == 16 else 'left'} up a wait*2 !asks")
 picture("no Abra in Sandgem", ("gardenia", "sandgem_town", 177, 846, "up"), "!town")
 for _who, _save in (("May", ("resort_area", 821, 455, "up")), ("Steven", ("stark_mountain_room_1", 31, 25, "right")),
                     ("OBJECT_8", ("mt_coronet_outside_north", 10, 12, "left")), ("OBJECT_9", ("mt_coronet_outside_south", 45, 12, "down"))):
