@@ -158,3 +158,38 @@ def soundproof(t):
     exploud = foe("hyper voice", "flamethrower", "focus blast", "ice beam", species="exploud", ability="scrappy")
     r = t.fight(user("loudred", "soundproof", "splash", level=100), exploud, [1] * 8, trainer=True, ai_foe=True, ai=USUAL)
     t.ok(r.count("used Hyper Voice") <= 1, f"Hyper Voice {r.count('used Hyper Voice')} times in {len(r.turns)} turns into Soundproof")
+
+
+@check("taunt", "The AI never aims Taunt at a Pokemon already taunted (VANILLA FIX)")
+def taunt(t):
+    # Taunt runs out in 3 to 5 turns, so a long fight sees it land more than once.
+    liepard = foe("taunt", "fake tears", "scratch", species="liepard", ability="limber")
+    used = landed = 0
+    for s in range(1, 5):
+        r = t.fight(wall("pound", level=60), liepard, [1] * 14, trainer=True, ai_foe=True, ai=USUAL, seed=s)
+        used += r.count("used Taunt")
+        landed += r.count("fell for the taunt!")
+    t.ok(landed >= 5, f"Taunt still lands, {landed} times in 4 fights")
+    t.ok(used == landed, f"{used - landed} of {used} Taunts failed")
+    rows = [t.fight(wall("pound", level=60), foe("taunt", species="liepard", ability="limber"), [1, 1], trainer=True, ai_foe=True, ai=BASIC, seed=s) for s in (1, 2)]
+    scores_ = [(r.ai_scores(1)[0], r.ai_scores(2)[0]) for r in rows]
+    t.ok(all(a == 100 and b == 90 for a, b in scores_), f"scores {scores_[0][0]}, then {scores_[0][1]} once taunted")
+
+
+@check("ownhit", "The AI never brings in a counter to its own partner's move (VANILLA FIX)")
+def own_partner_hit(t):
+    # Raichu moves first, then its partner's Discharge hits it. The benched Ground type is immune
+    # to that and hits the partner hard, which is what vanilla took for a reason to switch.
+    raichu = foe("quick attack", species="raichu", ability="lightning rod", level=60)
+    lanturn = foe("discharge", species="lanturn", ability="illuminate", level=60)
+    ground = foe("earthquake", species="donphan", ability="sturdy", level=60)
+    out = fed = 0
+    for s in range(1, 9):
+        r = t.fight([wall(level=80), wall(level=80)], [raichu, lanturn, ground], [1, 1, 1], ally_script=[1, 1, 1], trainer=True, doubles=True, ai_foe=True, ai=USUAL, seed=s)
+        fed += sum(r.said("RAICHU's Lightning", n) for n in (1, 2, 3))
+        out += r.count("sent out DONPHAN")
+    t.ok(fed >= 8, f"Discharge reaches Raichu {fed} times in 8 fights")
+    t.ok(out == 0, f"Raichu is pulled out in {out} of 8 fights")
+    # A foe's Electric hit still brings the counter in.
+    n = sum(t.fight(user("ampharos", "static", "thunderbolt", level=40), [foe("quick attack", species="raichu", ability="static", level=60), ground], [1, 1], trainer=True, ai_foe=True, ai=USUAL, seed=s).said("sent out DONPHAN", 2) for s in range(1, 9))
+    t.ok(2 <= n <= 7, f"a foe's Thunderbolt brings Donphan in, {n} of 8")

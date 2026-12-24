@@ -9,8 +9,15 @@ reach. A cloud thread may play such a save in an emulator with no window (Ian,
 python3 -m tools.oxide.savemaker.make --after "saturn 2" --map snowpoint_city --at 356,246 --face down out.sav
 python3 -m tools.oxide.savemaker.test_savemaker             # reads made saves back, about 10 seconds
 pip install py-desmume==0.0.9
-python3 -m tools.oxide.savemaker.checks --sheets /tmp/seen  # plays the checks written so far
+python3 -m tools.oxide.savemaker.checks --sheets /tmp/seen [part of a name ...]  # about 250 checks, 25 minutes
+python3 -m tools.oxide.savemaker.roads --jobs 3             # walks the mandatory fights, 42 map crossings, about half an hour
+python3 -m tools.oxide.savemaker.walls                      # trainers who could seal the road, no emulator
+python3 -m tools.oxide.savemaker.pictures /tmp/pics [name]  # the screens a person should look at
 ```
+
+Name the checks a change can reach instead of playing them all. A run reads the
+code as it goes, so do not edit these files during one. `OXIDE_BUILD=build-testkit`
+points every command at the test kit's ROM.
 
 ## How it works
 
@@ -22,18 +29,25 @@ own compiler. The save tells the game to rebuild the map on loading, so the
 people standing on it come from the flags too.
 
 A made save fits only the ROM of the same tree. The stops are the names in
-`story.PATH`, from Roark to Spear Pillar. To add a check, copy one in
-`checks.py`: it names the save, presses the buttons and says what must hold.
+`story.PATH`, from Roark to the Hall of Fame.
+
+To add a check, write one line in `scenes.py`: the save, a line of moves, and
+what must be said, given or fought. Its first lines list the moves. A check that
+needs more is a function in `checks.py`. `road.py` walks: it finds the way on
+the game's own collision map, takes ledges, stairs, lifts and warps, uses field
+moves, pushes boulders, and beats who stops it. With a partner following it
+does not Surf or climb, as the game refuses both. Every check also watches the
+game's memory, and a crash or a damaged heap is a failure.
 
 ## What to know before trusting a result
 
-- The road ends at Spear Pillar. The Distortion World, Volkner, the League and
-  everything after them need the path written further.
 - An ordinary trainer beaten on the way still stands ready to fight, and the
   balls on the ground are still there.
 - `--at` is not checked against walls. Look at the first screen.
 - The party is at the level cap in force, with plain stats, unless the check
   names its own. A battle here shows the script around it, not its difficulty.
+- Battle luck can fail a check that asks for one exact line. Play it again
+  before calling it a fault.
 - The emulator is DeSmuME, not Ian's melonDS.
 
 ## What it has shown
@@ -54,3 +68,16 @@ The same day it played Volkner's gym script from a save standing in his room
 at the Spear Pillar stop: he turns away a player with one Pokemon, and sends
 out Lanturn and Vikavolt together against six. A check that presses A through
 a whole boss battle gets stuck when a Pokemon faints, so it stops at the start.
+
+The same day the whole in-game checklist was played: 107 of its 136 open checks
+passed, 22 wait only for Ian's glance at a picture, 4 are his alone, and 3 were
+no longer checks (`ingame-checklist.md` has each, with what was not looked at).
+It found two faults in the game. A battle froze or damaged memory when Pikipek or
+Litten came out, because their palettes were stored uncompressed, and the
+Poketch's move tester did not offer Fairy. It also showed that Drake and Jarrett
+are mandatory: they stand on the only way through Stark Mountain with Buck.
+
+## The pictures
+
+They are on the page [Oxide save maker](https://claude.ai/artifact/CS286jLMsYv13eDNQRFZYU),
+one row for each check that asks how something looks.
