@@ -107,10 +107,10 @@ a run stopped early has read the early game on every box.
 """
 import argparse
 import collections
-import collections
 import datetime
 import functools
 import json
+import multiprocessing
 import os
 import random
 import subprocess
@@ -119,7 +119,7 @@ import time
 
 from . import plthreads  # noqa: F401  (one numpy thread per process, before anything loads numpy)
 from ..encounters import alpha, calc_trainers as encounter_items, model as encounter_model, pokedex
-from . import data, fightsim as fs, pboxes, pldifficulty, plniche, plscore, plstudy, plteam, pool, splits
+from . import calc, data, fightsim as fs, pboxes, pldifficulty, plniche, plscore, plstudy, plteam, pool, splits
 
 # The reading runs from an extracted copy of a commit, which is not a git
 # checkout. The encounter tool finds its tree by asking git, which fails
@@ -790,10 +790,13 @@ def read_box(run, slug, seed, procs, fast=False, alone=False, in_c=True):
             return json.load(fh)
     os.makedirs(out_dir, exist_ok=True)
     t0 = time.time()
+    if fast:
+        calc.remember()
     s = setup("none" if alone else run, slug, seed)
     f, whole, key, v, trainer, lvl, stock = s["f"], s["whole"], s["key"], s["v"], s["trainer"], s["lvl"], s["stock"]
     split, recs = f["split"], s["built"]["records"]
     st, keys, boss_keys, flags = fight_state(key, recs, stock, v, slug, split)
+    calc.remember(False)
     result = {"fight": f["name"], "slug": slug, "kind": f["kind"], "split": split, "seed": seed, "run": run,
               "starter": whole[0].species, "trainer": trainer["constant"], "key": key, "level": lvl,
               "place": place(slug), "box": [f"{r['label']} ({r['area']})" for r in recs],
@@ -957,6 +960,29 @@ def waits_on(job, todo):
     return out
 
 
+def ready(todo, how):
+    """What every boss of a fast run reads, read once here before its jobs
+    are forked: the game's data, each box's catches and the engine in C. A
+    job of its own process spent longer on these than on the fight."""
+    from . import plengine
+    if "--python" not in how and plengine.start():
+        plengine.prepare({"moves": {}})
+    for seed in dict.fromkeys(s for _slug, s in todo):
+        setup("none", play_order()[0], seed, spares=False)
+
+
+def forked(run, slug, seed, procs, how, log):
+    """A fast reading in a process forked from this one, its output in its
+    log."""
+    def job():
+        for fd in (1, 2):
+            os.dup2(log.fileno(), fd)
+        read_box(run, slug, seed, procs, True, "--alone" in how, "--python" not in how)
+    proc = multiprocessing.get_context("fork").Process(target=job)
+    proc.start()
+    return proc
+
+
 def run_all(run, todo, parallel, procs, how=()):
     """The jobs not yet done, `parallel` at a time, each in its own process
     (a team search forks its own workers, which a pool's workers may not),
@@ -974,6 +1000,8 @@ def run_all(run, todo, parallel, procs, how=()):
     pending = [j for j in todo if not done(j)]
     print(f"goal 3, run {run}: {len(todo) - len(pending)} of {len(todo)} boxes done; {len(pending)} to go",
           flush=True)
+    if "--fast" in how and pending:
+        ready(pending, how)
     running, failed = [], set()
     while pending or running:
         for job in list(pending):
@@ -983,6 +1011,8 @@ def run_all(run, todo, parallel, procs, how=()):
             deps = waits_on(job, todo)
             if "--alone" in how:             # only for the networks a boss's first box trained
                 deps = [d for d in deps if d == first]
+            if "--fast" in how:              # which the fast search does not use
+                deps = [d for d in deps if d[1] == job[1]]
             if any(d in failed and d != first for d in deps):
                 pending.remove(job)
                 failed.add(job)
@@ -994,6 +1024,9 @@ def run_all(run, todo, parallel, procs, how=()):
             slug, s = job
             os.makedirs(box_dir(run, slug, s), exist_ok=True)
             log = open(os.path.join(box_dir(run, slug, s), "log.txt"), "a")
+            if "--fast" in how:
+                running.append((slug, s, forked(run, slug, s, procs, how, log), log))
+                continue
             cmd = [sys.executable, "-m", "tools.oxide.balance.plgoal3", "--run", run, "--one", slug, str(s),
                    "--procs", str(procs), *how]
             running.append((slug, s, subprocess.Popen(cmd, cwd=data.ROOT, stdout=log, stderr=subprocess.STDOUT,
@@ -1002,22 +1035,23 @@ def run_all(run, todo, parallel, procs, how=()):
             if pending:
                 print(f"stopped: {len(pending)} boxes wait on boxes outside this run", flush=True)
             break
-        time.sleep(5)
+        time.sleep(5 if "--fast" not in how else 1)
         for item in list(running):
             slug, s, proc, log = item
-            if proc.poll() is None:
+            code = proc.poll() if isinstance(proc, subprocess.Popen) else proc.exitcode
+            if code is None:
                 continue
             running.remove(item)
             log.close()
             path = os.path.join(box_dir(run, slug, s), "result.json")
-            if proc.returncode == 0 and os.path.exists(path):
+            if code == 0 and os.path.exists(path):
                 with open(path) as fh:
                     r = json.load(fh)
                 print(f"done {slug} box {s}: real {r['real']['won']:.0%} won, {r['real']['faints']:.2f} faints; "
                       f"{r['minutes']} minutes", flush=True)
             else:
                 failed.add((slug, s))
-                print(f"FAILED {slug} box {s} (exit {proc.returncode}); its log.txt says why", flush=True)
+                print(f"FAILED {slug} box {s} (exit {code}); its log.txt says why", flush=True)
 
 
 # ---- pooling, the store and the summary ---------------------------------------------------------------------
