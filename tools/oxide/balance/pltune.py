@@ -12,10 +12,15 @@ positions the six really reaches:
 1. Trials. The six plays some fights as it stands. At decisions drawn from
    them, every move of the member's whole pool is put beside its four and
    weighed by the planner's own play-outs, cheaply first, and the closest
-   again with more.
+   again twice more, on two separate sets of dice.
 2. Sets. Of the moves tried, each member takes the four whose best option,
    averaged over its positions, is worth most, within the TM copies the run
-   has (plteam.overspent).
+   has (plteam.overspent). One set of dice picks the option and the other
+   says what it is worth, since the best of many rough numbers is mostly
+   the luckiest: read off one set, the trials filled Saturn 2's six with
+   Flatter, Swagger and Whirlpool, and it won 49 of 120 against 61 with the
+   moves it had. For the same reason a new four picked on half the fights
+   must be worth more on the other half, by GAIN_Z standard errors.
 3. The check. The new sets play the same fresh fights as the old ones and
    are kept only where they score better by more than the tolerance
    (plteam.WIN_TOL), so a lucky trial changes nothing.
@@ -29,11 +34,14 @@ import itertools
 import random
 
 from . import plthreads  # noqa: F401  (one numpy thread per process, before numpy loads)
+import numpy as np
+
 from . import fightsim as fs, plplan, plteam
 
 TRIAL_FIGHTS = 12       # fights the positions are drawn from
-PER_MEMBER = 2          # positions a fight gives each member at most
-FIRST, SECOND = 8, 48   # play-outs an option gets in the two passes
+PER_MEMBER = 4          # positions a fight gives each member at most
+FIRST, SECOND = 8, 32   # play-outs an option gets in the first pass, then on each set of dice
+GAIN_Z = 2.0            # standard errors a new four must gain, on fights that had no say in it
 CLOSE = 6               # moves a position weighs again
 CHECK_FIGHTS = 16       # fights the new sets and the old ones share
 LEAD_FIGHTS = (4, 8)    # fights for every lead, then for the best three
@@ -87,19 +95,19 @@ def weigh(b, name, key, budget):
 
 
 def trial(b, extra, key):
-    """{option: worth} at one position: the options the member has, and each
-    of `extra` put beside its four, every one on the same dice. The closest
-    are weighed again on more play-outs; one left out of that is worth no
-    more than the least of those weighed again."""
+    """{option: (its worth on one set of dice, its worth on another)} at one
+    position: the options the member has, and each of `extra` put beside its
+    four. The closest after a cheap first pass are weighed on both sets; one
+    left out of that is worth no more than the least of those."""
     own = [plplan._name(a, b) for a in plplan.options(b)]
     at = {n: b for n in own}
     at.update({n: beside(b, n) for n in extra})
     got = {n: weigh(c, n, key, FIRST) for n, c in at.items()}
     got = {n: v for n, v in got.items() if v is not None}
     close = sorted(got, key=lambda n: -got[n])[:CLOSE]
-    again = {n: weigh(at[n], n, key, SECOND) for n in close}
-    floor = min(again.values())
-    return {n: again.get(n, min(v, floor)) for n, v in got.items()}
+    sides = [{n: weigh(at[n], n, plplan._mix(key, side), SECOND) for n in close} for side in ("one", "two")]
+    low = [min(d.values()) for d in sides]
+    return {n: tuple(d.get(n, min(v, f)) for d, f in zip(sides, low)) for n, v in got.items()}
 
 
 def _trial_job(seed):
@@ -123,30 +131,49 @@ def _trial_job(seed):
     return out
 
 
-def worth(rows, four):
-    """The mean over a member's positions of its best option there, with
-    these moves and its switches."""
-    total = 0.0
+def worths(rows, four):
+    """At each of a member's positions, what its best option is worth with
+    these moves and its switches: chosen on one set of dice, valued on the
+    other, both ways round."""
+    out = []
     for r in rows:
-        total += max((v for n, v in r.items() if n in four or n.startswith("switch to ")), default=min(r.values()))
-    return total / len(rows)
+        opts = [v for n, v in r.items() if n in four or n.startswith("switch to ")] or [min(r.values())]
+        out.append((max(opts, key=lambda v: v[0])[1] + max(opts, key=lambda v: v[1])[0]) / 2)
+    return np.array(out)
 
 
-def best_four(rows, four, names, allowed):
-    """(the best four of these moves over the member's positions, how much
-    more they are worth than `four`): every four of the dozen that add most
-    one at a time."""
-    base = worth(rows, set(four))
-    add = sorted((n for n in names if n not in four), key=lambda n: -worth(rows, set(four) | {n}))
+def top_four(rows, four, names, allowed):
+    """The four of these moves worth most over the positions: every four of
+    the dozen that add most one at a time."""
+    add = sorted((n for n in names if n not in four), key=lambda n: -worths(rows, set(four) | {n}).mean())
     short = list(four) + add[:12 - len(four)]
-    top, pick = base, list(four)
+    top, pick = worths(rows, set(four)).mean(), list(four)
     for c in itertools.combinations(short, min(4, len(short))):
-        if not any(fs.move(n).damaging() for n in c) or not allowed(list(c)):
-            continue
-        w = worth(rows, set(c))
-        if w > top + 1e-9:
-            top, pick = w, list(c)
-    return pick, top - base
+        if any(fs.move(n).damaging() for n in c) and allowed(list(c)):
+            w = worths(rows, set(c)).mean()
+            if w > top + 1e-9:
+                top, pick = w, list(c)
+    return pick
+
+
+def best_four(rows, fights, four, names, allowed):
+    """(the best four of these moves over the member's positions, how much
+    more they are worth than `four`). The gain is read on fights that had no
+    say in the choice: the fours picked on the even fights are valued on the
+    odd ones and the other way round, and the four picked on all of them is
+    taken only where that gain stands GAIN_Z standard errors clear."""
+    gains = []
+    for side in (0, 1):
+        chose = [r for r, f in zip(rows, fights) if f % 2 == side]
+        judge = [r for r, f in zip(rows, fights) if f % 2 != side]
+        if not chose or not judge:
+            return list(four), 0.0
+        pick = top_four(chose, four, names, allowed)
+        gains.extend(worths(judge, set(pick)) - worths(judge, set(four)))
+    g = np.array(gains)
+    if g.mean() <= GAIN_Z * g.std(ddof=1) / len(g) ** 0.5 + 1e-9:
+        return list(four), 0.0
+    return top_four(rows, four, names, allowed), float(g.mean())
 
 
 def sets(st, team, boss_keys, flags, cfg, lead, procs=None, seed=5, log=print, mine=None):
@@ -157,11 +184,12 @@ def sets(st, team, boss_keys, flags, cfg, lead, procs=None, seed=5, log=print, m
                                    list(team), boss_keys)[0]
     extra = {k: candidates(now, k, boss_keys, mine) for k in team}
     _JOB.update(st=st, team=tuple(team), boss_keys=boss_keys, flags=flags, cfg=cfg, lead=lead, extra=extra)
-    rows = collections.defaultdict(list)
+    rows, fights = collections.defaultdict(list), collections.defaultdict(list)
     with plplan.fork_pool(procs or plplan.pool_size()) as pool_:
-        for got in pool_.imap_unordered(_trial_job, [seed * 1000 + i for i in range(TRIAL_FIGHTS)], chunksize=1):
+        for i, got in enumerate(pool_.imap(_trial_job, [seed * 1000 + i for i in range(TRIAL_FIGHTS)], chunksize=1)):
             for k, r in got:
                 rows[k].append(r)
+                fights[k].append(i)
     chosen, gain = {k: list(now["moves"][k]) for k in team}, {}
 
     def fits(k):
@@ -170,7 +198,7 @@ def sets(st, team, boss_keys, flags, cfg, lead, procs=None, seed=5, log=print, m
             return not plteam.overspent(trial_st, [plteam.spends(trial_st, m) for m in team])
         return allowed
     for k in sorted(rows, key=lambda k: -len(rows[k])):
-        four, g = best_four(rows[k], chosen[k], extra[k], fits(k))
+        four, g = best_four(rows[k], fights[k], chosen[k], extra[k], fits(k))
         if g > 0:
             chosen[k], gain[k] = four, g
     names = lambda k: plteam.member_name(st["pokemon"][k])

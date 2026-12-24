@@ -74,13 +74,22 @@ def main():
     t = pltune.trial(b, extra, 1)
     results.append(("a trial weighs the options there are and the moves put beside them, and leaves the battle alone",
                     set(before) & set(t) and set(extra) & set(t) and [m.name for m in b.p.cur().moves] == before,
-                    {n: round(v, 2) for n, v in t.items()}))
-    rows = [{"A": 0.0, "Absorb": 1.0, "Growth": 0.0, "Recover": 3.0, "switch to X": 0.5},
-            {"Absorb": 1.0, "Growth": 0.0, "Recover": -3.0, "Tackle": 2.0}]
-    pick, gain = pltune.best_four(rows, ["Absorb", "Growth"], ["Recover", "Tackle", "Pound"],
+                    {n: [round(x, 2) for x in v] for n, v in t.items()}))
+    both = lambda **v: {n.replace("_", " "): (x, x) for n, x in v.items()}
+    rows = [both(Absorb=1.0, Growth=0.0, Recover=3.0, Tackle=0.0, switch_to_X=0.5),
+            both(Absorb=1.0, Growth=0.0, Recover=-3.0, Tackle=3.5)] * 4
+    pick, gain = pltune.best_four(rows, [0, 0, 1, 1, 2, 2, 3, 3], ["Absorb", "Growth"], ["Recover", "Tackle", "Pound"],
                                   lambda c: "Growth" not in c)
     results.append(("the best four are those worth most over the positions, within what is allowed",
-                    set(pick) == {"Absorb", "Recover", "Tackle", "Pound"} and gain == 1.5, (pick, gain)))
+                    set(pick) == {"Absorb", "Recover", "Tackle", "Pound"} and gain == 2.25, (pick, gain)))
+    # Thirty moves no better than the four, each read with noise.
+    rng = np.random.default_rng(1)
+    many = [f"extra {i}" for i in range(30)]
+    noise = [{n: tuple(rng.normal(0, 1, 2)) for n in ["Absorb", "Growth", "Tackle", "Bubble"] + many}
+             for _ in range(24)]
+    pick, gain = pltune.best_four(noise, range(24), ["Absorb", "Growth", "Tackle", "Bubble"], many,
+                                  lambda c: "Absorb" in c)
+    results.append(("moves that only had lucky trials change nothing", gain == 0.0, (pick, round(gain, 2))))
     s2 = pltune.put(st, team, moves={keys[1]: ["Absorb", "Synthesis"]}, lead=2)
     got, lead = pt.tuned(s2, team)
     results.append(("a tuned six plays its own moves and lead, and no other six does",

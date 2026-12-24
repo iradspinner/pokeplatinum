@@ -1,5 +1,40 @@
 {
  "trainers": {
+  "TRAINER_CHAMPION_CYNTHIA": {
+   "enemies": [
+    [
+     "Roserade",
+     0.486
+    ],
+    [
+     "Spiritomb",
+     0.514
+    ],
+    [
+     "Milotic",
+     0.453
+    ],
+    [
+     "Togekiss",
+     0.28
+    ],
+    [
+     "Lucario",
+     0.021
+    ],
+    [
+     "Garchomp",
+     0.086
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "9bc11f4dce98",
+   "date": "2026-12-23"
+  },
   "TRAINER_COMMANDER_JUPITER_STARK_MOUNTAIN": {
    "enemies": [
     [
@@ -653,27 +688,62 @@
    "team": "bbd37982b666",
    "date": "2026-12-23"
   },
+  "TRAINER_DUMMY_834": {
+   "enemies": [
+    [
+     "Kecleon",
+     0.741
+    ],
+    [
+     "Gengar",
+     0.116
+    ],
+    [
+     "Shedinja",
+     0.781
+    ],
+    [
+     "Dugtrio",
+     0.433
+    ],
+    [
+     "Rotom",
+     0.272
+    ],
+    [
+     "Relicanth",
+     0.388
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "b28fe3b63b68",
+   "date": "2026-12-23"
+  },
   "TRAINER_ELITE_FOUR_AARON": {
    "enemies": [
     [
      "Forretress",
-     0.864
+     0.872
     ],
     [
      "Vespiquen",
-     0.309
+     0.305
     ],
     [
      "Yanmega",
-     0.284
+     0.28
     ],
     [
      "Heracross",
-     0.136
+     0.152
     ],
     [
      "Scizor",
-     0.148
+     0.185
     ],
     [
      "Drapion",
@@ -681,9 +751,116 @@
     ]
    ],
    "boxes": [
-    1
+    1,
+    2,
+    3
    ],
    "team": "a21f05df3b5c",
+   "date": "2026-12-23"
+  },
+  "TRAINER_ELITE_FOUR_BERTHA": {
+   "enemies": [
+    [
+     "Hippowdon",
+     0.399
+    ],
+    [
+     "Nidoking",
+     0.041
+    ],
+    [
+     "Golem",
+     0.148
+    ],
+    [
+     "Gliscor",
+     0.251
+    ],
+    [
+     "Flygon",
+     0.259
+    ],
+    [
+     "Rhyperior",
+     0.049
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "da79df6e913f",
+   "date": "2026-12-23"
+  },
+  "TRAINER_ELITE_FOUR_FLINT": {
+   "enemies": [
+    [
+     "Torkoal",
+     0.547
+    ],
+    [
+     "Ninetales",
+     0.14
+    ],
+    [
+     "Houndoom",
+     0.193
+    ],
+    [
+     "Arcanine",
+     0.202
+    ],
+    [
+     "Magmortar",
+     0.082
+    ],
+    [
+     "Infernape",
+     0.095
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "9c04f1a0bf01",
+   "date": "2026-12-23"
+  },
+  "TRAINER_ELITE_FOUR_LUCIAN": {
+   "enemies": [
+    [
+     "Bronzong",
+     0.889
+    ],
+    [
+     "Slowking",
+     0.354
+    ],
+    [
+     "Espeon",
+     0.181
+    ],
+    [
+     "Metagross",
+     0.091
+    ],
+    [
+     "Alakazam",
+     0.074
+    ],
+    [
+     "Gallade",
+     0.169
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "f48082e4307b",
    "date": "2026-12-23"
   },
   "TRAINER_GALACTIC_BOSS_CYRUS_CELESTIC_TOWN_RUINS": {
@@ -859,6 +1036,169 @@
     3
    ],
    "team": "0f860128d080",
+   "date": "2026-12-23"
+  },
+  "TRAINER_GALACTIC_GRUNT_MT_CORONET_5F_1": {
+   "enemies": [
+    [
+     "Abomasnow",
+     0.505
+    ],
+    [
+     "Slowking",
+     0.469
+    ],
+    [
+     "Mamoswine",
+     0.049
+    ],
+    [
+     "Gardevoir",
+     0.103
+    ],
+    [
+     "Celebi",
+     0.348
+    ],
+    [
+     "Absol",
+     0.299
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "ecd60f695da9",
+   "date": "2026-12-23"
+  },
+  "TRAINER_GALACTIC_GRUNT_MT_CORONET_5F_2": {
+   "enemies": [
+    [
+     "Jumpluff",
+     0.969
+    ],
+    [
+     "Swalot",
+     0.812
+    ],
+    [
+     "Hypno",
+     0.634
+    ],
+    [
+     "Stantler",
+     0.487
+    ],
+    [
+     "Darkrai",
+     0.295
+    ],
+    [
+     "Whiscash",
+     0.469
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "8251a975d50a",
+   "date": "2026-12-23"
+  },
+  "TRAINER_GALACTIC_GRUNT_MT_CORONET_6F": {
+   "enemies": [
+    [
+     "Drifblim",
+     0.683
+    ],
+    [
+     "Weezing",
+     0.482
+    ],
+    [
+     "Girafarig",
+     0.473
+    ],
+    [
+     "Sceptile",
+     0.161
+    ],
+    [
+     "Rampardos",
+     0.076
+    ],
+    [
+     "Camerupt",
+     0.183
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "752292b82cca",
+   "date": "2026-12-23"
+  },
+  "TRAINER_GALACTIC_GRUNT_TEAM_GALACTIC_ETERNA_BUILDING_3F": {
+   "enemies": [
+    [
+     "Snover",
+     0.247
+    ],
+    [
+     "Xatu",
+     0.099
+    ],
+    [
+     "Mr. Mime-Galar",
+     0.062
+    ],
+    [
+     "Lunatone",
+     0.025
+    ],
+    [
+     "Kadabra",
+     0.0
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "231f1926f460",
+   "date": "2026-12-23"
+  },
+  "TRAINER_GALACTIC_GRUNT_VALLEY_WINDWORKS_3": {
+   "enemies": [
+    [
+     "Drowzee",
+     0.286
+    ],
+    [
+     "Gastly",
+     0.143
+    ],
+    [
+     "Munchlax",
+     0.19
+    ],
+    [
+     "Butterfree",
+     0.127
+    ]
+   ],
+   "boxes": [
+    1,
+    2,
+    3
+   ],
+   "team": "7497d8a8149d",
    "date": "2026-12-23"
   },
   "TRAINER_LEADER_BYRON": {
