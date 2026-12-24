@@ -539,7 +539,7 @@ def check_weights(results):
     warned = [w for w in lt.rule_warnings(setup, heavy, box["split"], box["level"]) if "Macho Brace" in w]
     results.append(("a Macho Brace halves its holder's Speed alone, and a blind box offers it",
                     now == [was[0] // 2, was[1]] and box["items"].get("Macho Brace") == 1 and not warned
-                    and "Macho Brace" not in lt.reading_box("saturn_2", 2)["items"],
+                    and lt.reading_box("saturn_2", 2)["items"].get("Macho Brace") == 1,
                     f"{was} to {now}; warned {warned}"))
 
 

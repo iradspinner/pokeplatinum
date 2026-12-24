@@ -1222,11 +1222,14 @@ class Battle:
     def speed(self, mon):
         """Speed as BattleSystem_CompareBattlerSpeed works it, in whole
         numbers: the calculator's figure (weather abilities and items in
-        it) at the Speed stage (sStatStageBoosts, truncated), then Quick
-        Feet's 1.5 with a status or else paralysis's quarter, then Tailwind."""
+        it) at the Speed stage (sStatStageBoosts, truncated), a Speed-halving
+        item, then Quick Feet's 1.5 with a status or else paralysis's
+        quarter, then Tailwind."""
         s = self.row_speed(mon)
         st = mon.stages["spe"]
         s = s * (10 + 5 * st) // 10 if st >= 0 else s * 10 // (10 - 5 * st)
+        if mon.side == "p" and (mon.item or mon.item_off) in SPEED_HALVING and mon.key[0] != "q":
+            s //= 2              # not in the player's rows, which are made with no item
         if mon.ability == "Quick Feet" and mon.status:
             s = s * 15 // 10
         elif mon.status == "par":
@@ -10630,6 +10633,16 @@ def player_moves(rec, can_names, tiers, types):
 # 2026-10-20).
 BOOSTER_TYPE = {it: t for t, items in TYPE_BOOSTERS.items() for it in items}
 
+# The items that halve their holder's Speed whatever else is going on
+# (sSpeedHalvingItemEffects in src/battle/battle_lib.c, which no Klutz,
+# Embargo or Magic Room turns off). A trainer's Speeds come from the
+# calculator with the item in them, and the player's are made with none, so
+# Battle.speed halves the player's. Until 2026-12-24 the scorer neither handed
+# one out nor counted it, and in Saturn 2's Trick Room that cost one of Ian's
+# sixes 35 wins in 60 (Ian approved the fix on 2026-12-24).
+SPEED_HALVING = frozenset({"Iron Ball", "Macho Brace", "Power Weight", "Power Bracer", "Power Belt", "Power Lens",
+                           "Power Band", "Power Anklet"})
+
 # The abilities and moves whose type the battle sets as the move is used
 # (move_type_used), so a booster's fifth goes by that type and not by the
 # move's own; any other move keeps its own type, which is read at no cost.
@@ -10745,8 +10758,8 @@ def plate_form(rec, poks):
 
 @functools.lru_cache(maxsize=None)
 def player_items(split):
-    """{"boosters": {type: item}, "Leftovers": copies, "Sitrus Berry": copies}
-    by the split's end: field items, gifts and the items a trainer gives
+    """{"boosters": {type: item}, "Leftovers": copies, "Sitrus Berry": copies,
+    "Macho Brace": copies} by the split's end: field items, gifts and the items a trainer gives
     straight after the win (step 10's rewards) once each, mart items
     without limit."""
     from ..encounters import calc_trainers
@@ -10773,7 +10786,31 @@ def player_items(split):
         if have:
             boosters[t] = have[0]
     count = lambda i: 99 if i in marts else finds.get(i, 0)
-    return {"boosters": boosters, "Leftovers": count("Leftovers"), "Sitrus Berry": count("Sitrus Berry")}
+    return {"boosters": boosters, "Leftovers": count("Leftovers"), "Sitrus Berry": count("Sitrus Berry"),
+            "Macho Brace": count("Macho Brace")}
+
+
+def start_speed(st, key, weather=None, item=None):
+    """A Pokemon's Speed as a fight starts, in this weather, with the item the
+    player hands it counted (Battle.speed's figure at no stages)."""
+    n = st["speed"].get((weather, key)) or st["speed"].get((None, key)) or 1
+    return max(1, n // 2) if item in SPEED_HALVING else n
+
+
+def brace_for(st, team):
+    """Who holds the Macho Brace in a permanent Trick Room, where the slower
+    Pokemon moves first: the member it takes ahead of the most of the
+    trainer's Pokemon, the strongest on a tie, or None if it takes no one
+    ahead of any."""
+    foes = {k for keys in st.get("bosses") or () for k in keys}
+    w = st.get("base_weather")
+    them = [start_speed(st, e, w) for e in foes]
+
+    def gain(k):
+        full, half = start_speed(st, k, w), start_speed(st, k, w, "Macho Brace")
+        return sum(half < n <= full for n in them)
+    best = max(team, key=lambda k: (gain(k), sum(st["info"][k]["stats"].values())), default=None)
+    return best if best is not None and gain(best) else None
 
 
 def assign_items(st, team):
@@ -10781,7 +10818,8 @@ def assign_items(st, team):
     attack when that type's booster is in reach and not yet given, else
     Leftovers, else a Sitrus Berry, while copies last; strongest first. A
     state may name its own stock (st["item_stock"], in player_items' form),
-    as a real run's items (plstep3). Where the stock counts its booster
+    as a real run's items (plstep3). In a permanent Trick Room the Macho
+    Brace goes out first, once the run has it (brace_for). Where the stock counts its booster
     copies ("copies", {item: count}), one a member of the team evolved
     holding is gone (the game takes it), so it is not handed out as well."""
     stock = st.get("item_stock") or player_items(st["split"])
@@ -10797,8 +10835,13 @@ def assign_items(st, team):
                 boosters.update({t: i for i in reversed(TYPE_BOOSTERS[t]) if left[i] > 0})
     left = {"Leftovers": stock["Leftovers"], "Sitrus Berry": stock["Sitrus Berry"]}
     out = {}
+    slow = brace_for(st, team) if st.get("trick_room") and stock.get("Macho Brace") else None
+    if slow is not None:
+        out[slow] = "Macho Brace"
     order = sorted(team, key=lambda k: -sum(st["info"][k]["stats"].values()))
     for k in order:
+        if k in out:
+            continue
         types = [t.title() for t in st["info"][k].get("types") or []]
         # Its same-type attacks, best first: the first whose booster is free.
         stab = sorted((m for m in st["moves"][k] if move(m).damaging() and move(m).type in types),
@@ -10815,6 +10858,12 @@ def assign_items(st, team):
         else:
             out[k] = None
     return out
+
+
+def team_items(st, team):
+    """What each of the player's team holds: the state's own items (a
+    hand-played line's, plstep3), or else the scorer's rule."""
+    return st["held"] if "held" in st else assign_items(st, team) if "split" in st else {}
 
 
 def _power(name, rec, blob):
