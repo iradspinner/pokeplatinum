@@ -122,10 +122,43 @@ def split_order():
 
 def summary(root=None):
     """One row per trainer for the list, rebuilt when a trainer file changes,
-    each with its stored difficulty (or None) for the list to sort by."""
+    each with its stored difficulty (or None) for the list to sort by, and
+    its planning count (or None) for the difficulty card."""
     root = root or model.repo_root()
-    hard = stored_difficulty(root)
-    return [dict(r, difficulty=hard.get(r["stem"])) for r in _summary(root, _stamp(root))]
+    hard, plan = stored_difficulty(root), stored_planning(root)
+    return [dict(r, difficulty=hard.get(r["stem"]), planning=plan.get(r["stem"]))
+            for r in _summary(root, _stamp(root))]
+
+
+# -- the planning count (Ian, 2026-12-23) --------------------------------------------
+# For each of a boss's Pokemon, the share of the player's box that can switch
+# into its best hit and still win (balance/plplanning.py, planning.json
+# beside it). The tab only shows it, and marks it stale once the trainer's
+# team is no longer the one it counted.
+
+def planning_path():
+    from ..balance import plplanning
+    return os.environ.get("OXIDE_PLANNING_FILE") or plplanning.PATH
+
+
+def stored_planning(root=None):
+    """{stem: {"enemies": [[species, share]], "boxes", "date", "stale"}}."""
+    root = root or model.repo_root()
+    path = planning_path()
+    if not os.path.exists(path):
+        return {}
+    return _stored_planning(root, path, os.stat(path).st_mtime_ns, _stamp(root))
+
+
+@functools.lru_cache(maxsize=2)
+def _stored_planning(root, path, stamp, files):
+    from ..balance import plplanning
+    out = {}
+    for trainer, e in plplanning.load(path).items():
+        stem = trainer[len("TRAINER_"):].lower()
+        out[stem] = {"enemies": e["enemies"], "boxes": e["boxes"], "date": e["date"],
+                     "stale": plplanning.fingerprint(load(root, stem).get("party") or []) != e["team"]}
+    return out
 
 
 # -- the difficulty number (Ian, 2026-10-07) ----------------------------------------

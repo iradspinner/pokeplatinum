@@ -814,6 +814,10 @@ def read_box(run, slug, seed, procs):
                       real=real, unlucky=unlucky, faints_to=plteam.losing_enemies(rows),
                       fainted=plstudy.fainted(rows), chosen=uses(st, win, f, lvl),
                       held_used=[st["pokemon"][k]["label"] for k in win if st["pokemon"][k]["held"]])
+        # The planning count, and what the tuning tried and kept (Ian,
+        # 2026-12-23).
+        result.update({f: summary[f] for f in ("planning", "tuning", "playouts_before_tuning", "lead")
+                       if f in summary})
         result["sticky_web"] = web_report(st, boss_keys, flags, win, tallies, recs, real, procs)
         # The play-off's record, and the held versions it put in a finalist
         # (Ian's option 1, 2026-10-21).

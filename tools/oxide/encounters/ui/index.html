@@ -388,6 +388,11 @@ tr.got .spname { font-weight: 600; }
 /* A study reading (the Kaizo study's rewrite, not the file's team) is italic. */
 .trscore.study { font-style: italic; }
 .stalenote { color: var(--warn); margin: 2px 0 0; }
+/* The planning count: a short bar for each enemy, the hardest at the top. */
+.planrows { width: 100%; border-collapse: collapse; }
+.planrows td { padding: 2px 8px 2px 0; border: 0; white-space: nowrap; }
+.planrows td:nth-child(2) { width: 60%; }
+.planrows i { display: block; height: 8px; border-radius: 2px; background: var(--act); }
 /* A pair (two trainers fought as one double): its row, a gap between the two
    parties, and its trainers folded under it, indented. */
 .trrow.pair .fold-pair { text-decoration: none; margin-right: 2px; }
@@ -3043,7 +3048,7 @@ function hardBlock() {
   const row = TRAINERS && (TRPAIR ? TRAINERS.items.find(r => r.key === TRPAIR.key)
     : TRAINERS.rows.find(r => r.stem === TRSEL));
   const d = row && row.difficulty;
-  if (!d) return "";
+  if (!d) return planBlock(row);
   const pc = v => Math.round(v * 100) + "%";
   return `<h2>Difficulty</h2><div class="scorebig"><b class="scorenum big${d.stale ? " stale" : ""}">${
       fmtHard(d.difficulty)}</b><span class="sub">average faints plus 40 times the losing rate, at real odds</span></div>
@@ -3052,7 +3057,22 @@ function hardBlock() {
       d.unlucky != null ? ` Very unlucky, ${fmtHard(d.unlucky)}.` : ""}</p>
     ${d.team === "study" ? `<p class="stalenote">Read on the Kaizo study's rewrite of this team, not the team
       in the file; the file's own team is not read yet.</p>` : ""}
-    ${d.stale ? `<p class="stalenote">Stale: ${esc(d.stale)}. Goal 3 reads it again.</p>` : ""}`;
+    ${d.stale ? `<p class="stalenote">Stale: ${esc(d.stale)}. Goal 3 reads it again.</p>` : ""}` + planBlock(row);
+}
+
+// The planning count (Ian, 2026-12-23): how much of the box can switch into
+// each enemy's best hit and still win, hardest first. A few percent means
+// the fight has to be planned around that Pokemon.
+function planBlock(row) {
+  const p = row && row.planning;
+  if (!p) return "";
+  const rows = [...p.enemies].sort((a, b) => a[1] - b[1]);
+  return `<h2>Hard to plan for</h2>
+    <table class="planrows">${rows.map(([sp, v]) => `<tr><td>${esc(sp)}</td>
+      <td><i style="width:${Math.max(1, Math.round(v * 100))}%"></i></td><td class="num">${Math.round(v * 100)}%</td></tr>`).join("")}</table>
+    <p class="sub">How much of the player's box can switch into its best hit and still win, over ${p.boxes.length}
+      ${p.boxes.length === 1 ? "box" : "boxes"}; counted ${esc(p.date)}.</p>
+    ${p.stale ? `<p class="stalenote">Stale: the team has changed since it was counted.</p>` : ""}`;
 }
 
 async function openTrainer(stem) {
