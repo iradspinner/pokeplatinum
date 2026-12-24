@@ -9378,7 +9378,7 @@
      {"at": ["scripts_stark_mountain_room_3:176"], "daily": false, "flag": 470, "name": "FLAG_HIDE_BATTLEGROUND_BUCK", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_stark_mountain_room_3:175"], "daily": false, "flag": 473, "name": "FLAG_HIDE_SURVIVAL_AREA_RIVAL", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_stark_mountain_room_3:212"], "daily": false, "flag": 477, "name": "FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_HEATRAN", "op": "clear", "origin": "vanilla", "reached": false},
-     {"at": ["scripts_stark_mountain_room_3:186"], "commit": null, "daily": false, "flag": 478, "name": "FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_MAGMA_STONE", "op": "clear", "origin": "added", "reached": true, "source": "unclear"},
+     {"at": ["scripts_stark_mountain_room_3:186"], "commit": "8fcb7b2d8", "daily": false, "flag": 478, "name": "FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_MAGMA_STONE", "op": "clear", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["scripts_stark_mountain_room_3:177"], "daily": false, "flag": 557, "name": "FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_BUCK", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_stark_mountain_room_3:178"], "daily": false, "flag": 558, "name": "FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_LOOKER", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_stark_mountain_room_3:139"], "daily": false, "flag": 560, "name": "FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_POLICEMEN", "op": "clear", "origin": "vanilla", "reached": true},
@@ -9406,7 +9406,7 @@
      {"command": "StartLegendaryBattle", "file": "scripts_stark_mountain_room_3", "how": "StartLegendaryBattle", "level": [{"name": "50", "value": 50, "when": ""}], "line": 46, "mode": "name", "origin": "vanilla", "reached": true, "species": [{"name": "SPECIES_HEATRAN", "value": 485, "when": ""}]}
     ],
     "trainers": [
-     {"command": "StartTrainerBattle", "file": "scripts_stark_mountain_room_3", "how": "StartTrainerBattle", "line": 83, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_SCIENTIST_CHARON_STARK_MOUNTAIN", "value": 815, "when": ""}]}], "source": "unclear"}
+     {"command": "StartTrainerBattle", "commit": "8fcb7b2d8", "file": "scripts_stark_mountain_room_3", "how": "StartTrainerBattle", "line": 83, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_SCIENTIST_CHARON_STARK_MOUNTAIN", "value": 815, "when": ""}]}], "source": "Oxide"}
     ],
     "vars": [
      {"at": ["scripts_stark_mountain_room_3:203", "scripts_stark_mountain_room_3:206"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": false, "var": 16384},
@@ -19762,11 +19762,10 @@
    "vanilla": 1
   },
   "flags": {
-   "Oxide": 203,
+   "Oxide": 204,
    "base ROM": 211,
    "gone": 262,
    "total": 3222,
-   "unclear": 1,
    "vanilla": 2807
   },
   "hidden_items": {
@@ -19809,11 +19808,10 @@
    "vanilla": 4
   },
   "trainers": {
-   "Oxide": 41,
+   "Oxide": 42,
    "base ROM": 70,
    "gone": 29,
    "total": 604,
-   "unclear": 1,
    "vanilla": 492
   },
   "vars": {
