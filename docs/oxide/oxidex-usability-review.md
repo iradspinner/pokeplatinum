@@ -1,8 +1,24 @@
 # OxiDex usability review, 2026-12-23
 
-Ian asked for a slow, systematic look at the OxiDex's tabs. His own verdicts: Tables, Dex and Trainers are in a good spot, Moves and Calc are not perfect, Battle is bad, and he doubts Box sim and Alpha still earn a tab. This is the review. Nothing was changed. The page he read, with the four choices, is <https://claude.ai/artifact/1ZGuK55v826nRJ6GLB6Vcz>; the screenshots are in the project files under `reports/oxidex-usability/`.
+Ian asked for a slow, systematic look at the OxiDex's tabs. His own verdicts: Tables, Dex and Trainers are in a good spot, Moves and Calc are not perfect, Battle is bad, and he doubts Box sim and Alpha still earn a tab. This is the review, written before anything was changed. The page he read, with the four choices, is <https://claude.ai/artifact/1ZGuK55v826nRJ6GLB6Vcz>; the screenshots are in the project files under `reports/oxidex-usability/`.
 
 Run on `oxide` at 0e5f164f, in a headless browser, Dim theme, at 2547 by 1287 (his window) and 1536 by 800. Six fights were played in the Battle tab, two of them blind, the longest 25 turns (Wake, box 1). A cloud thread has no save file, so the calculator's Box, Fragsheet and Battle Log, the Live page and the Alpha tab's ticks were not exercised.
+
+## What Ian chose, and what was built (2026-12-24)
+
+He took the recommended option on all four on 2026-12-23, and approved the Battle drawing as drawn, which leaves the team screen's small text as it is. Everything below is on `claude/project-thread-evspfg` and lands on his word. The findings further down are as written before the work, so they describe the tool as it was.
+
+| Choice | Built | Left |
+|---|---|---|
+| Battle | The turn list is flat and keeps its text at any length; text is 16 px with nothing under 14; a faint shows the turn so far and puts the question where the move menu was; the last turn is told in words; 1 to 4 pick a move and Enter plays (`line-tester.md`) | The team screen's 12 px move list |
+| Calc | Patch 24: upstream's romhack browser, Discord link, phone switches and dead settings hidden; the ability and item lists cut to the game's own; a start hint in place of the level 100 Bug type | The 1350 px column; the three AI switches, which still drive Switch Preview; a trial of each remaining setting |
+| Moves | Sorting by any column, a search that takes several words, moves with a learner shown first, each TM's source, split and copies, and the effect in sentences | A line's stages are still listed one by one, and a level-up learner is tagged by the split it is first met |
+| Box sim | The tab's button is hidden; the page opens at `#sim` | Nothing |
+| Alpha | Live lists the place's checks and takes a rating, a note and a death for the last fight, its gauntlet section and the place, in the Alpha tab's notes file, with the export | The tab stays until Live passes its checks on a real run (the tracker's Scheduled list); New run is still only on the tab |
+
+Two corrections to the findings below. "Enable Analytics is dead" was wrong: with a save read, the calculator posted each viewed trainer, the party and the whole box to upstream's Supabase server (four posts of about 770 bytes in a short session, counted with outbound requests blocked). Patch 24 removes the send, and `test_m8` fails if it comes back. And "SETDEX_BW is not defined" is not harmless to fix: declaring the name made the borrowed calculator come up with an empty trainer side, because the page depends on upstream's ready handler stopping at that error. It is left alone and recorded in `calc/VENDORED.md`.
+
+Checked in a headless browser at both sizes with made-up runs. Not checked: Live against a running game, and Ian's installed copy.
 
 ## The four choices put to Ian
 
