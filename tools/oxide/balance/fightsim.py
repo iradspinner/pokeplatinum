@@ -1316,9 +1316,9 @@ class Battle:
             mult *= 0.5
         if att.ability == "Guts" and att.status:
             mult *= 1.5
-        if att.ability == "Flash Fire" and mv.type == "Fire" and not att.flash_fire:
+        if att.ability == "Flash Fire" and not att.flash_fire and strikes_as_fire(self, att, mv):
             mult *= 2 / 3        # the calculator's row has Flash Fire always lit
-        elif att.gas_stash == "Flash Fire" and att.flash_fire and mv.type == "Fire":
+        elif att.gas_stash == "Flash Fire" and att.flash_fire and strikes_as_fire(self, att, mv):
             mult *= 1.5          # lit, it burns on under the gas (BATTLEMON_FLASH_FIRE); the twin's row lacks it
         if att.side == "p" and booster_fifth(self, att, mv):
             # The player's rows are item-free; a booster adds its fifth here.
@@ -2172,6 +2172,14 @@ def move_type_used(ability, mv, ivs, item, weather):
     if ability == "Liquid Voice" and mv.const in fightai.SOUND_MOVES:
         return "Water"
     return mv.type
+
+
+def strikes_as_fire(b, att, mv):
+    """Whether a move is Fire as the battle makes it, which is what lights
+    Flash Fire and what a lit one boosts (battleCtx->moveType): Weather Ball in
+    sun is, a Normalize user's Ember is not. Until 2026-12-24 the move's own
+    type was asked (Ian approved the fix)."""
+    return move_type_used(att.ability, mv, att.ivs, att.item or att.recycle, weather_now(b)) == "Fire"
 
 
 def form_twins(ff, pairs, hits_of, spread, whole_field, gas_twin):
@@ -4512,7 +4520,7 @@ def attack(b, att, mv, dfn, first):
             return
         if dfn.ability in ZEROING and effectiveness(b.st["chart"], mv.type, dfn.types) > 0:
             reveal(dfn)              # an absorbing ability, Levitate or Wonder Guard took it
-            if dfn.ability == "Flash Fire" and mv.type == "Fire":
+            if dfn.ability == "Flash Fire" and strikes_as_fire(b, att, mv):
                 dfn.flash_fire = True
             absorb(b, att, dfn, mv)  # and a heal or a stage for the ones that give one
         return
@@ -4975,7 +4983,7 @@ def _attack_hits(b, att, mv, dfn, first, hits):
     if rolls[-1] <= 0:
         if dfn.ability in ZEROING and effectiveness(b.st["chart"], mv.type, dfn.types) > 0:
             reveal(dfn)
-            if dfn.ability == "Flash Fire" and mv.type == "Fire":
+            if dfn.ability == "Flash Fire" and strikes_as_fire(b, att, mv):
                 dfn.flash_fire = True
             absorb(b, att, dfn, mv)
         return None

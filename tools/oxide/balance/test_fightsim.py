@@ -9239,6 +9239,41 @@ def b16(fn):
 
 
 @b16
+def check_flash_fire_type(results):
+    """Flash Fire goes by the type the battle makes a move (approved with the
+    gaps list, fixed 2026-12-24 as Flint came to be read; battleCtx->moveType):
+    Weather Ball in sun lights its holder and is boosted once it is lit, by
+    half over the calculator's row less a third; in no weather it does
+    neither, and nor does a Normalize user's Ember."""
+    from . import perfectline as pl
+    want, got = {"sun": (True, 20, 30), "none": (False, 30, 30), "Normalize": (False, 30, 30)}, {}
+    for how in ("fightsim", "perfectline"):
+        for case in want:
+            name = "Ember" if case == "Normalize" else "Weather Ball"
+            make = battle if how == "fightsim" else b11_battle
+            b, p, foe = make([name], ["Tackle"], {("p", name): [0] * 16})
+            for k, row in list(b.st["rows"].items()):
+                b.st["rows"][("Sun", *k[1:])] = row
+            b.weather = "Sun" if case == "sun" else None
+            foe.ability = "Flash Fire"
+            p.ability = "Normalize" if case == "Normalize" else None
+            (fs if how == "fightsim" else pl).attack(b, p, fs.move(name), foe, True)
+            b.st["rows"][(b.weather, "p0", "b0.0")] = {"moves": {name: {"rolls": [30] * 16}}}
+            hits = []
+            for lit in (False, True):
+                p.flash_fire = lit
+                if case == "Normalize":
+                    p.ability, p.gas_stash = "Normalize", "Flash Fire"      # lit once, now under other rules
+                else:
+                    p.ability = "Flash Fire"
+                hits.append(round(b.damage(p, foe, fs.move(name), roll=0) if how == "fightsim" else
+                                  pl.damage_of(b, p, foe, fs.move(name), False, True)))
+            got[how, case] = (foe.flash_fire, *hits)
+    results.append(("Flash Fire goes by the type a move hits with", got == {(h, c): v for (h, c) in got for v in [want[c]]},
+                    str({f"{h} {c}": v for (h, c), v in got.items() if v != want[c]} or "as the engine")))
+
+
+@b16
 def check_booster_retyped(results):
     """A booster's fifth goes by the type the move hits with (Ian approved
     the fix on 2026-10-21; BattleScript_CalcMoveDamage hands
