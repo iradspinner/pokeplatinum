@@ -574,10 +574,11 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   one reel at once, or two after the next Badge. The prize joins the party, its
   memo names the fallen one's place, and the Nuzlocke app lists it there. In
   Veilstone's Game Corner the worker by the slot machines offers the same.
-- [ ] **The Lost Tower's keeper** (built 2026-12-24;
-  [lost-tower-keeper.md](lost-tower-keeper.md)). A cloud thread played him with
-  Pokemon marked by hand. With a real loss, the old man on the first floor
-  names it, where it was met and what it fell to.
+- [ ] **The Lost Tower's graves** (built 2026-12-24;
+  [lost-tower-keeper.md](lost-tower-keeper.md)). A cloud thread read them with
+  Pokemon marked by hand. With a real loss, the first gravestone on the first
+  floor names it, where it was met and what it fell to, and the old man there
+  counts it.
 
 ## 4. The ordinary ROM, mid-game
 

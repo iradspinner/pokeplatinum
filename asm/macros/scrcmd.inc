@@ -5351,20 +5351,22 @@
     .endm
 
     /* Platinum Oxide: sets \destCount to how many Pokemon in the party and the
-       boxes have fallen, whether or not the nuzlocke rules are shown. */
-    .macro CountNuzlockeFallen destCount
+       boxes have fallen, whether or not the nuzlocke rules are shown, and
+       \destFloor to the Lost Tower floor of the last one's grave (0 for none). */
+    .macro CountNuzlockeFallen destCount, destFloor
     .short SCRCMD_COUNTNUZLOCKEFALLEN
     .short \destCount
+    .short \destFloor
     .endm
 
-    /* Platinum Oxide: buffers what the Lost Tower's keeper says of the fallen
-       Pokemon numbered \index, from 0: its nickname (0), species (1), level (2)
-       and where it was met (3). \destFate is a NUZLOCKE_FATE_ value. Unless it
+    /* Platinum Oxide: buffers the fallen Pokemon whose Lost Tower grave the
+       player is facing: its nickname (0), species (1), level (2) and where it
+       was met (3). \destSpecies is SPECIES_NONE, and nothing else is set, for
+       a grave nobody lies in. \destFate is a NUZLOCKE_FATE_ value. Unless it
        is NUZLOCKE_FATE_UNKNOWN, the trainer's class (5) and name (6) are
        buffered, and for NUZLOCKE_FATE_FOE the species that struck (4). */
-    .macro BufferNuzlockeFallen index, destSpecies, destHasNickname, destFate
-    .short SCRCMD_BUFFERNUZLOCKEFALLEN
-    .short \index
+    .macro BufferNuzlockeGrave destSpecies, destHasNickname, destFate
+    .short SCRCMD_BUFFERNUZLOCKEGRAVE
     .short \destSpecies
     .short \destHasNickname
     .short \destFate

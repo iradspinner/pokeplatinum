@@ -4,6 +4,6 @@
 #include "field_script_context.h"
 
 BOOL ScrCmd_CountNuzlockeFallen(ScriptContext *ctx);
-BOOL ScrCmd_BufferNuzlockeFallen(ScriptContext *ctx);
+BOOL ScrCmd_BufferNuzlockeGrave(ScriptContext *ctx);
 
 #endif // POKEPLATINUM_SCRCMD_NUZLOCKE_MEMORIAL_H

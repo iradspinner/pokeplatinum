@@ -105,49 +105,58 @@ def abigail(game):
 
 
 KEEPER_LAST = "you. Go the rest of the way for them."
-# The keeper: docs/oxide/lost-tower-keeper.md. Each of the lost is a species, its
-# nickname, the trainer it fell against, and that trainer's Pokemon by slot,
-# where 7 is poison and the like. No trainer: the log has nothing on it.
-KEEPER_FALLEN = (
-    ("SPECIES_STARAPTOR", "Biscuit", "TRAINER_LEADER_ROARK", 0),
-    ("SPECIES_LUXRAY", None, "TRAINER_LEADER_GARDENIA", 7),
-    ("SPECIES_GOLBAT", "Vlad", None, None),
-    ("SPECIES_GARDEVOIR", None, "TRAINER_RIVAL_ROUTE_209_TURTWIG", 1),
-    ("SPECIES_GYARADOS", None, None, None),
-    ("SPECIES_BIBAREL", "Plank", None, None),
-    ("SPECIES_ROSERADE", None, "TRAINER_LEADER_FANTINA", 2),
+# The Lost Tower's graves: docs/oxide/lost-tower-keeper.md. Each of the lost is
+# a species, its nickname, its level, the trainer it fell against, and that
+# trainer's Pokemon by slot, where 7 is poison and the like. No trainer: the
+# log has nothing on it. Out of order on purpose, since the stones go by level.
+FALLEN = (
+    ("SPECIES_STARAPTOR", "Biscuit", 44, "TRAINER_LEADER_ROARK", 0),
+    ("SPECIES_GOLBAT", "Vlad", 30, None, None),
+    ("SPECIES_LUXRAY", None, 20, "TRAINER_LEADER_GARDENIA", 7),
+    ("SPECIES_GYARADOS", None, 31, None, None),
+    ("SPECIES_BIBAREL", "Plank", 25, None, None),
+    ("SPECIES_ROSERADE", None, 40, "TRAINER_LEADER_FANTINA", 2),
+    ("SPECIES_GARDEVOIR", None, 35, None, None),
 )
 
 
-def bury(count):
-    """Marks the first `count` of KEEPER_FALLEN as lost, one in the party and
-    the rest in the box, with the battles they fell in."""
+def crowd(count):
+    """`count` of the lost, the last of them the highest level."""
+    return (("SPECIES_STARAPTOR", "Biscuit", 60, None, None),) + tuple(
+        ("SPECIES_BIBAREL", None, 5 + i // 2, None, None) for i in range(count - 1))
+
+
+def bury(fallen):
+    """Marks `fallen` as lost, one in the party and the rest in the boxes, with
+    the battles they fell in."""
     def edit(made, level, trainer):
         ids = calc_trainers._tables(".")["ids"]
         names = savefile._tables()["species"]
-        mons = [writer.pokemon(species, level, trainer, i, nickname=nickname, fallen=True)
-                for i, (species, nickname, _, _) in enumerate(KEEPER_FALLEN[:count])]
-        alive = writer.pokemon("SPECIES_LUCARIO", level, trainer, 40)
+        mons = [writer.pokemon(species, at, trainer, i, nickname=nickname, fallen=True)
+                for i, (species, nickname, at, _, _) in enumerate(fallen)]
+        alive = writer.pokemon("SPECIES_LUCARIO", level, trainer, 80)
         made.party([alive] + mons[:1])
-        made.box([writer.pokemon("SPECIES_EEVEE", level, trainer, 41)] + mons[1:])
-        for raw, (species, _, foe, slot) in zip(mons, KEEPER_FALLEN):
+        made.box([writer.pokemon("SPECIES_EEVEE", level, trainer, 81)] + mons[1:])
+        for raw, (species, _, at, foe, slot) in zip(mons, fallen):
             if foe:
                 with open(f"res/trainers/data/{foe[8:].lower()}.json", encoding="utf-8") as f:
                     team = json.load(f)["party"]
                 made.battles.append({
                     "trainer_a": ids[foe], "turns": 5, "flags": battlelog.FLAG_WON, "split": 0,
                     "player": [names.index("SPECIES_LUCARIO"), names.index(species)], "player_pid8": [1, raw[0]],
-                    "player_levels": [level, level], "opponents": [names.index(m["species"]) for m in team],
+                    "player_levels": [level, at], "opponents": [names.index(m["species"]) for m in team],
                     "opponent_levels": [m["level"] for m in team], "ko_of_opponent": [0] * len(team),
                     "ko_of_player": [battlelog.NONE, slot]})
     return edit
 
 
-def keeper(count):
-    return ("maylene", "route_209_lost_tower_1f", 7, 6, "up", "SPECIES_TURTWIG", 0, None, None, 50000, bury(count))
+def tower(floor, x, z, fallen=()):
+    """A save on that floor of the Lost Tower, facing up."""
+    return ("maylene", f"route_209_lost_tower_{floor}f", x, z, "up", "SPECIES_TURTWIG", 0, None, None, 50000,
+            bury(fallen))
 
 
-def hear(game, lines, last, limit=60):
+def hear(game, lines, last, limit=12):
     """Reads a scene through to the message holding `last`, closes it, and
     returns which of `lines` were said, and whether the player can walk again.
     Each is looked for as its message stands, since the next writes over it."""
@@ -160,29 +169,52 @@ def hear(game, lines, last, limit=60):
             break
     game.press("a", after=100)
     before = game.where()
-    walk(game, "down", 2)
-    game.shot()
-    return [(f"he says: {line}", line in heard) for line in (*lines, last)] + [
-        ("the scene ends and lets the player go", game.where() != before)]
+    moved = False
+    for key in ("down", "left", "right"):
+        walk(game, key, 2)
+        moved = moved or game.where() != before
+    return [(f"it says: {line}", line in heard) for line in (*lines, last)] + [
+        ("the scene ends and lets the player go", moved)]
 
 
-@check("the Lost Tower's keeper, nobody lost", ("maylene", "route_209_lost_tower_1f", 7, 6, "up"))
+@check("the Lost Tower's keeper, nobody lost", tower(1, 7, 6))
 def keeper_none(game):
-    return hear(game, [], "May I never have to learn one.")
+    return hear(game, [], "May I never have to carve one.")
 
 
-@check("the Lost Tower's keeper, one lost", keeper(1))
+@check("the Lost Tower's keeper, one lost", tower(1, 7, 6, FALLEN[:1]))
 def keeper_one(game):
-    return hear(game, ["One of your own rests here.", "Biscuit the STARAPTOR, level 44.", "First met: Route 201.",
-                       "It fell to the NACLSTACK of", "Leader Roark."], KEEPER_LAST)
+    return hear(game, ["One of your own rests here."], KEEPER_LAST)
 
 
-@check("the Lost Tower's keeper, seven lost", keeper(7))
+@check("the Lost Tower's keeper, seven lost", tower(1, 7, 6, FALLEN))
 def keeper_seven(game):
-    return hear(game, ["7 of your own rest here.", "Biscuit the STARAPTOR, level 44.", "LUXRAY, level 44.",
-                       "It fell in the battle against", "Leader Gardenia.", "Vlad the GOLBAT, level 44.",
-                       "It fell to the PRIMEAPE of", "GYARADOS, level 44.", "Plank the BIBAREL, level 44.", "Shall I go on?",
-                       "ROSERADE, level 44.", "Leader Fantina."], KEEPER_LAST)
+    return hear(game, ["7 of your own rest here.", "The last stone is on floor 2."], KEEPER_LAST)
+
+
+@check("the Lost Tower's graves, a blank stone", tower(1, 7, 10))
+def grave_blank(game):
+    return hear(game, [], "Nothing is carved on this stone.")
+
+
+@check("the Lost Tower's graves, the lowest level on the first stone", tower(1, 7, 10, FALLEN))
+def grave_first(game):
+    return hear(game, ["LUXRAY, level 20.", "First met: Route 201.", "Fell in battle against"], "Leader Gardenia.")
+
+
+@check("the Lost Tower's graves, the seventh on the second floor", tower(2, 13, 6, FALLEN))
+def grave_seventh(game):
+    return hear(game, ["Biscuit the STARAPTOR, level 44.", "Fell to the NACLSTACK of"], "Leader Roark.")
+
+
+@check("the Lost Tower's graves, the stone that hides an item", tower(2, 10, 14, crowd(14)))
+def grave_item(game):
+    return hear(game, ["Biscuit the STARAPTOR, level 60."], "First met: Route 201.")
+
+
+@check("the Lost Tower's graves, the first big tomb", tower(2, 8, 7, crowd(58)))
+def grave_tomb(game):
+    return hear(game, ["Biscuit the STARAPTOR, level 60."], "First met: Route 201.")
 
 
 def play(name, sheets):

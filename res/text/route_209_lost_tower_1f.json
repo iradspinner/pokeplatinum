@@ -20,9 +20,9 @@
       ]
     },
     {
-      "id": "Route209LostTower1F_Text_Keeper_IKeepTheNames",
+      "id": "Route209LostTower1F_Text_Keeper_ITendTheStones",
       "en_US": [
-        "I keep the names of the departed, so\n",
+        "I tend the stones of the departed, so\n",
         "that none of them are forgotten.\r"
       ]
     },
@@ -30,71 +30,62 @@
       "id": "Route209LostTower1F_Text_Keeper_NoneOfYours",
       "en_US": [
         "None of yours are among them.\n",
-        "May I never have to learn one."
+        "May I never have to carve one."
       ]
     },
     {
       "id": "Route209LostTower1F_Text_Keeper_OneOfYours",
       "en_US": [
         "One of your own rests here.\n",
-        "Shall I read you the name?"
+        "The stone is on this floor.\r"
       ]
     },
     {
       "id": "Route209LostTower1F_Text_Keeper_SomeOfYours",
       "en_US": [
         "{STRVAR_1 50, 0, 0} of your own rest here.\n",
-        "Shall I read you their names?"
+        "The last stone is on floor {STRVAR_1 50, 1, 0}.\r"
       ]
     },
     {
-      "id": "Route209LostTower1F_Text_Keeper_ReadNickname",
+      "id": "Route209LostTower1F_Text_Keeper_GoTheRest",
       "en_US": [
-        "{STRVAR_1 1, 0, 0} the {STRVAR_1 0, 1, 0}, level {STRVAR_1 50, 2, 0}.\n",
-        "First met: {STRVAR_1 4, 3, 0}.\r"
-      ]
-    },
-    {
-      "id": "Route209LostTower1F_Text_Keeper_ReadSpecies",
-      "en_US": [
-        "{STRVAR_1 0, 1, 0}, level {STRVAR_1 50, 2, 0}.\n",
-        "First met: {STRVAR_1 4, 3, 0}.\r"
-      ]
-    },
-    {
-      "id": "Route209LostTower1F_Text_Keeper_FellToFoe",
-      "en_US": [
-        "It fell to the {STRVAR_1 0, 4, 0} of\n",
-        "{STRVAR_1 14, 5, 0} {STRVAR_1 28, 6, 0}.\r"
-      ]
-    },
-    {
-      "id": "Route209LostTower1F_Text_Keeper_FellInBattle",
-      "en_US": [
-        "It fell in the battle against\n",
-        "{STRVAR_1 14, 5, 0} {STRVAR_1 28, 6, 0}.\r"
-      ]
-    },
-    {
-      "id": "Route209LostTower1F_Text_Keeper_ShallIGoOn",
-      "en_US": [
-        "There are more.\n",
-        "Shall I go on?"
-      ]
-    },
-    {
-      "id": "Route209LostTower1F_Text_Keeper_AllRead",
-      "en_US": [
-        "Those are all the names I have.\r",
         "They went as far as they could with\n",
         "you. Go the rest of the way for them."
       ]
     },
     {
-      "id": "Route209LostTower1F_Text_Keeper_NotToday",
+      "id": "Route209LostTower1F_Text_Grave_Nickname",
       "en_US": [
-        "Another day, then.\n",
-        "They are in no hurry."
+        "{STRVAR_1 1, 0, 0} the {STRVAR_1 0, 1, 0}, level {STRVAR_1 50, 2, 0}.\n",
+        "First met: {STRVAR_1 4, 3, 0}."
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Grave_Species",
+      "en_US": [
+        "{STRVAR_1 0, 1, 0}, level {STRVAR_1 50, 2, 0}.\n",
+        "First met: {STRVAR_1 4, 3, 0}."
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Grave_FellToFoe",
+      "en_US": [
+        "Fell to the {STRVAR_1 0, 4, 0} of\n",
+        "{STRVAR_1 14, 5, 0} {STRVAR_1 28, 6, 0}."
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Grave_FellInBattle",
+      "en_US": [
+        "Fell in battle against\n",
+        "{STRVAR_1 14, 5, 0} {STRVAR_1 28, 6, 0}."
+      ]
+    },
+    {
+      "id": "Route209LostTower1F_Text_Grave_Blank",
+      "en_US": [
+        "Nothing is carved on this stone."
       ]
     }
   ]
