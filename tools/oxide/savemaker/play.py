@@ -428,6 +428,13 @@ class Game:
         self.press("a", after=40)
         self.press("a", after=40)
 
+    def aiming(self):
+        """Whether a move's target is being picked: COMMAND_SELECTION_TARGET_SELECT
+        in curCommandState, the first bytes of BattleContext, for either of the
+        player's two."""
+        ram = self.ram()
+        return 6 in ram.bytes(livegame.beacon(ram)["context"], 4)[::2]
+
     def other_move(self, turn):
         """From wherever the battle's menus are, the second or third move."""
         for _ in range(3):
@@ -464,6 +471,8 @@ class Game:
                 stall, known = (0, now) if now != known else (stall + 1, known)
                 if stall and stall % 25 == 0:       # a move that cannot be used: the next one, then
                     self.other_move(stall // 25)
+                elif stall and stall % 4 == 0 and self.aiming():    # at the place of a foe who is gone
+                    self.press("left" if stall % 8 == 0 else "right", after=10)
                 for t in battle["trainer_ids"]:
                     if names[t] not in fought:
                         fought.append(names[t])
