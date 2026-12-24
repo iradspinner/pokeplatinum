@@ -136,7 +136,9 @@
             "TM80",
             "TM86"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_SUPERPOWER"
+        ],
         "egg_moves": [
             "MOVE_CLOSE_COMBAT"
         ]

@@ -112,5 +112,12 @@
             "gender": "female"
         }
     ],
-    "messages": []
+    "messages": [
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "Aww! I really thought I had you!\n"
+            ]
+        }
+    ]
 }
