@@ -106,6 +106,22 @@ def main():
         plplan.play = play
     results.append(("the readings play it", met == [(["Absorb", "Synthesis"], 2)], met))
 
+    # Leads, with the fights replaced by how often each member's lead wins.
+    def lead_from(rates):
+        was = pltune.played
+        def fake(st_, six, _b, _f, _c, seeds, _p=None):
+            t = pt.Tally()
+            for i, _s in enumerate(seeds):
+                t.add(six, i < rates[pt.tuned(st_, six)[1]] * len(seeds), 3, False, [])
+            return t
+        pltune.played = fake
+        try:
+            return pltune.leads(pltune.put(st, team, lead=1), team, bk, fl, {}, log=lambda _m: None)[0]
+        finally:
+            pltune.played = was
+    got = lead_from([.5, .25, 1, .5, 0, 0]), lead_from([.5, .75, .75, .5, 0, 0])
+    results.append(("a clearly better lead is taken, and the six keeps its own otherwise", got == (2, 1), got))
+
     with tempfile.TemporaryDirectory() as tmp:
         path = os.path.join(tmp, "planning.json")
         plplanning.put({"TRAINER_LEADER_ROARK": [(2, [("Onix", 0.1)]), (1, [("Onix", 0.3)])]}, path)

@@ -24,8 +24,8 @@ positions the six really reaches:
 3. The check. The new sets play the same fresh fights as the old ones and
    are kept only where they score better by more than the tolerance
    (plteam.WIN_TOL), so a lucky trial changes nothing.
-4. Leads. Each member leads a few fights, the best three a few more, all on
-   the same fights, and the best by the race's score leads.
+4. Leads. Each member leads a few fights, the best a few more, all on the
+   same fights. The planner's own lead gives way only to a clearly better one.
 
 The result goes in st["tuned"][six], which plteam's fights read.
 """
@@ -44,7 +44,8 @@ FIRST, SECOND = 8, 32   # play-outs an option gets in the first pass, then on ea
 GAIN_Z = 2.0            # standard errors a new four must gain, on fights that had no say in it
 CLOSE = 6               # moves a position weighs again
 CHECK_FIGHTS = 16       # fights the new sets and the old ones share
-LEAD_FIGHTS = (4, 8)    # fights for every lead, then for the best three
+LEAD_FIGHTS = (4, 8)    # fights for every lead, then for its own and the best two others
+LEAD_GAIN = 0.1         # what another lead must score above the six's own (Tally.score)
 
 _JOB = {}
 
@@ -226,20 +227,28 @@ def played(st, team, boss_keys, flags, cfg, seeds, procs=None):
 
 def leads(st, team, boss_keys, flags, cfg, procs=None, seed=6, log=print):
     """(the lead that plays best, {lead: its numbers}): every member leads
-    the same few fights, then the best three the same few more."""
+    the same few fights, then the best two and the six's own lead the same
+    few more. Its own lead, the planner's one look ahead unless a tuning set
+    another, stays unless one scores LEAD_GAIN more: on seven bosses it was
+    within a few fights of the best on most, and far off on Cyrus 1 (18 of
+    60 won against 42)."""
     team = tuple(team)
+    own = plteam.tuned(st, team)[1]
+    if own is None:
+        own = plplan.Planner(0, **cfg).lead(st, list(team), boss_keys, flags)[0]
     tallies, start = {i: plteam.Tally() for i in range(len(team))}, seed * 1_000_003
     left = list(tallies)
-    for fights, keep in ((LEAD_FIGHTS[0], 3), (LEAD_FIGHTS[1], 1)):
+    for fights in LEAD_FIGHTS:
         for i in left:
             t = played(put(st, team, lead=i), team, boss_keys, flags, cfg, range(start, start + fights), procs)
             tallies[i].rows.setdefault(team, []).extend(t.rows[team])
         start += fights
-        left = sorted(left, key=lambda i: -tallies[i].score(team))[:keep]
+        left = [own] + sorted((i for i in left if i != own), key=lambda i: -tallies[i].score(team))[:2]
     out = {plteam.member_name(st["pokemon"][k]): tallies[i].numbers(team) for i, k in enumerate(team)}
     log("    leads: " + ", ".join(f"{n} {v['won']:.0%} won and {v['faints']:.1f} faints on {v['fights']}"
                                   for n, v in out.items()))
-    return left[0], out
+    best = max(left[1:], key=lambda i: tallies[i].score(team), default=own)
+    return best if tallies[best].score(team) > tallies[own].score(team) + LEAD_GAIN else own, out
 
 
 def tune(st, team, boss_keys, flags, cfg, procs=None, rounds=2, seed=5, log=print):
