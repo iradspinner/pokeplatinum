@@ -35,6 +35,14 @@ enum TrainerDataParam {
 void Trainer_Encounter(FieldBattleDTO *dto, const SaveData *saveData, enum HeapID heapID);
 
 /**
+ * @brief Platinum Oxide: one digit of Charon's hidden number, which tells which
+ * of two Pokemon holds that place in his team in this save file.
+ *
+ * @param place         The place in his party, 0 to 5.
+ */
+int Trainer_CharonDigit(const SaveData *saveData, int place);
+
+/**
  * @brief Get a parameter for the given trainer ID from the data archive.
  *
  * @param trainerID     ID of the trainer whose data should be retrieved.

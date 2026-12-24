@@ -7,6 +7,7 @@
 #include "constants/pokemon.h"
 #include "constants/species.h"
 #include "generated/trainer_classes.h"
+#include "generated/trainers.h"
 
 #include "overlay005/encounter_effect.h"
 
@@ -128,6 +129,12 @@ static u32 EncEffects_GetEffectPair(const FieldBattleDTO *dto)
 
     if (battleType & BATTLE_TYPE_TRAINER) {
         u32 trainerEffect = EncEffects_TrainerClassEffect(dto->trainer[1].header.trainerType);
+
+        // Platinum Oxide: Charon has no class of his own and borrows the
+        // Scientist's, but he is a Commander, so he gets their entrance and music.
+        if (dto->trainerIDs[1] == TRAINER_SCIENTIST_CHARON_STARK_MOUNTAIN) {
+            trainerEffect = ENCEFF_GALACTIC_CMDR;
+        }
 
         if (battleType & BATTLE_TYPE_FRONTIER) {
             if (trainerEffect == ENCEFF_FRONTIER_BRAIN) {
