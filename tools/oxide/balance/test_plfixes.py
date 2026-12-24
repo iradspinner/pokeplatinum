@@ -3277,6 +3277,37 @@ def crash_checks():
              f"(HP lost, lowest allowed, highest allowed, target untouched) {out}")]
 
 
+def crash_ghost_checks():
+    """A crash move into a type that is immune to it, in the readings' battle
+    on the calculator's real rows (approved 2026-12-24): the game takes half
+    the target's maximum HP whatever the hit was worth, played in the test
+    kit for High Jump Kick, Axe Kick and Supercell Slam, into Protect as
+    well as in the open. Maylene's Medicham pays it into a Ghost, a Magic
+    Guard holder pays nothing, and Scrappy, whose kick lands, does not
+    crash."""
+    from .test_fightai import battle
+    out, want = {}, {}
+    for what, ability, move, species, own, guard, crashes in (
+            ("Medicham into Polteageist", "Pure Power", "High Jump Kick", "Polteageist", "Weak Armor", False, True),
+            ("the same into Protect", "Pure Power", "High Jump Kick", "Polteageist", "Weak Armor", True, True),
+            ("Axe Kick into Polteageist", "Pure Power", "Axe Kick", "Polteageist", "Weak Armor", False, True),
+            ("Supercell Slam into Quagsire", "Pure Power", "Supercell Slam", "Quagsire", "Unaware", False, True),
+            ("with Magic Guard", "Magic Guard", "High Jump Kick", "Polteageist", "Weak Armor", False, False),
+            ("with Scrappy", "Scrappy", "High Jump Kick", "Polteageist", "Weak Armor", False, False)):
+        b = battle([("Medicham", 36, ability, [move])], [(species, 36, own, ["Protect"])])
+        b.dice, b.rng = pl.RunDice(random.Random(1), True), random.Random(1)
+        med, mon = b.b.cur(), b.p.cur()
+        # Lock-On, so that only the immunity or the Protect may stop the move.
+        mon.rare, mon.locked_on, mon.lock_on_by = True, 2, med.key
+        mon.protecting = guard
+        mon.maxhp = mon.hp = 101         # an odd number, halved downwards, and less than Medicham has
+        pl.use_move(b, med, fs.move(move), mon, True)
+        out[what] = (med.maxhp - med.hp, mon.hp == mon.maxhp)
+        want[what] = (50 if crashes else 0, what != "with Scrappy")
+    return [("the readings' crash move costs half the target's HP against an immune type", out == want,
+             f"(user's HP lost, target untouched) {out}, wanted {want}")]
+
+
 def bind_checks():
     """Sand Tomb in the readings' battle on the calculator's real rows
     (approved 2026-10-14): a trainer's Hippowdon binds the player's Bibarel
@@ -7778,6 +7809,7 @@ def main():
     results.append(dream_eater_checks)
     results.append(focus_punch_checks)
     results.append(crash_checks)
+    results.append(crash_ghost_checks)
     results.append(bind_checks)
     results.append(steal_item_checks)
     results.append(swap_items_checks)

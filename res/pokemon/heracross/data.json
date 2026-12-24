@@ -103,7 +103,8 @@
             "MOVE_PURSUIT",
             "MOVE_DOUBLE_EDGE",
             "MOVE_CLOSE_COMBAT",
-            "MOVE_BUG_BITE"
+            "MOVE_BUG_BITE",
+            "MOVE_THROAT_CHOP"
         ]
     },
     "evolutions": [  ],

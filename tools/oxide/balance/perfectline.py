@@ -705,12 +705,16 @@ def crash(b, att, dfn, mv):
     """A Jump Kick, High Jump Kick or Supercell Slam that failed to hit, on
     an accuracy miss, a Protect or a target in the air: its user loses half
     the damage the hit would have done, at most half the target's maximum
-    HP (fightsim.crash_loss). The hit's critical hit and damage roll come
+    HP, and that whole half against a type immune to the move, which needs
+    no dice (fightsim.crash_loss). The hit's critical hit and damage roll come
     from the battle's dice the other way about from a hit's: a crit or a
     high roll is bad luck for the player when its own Pokemon crashes, and
     good luck when the trainer's does."""
     if mv.effect not in fs.CRASH or att.ability == "Magic Guard":
         return                   # Jump Kick's kind and Axe Kick (fightsim.CRASH)
+    if fs.crash_immune(b, att, dfn, mv):
+        fs.hurt(b, att, fs.crash_loss(att, dfn, 0, immune=True))
+        return
     mine = player(att)
     rate = fs.crit_rate(b, att, dfn, mv)
     crit = rate > 0 and (b.dice.bad("crit", rate) if mine else b.dice.good(rate, "crit"))
@@ -933,6 +937,9 @@ def attack(b, att, mv, dfn, first):
             dmg = int(dmg * fs.doubled_power(att, mv))
     if dmg <= 0:
         fs.rollout_break(att, mv)    # an immunity ends a Rollout run (fightsim.rollout_break)
+        if fs.crash_immune(b, att, dfn, mv):
+            crash(b, att, dfn, mv)   # High Jump Kick into a Ghost (fightsim.crash_loss)
+            return
         if dfn.ability in fs.ZEROING and fs.effectiveness(b.st["chart"], mv.type, dfn.types) > 0:
             fs.reveal(dfn)           # an absorbing ability, Levitate or Wonder Guard took it
             if dfn.ability == "Flash Fire" and mv.type == "Fire":

@@ -169,7 +169,9 @@ IAN_EGG_MOVES = {
     "SPECIES_PAWMI": [("MOVE_SUCKER_PUNCH", "Ian, 2026-10-29: Maylene's Pawmot"),
                       ("MOVE_VOLT_SWITCH", "Ian, 2026-10-29: Maylene's Pawmot")],
     "SPECIES_HERACROSS": [("MOVE_CLOSE_COMBAT", "Ian, 2026-10-29: Maylene's Heracross at 36"),
-                          ("MOVE_BUG_BITE", "Ian, 2026-10-29: Maylene's Heracross")],
+                          ("MOVE_BUG_BITE", "Ian, 2026-10-29: Maylene's Heracross"),
+                          ("MOVE_THROAT_CHOP", "the egg-list rule (Ian, 2026-10-29): Maylene's Heracross "
+                                               "since 2026-12-24")],
     "SPECIES_JANGMO_O": [("MOVE_DRAGON_DANCE", "Ian, 2026-10-29: Maylene's Hakamo-o"),
                          ("MOVE_FOCUS_PUNCH", "Ian, 2026-10-29: Maylene's Hakamo-o")],
     "SPECIES_CACNEA": [("MOVE_FLING", "Ian, 2026-10-29: Maylene's Cacturne"),
