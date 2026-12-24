@@ -79,7 +79,9 @@ from . import required as R
 # Fishermen Brett and Cole on Route 222, and Swimmers Colton and Paige, one
 # eye-contact double, and Sailor Zachariah on Route 223, stand at necks and
 # turn from avoidable to required.
-TOTALS = {"required": 100, "avoidable": 119, "never reached": 12}
+# 102 since 2026-12-24: nobody climbs with Buck following, and the way round
+# in Stark Mountain meets Drake and Jarrett, one eye-contact double (played).
+TOTALS = {"required": 102, "avoidable": 117, "never reached": 12}
 
 
 def check_crossings_resolve(results):

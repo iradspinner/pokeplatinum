@@ -27,11 +27,16 @@ argparser.add_argument('-p', '--private-dir',
 argparser.add_argument('-o', '--output-dir',
                        required=True,
                        help='Path to the output directory (where the NARC will be made)')
+argparser.add_argument('-d', '--depfile',
+                       required=True,
+                       help='Path to the dependency file, which names every palette packed')
 args = argparser.parse_args()
 
 source_dir = pathlib.Path(args.source_dir)
 private_dir = pathlib.Path(args.private_dir)
 output_dir = pathlib.Path(args.output_dir)
+
+palettes = []
 
 private_dir.mkdir(parents=True, exist_ok=True)
 
@@ -66,6 +71,7 @@ for i, subdir in enumerate(SPECIES_DIRS):
 
     normal_pal_src = source_dir / subdir / 'normal.pal'
     shiny_pal_src = source_dir / subdir / 'shiny.pal'
+    palettes += [normal_pal_src, shiny_pal_src]
 
     subprocess.run([
         args.nitrogfx,
@@ -90,3 +96,7 @@ subprocess.run([
     '--file', output_dir / 'pl_pokegra.narc',
     private_dir
 ])
+
+# So that an edit to a palette rebuilds the archive; the build file lists only the sprites.
+with open(args.depfile, 'w', encoding='utf-8') as depfile:
+    depfile.write(f"{output_dir / 'pl_pokegra.narc'}: {' '.join(str(palette) for palette in palettes)}\n")
