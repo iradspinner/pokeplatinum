@@ -112,5 +112,12 @@
             "gender": "male"
         }
     ],
-    "messages": []
+    "messages": [
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "Argh! And I had it all planned out!\n"
+            ]
+        }
+    ]
 }
