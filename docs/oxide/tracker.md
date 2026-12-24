@@ -191,6 +191,7 @@ Done and archived: boot, the save-format break, new game to first battle (re-che
 
 ## Backlog / follow-ups
 
+- [ ] **The save maker** (Ian, 2026-12-24; `save-maker.md`): makes a save at a story point and plays it in the cloud emulator. It reaches Spear Pillar and four checks are written. How far to take it, and which in-game checks come before alpha 1, wait on Ian (thread "Cut the in-game QA load").
 - **Two stale checks found on 2026-10-31**: test_plgoal3's box-size check pins Maylene 40 and Wake 50 where the boxes now hold 41 and 51 (a scorer test, so Ian's yes before repinning), and the trainer lint finds 39 errors in untouched files (`dummy_217` to `dummy_222`, `black_belt_miles`, `psychic_bryce`, `none`).
 - **The comb's teams lean Generation 4, noted** (Ian, 2026-10-07, not scheduled): Roark's, Gardenia's and Fantina's combed teams use 15 Generation 5+ moves in 1,604 move slots. Ian wants Kaizo-derived work both modernised and scaled to Oxide (the standing rulings); a pass that modernises the comb's teams waits until he asks.
 - **Double and tag battles in the scorer** (Ian, 2026-10-06, to be done, not scheduled; scoring track): the simulator and scorer read singles only, so about 60 fights after Roark get comb teams but no reading. They include major fights: Mars and Jupiter at Spear Pillar and Flint and Volkner at the Fight Area (tag battles beside a partner), the ten Ace Trainers paired at Iron Island and Stark Mountain, and the Jubilife grunts. Until it is built, the boss ranking has those gaps and Ian judges them by hand.

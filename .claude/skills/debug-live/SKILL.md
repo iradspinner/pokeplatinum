@@ -5,8 +5,8 @@ description: How Platinum Oxide debugs the running game. Ian runs melonDS on Win
 
 # Debugging the live game
 
-**The agent never launches an emulator here** (the self-playing test kit of
-`docs/oxide/self-test.md`, in the cloud, is the one exception). Not melonDS under WSLg, and not an
+**The agent never launches an emulator here** (the exceptions, in the
+cloud only, are `docs/oxide/self-test.md` and `docs/oxide/save-maker.md`). Not melonDS under WSLg, and not an
 AppImage or its AppRun; a hook refuses the command anyway. Part 5 of
 `docs/oxide/setup-fork-and-wsl2.md` records that route and why it failed: one
 session spent its whole budget rebuilding it. The method is a two-person loop:
