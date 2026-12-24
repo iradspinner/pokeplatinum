@@ -62,12 +62,20 @@ def move_pp(move):
         return json.load(f)["pp"]
 
 
+@functools.lru_cache(maxsize=1)
+def places():
+    """{place name: its number in the nuzlocke rules}, as a catch there would be marked."""
+    with open("include/constants/nuzlocke_places.h", encoding="utf-8") as f:
+        return {name.replace("_", " ").title(): int(n) for name, n in re.findall(r"PLACE_(\w+) = (\d+)", f.read())}
+
+
 def pokemon(species, level, trainer, slot=0, moves=None, item=None, ability=None, pp=None, hp=None, status=0, met=None,
             nickname=None, fallen=False):
     """One party Pokemon, healthy unless given `hp` and `status`: 20 in every
     IV, a neutral nature, the last four moves its species learns by its level.
-    `fallen` gives it the nuzlocke mark; the first BOX_RECORD bytes are the
-    same Pokemon in a box."""
+    `met` is a location's number, and counts as that place's catch. `fallen`
+    gives it the nuzlocke mark; the first BOX_RECORD bytes are the same Pokemon
+    in a box."""
     t, data = savefile._tables(), species_data(species)
     pv = 0x01020300 + slot * 0x101          # an odd and even mix, so not shiny
     pv -= pv % 25                           # Hardy
@@ -90,8 +98,9 @@ def pokemon(species, level, trainer, slot=0, moves=None, item=None, ability=None
     a += struct.pack("<I", fallen << FALLEN_BIT)
     b = (struct.pack("<4H4B4BI", *ids, *pp, 0, 0, 0, 0, ivs) + bytes(4) + bytes([gender << 1, 0])
          + struct.pack("<HHH", ability, 0, met or trainer["met"]))
+    place = places().get(t["places"][met], 0) if met else 0
     met = met or trainer["met"]
-    c = text(nickname or t["tidy"](species, "SPECIES_").upper()[:10], 11) + bytes([0, PLATINUM]) + bytes(8)
+    c = text(nickname or t["tidy"](species, "SPECIES_").upper()[:10], 11) + bytes([place, PLATINUM]) + bytes(8)
     d = (text(trainer["name"], 8) + bytes([0, 0, 0, 26, 1, 1]) + struct.pack("<HH", 0, met)
          + bytes([0, BALL_POKE, 5 | trainer["gender"] << 7, 0, 0, 0]))
     order, blocks = savefile.BLOCK_POSITIONS[((pv & 0x3E000) >> 13) % 24], [None] * 4

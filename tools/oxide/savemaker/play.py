@@ -385,7 +385,7 @@ class Game:
         fainted = self.said(self.REFUSED[0])
         self.heard = [line for line in self.heard if not any(w in line for w in self.REFUSED)]
         fit = [i for i, m in enumerate(battle["player_party"]) if m and m["hp"][0] > 0] or [0]
-        self.sent += 1
+        self.sent = 0 if fainted else self.sent + 1
         alive = fit[self.sent % len(fit)]
         for _ in range(2 if fainted else 1):    # out of the words, then out of SHIFT and SUMMARY
             self.press("b", after=40)
@@ -414,7 +414,9 @@ class Game:
         fought, quiet, stall, known = [], 0, 0, None
         for _ in range(presses):
             if self.settle(30):
-                break
+                self.run(20)                    # free for a moment between two scenes is not the end
+                if self.free():
+                    break
             battle = self.battle()
             if battle:
                 quiet = 0

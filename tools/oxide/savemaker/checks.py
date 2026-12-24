@@ -97,8 +97,9 @@ def psyduck(game):
     return found + [("the way north is open", game.where()[2] == 584)]
 
 
-@check("Pal Park's double", ("byron@pal_park_lobby", "pal_park_lobby", 7, 18, "up", *STRONG))
+@check("Pal Park's double", ("byron@pal_park_lobby", "pal_park_lobby", 7, 19, "up", *STRONG))
 def pal_park(game):
+    game.run(60)                    # Oak speaks a moment after the player arrives
     fought = game.fight()
     found = [("Phobos and Deimos are fought together", fought == ["TRAINER_DUMMY_009", "TRAINER_DUMMY_050"]),
              ("both are recorded as beaten", all(game.beaten(t) for t in fought))]
@@ -322,21 +323,20 @@ def eats(name, item, hp, level, words):
 eats("a Sitrus Berry comes back", "ITEM_SITRUS_BERRY", 25, 9, "Sitrus Berry")
 
 
-@check("the comeback spin from real deaths", ("gardenia", "route_202", 166, 814, "up"), level=9, undo=["TRAINER_YOUNGSTER_TRISTAN"],
+@check("the comeback spin from real deaths", ("gardenia", "route_202", 184, 804, "right"), level=9, undo=["TRAINER_YOUNGSTER_LOGAN", ("FLAG_NUZLOCKE_RULES", 1)],
        party=[("SPECIES_MAGIKARP", ["MOVE_SPLASH"], None, 1, 0, None, met) for met in (17, 18, 19)] + [("SPECIES_MEWTWO", ["MOVE_CONFUSION"], None)])
 def spin(game):
     game.press("a", after=60)
     game.fight(hurry=False)
     fell = [m["hp"][0] for m in game.look()["party"]]
-    act(game, "route_202", "%166,800")
-    game.fight()
+    act(game, "route_202", "%174,800")
     act(game, "jubilife_city", "%164,751")
     game.forget()
-    act(game, "jubilife_tv_1f", "&BEAUTY play")
-    game.run(200)
-    game.listen()
+    act(game, "jubilife_tv_1f", "&ACE_TRAINER_SNOW_F+ play play")
+    team = game.look()["party"]
     return [(f"three fell: {fell}, fought {game.fought}", fell[:3] == [0, 0, 0]),
-            (f"at {game.header()}: {' / '.join(h for h in game.heard if len(h) > 14)[:900]}", len(game.look()["party"]) != 4)]
+            (f"the prize joins: {[(m['species'], m['met_location'], m['level']) for m in team]}, after {' / '.join(h for h in game.heard if len(h) > 14)[:900]}",
+             len(team) == 5)]
 
 
 for _name, (_save, _do, _want, _more) in SCENES.items():
