@@ -131,11 +131,14 @@ running or changing the scorer.
   matchup screen, and the probe that the trainer AI uses each move. Ian's
   judgement decides. These checks underrate status and stall teams in long
   fights, so give those a margin, or a spot check when a box looks thin.
-- The scorer reads a fight only when Ian names it, or when it looks clearly
-  off or trivial (under about one faint a fight). No full reading is planned. A
-  boss reading takes two and a half to four hours. Its chief use is as a backup
-  when a fight feels too hard in his testing, to show a line he is missing, and
-  after a fight to show what the line could have been.
+- The fast search of 2026-12-24 reads a boss in about a minute on his PC, and
+  the whole game in about an hour. So each landing that can change a fight gets a
+  quick re-read of every boss with the same sixes, and the night after one the
+  whole game is read with new ones (Ian, 2026-12-24). Any other fight is read
+  only when he names it, or when it looks clearly off or trivial (under about one
+  faint a fight). A reading is also a backup when a fight feels too hard in his
+  testing, to show a line he is missing, and after a fight to show what the line
+  could have been.
 - The scorer's job is to order every fight by difficulty, and close enough is
   good enough while the order is broadly right. A fight is judged on win rate,
   average faints and clean rate together, win rate first. Its one difficulty

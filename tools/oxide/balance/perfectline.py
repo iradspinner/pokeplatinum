@@ -2276,9 +2276,7 @@ class Search:
 
 def make_battle(st, team, boss_keys, flags, lead):
     pm = [fs.Mon(k, st["pokemon"][k], st["info"][k], st["moves"][k], "p") for k in team]
-    # Held items by the scorer's own rule, unless the state names them (a
-    # hand-played line's items, plstep3).
-    held = st["held"] if "held" in st else fs.assign_items(st, team) if "split" in st else {}
+    held = fs.team_items(st, team)
     for m in pm:
         fs.hold(st, m, held.get(m.key))      # a Plate types its Judgment (fightsim.hold)
     bm = [fs.Mon(k, st["pokemon"][k], st["info"][k], st["moves"][k], "b") for k in boss_keys]

@@ -22,7 +22,7 @@ import multiprocessing
 import os
 import random
 
-from . import calc, data, fightai, plscore, perfectline as pl, fightsim as fs
+from . import calc, data, fightai, plfeat, plscore, perfectline as pl, fightsim as fs
 
 # The scorer reads a trainer's team through data.oxide_trainers() and its
 # genders and abilities through plscore.with_genders(); both are pointed at
@@ -7318,6 +7318,69 @@ def custap_any_priority_checks():
     return [("the readings' Custap Berry is eaten on any priority", ok, f"(Bibarel's item after the turn) {out}")]
 
 
+# ---- the two gaps the faster search turned up (Ian approved both fixes on 2026-12-24) ----
+
+B17 = []
+
+
+def b17(fn):
+    B17.append(fn)
+    return fn
+
+
+@b17
+def macho_brace_checks():
+    """The Macho Brace in the readings' battle, on Saturn 2's real rows,
+    whose Trick Room lasts the whole fight: the item rule hands it to the
+    member it takes ahead of the most of Saturn's Pokemon, whose Speed it
+    halves for as long as it is held, suppressed or not
+    (sSpeedHalvingItemEffects is read past every negation); and it hands
+    none out in a fight with no such room, nor before the run has one."""
+    recs = [{"constant": c, "species": sp, "how": "test", "level": 60, "nature": "Hardy", "ivs": IV, "evs": EV,
+             "ability": ab, "moves": mv, "fill": False}
+            for c, sp, ab, mv in (("SPECIES_GASTRODON", "Gastrodon", "Storm Drain", ["Earth Power"]),
+                                  ("SPECIES_SHUCKLE", "Shuckle", "Sturdy", ["Rock Slide"]))]
+    prep = plscore.prepare(plscore.parse_fight("saturn_2"), given_side=recs)
+    st, (boss, flags, _s) = prep["st"], prep["variants"][0]
+    st["item_stock"] = {"boosters": {}, "Leftovers": 0, "Sitrus Berry": 0, "Macho Brace": 1}
+    b = pl.make_battle(st, ["p0", "p1"], list(boss), flags, 0)
+    gas, shu = b.p.mons
+    full = st["speed"].get((b.weather, "p0")) or st["speed"][(None, "p0")]
+    out = {"holds": (gas.item, shu.item), "held": b.speed(gas), "row": full}
+    seen = plfeat.Fight(st, ["p0", "p1"], list(boss)).table(b.weather)[1]["p0"]
+    out["the features' Speed"] = seen
+    gas.item, gas.item_off = None, "Macho Brace"
+    out["suppressed"] = b.speed(gas)
+    gas.item_off = None
+    out["knocked off"] = b.speed(gas)
+    st["trick_room"] = False
+    out["no room"] = fs.assign_items(st, ["p0", "p1"])
+    st["trick_room"] = True
+    st["item_stock"] = dict(st["item_stock"], **{"Macho Brace": 0})
+    out["none yet"] = fs.assign_items(st, ["p0", "p1"])
+    out["census"] = {s: fs.player_items(s).get("Macho Brace") for s in ("Maylene", "Wake", "HQ")}
+    ok = (out["holds"] == ("Macho Brace", None) and out["held"] == out["suppressed"] == seen == full // 2
+          and out["knocked off"] == full and set(out["no room"].values()) == {None}
+          and set(out["none yet"].values()) == {None} and out["census"] == {"Maylene": 0, "Wake": 1, "HQ": 1})
+    return [("the Macho Brace is handed out in a permanent Trick Room and halves its holder's Speed", ok, str(out))]
+
+
+@b17
+def evolution_move_checks():
+    """A box's move pool (plteam.move_pool) has the moves a Pokemon learns by
+    evolving (level 0 of its new stage's list, Pokemon_LevelUpMove) however
+    it evolved, once each and never those of the stage it was caught as."""
+    from . import plteam
+    pool_ = lambda sp, caught, cap: plteam.move_pool(sp, caught, cap)[1]
+    line = pool_("SPECIES_NACLI", 20, 60)
+    out = {"Nacli to 60": [line.count(m) for m in ("Salt Cure", "Hammer Arm")],
+           "Glimmet to 60": pool_("SPECIES_GLIMMET", 20, 60).count("Mortal Spin"),
+           "Nacli to 21": pool_("SPECIES_NACLI", 20, 21).count("Salt Cure"),
+           "a Garganacl caught": pool_("SPECIES_GARGANACL", 45, 60).count("Hammer Arm")}
+    want = {"Nacli to 60": [1, 1], "Glimmet to 60": 1, "Nacli to 21": 0, "a Garganacl caught": 0}
+    return [("a box's Pokemon has the moves it learned by evolving by level", out == want, str(out))]
+
+
 def run_groups(results):
     """The results with each check function in the list replaced by the results
     it returns, in the list's order. The functions share nothing, so four
@@ -7928,6 +7991,7 @@ def main():
     results += B14
     results += B14B
     results += B16
+    results += B17
 
     results = run_groups(results)
     width = max(len(r[0]) for r in results)
