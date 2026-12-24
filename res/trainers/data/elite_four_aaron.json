@@ -11,27 +11,27 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_FORRETRESS",
+            "species": "SPECIES_ARAQUANID",
             "form": 0,
-            "level": 70,
-            "item": "ITEM_FOCUS_SASH",
+            "level": 71,
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_STEALTH_ROCK",
-                "MOVE_SPIKES",
-                "MOVE_VOLT_SWITCH",
-                "MOVE_EXPLOSION"
+                "MOVE_STICKY_WEB",
+                "MOVE_LIQUIDATION",
+                "MOVE_REFLECT",
+                "MOVE_LEECH_LIFE"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_RELAXED",
+            "nature": "NATURE_BRAVE",
             "ball_seal": 0,
             "ability": 1,
-            "gender": "male"
+            "gender": "female"
         },
         {
             "species": "SPECIES_VESPIQUEN",
             "form": 0,
             "level": 70,
-            "item": "ITEM_LEFTOVERS",
+            "item": "ITEM_HEAVY_DUTY_BOOTS",
             "moves": [
                 "MOVE_ATTACK_ORDER",
                 "MOVE_DEFEND_ORDER",
@@ -45,15 +45,15 @@
             "gender": "female"
         },
         {
-            "species": "SPECIES_YANMEGA",
+            "species": "SPECIES_GLIMMORA",
             "form": 0,
             "level": 70,
             "item": "ITEM_WISE_GLASSES",
             "moves": [
-                "MOVE_BUG_BUZZ",
-                "MOVE_AIR_SLASH",
-                "MOVE_ANCIENT_POWER",
-                "MOVE_U_TURN"
+                "MOVE_POWER_GEM",
+                "MOVE_SLUDGE_WAVE",
+                "MOVE_EARTH_POWER",
+                "MOVE_ENERGY_BALL"
             ],
             "iv_scale": 255,
             "nature": "NATURE_MODEST",
@@ -62,21 +62,21 @@
             "gender": "male"
         },
         {
-            "species": "SPECIES_HERACROSS",
+            "species": "SPECIES_BUZZWOLE",
             "form": 0,
-            "level": 71,
-            "item": "ITEM_FLAME_ORB",
+            "level": 70,
+            "item": "ITEM_BIG_ROOT",
             "moves": [
-                "MOVE_MEGAHORN",
-                "MOVE_CLOSE_COMBAT",
-                "MOVE_NIGHT_SLASH",
-                "MOVE_STONE_EDGE"
+                "MOVE_DRAIN_PUNCH",
+                "MOVE_LEECH_LIFE",
+                "MOVE_POWER_UP_PUNCH",
+                "MOVE_PAYBACK"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_JOLLY",
+            "nature": "NATURE_RELAXED",
             "ball_seal": 0,
             "ability": 1,
-            "gender": "male"
+            "gender": null
         },
         {
             "species": "SPECIES_SCIZOR",
