@@ -401,8 +401,15 @@ class World:
             events = self.index.events.get(self.index.headers[here]["events"]) or {}
             for e in events.get("coord_events", []):
                 if self.map == here and self.vars[self.number_of(e["var"])] == int(e["value"]) and e["script"] not in skip:
-                    self.at = (int(e["x"]), int(e["z"]))
-                    self.run_id(int(e["script"]), here)
+                    # A trigger several tiles long may ask which one was stepped
+                    # on, and do nothing on one that is behind a wall (Sandgem's
+                    # first), so walk along it until something happens.
+                    untouched = self.state()
+                    for i in range(int(e["width"]) * int(e["length"])):
+                        self.at = (int(e["x"]) + i % int(e["width"]), int(e["z"]) + i // int(e["width"]))
+                        self.run_id(int(e["script"]), here)
+                        if self.map != here or self.state() != untouched:
+                            break
             for e in events.get("object_events", []) + events.get("bg_events", []) if talk else ():
                 number = e["script"] if isinstance(e["script"], int) else 0
                 if self.map != here or number in skip or not 0 < number < 2000 or self.hidden(e):
