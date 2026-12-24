@@ -20,6 +20,7 @@ import sys
 import tempfile
 import types
 
+from .. import plthreads  # noqa: F401  (one numpy thread per process, before numpy loads)
 import numpy as np
 
 from . import translate

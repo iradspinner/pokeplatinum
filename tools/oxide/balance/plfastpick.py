@@ -54,6 +54,8 @@ FINALS = 4                   # and how many of them, or of the items, play on
 GAIN, SURE = 0.02, 0.7       # what a change must be worth, and in standard errors
 PRACTICES = 2                # practice runs for each six
 REAL, UNLUCKY = 75, 25
+PROOF = 900_000              # the dice that tell practice runs apart start here, and the reading's own
+REAL_DICE, UNLUCKY_DICE = 3_000_000, 4_000_000
 
 Setup = collections.namedtuple("Setup", "team moves held lead")
 Setup.__doc__ = """A six as it is played: its keys, each one's four moves and
@@ -117,12 +119,16 @@ def _race_job(args):
 
 
 def _practice_job(args):
+    """practised, in the search's own fight."""
+    return practised(_JOB["st"], _JOB["boss_keys"], _JOB["flags"], *args)
+
+
+def practised(st, boss_keys, flags, setup, seed, fights, how):
     """One practice run, and how what it learned plays on dice kept for
-    telling the runs apart."""
-    setup, seed, fights, how = args
-    s = state(_JOB["st"], setup)
-    t = plfastlearn.practise(s, setup.team, _JOB["boss_keys"], _JOB["flags"], setup.lead, seed=seed, **how)
-    rows = plfastlearn.read(t, fights, seed0=900_000)
+    telling the runs apart (PROOF)."""
+    s = state(st, setup)
+    t = plfastlearn.practise(s, setup.team, boss_keys, flags, setup.lead, seed=seed, **how)
+    rows = plfastlearn.read(t, fights, seed0=PROOF)
     return {"setup": setup, "weights": t.value.w, "hints": t.search.hints, "rounds": t.rounds,
             "seconds": round(t.seconds, 1), "worth": float(np.mean([r["worth"] for r in rows]))}
 
@@ -551,9 +557,15 @@ def load_player(path):
                 "weights": [z[f"w{i}"] for i in range(len(z.files) - 1)]}
 
 
+def batches(fights, seed0):
+    """The dice of a reading in the lots it is played in. A search learns as
+    it plays, so the same dice in other lots are not the same reading."""
+    return [range(seed0 + i, seed0 + min(i + BATCH, fights)) for i in range(0, fights, BATCH)]
+
+
 def read_all(pool, player, fights, seed0, luck):
-    chunks = [range(seed0 + i, seed0 + min(i + BATCH, fights)) for i in range(0, fights, BATCH)]
-    return [r for rows in pool.map(_read_job, [(player, c, luck) for c in chunks], chunksize=1) for r in rows]
+    jobs = [(player, c, luck) for c in batches(fights, seed0)]
+    return [r for rows in pool.map(_read_job, jobs, chunksize=1) for r in rows]
 
 
 def numbers(rows):
@@ -561,6 +573,12 @@ def numbers(rows):
     n = len(rows)
     return {"fights": n, "won": sum(r["won"] for r in rows) / n, "faints": sum(r["deaths"] for r in rows) / n,
             "clean": sum(r["won"] and not r["deaths"] for r in rows) / n}
+
+
+def by_fight(rows):
+    """[(won, faints, worth)] of a reading's fights, which a reading on the
+    same dice after a change is set against (plreread)."""
+    return [(r["won"], r["deaths"], round(r["worth"], 4)) for r in rows]
 
 
 def _start(st, keys, boss_keys, flags, pools):
@@ -600,7 +618,7 @@ def search(st, keys, boss_keys, flags, procs=None, out_dir=None, seed=0, sixes=N
         t = time.time()
         jobs = [(s, 100 * seed + i, 4 * BATCH, practice or {}) for s, _c in tuned for i in range(PRACTICES)]
         runs = pool.map(_practice_job, jobs, chunksize=1)
-        for (s, _c), rows in zip(tuned, play_all(pool, [s for s, _c in tuned], 900_000, 4 * BATCH)):
+        for (s, _c), rows in zip(tuned, play_all(pool, [s for s, _c in tuned], PROOF, 4 * BATCH)):
             runs.append({"setup": s, "weights": [], "hints": {}, "rounds": [], "seconds": 0.0,
                          "worth": float(np.mean([r[0] for r in rows]))})
         took["practice"] = time.time() - t
@@ -610,8 +628,8 @@ def search(st, keys, boss_keys, flags, procs=None, out_dir=None, seed=0, sixes=N
         player = max(runs, key=lambda r: r["worth"])
         win, changes = next((s, c) for s, c in tuned if s == player["setup"])
         t = time.time()
-        rows = read_all(pool, player, REAL, 3_000_000, "real")
-        hard = read_all(pool, player, UNLUCKY, 4_000_000, "unlucky")
+        rows = read_all(pool, player, REAL, REAL_DICE, "real")
+        hard = read_all(pool, player, UNLUCKY, UNLUCKY_DICE, "unlucky")
         prices = tm_prices(st, win, pool)
         took["reading"] = time.time() - t
     if out_dir:
@@ -624,6 +642,7 @@ def search(st, keys, boss_keys, flags, procs=None, out_dir=None, seed=0, sixes=N
             "moves": {name(k): list(m) for k, m in zip(win.team, win.moves)},
             "items": {name(k): it for k, it in zip(win.team, win.held) if it},
             "real": real, "unlucky": unlucky, "tuned": changes, "setup": win._asdict(),
+            "each": {"real": by_fight(rows), "unlucky": by_fight(hard)},
             "rows": [(r["won"], r["deaths"], r["won"] and not r["deaths"], r["faints"]) for r in rows],
             "practice": [{"six": [name(k) for k in r["setup"].team], "practised": bool(r["weights"]),
                           "worth": round(r["worth"], 3),

@@ -20,6 +20,7 @@ import random
 import shutil
 import sys
 
+from . import plthreads  # noqa: F401  (one numpy thread per process, before numpy loads)
 import numpy as np
 
 from . import fightsim as fs, perfectline as pl, plfast, plfastlearn, plfastpick, plplan, plteam
@@ -201,7 +202,9 @@ def stop():
 
 
 def prepare(st):
-    """Copy over, for good, what every six of this fight shares."""
+    """Copy over, for good, what every six of this fight shares. A fight not
+    prepared is copied again for each decision, which a practice keeps: one
+    run took 9 GB where a prepared one takes under 1."""
     if ENGINE is not None:
         for name in {m for ms in st["moves"].values() for m in ms}:
             fs.move(name)                            # each one's first look reads the disk

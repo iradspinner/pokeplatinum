@@ -752,10 +752,13 @@ def fight_state(key, recs, stock, v, slug, split=None):
     return st, [f"p{i}" for i in range(len(recs))], boss_keys, flags
 
 
-def setup(run, slug, seed):
+def setup(run, slug, seed, spares=True):
     """Everything one fight on one box reads before its search: the fight,
     the seed's run by it, the team it meets, its level, the box (with this
-    seed's history: box's rules A and B) and the run's items."""
+    seed's history: box's rules A and B) and the run's items. Without
+    `spares`, the box lacks the second versions a team search picks from
+    (with_spares), and the damage rows they are weighed by are not worked
+    out."""
     f = next(x for x in fights() if x["slug"] == slug)
     whole = roll(f["split"], seed)
     caught = cut(whole, f)
@@ -766,7 +769,7 @@ def setup(run, slug, seed):
     # holds (it still sees each line as the seed's holds left it).
     built = box(caught, f, lvl, seed, hist, holds=f["kind"] != ACE)
     stock = fs.player_items(f["split"])
-    if f["kind"] != ACE:
+    if f["kind"] != ACE and spares:
         st, keys, boss_keys, _flags = fight_state(key, built["records"], stock, v, slug, f["split"])
         built["records"] = with_spares(st, keys, boss_keys, built["records"])
     return dict(f=f, whole=whole, caught=caught, key=key, v=v, trainer=trainer, lvl=lvl, hist_from=hist_from,
@@ -1072,7 +1075,7 @@ def store(run, commit, path=pldifficulty.PATH):
     today = datetime.date.today().isoformat()
     by_slug = {f["slug"]: f for f in fights()}
     n = 0
-    if any(r["how"] == FAST for rs in results(run).values() for r in rs):
+    if any(r["how"].startswith("fast") for rs in results(run).values() for r in rs):   # FAST, and plreread's
         raise SystemExit("the fast search's readings are not on the store's scale, so none is stored")
     for slug, rs in results(run).items():
         f = by_slug[slug]

@@ -111,6 +111,16 @@ scale, so the difficulty store refuses them. The battle, the boxes and the
 - The trained player is saved with its six, so after a change to the game the
   same six is read again in seconds, by the same player on the same dice.
 
+`plreread` does that for the whole game: `--was` names the run to set against,
+`--run` the new one. It builds each box as the game now stands, finds the same
+six in it and has the same player play the same dice. A boss whose 100 fights
+all come out as they did was not reached by the change, and keeps its number.
+A boss with even one fight different practises again before its number is
+written, because a player trained on the old fight makes any change look
+harder than it is. The table gives each boss before and after, and says
+whether the move is more than chance. It keeps the six, so it names any that
+lost a member, a move or an item, which want a new pick.
+
 It plays in C. Each run writes the simulator, the trainer AI and the search as
 C from the scorer's own Python (`tools/oxide/balance/simc`), compiles them the
 first time they come out different, in about a minute, and plays every fight
