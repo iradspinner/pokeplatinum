@@ -172,11 +172,12 @@ def commanders(game):
 
 @check("Charon's arrest", ("stark@stark_mountain_room_3", "stark_mountain_room_3", 7, 16, "up", *STRONG))
 def arrest(game):
-    game.fight()
+    fought = game.fight()
     game.step("up")
+    fought = fought or game.fight()
     game.fight()
     cap = game.said("90")
-    return ask(game, "he has shattered a wall in Mt. Coronet", "The way to the summit, it is open!") + [
+    return [("Charon battles", fought == ["TRAINER_SCIENTIST_CHARON_STARK_MOUNTAIN"])] + ask(game, "he has shattered a wall in Mt. Coronet", "My sums! All of them wrong!", "The way to the summit, it is open!") + [
         ("no level cap is announced", not cap)]
 
 

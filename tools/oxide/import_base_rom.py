@@ -586,6 +586,12 @@ _HIDDEN_TEAM = ("Cyrus 3's second hidden team, in vanilla's unused trainer slot 
                 "(Ian, 2026-12-22)")
 TRAINERS_DIVERGED["galactic_boss_cyrus_distortion_world_minds"] = {
     field: _HIDDEN_TEAM for field in ("party", "name", "class", "ai_flags", "items")}
+# Charon, at the end of Stark Mountain: each place in his team holds one of two
+# Pokemon (Ian, 2026-12-24; docs/oxide/charon-build.md). The two parties are in
+# vanilla's unused trainer slots 815 and 816, level 5 Rattata both.
+_CHARON = "Charon's hidden six, in vanilla's unused trainer slots 815 and 816 (Ian, 2026-12-24)"
+for _half in ("scientist_charon_stark_mountain", "scientist_charon_stark_mountain_second"):
+    TRAINERS_DIVERGED[_half] = {field: _CHARON for field in ("party", "name", "class", "ai_flags", "items")}
 TRAINERS_DIVERGED["galactic_boss_cyrus_distortion_world"] = {
     "party": "Cyrus 3's first hidden team (Ian, 2026-12-22; docs/oxide/cyrus3-build.md)"}
 # The Battle Zone opens before the League, in the Galactic split (cap 65), so
@@ -1485,10 +1491,10 @@ TEXT_BANKS_SKIPPED = {
          "(Ian, 2026-12-22)",
     261: "the grunts, Looker and Buck speak of the second Red Chain "
          "(Ian, 2026-12-22)",
-    262: "Mars, Jupiter and Charon speak of the second Red Chain "
-         "(Ian, 2026-12-22)",
-    264: "Charon and Looker speak of the second Red Chain "
-         "(Ian, 2026-12-22)",
+    262: "Mars, Jupiter and Charon speak of the second Red Chain, and Buck warns of Charon "
+         "(Ian, 2026-12-22 and 24)",
+    264: "Charon and Looker speak of the second Red Chain, and Charon fights with his code "
+         "(Ian, 2026-12-22 and 24)",
 }
 # The gift clowns are gone (Ian, 2026-09-27; the encounter track's
 # clown-replacements.md): each house's bank loses the giver's lines and the

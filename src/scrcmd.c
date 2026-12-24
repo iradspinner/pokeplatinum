@@ -449,6 +449,7 @@ static BOOL ScrCmd_RaiseLevelCap(ScriptContext *ctx);
 static BOOL ScrCmd_GauntletStepOnLine(ScriptContext *ctx);
 static BOOL ScrCmd_GauntletIsOpen(ScriptContext *ctx);
 static BOOL ScrCmd_GetHiddenTeam(ScriptContext *ctx);
+static BOOL ScrCmd_GetCharonDigit(ScriptContext *ctx);
 static BOOL ScrCmd_HealLivingParty(ScriptContext *ctx);
 static BOOL ScrCmd_SetNuzlockeRules(ScriptContext *ctx);
 static BOOL ScrCmd_StartLegendaryBattle(ScriptContext *ctx);
@@ -7198,6 +7199,17 @@ static BOOL ScrCmd_GetHiddenTeam(ScriptContext *ctx)
     const TrainerInfo *trainerInfo = SaveData_GetTrainerInfo(ctx->fieldSystem->saveData);
 
     *destVar = (TrainerInfo_ID(trainerInfo) >> 16) & 1;
+    return FALSE;
+}
+
+// Platinum Oxide: one digit of the number that names Charon's hidden six, by its
+// place from 1 to 6 (src/trainer_data.c). Six Ace Trainers give it away.
+static BOOL ScrCmd_GetCharonDigit(ScriptContext *ctx)
+{
+    u16 place = ScriptContext_GetVar(ctx);
+    u16 *destVar = ScriptContext_GetVarPointer(ctx);
+
+    *destVar = Trainer_CharonDigit(ctx->fieldSystem->saveData, place - 1);
     return FALSE;
 }
 

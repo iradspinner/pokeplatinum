@@ -5372,6 +5372,15 @@
     .short \destFate
     .endm
 
+    /* Platinum Oxide: sets \destVar to one digit of Charon's hidden number,
+       by its place in his team from 1 to 6. It is fixed when the save is
+       started, as GetHiddenTeam is. */
+    .macro GetCharonDigit place, destVar
+    .short SCRCMD_GETCHARONDIGIT
+    .short \place
+    .short \destVar
+    .endm
+
 #ifdef OXIDE_TESTKIT
     /* Platinum Oxide test kit only (make testkit): puts the Pokemon in
        \partySlot into \form. Rotom takes the game's own form change, which

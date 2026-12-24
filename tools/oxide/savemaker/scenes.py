@@ -199,6 +199,27 @@ scene("Lucas in Victory Road for a girl", ("barry 6@victory_road_1f", "victory_r
 for _secret, _team in ((32454, "DIALGA"), (32455, "PALKIA")):
     scene(f"Cyrus in the Distortion World, with {_team.title()}", ("cyrus 3@distortion_world_b7f#5", "distortion_world_b7f", 85, 78, "up"), "play up*2 play up*4 a play",
           says=["DUSKNOIR", _team, "Now let\u2019s go meet GIRATINA"], edit=lambda made, level, trainer, secret=_secret: made.word(writer.PLAYER, "PlayerSave.info.id", 25097 | secret << 16))
+# Charon's six places are the next six bits of it (src/trainer_data.c), and six Ace Trainers read the digits out.
+CHARON = (("NIHILEGO", 0, "FERROTHORN", 3), ("ARTICUNO", 1, "PORYGON2", 2), ("STARMIE", 5, "NINETALES", 9),
+          ("MACHAMP", 4, "GRAPPLOCT", 8), ("VOLCARONA", 6, "REGIROCK", 7), ("METAGROSS", 4, "MOLTRES", 3))
+CODE_HOLDERS = (("DEANNA", "route_225"), ("QUINN", "route_225"), ("SAUL", "route_227"), ("MIKAYLA", "route_227"), ("JOSE", "route_228"), ("SANDRA", "route_229"))
+
+
+def secret_id(bits):
+    return lambda made, level, trainer: made.word(writer.PLAYER, "PlayerSave.info.id", 25097 | bits << 17)
+
+
+for _bits in (0b000000, 0b111111, 0b101010, 0b010101, 0b110010):
+    _six = [CHARON[i][2 * (_bits >> i & 1)] for i in range(6)]
+    _not = [CHARON[i][2 - 2 * (_bits >> i & 1)] for i in range(6)]
+    _code = "".join(str(CHARON[i][1 + 2 * (_bits >> i & 1)]) for i in range(6))
+    scene(f"Charon with the code {_code}", ("stark@stark_mountain_room_3", "stark_mountain_room_3", 7, 16, "up"), "play up play",
+          beats=["TRAINER_SCIENTIST_CHARON_STARK_MOUNTAIN"], says=["let me check your sums!", *_six, "My sums! All of them wrong!"], never=[f"sent out {x}" for x in _not],
+          edit=secret_id(_bits))
+for _place, (_who, _map) in enumerate(CODE_HOLDERS):
+    _x, _z = {"DEANNA": (621, 340), "QUINN": (624, 365), "SAUL": (755, 308), "MIKAYLA": (751, 295), "JOSE": (777, 330), "SANDRA": (820, 420)}[_who]
+    scene(f"{_who.title()} gives a digit of Charon's code", ("volkner", _map, _x, _z, "up"), f"&ACE_TRAINER_{_who} &ACE_TRAINER_{_who}",
+          beats=[f"TRAINER_ACE_TRAINER_{_who}"], says=[f"number {_place + 1} of 6: {CHARON[_place][1 + 2 * (_place % 2)]}"], edit=secret_id(0b101010))
 for _who in ("ARTICUNO", "CRESSELIA", "PHEROMOSA"):
     scene(f"Acuity Cavern holds {_who.title()}", ("volkner", "acuity_cavern", 14, 12, "up"), "&UXIE", says=[f"{_who} disappeared deep into its cavern..."],
           undo=[("VAR_LEGENDARY_POOL_ACUITY_SPECIES", "SPECIES_" + _who)])
