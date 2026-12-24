@@ -91,8 +91,8 @@ first and faints second; the clean rate is reported, not ranked on. One
 fight in 25 moves a rate by four points, so differences of a few points
 between readings are noise.
 
-**The League.** The Elite Four and Cynthia are read as one fight, with one six
-(Ian, 2026-12-24), by `plleague.py`. Between two doors the living are healed
+**The League.** The Elite Four and Cynthia are one fight with one six (Ian,
+2026-12-24), which `plleague.py` reads. Between two doors the living are healed
 whole and the fallen stay down. PP comes back only from the run's 18 Ethers and
 Elixirs. Held items and the lead may change, and a single-use TM may be written
 over a move, which is then gone. A member may walk in already poisoned or burned,
@@ -101,13 +101,17 @@ Facade. Berries are left as they are until they are looked at.
 
 Winning a door is worth the odds of finishing with whoever is left standing, so
 the player spends a Pokemon on Aaron only where that costs Cynthia little. Those
-odds are found backwards: Cynthia is practised first, from every number of
-members a six may bring, then Lucian against what his survivors are worth to her,
-and so on to the first door. A box plays 300 whole runs at real odds and 100 very
-unlucky ones. The number is the share of runs that beat all five and the faints
-of a whole run, with each door's share of the lost runs beside it. The five are
-still read one at a time with the other bosses, which shows a change to one of
-them, but those readings are not how hard the League is.
+odds are found backwards: Cynthia is practised first, sometimes with members
+already down, then Lucian against what his survivors are worth to her, and so on
+to the first door. The six is picked by players that have practised all five
+fights with it, starting from the sixes each trainer's own reading picked. A box
+plays 300 whole runs at real odds and 100 very unlucky ones.
+
+It is not trusted yet: on 2026-12-24 its first reading of a box won 0 of 300 runs,
+losing nearly three members to Aaron, whom the six picked for him alone beats for
+half a one. Until it is, the timed readings leave it out (`LEAGUE` in
+`plwatch.py`), and the five are read one at a time with the other bosses, which
+shows a change to one of them but not how hard the League is.
 
 **What the numbers look like.** Readings on the simulator of 2026-10-03,
 real odds, with the six the scorer chose (before the Roark and Gardenia

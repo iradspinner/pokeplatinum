@@ -102,9 +102,10 @@ Items the old status homes and plans held that this tracker lacked or held only 
 - [ ] Youngsters Darius and Jonathon (Roark's split) were read without the gym's sand; they are read only if Ian names them (the Scheduled list).
 - [ ] **Five moves whose effects are not written yet** (batch 9b, 2026-10-15): when each is built, Tar Shot comes down to 5 PP under the ruling of 2026-10-02, and No Retreat, Stuff Cheeks, Gear Up and Magnetic Flux take Snatch's flag (the Scheduled list); Take Heart still targets an ally, where the later games make it its user's alone.
 - [ ] The Z-moves (53) and Max moves (19) came in by accident: no player or trainer has one today, and they are neither simulated nor fixed (Ian, 2026-10-14). Remove them from the game data at some point; the test kit's Mew carries Alolan Guardian for its effect test.
-- [ ] **The fast search reads every boss** (Ian, 2026-12-24: "switch over and land it"; landed that day at a5c600ee7; `how-a-fight-is-read.md` says how it works, and [the page](https://claude.ai/artifact/JpMJRc5Pa2CW6ooD9sCvCq) has ten bosses read both ways). Left:
-  - [ ] Put the first whole reading (44 bosses, three boxes) in the difficulty store.
-  - [ ] The readings that follow the landings (Ian, 2026-12-24, on a card: "Quick check per patch, full overnight"; `plwatch.py`): after a landing that can change a fight, every boss again with the same sixes, started by `merge-branch.sh`; the night after one, the whole game with new sixes, by a timer on his PC. Built; to be switched on there once it lands.
+- [ ] **The fast search reads every boss** (Ian, 2026-12-24: "switch over and land it"; landed that day at a5c600ee7; `how-a-fight-is-read.md` says how it works; pages: [ten bosses both ways](https://claude.ai/artifact/JpMJRc5Pa2CW6ooD9sCvCq), [looking further](https://claude.ai/artifact/X7oeBf2X3c5Evc9NYtA9KQ)). Left:
+  - [ ] The whole reading with 160 looks in the difficulty store. The one in it now, of a5c600ee7, looked 16 ahead; the first night's reading replaces it.
+  - [ ] The readings that follow the landings (Ian, 2026-12-24, on a card: "Quick check per patch, full overnight"; `plwatch.py`): built; switched on at his PC with `plwatch adopt` and `plwatch install` once landed.
+  - [ ] The League as one fight (Ian, 2026-12-24; `plleague.py`): it runs, but its picker does not play the long run well enough to trust. When a box's reading holds up, set `LEAGUE` in `plwatch.py`, so the timed readings take it in.
 
 **Tidying**
 - [ ] The 30-box PC dial's thumbnail cache flush, a vanilla oddity reported and never fixed: check once in QA.
