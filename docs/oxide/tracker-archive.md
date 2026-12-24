@@ -7,6 +7,7 @@ A block that mixed finished and open items is kept whole, so each finished item 
 ## From the top of the tracker
 
 - 2026-12-24, closed when the tab landed (`oxide` at 8f0f22e6a) and went live in Ian's OxiDex the same day. It read:
+- [x] **Gligar off Oreburgh Gate** (encounter track, Ian's question of 2026-12-24 on the Likelihood tab's guarantees): on `claude/project-thread-rkfebz`, approved by Ian the same day ("A is good to go, and build and land"). Its 1% slot in the passage becomes Bonsly, so Gligar starts at its home, Route 206. A run set on Gligar had it 87% of the time by Roark (one Repel, a level 8 lead, Purrloin caught first), and over three rolled boxes it took Roark from 3.6 deaths to 2.6 (Abra 2.6, Onix 1.9, both common anyway through Jubilife City and the Oreburgh Mine). The other eleven two-line top rungs of Roark's split stay as they are, his choice.
 - [x] **The OxiDex's Likelihood tab** (Ian, 2026-12-24: "let's go ahead and add this to the Oxidex for reference"): built on `claude/project-thread-rkfebz`, to land and go live in his OxiDex. How likely a run is to have each family by each split, for three kinds of player, and which come together ([encounter-tool-visual-design.md](encounter-tool-visual-design.md), section 7b).
 
 - 2026-12-24, closed when Ian looked over the 22 pictures. They read:
