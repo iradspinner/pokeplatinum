@@ -233,7 +233,7 @@ The Toxic Orbs, the Flame Orb and the Focus Sash cannot be taken: trainers' item
 | Mars and Jupiter, Spear Pillar | 63 | 63 |
 | Cyrus 3 | 65 | 65 |
 
-The officers' teams are unchanged apart from their levels.
+The officers' teams are unchanged apart from their levels. Tyche's and Hermes's natures were chosen on 2026-12-24 ([unfinished-teams.md](unfinished-teams.md)).
 
 ## The checks
 

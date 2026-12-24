@@ -147,11 +147,17 @@
   "bird_keeper_alexandra": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
   },
+  "bird_keeper_audrey": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
   "bird_keeper_autumn": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "bird_keeper_brianna": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "bird_keeper_geneva": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "bird_keeper_hana": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
@@ -159,6 +165,9 @@
   "bird_keeper_katherine": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "bird_keeper_krystal": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "black_belt_adam": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
@@ -174,6 +183,10 @@
     "party": "edited in the OxiDex team builder, 2026-10-31",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
   },
+  "black_belt_davon": {
+    "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
   "black_belt_derek": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
@@ -187,6 +200,10 @@
   "black_belt_griffin": {
     "ai_flags": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22",
     "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
+  },
+  "black_belt_jarrett": {
+    "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "black_belt_jeffery": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
@@ -214,6 +231,9 @@
   },
   "black_belt_rafael": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
+  },
+  "black_belt_ray": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "black_belt_ricky": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
@@ -385,14 +405,33 @@
   "dragon_tamer_clinton": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
+  "dragon_tamer_darien": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
+  "dragon_tamer_drake": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
+  "dragon_tamer_geoffrey": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
   "dragon_tamer_joe": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "dragon_tamer_keegan": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
+  "dragon_tamer_kenny": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "dragon_tamer_ondrej": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
   "dragon_tamer_patrick": {
     "party": "edited in the OxiDex team builder, 2026-11-02"
+  },
+  "dragon_tamer_stanley": {
+    "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "dummy_007": {
     "name": "edited in the OxiDex team builder, 2026-10-30",
@@ -809,11 +848,13 @@
   "galactic_grunt_spear_pillar_1": {
     "name": "Ian renamed the Veilstone and Spear Pillar grunts Officers Tyche and Hermes, 2026-10-29",
     "messages": "Tyche's defeat line calls her an officer, not a grunt (Ian, 2026-10-29)",
-    "party": "the climb's lower levels, on Ian's answer (docs/oxide/galactic-split-plan.md), 2026-12-22"
+    "party": "the climb's lower levels, on Ian's answer (docs/oxide/galactic-split-plan.md), 2026-12-22",
+    "ai_flags": "Check HP off, so they explode more (Ian, 2026-12-24)"
   },
   "galactic_grunt_spear_pillar_2": {
     "name": "Ian renamed the Veilstone and Spear Pillar grunts Officers Tyche and Hermes, 2026-10-29",
-    "party": "the climb's lower levels, on Ian's answer (docs/oxide/galactic-split-plan.md), 2026-12-22"
+    "party": "the climb's lower levels, on Ian's answer (docs/oxide/galactic-split-plan.md), 2026-12-22",
+    "ai_flags": "Check HP off, so they explode more (Ian, 2026-12-24)"
   },
   "galactic_grunt_team_galactic_eterna_building_1f_1": {
     "party": "edited in the OxiDex team builder, 2026-10-29"
@@ -1125,6 +1166,16 @@
   "psychic_bryce": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
+  "psychic_chelsey": {
+    "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
+  "psychic_corbin": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
+  "psychic_daisy": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
   "psychic_deandre": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
@@ -1152,6 +1203,10 @@
   "psychic_rachael": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
   },
+  "psychic_sterling": {
+    "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
   "psychic_valencia": {
     "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
     "party": "edited in the OxiDex team builder, 2026-12-23"
@@ -1162,11 +1217,27 @@
   "ranger_allison": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
+  "ranger_ashlee": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
+  "ranger_deshawn": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
   "ranger_dwayne": {
     "party": "the last Galactic split's team, on Ian's picks (docs/oxide/galactic-split-plan.md), 2026-12-22"
   },
+  "ranger_felicia": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
   "ranger_jeffrey": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "ranger_krista": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
+  "ranger_kyler": {
+    "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "ranger_taylor": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
@@ -1391,15 +1462,33 @@
   "swimmer_gabrielle": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
+  "swimmer_glenn": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
   "swimmer_haley": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
   "swimmer_jessica": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
   },
+  "swimmer_joanna": {
+    "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
   "swimmer_katelyn": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "swimmer_kurt": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
+  "swimmer_lydia": {
+    "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
+  "swimmer_mallory": {
+    "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "swimmer_mary": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
@@ -1418,8 +1507,14 @@
     "ai_flags": "edited in the OxiDex team builder, 2026-12-23",
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },
+  "swimmer_sam": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
+  },
   "swimmer_sheltin": {
     "party": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "swimmer_sophia": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "swimmer_troy": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
@@ -1430,6 +1525,9 @@
   "swimmer_vincent": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "swimmer_wade": {
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "swimmer_wesley": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
@@ -1489,6 +1587,10 @@
   "veteran_grant": {
     "party": "edited in the OxiDex team builder, 2026-10-31",
     "ai_flags": "edited in the OxiDex team builder, 2026-10-31"
+  },
+  "veteran_harlan": {
+    "ai_flags": "the unfinished teams pass, 2026-12-24 (Ian: all of them)",
+    "party": "the unfinished teams pass, 2026-12-24 (Ian: all of them)"
   },
   "veteran_terrell": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
