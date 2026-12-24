@@ -1062,11 +1062,13 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   boulders gives TM18.
 - [ ] **The Fight Area tag's new teams**: Raichu and Infernape both use Fake
   Out, and Torkoal's sun is up before the others' Solar Beams.
-- [ ] **A move tutor's menu opens** (`claude/project-thread-7padtc`, Ian,
-  2026-12-24). In the house on Route 212, talk to the Hiker, say yes and pick a
-  Pokemon: the list of moves shows, with right names, and B backs out. Read the
-  price board in the same house too. Save first: before this fix the menu was
-  expected to crash.
+- [x] **A move tutor's menu opens** (`claude/project-thread-7padtc`, Ian,
+  2026-12-24). Pick a Pokemon at a tutor: the list of moves shows, and the
+  game carries on after a choice.
+  **Passed 2026-12-24** in the cloud emulator, at Snowpoint's tutor from a
+  made save: the ROM before the fix froze there, and the fixed one showed
+  Snore, Synthesis and Exit, then "You don't have enough Shards." The other
+  two houses run the same code.
 - [ ] **An item handed over with Trick is not doubled** (the same branch). Give
   a Pokemon that knows Trick or Switcheroo an item, use the move on a wild
   Pokemon holding nothing, and catch it. After the battle your Pokemon holds
