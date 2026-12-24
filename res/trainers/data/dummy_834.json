@@ -115,5 +115,26 @@
             "gender": "male"
         }
     ],
-    "messages": []
+    "messages": [
+        {
+            "type": "TRMSG_PRE_BATTLE",
+            "en_US": [
+                "We dug my relics out of this very\n",
+                "mountain. They remember it!\r"
+            ]
+        },
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "Back into the rock with us...\n"
+            ]
+        },
+        {
+            "type": "TRMSG_POST_BATTLE",
+            "en_US": [
+                "Everything up there will be buried\n",
+                "one day. You, me, even the boss.\n"
+            ]
+        }
+    ]
 }

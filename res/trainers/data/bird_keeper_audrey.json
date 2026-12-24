@@ -29,7 +29,7 @@
             "species": "SPECIES_FARFETCHD",
             "form": 0,
             "level": 55,
-            "item": "ITEM_STICK",
+            "item": "ITEM_SCOPE_LENS",
             "moves": [
                 "MOVE_LEAF_BLADE",
                 "MOVE_NIGHT_SLASH",

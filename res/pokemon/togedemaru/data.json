@@ -144,7 +144,11 @@
             "TM86",
             "TM89"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_MAGNET_RISE",
+            "MOVE_HELPING_HAND",
+            "MOVE_IRON_HEAD"
+        ],
         "egg_moves": []
     },
     "evolutions": [],

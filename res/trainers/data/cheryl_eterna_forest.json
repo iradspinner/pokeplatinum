@@ -42,5 +42,12 @@
             "gender": null
         }
     ],
-    "messages": []
+    "messages": [
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "My! You’ll be just fine in there.\n"
+            ]
+        }
+    ]
 }

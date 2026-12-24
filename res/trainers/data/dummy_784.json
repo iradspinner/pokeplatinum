@@ -115,5 +115,12 @@
             "gender": "male"
         }
     ],
-    "messages": []
+    "messages": [
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "We couldn’t have fought any harder!\n"
+            ]
+        }
+    ]
 }

@@ -408,6 +408,8 @@ def _tutor_splits():
         rows = json.load(f)
     out = {}
     for row in rows:
+        if row["location"] not in TUTOR_MAPS:
+            continue  # TUTOR_LOCATION_NONE: on the species' lists, taught by nobody
         split = splits.map_split(TUTOR_MAPS[row["location"]])[0]
         if split in SPLITS and (row["move"] not in out
                                 or split_index(split) < split_index(out[row["move"]])):

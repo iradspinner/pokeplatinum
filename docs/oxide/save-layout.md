@@ -493,6 +493,14 @@ of its fallen Pokemon the first time a counter is asked. A Pokemon that took the
 starter's slot carries place number 95 in the byte described above.
 [comeback-spin.md](comeback-spin.md) has the rules.
 
+## The move tutors take nine spare flags (2026-12-24)
+
+Nothing moves. Each of the three tutors teaches three moves, each once a run,
+and `FLAG_UNUSED_0x0541` to `FLAG_UNUSED_0x0549` are set as each is taught
+(`sTaughtFlags` in `src/overlay005/scrcmd_move_tutor.c`). No script, vanilla or
+Oxide, read or wrote them. They keep their pret names, so the reward placer
+counts them as taken. An older save meets all nine moves untaught.
+
 ## Not yet moved, but expected to
 
 Listed so the next change can be planned rather than discovered:

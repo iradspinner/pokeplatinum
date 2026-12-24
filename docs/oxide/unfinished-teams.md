@@ -45,7 +45,7 @@ Levels are unchanged. Species are unchanged but for four additions: Tropius, Qwi
 | Pokemon | Lv | Item | Ability | Nature | Moves |
 |---|---:|---|---|---|---|
 | Swellow | 55 | Toxic Orb | Guts | Hasty | Facade, Brave Bird, Quick Attack, U-turn |
-| Farfetch'd | 55 | Stick | Inner Focus | Lonely | Leaf Blade, Night Slash, Swords Dance, Quick Attack |
+| Farfetch'd | 55 | Scope Lens | Inner Focus | Lonely | Leaf Blade, Night Slash, Swords Dance, Quick Attack |
 | Pidgeot | 55 | Wide Lens | Intimidate | Mild | Hurricane, Heat Wave, Tailwind, Roost |
 
 **Psychic Daisy**: The twins split the work: Slowking sets Trick Room, Slowbro sits and heals.

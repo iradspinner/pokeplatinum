@@ -570,7 +570,7 @@ fi
 # audit, the stored-score fingerprints) were retired on 2026-10-13.
 # test_plplan, the planner's exact odds and turns (about 30 seconds), came
 # back on 2026-10-13 once it found Roark's Lileep by species. test_plfixes,
-# the mechanics the Roark fight showed missing (about 45 seconds), reads its
+# the mechanics the Roark fight showed missing (on four processes), reads its
 # Roark from a saved copy of the team before his redesign and one box from
 # ~/oxide-trials/three-gym-run, so it runs only where that folder is;
 # test_plgoal3 reads ~/oxide-trials too and stays out.

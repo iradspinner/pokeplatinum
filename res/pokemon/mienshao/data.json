@@ -139,7 +139,10 @@
             "TM86",
             "TM89"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_VACUUM_WAVE",
+            "MOVE_HELPING_HAND"
+        ],
         "egg_moves": []
     },
     "evolutions": [],

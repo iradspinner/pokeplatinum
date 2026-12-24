@@ -12375,6 +12375,7 @@ static void BattleScript_CatchMonTask(SysTask *task, void *inData)
             BattleSystem_EnqueuePokemonHistory(data->battleSys, mon);
             BattleSystem_InitCaptureAttempt(data->battleSys, mon);
             BattleController_EmitIncrementRecord(data->battleSys, 0, 0, RECORD_CAUGHT_POKEMON);
+            BattleSystem_TakeBackLentItem(data->battleSys, battler, data->battleCtx->selectedPartySlot[battler]);
 
             if (Party_AddPokemon(party, mon) == TRUE) {
                 if (data->seqNum == SEQ_CATCH_MON_DIDNT_GIVE_NICKNAME) {
