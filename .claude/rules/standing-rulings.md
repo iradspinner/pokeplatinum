@@ -23,7 +23,9 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
   whether file ownership comes back.
 - **Landings run on Ian's PC**, in `~/pokeplatinum` inside WSL, one at a time,
   as do the full gate, the base-ROM checks and the scorer's readings. A cloud
-  thread pushes its branch and a thread on the PC lands it.
+  thread pushes its branch and a thread on the PC lands it. One yes from Ian for
+  a piece of work, given anywhere in the project, lands it once the checks pass
+  (Ian, 2026-12-24). His PC no longer asks, so never land without that yes.
 - **Threads run on Opus 5.6 at medium effort**, at high for design work (such
   as a boss's team), engine work and save-format work, and at xhigh only when
   medium or high has failed (Ian, 2026-12-22).

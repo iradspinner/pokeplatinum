@@ -1071,6 +1071,26 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   boulders gives TM18.
 - [ ] **The Fight Area tag's new teams**: Raichu and Infernape both use Fake
   Out, and Torkoal's sun is up before the others' Solar Beams.
+- [x] **A move tutor's menu opens** (`claude/project-thread-7padtc`, Ian,
+  2026-12-24). Pick a Pokemon at a tutor: the list of moves shows, and the
+  game carries on after a choice.
+  **Passed 2026-12-24** in the cloud emulator, at Snowpoint's tutor from a
+  made save: the ROM before the fix froze there, and the fixed one showed
+  Snore, Synthesis and Exit, then "You don't have enough Shards." The other
+  two houses run the same code.
+- [x] **A tutor teaches each move once, for eight shards** (the same branch).
+  **Passed 2026-12-24** in the cloud emulator, at Snowpoint's tutor: Torterra
+  learns Synthesis, two shards of each color go, and asked again he has nothing
+  to teach it.
+- [ ] **An item handed over with Trick is not doubled** (the same branch). Give
+  a Pokemon that knows Trick or Switcheroo an item, use the move on a wild
+  Pokemon holding nothing, and catch it. After the battle your Pokemon holds
+  the item and the caught one holds nothing, in the party and, with a full
+  party, in the box.
+- [ ] **The new defeat lines** (the same branch): Officer Argo on Mt. Coronet
+  6F, Dawn or Lucas on Routes 202 and 207 and Victory Road, Cheryl, Mira,
+  Riley, Buck, Marley and Palmer as each is beaten, and Cyrus beside Giratina.
+  Each says a line, and none is cut off.
 
 ## 5. The ordinary ROM, after the League
 

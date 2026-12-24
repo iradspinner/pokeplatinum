@@ -143,7 +143,9 @@
             "TM91",
             "TM92"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_HELPING_HAND"
+        ],
         "egg_moves": [
             "MOVE_MOONBLAST",
             "MOVE_DIAMOND_STORM"

@@ -107,7 +107,9 @@
             "TM80",
             "TM81"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_IRON_HEAD"
+        ],
         "egg_moves": [
             "MOVE_DRAGON_DANCE",
             "MOVE_FOCUS_PUNCH"

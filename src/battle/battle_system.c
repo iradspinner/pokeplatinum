@@ -166,6 +166,41 @@ Pokemon *BattleSystem_GetPartyPokemon(BattleSystem *battleSys, int battler, int 
     return Party_GetPokemonBySlotIndex(battleSys->parties[battler], slot);
 }
 
+// Platinum Oxide: a caught Pokemon does not keep an item the player's own
+// Pokemon gave it (Trick or Switcheroo) or had stolen by it, since the giver
+// gets that item back after the battle (RestoreSpentHeldItems in
+// src/field_battle_data_transfer.c) and there would be two of it. It counts as
+// the player's when the caught Pokemon did not start with it, and one of the
+// player's did and now holds nothing. Runs before the Pokemon joins the party
+// or a PC box.
+void BattleSystem_TakeBackLentItem(BattleSystem *battleSys, int battler, int slot)
+{
+    Party *party = BattleSystem_GetParty(battleSys, BATTLER_PLAYER_1);
+    Party *caughtParty = BattleSystem_GetParty(battleSys, battler);
+    Pokemon *caught = Party_GetPokemonBySlotIndex(caughtParty, slot);
+    u16 item = Pokemon_GetValue(caught, MON_DATA_HELD_ITEM, NULL);
+    int i;
+
+    if (item == ITEM_NONE) {
+        return;
+    }
+
+    for (i = 0; i < MAX_BATTLERS; i++) {
+        if (battleSys->parties[i] == caughtParty && battleSys->startingItems[i][slot] == item) {
+            return;
+        }
+    }
+
+    for (i = 0; i < Party_GetCurrentCount(party); i++) {
+        if (battleSys->startingItems[BATTLER_PLAYER_1][i] == item
+            && Pokemon_GetValue(Party_GetPokemonBySlotIndex(party, i), MON_DATA_HELD_ITEM, NULL) == ITEM_NONE) {
+            item = ITEM_NONE;
+            Pokemon_SetValue(caught, MON_DATA_HELD_ITEM, &item);
+            return;
+        }
+    }
+}
+
 PokemonSpriteManager *BattleSystem_GetPokemonSpriteManager(BattleSystem *battleSys)
 {
     return battleSys->monSpriteMan;

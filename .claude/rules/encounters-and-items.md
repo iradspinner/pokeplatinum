@@ -77,3 +77,12 @@ Ian's standing rulings, as they hold today.
   beaten at Celestic Town, so the water cannot skip Celestic's story. The HMs
   are therefore single-use TMs too, less Cut and Rock Smash, and Fly, Strength,
   Defog and Rock Climb need buffs to earn a place.
+
+## Move tutors
+
+- **Each of the three tutors teaches three moves, each once a run** (Ian,
+  2026-12-24), so a tutor move is like a strong TM in power and access: Route
+  212 (Wake) Icy Wind, Vacuum Wave and Sucker Punch, Snowpoint (Candice)
+  Synthesis, Magnet Rise and Helping Hand, the Survival Area (Galactic)
+  Superpower, Iron Head and Aqua Tail. Each costs two shards of every color.
+  Trainers may still use all 38 moves on the species' tutor lists.

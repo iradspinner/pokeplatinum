@@ -4,6 +4,7 @@
 #include <nnsys.h>
 
 #include "constants/battle.h"
+#include "constants/pokemon.h"
 #include "constants/rtc.h"
 
 #include "struct_defs/battler_data.h"
@@ -141,6 +142,7 @@ struct BattleSystem {
     u32 padding_2474_1 : 31;
     SysTask *playbackStopButton;
     u8 recordedChatter[MAX_BATTLERS];
+    u16 startingItems[MAX_BATTLERS][MAX_PARTY_SIZE]; // Oxide: what each Pokemon held as the battle began, by party, for BattleSystem_TakeBackLentItem
 };
 
 #endif // POKEPLATINUM_STRUCT_BATTLE_SYSTEM_H
