@@ -1,13 +1,23 @@
 """The short checks, one entry each: where to stand, what to do, what to see.
 
-`do` is a line of moves, played in order: up, down, left and right (up*3 for
-three steps), a key's name, `wait`, #x,y (tap there), !name (keep the screen under that name), `save` and `reload` (off and on again), `talk` (A until free), `no` (talk and turn it down), `play` (talk and
-battle until free), &NAME (walk up to that object of the map and talk, &NAME+
-across a counter, and battle if it comes to that) @x,z (walk there) and %x,z (out by that door or stair).
+`do` is a line of moves, played in order:
+
+    up, down, left, right   a step, up*3 for three; a key's name presses it
+    wait, tick              two seconds, a sixth of one
+    #x,y                    tap the bottom screen
+    @x,z and %x,z           walk there; walk out by that door or stair
+    talk, no, play          A until free; talk and turn it down; talk and battle until free
+    &NAME, &NAME+, ~NAME    walk up to that object and talk, and battle if it comes to that;
+                            across a counter; the same with the battle at its own pace
+    linger                  the battle at its own pace, from where it stands
+    save, reload            save; off and on again
+    !name                   keep the screen under that name
+
 Then `says` must have been said and `never` must not, `beats` are the trainers
 fought in order, `gets` what the bag gained, `ends` the map stood on, and
 `party_is` is {slot: {field: value}} as the OxiDex reads the party afterwards
 (`moves+` for a move among the four). `absent` and `there` name objects.
+`after` ({late: first}) wants the late line never said before the first.
 """
 from tools.oxide.savemaker import save as writer
 from tools.oxide.savemaker.road import Road
@@ -185,8 +195,10 @@ scene("the grunt on HQ's B1F", ("saturn 2@galactic_hq_b1f", "galactic_hq_b1f", 4
       says=["They finally gave me some Pokémon!"])
 scene("Lucas in Victory Road for a girl", ("barry 6@victory_road_1f", "victory_road_1f", 15, 78, "up"), "up play",
       beats=["TRAINER_DUMMY_782"], says=["Lucas"], gender=1)
-scene("Cyrus in the Distortion World", ("cyrus 3@distortion_world_b7f#5", "distortion_world_b7f", 85, 78, "up"), "play up*2 play up*4 a play",
-      says=["DUSKNOIR", "Now let\u2019s go meet GIRATINA"])
+# Which of his two teams a save has is the lowest bit of the trainer's secret number (ScrCmd_GetHiddenTeam).
+for _secret, _team in ((32454, "DIALGA"), (32455, "PALKIA")):
+    scene(f"Cyrus in the Distortion World, with {_team.title()}", ("cyrus 3@distortion_world_b7f#5", "distortion_world_b7f", 85, 78, "up"), "play up*2 play up*4 a play",
+          says=["DUSKNOIR", _team, "Now let\u2019s go meet GIRATINA"], edit=lambda made, level, trainer, secret=_secret: made.word(writer.PLAYER, "PlayerSave.info.id", 25097 | secret << 16))
 for _who in ("ARTICUNO", "CRESSELIA", "PHEROMOSA"):
     scene(f"Acuity Cavern holds {_who.title()}", ("volkner", "acuity_cavern", 14, 12, "up"), "&UXIE", says=[f"{_who} disappeared deep into its cavern..."],
           undo=[("VAR_LEGENDARY_POOL_ACUITY_SPECIES", "SPECIES_" + _who)])
@@ -409,9 +421,10 @@ for _stone, _into in (("ICE", "ALOLAN_NINETALES"), ("FIRE", "NINETALES")):
 for _orb, _line in (("FLAME", "got a burn from the Flame Orb!"), ("TOXIC", "badly poisoned by the Toxic Orb!")):
     scene(f"a held {_orb.title()} Orb", ROARK, "~ROARK", says=[_line], party=bystander("SPECIES_STARAPTOR", "BODY_SLAM", item=f"ITEM_{_orb}_ORB"), level=40, **UNBEATEN)
 scene("the Lum Berry on Route 215", ("maylene@route_215", "route_215", 661, 588, "up"), "&ITEM_TM34", gets={"ITEM_LUM_BERRY": 1}, party="strong")
+scene("the Survival Area's Black Belt", ("candice", "survival_area_south_house", 8, 6, "up"), "&BLACK_BELT &BLACK_BELT", gets={"ITEM_TM25": 1})
 scene("the fossil man after Cycling Road", ("fantina", "mining_museum", 6, 4, "up"), "a wait*3 a wait*3 a wait*3 a wait*3 a wait*3", says=["Shall I turn it into a Pokémon?"], bag={"ITEM_SKULL_FOSSIL": 1})
 for _open, _line in ((6, "no time to rest now!"), (0, "bed")):      # the section's number in gauntlet.c, or none open
-    scene(f"the bed in HQ's tower{'' if _open else ' afterwards'}", ("saturn 2@galactic_hq_2f", "galactic_hq_2f", 41, 5, "left"), "a wait*2 a wait", says=[_line],
+    scene(f"the bed in HQ's tower{'' if _open else ' afterwards'}", ("saturn 2@galactic_hq_2f", "galactic_hq_2f", 41, 4, "left"), "a wait*2 a wait", says=[_line],
           undo=[("VAR_GAUNTLET_SECTION", _open)])
 scene("Dawn on Route 202", ("roark@route_202", "route_202", 181, 827, "left"), "left play", says=["Trainer Dawn sent out"], beats=["TRAINER_DUMMY_787"], party="strong")
 scene("Thief takes nothing from a trainer", ROARK, "~ROARK", says=["used Thief!"], never=["stole"], party_is={0: {"item": None}}, party=bystander("SPECIES_SNORLAX", "THIEF"), level=25, **UNBEATEN)
