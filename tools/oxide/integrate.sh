@@ -518,6 +518,9 @@ CHECK_EXPECT="passed" check "Claude Code guard hook" "$PY" .claude/hooks/test_ox
 # The engine's level caps (element 8) against the balance track's fights.json,
 # so a cap moved in one and not the other fails here.
 CHECK_EXPECT="passed" check "level caps: engine table, fights.json and closing scripts agree" "$PY" tools/oxide/test_level_caps.py
+# Ian's standing rulings against the game's data (Ian, 2026-12-24): exact
+# numbers, bans and things that exist once. About a second.
+CHECK_EXPECT="rulings passed" check "Ian's rulings hold in the game's data" "$PY" tools/oxide/test_rulings.py
 # The nuzlocke rules the game shows: its tables against the encounter and
 # balance data they come from, then src/nuzlocke.c run rule by rule.
 CHECK_EXPECT="match" check "nuzlocke tables match their data" "$PY" tools/oxide/nuzlocke_tables.py --check

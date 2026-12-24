@@ -111,6 +111,8 @@ facts; each skill's description says when to use it. Helpers' types are in
   against the base ROM; their `--dry-run` is the check. `mapdiff.py` and
   `checkmap.py` work one map at a time.
 - `encounters/` is the encounter tool, the Platinum OxiDex (OxiDex for short).
+- `test_rulings.py` holds the data to Ian's rulings on every landing, and
+  `weekly_check.py` gathers the weekly page's facts (`weekly-check`).
 - `live_watch.py` attaches to Ian's melonDS while he drives (`debug-live`).
 
 All are under `tools/oxide/`. The reference ROMs are pinned on the PC:
