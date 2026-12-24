@@ -1096,6 +1096,16 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   6F, Dawn or Lucas on Routes 202 and 207 and Victory Road, Cheryl, Mira,
   Riley, Buck, Marley and Palmer as each is beaten, and Cyrus beside Giratina.
   Each says a line, and none is cut off.
+- [ ] **Volkner's gym battle is a double** ([volkner-build.md](volkner-build.md),
+  2026-12-24). Talk to him with two or more Pokemon able to fight: Lanturn and
+  Vikavolt come out together, and the badge, the TM and the level cap of 71
+  follow a win as before. Watch for Vikavolt's Agility on turn 1, Discharge
+  healing Lanturn and speeding up Emolga, Raichu drawing it off, Rotom's White
+  Herb after Leaf Storm, and Emolga's Red Card sending an attacker out.
+  **The start of the double and the turn-away with one Pokemon pass** in the
+  cloud emulator from a made save (2026-12-24), and the self-playing kit
+  fought the team 48 times with no fault. Left for play: the scene after a
+  win, and how hard it is.
 
 ## 5. The ordinary ROM, after the League
 

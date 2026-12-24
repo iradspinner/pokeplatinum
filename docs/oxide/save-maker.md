@@ -49,3 +49,8 @@ Later that day it played the Lost Tower's keeper and graves with up
 to 58 Pokemon lost. `make()` takes an `edit` that can add boxed Pokemon, fallen marks,
 nicknames and a battle log, and `Game.said` reads the text of the message on
 screen.
+
+The same day it played Volkner's gym script from a save standing in his room
+at the Spear Pillar stop: he turns away a player with one Pokemon, and sends
+out Lanturn and Vikavolt together against six. A check that presses A through
+a whole boss battle gets stuck when a Pokemon faints, so it stops at the start.
