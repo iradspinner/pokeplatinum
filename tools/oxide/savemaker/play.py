@@ -475,5 +475,9 @@ class Game:
                 quiet += 1
                 if shots and quiet % 3 == 0:
                     self.shot()
-            self.press("a", after=30)
+            self.press("a", after=10)
+            for _ in range(2):
+                if battle and os.environ.get("OXIDE_SMOOTH"):
+                    self.listen()                   # battles run at double speed, and a line may be gone in half the time
+                self.run(10)
         return fought

@@ -391,6 +391,8 @@ scene("Marley and the seven pairs before Palmer", ("cynthia", "victory_road_1f_r
       says=["decided to go with Marley!"], beats=["TRAINER_MARLEY_VICTORY_ROAD"] + ["TRAINER_" + p for p in PAIRS], ends="victory_road_1f_room_3", party="strong")
 
 # -- the early givers ---------------------------------------------------------
+scene("the first walk into Sandgem and Rowan's lab", ("roark@sandgem_town", "route_201", 152, 845, "right"), "right*13 play*3", says=["Pokédex"],
+      ends="sandgem_town_pokemon_research_lab")
 scene("Rowan's Roost in Sandgem", ("roark@sandgem_town", "sandgem_town", 163, 845, "right"), "right play*2 %7,15 play*2", says=["Roost"], gets={"ITEM_TM51": 1, "ITEM_VS_SEEKER": 1})
 scene("the Oreburgh Gate man's TM", ("roark@oreburgh_gate_1f", "oreburgh_gate_1f", 6, 22, "right"), "right play", gets={"ITEM_TM90": 1})
 scene("the Oreburgh Gate man sees the Coal Badge", ("gardenia", "oreburgh_gate_1f", 7, 22, "up"), "&HIKER", says=["City\u2019s Gym Badge!", "smash small boulders"])
