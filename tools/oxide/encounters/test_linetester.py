@@ -631,6 +631,35 @@ def refused(worker, req):
     return False
 
 
+def check_account(results, line):
+    """The turn screen's "Last turn" (Ian, 2026-12-23): every played turn's
+    account names the player's action, and lists each Pokemon whose HP the
+    turn moved, once, with the HP before and after, and no other."""
+    bad, turns = [], 0
+    for nid, n in line.nodes.items():
+        if n.kind != "turn":
+            if line.view(nid)["account"] is not None:
+                bad.append(f"node {nid}: an account without a turn")
+            continue
+        turns += 1
+        before, acc = line.nodes[n.parent].b, line.view(nid)["account"]
+        moved = {(who, m1.species): (m0.hp, m1.hp)
+                 for who, s0, s1 in (("p", before.p, n.b.p), ("b", before.b, n.b.b))
+                 for m0, m1 in zip(s0.mons, s1.mons) if m0.hp != m1.hp}
+        told = {(x["side"], x["species"]): (x["before"], x["after"]) for x in acc["hp"]}
+        if told != moved or len(acc["hp"]) != len(moved):
+            bad.append(f"node {nid}: HP told {told}, moved {moved}")
+        if any(x["fainted"] != (x["after"] <= 0) for x in acc["hp"]):
+            bad.append(f"node {nid}: a faint told wrongly")
+        what = lt.action_text(before, n.action)
+        if (what[len("switch to "):] if n.action[0] == "switch" else what) not in acc["you"]:
+            bad.append(f"node {nid}: {acc['you']!r} does not name {what}")
+    rows = line.tree_view()["nodes"]
+    named = sum(1 for r in rows if r["kind"] == "turn" and r["ai"])
+    results.append(("every turn's account names the action and each HP the turn moved, and no other",
+                    not bad and turns > 10, "; ".join(bad[:2]) or f"{turns} turns, {named} with the trainer's action named"))
+
+
 def check_blind(results):
     """A blind trial (docs/oxide/line-tester.md) sends the page no scorer's
     six and no AI odds, plays only from its newest position with nothing
@@ -655,6 +684,13 @@ def check_blind(results):
         out = w.handle({"op": "play", "line": line.name, "node": nid, "action": action})
         while "needs" in out:
             stops += 1
+            # The stop carries the position as it stands: the Pokemon in
+            # front has fainted, and the account so far says so.
+            now = out["needs"].get("now") or {}
+            front = now and now["player"]["mons"][now["player"]["active"]]
+            if not front or front["hp"] > 0 or not any(x["side"] == "p" and x["fainted"] and x["species"] == front["species"]
+                                                       for x in now["account"]["hp"]):
+                leaks.append(f"node {nid}: the stop does not show the faint")
             req = {"op": "play", "line": line.name, "node": nid, "action": action}
             if not refused(w, req):
                 leaks.append(f"node {nid}: played again without choosing who comes in")
@@ -694,6 +730,7 @@ def main():
         check_pass_through(results, line)
         check_reload(results, line)
         check_calc_route(results, line)
+        check_account(results, line)
         check_branch(results)
         check_blind(results)
         check_full_box(results)
