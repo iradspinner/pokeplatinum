@@ -6177,7 +6177,7 @@
      {"event": "object_events", "file": "events_sunyshore_city_gym_room_3", "how": "sees the player", "line": 40, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_GUITARIST_PRESTON", "value": 302, "when": ""}]}]},
      {"event": "object_events", "file": "events_sunyshore_city_gym_room_3", "how": "sees the player", "line": 55, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_GUITARIST_LONNIE", "value": 303, "when": ""}]}]},
      {"event": "object_events", "file": "events_sunyshore_city_gym_room_3", "how": "sees the player", "line": 70, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_ZACHERY", "value": 281, "when": ""}]}]},
-     {"command": "StartTrainerBattle", "file": "scripts_sunyshore_city_gym_room_3", "how": "StartTrainerBattle", "line": 43, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_LEADER_VOLKNER", "value": 320, "when": ""}]}, {"mode": "number", "role": "enemyTrainer2", "values": [{"name": "TRAINER_LEADER_VOLKNER", "value": 320, "when": ""}]}], "source": "unclear"},
+     {"command": "StartTrainerBattle", "commit": "87c6e5189", "file": "scripts_sunyshore_city_gym_room_3", "how": "StartTrainerBattle", "line": 43, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_LEADER_VOLKNER", "value": 320, "when": ""}]}, {"mode": "number", "role": "enemyTrainer2", "values": [{"name": "TRAINER_LEADER_VOLKNER", "value": 320, "when": ""}]}], "source": "Oxide"},
      {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_sunyshore_city_gym_room_3", "how": "StartTrainerBattle", "line": 107, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_LEADER_VOLKNER_REMATCH", "value": 855, "when": ""}]}], "source": "base ROM"}
     ],
     "vars": [
@@ -19808,11 +19808,10 @@
    "vanilla": 4
   },
   "trainers": {
-   "Oxide": 41,
+   "Oxide": 42,
    "base ROM": 70,
    "gone": 29,
    "total": 604,
-   "unclear": 1,
    "vanilla": 492
   },
   "vars": {

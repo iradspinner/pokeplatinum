@@ -14,7 +14,7 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 | Eggs given | 3 | 1 | 0 | 2 | 0 | 1 |
 | Trades | 4 | 4 | 0 | 0 | 0 | 0 |
 | Static and legendary battles | 31 | 15 | 15 | 1 | 0 | 2 |
-| Trainer battles | 604 | 492 | 70 | 41 | 1 | 29 |
+| Trainer battles | 604 | 492 | 70 | 42 | 0 | 29 |
 | Items given | 220 | 101 | 24 | 95 | 0 | 35 |
 | Item balls | 234 | 123 | 61 | 50 | 0 | 206 |
 | Hidden items | 112 | 105 | 0 | 7 | 0 | 157 |
@@ -5352,7 +5352,7 @@ Trainer battles:
 - TRAINER_GUITARIST_PRESTON (Preston, level 66, 3 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:40`
 - TRAINER_GUITARIST_LONNIE (Lonnie, level 66, 3 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:55`
 - TRAINER_ACE_TRAINER_ZACHERY (Zachery, level 64, 5 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:70`
-- StartTrainerBattle: against TRAINER_LEADER_VOLKNER (Volkner, level 68, 6 Pokemon), by number; and TRAINER_LEADER_VOLKNER (Volkner, level 68, 6 Pokemon), by number. Added, origin unclear. `scripts_sunyshore_city_gym_room_3.s:43`
+- StartTrainerBattle: against TRAINER_LEADER_VOLKNER (Volkner, level 68, 6 Pokemon), by number; and TRAINER_LEADER_VOLKNER (Volkner, level 68, 6 Pokemon), by number. Added by Oxide (87c6e5189). `scripts_sunyshore_city_gym_room_3.s:43`
 - StartTrainerBattle: against TRAINER_LEADER_VOLKNER_REMATCH (Volkner, level 89, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_sunyshore_city_gym_room_3.s:107`
 
 Items given:
