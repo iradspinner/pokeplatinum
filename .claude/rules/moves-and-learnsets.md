@@ -59,6 +59,16 @@ hidden slot, so trainers keep their weather teams.
   by power and effect), at the rung that fits the point in the game and the
   Pokemon, climbing a rung or two a split. Never take the strongest move a
   ceiling allows: Giga Drain is far too strong for Roark's split.
+- **Holding a Pokemon back is a real choice** (Ian, 2026-12-23): until its stone
+  or item turns up, as with Gallade, or past its evolution level. Never call a
+  move lost, or move it, before checking every such route, and keep an earlier
+  stage's better or sooner move as the reward for waiting. Gabite's Earthquake
+  is at 66 on purpose: Garchomp for the Galactic split (cap 65), or a wait.
+- **Judge each learn level against the caps** (Ian, 2026-12-23), the honour caps
+  in `fights.json` included. A move learned early in a split serves all of it;
+  one learned at the cap barely serves it, since each fight's experience pushes
+  the Pokemon over. One level either side of a cap matters most for a line a gym
+  tempts the player to use, such as Staraptor or Talonflame at 39 for Maylene.
 - Pivoting moves (Flip Turn, U-turn, Volt Switch) are high rungs, never early
   first moves. A line's ability can set its side of the ladder: Huge Power
   makes Marill a physical attacker.
