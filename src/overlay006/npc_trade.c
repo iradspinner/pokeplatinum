@@ -12,6 +12,7 @@
 #include "heap.h"
 #include "map_header.h"
 #include "message.h"
+#include "nuzlocke.h"
 #include "party.h"
 #include "pokemon.h"
 #include "save_catchrecords.h"
@@ -82,6 +83,9 @@ u32 NPCTrade_GetRequestedSpecies(const NPCTradeData *data)
 
 void NPCTrade_ReceiveMon(FieldSystem *fieldSystem, NPCTradeData *data, int slot)
 {
+    // Platinum Oxide: a trade uses up the place it is made in.
+    Nuzlocke_OnObtained(fieldSystem->saveData, Pokemon_GetBoxPokemon(data->mon), fieldSystem->location->mapHeaderID);
+
     Party_AddPokemonBySlotIndex(SaveData_GetParty(fieldSystem->saveData), slot, data->mon);
     SaveData_UpdateCatchRecords(fieldSystem->saveData, data->mon);
 }

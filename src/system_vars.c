@@ -611,15 +611,18 @@ void SystemVars_RaiseLevelCapSplit(VarsFlags *varsFlags, u16 split)
     }
 }
 
-u8 SystemVars_GetLevelCap(VarsFlags *varsFlags)
+u8 SystemVars_GetLevelCapOfSplit(u16 split)
 {
-    u16 split = SystemVars_GetLevelCapSplit(varsFlags);
-
     if (split >= LEVEL_CAP_SPLIT_COUNT) {
         return MAX_POKEMON_LEVEL;
     }
 
     return sLevelCaps[split];
+}
+
+u8 SystemVars_GetLevelCap(VarsFlags *varsFlags)
+{
+    return SystemVars_GetLevelCapOfSplit(SystemVars_GetLevelCapSplit(varsFlags));
 }
 
 // Platinum Oxide: Surf works only once Cyrus is beaten in Celestic Town's

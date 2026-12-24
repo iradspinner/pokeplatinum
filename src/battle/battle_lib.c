@@ -31,15 +31,19 @@
 
 #include "charcode_util.h"
 #include "comm_manager.h"
+#include "field_overworld_state.h"
 #include "flags.h"
 #include "heap.h"
 #include "item.h"
+#include "location.h"
 #include "move_table.h"
 #include "narc.h"
+#include "nuzlocke.h"
 #include "party.h"
 #include "pokedex_data_index.h"
 #include "pokedex_heightweight.h"
 #include "pokemon.h"
+#include "savedata.h"
 #include "string_gf.h"
 #include "trainer_data.h"
 #include "trainer_info.h"
@@ -7779,6 +7783,16 @@ void BattleSystem_SetPokemonCatchData(BattleSystem *battleSys, BattleContext *ba
     }
 
     Pokemon_SetCatchData(mon, trInfo, ball, mapHeader, terrain, HEAP_ID_BATTLE);
+
+    // Platinum Oxide: the catch uses its place up. mapHeader above is the
+    // location name, which Mt. Coronet's five places share, so the map itself
+    // comes from the save.
+    if (!(BattleSystem_GetBattleType(battleSys) & (BATTLE_TYPE_PAL_PARK | BATTLE_TYPE_CATCH_TUTORIAL))) {
+        SaveData *saveData = SaveData_Ptr();
+        Location *location = FieldOverworldState_GetPlayerLocation(SaveData_GetFieldOverworldState(saveData));
+
+        Nuzlocke_OnObtained(saveData, Pokemon_GetBoxPokemon(mon), location->mapHeaderID);
+    }
 }
 
 u8 BattleContext_IOBufferVal(BattleContext *battleCtx, int battler)

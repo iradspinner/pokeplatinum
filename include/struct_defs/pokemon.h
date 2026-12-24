@@ -78,7 +78,7 @@ typedef struct PokemonDataBlockB {
 typedef struct PokemonDataBlockC {
     /* 0x00 */ charcode_t nickname[MON_NAME_LEN + 1]; //!< The Pokemon's nickname.
 
-    /* 0x16 */ u8 unused;
+    /* 0x16 */ u8 nuzlockePlace; //!< Platinum Oxide: was unused. The place caught (include/nuzlocke.h), and whether it was used already.
     /* 0x17 */ u8 originGame;
 
     /* 0x18 */ u64 ribbonsDS2; //!< A bitmask of ribbons given to the Pokemon from Sinnoh's Super Contests.

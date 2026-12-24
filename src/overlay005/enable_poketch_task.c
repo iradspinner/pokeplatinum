@@ -11,6 +11,7 @@
 #include "field_task.h"
 #include "game_overlay.h"
 #include "heap.h"
+#include "nuzlocke.h"
 #include "poketch.h"
 #include "render_oam.h"
 
@@ -44,6 +45,7 @@ static BOOL FieldTask_EnablePoketch(FieldTask *task)
             Overlay_UnloadByID(FS_OVERLAY_ID(poketch_unavailable));
             Overlay_LoadByID(FS_OVERLAY_ID(poketch), OVERLAY_LOAD_ASYNC);
             Poketch_Enable(poketch);
+            Nuzlocke_RegisterApp(fieldSystem->saveData); // Platinum Oxide: the rules may have been taken on Route 202
             PoketchSystem_Create(fieldSystem, &fieldSystem->unk_04->poketchSys, fieldSystem->saveData, fieldSystem->bgConfig, RenderOam_GetScreenOam(DS_SCREEN_SUB));
             taskData->state++;
         }

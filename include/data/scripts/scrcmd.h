@@ -860,6 +860,7 @@ ScriptCommand(SCRCMD_GAUNTLETSTEPONLINE,                                    ScrC
 ScriptCommand(SCRCMD_GAUNTLETISOPEN,                                         ScrCmd_GauntletIsOpen)
 ScriptCommand(SCRCMD_GETHIDDENTEAM,                                        ScrCmd_GetHiddenTeam)
 ScriptCommand(SCRCMD_HEALLIVINGPARTY,                                      ScrCmd_HealLivingParty)
+ScriptCommand(SCRCMD_SETNUZLOCKERULES,                                     ScrCmd_SetNuzlockeRules)
 
 #ifdef OXIDE_TESTKIT
 // The test kit's own commands, built only by `make testkit` (docs/oxide/test-kit.md).

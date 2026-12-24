@@ -1,0 +1,269 @@
+{
+  "key": 60725,
+  "messages": [
+    {
+      "id": "PoketchNuzlocke_Text_RulesOff",
+      "en_US": [
+        "The nuzlocke rules are off.\n",
+        "Turn them on in the PC’s\n",
+        "Misc. menu."
+      ]
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Open",
+      "en_US": "open"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Used",
+      "en_US": "used"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_EncounterOpen",
+      "en_US": "Encounter open"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_EncounterUsed",
+      "en_US": "Encounter used"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_NoEncounter",
+      "en_US": "No encounter here"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_LevelCap",
+      "en_US": "Level cap"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_NextCap",
+      "en_US": "Next cap"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_NoCap",
+      "en_US": "No level cap"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_CapFor",
+      "en_US": "for "
+    },
+    {
+      "id": "PoketchNuzlocke_Text_FallenCount",
+      "en_US": "Fallen"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_SecondCatchCount",
+      "en_US": "Second catches"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_MemoFallen",
+      "en_US": "Fallen: can’t battle"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_MemoFallenSecondCatch",
+      "en_US": "Fallen 2nd catch"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_MemoSecondCatch",
+      "en_US": "2nd catch: can’t battle"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_MemoTrophy",
+      "en_US": "Trophy: can’t battle"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Previous",
+      "en_US": "←"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Next",
+      "en_US": "→"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Slash",
+      "en_US": "/"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Plus",
+      "en_US": " +"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_MT_CORONET_NORTH",
+      "en_US": "Coronet North"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_MT_CORONET_SOUTH",
+      "en_US": "Coronet South"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_MT_CORONET_B1F",
+      "en_US": "Coronet B1F"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_MT_CORONET_PEAK",
+      "en_US": "Coronet Peak"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_MT_CORONET_MOUNTAINSIDE",
+      "en_US": "Coronet Cliffs"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Fight_barry_2",
+      "en_US": "Rival, Route 203"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Fight_mars_1",
+      "en_US": "Mars, Windworks"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Fight_jupiter_1",
+      "en_US": "Jupiter, Eterna"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Fight_lucas_dawn_2",
+      "en_US": "Route 207 battle"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Fight_barry_3",
+      "en_US": "Rival, Hearthome"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Fight_barry_4",
+      "en_US": "Rival, Pastoria"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Fight_cyrus_1",
+      "en_US": "Cyrus, Celestic"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Fight_barry_5",
+      "en_US": "Rival, Canalave"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Split_Roark",
+      "en_US": "Roark"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Split_Gardenia",
+      "en_US": "Gardenia"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Split_Fantina",
+      "en_US": "Fantina"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Split_Maylene",
+      "en_US": "Maylene"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Split_Wake",
+      "en_US": "Wake"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Split_Byron",
+      "en_US": "Byron"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Split_Candice",
+      "en_US": "Candice"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Split_HQ",
+      "en_US": "Galactic HQ"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Split_Galactic",
+      "en_US": "Distortion World"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Split_Volkner",
+      "en_US": "Volkner"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Split_Barry",
+      "en_US": "Victory Road"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Split_League",
+      "en_US": "Pokémon League"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Offer",
+      "en_US": [
+        "Oh, one more thing! Some Trainers set\n",
+        "out on what’s called a nuzlocke.\r",
+        "They catch only one Pokémon in each\n",
+        "place, and a Pokémon that faints is\f",
+        "gone for good.\r",
+        "Would you like to follow those rules on\n",
+        "your journey?"
+      ]
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Rules",
+      "en_US": [
+        "OK! Here’s how it goes.\r",
+        "Your catch in each place is the first\n",
+        "new Pokémon you meet there.\r",
+        "If you already have one of its family,\n",
+        "it doesn’t count. Keep looking!\r",
+        "But if a new one faints or gets away,\n",
+        "that place has no more catches for\f",
+        "you.\r",
+        "Pokémon you’re given and Pokémon you\n",
+        "trade for count as that place’s catch,\f",
+        "too.\r",
+        "An Egg counts for the place where it\n",
+        "hatches.\r",
+        "If a Pokémon faints in battle, it can’t\n",
+        "battle anymore. Let it rest in your PC.\r",
+        "Lose a battle, and your run is over.\r",
+        "You can always catch a Shiny Pokémon.\r",
+        "But if it wasn’t that place’s catch,\n",
+        "it’s a trophy, and it can’t battle.\r",
+        "And every big battle has a level cap.\n",
+        "When it begins, your Pokémon can’t be\f",
+        "above it.\r",
+        "The Nuzlocke app on a Pokétch keeps\n",
+        "track of all this for you.\r",
+        "It won’t stop you from breaking a rule,\n",
+        "though. That part’s up to you!\r"
+      ]
+    },
+    {
+      "id": "PoketchNuzlocke_Text_Declined",
+      "en_US": [
+        "OK! If you change your mind, you can\n",
+        "turn the rules on at any PC.\r"
+      ]
+    },
+    {
+      "id": "PoketchNuzlocke_Text_PCTurnOn",
+      "en_US": [
+        "The nuzlocke rules are off.\r",
+        "Turn them on?"
+      ]
+    },
+    {
+      "id": "PoketchNuzlocke_Text_PCTurnOff",
+      "en_US": [
+        "The nuzlocke rules are on.\r",
+        "Turn them off?"
+      ]
+    },
+    {
+      "id": "PoketchNuzlocke_Text_PCReadRules",
+      "en_US": "Read the rules?"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_PCTurnedOff",
+      "en_US": "The nuzlocke rules were turned off.\r"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_BannerOpen",
+      "en_US": ": open"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_BannerUsed",
+      "en_US": ": used"
+    }
+  ]
+}

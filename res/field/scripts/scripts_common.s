@@ -6,6 +6,8 @@
 @ numbers. Rewrite in the repo's idiom when this map gets proper attention.
 #include "macros/scrcmd.inc"
 #include "generated/text_banks.h"
+#include "res/text/bank/menu_entries.h"
+#include "res/text/bank/poketch_nuzlocke.h"
 
 
     ScriptEntry Common_Entry0
@@ -1246,6 +1248,7 @@ Common_1451:
     InitGlobalTextMenu 1, 1, 0, VAR_0x8006, 1
     AddMenuEntryImm 85, 0
     AddMenuEntryImm 86, 1
+    AddMenuEntry MenuEntries_Text_PocketPC_NuzlockeRules, 5
     CheckFlag FLAG_POCKET_PC_OPEN
     CallIf 0, Common_PCMenu_HallOfFameEntry
     ShowMenu
@@ -1256,7 +1259,29 @@ Common_1451:
     GoToIf 1, Common_1D58
     CompareVarToValue VAR_0x8008, 4
     GoToIf 1, Common_1E2D
+    CompareVarToValue VAR_0x8008, 5
+    GoToIf 1, Common_PCMenu_NuzlockeRules
     GoTo Common_0BB2
+Common_PCMenu_NuzlockeRules:
+    GoToIfSet FLAG_NUZLOCKE_RULES, Common_PCMenu_NuzlockeRulesOn
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_PCTurnOn
+    ShowYesNoMenu VAR_0x800C
+    GoToIfEq VAR_0x800C, MENU_NO, Common_1451
+    SetNuzlockeRules TRUE
+    GoTo Common_PCMenu_ReadNuzlockeRules
+Common_PCMenu_NuzlockeRulesOn:
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_PCTurnOff
+    ShowYesNoMenu VAR_0x800C
+    GoToIfEq VAR_0x800C, MENU_NO, Common_PCMenu_ReadNuzlockeRules
+    SetNuzlockeRules FALSE
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_PCTurnedOff
+    GoTo Common_1451
+Common_PCMenu_ReadNuzlockeRules:
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_PCReadRules
+    ShowYesNoMenu VAR_0x800C
+    GoToIfEq VAR_0x800C, MENU_NO, Common_1451
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_Rules
+    GoTo Common_1451
 Common_PCMenu_HallOfFameEntry:
     CheckFlag FLAG_GAME_COMPLETED
     CallIf 1, Common_1D2A

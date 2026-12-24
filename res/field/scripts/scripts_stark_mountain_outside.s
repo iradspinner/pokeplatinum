@@ -191,6 +191,10 @@ StarkMountainOutside_02FC:
     End
 StarkMountainOutside_0302:
     Return
+
+@ Oxide's edit above moved these to odd offsets, and movement data read from an
+@ odd address freezes the scene.
+    .balign 4, 0
 StarkMountainOutside_Movement_0304:
     WalkNormalEast 4
     EndMovement

@@ -45,6 +45,7 @@
 #include "message.h"
 #include "narc.h"
 #include "network_icon.h"
+#include "nuzlocke.h"
 #include "overlay_manager.h"
 #include "party.h"
 #include "pokemon.h"
@@ -1135,7 +1136,7 @@ u8 PartyMenu_LoadMember(PartyMenuApplication *application, u8 slot)
 
     application->partyMembers[slot].gender = Pokemon_GetGender(mon);
     application->partyMembers[slot].isPresent = TRUE;
-    application->partyMembers[slot].statusIcon = (u8)PokemonSummaryScreen_StatusIconAnimIdx(mon);
+    application->partyMembers[slot].statusIcon = (u8)PokemonSummaryScreen_MenuStatusIconAnimIdx(mon);
 
     CheckContestEligibility(application, mon, slot);
     return TRUE;

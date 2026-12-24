@@ -12,7 +12,8 @@ typedef struct {
     u16 unk_2C;
     u16 unk_2E;
     u16 unk_30;
-    u8 padding_32[2];
+    u8 isFallen; // Platinum Oxide: fainted in a battle, with the nuzlocke rules on
+    u8 padding_33;
 } UnkStruct_ov19_021DCD18;
 
 #endif // POKEPLATINUM_STRUCT_OV19_021DCD18_H

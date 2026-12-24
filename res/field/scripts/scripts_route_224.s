@@ -483,6 +483,10 @@ Route224_0690:
     CloseMessage
     ReleaseAll
     End
+
+@ Oxide's edit above moved these to odd offsets, and movement data read from an
+@ odd address freezes the scene.
+    .balign 4, 0
 Route224_Movement_0696:
     FaceNorth 1
     EndMovement
