@@ -388,3 +388,16 @@ def friend_guard(t):
         got = [h for h in (r.hit(0, n, "Tackle") for n in range(1, 6)) if h]
         return sum(got) / len(got)
     t.ratio(taken("friend guard"), taken("magic guard"), .68, .82, "damage beside it")
+
+
+@check("10/speed boost", "Speed Boost: every turn's end but the one it came in on, a knockout's turn too")
+def speed_boost(t):
+    boost, rose = user("yanmega", "speed boost", "bug bite", "splash", level=60), "Speed Boost raised its Speed!"
+    foes = [mon("magikarp", ["splash"], level=5, ability="damp"), wall()]
+    r = t.fight([mew("splash"), boost], foes, [("switch", 1), 1, 2], trainer=True)
+    t.silent(r, rose, 1)
+    t.said(r, "MAGIKARP fainted", 2)
+    t.said(r, rose, 2)
+    t.said(r, rose, 3)
+    r = t.fight(boost, wall(), [2, 2])
+    t.said(r, rose, 1)
