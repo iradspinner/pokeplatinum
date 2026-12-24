@@ -170,9 +170,13 @@ def practice(st, team, boss_keys, flags):
         path = os.path.join(d, "player.npz")
         pick.save_player(path, shared)
         kept = pick.load_player(path)
+    far = plain(pick.read_again(st, boss_keys, flags, kept, range(3000, 3004)))
+    was, plfast.READING = plfast.READING, {"looks": plfast.LOOKS, "explore": plfast.EXPLORE, "fresh": plfast.FRESH}
+    near = plain(pick.read_again(st, boss_keys, flags, kept, range(3000, 3004)))
+    plfast.READING = was
     check("a player with no weights of its own is the shared one, saved or not",
-          plain(pick.read_again(st, boss_keys, flags, kept, range(3000, 3004)))
-          == plain(plfast.read(st, team, boss_keys, flags, 0, 4)))
+          near == plain(plfast.read(st, team, boss_keys, flags, 0, 4)))
+    check("a reading looks further than that, by its own settings", far != near and was["looks"] > plfast.LOOKS)
     check("a fresh graph after practice plays whole fights", len(rows) == 6 and all(r["turns"] for r in rows))
 
 

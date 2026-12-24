@@ -86,6 +86,8 @@ def a_night(home):
         if "--store" in args:
             with open(os.path.join(pw.TREE, pw.STORE), "w") as fh:
                 fh.write('{"read": true}\n')
+        elif "plleague" in args[0]:
+            a_result(runs, run, "league", 1, "The League", 0.3, 5.0)
         else:
             a_result(runs, run, "roark", 1, "Roark", 0.75, 2.0)
             a_result(runs, run, "roark", 2, "Roark", 0.85, 1.0)
@@ -102,9 +104,12 @@ def a_night(home):
     branch = f"claude/reading-{tip[:9]}"
     table = sh("git", "show", f"{branch}:{pw.TABLE}", at=os.path.join(home, "origin"))
     check("a night reads the whole game and stores it, once",
-          code == again == 0 and [("--store" in a) for a in ran] == [False, True] and pw.read_log(runs)[-1]["commit"] == tip)
+          code == again == 0 and pw.read_log(runs)[-1]["commit"] == tip
+          and [(a[0].split(".")[-1], "--store" in a) for a in ran]
+          == [("plgoal3", False), ("plleague", False), ("plgoal3", True), ("plleague", True)])
     check("its table has each boss before and now over its boxes, the movers named",
-          "| Roark | 100% | 80% | 1.00 | 1.50 | harder |" in table and "No longer read: Gone 1." in table)
+          "| Roark | 100% | 80% | 1.00 | 1.50 | harder |" in table and "No longer read: Gone 1." in table
+          and "| The League | not read | 30% |  | 5.00 |  |" in table)
     check("only the store and the table are on its branch, which oxide does not have",
           sh("git", "diff", "--name-only", tip, branch, at=os.path.join(home, "origin")).split() == [pw.TABLE, pw.STORE]
           and sh("git", "rev-parse", "oxide", at=os.path.join(home, "origin")) == tip)

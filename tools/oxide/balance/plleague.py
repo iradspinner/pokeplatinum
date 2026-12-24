@@ -1,7 +1,10 @@
 """The League read as one fight: one six through the Elite Four and Cynthia.
 
     PYTHONPATH=. python3 -m tools.oxide.balance.plleague --run NAME
-        [--boxes 1,2,3] [--procs 22] [--store --commit COMMIT]
+        [--was RUN] [--boxes 1,2,3] [--procs 22] [--store --commit COMMIT]
+
+With --was, the sixes and players of an earlier run meet the League as the
+game stands now (again), as plreread does for the bosses.
 
 Ian's rule (2026-12-24): how hard the League is, is how hard it is to beat all
 five with the same six. What a player may do between the fights is what the
@@ -104,17 +107,28 @@ def merged(fights, keys):
     return {k: [x for m in each for x in m[k]] for k in each[0]}
 
 
+def the_five(s):
+    """[(fight, its team's key, variant, the box's level there)] for goal.setup's box."""
+    five = []
+    for slug in SLUGS:
+        f = next(x for x in goal.fights() if x["slug"] == slug)
+        key, v, trainer = goal.met(f, s["whole"][0].species)
+        five.append((f, key, v, goal.level(f, trainer)))
+    return five
+
+
+def refills(five):
+    """{Ether or Elixir: how many the run has found by the League}."""
+    return {it: goal.copies(five[0][0]["split"]).get(it, 0) for it in REFILLS}
+
+
 def box(run, seed):
     """{"fights", "keys", "recs", ...}: the seed's box as the League meets it.
     A catch whose picks want a TM too few to go round comes a second time
     without it (plgoal3.with_spares)."""
     calc.remember()
     s = goal.setup(run, SLUGS[0], seed, spares=False)
-    five = []
-    for slug in SLUGS:
-        f = next(x for x in goal.fights() if x["slug"] == slug)
-        key, v, trainer = goal.met(f, s["whole"][0].species)
-        five.append((f, key, v, goal.level(f, trainer)))
+    five = the_five(s)
     recs = s["built"]["records"]
     fights = states(recs, five, s["stock"])
     keys = [f"p{i}" for i in range(len(recs))]
@@ -125,7 +139,7 @@ def box(run, seed):
         fights = states(recs, five, s["stock"])
     calc.remember(False)
     return dict(fights=fights, keys=keys, recs=recs, five=five, starter=s["whole"][0].species,
-                refills={it: goal.copies(five[0][0]["split"]).get(it, 0) for it in REFILLS})
+                refills=refills(five))
 
 
 def screen(fights, keys):
@@ -155,6 +169,15 @@ def screen(fights, keys):
     return [list(six) for six in tops[:RACE["top"]]], slots, moves
 
 
+def use(r):
+    """What tells this member from any other of its box, in a box rolled again."""
+    return {"area": r["area"], "caught": r["caught"], "hold": r.get("hold") or {}, "take": r.get("take") or {}}
+
+
+def is_use(r, u):
+    return use(r) == {k: u[k] for k in ("area", "caught", "hold", "take")}
+
+
 def proven(run, seed, x):
     """[{member: moves}] for each of the five: the six this box's own reading
     of that trainer picked, with the moves it was tuned to, where the run has
@@ -166,9 +189,7 @@ def proven(run, seed, x):
             with open(at, encoding="utf-8") as fh:
                 r = json.load(fh)
             for u, four in zip(r["chosen"], r["setup"]["moves"]):
-                same = [k for k, m in zip(x["keys"], x["recs"]) if m["area"] == u["area"] and m["caught"] == u["caught"]
-                        and (m.get("hold") or {}) == u["hold"] and (m.get("take") or {}) == u["take"]
-                        and set(four) <= set(m["moves"])]
+                same = [k for k, m in zip(x["keys"], x["recs"]) if is_use(m, u) and set(four) <= set(m["moves"])]
                 if same:
                     found[same[0]] = tuple(four)
         out.append(found)
@@ -839,30 +860,104 @@ def read(run, seed, procs=None, log=print, out_dir=None, how=None):
         real = all_runs(pool, six, range(3_000_000, 3_000_000 + n), onward, player, plfast.READING["looks"])
         unlucky = all_runs(pool, six, range(4_000_000, 4_000_000 + hard), onward, player, plfast.READING["looks"], "unlucky")
         took["reading"] = time.time() - t
+    more = {"winner_keys": list(six.team), "proof": proof, "tuned": notes[at],
+            "chosen": [use(x["recs"][keys.index(k)]) for k in six.team],
+            "box": [f"{m['label']} ({m['area']})" for m in x["recs"]],
+            "other_six": [[name(k) for k in s.team] for n, s in enumerate(sixes) if n != at]}
+    return written(out_dir, six, player, onward, real, unlucky, took, t0, log, run=run, seed=seed, starter=x["starter"],
+                   refills=x["refills"], how=goal.FAST, **more)
+
+
+def as_run(r):
+    """What is kept of a run, enough to tell whether a change reached it."""
+    return [r["won"], r["deaths"], len(r["fights"]), round(r["worth"], 4)]
+
+
+def written(out_dir, six, player, onward, real, unlucky, took, t0, log, **more):
+    """The result.json of a reading, and its players beside it."""
     os.makedirs(out_dir, exist_ok=True)
     for slug, p in zip(SLUGS, player):
         pick.save_player(os.path.join(out_dir, f"player-{slug}.npz"), p)
     r, u = numbers(real), numbers(unlucky)
-    out = {"fight": NAME, "slug": "league", "seed": seed, "run": run, "how": goal.FAST, "starter": x["starter"],
-           "winner": [name(k) for k in six.team], "winner_keys": list(six.team), "proof": proof,
-           "moves": {name(k): [list(s.moves[j]) for s in six.fights] for j, k in enumerate(six.team)},
-           "items": {name(k): [s.held[j] for s in six.fights] for j, k in enumerate(six.team)},
-           "status": {name(k): s for k, s in zip(six.team, six.status) if s},
-           "real": r, "unlucky": u, "tuned": notes[at], "onward": onward, "refills": x["refills"],
-           "box": [f"{m['label']} ({m['area']})" for m in x["recs"]],
-           "other_six": [[name(k) for k in s.team] for n, s in enumerate(sixes) if n != at],
-           "runs": {"real": [(q["won"], q["deaths"], len(q["fights"]), round(q["worth"], 4)) for q in real],
-                    "unlucky": [(q["won"], q["deaths"], len(q["fights"]), round(q["worth"], 4)) for q in unlucky]},
-           "took": {k: round(v, 1) for k, v in took.items()}, "minutes": round((time.time() - t0) / 60, 1)}
+    st = _JOB["fights"][0][0]
+    names = [plteam.member_name(st["pokemon"][k]) for k in six.team]
+    out = {"fight": NAME, "slug": "league", "winner": names,
+           "moves": {n: [list(s.moves[j]) for s in six.fights] for j, n in enumerate(names)},
+           "items": {n: [s.held[j] for s in six.fights] for j, n in enumerate(names)},
+           "status": {n: s for n, s in zip(names, six.status) if s}, "statuses": list(six.status),
+           "real": r, "unlucky": u, "onward": onward,
+           "runs": {"real": [as_run(q) for q in real], "unlucky": [as_run(q) for q in unlucky]},
+           "took": {k: round(v, 1) for k, v in took.items()}, "minutes": round((time.time() - t0) / 60, 1), **more}
+    path = os.path.join(out_dir, "result.json")
     with open(path + ".part", "w") as fh:
         json.dump(out, fh, indent=1)
     os.replace(path + ".part", path)
-    log(f"  the League, box {seed}: {r['won']:.0%} of runs beat all five, {r['faints']:.2f} faints a run, difficulty "
-        f"{r['difficulty']}; very unlucky {u['won']:.0%}; {out['minutes']} minutes: " + ", ".join(out["winner"]))
+    log(f"  the League, box {out['seed']}: {r['won']:.0%} of runs beat all five, {r['faints']:.2f} faints a run, difficulty "
+        f"{r['difficulty']}; very unlucky {u['won']:.0%}; {out['minutes']} minutes: " + ", ".join(names))
     for e in r["each"]:
         log(f"    {e['boss'].title()}: walked up to with {e['walked_in']:.1f}, won {e['won']:.0%}, {e['faints']:.2f} faints, "
             f"{e['lost_here']:.0%} of runs end here")
     return out
+
+
+# ---- the League again after a change ----------------------------------------------------------------------------------
+
+def six_now(old, records):
+    """(records of the same six in the box as it is now, the Six, what it
+    lost). A member that is gone means a new six has to be picked: None."""
+    recs, lost = [], []
+    for u in old["chosen"]:
+        r = next((r for r in records if is_use(r, u)), None)
+        if r is None:
+            return None, None, [u["caught"]]
+        recs.append(r)
+    moves, held = list(old["moves"].values()), list(old["items"].values())
+    fights = []
+    for i in range(len(SLUGS)):
+        kept = [tuple(m for m in four[i] if m in r["moves"]) for r, four in zip(recs, moves)]
+        lost += [f"{n}'s {m}" for n, four, k in zip(old["winner"], moves, kept) for m in four[i] if m not in k]
+        if not all(kept):
+            return None, None, lost
+        fights.append(pick.Setup(tuple(f"p{j}" for j in range(len(recs))), tuple(kept), tuple(h[i] for h in held), 0))
+    return recs, Six(fights[0].team, tuple(fights), tuple(old["statuses"]), 0), sorted(set(lost))
+
+
+def again(was, run, seed, procs=None, log=print):
+    """The League on one box with the six and the players an earlier run left:
+    the same runs if the change did not reach it, and otherwise a new reading
+    by players that have practised it as it is now. The result, or None where
+    the six is no longer to be had."""
+    from . import plengine
+    t0, there, took = time.time(), goal.box_dir(was, "league", seed), {}
+    with open(os.path.join(there, "result.json"), encoding="utf-8") as fh:
+        old = json.load(fh)
+    s = goal.setup("none", SLUGS[0], seed, spares=False)
+    recs, six, lost = six_now(old, s["built"]["records"])
+    if six is None:
+        log(f"  the League, box {seed}: {', '.join(lost)} gone from the box, so it wants a new six")
+        return None
+    five = the_five(s)
+    fights = states([dict(r, moves=sorted({m for f in six.fights for m in f.moves[j]})) for j, r in enumerate(recs)], five, s["stock"])
+    _JOB.update(fights=fights, keys=list(six.team), refills=refills(five))
+    if plengine.start():
+        for st, _bk, _f in fights:
+            plengine.prepare(st)
+    player = [dict(pick.load_player(os.path.join(there, f"player-{slug}.npz")), setup=f) for slug, f in zip(SLUGS, six.fights)]
+    onward, looks = old["onward"], plfast.READING["looks"]
+    n, hard = len(old["runs"]["real"]), len(old["runs"]["unlucky"])
+    with plplan.fork_pool(procs or plplan.pool_size()) as pool:
+        def rows():
+            return (all_runs(pool, six, range(3_000_000, 3_000_000 + n), onward, player, looks),
+                    all_runs(pool, six, range(4_000_000, 4_000_000 + hard), onward, player, looks, "unlucky"))
+        real, unlucky = rows()
+        reached = [as_run(q) for q in real] != old["runs"]["real"] or [as_run(q) for q in unlucky] != old["runs"]["unlucky"]
+        if reached:
+            (player,), (onward,) = practise(pool, [six], log)
+            real, unlucky = rows()
+    return written(goal.box_dir(run, "league", seed), six, player, onward, real, unlucky, took, t0, log, run=run, seed=seed,
+                   starter=s["whole"][0].species, refills=old["refills"], how="fast again", chosen=old["chosen"], was=was,
+                   reached=reached, lost=lost, winner_keys=list(six.team),
+                   before={k: old[k] for k in ("real", "unlucky")})
 
 
 def store(run, commit, path=pldifficulty.PATH):
@@ -894,6 +989,7 @@ def store(run, commit, path=pldifficulty.PATH):
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--run", required=True)
+    p.add_argument("--was", help="an earlier run, whose sixes and players meet the League as it is now")
     p.add_argument("--boxes", default=",".join(map(str, goal.SEEDS)), help="box seeds, comma-separated")
     p.add_argument("--procs", type=int)
     p.add_argument("--store", action="store_true", help="put a finished run in the difficulty store")
@@ -902,7 +998,15 @@ def main(argv=None):
     if a.store:
         return 1 if store(a.run, a.commit) else 0
     for seed in map(int, a.boxes.split(",")):
-        read(a.run, seed, a.procs)
+        if a.was and not os.path.exists(os.path.join(goal.box_dir(a.was, "league", seed), "result.json")):
+            print(f"  the League, box {seed}: {a.was} has no reading of it")
+        elif a.was:
+            got = again(a.was, a.run, seed, a.procs)
+            if got:
+                print(f"  the change {'reached' if got['reached'] else 'did not reach'} the League on box {seed}: "
+                      f"{got['before']['real']['won']:.0%} of runs before, {got['real']['won']:.0%} now", flush=True)
+        else:
+            read(a.run, seed, a.procs)
     return 0
 
 

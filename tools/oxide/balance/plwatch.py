@@ -146,6 +146,8 @@ def quick(last, tip):
     run = f"quick-{tip[:9]}"
     tree(tip)
     code, _out = reading("tools.oxide.balance.plreread", "--was", last["run"], "--run", run)
+    if not code and os.path.isdir(os.path.join(RUNS, last["run"], "league")):
+        reading("tools.oxide.balance.plleague", "--was", last["run"], "--run", run, "--procs", "22")
     return run, code
 
 
@@ -153,14 +155,16 @@ def night(last, tip):
     run = f"whole-{tip[:9]}"
     tree(tip)
     code, _out = reading("tools.oxide.balance.plgoal3", "--run", run, "--parallel", "3", "--procs", "8")
-    if not code:                                     # the League as one fight, which the bosses' own readings are not
-        code, _out = reading("tools.oxide.balance.plleague", "--run", run, "--procs", "22")
     if code:
         return run, code
+    # The League as one fight, which the bosses' own readings are not. If it
+    # stops, the bosses are still stored.
+    league, _out = reading("tools.oxide.balance.plleague", "--run", run, "--procs", "22")
     text = side_by_side(each_boss(last["run"]), each_boss(run),
                         f"The bosses on {tip[:9]}, against {last['commit'][:9]} ({datetime.date.today().isoformat()})")
     code, _out = reading("tools.oxide.balance.plgoal3", "--run", run, "--store", "--commit", tip[:9])
-    code = code or reading("tools.oxide.balance.plleague", "--run", run, "--store", "--commit", tip[:9])[0]
+    if not code and not league:
+        code, _out = reading("tools.oxide.balance.plleague", "--run", run, "--store", "--commit", tip[:9])
     with open(os.path.join(TREE, TABLE), "w", encoding="utf-8") as fh:
         fh.write(text)
     print(text)
