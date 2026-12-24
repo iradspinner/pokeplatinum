@@ -4408,7 +4408,7 @@ Trainer battles:
 
 - TRAINER_SWIMMER_LYDIA (Lydia, level 55, 3 Pokemon), sees the player. Vanilla. `events_route_226.json:142`
 - TRAINER_ACE_TRAINER_GRAHAM (Graham, level 58, 6 Pokemon), sees the player. Vanilla. `events_route_226.json:177`
-- TRAINER_BIRD_KEEPER_GENEVA (Geneva, level 56, 2 Pokemon), sees the player. Vanilla. `events_route_226.json:194`
+- TRAINER_BIRD_KEEPER_GENEVA (Geneva, level 56, 3 Pokemon), sees the player. Vanilla. `events_route_226.json:194`
 - TRAINER_DRAGON_TAMER_STANLEY (Stanley, level 58, 1 Pokemon), sees the player. Vanilla. `events_route_226.json:211`
 - TRAINER_SWIMMER_WADE (Wade, level 56, 2 Pokemon), sees the player. Vanilla. `events_route_226.json:261`
 
@@ -4623,7 +4623,7 @@ Trainer battles:
 - TRAINER_ACE_TRAINER_MOIRA (Moira, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_228.json:275`
 - TRAINER_RANGER_KYLER (Kyler, level 57, 3 Pokemon), sees the player. Vanilla. `events_route_228.json:290`
 - TRAINER_RANGER_KRISTA (Krista, level 58, 2 Pokemon), sees the player. Vanilla. `events_route_228.json:305`
-- TRAINER_DRAGON_TAMER_KEEGAN (Keegan, level 57, 2 Pokemon), sees the player. Vanilla. `events_route_228.json:320`
+- TRAINER_DRAGON_TAMER_KEEGAN (Keegan, level 58, 3 Pokemon), sees the player. Vanilla. `events_route_228.json:320`
 - TRAINER_PSYCHIC_CORBIN (Corbin, level 58, 2 Pokemon), sees the player. Vanilla. `events_route_228.json:335`
 - TRAINER_ACE_TRAINER_MEAGAN (Meagan, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_228.json:350`
 - TRAINER_BLACK_BELT_DAVON (Davon, level 57, 3 Pokemon), sees the player. Vanilla. `events_route_228.json:365`
@@ -4935,8 +4935,8 @@ Trainer battles:
 - TRAINER_SWIMMER_JOANNA (Joanna, level 55, 2 Pokemon), sees the player. Vanilla. `events_route_230.json:170`
 - TRAINER_SWIMMER_KURT (Kurt, level 55, 2 Pokemon), sees the player. Vanilla. `events_route_230.json:187`
 - TRAINER_SWIMMER_SOPHIA (Sophia, level 55, 2 Pokemon), sees the player. Vanilla. `events_route_230.json:204`
-- TRAINER_SWIMMER_SAM (Sam, level 55, 2 Pokemon), sees the player. Vanilla. `events_route_230.json:221`
-- TRAINER_SWIMMER_MALLORY (Mallory, level 55, 2 Pokemon), sees the player. Vanilla. `events_route_230.json:238`
+- TRAINER_SWIMMER_SAM (Sam, level 55, 3 Pokemon), sees the player. Vanilla. `events_route_230.json:221`
+- TRAINER_SWIMMER_MALLORY (Mallory, level 55, 3 Pokemon), sees the player. Vanilla. `events_route_230.json:238`
 
 Item balls:
 

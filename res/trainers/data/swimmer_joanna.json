@@ -5,7 +5,8 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT"
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_WEATHER"
     ],
     "double_battle": false,
     "party": [
@@ -13,29 +14,33 @@
             "species": "SPECIES_LUVDISC",
             "form": 0,
             "level": 55,
-            "item": null,
+            "item": "ITEM_DAMP_ROCK",
             "moves": [
-                "MOVE_AQUA_RING",
-                "MOVE_SURF",
                 "MOVE_RAIN_DANCE",
-                "MOVE_BLIZZARD"
+                "MOVE_SURF",
+                "MOVE_MOONBLAST",
+                "MOVE_ICY_WIND"
             ],
             "iv_scale": 247,
-            "ball_seal": 0
+            "nature": "NATURE_TIMID",
+            "ball_seal": 0,
+            "ability": 1
         },
         {
             "species": "SPECIES_LAPRAS",
             "form": 0,
             "level": 55,
-            "item": null,
+            "item": "ITEM_NEVERMELTICE",
             "moves": [
-                "MOVE_PSYCHIC",
-                "MOVE_THUNDER",
                 "MOVE_HYDRO_PUMP",
-                "MOVE_SHEER_COLD"
+                "MOVE_THUNDER",
+                "MOVE_ICE_BEAM",
+                "MOVE_REST"
             ],
             "iv_scale": 243,
-            "ball_seal": 0
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 3
         }
     ],
     "messages": [

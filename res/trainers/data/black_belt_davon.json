@@ -5,8 +5,7 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT",
-        "AI_FLAG_PRIORITIZE_EXTREMES"
+        "AI_FLAG_EXPERT"
     ],
     "double_battle": false,
     "party": [
@@ -14,43 +13,49 @@
             "species": "SPECIES_PRIMEAPE",
             "form": 0,
             "level": 57,
-            "item": null,
+            "item": "ITEM_EXPERT_BELT",
             "moves": [
+                "MOVE_DYNAMIC_PUNCH",
+                "MOVE_STONE_EDGE",
                 "MOVE_THUNDER_PUNCH",
-                "MOVE_SEED_BOMB",
-                "MOVE_U_TURN",
-                "MOVE_CLOSE_COMBAT"
+                "MOVE_U_TURN"
             ],
             "iv_scale": 245,
-            "ball_seal": 0
+            "nature": "NATURE_HASTY",
+            "ball_seal": 0,
+            "ability": 1
         },
         {
             "species": "SPECIES_HARIYAMA",
             "form": 0,
             "level": 57,
-            "item": null,
+            "item": "ITEM_SITRUS_BERRY",
             "moves": [
-                "MOVE_STONE_EDGE",
-                "MOVE_WHIRLWIND",
                 "MOVE_CLOSE_COMBAT",
-                "MOVE_REVERSAL"
+                "MOVE_KNOCK_OFF",
+                "MOVE_BULLET_PUNCH",
+                "MOVE_WHIRLWIND"
             ],
             "iv_scale": 243,
-            "ball_seal": 0
+            "nature": "NATURE_IMPISH",
+            "ball_seal": 0,
+            "ability": 1
         },
         {
             "species": "SPECIES_MACHAMP",
             "form": 0,
             "level": 57,
-            "item": null,
+            "item": "ITEM_BLACK_BELT",
             "moves": [
-                "MOVE_BULLET_PUNCH",
-                "MOVE_CROSS_CHOP",
+                "MOVE_DYNAMIC_PUNCH",
+                "MOVE_STONE_EDGE",
                 "MOVE_POISON_JAB",
-                "MOVE_STONE_EDGE"
+                "MOVE_BULLET_PUNCH"
             ],
             "iv_scale": 250,
-            "ball_seal": 0
+            "nature": "NATURE_BRAVE",
+            "ball_seal": 0,
+            "ability": 2
         }
     ],
     "messages": [

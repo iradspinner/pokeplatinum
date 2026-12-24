@@ -6,8 +6,10 @@ Every reading is test_savefile's save handed over as the game's, and the run
 file is a temporary one (OXIDEX_COMPANION), so nothing touches a real run.
 The ratings and notes go to the same scratch folder (OXIDE_ALPHA_DIR).
 """
+import contextlib
 import datetime
 import http.client
+import io
 import json
 import os
 import re
@@ -315,6 +317,17 @@ def main():
         v = kept.view({})
         check("a save read from its file carries the time it was saved", v["source"] == "save" and v["ready"]
               and datetime.datetime.fromisoformat(v["at"]).timestamp() == 1_700_000_000)
+
+        # The text command reads a save from the side and ends. It hung on
+        # 2026-12-24, waiting on the refresh of the checks, which never returns.
+        said, done = io.StringIO(), []
+        def run():
+            with contextlib.redirect_stdout(said):
+                done.append(C.main(["--save", path]))
+        worker = threading.Thread(target=run, daemon=True)
+        worker.start()
+        worker.join(120)
+        check("the text command ends, and prints the run", done == [0] and "TEAM" in said.getvalue())
 
     # The page and its route.
     with open(os.path.join(server.UI, "live.html"), encoding="utf-8") as f:
