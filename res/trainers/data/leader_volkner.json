@@ -5,55 +5,37 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT",
-        "AI_FLAG_WEATHER"
+        "AI_FLAG_EXPERT"
     ],
-    "double_battle": false,
+    "double_battle": true,
     "party": [
-        {
-            "species": "SPECIES_FORRETRESS",
-            "form": 0,
-            "level": 67,
-            "item": "ITEM_FOCUS_SASH",
-            "moves": [
-                "MOVE_STEALTH_ROCK",
-                "MOVE_SPIKES",
-                "MOVE_VOLT_SWITCH",
-                "MOVE_GYRO_BALL"
-            ],
-            "iv_scale": 255,
-            "nature": "NATURE_RELAXED",
-            "ball_seal": 0,
-            "ability": 1,
-            "gender": "male"
-        },
-        {
-            "species": "SPECIES_JOLTEON",
-            "form": 0,
-            "level": 67,
-            "item": "ITEM_SHUCA_BERRY",
-            "moves": [
-                "MOVE_THUNDERBOLT",
-                "MOVE_SHADOW_BALL",
-                "MOVE_VOLT_SWITCH",
-                "MOVE_THUNDER_WAVE"
-            ],
-            "iv_scale": 255,
-            "nature": "NATURE_TIMID",
-            "ball_seal": 0,
-            "ability": 1,
-            "gender": "male"
-        },
         {
             "species": "SPECIES_LANTURN",
             "form": 0,
-            "level": 67,
+            "level": 66,
             "item": "ITEM_LEFTOVERS",
             "moves": [
                 "MOVE_SCALD",
                 "MOVE_DISCHARGE",
-                "MOVE_ICE_BEAM",
-                "MOVE_THUNDER_WAVE"
+                "MOVE_ICY_WIND",
+                "MOVE_DAZZLING_GLEAM"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": "male"
+        },
+        {
+            "species": "SPECIES_VIKAVOLT",
+            "form": 0,
+            "level": 65,
+            "item": "ITEM_METRONOME",
+            "moves": [
+                "MOVE_AGILITY",
+                "MOVE_DISCHARGE",
+                "MOVE_BUG_BUZZ",
+                "MOVE_FLASH_CANNON"
             ],
             "iv_scale": 255,
             "nature": "NATURE_MODEST",
@@ -63,37 +45,54 @@
         },
         {
             "species": "SPECIES_ROTOM",
-            "form": 0,
-            "level": 67,
-            "item": "ITEM_SITRUS_BERRY",
+            "form": 5,
+            "level": 64,
+            "item": "ITEM_WHITE_HERB",
             "moves": [
-                "MOVE_THUNDERBOLT",
-                "MOVE_SHADOW_BALL",
+                "MOVE_LEAF_STORM",
+                "MOVE_PARABOLIC_CHARGE",
                 "MOVE_WILL_O_WISP",
-                "MOVE_VOLT_SWITCH"
+                "MOVE_HEX"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_MODEST",
-            "ball_seal": 0,
-            "ability": 0,
-            "gender": null
-        },
-        {
-            "species": "SPECIES_MAGNEZONE",
-            "form": 0,
-            "level": 67,
-            "item": "ITEM_SHUCA_BERRY",
-            "moves": [
-                "MOVE_THUNDERBOLT",
-                "MOVE_FLASH_CANNON",
-                "MOVE_TRI_ATTACK",
-                "MOVE_THUNDER_WAVE"
-            ],
-            "iv_scale": 255,
-            "nature": "NATURE_MODEST",
+            "nature": "NATURE_BOLD",
             "ball_seal": 0,
             "ability": 1,
             "gender": null
+        },
+        {
+            "species": "SPECIES_EMOLGA",
+            "form": 0,
+            "level": 67,
+            "item": "ITEM_RED_CARD",
+            "moves": [
+                "MOVE_DISCHARGE",
+                "MOVE_AIR_SLASH",
+                "MOVE_TAUNT",
+                "MOVE_ENCORE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_TIMID",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": "male"
+        },
+        {
+            "species": "SPECIES_RAICHU",
+            "form": 0,
+            "level": 66,
+            "item": "ITEM_FOCUS_SASH",
+            "moves": [
+                "MOVE_FAKE_OUT",
+                "MOVE_THUNDERBOLT",
+                "MOVE_GRASS_KNOT",
+                "MOVE_REFLECT"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_HASTY",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": "male"
         },
         {
             "species": "SPECIES_ELECTIVIRE",
@@ -102,12 +101,12 @@
             "item": "ITEM_LIFE_ORB",
             "moves": [
                 "MOVE_THUNDER_PUNCH",
+                "MOVE_BRICK_BREAK",
                 "MOVE_ICE_PUNCH",
-                "MOVE_CROSS_CHOP",
                 "MOVE_EARTHQUAKE"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_ADAMANT",
+            "nature": "NATURE_JOLLY",
             "ball_seal": 0,
             "ability": 1,
             "gender": "male"

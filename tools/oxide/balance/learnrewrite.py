@@ -149,7 +149,8 @@ IAN_EGG_MOVES = {
     # Krystal's Heat Rotom shares plain Rotom's lists, so its moves are read here too.
     "SPECIES_ROTOM": [("MOVE_PAIN_SPLIT", "Ian, 2026-10-29: Fantina's Rotom"),
                       ("MOVE_OVERHEAT", "Ian, 2026-10-31: Krystal's Heat Rotom"),
-                      ("MOVE_SUNNY_DAY", "Ian, 2026-10-31: Krystal's Heat Rotom")],
+                      ("MOVE_SUNNY_DAY", "Ian, 2026-10-31: Krystal's Heat Rotom"),
+                      ("MOVE_LEAF_STORM", "Ian, 2026-12-24: Volkner's Mow Rotom, with a White Herb")],
     "SPECIES_ROWLET": [("MOVE_SPIRIT_SHACKLE", "Ian, 2026-10-29: Fantina's Decidueye, which learns it "
                                                "only at 40"),
                        ("MOVE_PURSUIT", "Ian, 2026-10-29: Fantina's Decidueye")],
