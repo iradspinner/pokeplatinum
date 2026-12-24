@@ -84,7 +84,8 @@ running or changing the scorer.
 ## Counting and placing fights
 
 - A split carries 10 to 15 mandatory fights that are not bosses, mini-bosses
-  included and gym trainers left out (Byron's long split about 20). A majority
+  included and gym trainers left out (Byron's long split about 20, and Gardenia's
+  16 with Ian's yes of 2026-12-24, `docs/oxide/unused-pokemon.md`). A majority
   of the game's trainers should be mandatory.
 - Two trainers fought together in one double count as one fight. A trainer who
   turns, spins or walks counts as optional and may be harder than normal. Lake

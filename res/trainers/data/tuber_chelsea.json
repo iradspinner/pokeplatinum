@@ -26,20 +26,20 @@
             "ability": 3
         },
         {
-            "species": "SPECIES_GOLDUCK",
+            "species": "SPECIES_STARYU",
             "form": 0,
             "level": 39,
             "item": "ITEM_MYSTIC_WATER",
             "moves": [
-                "MOVE_HYDRO_PUMP",
-                "MOVE_ICE_BEAM",
-                "MOVE_PSYCHIC",
-                "MOVE_CALM_MIND"
+                "MOVE_SURF",
+                "MOVE_THUNDERBOLT",
+                "MOVE_CONFUSE_RAY",
+                "MOVE_RECOVER"
             ],
             "iv_scale": 253,
-            "nature": "NATURE_RASH",
+            "nature": "NATURE_TIMID",
             "ball_seal": 0,
-            "ability": 2
+            "ability": 3
         },
         {
             "species": "SPECIES_FLOATZEL",

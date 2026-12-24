@@ -1,21 +1,120 @@
 {
-    "name": "Angelica",
+    "name": "Doris",
     "class": "TRAINER_CLASS_POKEFAN_FEMALE",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_RATTATA",
+            "species": "SPECIES_EEVEE",
             "form": 0,
-            "level": 5,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 29,
+            "item": "ITEM_SILK_SCARF",
+            "moves": [
+                "MOVE_COVET",
+                "MOVE_BITE",
+                "MOVE_QUICK_ATTACK",
+                "MOVE_CHARM"
+            ],
+            "iv_scale": 220,
+            "nature": "NATURE_LONELY",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_JIGGLYPUFF",
+            "form": 0,
+            "level": 29,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_SING",
+                "MOVE_DAZZLING_GLEAM",
+                "MOVE_KNOCK_OFF",
+                "MOVE_DISABLE"
+            ],
+            "iv_scale": 220,
+            "nature": "NATURE_RELAXED",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_SKITTY",
+            "form": 0,
+            "level": 29,
+            "item": "ITEM_PERSIM_BERRY",
+            "moves": [
+                "MOVE_FAKE_OUT",
+                "MOVE_PLAY_ROUGH",
+                "MOVE_FAINT_ATTACK",
+                "MOVE_ATTRACT"
+            ],
+            "iv_scale": 220,
+            "nature": "NATURE_NAIVE",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_AIPOM",
+            "form": 0,
+            "level": 29,
+            "item": "ITEM_KINGS_ROCK",
+            "moves": [
+                "MOVE_FURY_SWIPES",
+                "MOVE_BRICK_BREAK",
+                "MOVE_SHADOW_CLAW",
+                "MOVE_SCREECH"
+            ],
+            "iv_scale": 220,
+            "nature": "NATURE_HASTY",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_LICKITUNG",
+            "form": 0,
+            "level": 30,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_CURSE",
+                "MOVE_BODY_SLAM",
+                "MOVE_KNOCK_OFF",
+                "MOVE_ROCK_TOMB"
+            ],
+            "iv_scale": 220,
+            "nature": "NATURE_CAREFUL",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
         }
     ],
-    "messages": []
+    "messages": [
+        {
+            "type": "TRMSG_PRE_BATTLE",
+            "en_US": [
+                "Aren’t they just the softest\n",
+                "things?\r"
+            ]
+        },
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "Oh, my darlings!"
+            ]
+        },
+        {
+            "type": "TRMSG_POST_BATTLE",
+            "en_US": [
+                "They say soft things can’t fight.\n",
+                "Lickitung hasn’t heard."
+            ]
+        }
+    ]
 }

@@ -27,6 +27,23 @@
             "gender": null
         },
         {
+            "species": "SPECIES_SPINARAK",
+            "form": 0,
+            "level": 17,
+            "item": "ITEM_POISON_BARB",
+            "moves": [
+                "MOVE_SKITTER_SMACK",
+                "MOVE_SUCKER_PUNCH",
+                "MOVE_POISON_STING",
+                "MOVE_SCARY_FACE"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_LONELY",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
             "species": "SPECIES_MAGNEMITE",
             "form": 0,
             "level": 18,
@@ -44,20 +61,20 @@
             "gender": null
         },
         {
-            "species": "SPECIES_CROAGUNK",
+            "species": "SPECIES_VOLTORB",
             "form": 0,
             "level": 18,
-            "item": "ITEM_BLACK_BELT",
+            "item": "ITEM_SHUCA_BERRY",
             "moves": [
-                "MOVE_FAKE_OUT",
-                "MOVE_BRICK_BREAK",
-                "MOVE_FAINT_ATTACK",
+                "MOVE_SPARK",
+                "MOVE_SONIC_BOOM",
+                "MOVE_LIGHT_SCREEN",
                 "MOVE_TAUNT"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_SERIOUS",
+            "nature": "NATURE_TIMID",
             "ball_seal": 0,
-            "ability": 1,
+            "ability": 2,
             "gender": null
         }
     ],

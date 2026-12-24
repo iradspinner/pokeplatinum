@@ -378,6 +378,36 @@
             "x": 434,
             "z": 716,
             "y": 0
+        },
+        {
+            "id": "LOCALID_SCHOOL_KID_ODETTE",
+            "graphics_id": "OBJ_EVENT_GFX_SCHOOL_KID_F",
+            "movement_type": "MOVEMENT_TYPE_LOOK_EAST",
+            "trainer_type": "TRAINER_TYPE_NORMAL",
+            "hidden_flag": "0",
+            "script": "TRAINER_DUMMY_449",
+            "initial_dir": 3,
+            "data": [ 1 ],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 421,
+            "z": 717,
+            "y": 0
+        },
+        {
+            "id": "LOCALID_POKEFAN_DORIS",
+            "graphics_id": "OBJ_EVENT_GFX_POKEFAN_F",
+            "movement_type": "MOVEMENT_TYPE_LOOK_NORTH",
+            "trainer_type": "TRAINER_TYPE_NORMAL",
+            "hidden_flag": "0",
+            "script": "TRAINER_DUMMY_385",
+            "initial_dir": 0,
+            "data": [ 4 ],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 444,
+            "z": 729,
+            "y": 0
         }
     ],
     "warp_events": [

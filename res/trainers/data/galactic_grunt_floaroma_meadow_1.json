@@ -28,20 +28,36 @@
             "gender": null
         },
         {
-            "species": "SPECIES_MURKROW",
+            "species": "SPECIES_POOCHYENA",
             "form": 0,
             "level": 17,
             "item": "ITEM_SCOPE_LENS",
             "moves": [
-                "MOVE_WING_ATTACK",
-                "MOVE_PURSUIT",
-                "MOVE_TAUNT",
-                "MOVE_OMINOUS_WIND"
+                "MOVE_BITE",
+                "MOVE_SUCKER_PUNCH",
+                "MOVE_HOWL",
+                "MOVE_TAUNT"
             ],
             "iv_scale": 200,
             "nature": "NATURE_NAIVE",
             "ball_seal": 0,
-            "ability": 2,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_HOPPIP",
+            "form": 0,
+            "level": 17,
+            "item": "ITEM_CHESTO_BERRY",
+            "moves": [
+                "MOVE_SLEEP_POWDER",
+                "MOVE_BULLET_SEED",
+                "MOVE_AERIAL_ACE"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 1,
             "gender": null
         },
         {
