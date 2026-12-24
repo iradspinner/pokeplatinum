@@ -83,7 +83,7 @@ scene("the Defog HMs in Floaroma", ("gardenia@route_205_south", "floaroma_town_m
       "&TWIN &TWIN", gets={"ITEM_HM05": 2})
 scene("the Quick Claw in Jubilife", ("gardenia@route_204_south", "jubilife_city_condominiums_1f", 4, 7, "up"),
       "&BEAUTY &BEAUTY", gets={"ITEM_QUICK_CLAW": 1})
-scene("the Sitrus Berry in Veilstone", ("wake@route_214", "veilstone_city", 709, 614, "up"), "&ROUGHNECK_1 &ROUGHNECK_1",
+scene("the Sitrus Berry in Veilstone", ("wake@route_214", "veilstone_city", 688, 625, "up"), "&ROUGHNECK_2 &ROUGHNECK_2",
       says=["take this Berry"], gets={"ITEM_SITRUS_BERRY": 1}, undo=["FLAG_RECEIVED_VEILSTONE_CITY_TM63"])
 scene("the Silk Scarf on Route 221", ("byron@canalave_city", "route_221_house", 4, 7, "up"), "&EXPERT_M",
       gets={"ITEM_SILK_SCARF": 1}, undo=[("VAR_ROUTE_221_HOUSE_REWARD_INDEX", 2), ("VAR_DAILY_RANDOM_LEVEL", 100)])
@@ -101,7 +101,7 @@ scene("Argenta asks, battles and pays once", ("byron@canalave_city", "pal_park_l
 scene("Argenta says not today", ("byron@canalave_city", "pal_park_lobby", 3, 5, "left"), "left no",
       beats=[], says=["Not today?"], undo=["TRAINER_DUMMY_086", "FLAG_UNUSED_0x054D"])
 scene("Thorton asks, battles and gives a starter", ("volkner", "fuego_ironworks_building", 31, 20, "up"),
-      "&FACTORY_HEAD_THORTON &FACTORY_HEAD_THORTON", beats=["TRAINER_DUMMY_085"],
+      "&FACTORY_HEAD_THORTON &FACTORY_HEAD_THORTON", beats=["TRAINER_DUMMY_077"],
       says=["Beat me, and you can pick one", "So, the CINDERACE it is?"])
 scene("Thorton keeps the gift from a full party", ("volkner", "fuego_ironworks_building", 31, 20, "up"),
       "&FACTORY_HEAD_THORTON", says=["full"], party=[("SPECIES_MEWTWO", ["MOVE_ERUPTION", "MOVE_HEAT_WAVE", "MOVE_EARTH_POWER"],
@@ -132,21 +132,21 @@ scene("Cynthia, the Hall of Fame and the reload", ("cynthia@pokemon_league_champ
       "play play", beats=["TRAINER_CHAMPION_CYNTHIA"], says=["Special Thanks"], ends="twinleaf_town_player_house_2f")
 scene("Barry on Route 209", ("maylene@route_209_gate_to_hearthome_city", "route_209_gate_to_hearthome_city", 3, 7, "right"),
       "right*2 play right*3", beats=["TRAINER_RIVAL_ROUTE_209_TURTWIG"], says=["sent out STARAPTOR", "sent out SERPERIOR"])
-scene("Tyche and Hermes in Veilstone", ("maylene@veilstone_city/2", "veilstone_city", 700, 597, "left"), "wait &GRUNT_M_WAREHOUSE_SOUTH",
+scene("Tyche and Hermes in Veilstone", ("maylene@veilstone_city/2", "veilstone_city", 700, 597, "left"), "play &COUNTERPART play",
       says=["Tyche:", "Hermes:", "And make ourselves scarce"])
 scene("Barry at Canalave's library", ("candice@canalave_library_1f", "canalave_city", 38, 722, "up"), "&RIVAL_LIBRARY")
 for _way, _at in (("west", (880, 558)), ("east", (881, 558))):
     scene(f"Palmer turns you back, {_way} tile", ("cynthia", "route_224", *_at, "up"), "up play", beats=[])
 scene("Palmer asks first", ("cynthia", "route_224", 879, 558, "up"), "&TOWER_TYCOON_PALMER &TOWER_TYCOON_PALMER",
-      beats=["TRAINER_DUMMY_084"])
-scene("the storage key's grunt", ("saturn 2@galactic_hq_1f", "veilstone_city", 721, 595, "up"), "&GRUNT_M_STORAGE_KEY",
+      beats=["TRAINER_DUMMY_125"])
+scene("the storage key's grunt", ("saturn 2@veilstone_city", "veilstone_city", 721, 595, "up"), "&GRUNT_M_STORAGE_KEY",
       says=["I don’t know anything about any Storage Key!"], gets={"ITEM_STORAGE_KEY": 1})
 scene("the grunt on HQ's B1F", ("saturn 2@galactic_hq_b1f", "galactic_hq_b1f", 4, 7, "right"), "play",
       says=["They finally gave me some Pokémon!"])
 scene("Lucas in Victory Road for a girl", ("barry 6@victory_road_1f", "victory_road_1f", 15, 78, "up"), "up play",
       beats=["TRAINER_DUMMY_782"], says=["Lucas"], gender=1)
-scene("Cyrus in the Distortion World", ("cyrus 3@distortion_world_b7f#5", "distortion_world_b7f", 85, 78, "up"), "up*2 play up talk play",
-      says=["I accept"])
+scene("Cyrus in the Distortion World", ("cyrus 3@distortion_world_b7f#5", "distortion_world_b7f", 85, 78, "up"), "up*3 play up*4 a play",
+      says=["Dusknoir", "Cyrus"])
 scene("Uxie's stand-in", ("volkner", "acuity_cavern", 14, 12, "up"), "&UXIE")
 scene("Mesprit's stand-in", ("volkner", "verity_cavern", 12, 15, "up"), "&MESPRIT play")
 scene("Mindy's trade", ("candice", "snowpoint_city_west_house", 4, 7, "up"), "&MINDY", says=["SUICUNE"], party=["SPECIES_SNOVER"] * 2)
@@ -154,3 +154,28 @@ scene("the Meister's trade", ("volkner", "route_226_house", 4, 7, "up"), "&MEIST
 for _n in (1, 2, 3, 4):
     scene(f"the Battleground's gift, partner {_n}", ("hall of fame", "battleground", 7, 10, "up"), f"&TRAINER_{_n}", gets={"ITEM_SITRUS_BERRY": 5})
 scene("the Battleground is shut before the League", ("volkner", "survival_area", 652, 339, "up"), "up*2 play", ends="survival_area")
+
+# -- field moves by badge, with nobody in the party who knows them ------------
+PLAIN = ["SPECIES_LUCARIO", "SPECIES_GARDEVOIR"]
+for _move, _used, _before, _after, _map, _x, _z, _face, _line in (
+        ("Rock Smash", "used Rock Smash!", "roark@oreburgh_city", "gardenia", "oreburgh_gate_1f", 11, 24, "down", "may be able to smash it"),
+        ("Cut", "used Cut!", "gardenia@eterna_city_gym", "fantina", "eterna_city", 314, 515, "left", "can be cut"),
+        ("Strength", "used Strength!", "byron@canalave_city_gym", "candice", "victory_road_2f", 9, 17, "up", "may be able to push it aside"),
+        ("Surf", "used Surf!", "byron@celestic_town_cave", "candice", "route_219", 171, 878, "down", None),
+        ("Rock Climb", "used Rock Climb!", "candice@snowpoint_city_gym", "saturn 2", "acuity_lakefront", 310, 242, "up", None)):
+    scene(f"{_move} before its badge", (_before, _map, _x, _z, _face), "talk", says=[_line] if _line else [], never=[_used],
+          party=PLAIN)
+    scene(f"{_move} after its badge", (_after, _map, _x, _z, _face), "talk wait", says=[_used], party=PLAIN)
+
+# -- early gifts, by who gives them ------------------------------------------
+scene("Rowan gives Roost", ("roark@sandgem_town_pokemon_research_lab", "sandgem_town_pokemon_research_lab", 9, 12, "up"), "play",
+      gets={"ITEM_TM51": 1})
+scene("Roark gives Toxic", ("roark@oreburgh_city_gym/2", "oreburgh_city_gym", 5, 5, "up"), "&ROARK", gets={"ITEM_TM06": 1}, undo=["TRAINER_LEADER_ROARK", "BADGE_ID_COAL"])
+scene("Gardenia gives two Secret Powers", ("fantina@eterna_city_gym", "eterna_city_gym", 11, 5, "up"), "&GARDENIA", gets={"ITEM_TM43": 2},
+      undo=["TRAINER_LEADER_GARDENIA", "BADGE_ID_FOREST"])
+scene("Theodore's two TMs", ("fantina@hearthome_city", "route_206", 303, 620, "down"), "&HIKER_THEODORE &HIKER_THEODORE",
+      gets={"ITEM_TM03": 1, "ITEM_TM28": 1})
+
+# -- places and rules --------------------------------------------------------
+scene("Diego and Tori share one battle and hide an Ice Stone", ("fantina@hearthome_city", "wayward_cave_1f", 4, 16, "up"),
+      "up*2 play &ITEM_REVIVE", gets={"ITEM_ICE_STONE": 1}, beats=["TRAINER_CAMPER_DIEGO", "TRAINER_PICNICKER_TORI"])

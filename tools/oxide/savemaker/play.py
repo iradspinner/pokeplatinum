@@ -59,7 +59,7 @@ class Game:
         os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
         from desmume.emulator import DeSmuME
         self.lay, self.shots, self.heard, self._ram_at = savefile._vars_layout(), [], [], None
-        self.fought, self.sent = [], 0
+        self.fought, self.parties, self.sent = [], {}, 0
         self.folder = tempfile.mkdtemp(prefix="savemaker-")
         rom, sav = os.path.join(self.folder, f"play{os.getpid()}.nds"), os.path.join(self.folder, "made.sav")
         os.symlink(ROM, rom)
@@ -218,9 +218,9 @@ class Game:
         self.heard, self.sent = [], 0
 
     # -- playing
-    def repel(self):
-        """No wild battles below the lead's level for the next 250 steps."""
-        self.emu.memory.unsigned[self._at(writer.ENCOUNTERS, layout.offsets()["SpecialEncounter.repelSteps"])] = 250
+    def repel(self, steps=250):
+        """No wild battles below the lead's level for that many steps."""
+        self.emu.memory.unsigned[self._at(writer.ENCOUNTERS, layout.offsets()["SpecialEncounter.repelSteps"])] = steps
 
     def settle(self, frames=600):
         """Runs until the player is free, or gives up. True when free."""
@@ -303,6 +303,13 @@ class Game:
             if now > 0 and now != want and most < 1000:
                 self.emu.memory.write_long(spot, want)
 
+    def field_state(self):
+        """The four battlers as raw bytes: HP, PP and conditions, so that two
+        alike mean nobody has moved."""
+        ram, at = self.ram(), layout.offsets()
+        first, size = at["BattleContext.battleMons[0].curHP"], at["BattleContext.battleMons[1].curHP"]
+        return ram.bytes(livegame.beacon(ram)["context"] + first, 4 * (size - first))
+
     REFUSED = ("has no energy left to battle", "is already in battle")
 
     def next_member(self, battle):
@@ -334,7 +341,7 @@ class Game:
         trainers fought, by name."""
         with open("generated/trainers.txt", encoding="utf-8") as f:
             names = [line.split("=")[0].strip() for line in f]
-        fought, quiet, stall, known = [], 0, 0, 0
+        fought, quiet, stall, known = [], 0, 0, None
         for _ in range(presses):
             if self.settle(30):
                 break
@@ -347,13 +354,15 @@ class Game:
                 if any(self.said(w) for w in self.REFUSED):
                     self.next_member(battle)
                     continue
-                stall, known = (0, len(self.heard)) if len(self.heard) != known else (stall + 1, known)
-                if stall and stall % 10 == 0:       # a move that cannot be used: the next one, then
-                    self.other_move(stall // 10)
+                now = self.field_state()
+                stall, known = (0, now) if now != known else (stall + 1, known)
+                if stall and stall % 25 == 0:       # a move that cannot be used: the next one, then
+                    self.other_move(stall // 25)
                 for t in battle["trainer_ids"]:
                     if names[t] not in fought:
                         fought.append(names[t])
                         self.fought.append(names[t])
+                        self.parties[names[t]] = [m["hp"] for m in battle["player_party"] if m]
                         self.shot()
             else:
                 self.listen()

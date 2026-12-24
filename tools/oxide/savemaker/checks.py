@@ -205,6 +205,66 @@ def side_door_open(game):
     return [("the door is free", game.where()[0] != header("victory_road_1f") or game.where()[2] < 34)]
 
 
+# -- items and menus ----------------------------------------------------------
+@check("another Repel when one wears off", ("gardenia", "route_204_south", 174, 748, "up"), party="strong", bag={"ITEM_REPEL": 5})
+def repel(game):
+    game.repel(1)
+    game.walk(("down", 2))
+    game.talk()
+    return ask(game, "Would you like to use another one?") + [(f"one Repel is used, {game.count('ITEM_REPEL')} left", game.count("ITEM_REPEL") == 4)]
+
+
+# Where the start menu finds the bag, and what follows once an item or a
+# Pokemon is chosen. The save's bag holds the item first in its pocket.
+MENU = {"Pocket PC": ["y"], "Escape Rope": ["x", "down", "down", "a", "a", "a", "a"],
+        "Dig": ["x", "down", "a", None, "a", "down", "a", "a"]}
+KIT = dict(bag={"ITEM_ESCAPE_ROPE": 3, "ITEM_VS_SEEKER": 1}, register="ITEM_VS_SEEKER",
+           party=[("SPECIES_GARCHOMP", ["MOVE_DIG", "MOVE_TACKLE"], None)])
+REFUSAL = "use that here yet! Press on, or beat the Trainers here."
+
+
+def use(game, what):
+    game.forget()
+    for key in MENU[what]:
+        if key:
+            game.press(key, after=70)
+        else:
+            game.run(120)
+        game.listen()
+        game.shot()
+    game.run(120)
+    game.listen()
+    game.shot()
+
+
+for _what in MENU:
+    @check(f"the League refuses the {_what}", ("cynthia@pokemon_league_elevator_to_aaron_room",
+                                              "pokemon_league_north_pokecenter_1f", 11, 5, "up"), **KIT)
+    def league_lock(game, what=_what):
+        game.walk(("up", 3))
+        for _ in range(30):
+            game.run(60)
+            if game.header() == "pokemon_league_aaron_room":
+                break
+            game.walk(("up", 2))
+        game.run(150)
+        game.settle(300)
+        game.shot()
+        use(game, what)
+        return [("Aaron's room is reached", game.header() == "pokemon_league_aaron_room")] + ask(
+            game, "You can\u2019t use that here" if what == "Dig" else REFUSAL)
+
+
+@check("Mars and Jupiter with a hurt party", ("stark@stark_mountain_room_1", "stark_mountain_room_1", 20, 28, "up"), level=100, quick=True, party=[
+    ("SPECIES_MEWTWO", ["MOVE_ERUPTION", "MOVE_HEAT_WAVE", "MOVE_EARTH_POWER"], "ABILITY_MOLD_BREAKER"),
+    ("SPECIES_GARCHOMP", None, None, 20, 8), ("SPECIES_LUCARIO", None, None, 0), ("SPECIES_GYARADOS", None, None, 50)])
+def hurt_party(game):
+    game.fight()
+    second = game.parties.get("TRAINER_COMMANDER_JUPITER_STARK_MOUNTAIN", [])
+    return [(f"the hurt are whole for Jupiter, {second}", len(second) == 4 and all(second[i][0] == second[i][1] for i in (1, 3))),
+            ("the fallen one stays down", len(second) == 4 and second[2][0] == 0)]
+
+
 for _name, (_save, _do, _want, _more) in SCENES.items():
     check(_name, _save, **{"party": "strong", **_more})(
         lambda game, header=_save[1], do=_do, want=_want: judge(game, header, do, want))

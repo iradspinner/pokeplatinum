@@ -26,17 +26,19 @@ def trainer_ids():
 
 
 def make(after, header, x, z, face="down", starter="SPECIES_TURTWIG", gender=0, party=None, level=None, money=50000,
-         undo=(), bag=None, register=None):
+         undo=(), bag=None, register=None, quick=False):
     """(the save's bytes, the world it came from). `party` lists species, or
     (species, moves, ability, hp, status); without a level they stand at the cap
     in force. "strong" is a party that wins any battle on the road. `undo`
-    names trainers and flags the road went through and the check wants back,
-    or (var, value). `bag` ({item: count}) replaces the bag; `register` puts an
+    names trainers, badges and flags the road went through and the check wants
+    back, or (var, value). `quick` turns the battles' animations off and gives PP to spare. `bag` ({item: count}) replaces the bag; `register` puts an
     item on Y."""
     world = story.replay(after, starter=starter, gender=gender)
     for back in undo:
         if isinstance(back, tuple):
             world.vars[world.values[back[0]]] = back[1]
+        elif back.startswith("BADGE_"):
+            world.badges.discard(world.values.get(back, back))
         elif back.startswith("TRAINER_"):
             world.flags.discard(world.trainer_flag(trainer_ids().index(back)))
         else:
@@ -51,10 +53,11 @@ def make(after, header, x, z, face="down", starter="SPECIES_TURTWIG", gender=0, 
     made.blank()
     made.story(world, trainer["name"], gender, trainer["id"], money)
     made.place(world.values["MAP_HEADER_" + header.upper()], x, z, FACING[face])
-    pp = None
-    if party == "strong":
+    pp = 60 if quick or party == "strong" else None
+    if quick or party == "strong":
         made.word(writer.PLAYER, "PlayerSave.options", writer.OPTIONS | 1 << 7, "<H")       # no move animations
-        party, level, pp = STRONG, 100, 60
+    if party == "strong":
+        party, level = STRONG, 100
     if register:
         made.word(writer.BAG, "Bag.registeredItem", savefile._tables()["items"].index(register))
     members = [(m,) if isinstance(m, str) else m for m in party or [FINAL[starter]] + FRIENDS]
