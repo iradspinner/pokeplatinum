@@ -42,8 +42,7 @@ hidden slot, so trainers keep their weather teams.
 
 ## Abilities
 
-Draft of 2026-12-23, waiting for Ian to confirm it. Where each line comes from
-is in `docs/oxide/rulings-detail.md`, "Abilities".
+Where each line comes from is in `docs/oxide/rulings-detail.md`, "Abilities".
 
 - **The hidden slot is for trainers' Pokemon.** It holds what an opponent may
   have and the player may not: Drizzle on Pelipper, Drought on Torkoal, Protean

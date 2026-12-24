@@ -28,7 +28,7 @@
     "exp_rate": "EXP_RATE_MEDIUM_SLOW",
     "egg_groups": [ "EGG_GROUP_BUG", "EGG_GROUP_BUG" ],
     "abilities": [
-        "ABILITY_SAND_VEIL",
+        "ABILITY_HYPER_CUTTER",
         "ABILITY_SAND_VEIL",
         "ABILITY_POISON_HEAL"
     ],

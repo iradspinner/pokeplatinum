@@ -227,7 +227,7 @@ level Bebe's Eevee is held at.
 
 ## Abilities
 
-The rules are in `.claude/rules/moves-and-learnsets.md`; this is where they come from, collected on 2026-12-23 because the repo had never stated the main one. It waits for Ian to confirm it. The session logs that held the long discussions are gone from his PC: his typed prompts survive for 2026-09-15 to 2026-10-31, his answers to question dialogs do not. So "Ian's words" below are quoted from a message of his, and "recorded" is what a session wrote down as his answer at the time.
+The rules are in `.claude/rules/moves-and-learnsets.md`; this is where they come from, collected on 2026-12-23 because the repo had never stated the main one. Ian confirmed the rules the same day. The session logs that held the long discussions are gone from his PC: his typed prompts survive for 2026-09-15 to 2026-10-31, his answers to question dialogs do not. So "Ian's words" below are quoted from a message of his, and "recorded" is what a session wrote down as his answer at the time.
 
 | Date | What | Source |
 |---|---|---|
