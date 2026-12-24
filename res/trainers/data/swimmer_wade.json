@@ -13,32 +13,34 @@
             "species": "SPECIES_SHARPEDO",
             "form": 0,
             "level": 56,
-            "item": null,
+            "item": "ITEM_BLACKGLASSES",
             "moves": [
+                "MOVE_LIQUIDATION",
+                "MOVE_NIGHT_SLASH",
                 "MOVE_ICE_FANG",
-                "MOVE_AGILITY",
-                "MOVE_SKULL_BASH",
-                "MOVE_NIGHT_SLASH"
+                "MOVE_AQUA_JET"
             ],
             "iv_scale": 239,
+            "nature": "NATURE_NAIVE",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 1,
             "gender": null
         },
         {
             "species": "SPECIES_WHISCASH",
             "form": 0,
             "level": 56,
-            "item": null,
+            "item": "ITEM_RINDO_BERRY",
             "moves": [
+                "MOVE_DRAGON_DANCE",
                 "MOVE_AQUA_TAIL",
                 "MOVE_EARTHQUAKE",
-                "MOVE_FUTURE_SIGHT",
-                "MOVE_FISSURE"
+                "MOVE_ZEN_HEADBUTT"
             ],
             "iv_scale": 254,
+            "nature": "NATURE_CAREFUL",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 1,
             "gender": null
         }
     ],

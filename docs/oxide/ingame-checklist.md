@@ -91,6 +91,14 @@ how many of your Pokemon faint in each.
   list; a purchase ticks; a faint marks the Pokemon dead and names what did
   it; in a double battle both teams show; and the place changes as you cross
   to the next map.
+- [ ] **OxiDex Live holds the checks and your notes** (2026-12-23). On
+  "Items and encounters", the third panel lists the checks to make in the
+  place you stand in, and changes as you cross into the next place. After a
+  boss, "Team and fights" offers "Rate" beside the next fight: the rating and
+  a note save, the Pokemon that fell and what felled it are filled in for
+  you, and the Alpha tab shows the same rating and note on that boss's row.
+  When this passes, the Alpha tab can leave the bar (the tracker's Scheduled
+  list).
 
 ## 2. The test kit ROM
 
@@ -566,6 +574,11 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   one reel at once, or two after the next Badge. The prize joins the party, its
   memo names the fallen one's place, and the Nuzlocke app lists it there. In
   Veilstone's Game Corner the worker by the slot machines offers the same.
+- [ ] **The Lost Tower's graves** (built 2026-12-24;
+  [lost-tower-keeper.md](lost-tower-keeper.md)). A cloud thread read them with
+  Pokemon marked by hand. With a real loss, the first gravestone on the first
+  floor names it, where it was met and what it fell to, and the old man there
+  counts it.
 
 ## 4. The ordinary ROM, mid-game
 

@@ -5,7 +5,8 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT"
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_WEATHER"
     ],
     "double_battle": false,
     "party": [
@@ -13,16 +14,17 @@
             "species": "SPECIES_KINGDRA",
             "form": 0,
             "level": 58,
-            "item": null,
+            "item": "ITEM_DAMP_ROCK",
             "moves": [
-                "MOVE_BRINE",
+                "MOVE_RAIN_DANCE",
                 "MOVE_HYDRO_PUMP",
-                "MOVE_ICE_BEAM",
-                "MOVE_DRAGON_PULSE"
+                "MOVE_DRAGON_PULSE",
+                "MOVE_ICE_BEAM"
             ],
             "iv_scale": 236,
+            "nature": "NATURE_MODEST",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 1,
             "gender": null
         }
     ],

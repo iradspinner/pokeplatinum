@@ -120,6 +120,13 @@ void BattleLog_Load(SaveData *saveData);
 void BattleLog_Clear(SaveData *saveData);
 void BattleLog_Write(SaveData *saveData);
 void BattleLog_Append(SaveData *saveData, const BattleLogRecord *record);
+u32 BattleLog_GetCount(SaveData *saveData);
+
+/**
+ * @brief A logged battle, 0 being the oldest the log still holds
+ */
+const BattleLogRecord *BattleLog_GetRecord(SaveData *saveData, u32 index);
+
 void BattleLog_SetBattleContext(void *battleContext);
 u8 BattleLog_GetKnockOut(const u8 *packed, int slot);
 void BattleLog_SetKnockOut(u8 *packed, int slot, u8 value);
