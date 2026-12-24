@@ -791,6 +791,47 @@ def move_list():
     return {"rows": rows, "count": len(rows)}
 
 
+_FLOOR = re.compile(r"^(B?\d+F|[IVX]+)$")
+
+
+def _place_words(header):
+    """A map header's constant as a place a person would name:
+    MAP_HEADER_VEILSTONE_STORE_3F reads "Veilstone Store 3F"."""
+    words = (header or "")[len("MAP_HEADER_"):].split("_") if (header or "").startswith("MAP_HEADER_") else []
+    return " ".join(w if _FLOOR.match(w) else w.capitalize() for w in words)
+
+
+def machine_sources():
+    """Where each TM and HM comes from, {"TM26": {...}}, from the reward
+    table's placements (docs/oxide/reward-placements.tsv, which
+    place_rewards.py puts into the game): how it is had, in words, the split
+    and the copies. The Moves tab showed only the TM's number before."""
+    out = {}
+    path = os.path.join(model.repo_root(), "docs", "oxide", "reward-placements.tsv")
+    try:
+        lines = [ln.rstrip("\n").split("\t") for ln in open(path, encoding="utf-8") if not ln.startswith("#")]
+    except OSError:
+        return out
+    head = lines[0]
+    for cells in lines[1:]:
+        r = dict(zip(head, cells + [""] * (len(head) - len(cells))))
+        m = re.match(r"ITEM_((?:TM|HM)\d+)$", r.get("reward", ""))
+        if not m:
+            continue
+        place = _place_words(r["map"])
+        who = " ".join(w.capitalize() for w in r["trainer_id"][len("TRAINER_"):].split("_")) if r["trainer_id"] else ""
+        badges = f", from {r['badges']} badges" if r["badges"] else ""
+        how = {"trainer": f"the reward for beating {who} at {place}",
+               "ball": f"an item ball at {place}",
+               "mart": f"bought once at {place}{badges}",
+               "prize": f"a Game Corner prize, bought once{badges}",
+               "gift": f"a gift at {place}"}.get(r["kind"], f"at {place}")
+        copies = int(r["copies"] or 1)
+        out[m.group(1)] = {"how": how, "kind": r["kind"], "split": r["split"], "copies": copies, "place": place,
+                           "words": f"{how}, in {r['split']}'s split, {copies} cop{'y' if copies == 1 else 'ies'}"}
+    return out
+
+
 def move_detail(move):
     """One move, with what changed from vanilla and every species that learns
     it: how, at what level, and the earliest split a player can meet it wild,
@@ -808,15 +849,23 @@ def move_detail(move):
     out["vanilla"] = was
     out["machine"] = next((m for m, mv in pokedex.machines(root).items()
                            if mv == move), None)
+    source = machine_sources().get(out["machine"])
+    out["machine_source"] = source
     learners = []
     for row in pokedex.learners(root).get(move) or []:
         sp = pokedex.load(root, row["species"])
         met = caps.get(row["species"]) or []
         splits = sorted({c["split"] for c in met if c.get("split")},
                         key=lambda s: split_rank.get(s, 99))
+        first = splits[0] if splits else None
+        # A machine's learner can have the move from the later of two splits:
+        # the one it is first met in, and the one the TM comes in.
+        can = first
+        if row["how"] == "machine" and source and first:
+            can = max(first, source["split"], key=lambda sp_: split_rank.get(sp_, 99))
         learners.append(dict(row, label=sp["name"], folder=sp["folder"],
                              types=sp["types"], appearances=len(met),
-                             first_split=splits[0] if splits else None))
+                             first_split=first, move_split=can))
     # Grouped by how, then by level for level-up, then by how early a player
     # can have the species at all, so the top of each group is the answer to
     # "who is the first thing that can use this".

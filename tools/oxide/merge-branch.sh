@@ -52,6 +52,12 @@ done
 die() { echo "merge-branch: $*" >&2; exit 1; }
 say() { echo "merge-branch: $*"; }
 
+# One landing at a time. A second one in this checkout would merge its files
+# under the first one's running checks (2026-12-24). The lock goes with this
+# process, so a landing that dies leaves nothing to clean up.
+exec 9>"$(git rev-parse --path-format=absolute --git-common-dir)/oxide-landing.lock"
+flock -n 9 || die "another landing is running here; wait for it to end, then run this again"
+
 [ "$(git rev-parse --abbrev-ref HEAD)" = "oxide" ] || die "not on oxide"
 [ -z "$(git status --porcelain --untracked-files=no)" ] || die "uncommitted changes to tracked files; commit or stash them first"
 
@@ -71,6 +77,10 @@ if [ $MERGED -eq 0 ]; then
     if ! git merge-base --is-ancestor origin/oxide HEAD; then
         git merge -q --ff-only origin/oxide || die "oxide has diverged from origin/oxide; sort that out first"
     fi
+    # A merge committed here but never pushed belongs to a landing that has not
+    # finished, and this one would push it too.
+    git merge-base --is-ancestor HEAD origin/oxide \
+        || die "oxide here holds commits that were never pushed (git log origin/oxide..oxide); finish that landing first"
     if git merge-base --is-ancestor "$REF" HEAD; then
         say "$REF is already in oxide; nothing to merge"
         exit 0
@@ -86,7 +96,7 @@ fi
 HEAD_SHORT="$(git rev-parse --short=9 HEAD)"
 LOG="$(mktemp "${TMPDIR:-/tmp}/merge-branch-$HEAD_SHORT.XXXX.log")"
 say "building $HEAD_SHORT here and running the gate (log: $LOG)"
-bash tools/oxide/integrate.sh --verify-only "${SCOPE[@]}" >"$LOG" 2>&1; GATE_RC=$?
+bash tools/oxide/integrate.sh --verify-only "${SCOPE[@]}" >"$LOG" 2>&1 9>&-; GATE_RC=$?
 grep -E '^(FAIL|WARN)|^scope:|every count|^passed:|^failed:|^not needed:' "$LOG"
 [ $GATE_RC -eq 0 ] || die "the gate failed (log above); oxide is merged locally but not pushed"
 ROM="$HOME/oxide-playtest/pokeplatinum-oxide-$HEAD_SHORT.nds"

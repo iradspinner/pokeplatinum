@@ -42,6 +42,7 @@ import urllib.error
 import urllib.request
 
 from . import alpha
+from . import alphanotes
 from . import analysis
 from . import areaitems
 from . import battlelog
@@ -67,6 +68,7 @@ URL = "http://127.0.0.1:8765/api/live"
 SPLITS = required.SPLITS
 POLL_SECONDS = 1
 IDLE_SECONDS = 3            # while no game answers
+CHECKS_SECONDS = 30         # how often the checklist's files are looked at for a change
 # Ian's one exception to "a loss ends the run": nothing dies in this fight.
 NO_DEATHS = "barry_1"
 UPCOMING = 4
@@ -525,6 +527,61 @@ def trainers_view(sv, zone, header):
     return sorted(out, key=lambda t: (not t["here"], not t["must"], t["name"]))
 
 
+# -- the in-game checks, and Ian's ratings and notes -----------------------------------
+#
+# Both came from the Alpha tab (Ian, 2026-12-23): the checks to make in the
+# place the player stands in, and a rating, a note and a death for the fight
+# just fought, kept in the same notes file under the same keys (alphanotes.py),
+# so a note written on either page shows on both.
+
+CHECK_FILES = (alpha.CHECKLIST, alpha.CHECK_ZONES, alpha.TABLES["roles"])
+
+
+def _checks_stamp():
+    """When the files the checks and their places come from last changed."""
+    out = []
+    for rel in CHECK_FILES:
+        try:
+            out.append(os.path.getmtime(os.path.join(_root(), rel)))
+        except OSError:
+            out.append(None)
+    return tuple(out)
+
+
+def checks_index():
+    """What the page needs from the alpha checklist, which takes some seconds
+    to build: {"rows": {trainer constant: the note row of the fight it
+    belongs to}, "checks": {zone: [check]} in play order, "anywhere": the
+    checks no place owns, "zones": the (split, zone) pairs the checklist has}."""
+    data = alpha.build(_root())
+    rows, checks, zones = {}, collections.defaultdict(list), set()
+    for s in data["splits"]:
+        for z in s["zones"]:
+            zones.add((s["split"], z["zone"]))
+            for t in z["trainers"] + [t for g in z["gauntlets"] for t in g["trainers"]]:
+                row = {"key": t["key"], "label": t["name"], "zone": z["zone"], "split": s["split"],
+                       "rated": t["kind"] == "boss", "section": t.get("section") if t["kind"] == "gauntlet" else None}
+                for c in t["constants"]:
+                    rows.setdefault(c, row)
+            checks[z["zone"]] += [_check(c, s["split"]) for c in z["checks"]]
+    return {"rows": rows, "checks": dict(checks), "zones": zones,
+            "anywhere": [_check(c, None) for c in data["anywhere"]]}
+
+
+def _check(c, split):
+    return {"key": c["key"], "first": c["first"], "rest": c["rest"], "done": c["done"], "live": c["live"],
+            "section": c["section"], "split": split}
+
+
+NOTE_FIELDS = ("fought", "rating", "note", "death")
+
+
+def _note_row(what, row, saved, **more):
+    entry = saved.get(row["key"]) or {}
+    return dict(more, what=what, key=row["key"], label=row["label"], zone=row["zone"], split=row["split"],
+                rated=row["rated"], entry={k: entry.get(k) for k in NOTE_FIELDS})
+
+
 # -- the run's own notes ------------------------------------------------------------
 
 def run_path():
@@ -550,6 +607,7 @@ class Companion:
         self._thread = None
         self._runs = None
         self._items = None
+        self._checks, self._checks_at = None, None   # checks_index(), and its files' stamp
         self.sv = None          # the last whole reading
         self.live = None        # the last answer from the game, for its map and battle
         self.map = None
@@ -748,6 +806,23 @@ class Companion:
             self._items = areaitems.build()
         except Exception as exc:
             print(f"the companion has no items: {type(exc).__name__}: {exc}")
+        # The checks follow their files: a check ticked in the checklist
+        # during a playtest shows here within the minute.
+        while True:
+            self.load_checks()
+            time.sleep(CHECKS_SECONDS)
+
+    def load_checks(self):
+        """Builds the checks again when a file they come from has changed.
+        Outside the lock: the page keeps the old ones for the seconds it takes."""
+        stamp = _checks_stamp()
+        if self._checks is not None and stamp == self._checks_at:
+            return
+        try:
+            self._checks, self._checks_at = checks_index(), stamp
+        except Exception as exc:
+            self._checks_at = stamp
+            print(f"the companion has no checks: {type(exc).__name__}: {exc}")
 
     def start(self):
         if self._thread is None:
@@ -809,7 +884,59 @@ class Companion:
                 "zone": zone, "name": place_name(header), "map": self.map, "live": bool(live.get("map")),
                 "items": items_view(sv, zone, header, spot, self._items, run["claims"]) if self._items else None,
                 "encounters": encounters_view(sv, zone, header, caught),
-                "trainers": trainers_view(sv, zone, header)}
+                "trainers": trainers_view(sv, zone, header),
+                "checks": self._checks_here(zone, split)}
+        out["notes"] = self._notes(run, battle, out["place"], split)
+        return out
+
+    def _checks_here(self, zone, split):
+        """The checks to make in this place: {"here": the ones the checklist
+        puts in this place, up to the split being played, "anywhere": the
+        ones no place owns}, or None until they are built."""
+        if not self._checks:
+            return None
+        upto = alpha.SPLITS.index(split) if split in alpha.SPLITS else 0
+        return {"here": [c for c in self._checks["checks"].get(zone, []) if alpha.SPLITS.index(c["split"]) <= upto],
+                "anywhere": self._checks["anywhere"]}
+
+    def _notes(self, run, battle, place, split):
+        """The rows Ian can rate and write a note on right now: the fight being
+        fought, the last one fought, the gauntlet section either belongs to,
+        and the place. Each carries what the notes file already holds."""
+        index = self._checks or {"rows": {}, "zones": set()}
+        saved = alphanotes.load(_root())["notes"]
+        split = split if split in alpha.SPLITS else alpha.SPLITS[0]
+        zone = place["zone"] if place else None
+
+        def row_of(constants, label):
+            found = next((index["rows"][c] for c in constants if c in index["rows"]), None)
+            return found or {"key": constants[0], "label": label, "zone": zone, "split": split,
+                             "rated": False, "section": None}
+
+        out, fights = [], []
+        now = [c for c in (_constant(i) for i in (battle or {}).get("trainer_ids") or []) if c]
+        if now:
+            fights.append(("Fighting now", row_of(now, " and ".join(_who(c) for c in now)), {}))
+        last = next((b for b in reversed(run["battles"]) if _constants(b)), None)
+        if last:
+            row = row_of(_constants(last), self._names(last))
+            if not fights or fights[0][1]["key"] != row["key"]:
+                fell = [f for f in run["faints"] if f["counts"] and f["against"] == self._names(last)]
+                fights.append(("Last fight", row, {"result": last["result"], "fell": [
+                    {"mon": f["name"], "killer": f["by"]} for f in fell]}))
+        sections = []
+        for what, row, more in fights:
+            out.append(_note_row(what, row, saved, **more))
+            if row["section"] and row["section"] not in sections:
+                sections.append(row["section"])
+                out.append(_note_row("Gauntlet section", {
+                    "key": f"gauntlet:{row['split']}:{row['section']}", "label": "Gauntlet " + row["section"],
+                    "zone": row["zone"], "split": row["split"], "rated": True}, saved))
+        if zone:
+            # A place the checklist visits in several splits keeps a note for
+            # each; one it never lists is filed under the split being played.
+            out.append(_note_row("This place", {"key": f"zone:{split}:{zone}", "label": zone, "zone": zone,
+                                                "split": split, "rated": False}, saved))
         return out
 
     def _frags(self, run, dead):
@@ -983,6 +1110,13 @@ def text(v):
                 out.append(f"    {k['label']}: " + ", ".join(
                     f"{s['name']} {s['share']:.0%}" + (" (owned)" if s["owned"] else "") for s in k["species"]))
         out += [f"  trainer: {t['name']}" + (f", {t['where']}" if t["where"] else "") for t in p["trainers"]]
+        out += [f"  check to make here: {c['first']}" for c in (p["checks"] or {}).get("here", []) if not c["done"]]
+    for n in v["notes"]:
+        e = n["entry"]
+        said = [f"rated {e['rating']}" if e["rating"] else "", e["note"] or "",
+                f"death: {e['death']['mon']}, killed by {e['death']['killer']}" if e["death"] else ""]
+        if any(said):
+            out += ["", f"NOTE, {n['what'].lower()}, {n['label']}: " + "; ".join(x for x in said if x)]
     out += ["", "FAINTS"] + [f"  Lv {f['level']} {f['name']}: {f['by'] or 'cause not seen'}"
                              + (f", against {f['against']}" if f["against"] else "")
                              + ("" if f["counts"] else " (does not count)") for f in v["faints"]]
