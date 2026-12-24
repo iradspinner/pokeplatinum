@@ -11,7 +11,13 @@
      mandatory fight, the place's items and encounters, and the run's box,
      knock-outs and battles. It asks /api/live once a second and redraws only
      the parts whose data changed, so nothing moves under the pointer. Every
-     colour is a theme.css token. -->
+     colour is a theme.css token.
+
+     From the Alpha tab (Ian, 2026-12-23): the in-game checks for the place
+     the player stands in, and a rating, a note and a death for the fight just
+     fought, its gauntlet section and the place. They are saved through the
+     Alpha tab's own /api/alpha/feedback under its keys, so both pages show
+     the same notes. -->
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.4 var(--sans); }
@@ -44,7 +50,7 @@ header .right { margin-left: auto; display: flex; align-items: center; gap: 14px
 main { padding: 14px 16px; }
 #run-view, .pair, #place-view { display: grid; gap: 14px; align-items: start; }
 .pair { grid-template-columns: minmax(0, 1fr) clamp(340px, 27vw, 560px); }
-#place-view { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+#place-view { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(0, 2fr); }
 [hidden] { display: none !important; }
 section { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; }
 .shead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin-bottom: 10px; }
@@ -120,6 +126,34 @@ td.k { font: 600 19px var(--mono); color: var(--act); }
 .res { font-weight: 700; } .res.lost { color: var(--error); }
 #empty { padding: 60px 20px; text-align: center; font-size: 18px; }
 
+/* Ratings and notes: one row a fight, a gauntlet section or the place. */
+#notes { scroll-margin-top: 64px; }      /* clear of the header that stays in view */
+.nrow { display: grid; grid-template-columns: 8.5em minmax(0, 1fr) auto; gap: 2px 12px; align-items: center;
+  border-top: 1px solid var(--rule); padding: 6px 0; }
+.nrow:first-of-type { border-top: 0; }
+.nrow .ctl { display: flex; align-items: center; gap: 8px; }
+.nrow select, .nrow input, .nrow textarea { font: inherit; color: var(--ink); background: var(--ground);
+  border: 1px solid var(--rule); border-radius: 6px; padding: 3px 6px; }
+.nrow .said, .nrow .nedit { grid-column: 2 / -1; }
+.nrow .said { display: flex; flex-direction: column; gap: 2px; }
+.nrow .death { color: var(--error); }
+.nedit { display: flex; flex-direction: column; gap: 6px; padding: 8px 10px; border: 1px solid var(--rule);
+  border-radius: 8px; background: var(--sunken); }
+.nedit textarea { width: 100%; }
+.nedit .dth { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.nedit .dth input { flex: 1 1 170px; min-width: 0; }
+.nedit .end { display: flex; gap: 8px; align-items: center; }
+/* The place's in-game checks: the first sentence, the rest when opened. */
+.checks details { padding: 4px 0; border-top: 1px solid var(--rule); }
+.checks details:first-child { border-top: 0; }
+.checks summary { cursor: pointer; }
+.checks p { margin: 4px 0 6px 18px; color: var(--dim); font-size: 15px; }
+.checks code { font-family: var(--mono); font-size: .9em; }
+.checks .done .first { color: var(--faint); text-decoration: line-through; }
+details.more { margin-top: 10px; }
+details.more > summary { cursor: pointer; }
+
+@media (max-width: 1500px) { #place-view { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } #checks { grid-column: 1 / -1; } }
 @media (max-width: 1150px) { .pair, #place-view { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 900px) { .six { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .six { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -145,6 +179,7 @@ td.k { font: 600 19px var(--mono); color: var(--act); }
   <div id="run-view">
     <section id="team"></section>
     <section id="fight"></section>
+    <section id="notes"></section>
     <div class="pair">
       <section>
         <div class="shead"><div class="seg" id="tabs" role="group" aria-label="The run"><button
@@ -158,6 +193,7 @@ td.k { font: 600 19px var(--mono); color: var(--act); }
   <div id="place-view">
     <section id="items"></section>
     <section id="wild"></section>
+    <section id="checks"></section>
   </div>
 </main>
 <script>
@@ -166,6 +202,7 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 let V = null, tab = "box", view = "run";
+let OPEN = null;      // the key of the note being written, one at a time
 try {
   tab = localStorage.getItem("oxide-live-tab") || tab;
   view = localStorage.getItem("oxide-live-view") || view;
@@ -183,6 +220,8 @@ showView();
 const drawn = {};
 function put(id, html) {
   if (drawn[id] === html) return;
+  // A note being written is never redrawn from under the cursor.
+  if (OPEN && document.querySelector(`#${id} .nedit`)) return;
   drawn[id] = html;
   const was = Object.fromEntries([...document.querySelectorAll(`#${id} details`)].map(d => [d.dataset.k, d.open]));
   $("#" + id).innerHTML = html;
@@ -235,8 +274,10 @@ function fightPart(v) {
   const which = f.hidden ? "one of these teams, hidden until it shows itself" : "";
   const about = f === b ? [`Turn ${b.turn ?? "?"}`, which].filter(Boolean).join(" · ") : [f.place, `${plural(f.size, "Pokémon").replace("Pokémons", "Pokémon")}, up to level ${f.ace}`,
     f.double ? "a double battle" : "", which].filter(Boolean).join(" · ");
+  // A boss just fought and not yet rated is one click from its row below.
+  const rate = v.notes.find(n => n.what === "Last fight" && n.rated && !n.entry.rating);
   put("fight", `<div class="shead"><h2>${f === b ? "Fighting now" : "Next mandatory fight"}: ${esc(f.label)}</h2>
-      <span class="dim">${esc(about)}</span></div>${b && b.wild ? `<p class="dim">In a wild battle: ${foes.map(x => `Lv ${x.level} ${esc(x.name)}`).join(", ")}</p>` : ""}
+      <span class="dim">${esc(about)}</span>${rate ? `<a class="end" href="#notes">Rate ${esc(rate.label)}, the fight you just had</a>` : ""}</div>${b && b.wild ? `<p class="dim">In a wild battle: ${foes.map(x => `Lv ${x.level} ${esc(x.name)}`).join(", ")}</p>` : ""}
     ${cards}
     <div class="after"><span class="dim">Then</span>${v.after.map(x =>
       `<span class="pill ${x.kind === "boss" ? "boss" : ""}" title="${esc(x.place || "")}">${esc(x.label)} <span class="num dim">${x.ace}</span></span>`).join("") || "nothing"}
@@ -303,6 +344,73 @@ function placePart(v) {
     <span class="team">${t.team.map(m => icon(m.folder, `Lv ${m.level} ${m.name}`)).join("")}</span></div>`).join(""));
 }
 
+// The checklist's own Markdown, inline: code, bold and a link's text.
+const mdInline = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>")
+  .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
+
+// One row to rate or write on. What the game itself saw fall in the last
+// fight fills the death in, so only "saw it coming" is left to answer.
+function noteRow(n) {
+  const e = n.entry, seen = n.fell || [], d = e.death || (seen.length ? {
+    mon: seen.map(f => f.mon).join(", "), killer: [...new Set(seen.map(f => f.killer).filter(Boolean))].join(", ")} : {});
+  const said = [e.note ? `<span>${esc(e.note)}</span>` : "",
+    e.death ? `<span class="death">Death: ${esc(e.death.mon || "a Pokémon")}, killed by ${esc(e.death.killer || "?")}${
+      e.death.saw === "yes" ? ", saw it coming" : e.death.saw === "no" ? ", did not see it coming" : ""}</span>` : "",
+    !e.death && seen.length ? `<span class="dim">Fell here: ${esc(seen.map(f => `${f.mon} to ${f.killer || "a blow not seen"}`).join("; "))}</span>` : ""].join("");
+  const rating = n.rated ? `<select class="n-rating" aria-label="Your rating of ${esc(n.label)}, 1 to 10">
+      <option value="">Rate 1 to 10</option>${[...Array(10)].map((_, i) =>
+        `<option ${e.rating === i + 1 ? "selected" : ""}>${i + 1}</option>`).join("")}</select>` : "";
+  const editor = OPEN !== n.key ? "" : `<div class="nedit">
+      <textarea class="n-note" rows="3" placeholder="A note on ${n.what === "This place" ? "this place" : "this fight"}">${esc(e.note || "")}</textarea>
+      <div class="dth"><b>A death here</b>
+        <input class="n-mon" placeholder="Which Pokémon died" value="${esc(d.mon || "")}">
+        <input class="n-killer" placeholder="What killed it" value="${esc(d.killer || "")}">
+        <select class="n-saw"><option value="">Saw it coming?</option>
+          <option value="yes" ${d.saw === "yes" ? "selected" : ""}>Saw it coming</option>
+          <option value="no" ${d.saw === "no" ? "selected" : ""}>Did not see it coming</option></select></div>
+      <div class="end"><button class="n-save">Save note</button><button class="n-cancel">Cancel</button>
+        <span class="dim n-err" role="status"></span></div></div>`;
+  return `<div class="nrow" data-key="${esc(n.key)}" data-label="${esc(n.label)}" data-zone="${esc(n.zone || "")}"
+      data-split="${esc(n.split || "")}" data-fight="${n.what === "This place" || n.what === "Gauntlet section" ? "" : 1}">
+    <span class="dim">${esc(n.what)}</span>
+    <span><b>${esc(n.what === "Gauntlet section" ? n.label.replace(/^Gauntlet /, "").replace(/_/g, " ") : n.label)}</b>${n.result ? ` <span class="res ${esc(n.result)}">${esc(n.result)}</span>` : ""}</span>
+    <span class="ctl">${rating}<button class="n-open" aria-expanded="${OPEN === n.key}">${e.note || e.death ? "Edit note" : "Add a note"}</button></span>
+    ${said ? `<div class="said">${said}</div>` : ""}${editor}</div>`;
+}
+
+function notesPart(v) {
+  put("notes", `<div class="shead"><h2>Ratings and notes</h2>
+      <span class="dim">saved with the run's notes, the same ones the Alpha tab keeps</span>
+      <span class="end"><span class="dim" id="n-said" role="status"></span>
+        <button id="n-export" title="Write the notes to docs/oxide/encounters/alpha-notes.json and .md, for the other sessions to read">Export notes</button></span></div>
+    ${v.notes.map(noteRow).join("") || `<p class="dim">A fight or a place to write on shows here once the game is running.</p>`}`);
+}
+
+const checkRow = (c, split) => `<details class="${c.done ? "done" : ""}" data-k="c:${esc(c.key)}">
+    <summary><span class="first">${mdInline(c.first || c.key)}</span>${
+      c.live ? ` <span class="tag" title="Read by an agent attached to melonDS">live</span>` : ""}${
+      c.split && c.split !== split ? ` <span class="tag">from ${esc(c.split)}'s split</span>` : ""}</summary>
+    ${c.rest ? `<p>${mdInline(c.rest)}</p>` : ""}</details>`;
+
+function checksPart(v) {
+  const p = v.place, c = p && p.checks;
+  $("#checks").hidden = !p;
+  if (!p) return;
+  const place = v.notes.filter(n => n.what === "This place").map(noteRow).join("");
+  if (!c) return put("checks", `<div class="shead"><h2>Checks to make in ${esc(p.zone)}</h2></div>
+    <p class="dim">Reading the checklist, about a quarter of a minute after the OxiDex starts.</p>${place}`);
+  const open = c.here.filter(x => !x.done), done = c.here.filter(x => x.done), any = c.anywhere.filter(x => !x.done);
+  put("checks", `<div class="shead"><h2>Checks to make in ${esc(p.zone)}</h2>
+      <span class="dim">${open.length} open${done.length ? `, ${done.length} done` : ""}</span></div>
+    ${open.length ? `<div class="checks">${open.map(x => checkRow(x, v.split)).join("")}</div>`
+      : `<p class="dim">${done.length ? "Every check here is done." : "The checklist has nothing to check in this place."}</p>`}
+    ${done.length ? `<details class="more" data-k="done"><summary class="dim">${done.length} done</summary>
+      <div class="checks">${done.map(x => checkRow(x, v.split)).join("")}</div></details>` : ""}
+    ${any.length ? `<details class="more" data-k="any"><summary class="dim">${any.length} more that can be made anywhere</summary>
+      <div class="checks">${any.map(x => checkRow(x, v.split)).join("")}</div></details>` : ""}
+    <h3>What you found here</h3>${place}`);
+}
+
 const boxed = m => `<div class="bm ${m.dead ? "dead" : ""}"><div class="top">${icon(m.folder)}<b>${esc(m.name)}</b>${m.egg ? "" :
     `<span class="num">Lv ${m.level}</span><button data-mark="${m.personality}" data-alive="${m.dead ? 1 : 0}">${m.dead ? "Not dead" : "Mark dead"}</button>`}</div>
   ${m.egg ? "" : `<div>${esc(m.ability)}, ${esc(m.nature)}${m.item ? ", " + esc(m.item) : ""}</div>
@@ -342,7 +450,7 @@ function draw(v) {
     ? "Game not running, showing the last save" + (v.at ? `, ${new Date(v.at).toLocaleString([], {dateStyle: "medium", timeStyle: "short"})}` : "") : "Waiting for the game";
   $("#page").hidden = !v.ready; $("#empty").hidden = v.ready;
   if (!v.ready) { $("#empty").textContent = "Start the game in melonDS and this page fills itself in."; return; }
-  bar(v); teamPart(v); fightPart(v); placePart(v); runPart(v);
+  bar(v); teamPart(v); fightPart(v); notesPart(v); placePart(v); checksPart(v); runPart(v);
 }
 
 async function poll() {
@@ -374,10 +482,62 @@ document.addEventListener("click", async e => {
     const r = await post("/api/live/mark", {personality: +m.dataset.mark, alive: m.dataset.alive === "1"});
     if (r.ok) draw(await r.json());
   }
+  if (e.target.closest("#n-export")) {
+    const r = await post("/api/alpha/export", {}), body = await r.json();
+    $("#n-said").textContent = r.ok ? "Written: " + body.written.map(w => w.split(/[\\/]/).pop()).join(", ") : "Not written: " + (body.error || r.statusText);
+  }
+  const row = e.target.closest(".nrow");
+  if (row && e.target.closest(".n-open, .n-cancel")) {
+    OPEN = e.target.closest(".n-open") && OPEN !== row.dataset.key ? row.dataset.key : null;
+    redrawNotes();
+    const box = OPEN && document.querySelector("main > div:not([hidden]) .nedit .n-note");
+    if (box) box.focus();
+  }
+  if (row && e.target.closest(".n-save")) {
+    const val = s => row.querySelector(s).value.trim();
+    const death = val(".n-mon") || val(".n-killer") || val(".n-saw")
+      ? {mon: val(".n-mon"), killer: val(".n-killer"), saw: val(".n-saw") || null} : null;
+    const fields = {note: val(".n-note"), death};
+    if (row.dataset.fight) fields.fought = true;
+    if (await saveNote(row, fields)) { OPEN = null; await refresh(); }
+  }
 });
-document.addEventListener("change", e => {
+document.addEventListener("change", async e => {
   if (e.target.dataset.item) post("/api/items", {id: e.target.dataset.item, had: e.target.checked});
+  const row = e.target.closest(".nrow");
+  if (row && e.target.classList.contains("n-rating")) {
+    const fields = {rating: e.target.value ? +e.target.value : null};
+    if (row.dataset.fight) fields.fought = true;
+    if (await saveNote(row, fields) && !OPEN) await refresh();
+  }
 });
+
+// A note goes to the Alpha tab's own store, under its key for the row.
+async function saveNote(row, fields) {
+  const say = row.querySelector(".n-err") || $("#state");
+  try {
+    const r = await post("/api/alpha/feedback", {key: row.dataset.key, label: row.dataset.label,
+      zone: row.dataset.zone || null, split: row.dataset.split || null, fields});
+    if (!r.ok) throw new Error((await r.json()).error || r.statusText);
+    return true;
+  } catch (err) {
+    say.textContent = "Not saved: " + err.message;
+    return false;
+  }
+}
+// Both parts that hold note rows are drawn again, whatever was open in them.
+function redrawNotes() {
+  if (!V || !V.ready) return;
+  const open = OPEN;
+  OPEN = null; drawn.notes = drawn.checks = null;
+  for (const el of document.querySelectorAll(".nedit")) el.remove();
+  OPEN = open;
+  notesPart(V); checksPart(V);
+}
+async function refresh() {
+  const r = await fetch("/api/live");
+  if (r.ok) { V = await r.json(); redrawNotes(); draw(V); }
+}
 poll();
 </script>
 </body>
