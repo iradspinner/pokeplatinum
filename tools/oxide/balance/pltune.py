@@ -229,9 +229,8 @@ def leads(st, team, boss_keys, flags, cfg, procs=None, seed=6, log=print):
     """(the lead that plays best, {lead: its numbers}): every member leads
     the same few fights, then the best two and the six's own lead the same
     few more. Its own lead, the planner's one look ahead unless a tuning set
-    another, stays unless one scores LEAD_GAIN more: on seven bosses it was
-    within a few fights of the best on most, and far off on Cyrus 1 (18 of
-    60 won against 42)."""
+    another, stays unless one scores LEAD_GAIN more, so that a dozen fights'
+    luck does not move it."""
     team = tuple(team)
     own = plteam.tuned(st, team)[1]
     if own is None:
