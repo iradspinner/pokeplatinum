@@ -848,11 +848,13 @@
   "galactic_grunt_spear_pillar_1": {
     "name": "Ian renamed the Veilstone and Spear Pillar grunts Officers Tyche and Hermes, 2026-10-29",
     "messages": "Tyche's defeat line calls her an officer, not a grunt (Ian, 2026-10-29)",
-    "party": "the climb's lower levels, on Ian's answer (docs/oxide/galactic-split-plan.md), 2026-12-22"
+    "party": "the climb's lower levels, on Ian's answer (docs/oxide/galactic-split-plan.md), 2026-12-22",
+    "ai_flags": "Check HP off, so they explode more (Ian, 2026-12-24)"
   },
   "galactic_grunt_spear_pillar_2": {
     "name": "Ian renamed the Veilstone and Spear Pillar grunts Officers Tyche and Hermes, 2026-10-29",
-    "party": "the climb's lower levels, on Ian's answer (docs/oxide/galactic-split-plan.md), 2026-12-22"
+    "party": "the climb's lower levels, on Ian's answer (docs/oxide/galactic-split-plan.md), 2026-12-22",
+    "ai_flags": "Check HP off, so they explode more (Ian, 2026-12-24)"
   },
   "galactic_grunt_team_galactic_eterna_building_1f_1": {
     "party": "edited in the OxiDex team builder, 2026-10-29"

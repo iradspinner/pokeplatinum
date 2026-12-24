@@ -1,12 +1,12 @@
 # The unworked teams, finished
 
-A data pass of 2026-12-24 on the teams `test_rulings.py` found unfinished. Ian asked for all of them, with little time spent on the optional ones, since they may change later. Drafts until he approves them.
+A data pass of 2026-12-24 on the teams `test_rulings.py` found unfinished. Ian asked for all of them, with little time spent on the optional ones, since they may change later. He approved them the same day.
 
 Every Pokemon below now has its own item, nature, ability and four moves. No one-hit KO move is left on any trainer the player meets in a first run. The self-playing kit fought each optional team four times and the Spear Pillar pair eight times on the final natures, with no fault. How hard the teams are was not measured.
 
 ## Spear Pillar: Tyche and Hermes
 
-Only the natures are new. The sets are as they were.
+The natures are new and the Check HP flag is off. The sets are as they were.
 
 ### Officer Tyche
 
@@ -20,11 +20,11 @@ Only the natures are new. The sets are as they were.
 
 | Pokemon | Lv | Item | Ability | Nature | Moves | Why this nature |
 |---|---:|---|---|---|---|---|
-| Electrode | 60 | Focus Sash | Static | Mild | Explosion, Thunder Wave, Thunder, Light Screen | It threw Thunder 46 times and exploded twice in 12 test battles, so its power goes there. The Focus Sash covers the lost Defense. |
+| Electrode | 60 | Focus Sash | Static | Mild | Explosion, Thunder Wave, Thunder, Light Screen | It threw Thunder 46 times and exploded twice in 12 test battles with Check HP on, so its power goes there. The Focus Sash covers the lost Defense. |
 | Shiftry | 60 | Tanga Berry | Chlorophyll | Naughty | Explosion, Swords Dance, Rock Slide, Leaf Storm | More from Rock Slide, its favourite move, without weakening Leaf Storm. |
 | Dodrio | 61 | Salac Berry | Quick Feet | Adamant | Brave Bird, Double-Edge, Endure, Flail | Power, since its Salac Berry gives the Speed. |
 
-One thing the kit showed: their idea is Protect beside Explosion, but in 12 battles they exploded three times. The Check HP flag holds the move back until the user is nearly down. Dropping the flag is the dial, and it is not turned here.
+Their idea is Protect beside Explosion. With the Check HP flag they exploded three times in 12 kit battles, since it holds the move back until the user is nearly down. Ian took the flag off on 2026-12-24, and they then exploded seven times in 12.
 
 ## The optional trainers
 
