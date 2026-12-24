@@ -1437,6 +1437,10 @@ TEXT_ENTRIES_DIVERGED[TEXT_BANK_ABILITY_DESCRIPTIONS].update({
 TEXT_ENTRIES_DIVERGED[TEXT_BANK_ITEM_DESCRIPTIONS].update({
     entry: "a TM or HM's description follows its move, which the TM pass sets"
     for entry in range(328, 428)})
+# Charon's fight (Ian, 2026-12-24) put the slip of paper with his code in the
+# common scripts' bank (213), in a slot the base ROM left as garbage.
+TEXT_ENTRIES_DIVERGED.setdefault(213, {})[255] = (
+    "Charon's code, in a slot the base ROM left unused")
 
 # Banks with an unchanged message count that this importer deliberately leaves
 # alone, with why.
@@ -1491,8 +1495,9 @@ TEXT_BANKS_SKIPPED = {
          "(Ian, 2026-12-22)",
     261: "the grunts, Looker and Buck speak of the second Red Chain "
          "(Ian, 2026-12-22)",
-    262: "Mars, Jupiter and Charon speak of the second Red Chain, and Buck warns of Charon "
-         "(Ian, 2026-12-22 and 24)",
+    262: "Mars, Jupiter and Charon speak of the second Red Chain "
+         "(Ian, 2026-12-22)",
+    263: "Buck warns that Charon might fight (Ian, 2026-12-24)",
     264: "Charon and Looker speak of the second Red Chain, and Charon fights with his code "
          "(Ian, 2026-12-22 and 24)",
 }
