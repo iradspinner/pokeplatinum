@@ -759,6 +759,8 @@ table.facts td { padding: 1px 0; }
    main[hidden] hides it. */
 #calcmain { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; }
 #calcmain > iframe { grid-row: 3; }
+#likemain { grid-template-columns: 1fr; }
+#likeframe { width: 100%; height: 100%; border: 0; display: block; background: var(--ground); }
 /* The Sync bridge's save bar (savewatch.py): the file the calculator's Sync
    reads, and what the OxiDex last read from it. */
 #savebar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px;
@@ -1260,6 +1262,7 @@ table.btpool .how { color: var(--dim); font-size: 13px; }
     <button data-view="dex">Dex</button>
     <button data-view="moves">Moves</button>
     <button data-view="trainers">Trainers</button>
+    <button data-view="likelihood" title="How likely a run is to have each Pokemon, and which come together">Likelihood</button>
     <button data-view="calc">Calc</button>
     <button data-view="battle" title="Play a line turn by turn against a trainer, on the readings' simulator and AI">Battle</button>
     <!-- The Box sim's tab is hidden, by Ian's word of 2026-12-23: its "worth"
@@ -1398,6 +1401,8 @@ table.btpool .how { color: var(--dim); font-size: 13px; }
      walking order, split by split, with its trainers, items, rewards, wild
      tables and in-game checks. The splits and zones on the left; the chosen
      split's zones in the middle. -->
+<!-- Which Pokemon a run ends up with (likelihood.py), a page of its own. -->
+<main id="likemain" hidden><iframe id="likeframe" title="Likelihood map"></iframe></main>
 <main id="alphamain" hidden>
   <section id="alphanav"></section>
   <section id="alphamid"><p class="sub">Loading the checklist…</p></section>
@@ -2318,7 +2323,7 @@ function parseHash() {
   if (view === "dex") return { view, species: key };
   if (view === "moves") return { view, move: key };
   if (view === "trainers") return { view, trainer: key };
-  if (view === "calc" || view === "sim" || view === "alpha") return { view };
+  if (view === "calc" || view === "sim" || view === "alpha" || view === "likelihood") return { view };
   if (view === "battle") return { view, line: key, node: kind };
   return null;
 }
@@ -4717,7 +4722,7 @@ async function setView(view) {
   VIEW = view;
   $("nav#views").querySelectorAll("button").forEach(b =>
     b.classList.toggle("on", b.dataset.view === view));
-  $("main:not(#dexmain):not(#movemain):not(#calcmain):not(#simmain):not(#trainmain):not(#alphamain):not(#btmain)").hidden = view !== "tables";
+  $("main:not(#dexmain):not(#movemain):not(#calcmain):not(#simmain):not(#trainmain):not(#alphamain):not(#btmain):not(#likemain)").hidden = view !== "tables";
   // The strip's figures are about the encounter tables and nothing else, so
   // the other tabs have its height back.
   $("#simmain").hidden = view !== "sim";
@@ -4730,6 +4735,14 @@ async function setView(view) {
   $("#dexmain").hidden = view !== "dex";
   $("#movemain").hidden = view !== "moves";
   $("#calcmain").hidden = view !== "calc";
+  $("#likemain").hidden = view !== "likelihood";
+  // Its page asks for the figures when it loads, and again each time the tab
+  // is shown, since a table may have been edited meanwhile.
+  if (view === "likelihood") {
+    const frame = $("#likeframe");
+    if (!frame.getAttribute("src")) frame.src = "likelihood.html";
+    else if (frame.contentWindow.likelihoodShown) frame.contentWindow.likelihoodShown();
+  }
   if (view === "calc") drawCalcBar();
   if (view === "calc" && CALCSHOWS === "own" && !$("#calcframe").getAttribute("src"))
     $("#calcframe").src = CALC_URL;

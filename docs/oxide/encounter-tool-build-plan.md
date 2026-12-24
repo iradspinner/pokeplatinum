@@ -75,6 +75,7 @@ PYTHONPATH=. python3 -m tools.oxide.encounters.test_step2  # expect 19/19
 PYTHONPATH=. python3 -m tools.oxide.encounters.test_step3  # expect 36/36
 PYTHONPATH=. python3 -m tools.oxide.encounters.test_step5  # expect 25/25
 PYTHONPATH=. python3 -m tools.oxide.encounters.test_sim    # expect 19/19, the Box sim
+PYTHONPATH=. python3 -m tools.oxide.encounters.test_likelihood # expect 12/12, the Likelihood tab, ~40 s
 PYTHONPATH=. python3 -m tools.oxide.encounters.test_trainers   # expect 46/46; the save check needs the packer built (make rom), and the last check a quiet checkout
 PYTHONPATH=. python3 -m tools.oxide.encounters.test_coverage   # expect 30/30, the Trainers tab's type coverage tables (coverage.py)
 PYTHONPATH=. python3 -m tools.oxide.encounters.test_saves      # expect 5/5
