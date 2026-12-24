@@ -1809,6 +1809,15 @@ def main():
         428: "Lopunny gains Lopunny M",
     }
 
+    # Species whose own evolution Ian changed since the base ROM.
+    EVOLUTIONS_DIVERGED = {
+        300: "Skitty evolves by levelling up knowing Charm (Ian, 2026-12-24)",
+    }
+
+    # Species whose wild ones held an evolution item, which Ian took off. The
+    # set is verify_narcs.py's, so the two tools cannot disagree.
+    from verify_narcs import WILD_EVOLUTION_ITEMS_REMOVED
+
     # Species whose trade evolutions element 8 stripped, since the base ROM's
     # level-up routes to the same species made them unreachable. Re-importing
     # the base ROM's list would put the trade entries back.
@@ -1995,6 +2004,8 @@ def main():
         elif i in TRADE_EVOLUTIONS_STRIPPED:
             log.append((d, [f"evolutions not carried over, {TRADE_EVOLUTIONS_STRIPPED[i]}'s "
                             f"trade entries were stripped (element 8); the rest of the record still is"]))
+        elif i in EVOLUTIONS_DIVERGED:
+            log.append((d, [f"evolutions: diverged, left alone ({EVOLUTIONS_DIVERGED[i]})"]))
         else:
             new["evolutions"] = decode_evolutions(be[i]); old["evolutions"] = decode_evolutions(ve[i])
         # nested keys expressed with dots need to become real nesting for flatten()
@@ -2022,6 +2033,12 @@ def main():
             old.pop("base_stats")
             log.append((os.path.relpath(os.path.join(d, "data.json"), ROOT),
                         [f"base_stats: diverged, left alone ({BASE_STATS_DIVERGED[i]})"]))
+        if i in WILD_EVOLUTION_ITEMS_REMOVED:
+            new.pop("held_items")
+            old.pop("held_items")
+            log.append((os.path.relpath(os.path.join(d, "data.json"), ROOT),
+                        ["held_items: diverged, left alone (no wild Pokemon holds an evolution item; "
+                         "Ian, 2026-12-24)"]))
         if i in ABILITIES_DIVERGED:
             new.pop("abilities")
             old.pop("abilities")

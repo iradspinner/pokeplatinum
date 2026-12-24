@@ -356,6 +356,23 @@ def named_levels(t):
         yield "charmander", f"learns Dragon Rage at {early}"
 
 
+def wild_evolution_items(t):
+    # Every item some evolution uses, read from the evolutions themselves, so a
+    # new line's stone is covered the day it goes in.
+    evolving = {part for sp in t.species.values() for evolution in sp.get("evolutions") or []
+                for part in evolution if str(part).startswith("ITEM_")}
+    for name, sp in t.species.items():
+        held = sorted(evolving & set((sp.get("held_items") or {}).values()))
+        if held:
+            yield name, "a wild one can hold " + ", ".join(held)
+
+
+def named_evolutions(t):
+    evolutions = t.species["skitty"]["evolutions"]
+    if evolutions != [["EVO_LEVEL_KNOW_MOVE", "MOVE_CHARM", "SPECIES_DELCATTY"]]:
+        yield "skitty", f"evolves by {evolutions}, not by levelling up knowing Charm"
+
+
 def banned_items(t):
     for item, where in sorted(set(t.items())):
         if NEVER_ITEMS.match(item):
@@ -389,6 +406,8 @@ RULES = [
     ("weather-abilities", "no regular ability controls weather", weather_abilities),
     ("hidden-gifts", "no script gives a hidden ability", hidden_gifts),
     ("named-levels", "Gabite's Earthquake at 66, no Dragon Rage on Charmander", named_levels),
+    ("wild-evolution-items", "no wild Pokemon holds an evolution item", wild_evolution_items),
+    ("named-evolutions", "Skitty evolves by levelling up knowing Charm", named_evolutions),
     ("banned-items", "no Life Orb, Choice item, Focus Sash, Gold Bottle Cap or vitamin to be had", banned_items),
     ("rare-items", "Mints, Caps, the Ability Patch and the Ice Stone only where Ian put them", rare_items),
 ]
@@ -407,6 +426,8 @@ def plant_breaks(t):
     t.species["bidoof"]["abilities"][0] = "ABILITY_DRIZZLE"
     t.species["sylveon"]["abilities"][:2] = ["ABILITY_CUTE_CHARM"] * 2
     t.species["gabite"]["learnset"]["by_level"].append([30, "MOVE_EARTHQUAKE"])
+    t.species["beldum"]["held_items"]["rare"] = "ITEM_METAL_COAT"
+    t.species["skitty"]["evolutions"] = [["EVO_USE_ITEM", "ITEM_MOON_STONE", "SPECIES_DELCATTY"]]
     t.moves["outrage"]["power"] = 120
     t.moves["hyper_beam"]["effect"]["type"] = "BATTLE_EFFECT_RECHARGE_AFTER"
     t.moves["bullet_seed"]["power"] = 10
@@ -419,6 +440,7 @@ def plant_breaks(t):
             "player-moves": "bidoof", "tm-list": "TM17", "move-numbers": "outrage", "move-turns": "hyper_beam",
             "multi-hit": "bullet_seed", "setup-pp": "swords_dance", "named-abilities": "sylveon",
             "weather-abilities": "bidoof", "hidden-gifts": town, "named-levels": "gabite",
+            "wild-evolution-items": "beldum", "named-evolutions": "skitty",
             "banned-items": f"ITEM_LIFE_ORB in {town}", "rare-items": f"ITEM_BOLD_MINT in {town}"}
 
 
