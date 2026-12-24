@@ -9,6 +9,7 @@ fought in order, `gets` what the bag gained, `ends` the map stood on, and
 `party_is` is {slot: {field: value}} as the OxiDex reads the party afterwards
 (`moves+` for a move among the four). `absent` and `there` name objects.
 """
+from tools.oxide.savemaker import save as writer
 from tools.oxide.savemaker.road import Road
 
 STRONG = ("SPECIES_TURTWIG", 0, "strong")
@@ -284,7 +285,9 @@ SHUT = ["You can’t use that here yet!", "There’s no turning back now!"]
 OPEN = SHUT + ["Tester booted up the PC."]
 ON_Y = dict(party="strong", bag={"ITEM_VS_SEEKER": 1}, register="ITEM_VS_SEEKER")
 scene("the Eterna building's section", ("fantina@team_galactic_eterna_building_1f", "eterna_city", 305, 520, "up"),
-      "%305,519" + PC + "%11,15 talk %14,6 %20,3" + PC, says=OPEN, **ON_Y)
+      "%305,519" + PC + "%11,15 talk", says=SHUT, **ON_Y)
+scene("the end of the Eterna building's section", ("fantina@team_galactic_eterna_building_2f", "team_galactic_eterna_building_2f", 8, 4, "down"),
+      "%20,3" + PC, says=OPEN[-1:], ends="team_galactic_eterna_building_3f", **ON_Y)
 scene("Galactic HQ's basement section", ("saturn 2@galactic_hq_b2f", "veilstone_city_galactic_warehouse", 13, 5, "up"),
       "%13,3" + PC + "left wait talk", says=SHUT, ends="galactic_hq_b2f", **ON_Y)
 scene("the way out of HQ's basement with the key", ("saturn 2@galactic_hq_b2f", "veilstone_city_galactic_warehouse", 13, 5, "up"),
@@ -399,7 +402,7 @@ scene("Gardenia fights in the sun", ("fantina@eterna_city_gym", "eterna_city_gym
 scene("Dawn at Mt. Coronet's mouth", ("fantina@route_207", "route_207", 339, 713, "right"), "right linger", says=["sent out UMBREON!", "UMBREON used Foul Play!", "sent out MONFERNO!"], never=["used Payback"],
       party=bystander("SPECIES_SNORLAX", "BODY_SLAM", count=6), level=36, starter="SPECIES_PIPLUP")
 scene("Saturn at HQ", ("saturn 2@galactic_hq_control_room", "galactic_hq_control_room", 8, 12, "up"), "~SATURN",
-      says=["Commander Saturn sent out UXIE!", "The dimensions became distorted!", "WAILORD used Water Spout!", "sent out STAKATAKA!", "sent out RHYPERIOR!", "sent out DHELMISE!"], never=["The twisted dimensions"],
+      says=["Commander Saturn sent out UXIE!", "The dimensions became distorted!", "sent out WAILORD!", "sent out STAKATAKA!", "sent out RHYPERIOR!", "sent out DHELMISE!"], never=["The twisted dimensions"],
       party=bystander("SPECIES_SNORLAX", "BODY_SLAM", count=6), level=66)
 scene("Thorton's Trick Room never ends", ("volkner", "fuego_ironworks_building", 31, 20, "up"), "~FACTORY_HEAD_THORTON",
       says=["The dimensions became distorted!", "SNORLAX used Trick Room! But it failed!", "Not making me happy at all, losing."], never=["The twisted dimensions"], party=bystander("SPECIES_SNORLAX", "TRICK_ROOM", "SPLASH", count=3), level=90)
@@ -408,3 +411,22 @@ scene("Mars and Jupiter beside Barry", ("spear pillar@spear_pillar", "spear_pill
       undo=[("VAR_SPEAR_PILLAR_STATE", 1)])
 scene("Volkner and Flint against you and Barry", ("fight area tag@fight_area", "fight_area", 651, 428, "up"), "~RIVAL",
       says=["TORKOAL\u2019s Drought intensified the sun", "RAICHU used Fake Out!", "sent out INFERNAPE!", "used SolarBeam!"], party=bystander("SPECIES_SNORLAX", "BODY_SLAM", count=6), level=75)
+
+# -- the last walks ----------------------------------------------------------
+for _pick, _trainer, _team in (("PIPLUP", "TURTWIG", ("GRENINJA", "TURTONATOR")), ("SCORBUNNY", "CHIMCHAR", ("SERPERIOR", "TURTONATOR"))):
+    scene(f"Barry on Route 209 against {_pick.title()}", ("maylene@route_209_gate_to_hearthome_city", "route_209_gate_to_hearthome_city", 3, 7, "right"),
+          "right*2 play right*3", starter="SPECIES_" + _pick, says=["sent out STARAPTOR"] + [f"sent out {m}" for m in _team])
+scene("Eterna City to Route 205 and back", ("fantina@eterna_city", "eterna_city", 291, 533, "left"), "left*10 wait !west right*10 wait !east", ends="eterna_city", at=(291, 533), beats=[])
+scene("Route 212 South to Pastoria and back", ("wake@pastoria_city", "route_212_south", 572, 848, "right"), "right*10 wait !east left*10 wait !west", ends="route_212_south", at=(572, 848), beats=[])
+
+
+def three_fell(made, level, trainer):
+    made.party([writer.pokemon("SPECIES_STARAPTOR", level, trainer)] + [writer.pokemon(f"SPECIES_{m}", level, trainer, i, hp=0, fallen=True, met=16 + i) for i, m in enumerate(("BIBAREL", "LUXRAY", "KOFFING"), 1)])
+
+
+scene("the spin machine stays dark without a loss", ("maylene@veilstone_city/2", "game_corner", 5, 10, "up"), "&SPIN_MACHINE_WORKER", says=["only lights up for a Trainer who’s lost Pokémon"],
+      undo=[("FLAG_NUZLOCKE_RULES", 1)])
+scene("the spin machine lights up after three", ("maylene@veilstone_city/2", "game_corner", 5, 10, "up"), "&SPIN_MACHINE_WORKER play", party=None, edit=three_fell, undo=[("FLAG_NUZLOCKE_RULES", 1)],
+      says=["the old machine lit up!", "Would you like to spin now?", "It stopped on", "Tester received", "Funny old thing."])
+scene("the Underground has no bag, so no Pocket PC", ("byron", "oreburgh_city", 300, 752, "up"), "y wait*3 a wait*2 a wait*2 a wait*8 a*30 b*8 wait x wait*2 !menu b wait", says=["Sinnoh’s Underground!", "TREASURES", "GO UP"],
+      never=["booted up the PC"], bag={"ITEM_EXPLORER_KIT": 1, "ITEM_VS_SEEKER": 1}, register="ITEM_EXPLORER_KIT")

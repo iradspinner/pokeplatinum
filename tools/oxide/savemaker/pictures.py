@@ -62,7 +62,7 @@ picture("Fairy summary", PLACE, SUMMARY + "!info", party=["SPECIES_CLEFAIRY"])
 picture("Fairy dex", PLACE, "x wait a wait*4 !list a wait*4 !page", party=["SPECIES_CLEFAIRY"])
 picture("Arceus with the Pixie Plate", PLACE, BAG + "a wait !ask a wait*3 a wait*3 !gave a wait b wait*2 b wait*2 b wait x wait up wait a wait*3 a wait*2 a wait*4 !summary",
         bag={"ITEM_PIXIE_PLATE": 1}, party=[("SPECIES_ARCEUS", ["MOVE_JUDGMENT"])])
-picture("Arceus in battle with the Pixie Plate", GRASS, "wait*3 !battle", meet=(None, "left", "right"), party=[("SPECIES_ARCEUS", ["MOVE_JUDGMENT"], None, None, 0, "ITEM_PIXIE_PLATE")])
+picture("Arceus in battle with the Pixie Plate", GRASS, "wait*8 !battle", meet=(None, "left", "right"), party=[("SPECIES_ARCEUS", ["MOVE_JUDGMENT"], None, None, 0, "ITEM_PIXIE_PLATE")])
 
 
 def app(number):
@@ -89,7 +89,7 @@ def fallen(made, level, trainer):
 
 picture("the mark of the fallen", PLACE, PARTY + "!party right wait a wait*2 a wait*4 right wait*2 !memo b wait*3 b wait*2 b wait b wait*2 y wait*2 a wait a wait*2 a wait down*2 a wait*4 !box",
         edit=fallen, bag={"ITEM_VS_SEEKER": 1}, register="ITEM_VS_SEEKER", **RULES)
-picture("Move Relearner", ("wake", "pastoria_city_east_house", 8, 5, "up"), "a wait*3 a wait*3 a wait*3 a wait*3 a wait*3 !ask a wait*3 a wait*4 a wait*3 a wait*4 !m1 a wait*4 !m2 down*2 wait !m3", bag={"ITEM_HEART_SCALE": 3},
+picture("Move Relearner", ("wake", "pastoria_city_east_house", 8, 5, "up"), "a wait*3 a wait*3 a wait*3 a wait*3 a wait*3 !ask a wait*3 a wait*4 a wait*3 a wait*4 !m1 a wait*4 !m2 down*2 wait !m3 a wait*4 !m4 a wait*4 !m5", bag={"ITEM_HEART_SCALE": 3},
         party=["SPECIES_CORVIKNIGHT"])
 NEW = ("ABILITY_SHIELD ABSORB_BULB AIR_BALLOON ASSAULT_VEST BINDING_BAND CELL_BATTERY CLEAR_AMULET COVERT_CLOAK EJECT_BUTTON EVIOLITE FAIRY_FEATHER LOADED_DICE "
        "MIRROR_HERB PIXIE_PLATE PUNCHING_GLOVE RED_CARD RING_TARGET ROCKY_HELMET SAFETY_GOGGLES WEAKNESS_POLICY ICE_STONE").split()
@@ -121,14 +121,14 @@ for _box in range(12, 16):
         made.put(writer.BOXES, "PCBoxes.wallpapers", bytes([number]))
     picture(f"wallpaper {_box + 1}", PLACE, STORAGE + "!box", edit=papered, bag={"ITEM_VS_SEEKER": 1}, register="ITEM_VS_SEEKER")
 CARED = dict(party=["SPECIES_STARAPTOR"])
-picture("the Ability Capsule", PLACE, BAG + "right wait a wait a wait*2 !choose a wait*3 !ask a wait*3 !done", bag={"ITEM_ABILITY_CAPSULE": 1}, **CARED)
+picture("the Ability Capsule", PLACE, BAG + "right wait a wait a wait*2 !choose a wait*3 !ask a wait*3 !done", bag={"ITEM_ABILITY_CAPSULE": 1}, party=["SPECIES_SNORLAX"])
 picture("the Ability Patch", PLACE, BAG + "right wait a wait a wait*2 !choose a wait*3 !ask a wait*3 !done", bag={"ITEM_ABILITY_PATCH": 1}, **CARED)
 picture("the Adamant Mint", PLACE, BAG + "right wait a wait a wait*2 !choose a wait*3 !ask a wait*3 !done", bag={"ITEM_ADAMANT_MINT": 1}, **CARED)
 picture("the Bottle Cap", PLACE, BAG + "a wait a wait*2 !choose a wait*3 !ask a wait*3 !done a wait*3 !more", bag={"ITEM_BOTTLE_CAP": 1}, **CARED)
 
 
 for _move in ("DIG", "DIVE", "SKY_ATTACK"):
-    picture(f"{_move} drawn", GRASS, "wait*6 a wait a wait a " + " ".join(f"tick*2 !{n:02}" for n in range(30)), meet=(None, "left", "right"), party=[("SPECIES_MEW", ["MOVE_" + _move])], level=5)
+    picture(f"{_move} drawn", GRASS, "wait*6 a wait a wait a " + " ".join(f"tick*2 !{n:02}" for n in range(30)), meet=("SPECIES_WOOLOO", "left", "right"), party=[("SPECIES_MEW", ["MOVE_" + _move])], level=5)
 picture("few PP", PLACE, SUMMARY + "right*3 wait !page left wait !other", party=[("SPECIES_MEW", ["MOVE_MINIMIZE", "MOVE_BULK_UP", "MOVE_SCREECH", "MOVE_SPITE"])])
 picture("the retypes", PLACE, SUMMARY + " ".join(f"!{n} down wait*2" for n in range(6)),
         party=["SPECIES_" + n for n in ("CHARIZARD", "NINETALES", "ELECTIVIRE", "TYRANITAR", "SCEPTILE", "FLYGON")])

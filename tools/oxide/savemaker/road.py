@@ -18,6 +18,7 @@ class Road:
         self.game, self.field = game, required.Field(name.upper(), split)
         self.events = world.events(name.upper())
         self.warps = {(w["x"], w["z"]) for w in self.events["warp_events"]}
+        self.able = frozenset(self.field.can)
         self.shut = set()           # (tile, way) that would not let us pass
         self.used = set()           # doors of gates already walked through
         self.trod = []           # spots that answer a step, already tried
@@ -26,7 +27,9 @@ class Road:
     def around(self):
         """Puts everybody where they are now into the model."""
         graphics = {(o["x"], o["z"]): required.OBSTACLES.get(o["graphics_id"]) for o in self.events["object_events"]}
-        can, partners = self.field.can, self.game.followers()
+        partners = self.game.followers()
+        # The game refuses to climb or surf with somebody walking behind.
+        can = self.field.can = set(self.able) - ({"rock_climb", "surf"} if partners else set())
         self.field.objects = {(x, z): who for who, (x, z, _) in self.game.objects().items()
                               if who != 255 and who not in partners and not (graphics.get((x, z)) in can and graphics.get((x, z)) != "strength")}
 
@@ -150,6 +153,45 @@ class Road:
         self.shut = set()
         return True
 
+    def push(self, goal):
+        """Pushes the first boulder on the way ahead of the player until the
+        way is open. True if it moved."""
+        ids = {i for i, o in enumerate(self.events["object_events"])
+               if "strength" in self.able and required.OBSTACLES.get(o["graphics_id"]) == "strength"}
+        boulders = {(x, z): who for who, (x, z, _) in self.game.objects().items() if who in ids}
+        walls = self.field.objects
+        self.field.objects = {spot: who for spot, who in walls.items() if spot not in boulders}
+        way = self.plan(goal) or []
+        self.field.objects = walls
+        spot = next((t for t in way if t in boulders), None)
+        if spot is None:
+            return False
+        before = ([self.game.where()[1:]] + way)[way.index(spot)]
+        if self.game.where()[1:] != before and not self.travel({before}, limit=60):
+            return False
+        step = next(w for w, d in STEP.items() if d == (spot[0] - before[0], spot[1] - before[1]))
+        self.ride(False)
+        self.game.step(step)            # it is in the way, so this only turns
+        if self.game.free():
+            self.use()                  # asked once a map, and nothing after that
+        moved, stuck = False, 0
+        while stuck < 3:
+            was = self.game.objects()[boulders[spot]][:2]
+            self.game.repel()
+            self.game.step(step)
+            self.game.run(60)
+            self.game.settle()
+            if not self.game.free():
+                return True             # a battle; the walk goes on after it
+            if self.game.objects()[boulders[spot]][:2] == was:
+                stuck += 1              # it may still have been rolling from the last push
+                continue
+            moved, stuck = True, 0
+            self.around()
+            if self.plan(goal):
+                break
+        return moved
+
     def leave(self, doors):
         """Off this map by one of the doors. A mat needs a push the right way."""
         home = self.game.where()[0]
@@ -204,6 +246,7 @@ class Road:
     def travel(self, goal, limit=900):
         """Walks to any tile of goal. True on arrival, or once a door or a
         border has led off the map from beside one."""
+        self.tried = set()
         goal, home, patience = set(goal), self.game.where()[0], 2
         for _ in range(limit):
             if not self.game.free():
@@ -213,7 +256,7 @@ class Road:
                 return True
             self.around()
             way = self.plan(goal)
-            if way is None and (self.tread() or self.through()):
+            if way is None and (self.push(goal) or self.tread() or self.through()):
                 continue
             if way is None and self.shut and patience:
                 self.shut, patience = set(), patience - 1       # somebody may only have been passing
@@ -237,7 +280,8 @@ class Road:
                     if not self.game.free() or self.game.where()[1:] != there:
                         break
                     continue
-                if self.game.free() and not self.use():
-                    self.shut.add((at, there))
+                if self.game.free() and (not self.use() or (at, there) in self.tried):
+                    self.shut.add((at, there))          # nothing to use, or it was used and the way is still shut
+                self.tried.add((at, there))
                 break
         return False
