@@ -12,8 +12,8 @@ merges, builds the merged tree here (under a minute), runs the gate on that
 ROM, copies the ROM to `~/oxide-playtest` for Ian, and pushes only on a pass.
 The gate runs only the checks the landing can reach (Ian, 2026-10-13):
 about 20 seconds for docs alone, two to three minutes for one tool's suites,
-and every check, about five minutes, for a change to the game's data, the
-engine or the gate. `merge-branch.sh --full` runs every check whatever
+and every check for a change to the game's data, the engine or the gate (each
+PASS line gives its seconds; they run side by side since 2026-12-23). `merge-branch.sh --full` runs every check whatever
 changed; use it before step 15's reading, for the alpha ROM, and when Ian
 asks.
 
