@@ -1219,8 +1219,8 @@ static void LandDataManager_RenderLoadedMap(const u8 index, const LandDataManage
         MtxFx33 rotationMatrix = { FX32_ONE, 0, 0, 0, FX32_ONE, 0, 0, 0, FX32_ONE };
 
         // Platinum Oxide: vanilla draws all four loaded maps, and the screen often
-        // shows one or two. Two pictures a step leave no time for the others.
-        if (!FieldSmooth_IsEnabled() || GFXBoxTest_IsModelInView(landDataMan->loadedMaps[index]->mapRenderObj.resMdl, &position, &rotationMatrix, &scale)) {
+        // shows one or two. Skipping the rest is much of what keeps cities quick.
+        if (GFXBoxTest_IsModelInView(landDataMan->loadedMaps[index]->mapRenderObj.resMdl, &position, &rotationMatrix, &scale)) {
             Easy3D_DrawRenderObj(&landDataMan->loadedMaps[index]->mapRenderObj, &position, &rotationMatrix, &scale);
         }
     }

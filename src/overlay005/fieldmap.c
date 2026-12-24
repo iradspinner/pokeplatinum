@@ -746,8 +746,10 @@ static void FieldMap_Draw(FieldSystem *fieldSystem, BOOL halfway, BOOL followed)
         NNS_G3dGlbFlush();
     }
 
+    Easy3D_SkipOutOfView(TRUE);
     FieldEffectManager_Render(fieldSystem->fieldEffMan);
     BillboardLists_Draw();
+    Easy3D_SkipOutOfView(FALSE);
 
     if (FieldMap_InDistortionWorld(fieldSystem) == TRUE) {
         DistWorld_ApplyGiratinaSpritePalette(fieldSystem);

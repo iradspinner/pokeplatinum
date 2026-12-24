@@ -40,8 +40,8 @@
     "encounters_oreburgh_gate_1f": {
       "home": ["SPECIES_ZUBAT", "SPECIES_NACLI", "SPECIES_NOSEPASS"],
       "cameo": ["SPECIES_MAKUHITA", "SPECIES_NIDORAN_M", "SPECIES_PURRLOIN"],
-      "tail": ["SPECIES_ONIX", "SPECIES_GLIGAR"],
-      "note": "Oreburgh Gate's passage, its own floor (Ian, 2026-09-26): Zubat under the roof, Nacli and Nosepass at home in the salt, Onix and Larvitar as the 4% and 1%."
+      "tail": ["SPECIES_ONIX", "SPECIES_BONSLY"],
+      "note": "Oreburgh Gate's passage, its own floor (Ian, 2026-09-26): Zubat under the roof, Nacli and Nosepass at home in the salt, Onix and Bonsly as the 4% and 1%."
     },
     "encounters_oreburgh_gate_b1f": {
       "home": ["SPECIES_GEODUDE"],
