@@ -465,7 +465,8 @@ Basic_ScoreMoveEffectByEffect:
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_WEATHER_SNOW, ScoreMinus10
     // Oxide, vanilla fix (Ian, 2026-09-27): Basic never checked Rest.
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_REST, Basic_CheckRest
-    // Oxide, change (Ian, 2026-09-27): Oblivious now stops Taunt.
+    // Oxide, change (Ian, 2026-09-27): Oblivious now stops Taunt. Vanilla fix (Ian,
+    // 2026-12-24): so does a Taunt still running.
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_TAUNT, Basic_CheckTaunt
     PopOrEnd 
 
@@ -505,6 +506,10 @@ Basic_CheckRest_End:
     PopOrEnd 
 
 Basic_CheckTaunt:
+    // Oxide, vanilla fix (Ian, 2026-12-24). Taunt fails into a target already taunted, and
+    // Basic never looked, so a trainer could use it turn after turn. Score -10, as for Torment.
+    IfTargetIsTaunted ScoreMinus10
+
     // Oxide, change (Ian, 2026-09-27). Oblivious stops Taunt (the staples rulings), unless
     // Mold Breaker ignores it, so score -10.
     IfMoldBreakerIgnores AI_BATTLER_DEFENDER, Basic_CheckTaunt_End // Oxide: an Ability Shield holds against it

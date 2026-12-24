@@ -938,6 +938,8 @@ def _basic_effect(b, u, t, mv):
             return -10
         return -10 if u.ability != "Soundproof" and getattr(b, "uproar", 0) else 0
     if e == "TAUNT":                                                # Basic_CheckTaunt
+        if t.taunt:
+            return -10
         return -10 if not mold(u, t) and ability_of(b, u, t) == "Oblivious" else 0
     return 0
 
