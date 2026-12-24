@@ -100,10 +100,10 @@
             "level": 45,
             "item": "ITEM_AIR_BALLOON",
             "moves": [
-                "MOVE_THUNDERBOLT",
-                "MOVE_FLASH_CANNON",
-                "MOVE_TRI_ATTACK",
-                "MOVE_THUNDER_WAVE"
+                "MOVE_LOCK_ON",
+                "MOVE_THUNDER",
+                "MOVE_MIRROR_SHOT",
+                "MOVE_SIGNAL_BEAM"
             ],
             "iv_scale": 255,
             "nature": "NATURE_MODEST",

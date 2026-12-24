@@ -12,7 +12,7 @@
         {
             "species": "SPECIES_JUMPLUFF",
             "form": 0,
-            "level": 62,
+            "level": 60,
             "item": "ITEM_FOCUS_SASH",
             "moves": [
                 "MOVE_U_TURN",
@@ -29,13 +29,13 @@
         {
             "species": "SPECIES_STEELIX",
             "form": 0,
-            "level": 62,
+            "level": 60,
             "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_EARTHQUAKE",
-                "MOVE_IRON_HEAD",
-                "MOVE_STONE_EDGE",
-                "MOVE_ICE_FANG"
+                "MOVE_GYRO_BALL",
+                "MOVE_ROCK_SLIDE",
+                "MOVE_CRUNCH",
+                "MOVE_CURSE"
             ],
             "iv_scale": 255,
             "nature": "NATURE_ADAMANT",
@@ -46,13 +46,13 @@
         {
             "species": "SPECIES_AMPHAROS",
             "form": 0,
-            "level": 62,
+            "level": 60,
             "item": "ITEM_MAGNET",
             "moves": [
                 "MOVE_THUNDERBOLT",
                 "MOVE_POWER_GEM",
-                "MOVE_SIGNAL_BEAM",
-                "MOVE_FOCUS_BLAST"
+                "MOVE_ELECTROWEB",
+                "MOVE_COTTON_SPORE"
             ],
             "iv_scale": 255,
             "nature": "NATURE_MODEST",
@@ -63,13 +63,13 @@
         {
             "species": "SPECIES_STARMIE",
             "form": 0,
-            "level": 63,
+            "level": 61,
             "item": "ITEM_MYSTIC_WATER",
             "moves": [
-                "MOVE_SURF",
-                "MOVE_PSYCHIC",
-                "MOVE_ICE_BEAM",
-                "MOVE_THUNDERBOLT"
+                "MOVE_HYDRO_PUMP",
+                "MOVE_POWER_GEM",
+                "MOVE_CONFUSE_RAY",
+                "MOVE_LIGHT_SCREEN"
             ],
             "iv_scale": 255,
             "nature": "NATURE_TIMID",

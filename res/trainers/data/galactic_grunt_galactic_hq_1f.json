@@ -16,10 +16,10 @@
             "level": 56,
             "item": "ITEM_FOCUS_SASH",
             "moves": [
-                "MOVE_SPIKES",
-                "MOVE_WATERFALL",
-                "MOVE_POISON_JAB",
-                "MOVE_DESTINY_BOND"
+                "MOVE_BARB_BARRAGE",
+                "MOVE_AQUA_TAIL",
+                "MOVE_THUNDER_WAVE",
+                "MOVE_STOCKPILE"
             ],
             "iv_scale": 230,
             "nature": "NATURE_IMPISH",
@@ -48,10 +48,10 @@
             "level": 56,
             "item": "ITEM_MAGNET",
             "moves": [
-                "MOVE_VOLT_SWITCH",
-                "MOVE_CLOSE_COMBAT",
-                "MOVE_ICE_PUNCH",
-                "MOVE_WILD_CHARGE"
+                "MOVE_THUNDEROUS_KICK",
+                "MOVE_WILD_CHARGE",
+                "MOVE_SUCKER_PUNCH",
+                "MOVE_AGILITY"
             ],
             "iv_scale": 230,
             "nature": "NATURE_NAIVE",

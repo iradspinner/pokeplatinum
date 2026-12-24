@@ -5,73 +5,78 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT"
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_HARRASSMENT"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_PILOSWINE",
+            "species": "SPECIES_GLALIE",
             "form": 0,
-            "level": 54,
-            "item": "ITEM_EVIOLITE",
+            "level": 50,
+            "item": "ITEM_QUICK_CLAW",
             "moves": [
-                "MOVE_EARTHQUAKE",
-                "MOVE_ICE_FANG",
-                "MOVE_STEALTH_ROCK",
-                "MOVE_ICE_SHARD"
+                "MOVE_ICY_WIND",
+                "MOVE_BULLDOZE",
+                "MOVE_FOUL_PLAY",
+                "MOVE_POWER_GEM"
             ],
             "iv_scale": 240,
-            "nature": "NATURE_IMPISH",
+            "nature": "NATURE_BOLD",
             "ball_seal": 0,
-            "ability": 2
+            "ability": 1,
+            "gender": null
         },
         {
             "species": "SPECIES_QUAGSIRE",
             "form": 0,
-            "level": 54,
+            "level": 51,
             "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_EARTHQUAKE",
-                "MOVE_WATERFALL",
+                "MOVE_BULLDOZE",
+                "MOVE_AQUA_TAIL",
                 "MOVE_YAWN",
-                "MOVE_TOXIC"
+                "MOVE_GUNK_SHOT"
             ],
             "iv_scale": 240,
-            "nature": "NATURE_RELAXED",
+            "nature": "NATURE_SASSY",
             "ball_seal": 0,
-            "ability": 3
+            "ability": 1,
+            "gender": null
         },
         {
-            "species": "SPECIES_SWAMPERT",
+            "species": "SPECIES_ABOMASNOW",
             "form": 0,
-            "level": 54,
-            "item": "ITEM_RINDO_BERRY",
+            "level": 52,
+            "item": "ITEM_YACHE_BERRY",
             "moves": [
-                "MOVE_EARTHQUAKE",
-                "MOVE_WATERFALL",
-                "MOVE_ICE_PUNCH",
-                "MOVE_STONE_EDGE"
+                "MOVE_ICY_WIND",
+                "MOVE_WOOD_HAMMER",
+                "MOVE_HAMMER_ARM",
+                "MOVE_ICE_PUNCH"
             ],
             "iv_scale": 240,
-            "nature": "NATURE_BRAVE",
+            "nature": "NATURE_QUIET",
             "ball_seal": 0,
-            "ability": 2
+            "ability": 2,
+            "gender": null
         },
         {
-            "species": "SPECIES_MAMOSWINE",
+            "species": "SPECIES_PILOSWINE",
             "form": 0,
-            "level": 55,
-            "item": "ITEM_NEVERMELTICE",
+            "level": 53,
+            "item": "ITEM_EVIOLITE",
             "moves": [
-                "MOVE_EARTHQUAKE",
-                "MOVE_ICE_FANG",
-                "MOVE_ICE_SHARD",
-                "MOVE_KNOCK_OFF"
+                "MOVE_STOMPING_TANTRUM",
+                "MOVE_ICICLE_SPEAR",
+                "MOVE_ROCK_TOMB",
+                "MOVE_ENDEAVOR"
             ],
             "iv_scale": 240,
             "nature": "NATURE_LONELY",
             "ball_seal": 0,
-            "ability": 1
+            "ability": 2,
+            "gender": null
         }
     ],
     "messages": [

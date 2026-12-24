@@ -30,12 +30,12 @@
             "species": "SPECIES_KLEFKI",
             "form": 0,
             "level": 46,
-            "item": "ITEM_LIGHT_CLAY",
+            "item": "ITEM_IAPAPA_BERRY",
             "moves": [
-                "MOVE_REFLECT",
-                "MOVE_LIGHT_SCREEN",
-                "MOVE_THUNDER_WAVE",
-                "MOVE_FOUL_PLAY"
+                "MOVE_SPIKES",
+                "MOVE_PLAY_ROUGH",
+                "MOVE_SKITTER_SMACK",
+                "MOVE_TORMENT"
             ],
             "iv_scale": 240,
             "nature": "NATURE_CAREFUL",
@@ -80,10 +80,10 @@
             "level": 47,
             "item": "ITEM_KINGS_ROCK",
             "moves": [
-                "MOVE_AIR_SLASH",
+                "MOVE_SILVER_WIND",
+                "MOVE_ANCIENT_POWER",
                 "MOVE_DAZZLING_GLEAM",
-                "MOVE_NASTY_PLOT",
-                "MOVE_ROOST"
+                "MOVE_WISH"
             ],
             "iv_scale": 240,
             "nature": "NATURE_CALM",

@@ -33,9 +33,9 @@
             "item": "ITEM_SILVERPOWDER",
             "moves": [
                 "MOVE_X_SCISSOR",
-                "MOVE_CLOSE_COMBAT",
-                "MOVE_EARTHQUAKE",
-                "MOVE_STONE_EDGE"
+                "MOVE_REVENGE",
+                "MOVE_THRASH",
+                "MOVE_FOCUS_ENERGY"
             ],
             "iv_scale": 255,
             "nature": "NATURE_LAX",

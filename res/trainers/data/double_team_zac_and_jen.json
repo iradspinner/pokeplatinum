@@ -79,10 +79,10 @@
             "level": 44,
             "item": "ITEM_WACAN_BERRY",
             "moves": [
-                "MOVE_WATERFALL",
-                "MOVE_BOUNCE",
-                "MOVE_DRAGON_DANCE",
-                "MOVE_EARTHQUAKE"
+                "MOVE_AQUA_TAIL",
+                "MOVE_THRASH",
+                "MOVE_TAUNT",
+                "MOVE_PAYBACK"
             ],
             "iv_scale": 214,
             "nature": "NATURE_BRAVE",

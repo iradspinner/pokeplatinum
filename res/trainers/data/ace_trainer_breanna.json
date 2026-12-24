@@ -15,10 +15,10 @@
             "level": 50,
             "item": "ITEM_MENTAL_HERB",
             "moves": [
-                "MOVE_TRICK_ROOM",
-                "MOVE_GYRO_BALL",
-                "MOVE_EARTHQUAKE",
-                "MOVE_PSYCHIC"
+                "MOVE_FLASH_CANNON",
+                "MOVE_EXTRASENSORY",
+                "MOVE_CONFUSE_RAY",
+                "MOVE_IMPRISON"
             ],
             "iv_scale": 255,
             "nature": "NATURE_SASSY",
