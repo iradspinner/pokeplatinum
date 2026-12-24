@@ -13,11 +13,13 @@ python3 -m tools.oxide.savemaker.checks --sheets /tmp/seen [part of a name ...] 
 python3 -m tools.oxide.savemaker.roads --jobs 3             # walks the mandatory fights, 42 map crossings, about half an hour
 python3 -m tools.oxide.savemaker.walls                      # trainers who could seal the road, no emulator
 python3 -m tools.oxide.savemaker.pictures /tmp/pics [name]  # the screens a person should look at
+python3 -m tools.oxide.savemaker.smooth [name]              # the smoothed overworld against the plain one, 1 minute
 ```
 
 Name the checks a change can reach instead of playing them all. A run reads the
 code as it goes, so do not edit these files during one. `OXIDE_BUILD=build-testkit`
-points every command at the test kit's ROM.
+points every command at the test kit's ROM, and `OXIDE_SMOOTH=1` plays any of them
+with UNLOCK FPS on ALWAYS.
 
 ## How it works
 

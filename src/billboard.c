@@ -2,6 +2,7 @@
 
 #include "billboard_vram_transfer.h"
 #include "easy3d.h"
+#include "field_smooth.h"
 #include "heap.h"
 
 enum BillboardAnimStatus {
@@ -98,6 +99,7 @@ void Billboard_Reset(Billboard *billboard)
     billboard->prev = NULL;
     billboard->draw = FALSE;
     billboard->callback = NULL;
+    billboard->smoothSlot.step = 0;
 }
 
 void BillboardLists_Create(int count, enum HeapID heapID)
@@ -266,7 +268,9 @@ static void BillboardList_Draw(BillboardList *list)
                 rotMatrix = &identityMatrix;
             }
 
+            FieldSmooth_SetSlot(&billboard->smoothSlot);
             Easy3D_DrawRenderObj(&billboard->renderObj, &billboard->pos, rotMatrix, &billboard->scale);
+            FieldSmooth_SetSlot(NULL);
             ReleaseVRAMKeysAndModelSet(billboard);
         }
 
@@ -469,6 +473,7 @@ Billboard *BillboardList_Append(const BillboardTemplate *template)
     billboard->animNum = 0;
     billboard->draw = TRUE;
     billboard->state = BILLBOARD_STATE_INITIALIZED;
+    billboard->smoothSlot.step = 0;
 
     SetAndAppendBillboard(billboard, template->resources);
 

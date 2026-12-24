@@ -11,6 +11,7 @@
 #include "overlay005/model_attributes.h"
 
 #include "easy3d.h"
+#include "field_smooth.h"
 #include "fx_util.h"
 #include "gfx_box_test.h"
 #include "heap.h"
@@ -26,6 +27,11 @@ typedef struct {
     VecFx32 scale;
     int dummy28[2];
 } MapPropFile;
+
+// Platinum Oxide: the props a script places can move (the Great Marsh tram, a
+// lift), and the overworld may draw them between steps (field_smooth.h). There
+// is one list of them, so its slots are kept here and not in every MapProp.
+static SmoothSlot sPropSmoothSlots[MAX_LOADED_MAP_PROPS];
 
 MapPropManager *MapPropManager_New(const u8 heapID)
 {
@@ -48,6 +54,7 @@ void MapPropManager_Init(MapPropManager *mapPropManager)
 
         mapPropManager->loadedProps[i].modelID = 0;
         mapPropManager->loadedProps[i].loaded = FALSE;
+        mapPropManager->loadedProps[i].inView = FALSE;
         mapPropManager->loadedProps[i].hidden = FALSE;
         mapPropManager->loadedProps[i].applyRotation = FALSE;
         mapPropManager->loadedProps[i].position = nullVector;
@@ -64,6 +71,7 @@ void MapPropManager_ClearOne(int index, MapPropManager *mapPropManager)
 
     mapPropManager->loadedProps[index].modelID = 0;
     mapPropManager->loadedProps[index].loaded = FALSE;
+    mapPropManager->loadedProps[index].inView = FALSE;
     mapPropManager->loadedProps[index].hidden = FALSE;
     mapPropManager->loadedProps[index].applyRotation = FALSE;
     mapPropManager->loadedProps[index].position = nullVector;
@@ -91,6 +99,7 @@ void MapPropManager_Load(NARC *landDataNARC, const int mapPropFilesSize, AreaDat
         if (i < mapPropFilesCount) {
             loadedProp->modelID = mapPropFiles[i].modelID;
             loadedProp->loaded = TRUE;
+            loadedProp->inView = FALSE;
             loadedProp->applyRotation = FALSE;
             loadedProp->position = mapPropFiles[i].position;
             loadedProp->rotation = mapPropFiles[i].rotation;
@@ -108,6 +117,7 @@ void MapPropManager_Load(NARC *landDataNARC, const int mapPropFilesSize, AreaDat
 
             loadedProp->modelID = 0;
             loadedProp->loaded = FALSE;
+            loadedProp->inView = FALSE;
             loadedProp->applyRotation = FALSE;
             loadedProp->position = nullVector;
             loadedProp->rotation = nullVector;
@@ -122,6 +132,7 @@ void MapPropManager_Load(NARC *landDataNARC, const int mapPropFilesSize, AreaDat
 
 void MapPropManager_Render(const VecFx32 *positionOffset, const AreaDataManager *areaDataManager, const BOOL applyAttrsToModel, ModelAttributes *const modelAttrs, MapPropManager *mapPropManager)
 {
+    BOOL halfway = FieldSmooth_IsHalfway();
     VecFx32 position;
     MtxFx33 rotationMatrix = {
         FX32_ONE,
@@ -147,11 +158,17 @@ void MapPropManager_Render(const VecFx32 *positionOffset, const AreaDataManager 
             position.x += positionOffset->x;
             position.z += positionOffset->z;
 
-            if (GFXBoxTest_IsModelInView(loadedProp->model, &position, &rotationMatrix, &loadedProp->scale)) {
+            // Platinum Oxide: the view test waits for everything drawn so far, so
+            // the halfway picture saves time by taking the last real one's answers.
+            if (!halfway) {
+                loadedProp->inView = GFXBoxTest_IsModelInView(loadedProp->model, &position, &rotationMatrix, &loadedProp->scale) != 0;
+            }
+
+            if (loadedProp->inView) {
                 const MapPropMaterialShape *propMatShp = AreaDataManager_GetMapPropMaterialShape(areaDataManager);
                 u16 propMatShpIDsCount;
 
-                if (applyAttrsToModel == TRUE) {
+                if (applyAttrsToModel == TRUE && !halfway) {
                     ModelAttributes_ApplyToModel(
                         modelAttrs,
                         loadedProp->model,
@@ -278,6 +295,7 @@ u8 MapPropManager_LoadOne(MapPropManager *mapPropManager, AreaDataManager *const
 
         if (loadedProp->loaded == FALSE) {
             loadedProp->loaded = TRUE;
+            loadedProp->inView = FALSE;
             loadedProp->position = (*position);
 
             if (rotation != NULL) {
@@ -289,6 +307,7 @@ u8 MapPropManager_LoadOne(MapPropManager *mapPropManager, AreaDataManager *const
 
             loadedProp->scale = scale;
             loadedProp->modelID = modelID;
+            sPropSmoothSlots[i].step = 0;
 
             MapPropManager_InitRenderObj(loadedProp->modelID, areaDataManager, &loadedProp->renderObj, &loadedProp->model);
             MapPropAnimationManager_AddAnimationToRenderObj(loadedProp->modelID, 0, FALSE, &loadedProp->renderObj, mapPropAnimMan);
@@ -323,6 +342,8 @@ void MapPropManager_Render2(MapPropManager *mapPropManager, AreaDataManager *con
                 continue;
             }
 
+            FieldSmooth_SetSlot(&sPropSmoothSlots[i]);
+
             const MapPropMaterialShape *propMatShp = AreaDataManager_GetMapPropMaterialShape(areaDataManager);
             u16 propMatShpIDsCount;
 
@@ -335,8 +356,16 @@ void MapPropManager_Render2(MapPropManager *mapPropManager, AreaDataManager *con
             if (propMatShpIDsCount == 0) {
                 Easy3D_DrawRenderObj(&loadedProp->renderObj, &loadedProp->position, &rotationMatrix, &loadedProp->scale);
             } else {
-                MapPropManager_RenderUsing1Mat1Shp(loadedProp->model, &loadedProp->position, &rotationMatrix, &loadedProp->scale, propMatShp, loadedProp->modelID);
+                VecFx32 buffer;
+                const VecFx32 *place = FieldSmooth_Place(&loadedProp->position, &buffer);
+
+                if (place != NULL) {
+                    VecFx32 position = *place;
+                    MapPropManager_RenderUsing1Mat1Shp(loadedProp->model, &position, &rotationMatrix, &loadedProp->scale, propMatShp, loadedProp->modelID);
+                }
             }
+
+            FieldSmooth_SetSlot(NULL);
         }
     }
 }

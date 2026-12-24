@@ -194,7 +194,7 @@ Done and archived: boot, the save-format break, new game to first battle (re-che
 - Move `Platinum Oxide VSMaker2 Data\` out of the DSPRE contents folder (Ian's call; it is a stale duplicate)
 - Update the chat-surface doc `claude/engine-tooling-comparison.md`: plat-engine is a patch kit not a decomp build; pokeplatinum is matching and active
 
-- **A true 60 fps overworld** (Ian's question, 2026-09-27, on the back burner): hg-engine has none (its "60 fps outside battle" is the same double-speed hack, dropped here); a true one means halving every field step or interpolating frames, both large. The full note is in the archive.
+- [ ] **A true 60 fps overworld** (Ian's question, 2026-09-27; taken up again at his word, 2026-12-24): built on `claude/project-thread-h5kxts`. UNLOCK FPS has its third choice back, ALWAYS, which now draws an extra picture between two steps and leaves the game's speed alone (`src/field_smooth.c`; findings log, 2026-12-24). Left: Ian tries it in melonDS and says whether it lands, and whether the choice keeps its name and the fast battles.
 
 - **A boss-wide value network, possibly** (Ian, 2026-10-03, not scheduled): one network trained on about 300 boss-like fights, so that a boss it never saw needs no labels of its own; parked because the team search's labels proved cheap. If it is ever built, re-read Gardenia's line with it (Ian, 2026-10-02). Its costing is in the archive.
 - **More level caps in the game, possibly** (Ian, 2026-10-02, an idea, not a ruling): caps before some mini-bosses, so that boss fights are harder to win by levels alone. The scorer's interim soft caps at Barry 2, Mars 1 and Jupiter 1 stand in for them for now; the script-driven caps of element 8 are the mechanism if he goes ahead.

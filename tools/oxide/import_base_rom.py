@@ -1497,10 +1497,10 @@ TEXT_BANKS_SKIPPED.update({
     i: "the gift clown and its lines removed (Ian, 2026-09-27)"
     for i in (38, 78, 574, 256, 97, 579, 159, 59)
 })
-# The options menu: UNLOCK FPS lost its ALWAYS choice (2026-09-29), and its
-# description, still vanilla's "three sets of button settings", now says what
+# The options menu: UNLOCK FPS's ALWAYS choice smooths the overworld since
+# 2026-12-24, and its description, still vanilla's "three sets of button settings", now says what
 # the option does. The bank keeps its size, so it is skipped whole.
-TEXT_BANKS_SKIPPED[220] = "the UNLOCK FPS description rewritten for its two choices (2026-09-29)"
+TEXT_BANKS_SKIPPED[220] = "the UNLOCK FPS description rewritten for what its choices do (2026-12-24)"
 # Fossils wait for Cycling Road (Ian, 2026-09-30): the researcher's unreachable
 # "not yet" line, vanilla's wait for the Explorer Kit, now says why he waits.
 TEXT_BANKS_SKIPPED[79] = "the Mining Museum's reviver waits for Cycling Road, and his line says so (2026-09-30)"

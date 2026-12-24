@@ -11,6 +11,7 @@
 #include "chatot_cry.h"
 #include "comm_manager.h"
 #include "communication_system.h"
+#include "field_smooth.h"
 #include "font.h"
 #include "game_options.h"
 #include "game_overlay.h"
@@ -74,6 +75,8 @@ static void SoftReset(enum OSResetParameter resetParam);
 static void HeapCanaryFailed(int resetParam, int param1);
 static void CheckHeapCanary(void);
 static BOOL ShouldWaitForVBlank(void);
+static BOOL ShouldSmoothOverworld(void);
+static void DrawSecondFieldPicture(void);
 
 static Application sApplication;
 // This variable doesn't really makes sense. If it's set to off, the game will
@@ -101,23 +104,50 @@ extern const ApplicationManagerTemplate gOpeningCutsceneAppTemplate;
  * OPTIONS_BUTTON_MODE_*, not the enum ButtonMode values the option is
  * translated into.
  *
- * The third value, "ALWAYS", uncapped the overworld too: element 8's "60 fps
- * outside battle", dropped on 2026-09-29 under Ian's standing permission to
- * drop it if it misbehaved. It doubled the overworld's speed rather than
- * smoothing it, crashed entering Sandgem Town and hung at its lab scene, and
- * hg-engine's own ALWAYS_UNCAPPED_FRAME_RATE is the same hack, which its notes
- * call buggy and for testing only. The menu offers OFF and BATTLE alone, and a
- * save made with ALWAYS set reads as BATTLE.
+ * The third value, "ALWAYS", used to skip the wait in the overworld too, which
+ * doubled its speed, crashed entering Sandgem Town and hung at its lab scene.
+ * Since 2026-12-24 it smooths the overworld instead, at the normal speed
+ * (ShouldSmoothOverworld below), and does the same as BATTLE in a battle.
  */
 static BOOL ShouldWaitForVBlank(void)
 {
     switch (Options_ButtonMode(SaveData_GetOptions(sApplication.args.saveData))) {
     case OPTIONS_BUTTON_MODE_START_IS_X: // "BATTLE": uncapped only during battle
-    case OPTIONS_BUTTON_MODE_L_IS_A: // the dropped "ALWAYS", read as BATTLE
+    case OPTIONS_BUTTON_MODE_L_IS_A: // "ALWAYS": the same in battle
         return sApplication.currOverlayID != FS_OVERLAY_ID(battle);
     default: // "OFF"
         return TRUE;
     }
+}
+
+// "ALWAYS": the overworld draws a picture for every screen refresh and keeps its
+// speed (field_smooth.h). Off while linked to another console, to leave the
+// timing of the link alone.
+static BOOL ShouldSmoothOverworld(void)
+{
+    return Options_ButtonMode(SaveData_GetOptions(sApplication.args.saveData)) == OPTIONS_BUTTON_MODE_L_IS_A
+        && !CommSys_IsInitialized();
+}
+
+// When the field drew a halfway picture, shows it at the next refresh and draws
+// the real one. This is the wait that the main loop otherwise makes after the
+// tasks: VBlankIntr counts the refresh in frameCounter, so the loop sees that it
+// has been made.
+static void DrawSecondFieldPicture(void)
+{
+    if (!FieldSmooth_IsRealPending()) {
+        return;
+    }
+
+    if (gSystem.frameCounter) {
+        FieldSmooth_DropReal();
+        return;
+    }
+
+    sub_020241CC();
+    OS_WaitIrq(TRUE, OS_IE_V_BLANK);
+    gSystem.vblankCounter++;
+    FieldSmooth_DrawRealNow();
 }
 
 #ifdef OXIDE_SELFTEST
@@ -194,9 +224,12 @@ void NitroMain(void)
             SoftReset(RESET_CLEAN);
         }
 
+        FieldSmooth_SetEnabled(ShouldSmoothOverworld());
+
         if (CommSys_Update()) {
             CheckHeapCanary();
             RunApplication();
+            DrawSecondFieldPicture();
             SysTaskManager_ExecuteTasks(gSystem.mainTaskMgr);
             SysTaskManager_ExecuteTasks(gSystem.printTaskMgr);
 
@@ -211,6 +244,7 @@ void NitroMain(void)
         sub_020241CC();
         SysTaskManager_ExecuteTasks(gSystem.printTaskMgr);
 
+        FieldSmooth_EndStep();
         OS_WaitIrq(ShouldWaitForVBlank(), OS_IE_V_BLANK);
 
         gSystem.vblankCounter++;

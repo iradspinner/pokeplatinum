@@ -191,13 +191,11 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
 
 ## 3. The ordinary ROM, early game (Twinleaf to Hearthome)
 
-- [ ] The options menu reads UNLOCK FPS, with OFF and BATTLE only
-  (`main-60fps`), and its description says "Unlock the frame rate in battle,
-  so / battles run at twice the speed." A save made with ALWAYS shows BATTLE,
-  and the overworld runs at normal speed.
-  **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
+- [ ] The options menu reads UNLOCK FPS, with OFF, BATTLE and ALWAYS, and its
+  description says "BATTLE doubles the speed of battles. / ALWAYS also smooths
+  the overworld." On ALWAYS the overworld looks smoother in melonDS and walks,
+  talks and plays its music at normal speed (`src/field_smooth.c`, 2026-12-24).
+  Left: Ian's eyes, in his own melonDS.
 - [ ] A walk through a few bulk-generated maps, the gift houses first.
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
   thread that ran it. Left: Ian's glance at the pictures

@@ -3,6 +3,7 @@
 #include <nitro.h>
 #include <string.h>
 
+#include "field_smooth.h"
 #include "heap.h"
 #include "sys_task.h"
 #include "sys_task_manager.h"
@@ -164,7 +165,9 @@ void OverworldAnimManagerList_Render(OverworldAnimManagerList *managerList)
         u32 flags = OverworldAnimManager_GetFlags(iter, OVERWORLD_ANIM_MANAGER_ACTIVE_FLAG | OVERWORLD_ANIM_MANAGER_TICKING_FLAG);
 
         if (flags == (OVERWORLD_ANIM_MANAGER_ACTIVE_FLAG | OVERWORLD_ANIM_MANAGER_TICKING_FLAG)) {
+            FieldSmooth_SetSlot(&iter->smoothSlot);
             OverworldAnimManager_CallRenderFunc(iter);
+            FieldSmooth_SetSlot(NULL);
         }
 
         iter++;
