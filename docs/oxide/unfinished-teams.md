@@ -1,8 +1,8 @@
 # The unworked teams, finished
 
-A data pass of 2026-12-24 on the teams `test_rulings.py` found unfinished. Ian asked for all of them, with little time spent on the optional ones, since they may change later. He approved them the same day.
+A data pass of 2026-12-24 on the teams `test_rulings.py` found unfinished. Ian asked for all of them, with little time spent on the optional ones, since they may change later. He approved them the same day, and then six redraws: new ideas for Jarrett and Kenny, and new sets for four Pokemon that copied an earlier trainer's exact moves (Swellow, Staraptor, Mismagius and Lopunny).
 
-Every Pokemon below now has its own item, nature, ability and four moves. No one-hit KO move is left on any trainer the player meets in a first run. The self-playing kit fought each optional team four times and the Spear Pillar pair eight times on the final natures, with no fault. How hard the teams are was not measured.
+Every Pokemon below now has its own item, nature, ability and four moves. No one-hit KO move is left on any trainer the player meets in a first run. The self-playing kit fought each optional team at least four times and the Spear Pillar pair eight times on the final natures, with no fault. How hard the teams are was not measured.
 
 ## Spear Pillar: Tyche and Hermes
 
@@ -44,7 +44,7 @@ Levels are unchanged. Species are unchanged but for four additions: Tropius, Qwi
 
 | Pokemon | Lv | Item | Ability | Nature | Moves |
 |---|---:|---|---|---|---|
-| Swellow | 55 | Toxic Orb | Guts | Hasty | Facade, Brave Bird, Quick Attack, U-turn |
+| Swellow | 55 | Toxic Orb | Guts | Hasty | Facade, Dual Wingbeat, Endeavor, Whirlwind |
 | Farfetch'd | 55 | Scope Lens | Inner Focus | Lonely | Leaf Blade, Night Slash, Swords Dance, Quick Attack |
 | Pidgeot | 55 | Wide Lens | Intimidate | Mild | Hurricane, Heat Wave, Tailwind, Roost |
 
@@ -100,7 +100,7 @@ Levels are unchanged. Species are unchanged but for four additions: Tropius, Qwi
 | Pokemon | Lv | Item | Ability | Nature | Moves |
 |---|---:|---|---|---|---|
 | Jumpluff | 58 | Big Root | Infiltrator | Timid | Sleep Powder, Leech Seed, Giga Drain, U-turn |
-| Lopunny | 58 | Silk Scarf | Scrappy | Hasty | Fake Out, Dizzy Punch, Jump Kick, Ice Punch |
+| Lopunny | 58 | Silk Scarf | Scrappy | Hasty | Encore, Dizzy Punch, Jump Kick, Bounce |
 
 ### Route 228
 
@@ -206,21 +206,21 @@ Levels are unchanged. Species are unchanged but for four additions: Tropius, Qwi
 |---|---:|---|---|---|---|
 | Dragonite | 60 | Lum Berry | Multiscale | Adamant | Dragon Dance, Dragon Rush, Fire Punch, Dual Wingbeat |
 
-**Bird Keeper Krystal**: Three birds, with Noctowl hitting through resistances (Tinted Lens).
+**Bird Keeper Krystal**: Staraptor hits harder with its recoil moves (Reckless), and Noctowl hits through resistances (Tinted Lens).
 
 | Pokemon | Lv | Item | Ability | Nature | Moves |
 |---|---:|---|---|---|---|
-| Staraptor | 60 | White Herb | Reckless | Naughty | Brave Bird, Close Combat, U-turn, Quick Attack |
+| Staraptor | 60 | Muscle Band | Reckless | Naughty | Brave Bird, Double-Edge, Tailwind, Roost |
 | Fearow | 60 | Razor Claw | Sniper | Jolly | Drill Peck, Drill Run, Agility, Roost |
 | Noctowl | 60 | Wide Lens | Tinted Lens | Quiet | Hyper Voice, Air Slash, Hypnosis, Roost |
 
-**Black Belt Jarrett**: Elemental punches from all three.
+**Black Belt Jarrett**: He sets up behind a burn or a sleep, with Bulk Up on Blaziken and Poliwrath.
 
 | Pokemon | Lv | Item | Ability | Nature | Moves |
 |---|---:|---|---|---|---|
-| Machamp | 60 | Punching Glove | Guts | Brave | Cross Chop, Fire Punch, Ice Punch, Thunder Punch |
-| Poliwrath | 60 | Leftovers | Water Absorb | Careful | Drain Punch, Waterfall, Ice Punch, Bulk Up |
-| Blaziken | 60 | Expert Belt | Speed Boost | Naive | Sky Uppercut, Flare Blitz, Thunder Punch, Brave Bird |
+| Blaziken | 60 | Lum Berry | Speed Boost | Impish | Will-O-Wisp, Bulk Up, Flare Blitz, Sky Uppercut |
+| Poliwrath | 60 | Leftovers | Water Absorb | Careful | Drain Punch, Waterfall, Hypnosis, Bulk Up |
+| Machamp | 60 | Punching Glove | Guts | Brave | Cross Chop, Ice Punch, Rock Slide, Encore |
 
 **Black Belt Ray**: Breloom sleeps you, then two special fighters follow.
 
@@ -238,13 +238,13 @@ Levels are unchanged. Species are unchanged but for four additions: Tropius, Qwi
 | Kingdra | 60 | Scope Lens | Sniper | Modest | Focus Energy, Hydro Pump, Draco Meteor, Ice Beam |
 | Altaria | 60 | Pixie Plate | Serene Grace | Bold | Moonblast, Flamethrower, Dragon Pulse, Roost |
 
-**Dragon Tamer Kenny**: All three carry Outrage.
+**Dragon Tamer Kenny**: He wears physical attackers down with Intimidate, Will-O-Wisp and Toxic, and all three can Roost. A special attacker with Ice cuts through.
 
 | Pokemon | Lv | Item | Ability | Nature | Moves |
 |---|---:|---|---|---|---|
-| Salamence | 60 | Sharp Beak | Intimidate | Naughty | Dragon Dance, Outrage, Dual Wingbeat, Earthquake |
-| Flygon | 60 | Dragon Fang | Levitate | Jolly | Outrage, Earthquake, U-turn, Thunder Punch |
-| Charizard | 60 | Charcoal | Blaze | Lonely | Flare Blitz, Outrage, Thunder Punch, Roost |
+| Salamence | 60 | Rocky Helmet | Intimidate | Impish | Dragon Claw, Dual Wingbeat, Dragon Dance, Roost |
+| Charizard | 60 | Charcoal | Blaze | Modest | Will-O-Wisp, Flamethrower, Dragon Pulse, Roost |
+| Flygon | 60 | Leftovers | Levitate | Careful | Earthquake, U-turn, Toxic, Roost |
 
 **Psychic Chelsey**: Sleep and burns, with Hex to punish the status.
 
@@ -252,7 +252,7 @@ Levels are unchanged. Species are unchanged but for four additions: Tropius, Qwi
 |---|---:|---|---|---|---|
 | Lunatone | 60 | Sitrus Berry | Levitate | Quiet | Future Sight, Power Gem, Hypnosis, Explosion |
 | Gardevoir | 60 | Life Orb | Magic Guard | Mild | Psychic, Moonblast, Hypnosis, Calm Mind |
-| Mismagius | 60 | Spell Tag | Levitate | Timid | Will-O-Wisp, Hex, Thunderbolt, Dazzling Gleam |
+| Mismagius | 60 | Spell Tag | Levitate | Timid | Will-O-Wisp, Hex, Power Gem, Nasty Plot |
 
 **Psychic Sterling**: Solrock brings the sun into the volcano (Drought), and Chimecho's Weather Ball turns to Fire.
 
