@@ -193,6 +193,12 @@ class Game:
         raw = struct.unpack(f"<{(end - pocket) // 4 * 2}H", bytes(self.emu.memory.unsigned[start:start + (end - pocket) // 4 * 4]))
         return sum(n for i, n in zip(raw[::2], raw[1::2]) if i == items.index(item))
 
+    def on_screen(self, lines):
+        """Those of these lines of text, names filled in, that the message on
+        screen holds. The next message writes over it, so ask at each one."""
+        ram = bytes(self.emu.memory.unsigned[0x02200000:0x02400000])    # the heaps; a read takes a second
+        return {line for line in lines if writer.text(line, len(line) + 1)[:-2] in ram}
+
     def beaten(self, trainer):
         with open("generated/trainers.txt", encoding="utf-8") as f:
             ids = [line.split("=")[0].strip() for line in f]

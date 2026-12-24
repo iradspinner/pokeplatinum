@@ -41,6 +41,8 @@
     <!-- Oxide patch: the tool's palette and its light and dark toggle, after
          every upstream stylesheet so the skin's repeated rules win. -->
     <link rel="stylesheet" href="./oxide-skin.css">
+    <!-- Oxide patch 24: upstream's leftovers, hidden. -->
+    <link rel="stylesheet" href="./js/oxide/tidy.css">
     <script src="/theme.js"></script>
 </head>
 
@@ -1808,7 +1810,7 @@
                     <button type="button" class="bs-btn bs-btn-default" id="sync-lua" style="display:none;">Sync</button>
                     <input id="save-upload" type="file" />
                 </div>
-                <a id="desmume" href="https://github.com/hzla/Desmume-Pokemon-Nuzlockers-Edition" target="_blank"><img id="desmume-icon" src="./img/desmume.png"></a>
+                <a id="desmume" href="https://github.com/hzla/Desmume-Pokemon-Nuzlockers-Edition" target="_blank"><!-- Oxide patch 13: no src, since img/ was not vendored and a hidden image is still fetched. --><img id="desmume-icon" alt=""></a>
                 <span class="importedSetsOptions" style="width:auto;">
                     <button id="clearSets">Clear Imported Sets</button>
                     <a id="fragsheet-link" href="" target="_blank"><button id="fragsheet-howto">View Fragsheet</button></a>
@@ -2719,6 +2721,8 @@
 <!-- Oxide patch: open the species picker at the species already picked. -->
 <script src="./js/oxide/prefill_picker.js"></script>
 <script src="./js/oxide/save_sync.js"></script>
+<!-- Oxide patch 24: upstream's leftovers, tidied. -->
+<script src="./js/oxide/tidy.js"></script>
 <!-- Oxide patch: a Fight button under the party, into the OxiDex's Battle tab. -->
 <script src="./js/oxide/fight_button.js"></script>
 </body>

@@ -269,6 +269,19 @@ void BattleLog_Append(SaveData *saveData, const BattleLogRecord *record)
     BattleLog_PointBeacon(saveData);
 }
 
+u32 BattleLog_GetCount(SaveData *saveData)
+{
+    return BattleLog_Get(saveData)->header.count;
+}
+
+const BattleLogRecord *BattleLog_GetRecord(SaveData *saveData, u32 index)
+{
+    const BattleLog *log = BattleLog_Get(saveData);
+    u32 oldest = log->header.next + BATTLE_LOG_CAPACITY - log->header.count;
+
+    return &log->records[(oldest + index) % BATTLE_LOG_CAPACITY];
+}
+
 void BattleLog_SetBattleContext(void *battleContext)
 {
     gOxideBeacon.battleContext = battleContext;

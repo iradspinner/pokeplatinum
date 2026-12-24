@@ -13,29 +13,33 @@
             "species": "SPECIES_MEDICHAM",
             "form": 0,
             "level": 58,
-            "item": null,
+            "item": "ITEM_LEFTOVERS",
             "moves": [
+                "MOVE_HI_JUMP_KICK",
                 "MOVE_PSYCHO_CUT",
                 "MOVE_ICE_PUNCH",
-                "MOVE_FIRE_PUNCH",
                 "MOVE_RECOVER"
             ],
             "iv_scale": 243,
-            "ball_seal": 0
+            "nature": "NATURE_CAREFUL",
+            "ball_seal": 0,
+            "ability": 1
         },
         {
             "species": "SPECIES_GALLADE",
             "form": 0,
             "level": 58,
-            "item": null,
+            "item": "ITEM_SCOPE_LENS",
             "moves": [
+                "MOVE_PSYCHO_CUT",
                 "MOVE_LEAF_BLADE",
-                "MOVE_X_SCISSOR",
                 "MOVE_NIGHT_SLASH",
                 "MOVE_CLOSE_COMBAT"
             ],
             "iv_scale": 241,
-            "ball_seal": 0
+            "nature": "NATURE_NAIVE",
+            "ball_seal": 0,
+            "ability": 1
         }
     ],
     "messages": [

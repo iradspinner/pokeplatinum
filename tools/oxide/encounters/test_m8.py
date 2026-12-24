@@ -614,6 +614,21 @@ def check_moves_view(results):
                     and all("power" in m for m in garchomp["tutor_moves"])
                     and any(m["move"] == "MOVE_OUTRAGE" for m in gible["egg_moves"]),
                     str(claw)))
+    # Nine moves have a tutor (Ian, 2026-12-24). The tutor list says which of a
+    # species' moves those are and where, and puts them first; the rest stays
+    # listed, as the trainers' palette. A move's own page says the same.
+    taught = pokedex.tutors(root)
+    placed = [m for m in garchomp["tutor_moves"] if m["place"]]
+    results.append(("the tutor list names the tutor's place for the moves a tutor teaches, "
+                    "and keeps the rest as trainers only",
+                    len(taught) == 9 and set(taught.values()) == {"Route 212", "Snowpoint City",
+                                                                  "Survival Area"}
+                    and placed and garchomp["tutor_moves"][:len(placed)] == placed
+                    and all(taught.get(m["move"]) == m["place"] for m in garchomp["tutor_moves"])
+                    and any(not m["place"] for m in garchomp["tutor_moves"])
+                    and server.move_detail("MOVE_ICY_WIND")["tutor_place"] == "Route 212"
+                    and server.move_detail("MOVE_MUD_SLAP")["tutor_place"] is None,
+                    f"{taught}; {[(m['move'], m['place']) for m in garchomp['tutor_moves']]}"))
 
 
 def check_calculator(results):
@@ -1313,13 +1328,64 @@ def check_borrowed_box(results):
                     and "23. **`js/oxide/borrowed_box.js`" in read("VENDORED.md"), ""))
 
 
+def check_move_sources(results):
+    """The Moves tab says where a TM comes from (the usability review,
+    2026-12-23): the reward table's placement, its split and its copies, and
+    a machine's learner is tagged with the split it can first have the move."""
+    from . import progression
+    src = server.machine_sources()
+    placed = [ln.split("\t") for ln in open(os.path.join(model.repo_root(), "docs", "oxide", "reward-placements.tsv"),
+                                             encoding="utf-8") if re.match(r"ITEM_(TM|HM)\d+\t", ln)]
+    results.append(("every TM and HM the reward table places has a source in words, with its split and copies",
+                    len(src) == len({r[0] for r in placed}) > 90
+                    and all(v["words"] and v["split"] and v["copies"] >= 1 and "  " not in v["words"] for v in src.values()),
+                    f"{len(src)} machines"))
+    d = server.move_detail("MOVE_EARTHQUAKE")
+    rank = progression.split_index(model.load_sidecar())
+    late = [l for l in d["learners"] if l["how"] == "machine" and l["first_split"]
+            and rank[l["move_split"]] < max(rank[l["first_split"]], rank[d["machine_source"]["split"]])]
+    results.append(("a machine's learner is tagged no earlier than its own first split or the TM's",
+                    d["machine_source"]["kind"] == "mart" and not late
+                    and any(l["move_split"] != l["first_split"] for l in d["learners"] if l["how"] == "machine"), ""))
+
+
+def check_calc_tidy(results):
+    """Patch 24 (the usability review, 2026-12-23): the calculator posts
+    nothing to upstream's server, and upstream's leftovers are hidden. The
+    send was reproduced in headless Chromium before the patch, with outbound
+    requests blocked, and is gone after it."""
+    root = model.repo_root()
+    calc_dir = os.path.join(root, "tools", "oxide", "encounters", "calc")
+
+    def read(*parts):
+        return open(os.path.join(calc_dir, *parts), encoding="utf-8").read()
+    js = read("js", "analytics", "index.js")
+    post = js[js.index("async function postSnapshotToSupabase"):]
+    results.append(("the calculator's analytics holds no upstream project or key, and its post returns "
+                    "before any fetch",
+                    'SUPABASE_PROJECT_REF = "";' in js and 'SUPABASE_ANON_KEY = "";' in js and "eyJ" not in js
+                    and "return {" in post[:post.index("fetch(")], ""))
+    page, css, tidy = read("index.html"), read("js", "oxide", "tidy.css"), read("js", "oxide", "tidy.js")
+    results.append(("the tidy sheet loads after the skin and the tidy script after upstream's own, and the "
+                    "emulator icon asks for no picture",
+                    page.index("./oxide-skin.css") < page.index("./js/oxide/tidy.css")
+                    and page.index("./js/oxide/save_sync.js") < page.index('<script src="./js/oxide/tidy.js"')
+                    and "img/desmume.png" not in page, ""))
+    results.append(("the romhack browser, the Discord link and the analytics switch are hidden, and the lists "
+                    "are cut to the game's own",
+                    all(x in css for x in ("#open-romhack-modal", "#romhack-browser-modal", "a.pokeweb-link",
+                                           "#toggle-analytics"))
+                    and "backup_data.includes" in tidy and "o.selected" in tidy
+                    and "24. **`js/oxide/tidy.css`" in read("VENDORED.md"), ""))
+
+
 def main():
     results = []
     for check in (check_species, check_delta, check_chart, check_moves_and_sprites,
                   check_captures, check_endpoints, check_canon, check_page,
                   check_weather_flag, check_qa_findings, check_moves_view, check_calculator,
                   check_calc_mechanics, check_trainer_sets, check_fight_button,
-                  check_borrowed_box, check_dex_page,
+                  check_borrowed_box, check_calc_tidy, check_move_sources, check_dex_page,
                   check_line_moves):
         check(results)
     width = max(len(l) for l, _, _ in results)

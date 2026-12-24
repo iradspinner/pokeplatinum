@@ -108,5 +108,12 @@
             "gender": null
         }
     ],
-    "messages": []
+    "messages": [
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "...So the bond holds.\n"
+            ]
+        }
+    ]
 }

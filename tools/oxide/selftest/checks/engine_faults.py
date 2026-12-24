@@ -1,7 +1,7 @@
 """Faults the self-playing kit has found, kept so that they stay fixed."""
 import json
 
-from engine import MOVES, ROOT, TRAINER, TRAINERS, mon
+from engine import ABILITIES, MOVES, ROOT, TRAINER, TRAINERS, mon
 from harness import check, mew
 
 
@@ -42,3 +42,24 @@ def trainer_names(part, parts=8):
 
 for part in range(8):
     trainer_names(part)
+
+
+@check("copied abilities", "An added ability is copied whole")
+def copied_abilities(t):
+    """The copy was cut to one byte, so an ability numbered past 255 came out as another."""
+    salt = ABILITIES["ABILITY_PURIFYING_SALT"]
+    foe = mon("garganacl", ["splash"], level=50, ability="purifying salt")
+    for move, own in (("splash", "trace"), ("role play", "synchronize"), ("skill swap", "synchronize")):
+        r = t.fight(mon("gardevoir", [move], level=50, ability=own), foe, [1])
+        got = r.turns[0].mons[0]["ability"] if r.turns else None
+        t.ok(got == salt, f"Gardevoir has Purifying Salt ({salt}) by {own if move == 'splash' else move}: {got}")
+
+
+@check("move messages", "The one-turn moves and Infestation say what happened")
+def move_messages(t):
+    """Each printed an empty box: its script named no message."""
+    foe = mon("blissey", ["splash"], level=50, ability="serene grace")
+    for move, line in (("solar blade", "GARGANACL absorbed light!"), ("phantom force", "GARGANACL vanished instantly!"),
+                       ("infestation", "The wild BLISSEY was afflicted with an infestation!")):
+        r = t.fight(mon("garganacl", [move], level=50, ability="purifying salt"), foe, [1])
+        t.said(r, line)

@@ -5,7 +5,8 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT"
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_WEATHER"
     ],
     "double_battle": false,
     "party": [
@@ -13,29 +14,49 @@
             "species": "SPECIES_MASQUERAIN",
             "form": 0,
             "level": 55,
-            "item": null,
+            "item": "ITEM_DAMP_ROCK",
             "moves": [
+                "MOVE_RAIN_DANCE",
                 "MOVE_HYDRO_PUMP",
-                "MOVE_AIR_SLASH",
-                "MOVE_WHIRLWIND",
+                "MOVE_HURRICANE",
                 "MOVE_BUG_BUZZ"
             ],
             "iv_scale": 244,
-            "ball_seal": 0
+            "ball_seal": 0,
+            "nature": "NATURE_TIMID",
+            "ability": 1
         },
         {
             "species": "SPECIES_LUDICOLO",
             "form": 0,
             "level": 55,
-            "item": null,
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_ENERGY_BALL",
-                "MOVE_LEECH_SEED",
-                "MOVE_RAIN_DANCE",
-                "MOVE_SURF"
+                "MOVE_SURF",
+                "MOVE_GIGA_DRAIN",
+                "MOVE_ICE_BEAM",
+                "MOVE_LEECH_SEED"
             ],
             "iv_scale": 243,
-            "ball_seal": 0
+            "ball_seal": 0,
+            "nature": "NATURE_MODEST",
+            "ability": 1
+        },
+        {
+            "species": "SPECIES_QWILFISH",
+            "form": 0,
+            "level": 55,
+            "item": "ITEM_POISON_BARB",
+            "moves": [
+                "MOVE_GUNK_SHOT",
+                "MOVE_LIQUIDATION",
+                "MOVE_AQUA_JET",
+                "MOVE_DESTINY_BOND"
+            ],
+            "iv_scale": 244,
+            "ball_seal": 0,
+            "nature": "NATURE_NAUGHTY",
+            "ability": 2
         }
     ],
     "messages": [

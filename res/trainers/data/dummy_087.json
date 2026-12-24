@@ -112,5 +112,13 @@
             "gender": "male"
         }
     ],
-    "messages": []
+    "messages": [
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "Your aura and your Pokémon’s...\n",
+                "They are one and the same.\n"
+            ]
+        }
+    ]
 }

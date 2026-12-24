@@ -16,7 +16,7 @@ import os
 import re
 import struct
 
-from tools.oxide.encounters import savefile
+from tools.oxide.encounters import battlelog, savefile
 from tools.oxide.savemaker import layout
 
 (SYSTEM, PLAYER, PARTY, BAG, VARS, POKETCH, FIELD, POKEDEX, DAYCARE, PAL_PAD, MISC) = range(11)
@@ -26,6 +26,7 @@ TV, RANKINGS, WIFI_HISTORY, MYSTERY_GIFT, LINK_CONTEST, EASY_CHAT, EMAIL, WIFI_P
 CHECKSUMMED = (TV, RANKINGS, WIFI_HISTORY, MYSTERY_GIFT, LINK_CONTEST, EASY_CHAT, EMAIL)
 EMPTY_BOX_MON = bytes(8) + savefile._decode(bytes(savefile.BOX_RECORD - 8), 0)
 EMPTY_MON = EMPTY_BOX_MON + savefile._decode(bytes(savefile.PARTY_RECORD - savefile.BOX_RECORD), 0)
+FALLEN_BIT = 28         # MON_DATA_FALLEN among the first Sinnoh ribbons (docs/oxide/nuzlocke-rules.md)
 BALL_POKE, ENGLISH, PLATINUM = 4, 2, 12
 FIELD_POCKETS = {"POCKET_ITEMS": "items", "POCKET_KEY_ITEMS": "keyItems", "POCKET_TMHMS": "tmHms",
                  "POCKET_MAIL": "mail", "POCKET_MEDICINE": "medicine", "POCKET_BERRIES": "berries",
@@ -61,9 +62,12 @@ def move_pp(move):
         return json.load(f)["pp"]
 
 
-def pokemon(species, level, trainer, slot=0, moves=None, item=None, ability=None, pp=None, hp=None, status=0, met=None):
+def pokemon(species, level, trainer, slot=0, moves=None, item=None, ability=None, pp=None, hp=None, status=0, met=None,
+            nickname=None, fallen=False):
     """One party Pokemon, healthy unless given `hp` and `status`: 20 in every
-    IV, a neutral nature, the last four moves its species learns by its level."""
+    IV, a neutral nature, the last four moves its species learns by its level.
+    `fallen` gives it the nuzlocke mark; the first BOX_RECORD bytes are the
+    same Pokemon in a box."""
     t, data = savefile._tables(), species_data(species)
     pv = 0x01020300 + slot * 0x101          # an odd and even mix, so not shiny
     pv -= pv % 25                           # Hardy
@@ -80,13 +84,14 @@ def pokemon(species, level, trainer, slot=0, moves=None, item=None, ability=None
               "GENDER_RATIO_FEMALE_75": 191, "GENDER_RATIO_FEMALE_12_5": 31}.get(ratio, 0)
     gender = 2 if ratio == "GENDER_RATIO_NO_GENDER" else int((pv & 0xFF) < female)
     exp = t["exp"][data["exp_rate"].replace("EXP_RATE_", "").lower()][level]
-    ivs = sum(20 << (5 * i) for i in range(6))
+    ivs = sum(20 << (5 * i) for i in range(6)) | (nickname is not None) << 31
     held = t["items"].index(item) if item else 0
-    a = struct.pack("<HHII", t["species"].index(species), held, trainer["id"], exp) + bytes([120, hidden, 0, ENGLISH]) + bytes(16)
+    a = struct.pack("<HHII", t["species"].index(species), held, trainer["id"], exp) + bytes([120, hidden, 0, ENGLISH]) + bytes(12)
+    a += struct.pack("<I", fallen << FALLEN_BIT)
     b = (struct.pack("<4H4B4BI", *ids, *pp, 0, 0, 0, 0, ivs) + bytes(4) + bytes([gender << 1, 0])
          + struct.pack("<HHH", ability, 0, met or trainer["met"]))
     met = met or trainer["met"]
-    c = text(t["tidy"](species, "SPECIES_").upper()[:10], 11) + bytes([0, PLATINUM]) + bytes(8)
+    c = text(nickname or t["tidy"](species, "SPECIES_").upper()[:10], 11) + bytes([0, PLATINUM]) + bytes(8)
     d = (text(trainer["name"], 8) + bytes([0, 0, 0, 26, 1, 1]) + struct.pack("<HH", 0, met)
          + bytes([0, BALL_POKE, 5 | trainer["gender"] << 7, 0, 0, 0]))
     order, blocks = savefile.BLOCK_POSITIONS[((pv & 0x3E000) >> 13) % 24], [None] * 4
@@ -112,6 +117,7 @@ class Save:
         self.where, self.sizes = layout.entries()
         self.at = layout.offsets()
         self.blocks = {b: bytearray(size) for b, size in self.sizes.items()}
+        self.battles = []       # the battle log's records, oldest first, as battlelog.pack_copy takes them
 
     def put(self, entry, offset, raw):
         if isinstance(offset, str):
@@ -222,6 +228,11 @@ class Save:
             for s in species:
                 self.blocks[block][start + self.at["Pokedex." + field] + (s - 1) // 8] |= 1 << (s - 1) % 8
 
+    def box(self, mons):
+        """Pokemon put away from the first box on, each as pokemon() made it."""
+        for i, raw in enumerate(mons):
+            self.put(BOXES, 4 + i * len(EMPTY_BOX_MON), raw[:len(EMPTY_BOX_MON)])
+
     def write(self):
         for entry in CHECKSUMMED:
             block, start, size = self.where[entry]
@@ -234,4 +245,7 @@ class Save:
                                savefile.crc16(body))
             out[at:at + len(body) + len(foot)] = body + foot
             at += len(body) + len(foot)
+        if self.battles:
+            log = battlelog.pack_copy(self.battles, counter=1)
+            out[battlelog.SECTORS[0]:battlelog.SECTORS[0] + len(log)] = log
         return bytes(out)

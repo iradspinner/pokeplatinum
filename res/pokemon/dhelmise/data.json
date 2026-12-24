@@ -159,7 +159,10 @@
             "TM91",
             "HM03"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_HELPING_HAND",
+            "MOVE_IRON_HEAD"
+        ],
         "egg_moves": [
             "MOVE_POWER_WHIP"
         ]

@@ -60,6 +60,16 @@ The tester's own dice give this without touching the simulator. They answer the 
 
 The overview's outcomes are shortcuts into the same pins. Following one pins the checks that define it and opens its band's rolls, each with the HP it leaves, so Ian picks the roll, or takes the band's worst for him (his own hits at their lowest, the trainer's at their highest), or draws one within the band at its odds. For a move of several hits, following a band plays every hit at the band's roll.
 
+## How the turn screen is laid out
+
+Ian's review of 2026-12-23 found the turn screen the worst page in the tool: the tree lost its text past about 20 turns, the text was the smallest in the OxiDex, and a faint asked its question over the position from before the turn. He approved the rework from four pictures the same day. Its rules:
+
+- The left column is the turn list. The first line played from a position carries on at the same depth, and another way tried from that position is listed straight after the turn it replaces, one step in. Depth counts the times a line turned off an earlier one, never the turns played, so row 60 is as wide as row 1. Each row gives Ian's action, the trainer's, the turn's chance, and both active Pokemon after it; a row may take two lines.
+- Text is 16px with nothing under 14, the Trainers tab's sizes, and the three columns grow with the window.
+- "Last turn" sits above the position and tells the turn in plain words: what each side did, each Pokemon whose HP moved as a bar with the part lost marked, who fainted and who came in. The worker builds it from the positions before and after (`turn_account`), so it needs no log from the simulator. The turn's chance checks fold under it.
+- The move menu is always the first card on the right, with Play under it, so neither moves from turn to turn. 1 to 4 pick a move and Enter plays; no key sends in a Pokemon, since that cannot be taken back in a blind trial.
+- A turn that stops for a replacement sends the position as it stands with it (`needs.now`). The page shows the hit that made the hole, holds back the old position's tables, and asks who comes in where the move menu was.
+
 ## The tree
 
 Every position is a node, kept with `plplan.clone`. A node records Ian's action, every check of its turn with its outcome and whether he pinned it or it was drawn, and the exact rolls played; any node can be reopened to choose differently. Its chance is the product, along its path, of the chances of the overview outcomes its turns fell into, so a band played at one roll counts as the whole band, and the node names the roll it played. The tree's summary gives the share of the chance its played branches cover, and the share of that ending in a win, from the played leaves alone; by Ian's answer no planner fills in the rest.

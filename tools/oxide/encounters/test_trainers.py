@@ -551,6 +551,22 @@ def check_pairs(results, root):
                     len(ashlee) == 2 and tag and any("Dawn" in n for n in tag["partners"])
                     and any("Lucas" in n for n in tag["partners"]),
                     f"{len(ashlee)} rows for Ashlee"))
+    # A partner walks with the player through five caves, and their doubles
+    # start by eye contact. Ian read Stark Mountain's pairs as his six against
+    # eight (2026-12-24) because only a tag battle named the partner.
+    walked = [r for r in rows if r["how"] == "eye contact" and r["partners"]]
+    abel = trainers.pair_detail(root, "ace_trainer_abel+ace_trainer_monique")
+    with open(os.path.join(os.path.dirname(trainers.__file__), "ui", "index.html"), encoding="utf-8") as f:
+        page = f.read()
+    how = page[page.index("function pairHow(p)"):page.index("function trainerRow(")]
+    results.append(("a pair met beside a partner names the partner and shows their team, in a cave "
+                    "as in a tag battle (Buck in Stark Mountain)",
+                    len(walked) >= 20 and any("Buck" in n for n in abel["partners"])
+                    and [t["stem"] for t in abel["partner_teams"]] == ["buck_stark_mountain"]
+                    and len(abel["partner_teams"][0]["party"]) >= 3
+                    and how.count("beside you") == 2 and 'class="tag partner"' in page
+                    and not trainers.pair_detail(root, LAKE_PAIR)["partner_teams"],
+                    f"{len(walked)} eye contact pairs beside a partner"))
     d = trainers.pair_detail(root, LAKE_PAIR)
     results.append(("a pair's view holds both teams, each with its members",
                     [s["stem"] for s in d["sides"]] == [SOMNU, MOIRA]

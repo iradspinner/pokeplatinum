@@ -272,11 +272,43 @@ calculator checks fail if the offline ones are lost.
     checked in headless Chrome: 74 Pokemon lent, a party of six, the branch's
     team on the right, and the real storage unchanged.
 
+24. **`js/oxide/tidy.css` and `js/oxide/tidy.js`, upstream's leftovers, and
+    no analytics** (2026-12-23, the usability review). `index.html` loads the
+    sheet after the skin and the script before the Fight button's, and its
+    emulator icon has no
+    `src` (patch 13 hid it, but a hidden image is still fetched: a 404 on
+    every load). Three parts.
+    The analytics send is removed. `js/analytics/index.js` held upstream's
+    Supabase project and key, and with "Enable Analytics" on, which is
+    upstream's default, the page posted the party, the box and the save's
+    trainer ID to it whenever one trainer's Pokemon were clicked through four
+    times with a party of six and a save read. Patch 4 took out the tag
+    manager and missed this. The project and key are now empty strings and
+    `postSnapshotToSupabase` returns before its fetch. Reproduced before the
+    patch in headless Chromium with outbound requests blocked (a 773 byte POST
+    to `functions.supabase.co/usage`), and gone after it.
+    Hidden by the sheet: the More button and its romhack browser (its box art
+    was never vendored), the Discord link, and five settings with nothing
+    behind them here: Enable Analytics, the three phone-layout switches and
+    Dex Overlay Mode. The three AI switches stay, since Switch Preview still
+    runs under the title.
+    Done by the script, under the "Platinum Oxide" title only: the ability
+    and item lists are cut to the names in the data's `includes` (367
+    abilities to 311, 679 items to 241; the option in use always stays), a
+    line says how to start while no Pokemon is chosen, and the trainer AI
+    chips lose their link to another engine's tutorial.
+    Not fixed: "SETDEX_BW is not defined", thrown once on a load that finds a
+    box in storage. Upstream's ready handler reads the name before the data
+    declares it, and the page relies on the handler stopping there: with the
+    name declared early the trainer's side came up empty.
+    `test_m8` checks the patch.
+
 Sprites are not a patch: the server answers `img/<set>/<name>` itself from
 `res/pokemon/`, so `img/` stays absent.
 
 What is still remote, and harmless: the romhack picker's `<option>` entries
-and the footer's links point at hzla's hosted calculator, GitHub and Discord.
-They are links a person could follow, and the page loads none of them. With
-every non-local request blocked, the page makes none (checked 2026-09-22 in a
-headless Chrome over the DevTools protocol).
+and the footer's credit links. They are links a person could follow, and the
+page loads none of them. With every non-local request blocked, the page makes
+none on load (checked 2026-09-22 in a headless Chrome over the DevTools
+protocol). That check did not click anything, which is how the analytics post
+of patch 24 was missed: a check for remote requests has to use the page too.

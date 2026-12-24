@@ -24,5 +24,12 @@
             "ball_seal": 0
         }
     ],
-    "messages": []
+    "messages": [
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "Whoa! Are you sure you just started?\n"
+            ]
+        }
+    ]
 }

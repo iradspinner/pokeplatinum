@@ -4,9 +4,12 @@
 
 Every reading is test_savefile's save handed over as the game's, and the run
 file is a temporary one (OXIDEX_COMPANION), so nothing touches a real run.
+The ratings and notes go to the same scratch folder (OXIDE_ALPHA_DIR).
 """
+import contextlib
 import datetime
 import http.client
+import io
 import json
 import os
 import re
@@ -16,6 +19,7 @@ import tempfile
 import threading
 
 from . import alpha
+from . import alphanotes
 from . import battlelog as B
 from . import companion as C
 from . import model
@@ -87,6 +91,7 @@ def main():
     folder = tempfile.mkdtemp()
     os.environ["OXIDEX_COMPANION"] = os.path.join(folder, "run.json")
     os.environ["OXIDEX_ITEMS"] = os.path.join(folder, "items.json")
+    os.environ["OXIDE_ALPHA_DIR"] = folder
     ids = alpha._trainer_ids(ROOT)
 
     # The order file against the tree it is written from.
@@ -252,6 +257,55 @@ def main():
     check("the words hold the team, the next fight and the place",
           all(w in text for w in ("TEAM", "NEXT: Barry 1", "PLACE: Route 201", "KNOCK-OUTS", "BOX")))
 
+    # The checks and the notes that came over from the Alpha tab.
+    index = C.checks_index()
+    bosses = [f for f in fights if f["kind"] == "boss"]
+    unrated = [f["key"] for f in bosses if not all(index["rows"].get(c, {}).get("rated") for c in f["constants"])]
+    check(f"every story boss has a row to rate {unrated or ''}", bosses and not unrated)
+    check("no page shows a check before the checklist is read", g.show(save(), header="ROUTE_201")["place"]["checks"] is None)
+    g.c._checks = index
+    v = g.show(save(), header="ROUTE_201")
+    here = v["place"]["checks"]["here"]
+    listed = [c["key"] for z in alpha.build(ROOT)["splits"][0]["zones"] if z["zone"] == "Route 201" for c in z["checks"]]
+    check("a place shows the checks the checklist puts there", here and [c["key"] for c in here] == listed
+          and all({"first", "rest", "done", "live"} <= set(c) for c in here))
+    later = {z: cs for z, cs in index["checks"].items() if cs and all(c["split"] != "Roark" for c in cs)}
+    zone = sorted(later)[0]
+    ahead = g.c._checks_here(zone, "Roark")["here"]
+    check("and none from a split not reached yet", not ahead and g.c._checks_here(zone, alpha.SPLITS[-1])["here"])
+    check("the place has a row to write on, under the Alpha tab's key",
+          [(n["what"], n["key"]) for n in v["notes"]] == [("This place", "zone:Roark:Route 201")])
+    os.remove(C.run_path()) if os.path.exists(C.run_path()) else None
+    n, roark = Game(), ids["TRAINER_LEADER_ROARK"]
+    n.c._checks = index
+    up, down = [mon(1), mon(2)], [mon(1), mon(2, hp=0)]
+    v = n.show(save(up), header="OREBURGH_CITY_GYM", battle=fight([roark], up))
+    check("a boss being fought can be rated", [(x["what"], x["key"], x["rated"]) for x in v["notes"]][0]
+          == ("Fighting now", "roark", True))
+    n.show(save(up), header="OREBURGH_CITY_GYM", battle=fight([roark], down))
+    record = {"trainer_a": roark, "turns": 9, "player": [T.species_id("SPECIES_STARLY")] * 2,
+              "player_pid8": [1, 2], "player_levels": [10, 10], "opponents": [T.species_id("SPECIES_LILEEP")],
+              "opponent_levels": [15], "ko_of_opponent": [0], "ko_of_player": [B.NONE, 0]}
+    v = n.show(save(down, log=[record]), header="OREBURGH_CITY_GYM")
+    last = v["notes"][0]
+    check("the fight just fought stays to rate, with who fell in it",
+          (last["what"], last["key"], last["result"]) == ("Last fight", "roark", "won")
+          and last["fell"] == [{"mon": "Starly", "killer": "Lv 15 Lileep"}])
+    alphanotes.record(ROOT, last["key"], {"rating": 7, "note": "close", "death": {
+        "mon": "Starly", "killer": "Lv 15 Lileep", "saw": "no"}}, label=last["label"], zone=last["zone"],
+        split=last["split"], bridge=False)
+    said = n.c.view({})["notes"][0]["entry"]
+    check("a note saved under that key comes back on the page",
+          said["rating"] == 7 and said["note"] == "close" and said["death"]["saw"] == "no")
+    check("and the words carry it", "NOTE, last fight, Roark: rated 7; close" in C.text(n.c.view({})))
+    grunt = "TRAINER_GALACTIC_GRUNT_TEAM_GALACTIC_ETERNA_BUILDING_1F_1"
+    v = n.show(save(up, split=2, badges=2), header="TEAM_GALACTIC_ETERNA_BUILDING_1F", battle=fight([ids[grunt]], up))
+    rows = {x["what"]: x for x in v["notes"]}
+    section = index["rows"][grunt]["section"]
+    check("a gauntlet trainer brings the section to rate", section and rows["Gauntlet section"]["rated"]
+          and rows["Gauntlet section"]["key"] == f"gauntlet:Fantina:{section}" and not rows["Fighting now"]["rated"])
+    os.remove(C.run_path()) if os.path.exists(C.run_path()) else None
+
     # With no game, the save file is read, and dated by when it was written.
     with tempfile.TemporaryDirectory() as d:
         path = os.path.join(d, "run.sav")
@@ -263,6 +317,17 @@ def main():
         v = kept.view({})
         check("a save read from its file carries the time it was saved", v["source"] == "save" and v["ready"]
               and datetime.datetime.fromisoformat(v["at"]).timestamp() == 1_700_000_000)
+
+        # The text command reads a save from the side and ends. It hung on
+        # 2026-12-24, waiting on the refresh of the checks, which never returns.
+        said, done = io.StringIO(), []
+        def run():
+            with contextlib.redirect_stdout(said):
+                done.append(C.main(["--save", path]))
+        worker = threading.Thread(target=run, daemon=True)
+        worker.start()
+        worker.join(120)
+        check("the text command ends, and prints the run", done == [0] and "TEAM" in said.getvalue())
 
     # The page and its route.
     with open(os.path.join(server.UI, "live.html"), encoding="utf-8") as f:
@@ -282,6 +347,14 @@ def main():
         status, body = ask("POST", "/api/live/mark", {"personality": 1, "alive": False})
         check("/api/live/mark marks a Pokemon dead", status == 200 and json.loads(body)["team"][0]["dead"])
         check("/live.html is served", ask("GET", "/live.html")[0] == 200)
+        place = next(x for x in json.loads(ask("GET", "/api/live")[1])["notes"] if x["what"] == "This place")
+        status, _body = ask("POST", "/api/alpha/feedback", {"key": place["key"], "label": place["label"],
+                                                            "zone": place["zone"], "split": place["split"],
+                                                            "fields": {"note": "the sign reads wrong"}})
+        back = next(x for x in json.loads(ask("GET", "/api/live")[1])["notes"] if x["what"] == "This place")
+        check("a note the page posts is kept and shown again", status == 200 and back["entry"]["note"] == "the sign reads wrong")
+        check("the page saves through the Alpha tab's store", "/api/alpha/feedback" in page and 'id="checks"' in page
+              and 'id="notes"' in page)
     finally:
         httpd.shutdown()
         httpd.server_close()

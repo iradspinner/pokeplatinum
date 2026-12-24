@@ -441,9 +441,54 @@ static void RememberHeldItems(Party *party, HeldItemsBeforeBattle *before)
     }
 }
 
+// Whether the Pokemon with this personality is in the party, holding nothing.
+static BOOL IsEmptyHanded(Party *party, u32 personality)
+{
+    for (int i = 0; i < Party_GetCurrentCount(party); i++) {
+        Pokemon *mon = Party_GetPokemonBySlotIndex(party, i);
+
+        if (Pokemon_GetValue(mon, MON_DATA_PERSONALITY, NULL) == personality) {
+            return Pokemon_GetValue(mon, MON_DATA_HELD_ITEM, NULL) == ITEM_NONE;
+        }
+    }
+
+    return FALSE;
+}
+
+// An item one of the player's Pokemon passed to its partner in a double battle
+// is about to go back to its owner, so the partner goes back to what it held
+// itself; otherwise there would be two of the item. A caught Pokemon is dealt
+// with in the battle (BattleSystem_TakeBackLentItem).
+static void TakeBackPassedItems(Party *party, const HeldItemsBeforeBattle *before)
+{
+    for (int i = 0; i < Party_GetCurrentCount(party); i++) {
+        Pokemon *mon = Party_GetPokemonBySlotIndex(party, i);
+        u16 held = Pokemon_GetValue(mon, MON_DATA_HELD_ITEM, NULL);
+        u32 personality = Pokemon_GetValue(mon, MON_DATA_PERSONALITY, NULL);
+
+        for (int j = 0; j < before->count; j++) {
+            if (held == ITEM_NONE || before->personality[j] != personality || before->heldItem[j] == held) {
+                continue;
+            }
+
+            for (int k = 0; k < before->count; k++) {
+                if (before->heldItem[k] == held && IsEmptyHanded(party, before->personality[k])) {
+                    u16 own = before->heldItem[j];
+                    Pokemon_SetValue(mon, MON_DATA_HELD_ITEM, &own);
+                    break;
+                }
+            }
+
+            break;
+        }
+    }
+}
+
 static void RestoreSpentHeldItems(Party *party, const HeldItemsBeforeBattle *before)
 {
     int count = Party_GetCurrentCount(party);
+
+    TakeBackPassedItems(party, before);
 
     for (int i = 0; i < count; i++) {
         Pokemon *mon = Party_GetPokemonBySlotIndex(party, i);

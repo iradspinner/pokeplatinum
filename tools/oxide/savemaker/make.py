@@ -26,14 +26,16 @@ def trainer_ids():
 
 
 def make(after, header, x, z, face="down", starter="SPECIES_TURTWIG", gender=0, party=None, level=None, money=50000,
-         undo=(), bag=None, register=None, quick=False):
+         edit=None, undo=(), bag=None, register=None, quick=False):
     """(the save's bytes, the world it came from). `party` lists species, or
     (species, moves, ability, hp, status, held item, the number of the
     place it was met); without a level they stand at the cap
     in force. "strong" is a party that wins any battle on the road. `undo`
     names trainers, badges and flags the road went through and the check wants
-    back, or (var or flag, value). `quick` turns the battles' animations off and gives PP to spare. `bag` ({item: count}) replaces the bag; `register` puts an
-    item on Y."""
+    back, or (var or flag, value). `quick` turns the battles' animations off and
+    gives PP to spare. `bag` ({item: count}) replaces the bag; `register` puts an
+    item on Y. `edit` is called with the Save, the level and the trainer before
+    it is written."""
     world = story.replay(after, starter=starter, gender=gender)
     for back in undo:
         if isinstance(back, tuple) and back[0].startswith("FLAG_"):
@@ -69,6 +71,8 @@ def make(after, header, x, z, face="down", starter="SPECIES_TURTWIG", gender=0, 
                                hp=m[3] if len(m) > 3 else None, status=m[4] if len(m) > 4 else 0, item=m[5] if len(m) > 5 else None,
                                met=m[6] if len(m) > 6 else None)
                 for i, m in enumerate(members)])
+    if edit:
+        edit(made, level, trainer)
     return made.write(), world
 
 
