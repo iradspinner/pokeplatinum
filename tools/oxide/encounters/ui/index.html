@@ -828,7 +828,14 @@ table.facts td { padding: 1px 0; }
 /* One row per move, the numbers in columns so they line up down the list. */
 .movecols, .moverow { display: grid; align-items: center; gap: 6px;
   grid-template-columns: 78px 1fr 70px 38px 38px 34px; }
-.movecols { margin-top: 8px; font-size: 13px; color: var(--dim); line-height: 1.2; }
+.movecols { margin-top: 8px; font-size: 14px; color: var(--dim); line-height: 1.2; }
+/* A heading sorts the list by its column; the one in use says which way. */
+.movecols [data-sort] { cursor: pointer; user-select: none; }
+.movecols [data-sort]:hover { color: var(--ink); }
+.movecols [data-sort].on { color: var(--place-ink); font-weight: 700; }
+.movecols [data-sort].on::after { content: " \25BE"; }
+.movecols [data-sort].on.rev::after { content: " \25B4"; }
+.moveflags { margin: 6px 0 0; padding-left: 18px; color: var(--dim); font-size: 15px; }
 .movecols .num { font-family: inherit; }
 .moverow { min-height: 34px; padding: 2px 12px; cursor: pointer; }
 .moverow:hover { background: var(--sunken); }
@@ -1291,18 +1298,18 @@ table.btpool .how { color: var(--dim); font-size: 13px; }
 <main id="movemain" hidden>
   <section id="movelist">
     <div class="listhead">
-      <input id="movefilter" placeholder="Find a move, a type or an effect">
+      <input id="movefilter" placeholder="Find moves: a name, a type, a class, an effect (ground physical)">
       <div class="sortbar">
-        <button data-f="all" class="on">All</button>
-        <button data-f="learnt" title="Moves at least one species can learn">Learnt</button>
+        <button data-f="learnt" class="on" title="Moves at least one species can learn">Learnt</button>
+        <button data-f="all" title="Every move, the ones no species learns among them">All</button>
         <button data-f="changed" title="Natives whose numbers differ from vanilla Platinum">Changed</button>
         <button data-f="new">New</button>
         <button data-f="stub" title="Moves whose effect is still a placeholder script">Unscripted</button>
       </div>
-      <div class="movecols">
-        <span>Type</span><span>Move</span><span>Class</span>
-        <span class="num">Pow</span><span class="num">Acc</span>
-        <span class="num" title="Species that learn it, by any means">Who</span>
+      <div class="movecols" title="Click a heading to sort by it; again to turn it round">
+        <span data-sort="type">Type</span><span data-sort="name">Move</span><span data-sort="class">Class</span>
+        <span class="num" data-sort="power">Pow</span><span class="num" data-sort="accuracy">Acc</span>
+        <span class="num" data-sort="learners" title="Species that learn it, by any means">Who</span>
       </div>
     </div>
     <div id="moverows"></div>
@@ -1854,15 +1861,19 @@ document.addEventListener("keydown", ev => {
 // Every move in res/moves, what changed from vanilla, whether its effect is
 // still a placeholder, and who learns it. The reverse index is the part a
 // species page cannot give: which species, and from which split.
-let MOVES = [], MOVESEL = null, MOVEDETAIL = null, MOVEFILTER = "all";
+let MOVES = [], MOVESEL = null, MOVEDETAIL = null, MOVEFILTER = "learnt";
+// The list's order: a column and a direction, or the moves' own numbers.
+let MOVESORT = { key: null, dir: 1 };
 const HOW = { level: "Level-up", machine: "By machine", tutor: "By tutor",
               egg: "As an egg move" };
 
 function moveMatch(r) {
-  const q = ($("#movefilter").value || "").trim().toLowerCase();
-  if (q && !r.name.toLowerCase().includes(q)
-        && !r.type.toLowerCase().includes(q)
-        && !r.effect.toLowerCase().replace(/_/g, " ").includes(q)) return false;
+  // Every word typed has to be found, each in the name, the type, the class
+  // or the effect, so "ground physical" and "fire burn" both narrow the list.
+  const words = ($("#movefilter").value || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const hay = [r.name.toLowerCase(), r.type.toLowerCase(), r.class.toLowerCase(),
+               r.effect.toLowerCase().replace(/_/g, " ")];
+  if (!words.every(w => hay.some(h => h.includes(w)))) return false;
   if (MOVEFILTER === "learnt") return r.learners > 0;
   if (MOVEFILTER === "changed") return r.changed;
   if (MOVEFILTER === "new") return r.new;
@@ -1872,6 +1883,17 @@ function moveMatch(r) {
 
 function drawMoveList() {
   const rows = MOVES.filter(moveMatch);
+  const k = MOVESORT.key;
+  // Numbers sort high to low first, words A to Z; an empty cell goes last.
+  if (k) rows.sort((a, b) => {
+    const x = a[k], y = b[k];
+    if (typeof x === "string") return MOVESORT.dir * x.localeCompare(y) || a.id - b.id;
+    return ((!x) - (!y)) || MOVESORT.dir * ((y || 0) - (x || 0)) || a.id - b.id;
+  });
+  document.querySelectorAll("#movelist .movecols [data-sort]").forEach(el => {
+    el.classList.toggle("on", el.dataset.sort === k);
+    el.classList.toggle("rev", el.dataset.sort === k && MOVESORT.dir < 0);
+  });
   $("#moverows").innerHTML = rows.map(r => `
     <div class="moverow${r.move === MOVESEL ? " on" : ""}${r.new ? " is-new" : ""}${r.stub ? " is-stub" : ""}"
          data-mv="${r.move}"${r.stub ? ' title="Its effect is still a placeholder script"' : ""}>
@@ -1923,6 +1945,21 @@ function moveNumbers(d) {
         ${row("Machine", d.machine || "")}
       </table>`;
 }
+// The engine's flags as what they mean in a battle. A flag with no meaning
+// for the player (how the HP bar or the shadow is drawn) is left out.
+const MOVEFLAGS = {
+  MAKES_CONTACT: "Makes contact, so Rough Skin, Static and the like answer it.",
+  CAN_PROTECT: "Protect and Detect block it.",
+  CAN_MAGIC_COAT: "Magic Coat sends it back.",
+  CAN_SNATCH: "Snatch can steal it.",
+  CAN_MIRROR_MOVE: "Mirror Move can copy it.",
+  TRIGGERS_KINGS_ROCK: "A King's Rock or Razor Fang can add a flinch.",
+};
+function moveFlagWords(flags) {
+  const out = flags.filter(f => MOVEFLAGS[f]).map(f => MOVEFLAGS[f]);
+  if (!flags.includes("CAN_PROTECT")) out.push("Goes through Protect.");
+  return out;
+}
 function moveStub(d) {
   return d.stub ? `<div class="stubnote">Its effect, ${esc(tidy(d.effect))}, is still a
       placeholder script. ${d.class === "STATUS" ? "Used in battle it says \u201cBut nothing happened!\u201d"
@@ -1952,7 +1989,9 @@ function drawMoveDetail() {
   const status = d.class === "STATUS";
   const tile = (k, v, words) => `<div class="tile"><div class="k">${k}</div>
     <div class="v${words ? " words" : ""}">${v}</div></div>`;
-  const extra = [d.priority ? `Priority ${signed(d.priority)}` : "", d.machine || ""]
+  const src = d.machine_source;
+  const extra = [d.priority ? `Priority ${signed(d.priority)}` : "",
+                 d.machine ? `<b>${esc(d.machine)}</b>${src ? `: ${esc(src.words)}` : ""}` : ""]
     .filter(Boolean).join(" &middot; ");
 
   // Who learns it, one group per way of learning, over the whole width (Ian's
@@ -1962,14 +2001,17 @@ function drawMoveDetail() {
   (d.learners || []).forEach(l => (groups[l.how] = groups[l.how] || []).push(l));
   const count = new Set((d.learners || []).map(l => l.species)).size;
   const who = Object.keys(HOW).filter(h => groups[h]).map(h => `
-    <h3>${HOW[h]} &middot; ${groups[h].length}</h3>
-    <div class="learners">${groups[h].map(l => `<div class="learner" data-sp="${l.species}" title="Open ${esc(l.label)}">
+    <h3>${HOW[h]}${h === "machine" && d.machine ? `, ${esc(d.machine)}` : ""} &middot; ${groups[h].length}</h3>
+    ${h === "machine" && src ? `<p class="sub" style="margin:0 0 4px">The TM is ${esc(src.words)}. Each tag is the split a
+      species can first have the move: the later of meeting it and getting the TM.</p>` : ""}
+    <div class="learners">${groups[h].map(l => { const sp = h === "machine" ? l.move_split : l.first_split;
+      return `<div class="learner" data-sp="${l.species}" title="Open ${esc(l.label)}${
+          h === "machine" && l.first_split && l.move_split !== l.first_split ? `. First met in ${esc(l.first_split)}'s split` : ""}">
         ${icon(l.species)}
         ${h === "level" ? `<span class="num lv">${l.level === 0 ? lvText(0) : "Lv " + l.level}</span>` : ""}
-        ${h === "machine" && l.machine ? `<span class="num lv">${esc(l.machine)}</span>` : ""}
         <span class="nm">${esc(l.label)}</span>
-        ${l.first_split ? splitTag(l.first_split) : `<span class="sub">not wild</span>`}
-      </div>`).join("")}</div>`).join("");
+        ${sp ? splitTag(sp) : `<span class="sub">not wild</span>`}
+      </div>`; }).join("")}</div>`).join("");
 
   // Its peers: the moves of its type and class, by power, with this one
   // marked, a window of sixteen around it when there are more.
@@ -2002,11 +2044,10 @@ function drawMoveDetail() {
 
     <section class="card">
       <h2>What it does in Oxide</h2>
-      <p style="margin:0">${esc(tidy(d.effect))}${d.effect_chance
-        ? `, ${d.effect_chance}% of the time` : ""}.
-        <span class="sub num">effect #${d.effect_id}</span></p>
-      <div class="flagchips">${(d.flags || []).map(f => `<span class="chip plain">${esc(tidy(f))}</span>`).join("")
-        || `<span class="sub">No flags.</span>`}</div>
+      ${d.effect_chance ? `<p style="margin:0">Its added effect lands ${d.effect_chance}% of the time.</p>` : ""}
+      <ul class="moveflags">${moveFlagWords(d.flags || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      <p class="sub" style="margin:6px 0 0">The engine's name for its effect: ${esc(tidy(d.effect).toLowerCase())}
+        <span class="num">(#${d.effect_id})</span>.</p>
     </section>
 
     <section class="card">
@@ -5175,6 +5216,15 @@ async function boot() {
 $("#filter").oninput = drawList;
 $("#dexfilter").oninput = drawDexList;
 $("#movefilter").oninput = drawMoveList;
+// A heading sorts by its column: once for its natural order (numbers high to
+// low, words A to Z), again to turn it round, a third time back to move order.
+document.querySelectorAll("#movelist .movecols [data-sort]").forEach(el => el.onclick = () => {
+  const k = el.dataset.sort;
+  if (MOVESORT.key !== k) MOVESORT = { key: k, dir: 1 };
+  else if (MOVESORT.dir === 1) MOVESORT = { key: k, dir: -1 };
+  else MOVESORT = { key: null, dir: 1 };
+  drawMoveList();
+});
 document.querySelectorAll("#movelist .sortbar button").forEach(b => b.onclick = () => {
   MOVEFILTER = b.dataset.f;
   document.querySelectorAll("#movelist .sortbar button")

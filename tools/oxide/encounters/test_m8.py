@@ -1313,6 +1313,27 @@ def check_borrowed_box(results):
                     and "23. **`js/oxide/borrowed_box.js`" in read("VENDORED.md"), ""))
 
 
+def check_move_sources(results):
+    """The Moves tab says where a TM comes from (the usability review,
+    2026-12-23): the reward table's placement, its split and its copies, and
+    a machine's learner is tagged with the split it can first have the move."""
+    from . import progression
+    src = server.machine_sources()
+    placed = [ln.split("\t") for ln in open(os.path.join(model.repo_root(), "docs", "oxide", "reward-placements.tsv"),
+                                             encoding="utf-8") if re.match(r"ITEM_(TM|HM)\d+\t", ln)]
+    results.append(("every TM and HM the reward table places has a source in words, with its split and copies",
+                    len(src) == len({r[0] for r in placed}) > 90
+                    and all(v["words"] and v["split"] and v["copies"] >= 1 and "  " not in v["words"] for v in src.values()),
+                    f"{len(src)} machines"))
+    d = server.move_detail("MOVE_EARTHQUAKE")
+    rank = progression.split_index(model.load_sidecar())
+    late = [l for l in d["learners"] if l["how"] == "machine" and l["first_split"]
+            and rank[l["move_split"]] < max(rank[l["first_split"]], rank[d["machine_source"]["split"]])]
+    results.append(("a machine's learner is tagged no earlier than its own first split or the TM's",
+                    d["machine_source"]["kind"] == "mart" and not late
+                    and any(l["move_split"] != l["first_split"] for l in d["learners"] if l["how"] == "machine"), ""))
+
+
 def check_calc_tidy(results):
     """Patch 24 (the usability review, 2026-12-23): the calculator posts
     nothing to upstream's server, and upstream's leftovers are hidden. The
@@ -1349,7 +1370,7 @@ def main():
                   check_captures, check_endpoints, check_canon, check_page,
                   check_weather_flag, check_qa_findings, check_moves_view, check_calculator,
                   check_calc_mechanics, check_trainer_sets, check_fight_button,
-                  check_borrowed_box, check_calc_tidy, check_dex_page,
+                  check_borrowed_box, check_calc_tidy, check_move_sources, check_dex_page,
                   check_line_moves):
         check(results)
     width = max(len(l) for l, _, _ in results)
