@@ -8,19 +8,21 @@ be this tree's own build. Each game runs in its own folder, because the
 emulator keeps the save under the ROM's name and two at once would share it.
 """
 import ctypes
-import json
 import functools
+import json
+import multiprocessing
 import os
 import re
 import shutil
 import struct
 import sys
 import tempfile
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from importlib.metadata import version
 
 from tools.oxide import save_budget
 from tools.oxide.encounters import livegame, savefile
-from tools.oxide.savemaker import layout
+from tools.oxide.savemaker import heap, layout
 from tools.oxide.savemaker import save as writer
 
 ROM = os.path.join(os.path.abspath(save_budget.BUILD), "pokeplatinum.us.nds")
@@ -30,6 +32,7 @@ STRING_LIVE = struct.pack("<I", 0xB6F8D2EC)         # STRING_MAGIC_NUMBER, on ev
 # MapObjectManager and MapObject (src/map_object.c), with livegame's offsets.
 MANAGER_COUNT, MANAGER_OBJECTS, OBJECT_SIZE, OBJECT_ID = 0x04, 0x124, 0x128, 0x08
 FIELD_OBJECTS = 0x38
+CONTEXT = multiprocessing.get_context("spawn")       # an emulator does not survive a fork
 STEP = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
 
 
@@ -53,13 +56,44 @@ def translate(emu):
     ctypes.c_uint8.from_address(settings + 0x40E5).value = 1
 
 
+def _child(work, args, pipe):
+    pipe.send(work(*args))
+
+
+def _apart(work, args, seconds):
+    ours, theirs = CONTEXT.Pipe(False)
+    child = CONTEXT.Process(target=_child, args=(work, args, theirs))
+    child.start()
+    theirs.close()
+    try:
+        if ours.poll(seconds):
+            return ours.recv()
+        fault = f"still going after {seconds} seconds"
+    except EOFError:                # the pipe closed with nothing in it
+        child.join()
+        fault = f"the emulator died, exit code {child.exitcode}: the game ran off its own code"
+    finally:
+        child.kill()
+        child.join()
+    return str(args[0]), [(fault, False)]
+
+
+def each(work, rows, jobs, seconds=600):
+    """work(*row) for every row, each in a process of its own, as they finish.
+    A game that crashes takes the emulator with it, so a dead or stuck process
+    is that row's failure and the others go on."""
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        for job in as_completed([pool.submit(_apart, work, row, seconds) for row in rows]):
+            yield job.result()
+
+
 class Game:
     def __init__(self, data):
         os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
         os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
         from desmume.emulator import DeSmuME
         self.lay, self.shots, self.heard, self._ram_at = savefile._vars_layout(), [], [], None
-        self.fought, self.parties, self.sent = [], {}, 0
+        self.fought, self.parties, self.sent, self.hurt = [], {}, 0, None
         self.folder = tempfile.mkdtemp(prefix="savemaker-")
         rom, sav = os.path.join(self.folder, f"play{os.getpid()}.nds"), os.path.join(self.folder, "made.sav")
         os.symlink(ROM, rom)
@@ -231,6 +265,12 @@ class Game:
             if line and line not in self.heard:
                 self.heard.append(line)
 
+    def watch(self):
+        """Notes the first time the game's memory is found damaged, and what was
+        on the screen; a freeze may come only much later (see heap.py)."""
+        if not self.hurt and (faults := heap.damage(self.ram().data)):
+            self.hurt = f"{faults[0]}, on {self.header()}, after: {' / '.join(self.heard[-3:])}"
+
     def said(self, words):
         """Whether a text with these words has come up since the last forget()."""
         want = " ".join(words.split())
@@ -373,6 +413,7 @@ class Game:
             if battle:
                 quiet = 0
                 self.listen()
+                self.watch()
                 if hurry:
                     self.hurry()
                 if any(self.said(w) for w in self.REFUSED):

@@ -11,11 +11,10 @@ import os
 import re
 import sys
 import traceback
-from concurrent.futures import ProcessPoolExecutor, as_completed
 
 from tools.oxide.savemaker import wild
 from tools.oxide.savemaker.make import make
-from tools.oxide.savemaker.play import Game
+from tools.oxide.savemaker.play import Game, each
 from tools.oxide.savemaker.road import Road
 from tools.oxide.savemaker.scenes import SCENES, act, judge
 
@@ -350,6 +349,9 @@ def play(name, sheets):
             game.boot()
             game.shot()
             found = body(game)
+            game.watch()
+            if game.hurt:
+                found.append((f"the game's memory is damaged: {game.hurt}", False))
             if sheets:
                 game.sheet(os.path.join(sheets, name.replace(" ", "_").replace(",", "") + ".png"))
         return name, found
@@ -367,11 +369,10 @@ def main():
     if args.sheets:
         os.makedirs(args.sheets, exist_ok=True)
     bad = 0
-    with ProcessPoolExecutor(max_workers=args.jobs, max_tasks_per_child=1) as pool:
-        for name, found in (job.result() for job in as_completed([pool.submit(play, n, args.sheets) for n in wanted])):
-            for what, held in found:
-                bad += not held
-                print(f"{'ok  ' if held else 'FAIL'}  {name}: {what}", flush=True)
+    for name, found in each(play, [(n, args.sheets) for n in wanted], args.jobs):
+        for what, held in found:
+            bad += not held
+            print(f"{'ok  ' if held else 'FAIL'}  {name}: {what}", flush=True)
     print("all passed" if not bad else f"{bad} failed")
     return bool(bad)
 

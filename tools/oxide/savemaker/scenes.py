@@ -51,6 +51,7 @@ def act(game, header, do):
             else:
                 game.press(word, after=40)
         game.listen()
+        game.watch()
         game.shot()
 
 

@@ -12,11 +12,10 @@ import os
 import sys
 import time
 import traceback
-from concurrent.futures import ProcessPoolExecutor, as_completed
 
 from tools.oxide.balance import required
 from tools.oxide.savemaker.make import make
-from tools.oxide.savemaker.play import Game
+from tools.oxide.savemaker.play import Game, each
 from tools.oxide.savemaker.road import Road
 
 STOPS = {"HQ": "saturn 2", "Galactic": "stark", "Barry": "barry 6"}
@@ -69,6 +68,9 @@ def crossing(row):
         found += [(f"{t} is met and beaten", t in met and bool(game.beaten(t))) for t in sorted(must)]
         found += [("fought: " + " + ".join(f), True) for f in road.fights]
         game.shot()
+        game.watch()
+        if game.hurt:
+            found.append((f"the game's memory is damaged: {game.hurt}", False))
         return found, game
 
 
@@ -97,11 +99,10 @@ def main():
     if args.sheets:
         os.makedirs(args.sheets, exist_ok=True)
     bad = 0
-    with ProcessPoolExecutor(max_workers=args.jobs, max_tasks_per_child=1) as pool:
-        for title, found in (job.result() for job in as_completed([pool.submit(play, r, args.sheets) for r in rows])):
-            for what, held in found:
-                bad += not held
-                print(f"{'ok  ' if held else 'FAIL'}  {title}: {what}", flush=True)
+    for title, found in each(play, [(r, args.sheets) for r in rows], args.jobs, 1200):
+        for what, held in found:
+            bad += not held
+            print(f"{'ok  ' if held else 'FAIL'}  {title}: {what}", flush=True)
     print("all passed" if not bad else f"{bad} failed")
     return bool(bad)
 
