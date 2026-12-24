@@ -56,8 +56,9 @@ emulator.
 ## Build
 
 `make rom` rebuilds after edits; `make` is the checked build of the unmodified
-tree. The output is `build/pokeplatinum.us.nds`. Run `make rom` twice after
-editing any `res/text/*.json`. Setup is in `docs/oxide/setup-fork-and-wsl2.md`.
+tree. The output is `build/pokeplatinum.us.nds`. Once is
+enough after any edit: it makes the second pass that text needs by itself.
+Setup is in `docs/oxide/setup-fork-and-wsl2.md`.
 
 On the PC, run any heavy or parallel job under `tools/oxide/capped`, which
 stops it at a memory cap instead of letting it take WSL down.
