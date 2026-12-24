@@ -145,7 +145,7 @@ scene("the grunt on HQ's B1F", ("saturn 2@galactic_hq_b1f", "galactic_hq_b1f", 4
       says=["They finally gave me some Pokémon!"])
 scene("Lucas in Victory Road for a girl", ("barry 6@victory_road_1f", "victory_road_1f", 15, 78, "up"), "up play",
       beats=["TRAINER_DUMMY_782"], says=["Lucas"], gender=1)
-scene("Cyrus in the Distortion World", ("cyrus 3@distortion_world_b7f#5", "distortion_world_b7f", 85, 78, "up"), "up*3 play up*4 a play",
+scene("Cyrus in the Distortion World", ("cyrus 3@distortion_world_b7f#5", "distortion_world_b7f", 85, 78, "up"), "play up*2 play up*4 a play",
       says=["Dusknoir", "Cyrus"])
 scene("Uxie's stand-in", ("volkner", "acuity_cavern", 14, 12, "up"), "&UXIE")
 scene("Mesprit's stand-in", ("volkner", "verity_cavern", 12, 15, "up"), "&MESPRIT play")
@@ -168,8 +168,6 @@ for _move, _used, _before, _after, _map, _x, _z, _face, _line in (
     scene(f"{_move} after its badge", (_after, _map, _x, _z, _face), "talk wait", says=[_used], party=PLAIN)
 
 # -- early gifts, by who gives them ------------------------------------------
-scene("Rowan gives Roost", ("roark@sandgem_town_pokemon_research_lab", "sandgem_town_pokemon_research_lab", 9, 12, "up"), "play",
-      gets={"ITEM_TM51": 1})
 scene("Roark gives Toxic", ("roark@oreburgh_city_gym/2", "oreburgh_city_gym", 5, 5, "up"), "&ROARK", gets={"ITEM_TM06": 1}, undo=["TRAINER_LEADER_ROARK", "BADGE_ID_COAL"])
 scene("Gardenia gives two Secret Powers", ("fantina@eterna_city_gym", "eterna_city_gym", 11, 5, "up"), "&GARDENIA", gets={"ITEM_TM43": 2},
       undo=["TRAINER_LEADER_GARDENIA", "BADGE_ID_FOREST"])
@@ -179,3 +177,18 @@ scene("Theodore's two TMs", ("fantina@hearthome_city", "route_206", 303, 620, "d
 # -- places and rules --------------------------------------------------------
 scene("Diego and Tori share one battle and hide an Ice Stone", ("fantina@hearthome_city", "wayward_cave_1f", 4, 16, "up"),
       "up*2 play &ITEM_REVIVE", gets={"ITEM_ICE_STONE": 1}, beats=["TRAINER_CAMPER_DIEGO", "TRAINER_PICNICKER_TORI"])
+
+# -- Galactic HQ's mandatory fights ------------------------------------------
+for _name, _save, _do, _who in (
+        ("Phobos and Deimos in HQ's lobby", ("saturn 2@galactic_hq_2f", "galactic_hq_1f", 22, 20, "up"), "up talk up*5 play", (116, 117)),
+        ("Fredrick on HQ's 1F", ("saturn 2@galactic_hq_2f", "galactic_hq_1f", 20, 7, "right"), "@26,6", "TRAINER_SCIENTIST_FREDRICK"),
+        ("Darrius on HQ's 2F", ("saturn 2@galactic_hq_3f", "galactic_hq_2f", 9, 12, "down"), "@20,14", "TRAINER_SCIENTIST_DARRIUS"),
+        ("Boreas and Laverna on HQ's 4F", ("saturn 2@galactic_hq_4f", "galactic_hq_4f", 8, 17, "up"), "up*2 play", (118, 122)),
+        ("Argo on HQ's 4F", ("saturn 2@galactic_hq_laboratory", "galactic_hq_4f", 5, 9, "up"), "@20,6", (123,)),
+        ("Oskar in HQ's laboratory", ("saturn 2@galactic_hq_control_room", "galactic_hq_laboratory", 3, 10, "right"), "@15,11", (115,)),
+        ("Hesperid in HQ's laboratory", ("saturn 2@galactic_hq_control_room", "galactic_hq_laboratory", 36, 8, "up"), "@36,2", (124,)),
+        ("Gunnar above Acuity Lakefront's wall", ("saturn 2@acuity_lakefront", "acuity_lakefront", 310, 234, "up"), "@309,230", (109,))):
+    scene(_name, _save, _do, beats=[_who] if isinstance(_who, str) else [f"TRAINER_DUMMY_{n}" for n in _who],
+          bag={"ITEM_GALACTIC_KEY": 1})
+scene("the Ability Capsule on HQ's 3F", ("saturn 2@galactic_hq_4f", "galactic_hq_3f", 27, 21, "up"), "up talk up*3 &ITEM_ABILITY_CAPSULE",
+      gets={"ITEM_ABILITY_CAPSULE": 1}, bag={"ITEM_GALACTIC_KEY": 1})

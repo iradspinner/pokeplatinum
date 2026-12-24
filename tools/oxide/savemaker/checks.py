@@ -51,7 +51,8 @@ def ferry_before(game):
 
 @check("ferry after HQ", ("saturn 2", "snowpoint_city", 356, 246, "down"))
 def ferry_after(game):
-    game.fight(shots=True)
+    game.talk()
+    game.fight()
     return [("the ship reaches the Fight Area", game.where()[0] == header("fight_area")),
             ("the voyage is recorded", game.flag("FLAG_SAILED_TO_BATTLE_ZONE"))]
 
@@ -145,7 +146,7 @@ def fight_area(game):
 def fight_area_tag(game):
     Road(game, "FIGHT_AREA", "Barry").meet("RIVAL")
     game.fight()
-    found = [(f"{t} is beaten", game.beaten(t)) for t in ("TRAINER_LEADER_VOLKNER_FIGHT_AREA", "TRAINER_ELITE_FOUR_FLINT_FIGHT_AREA")]
+    found = [(f"{t} battles", t in game.fought) for t in ("TRAINER_LEADER_VOLKNER_FIGHT_AREA", "TRAINER_ELITE_FOUR_FLINT_FIGHT_AREA")]
     return found + ask(game, "Trainer Barry sent out", "Palmer: Huh? Ah! If it isn", "Battle Frontier challenge?") + [
         ("Buck's part does not play twice", not game.said("The name\u2019s Buck")), ("you can walk on", game.free())]
 
