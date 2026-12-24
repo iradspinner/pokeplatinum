@@ -6,7 +6,7 @@ Run on `oxide` at 0e5f164f, in a headless browser, Dim theme, at 2547 by 1287 (h
 
 ## What Ian chose, and what was built (2026-12-24)
 
-He took the recommended option on all four on 2026-12-23, and approved the Battle drawing as drawn, which leaves the team screen's small text as it is. Everything below is on `claude/project-thread-evspfg` and lands on his word. The findings further down are as written before the work, so they describe the tool as it was.
+He took the recommended option on all four on 2026-12-23, and approved the Battle drawing as drawn, which leaves the team screen's small text as it is. It landed on his word on 2026-12-24, `oxide` at 359dc8ad7, and runs in his OxiDex. The findings further down are as written before the work, so they describe the tool as it was.
 
 | Choice | Built | Left |
 |---|---|---|
