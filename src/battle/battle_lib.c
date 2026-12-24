@@ -695,7 +695,8 @@ void BattleMon_Set(BattleContext *battleCtx, int battler, enum BattleMonParam pa
         break;
 
     case BATTLEMON_ABILITY:
-        mon->ability = *(u8 *)buf;
+        // Platinum Oxide: 16 bits, since the added abilities run past 255.
+        mon->ability = *(u16 *)buf;
         break;
 
     case BATTLEMON_TYPE_1:
