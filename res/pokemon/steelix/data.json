@@ -52,6 +52,7 @@
             [ 27, "MOVE_BRUTAL_SWING" ],
             [ 33, "MOVE_DRAGON_BREATH" ],
             [ 34, "MOVE_ROCK_POLISH" ],
+            [ 35, "MOVE_STOMPING_TANTRUM" ],
             [ 38, "MOVE_CURSE" ],
             [ 41, "MOVE_IRON_HEAD" ],
             [ 44, "MOVE_HARD_PRESS" ],

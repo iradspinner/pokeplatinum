@@ -45,6 +45,7 @@
             [ 15, "MOVE_TAKE_DOWN" ],
             [ 19, "MOVE_SCARY_FACE" ],
             [ 24, "MOVE_ASSURANCE" ],
+            [ 26, "MOVE_ROCK_TOMB" ],
             [ 28, "MOVE_ANCIENT_POWER" ],
             [ 33, "MOVE_ZEN_HEADBUTT" ],
             [ 37, "MOVE_SCREECH" ],

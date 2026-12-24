@@ -41,7 +41,6 @@
             [ 1, "MOVE_POUND" ],
             [ 1, "MOVE_GROWL" ],
             [ 9, "MOVE_REFRESH" ],
-            [ 19, "MOVE_SOFTBOILED" ],
             [ 20, "MOVE_MINIMIZE" ],
             [ 21, "MOVE_FURY_SWIPES" ],
             [ 23, "MOVE_SING" ],
@@ -49,6 +48,7 @@
             [ 29, "MOVE_CHILLING_WATER" ],
             [ 31, "MOVE_DEFENSE_CURL" ],
             [ 34, "MOVE_LIGHT_SCREEN" ],
+            [ 35, "MOVE_SOFTBOILED" ],
             [ 38, "MOVE_EGG_BOMB" ],
             [ 46, "MOVE_DOUBLE_EDGE" ],
             [ 66, "MOVE_HYPER_VOICE" ]

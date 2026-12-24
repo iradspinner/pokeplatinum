@@ -51,14 +51,14 @@
             [ 34, "MOVE_DARK_PULSE" ],
             [ 35, "MOVE_PSYSHOCK" ],
             [ 36, "MOVE_PIN_MISSILE" ],
+            [ 40, "MOVE_DISCHARGE" ],
             [ 43, "MOVE_THUNDER_FANG" ],
             [ 45, "MOVE_ELECTROWEB" ],
             [ 57, "MOVE_THUNDER_WAVE" ],
             [ 60, "MOVE_SHADOW_BALL" ],
             [ 64, "MOVE_AGILITY" ],
             [ 68, "MOVE_ALLURING_VOICE" ],
-            [ 70, "MOVE_BUZZY_BUZZ" ],
-            [ 78, "MOVE_DISCHARGE" ]
+            [ 70, "MOVE_BUZZY_BUZZ" ]
         ],
         "by_tm": [
             "TM04",
