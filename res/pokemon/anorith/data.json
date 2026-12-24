@@ -41,6 +41,7 @@
             [ 1, "MOVE_SCRATCH" ],
             [ 13, "MOVE_WATER_GUN" ],
             [ 19, "MOVE_METAL_CLAW" ],
+            [ 26, "MOVE_ROCK_TOMB" ],
             [ 27, "MOVE_FURY_CUTTER" ],
             [ 29, "MOVE_BLOCK" ],
             [ 31, "MOVE_ANCIENT_POWER" ],

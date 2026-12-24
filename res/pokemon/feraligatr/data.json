@@ -48,6 +48,7 @@
             [ 24, "MOVE_FLAIL" ],
             [ 30, "MOVE_AGILITY" ],
             [ 32, "MOVE_CRUNCH" ],
+            [ 33, "MOVE_AQUA_CUTTER" ],
             [ 34, "MOVE_BULLDOZE" ],
             [ 35, "MOVE_CHIP_AWAY" ],
             [ 37, "MOVE_SLASH" ],

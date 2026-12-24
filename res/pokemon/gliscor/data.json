@@ -56,6 +56,7 @@
             [ 34, "MOVE_SWORDS_DANCE" ],
             [ 38, "MOVE_U_TURN" ],
             [ 42, "MOVE_X_SCISSOR" ],
+            [ 45, "MOVE_HIGH_HORSEPOWER" ],
             [ 57, "MOVE_LUNGE" ],
             [ 59, "MOVE_THROAT_CHOP" ],
             [ 65, "MOVE_CROSS_POISON" ],

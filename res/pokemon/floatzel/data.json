@@ -50,6 +50,7 @@
             [ 26, "MOVE_CRUNCH" ],
             [ 28, "MOVE_LOW_SWEEP" ],
             [ 30, "MOVE_ICY_WIND" ],
+            [ 34, "MOVE_AQUA_CUTTER" ],
             [ 35, "MOVE_ROCK_TOMB" ],
             [ 39, "MOVE_WHIRLPOOL" ],
             [ 43, "MOVE_BUBBLE_BEAM" ],
