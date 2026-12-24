@@ -10867,7 +10867,7 @@ def assign_items(st, team):
     Brace goes out first, once the run has it (brace_for). An item a member
     evolved holding is not handed out as well (boosters_for)."""
     stock = st.get("item_stock") or player_items(st["split"])
-    boosters = boosters_for(stock, [st["pokemon"][k] for k in team])
+    boosters = boosters_for(stock, [st["pokemon"][k] for k in team] if stock.get("copies") else [])
     left = {"Leftovers": stock["Leftovers"], "Sitrus Berry": stock["Sitrus Berry"]}
     out = {}
     slow = brace_for(st, team) if st.get("trick_room") and stock.get("Macho Brace") else None
