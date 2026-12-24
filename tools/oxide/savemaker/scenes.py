@@ -133,7 +133,7 @@ scene("the Rock Tomb man at Oreburgh Gate", ("gardenia@jubilife_city", "oreburgh
 # -- the optional bosses -----------------------------------------------------
 scene("Argenta asks, battles and pays once", ("byron@canalave_city", "pal_park_lobby", 3, 5, "left"),
       "&HALL_MATRON_ARGENTA &HALL_MATRON_ARGENTA", beats=["TRAINER_DUMMY_086"], gets={"ITEM_BOTTLE_CAP": 3},
-      says=["I came to see the", "Raise each one with care"], undo=["TRAINER_DUMMY_086", "FLAG_UNUSED_0x054D"])
+      says=["I came to see the", "over so quickly", "Raise each one with care"], undo=["TRAINER_DUMMY_086", "FLAG_UNUSED_0x054D"])
 scene("Argenta says not today", ("byron@canalave_city", "pal_park_lobby", 3, 5, "left"), "left no",
       beats=[], says=["Not today?"], undo=["TRAINER_DUMMY_086", "FLAG_UNUSED_0x054D"])
 scene("Thorton asks, battles and gives a starter", ("volkner", "fuego_ironworks_building", 31, 20, "up"),
@@ -394,6 +394,9 @@ UNBEATEN = dict(undo=["TRAINER_LEADER_ROARK", "BADGE_ID_COAL"])
 scene("Roark lays rocks, salts and heals", ROARK, "~ROARK", says=["Leader Roark sent out NACLSTACK!", "NACLSTACK used Stealth Rock!", "is being salt cured!", "NACLSTACK used Recover!", "CRANIDOS has Mold Breaker!"],
       party=bystander("SPECIES_SCIZOR", "FALSE_SWIPE"), level=30, **UNBEATEN)
 scene("Roark's Lileep drinks a Water move", ROARK, "~ROARK", says=["Storm Drain raised its Sp. Atk!"], party=bystander("SPECIES_VAPOREON", "WATER_GUN", count=3), level=22, **UNBEATEN)
+scene("Hesperid and Argo below the peak", ("spear pillar@mt_coronet_6f", "mt_coronet_6f", 10, 23, "up"), "@7,6 wait", says=["Back into the rock with us..."],
+      beats=["TRAINER_GALACTIC_GRUNT_MT_CORONET_6F", "TRAINER_DUMMY_834"], party="strong")
+scene("Dawn on Route 202", ("roark@route_202", "route_202", 181, 827, "left"), "left play", says=["Trainer Dawn sent out"], beats=["TRAINER_DUMMY_787"], party="strong")
 scene("Thief takes nothing from a trainer", ROARK, "~ROARK", says=["used Thief!"], never=["stole"], party_is={0: {"item": None}}, party=bystander("SPECIES_SNORLAX", "THIEF"), level=25, **UNBEATEN)
 scene("Trick fails on a trainer", ROARK, "~ROARK", says=["used Trick!", "But it failed!"], never=["switched items"], party=bystander("SPECIES_ALAKAZAM", "TRICK", item="ITEM_ORAN_BERRY"), level=60, **UNBEATEN)
 scene("Gardenia fights in the sun", ("fantina@eterna_city_gym", "eterna_city_gym", 11, 5, "up"), "~GARDENIA",

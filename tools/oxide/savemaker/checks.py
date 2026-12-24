@@ -315,6 +315,49 @@ for _where, _map, _x, _z, _ways in (("Lost Tower", "route_209_lost_tower_2f", 8,
                 (f"it was met at {team[-1]['met_location']}", len(team) == 2 and team[-1]["met_location"] == where)]
 
 
+@check("Pickup finds something after a wild battle", ("gardenia", "route_203", 233, 748, "up"), level=20,
+       party=["SPECIES_SNORLAX"] + [("SPECIES_PHANPY", None, "ABILITY_PICKUP")] * 5)
+def pickup(game):
+    with open("include/data/pickup.h", encoding="utf-8") as f:
+        table = {i.replace("_", " ").title() for i in re.findall(r"ITEM_(\w+)", f.read())}
+    found, won = [], 0
+    while not found and won < 12:       # each empty hand has a tenth of a chance a battle
+        if not wild.find(game, None, "up", "down", tries=1, start=won):
+            break
+        game.fight()
+        won += 1
+        found = [m["item"] for m in game.look()["party"] if m["item"]]
+    return [(f"{won} wild battles, then held: {' '.join(found) or 'nothing'}", bool(found) and set(found) <= table)]
+
+
+@check("Thief keeps what a wild Pokemon held", ("candice", "route_211_west", 358, 529, "up"),
+       party=[("SPECIES_WEAVILE", ["MOVE_THIEF"])])
+def stolen(game):
+    met = wild.find(game, "SPECIES_VULPIX", "up", "down")        # every one of them holds a Rawst Berry
+    game.fight()
+    held = game.look()["party"][0]["item"]
+    return [(f"a wild Vulpix is met ({met}), and after the battle the thief holds {held}", held == "Rawst Berry")]
+
+
+for _full in (False, True):
+    @check(f"an item handed over with Trick, {'to the box' if _full else 'to the party'}", ("roark", "route_201", 118, 853, "left"), level=40, bag={"ITEM_MASTER_BALL": 5},
+           party=[("SPECIES_ALAKAZAM", ["MOVE_TRICK"], None, None, 0, "ITEM_ORAN_BERRY")] + ["SPECIES_SNORLAX"] * 5 * _full)
+    def handed(game, full=_full):
+        met = wild.find(game, "SPECIES_WOOLOO", "left", "right")
+        for _ in range(60):             # the menu, then Fight, Trick and its target until it is out
+            game.listen()
+            if done := game.said("used Trick!"):
+                break
+            game.press("a", after=60) if game.said("What will") else game.run(30)
+        game.heard.clear()
+        game.run(400)                   # the turn plays out; the next "What will" is the catch's
+        wild.catch(game)
+        now = game.look()
+        caught = now["boxes"][0] if full else now["party"][-1]
+        return [(f"Trick is used on a wild Wooloo ({met}, {done}), then it is caught: {caught['species']}", bool(met and done) and caught["species"] == "SPECIES_WOOLOO"),
+                (f"mine holds {now['party'][0]['item']}, the caught one {caught['item']}", now["party"][0]["item"] == "Oran Berry" and not caught["item"])]
+
+
 def share(game, wanted, ways, count=8):
     met = wild.meet(game, *ways, count)
     return met, sum(who == wanted or sex == wanted for who, sex in met)
