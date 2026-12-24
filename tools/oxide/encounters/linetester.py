@@ -1155,10 +1155,11 @@ copies = plgoal3.copies
 
 def every_path(rec, split, cap, places, coin):
     """Every way this catch can have evolved by the fight: [[(species, the
-    level it can first be that stage, the item it takes or None)]], each path
-    as far as it goes. plteam.chain's rules, and with them what it leaves out:
-    stones and held items the player can have by the split, and every branch
-    rather than the coin's pick."""
+    level it can first be that stage, the item it takes or None)]], the
+    longest paths first. plteam.chain's rules, and with them what it leaves
+    out: stones and held items the player can have by the split, every branch
+    rather than the coin's pick, and each stage held back, since a player may
+    keep a Sinistea for the Leaf Stone it needs later (Ian, 2026-12-24)."""
     def onward(sp, lvl):
         d = plteam.mon_data(sp)
         for e in d.get("evolutions") or []:
@@ -1184,8 +1185,7 @@ def every_path(rec, split, cap, places, coin):
         nxt = {n[0]: n for n in onward(path[-1][0], path[-1][1])}      # a day and a night row are one way
         for n in nxt.values():
             walk(path + [n])
-        if not nxt:
-            out.append(path)
+        out.append(path)
     walk([(rec["caught"], min(rec["caught_level"], cap), None)])
     return out
 
@@ -1306,8 +1306,8 @@ def full_box(slug, seed):
     moves): evolutions by stone or held item, the TMs, HMs and tutors in
     reach by the split, and each stage's level-up moves for as long as the
     player cares to hold it back. A catch that can become two Pokemon is
-    listed as each, and a party takes one of them. `how` says where each move
-    comes from."""
+    listed as each, and so is each earlier stage, marked `held`; a party takes
+    one of them. `how` says where each move comes from."""
     k = (slug, int(seed))
     if k in _FULL:
         return _FULL[k]
@@ -1319,7 +1319,8 @@ def full_box(slug, seed):
     recs, seen = [], collections.Counter()
     for old in box["records"]:
         coin = random.Random(f"evolution / goal 3 / box {box['seed']} / {old['area']}").randrange(1 << 16)
-        for path in every_path(old, split, cap, places, coin):
+        paths = every_path(old, split, cap, places, coin)
+        for path in paths:
             caught = path[0][1]
             how = {}
             for mv in [mv for lv, mv in plteam.mon_data(path[0][0])["learnset"]["by_level"] if 0 < lv <= caught][-4:]:
@@ -1350,11 +1351,12 @@ def full_box(slug, seed):
                 final, cap, "Hardy", (blob.get(name) or {}).get("abilities", {}).get("0"), 15, list(how),
                 label=name if seen[name] == 1 else f"{name} ({old['area']})", gender=old["gender"], line=old["line"],
                 caught=old["caught"], caught_level=old["caught_level"], area=old["area"], catch=old["catch"],
-                how_moves=how, own=own, evolved_with=[it for _s, _l, it in path if it]))
+                how_moves=how, own=own, evolved_with=[it for _s, _l, it in path if it],
+                held=any(len(p) > len(path) and p[:len(path)] == path for p in paths)))
     out = dict(box, records=recs, reading=None, blind=True, items=dict(box["items"], **weights(split)),
                members=[{"label": r["label"], "species": r["species"], "constant": r["constant"], "level": r["level"],
                          "ability": r["ability"], "pool": r["moves"], "area": r["area"], "gender": r["gender"],
-                         "how": r["how_moves"], "own": r["own"],
+                         "how": r["how_moves"], "own": r["own"], "held": r["held"],
                          "evolved_with": [f"{calc_trainers._item_name(it)} ({n_left(have, it)})"
                                           for it in r["evolved_with"]]} for r in recs])
     _FULL[k] = out

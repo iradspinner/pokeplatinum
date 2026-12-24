@@ -490,10 +490,12 @@ def check_full_box(results):
         mine = [n for n in new["records"] if n["catch"] == r["catch"]]
         if not mine or set(r["moves"]) - set().union(*(n["moves"] for n in mine)):
             lost.append(r["label"])
-    stages = {r["label"] for r in new["records"]}
+    stages = {r["label"] for r in new["records"] if not r["held"]}
+    held = {r["label"] for r in new["records"] if r["held"]}
     want = {"Ludicolo", "Nidoking", "Shiftry", "Florges", "Togekiss", "Honchkrow", "Steelix"}
     results.append(("a blind trial's box adds the evolutions, TMs and tutors in reach and loses no catch or move",
                     not late and not lost and want <= stages and not {"Lombre", "Onix", "Murkrow"} & stages
+                    and {"Lombre", "Onix", "Murkrow"} <= held
                     and any(w == "tutor" for r in new["records"] for w in r["how_moves"].values()),
                     f"{len(new['records'])} Pokemon; late {late[:3]}; lost {lost[:3]}; missing {sorted(want - stages)}"))
     # One Shiny Stone too many warns; two forms of one catch are refused.
@@ -510,6 +512,13 @@ def check_full_box(results):
         both = True
     except lt.Refused:
         both = False
+    # Ian, 2026-12-24: a Sinistea can wait for the Leaf Stone, so the box has it
+    # beside its Polteageist, with no Dusk Stone spent and no Polteageist move.
+    tea = {r["label"]: r for r in lt.full_box("maylene", 3)["records"] if r["label"] in ("Sinistea", "Polteageist")}
+    results.append(("a blind box offers a Pokemon held back before it evolves",
+                    len(tea) == 2 and tea["Sinistea"]["catch"] == tea["Polteageist"]["catch"]
+                    and tea["Sinistea"]["held"] and not tea["Polteageist"]["held"] and not tea["Sinistea"]["evolved_with"]
+                    and not any("Polteageist" in w for w in tea["Sinistea"]["how_moves"].values()), f"{sorted(tea)}"))
     results.append(("a blind party warns past the stones there are, and takes one form of a catch",
                     bool(warned) and not both and not lt.party_warnings(recs[:1], [[]], split), f"{warned}; {two} refused: {not both}"))
 
@@ -529,7 +538,7 @@ def check_weights(results):
     """A Macho Brace halves its holder's Speed and no one else's, and a blind
     box offers it without a warning. Saturn 2's Trick Room turns on it."""
     box = lt.full_box("saturn_2", 2)
-    six = [r["label"] for r in box["records"]][:2]
+    six = [r["label"] for r in box["records"] if not r["held"]][:2]
     req = {"slug": "saturn_2", "seed": 2, "six": six, "blind": True}
     plain = lt.build(lt.setup_from_reading(dict(req, items={})))[4]
     setup = lt.setup_from_reading(dict(req, items={six[0]: "Macho Brace"}))
