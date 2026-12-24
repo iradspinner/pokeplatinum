@@ -4512,7 +4512,7 @@ Static and legendary battles:
 
 Trainer battles:
 
-- StartTrainerBattle: against TRAINER_SCIENTIST_CHARON_STARK_MOUNTAIN (Charon, level 63, 6 Pokemon), by name. Added by Oxide (not yet committed). `scripts_stark_mountain_room_3.s:83`
+- StartTrainerBattle: against TRAINER_SCIENTIST_CHARON_STARK_MOUNTAIN (Charon, level 63, 6 Pokemon), by name. Added by Oxide (8fcb7b2d8). `scripts_stark_mountain_room_3.s:83`
 
 Flags:
 
