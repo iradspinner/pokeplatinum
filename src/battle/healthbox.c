@@ -13,6 +13,7 @@
 
 #include "assert.h"
 #include "bg_window.h"
+#include "font.h"
 #include "font_special_chars.h"
 #include "heap.h"
 #include "math_util.h"
@@ -1119,6 +1120,41 @@ static void Healthbox_Task_Scroll(SysTask *task, void *data)
 }
 
 /**
+ * @brief Platinum Oxide: print a name in the healthbox's name window. One too
+ * wide for it, which a species name of 11 letters is by two pixels, has its
+ * letters moved together evenly until it fits.
+ *
+ * @param window
+ * @param name
+ */
+static void HealthBox_PrintName(Window *window, const String *name)
+{
+    u32 windowWidth = HEALTHBOX_NAME_BLOCK_COUNT_X * TILE_WIDTH_PIXELS;
+    u32 nameWidth = Font_CalcStringWidth(FONT_SYSTEM, name, 0);
+
+    if (nameWidth <= windowWidth) {
+        Text_AddPrinterWithParamsColorAndSpacing(window, FONT_SYSTEM, name, 0, 0, TEXT_SPEED_NO_TRANSFER, HEALTHBOX_NAME_TEXT_COLOR, 0, 0, NULL);
+        return;
+    }
+
+    const charcode_t *chars = String_GetData(name);
+    u32 length = String_Length(name);
+    u32 x = 0;
+    String *letter = String_Init(2, HEAP_ID_BATTLE);
+
+    for (u32 i = 0; i < length; i++) {
+        u32 movedBy = (nameWidth - windowWidth) * i / (length - 1);
+
+        String_Clear(letter);
+        String_AppendChar(letter, chars[i]);
+        Text_AddPrinterWithParamsColorAndSpacing(window, FONT_SYSTEM, letter, x - movedBy, 0, TEXT_SPEED_NO_TRANSFER, HEALTHBOX_NAME_TEXT_COLOR, 0, 0, NULL);
+        x += Font_CalcStringWidth(FONT_SYSTEM, letter, 0);
+    }
+
+    String_Free(letter);
+}
+
+/**
  * @brief Draw the battler's name onto the healthbox.
  *
  * @param healthbox
@@ -1142,7 +1178,7 @@ static void HealthBox_DrawBattlerName(HealthBox *healthbox)
     StringTemplate_Format(strFormatter, nickname, template);
 
     Window_AddToTopLeftCorner(bgl, &window, HEALTHBOX_NAME_BLOCK_COUNT_X, HEALTHBOX_NAME_BLOCK_COUNT_Y, HEALTHBOX_NAME_WINDOW_OFFSET, HEALTHBOX_NAME_BACKGROUND_COLOR);
-    Text_AddPrinterWithParamsColorAndSpacing(&window, FONT_SYSTEM, nickname, 0, 0, TEXT_SPEED_NO_TRANSFER, HEALTHBOX_NAME_TEXT_COLOR, 0, 0, NULL);
+    HealthBox_PrintName(&window, nickname);
     buf = window.pixels;
 
     // copy the window's data into VRAM over the painted healthbox

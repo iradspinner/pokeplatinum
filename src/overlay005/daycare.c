@@ -1223,7 +1223,7 @@ void Egg_CreateHatchedMon(Pokemon *egg, enum HeapID heapID)
 
     species = Pokemon_GetValue(egg, MON_DATA_SPECIES, NULL);
 
-    MessageLoader_GetSpeciesName(species, HEAP_ID_SYSTEM, nickname);
+    MessageLoader_GetSpeciesNameCut(species, HEAP_ID_SYSTEM, nickname);
     Pokemon_SetValue(egg, MON_DATA_NICKNAME, nickname);
     Pokemon_SetValue(egg, MON_DATA_HAS_NICKNAME, &hasNickname);
     Pokemon_SetValue(egg, MON_DATA_POKEBALL, &ball);

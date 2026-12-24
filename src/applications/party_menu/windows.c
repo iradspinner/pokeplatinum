@@ -928,6 +928,13 @@ void PartyMenu_PrintMemberName(PartyMenuApplication *application, u8 slot)
         return;
     }
 
+    // Platinum Oxide: a name of 11 letters is wider than the space vanilla leaves before the marker.
+    u32 genderX = Font_CalcStringWidth(FONT_SYSTEM, application->partyMembers[slot].name, 0);
+
+    if (genderX < 64) {
+        genderX = 64;
+    }
+
     if (application->partyMembers[slot].hideGenderMarker == FALSE) {
         if (application->partyMembers[slot].gender == GENDER_MALE) {
             MessageLoader_GetString(application->messageLoader, PartyMenu_Text_MaleSymbol, application->tmpFormat);
@@ -935,7 +942,7 @@ void PartyMenu_PrintMemberName(PartyMenuApplication *application, u8 slot)
                 window,
                 FONT_SYSTEM,
                 application->tmpFormat,
-                64,
+                genderX,
                 0,
                 TEXT_SPEED_NO_TRANSFER,
                 TEXT_COLOR(3, 4, 0),
@@ -946,7 +953,7 @@ void PartyMenu_PrintMemberName(PartyMenuApplication *application, u8 slot)
                 window,
                 FONT_SYSTEM,
                 application->tmpFormat,
-                64,
+                genderX,
                 0,
                 TEXT_SPEED_NO_TRANSFER,
                 TEXT_COLOR(5, 6, 0),
