@@ -78,7 +78,8 @@ Rules that bite:
   on Ian". Tick the job's own tracker item. Keep the tracker under 9,000
   words by moving finished blocks to the archive verbatim.
 
-Gate with `bash tools/oxide/integrate.sh --verify-only`. The base-ROM and balance checks are skipped
+Gate with `bash tools/oxide/integrate.sh --verify-only --since origin/oxide`,
+which runs what the landing will. The base-ROM and balance checks are skipped
 by Ian's ruling.
 
 The last commit is the report, and its message says, in this order: failures

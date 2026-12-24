@@ -12,7 +12,8 @@ kit its own form command rather than warping to Rotom's room.
 make testkit                               # writes build-testkit/pokeplatinum.us.nds
 ```
 
-Build it from the same pushed commit as the ordinary ROM, and copy it into
+Build it only when Ian asks for one (2026-12-24: a landing no longer makes
+it), from the same pushed commit as the ordinary ROM, and copy it into
 `~/oxide-playtest` as `pokeplatinum-oxide-testkit-<commit>.nds` for Ian.
 GitHub builds only the ordinary ROM, so only its SHA-1 can be compared by
 hand, and only if a build looks wrong (Ian, 2026-10-13: the gate no longer
