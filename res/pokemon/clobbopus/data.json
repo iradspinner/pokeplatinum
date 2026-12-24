@@ -99,7 +99,9 @@
         "by_tutor": [
             "MOVE_SUPERPOWER"
         ],
-        "egg_moves": []
+        "egg_moves": [
+            "MOVE_LIQUIDATION"
+        ]
     },
     "evolutions": [
         [

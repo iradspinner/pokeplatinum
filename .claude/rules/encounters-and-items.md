@@ -45,6 +45,11 @@ Ian's standing rulings, as they hold today.
 - **Evolution stones are deliberately scarce.** Two lines competing for one
   stone is intended, because it makes the player choose. Do not add a stone to
   settle a contest; the balance track's stone census sets the counts.
+- **No wild Pokemon holds an evolution item** (Ian, 2026-12-24): whether a line
+  can evolve is never luck. Each comes from a fixed place. The Dragon Scale,
+  DeepSeaTooth and DeepSeaScale are the prizes of Swimmers Evan, Sheltin and
+  Mary on Route 213 (Byron's split). Delcatty is an early Pokemon, so Skitty
+  evolves by levelling up knowing Charm and not by a Moon Stone.
 - **New held items go behind optional challenges, never in shops.** Each of
   element 7's (Eviolite, Assault Vest, Rocky Helmet and the rest), and the Game
   Corner's vanilla four (Silk Scarf, Wide Lens, Zoom Lens, Metronome), is the

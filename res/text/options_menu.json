@@ -87,7 +87,7 @@
     },
     {
       "id": "OptionsMenu_Text_ButtonMode_l_is_a",
-      "en_US": "ALWAYS"
+      "en_US": "SMOOTH"
     },
     {
       "id": "OptionsMenu_Text_MessageBoxStyle_01",
@@ -202,7 +202,7 @@
       "id": "OptionsMenu_Text_ButtonModeDescription",
       "en_US": [
         "BATTLE doubles the speed of battles.\n",
-        "ALWAYS also smooths the overworld."
+        "SMOOTH draws the overworld at 60 FPS."
       ]
     },
     {

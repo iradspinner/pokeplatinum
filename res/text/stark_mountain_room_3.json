@@ -170,6 +170,28 @@
     {
       "id": "StarkMountainRoom3_Text_Dummy19",
       "garbage": 127
+    },
+    {
+      "id": "StarkMountainRoom3_Text_TheCodeToMyTeam",
+      "en_US": [
+        "But first, a little arithmetic!\r",
+        "Mars trusts her claws, and Jupiter her\n",
+        "tricks. I trust only my numbers.\r",
+        "My Pokémon are kept under a code.\n",
+        "Six places, and a number for each!\r",
+        "The slips I wrote it on have blown all\n",
+        "over the island, it is true...\r",
+        "But you cannot have found them all!\n",
+        "Now then, let me check your sums!\r"
+      ]
+    },
+    {
+      "id": "StarkMountainRoom3_Text_MySumsWereWrong",
+      "en_US": [
+        "Charon: My sums! All of them wrong!\r",
+        "Bah! What does it matter?\n",
+        "The Magma Stone is still in my hand!\r"
+      ]
     }
   ]
 }

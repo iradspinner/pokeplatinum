@@ -177,7 +177,7 @@ Hesperid's Weezing is his lead and the centre of his check (`archive/splits/hesp
 
 **Proposed.** Gyarados unchanged; Gyarados M 95/125/105/65/65/100.
 
-**The player never has either.** The species pick-list cuts the Magikarp line, no wild table places it, and no Dragon Scale is placed. The pair matters only for the trainers who carry it, so the power flags do not apply.
+**The player never has either.** The species pick-list cuts the Magikarp line, and no wild table places it. The pair matters only for the trainers who carry it, so the power flags do not apply.
 
 **Theme.** Gyarados stays the Dragon Dance flyer with Intimidate or Moxie, the sweeper that has to set up. Gyarados M becomes the brute: a slow Water and Dark Mold Breaker that walks through Sturdy, Levitate and Multiscale and takes physical hits rather than outrunning them. Its Mega form in canon had Defense 109 and Sp. Def 130; this keeps the Defense half of that and none of the extra Attack.
 

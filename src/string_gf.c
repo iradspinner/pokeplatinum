@@ -381,6 +381,16 @@ void String_ToChars(const String *src, charcode_t *dst, u32 dstSize)
     GF_ASSERT(FALSE);
 }
 
+void String_ToCharsCut(const String *src, charcode_t *dst, u32 dstSize)
+{
+    String_Check(src);
+
+    u32 len = src->size < dstSize ? src->size : dstSize - 1;
+
+    memcpy(dst, src->data, len * sizeof(charcode_t));
+    dst[len] = CHAR_EOS;
+}
+
 const charcode_t *String_GetData(const String *src)
 {
     String_Check(src);

@@ -31,10 +31,10 @@
             "level": 55,
             "item": "ITEM_BLACKGLASSES",
             "moves": [
-                "MOVE_SUCKER_PUNCH",
-                "MOVE_CRUNCH",
+                "MOVE_NIGHT_SLASH",
                 "MOVE_POISON_JAB",
-                "MOVE_FIRE_BLAST"
+                "MOVE_SLASH",
+                "MOVE_FOCUS_ENERGY"
             ],
             "iv_scale": 230,
             "nature": "NATURE_LONELY",
@@ -47,10 +47,10 @@
             "level": 55,
             "item": "ITEM_SILK_SCARF",
             "moves": [
-                "MOVE_FAKE_OUT",
-                "MOVE_BODY_SLAM",
-                "MOVE_KNOCK_OFF",
-                "MOVE_U_TURN"
+                "MOVE_HYPNOSIS",
+                "MOVE_SLASH",
+                "MOVE_FAINT_ATTACK",
+                "MOVE_CHARM"
             ],
             "iv_scale": 230,
             "nature": "NATURE_HARDY",
@@ -63,10 +63,10 @@
             "level": 55,
             "item": "ITEM_MENTAL_HERB",
             "moves": [
-                "MOVE_GYRO_BALL",
-                "MOVE_EARTHQUAKE",
                 "MOVE_STEALTH_ROCK",
-                "MOVE_HYPNOSIS"
+                "MOVE_FUTURE_SIGHT",
+                "MOVE_IRON_HEAD",
+                "MOVE_PAYBACK"
             ],
             "iv_scale": 230,
             "nature": "NATURE_SASSY",
@@ -79,10 +79,10 @@
             "level": 56,
             "item": "ITEM_POISON_BARB",
             "moves": [
-                "MOVE_DRAIN_PUNCH",
                 "MOVE_GUNK_SHOT",
-                "MOVE_SUCKER_PUNCH",
-                "MOVE_ICE_PUNCH"
+                "MOVE_CROSS_CHOP",
+                "MOVE_FAKE_OUT",
+                "MOVE_BULK_UP"
             ],
             "iv_scale": 230,
             "nature": "NATURE_NAUGHTY",

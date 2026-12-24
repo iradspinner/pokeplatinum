@@ -306,6 +306,7 @@ def fight_view(f, who, full=True):
     if full:
         out["double"] = len(teams) > 1 and not hidden or any(t["double"] for t in teams)
         out["hidden"] = hidden
+        out["mixed"] = bool(boss.get("mixed"))
         out["teams"] = teams
     return out
 
@@ -1021,6 +1022,9 @@ def _hidden_from(constants, f, battle):
     if not f or not any(c in alpha.hidden_teams(_root()) for c in constants):
         _SHOWN["constant"] = None
         return constants
+    if (_story().get(f["key"]) or {}).get("mixed"):     # Charon's six are drawn from both, place by place
+        _SHOWN["constant"] = None
+        return list(f["constants"])
     mine = constants[0]
     names = {c: {m["name"] for m in team(c)["members"]} for c in f["constants"]}
     only = names[mine] - set().union(*(v for c, v in names.items() if c != mine))
@@ -1040,6 +1044,7 @@ def _in_fight(battle, who):
     out = {"turn": battle.get("turn"), "wild": not constants,
            "label": f["label"] if f else " and ".join(_who(c) for c in constants) or "A wild Pokémon",
            "teams": [_named(c) for c in shown], "double": len(constants) > 1, "hidden": len(shown) > len(constants),
+           "mixed": bool(f and (_story().get(f["key"]) or {}).get("mixed")),
            "foes": [{"name": _species_name(x["species"]), "level": x.get("level"),
                      "hp": [x.get("currentHp"), x.get("maxHp")]}
                     for x in battle.get("enemyActive") or [] if x.get("species")]}
@@ -1097,7 +1102,7 @@ def text(v):
     if v["next"]:
         n = v["next"]
         out += ["", f"NEXT: {n['label']}, {n['place']}" + (", a double battle" if n["double"] else "")
-                + (", one of these teams" if n["hidden"] else "")]
+                + (", each place from one of these two teams" if n["mixed"] else ", one of these teams" if n["hidden"] else "")]
         for t in n["teams"]:
             out += [f"  {t['label']}"] + ["    " + _line(m) for m in t["members"]]
         out += ["  then " + "; ".join(f"{f['label']} (ace {f['ace']})" for f in v["after"])] if v["after"] else []

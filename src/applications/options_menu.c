@@ -732,7 +732,7 @@ static const int sNumChoicesPerEntry[MAX_ENTRIES] = {
     2,
     2,
     2,
-    3, // Platinum Oxide: UNLOCK FPS offers OFF, BATTLE and ALWAYS (main.c)
+    3, // Platinum Oxide: UNLOCK FPS offers OFF, BATTLE and SMOOTH (main.c)
     20,
     0,
 };

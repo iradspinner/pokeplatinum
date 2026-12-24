@@ -3,9 +3,9 @@
     python3 -m tools.oxide.savemaker.smooth [--sheets folder] [part of a map's name ...]
 
 Plays each place twice from one saved moment, with the same buttons at the same
-steps of the game, once with UNLOCK FPS on BATTLE and once on ALWAYS, and looks at the top screen
+steps of the game, once with UNLOCK FPS OFF and once on SMOOTH, and looks at the top screen
 after every refresh. The second run must end on the same tile, take no longer,
-and show every picture of the first in the same order. What ALWAYS adds is the
+and show every picture of the first in the same order. What SMOOTH adds is the
 pictures in between (src/field_smooth.c). A few pictures may be missing where a
 wild battle's opening wipe slides the screen apart, since its stripes fall
 differently each time; --sheets shows them, plain on the left.
@@ -22,7 +22,7 @@ from tools.oxide.savemaker import save as writer
 from tools.oxide.savemaker.make import make
 from tools.oxide.savemaker.play import Game, each
 
-BATTLE, ALWAYS = 1, 2
+OFF, SMOOTH = 0, 2
 HALFWAY, LATE, PASSES = 0x40, 0x44, 0x48       # FieldSmooth's fields (src/field_smooth.c)
 WALK = [("LEFT",), ("RIGHT", "B"), ("UP",), ("DOWN", "B"), ("RIGHT",), ("LEFT", "B"), ("DOWN",), ("UP", "B")]
 HOLD = 20                                               # steps of the game a button is held, a few tiles
@@ -80,9 +80,9 @@ def play(name, sheets=None):
             game.press(key, after=90)
         moment = os.path.join(game.folder, "moment.dst")
         game.emu.savestate.save_file(moment)
-        plain = watch(game, BATTLE)
+        plain = watch(game, OFF)
         game.emu.savestate.load_file(moment)
-        return name, compare(name, plain, watch(game, ALWAYS), sheets)
+        return name, compare(name, plain, watch(game, SMOOTH), sheets)
 
 
 def changes(shots):

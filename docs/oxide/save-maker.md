@@ -19,7 +19,7 @@ python3 -m tools.oxide.savemaker.smooth [name]              # the smoothed overw
 Name the checks a change can reach instead of playing them all. A run reads the
 code as it goes, so do not edit these files during one. `OXIDE_BUILD=build-testkit`
 points every command at the test kit's ROM, and `OXIDE_SMOOTH=1` plays any of them
-with UNLOCK FPS on ALWAYS.
+with UNLOCK FPS on SMOOTH.
 
 ## How it works
 
@@ -66,8 +66,13 @@ to 58 Pokemon lost. `make()` takes an `edit` that can add boxed Pokemon, fallen 
 nicknames and a battle log, and `Game.said` reads the text of the message on
 screen.
 
+The same day it played Volkner's gym script, now a double battle: he turns
+away a player with one Pokemon, and against six he sends out Lanturn and
+Vikavolt together and gives the badge after the win.
+
 The same day the whole in-game checklist was played: 107 of its 136 open checks
-passed, 22 wait only for Ian's glance at a picture, 4 are his alone, and 3 were
+passed, 22 were about how something looks and passed on
+Ian's look at their pictures, 4 are his alone, and 3 were
 no longer checks (`ingame-checklist.md` has each, with what was not looked at).
 It found two faults in the game. A battle froze or damaged memory when Pikipek or
 Litten came out, because their palettes were stored uncompressed, and the

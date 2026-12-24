@@ -15,10 +15,10 @@
             "level": 49,
             "item": "ITEM_ASSAULT_VEST",
             "moves": [
-                "MOVE_FAKE_OUT",
-                "MOVE_CLOSE_COMBAT",
-                "MOVE_KNOCK_OFF",
-                "MOVE_BULLET_PUNCH"
+                "MOVE_ARM_THRUST",
+                "MOVE_POISON_JAB",
+                "MOVE_PAYBACK",
+                "MOVE_STORM_THROW"
             ],
             "iv_scale": 251,
             "nature": "NATURE_BRAVE",

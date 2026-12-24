@@ -3640,7 +3640,7 @@ function drawTrainerRight() {
 let BT = { line: null, node: 0, view: null, action: null, pins: {}, preview: null, outcomes: null,
            follow: null, needs: null, fights: null, box: null, slug: null, seed: "1", six: [], moves: {},
            items: {}, itemRule: true, branch: "", blind: false, lines: null, busy: false,
-           team: null, look: null, find: "", sort: "caught", check: null, choosing: false, boxError: null };
+           team: null, look: null, find: "", sort: "caught", held: false, check: null, choosing: false, boxError: null };
 
 const bt = (op, args) => api("/api/battle", { method: "POST", headers: { "Content-Type": "application/json" },
   body: JSON.stringify(Object.assign({ op }, args || {})) });
@@ -3840,6 +3840,8 @@ function drawSetupMid() {
     <input id="btfind" value="${esc(BT.find)}" placeholder="A name, type, ability, area or move" spellcheck="false">
     <span class="btseg">${[["caught", "Catch order"], ["name", "Name"]].concat(BTSTATS).map(([k, n]) =>
       `<button data-boxsort="${k}"${k === BT.sort ? ' class="on"' : ""}>${n}</button>`).join("")}</span>
+    ${box && box.members.some(m => m.held) ? `<label class="inline" title="Pokemon kept from evolving, such as a Sinistea waiting for another stone. Searching finds them either way.">
+      <input type="checkbox" id="btheld"${BT.held ? " checked" : ""}> Unevolved too</label>` : ""}
     <span class="sub" id="btcount"></span></div>
     <div class="bttiles" id="bttiles"></div>`;
   $("#btmid").innerHTML = h;
@@ -3867,14 +3869,18 @@ function drawBtTiles() {
     return;
   }
   const q = BT.find.trim().toLowerCase();
-  const found = box.members.map(m => [m, btFound(m, q)]).filter(x => x[1].hit);
+  // An earlier stage shows when asked for, when a search meets its name, or
+  // while it is in the six.
+  const shown = m => !m.held || BT.held || BT.six.includes(m.label) || (q && m.label.toLowerCase().includes(q));
+  const all = box.members.filter(shown);
+  const found = all.map(m => [m, btFound(m, q)]).filter(x => x[1].hit);
   const stat = BTSTATS.find(x => x[0] === BT.sort);
   if (BT.sort === "name") found.sort((x, y) => x[0].label.localeCompare(y[0].label));
   else if (stat) found.sort((x, y) => (y[0].stats || {})[stat[0]] - (x[0].stats || {})[stat[0]]);
-  $("#btcount").textContent = `${found.length === box.members.length ? "" : `${found.length} of `}${box.members.length}, level ${box.level}`;
+  $("#btcount").textContent = `${found.length === all.length ? "" : `${found.length} of `}${all.length}, level ${box.level}`;
   $("#bttiles").innerHTML = found.map(([m, why]) => {
     const inn = BT.six.includes(m.label), same = !inn && btSameCatch(m);
-    const line = why.why || (stat && m.stats ? `${stat[1]} ${m.stats[stat[0]]}` : m.area || "");
+    const line = why.why || (stat && m.stats ? `${stat[1]} ${m.stats[stat[0]]}` : `${m.held ? "Held back, " : ""}${m.area || ""}`);
     return `<div class="bttile${inn ? " in" : ""}${m.label === BT.look ? " look" : ""}${same ? " taken" : ""}" role="button" tabindex="0"
       data-look="${esc(m.label)}" title="${esc(`${m.ability || ""}, ${m.area || ""}`)}${same ? esc(`\nThe same catch as ${same}: adding it swaps the two`) : ""}">
       ${icon(m.constant)}<span class="txt"><span class="nm" style="display:block">${esc(m.label)}</span>${btTypes(m.types)}
@@ -4333,6 +4339,7 @@ $("#btmain").addEventListener("change", async ev => {
   const t = ev.target;
   if (t.id === "btfight") { btKeep(); BT.slug = t.value; BT.branch = ""; BT.find = ""; BTDRAFTS.slug = BT.slug; btLoadBox(); }
   else if (t.id === "btblind") { btKeep(); BT.blind = t.checked; btLoadBox(); }
+  else if (t.id === "btheld") { BT.held = t.checked; drawBtTiles(); }
   else if (t.id === "btitemrule") { BT.itemRule = t.checked; btChanged(); }
   else if (t.dataset.item) { BT.items[t.dataset.item] = t.value; btChanged(); }
   else if (t.id === "btbranch") { BT.branch = t.value.trim(); btKeep(); btLoadTeam(); }

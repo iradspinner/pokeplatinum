@@ -49,10 +49,10 @@
             "level": 47,
             "item": "ITEM_LUM_BERRY",
             "moves": [
-                "MOVE_FLARE_BLITZ",
-                "MOVE_WILD_CHARGE",
-                "MOVE_CRUNCH",
-                "MOVE_EXTREME_SPEED"
+                "MOVE_FLAME_WHEEL",
+                "MOVE_PLAY_ROUGH",
+                "MOVE_HOWL",
+                "MOVE_DIG"
             ],
             "iv_scale": 255,
             "nature": "NATURE_HARDY",

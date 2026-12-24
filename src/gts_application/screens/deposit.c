@@ -920,7 +920,7 @@ void GTS_DrawWantedCriteria(MessageLoader *gtsMessageLoader, MessageLoader *spec
 static void GTSDeposit_DrawOfferedPokemon(MessageLoader *gtsMessageLoader, StringTemplate *template, Window windows[], BoxPokemon *boxMon, GTSPokemonCriteria *criteria)
 {
     String *offerString, *levelString;
-    String *nicknameString = String_Init(10 + 1, HEAP_ID_62);
+    String *nicknameString = String_Init(SPECIES_NAME_LEN + 1, HEAP_ID_62);
     String *genderString = String_Init(10 + 1, HEAP_ID_62);
 
     BoxPokemon_GetValue(boxMon, MON_DATA_NICKNAME_STRING, nicknameString);

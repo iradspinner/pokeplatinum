@@ -64,10 +64,10 @@
             "level": 45,
             "item": "ITEM_FLAME_ORB",
             "moves": [
-                "MOVE_SURF",
-                "MOVE_ICE_BEAM",
-                "MOVE_RECOVER",
-                "MOVE_HAZE"
+                "MOVE_DRAGON_PULSE",
+                "MOVE_HYDRO_PUMP",
+                "MOVE_MIRROR_COAT",
+                "MOVE_RECOVER"
             ],
             "iv_scale": 218,
             "nature": "NATURE_BOLD",

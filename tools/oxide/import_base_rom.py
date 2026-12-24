@@ -586,6 +586,12 @@ _HIDDEN_TEAM = ("Cyrus 3's second hidden team, in vanilla's unused trainer slot 
                 "(Ian, 2026-12-22)")
 TRAINERS_DIVERGED["galactic_boss_cyrus_distortion_world_minds"] = {
     field: _HIDDEN_TEAM for field in ("party", "name", "class", "ai_flags", "items")}
+# Charon, at the end of Stark Mountain: each place in his team holds one of two
+# Pokemon (Ian, 2026-12-24; docs/oxide/charon-build.md). The two parties are in
+# vanilla's unused trainer slots 815 and 816, level 5 Rattata both.
+_CHARON = "Charon's hidden six, in vanilla's unused trainer slots 815 and 816 (Ian, 2026-12-24)"
+for _half in ("scientist_charon_stark_mountain", "scientist_charon_stark_mountain_second"):
+    TRAINERS_DIVERGED[_half] = {field: _CHARON for field in ("party", "name", "class", "ai_flags", "items")}
 TRAINERS_DIVERGED["galactic_boss_cyrus_distortion_world"] = {
     "party": "Cyrus 3's first hidden team (Ian, 2026-12-22; docs/oxide/cyrus3-build.md)"}
 # The Battle Zone opens before the League, in the Galactic split (cap 65), so
@@ -1431,6 +1437,10 @@ TEXT_ENTRIES_DIVERGED[TEXT_BANK_ABILITY_DESCRIPTIONS].update({
 TEXT_ENTRIES_DIVERGED[TEXT_BANK_ITEM_DESCRIPTIONS].update({
     entry: "a TM or HM's description follows its move, which the TM pass sets"
     for entry in range(328, 428)})
+# Charon's fight (Ian, 2026-12-24) put the slip of paper with his code in the
+# common scripts' bank (213), in a slot the base ROM left as garbage.
+TEXT_ENTRIES_DIVERGED.setdefault(213, {})[255] = (
+    "Charon's code, in a slot the base ROM left unused")
 
 # Banks with an unchanged message count that this importer deliberately leaves
 # alone, with why.
@@ -1487,8 +1497,9 @@ TEXT_BANKS_SKIPPED = {
          "(Ian, 2026-12-22)",
     262: "Mars, Jupiter and Charon speak of the second Red Chain "
          "(Ian, 2026-12-22)",
-    264: "Charon and Looker speak of the second Red Chain "
-         "(Ian, 2026-12-22)",
+    263: "Buck warns that Charon might fight (Ian, 2026-12-24)",
+    264: "Charon and Looker speak of the second Red Chain, and Charon fights with his code "
+         "(Ian, 2026-12-22 and 24)",
 }
 # The gift clowns are gone (Ian, 2026-09-27; the encounter track's
 # clown-replacements.md): each house's bank loses the giver's lines and the
@@ -1497,7 +1508,7 @@ TEXT_BANKS_SKIPPED.update({
     i: "the gift clown and its lines removed (Ian, 2026-09-27)"
     for i in (38, 78, 574, 256, 97, 579, 159, 59)
 })
-# The options menu: UNLOCK FPS's ALWAYS choice smooths the overworld since
+# The options menu: UNLOCK FPS's third choice, SMOOTH, smooths the overworld since
 # 2026-12-24, and its description, still vanilla's "three sets of button settings", now says what
 # the option does. The bank keeps its size, so it is skipped whole.
 TEXT_BANKS_SKIPPED[220] = "the UNLOCK FPS description rewritten for what its choices do (2026-12-24)"
@@ -1798,6 +1809,15 @@ def main():
         428: "Lopunny gains Lopunny M",
     }
 
+    # Species whose own evolution Ian changed since the base ROM.
+    EVOLUTIONS_DIVERGED = {
+        300: "Skitty evolves by levelling up knowing Charm (Ian, 2026-12-24)",
+    }
+
+    # Species whose wild ones held an evolution item, which Ian took off. The
+    # set is verify_narcs.py's, so the two tools cannot disagree.
+    from verify_narcs import WILD_EVOLUTION_ITEMS_REMOVED
+
     # Species whose trade evolutions element 8 stripped, since the base ROM's
     # level-up routes to the same species made them unreachable. Re-importing
     # the base ROM's list would put the trade entries back.
@@ -1892,6 +1912,7 @@ def main():
         321: "Wailord: Pressure and Water Veil (Ian, 2026-09-29)",
         475: "Gallade: Hyper Cutter and Steadfast, as Kaizo's ROM has (Ian, 2026-09-29)",
         99: "Kingler: Hyper Cutter and Sheer Force; Shell Armor is hidden (Ian, 2026-09-29)",
+        471: "Glaceon: Ice Scales in place of Snow Cloak (Ian, 2026-12-24)",
         472: "Gliscor: Hyper Cutter and Sand Veil, as Gligar (Ian, 2026-12-23)",
     }
     # The two forms also take Overcoat beside Anticipation (Ian, 2026-09-29).
@@ -1983,6 +2004,8 @@ def main():
         elif i in TRADE_EVOLUTIONS_STRIPPED:
             log.append((d, [f"evolutions not carried over, {TRADE_EVOLUTIONS_STRIPPED[i]}'s "
                             f"trade entries were stripped (element 8); the rest of the record still is"]))
+        elif i in EVOLUTIONS_DIVERGED:
+            log.append((d, [f"evolutions: diverged, left alone ({EVOLUTIONS_DIVERGED[i]})"]))
         else:
             new["evolutions"] = decode_evolutions(be[i]); old["evolutions"] = decode_evolutions(ve[i])
         # nested keys expressed with dots need to become real nesting for flatten()
@@ -2010,6 +2033,12 @@ def main():
             old.pop("base_stats")
             log.append((os.path.relpath(os.path.join(d, "data.json"), ROOT),
                         [f"base_stats: diverged, left alone ({BASE_STATS_DIVERGED[i]})"]))
+        if i in WILD_EVOLUTION_ITEMS_REMOVED:
+            new.pop("held_items")
+            old.pop("held_items")
+            log.append((os.path.relpath(os.path.join(d, "data.json"), ROOT),
+                        ["held_items: diverged, left alone (no wild Pokemon holds an evolution item; "
+                         "Ian, 2026-12-24)"]))
         if i in ABILITIES_DIVERGED:
             new.pop("abilities")
             old.pop("abilities")

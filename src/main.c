@@ -104,25 +104,24 @@ extern const ApplicationManagerTemplate gOpeningCutsceneAppTemplate;
  * OPTIONS_BUTTON_MODE_*, not the enum ButtonMode values the option is
  * translated into.
  *
- * The third value, "ALWAYS", used to skip the wait in the overworld too, which
- * doubled its speed, crashed entering Sandgem Town and hung at its lab scene.
- * Since 2026-12-24 it smooths the overworld instead, at the normal speed
- * (ShouldSmoothOverworld below), and does the same as BATTLE in a battle.
+ * The third value used to be "ALWAYS", which skipped the wait in the overworld
+ * too: that doubled its speed, crashed entering Sandgem Town and hung at its lab
+ * scene. Since 2026-12-24 it is "SMOOTH" (Ian), which smooths the overworld at
+ * the normal speed (ShouldSmoothOverworld below) and leaves battles alone.
  */
 static BOOL ShouldWaitForVBlank(void)
 {
     switch (Options_ButtonMode(SaveData_GetOptions(sApplication.args.saveData))) {
     case OPTIONS_BUTTON_MODE_START_IS_X: // "BATTLE": uncapped only during battle
-    case OPTIONS_BUTTON_MODE_L_IS_A: // "ALWAYS": the same in battle
         // The field runs a battle as an application of its own, so
         // sApplication.currOverlayID never names it.
         return CommSys_IsInitialized() || !Overlay_IsLoaded(FS_OVERLAY_ID(battle));
-    default: // "OFF"
+    default: // "OFF" and "SMOOTH"
         return TRUE;
     }
 }
 
-// "ALWAYS": the overworld draws a picture for every screen refresh and keeps its
+// "SMOOTH": the overworld draws a picture for every screen refresh and keeps its
 // speed (field_smooth.h). Off while linked to another console, to leave the
 // timing of the link alone.
 static BOOL ShouldSmoothOverworld(void)

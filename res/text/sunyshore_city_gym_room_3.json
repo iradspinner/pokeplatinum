@@ -126,6 +126,15 @@
     {
       "id": "SunyshoreCityGymRoom3_Text_13",
       "en_US": "HAPPINY: HAP-HAP-HAPPIII!"
+    },
+    {
+      "id": "SunyshoreGymRoom3_Text_VolknerNeedTwoPokemon",
+      "en_US": [
+        "Volkner: ...One Pokémon?\r",
+        "I send out two at a time.\n",
+        "One against two is no battle at all.\r",
+        "Come back with two that can fight."
+      ]
     }
   ]
 }

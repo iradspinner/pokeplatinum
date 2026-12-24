@@ -193,6 +193,17 @@ void String_CopyNumChars(String *dst, const charcode_t *src, u32 num);
 void String_ToChars(const String *src, charcode_t *dst, u32 dstSize);
 
 /**
+ * @brief Platinum Oxide: dumps the contents of a String into a raw character
+ * buffer, cut to fit. Where String_ToChars copies nothing if the string is too
+ * long, this one copies what there is room for.
+ *
+ * @param src Source buffer.
+ * @param[out] dst Destination buffer.
+ * @param dstSize Size of `dst`, counting the terminator.
+ */
+void String_ToCharsCut(const String *src, charcode_t *dst, u32 dstSize);
+
+/**
  * @brief Accessor for the underlying data buffer of a managed string.
  *
  * @param string

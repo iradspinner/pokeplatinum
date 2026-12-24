@@ -146,6 +146,13 @@ def main():
     check("the page keeps his team secret until Palkia is out, then shows it to the end",
           seen == [[False, True], [False, True], [True], [True]] and len(again["teams"]) == 2 and again["hidden"])
     C._in_fight(None, {})
+    # Charon's six are drawn from two teams place by place (Ian, 2026-12-24),
+    # so one Pokemon out never rules the other team out.
+    charon = C.fight_view(next(f for f in fights if f["key"] == "charon"), {})
+    out = C._in_fight(fight([ids["TRAINER_SCIENTIST_CHARON_STARK_MOUNTAIN"]], [], "SPECIES_NIHILEGO"), {})
+    check("Charon shows both halves before the battle and all through it, as one battle against six",
+          charon["mixed"] and charon["size"] == 6 and len(charon["teams"]) == len(out["teams"]) == 2 and out["mixed"])
+    C._in_fight(None, {})
     table = dict((f["key"], s) for f, s in C.standing(C.Save(save(
         split=8, badges=0x7F, flags=beaten("TRAINER_GALACTIC_GRUNT_MT_CORONET_TUNNEL_ROOM_1")))))
     check("one way up Mt. Coronet drops the other",

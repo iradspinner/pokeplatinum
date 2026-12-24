@@ -2531,13 +2531,13 @@ static void PrintPartnersName(BattleFactoryApp *app, Window *window, u32 xOffset
 
 static void PrintMonNameAndGender(BattleFactoryApp *app, Window *window, u8 slot, u32 xOffset, u32 yOffset, u8 fgColor, u8 shadowColor, u8 bgColor, u8 font, const Party *party)
 {
-    u16 monNameBuf[MON_NAME_LEN + 1];
+    u16 monNameBuf[SPECIES_NAME_LEN + 1];
 
     Pokemon *mon = Party_GetPokemonBySlotIndex(party, slot);
     Pokemon_GetValue(mon, MON_DATA_SPECIES_NAME, monNameBuf);
     Window_FillTilemap(window, bgColor);
 
-    String *displayStr = String_Init(MON_NAME_LEN + 1, HEAP_ID_BATTLE_FACTORY_APP);
+    String *displayStr = String_Init(SPECIES_NAME_LEN + 1, HEAP_ID_BATTLE_FACTORY_APP);
     String_CopyChars(displayStr, monNameBuf);
     Text_AddPrinterWithParamsAndColor(window, font, displayStr, xOffset, yOffset, TEXT_SPEED_NO_TRANSFER, TEXT_COLOR(fgColor, shadowColor, bgColor), NULL);
 
