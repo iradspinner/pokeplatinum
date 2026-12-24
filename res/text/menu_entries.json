@@ -1152,6 +1152,18 @@
     {
       "id": "MenuEntries_Text_PocketPC_NuzlockeRules",
       "en_US": "Nuzlocke Rules"
+    },
+    {
+      "id": "MenuEntries_Text_NuzlockeSpin_1",
+      "en_US": "{STRVAR_1 0, 0, 0}"
+    },
+    {
+      "id": "MenuEntries_Text_NuzlockeSpin_2",
+      "en_US": "{STRVAR_1 0, 1, 0}"
+    },
+    {
+      "id": "MenuEntries_Text_NuzlockeSpin_3",
+      "en_US": "{STRVAR_1 0, 2, 0}"
     }
   ]
 }

@@ -48,6 +48,7 @@
 #include "constants/level_caps.h"
 #include "constants/map_object.h"
 #include "constants/moves.h"
+#include "constants/nuzlocke_spin.h"
 #include "constants/overworld_weather.h"
 #include "constants/pokemon.h"
 #include "constants/records_mixed_rng.h"
@@ -5312,6 +5313,42 @@
     .short \on
     .endm
 
+    /* Platinum Oxide: whether the player holds a comeback spin
+       (src/nuzlocke_spin.c). Sets \destState to one of the NUZLOCKE_SPIN_
+       values, and \destNumber to the reels that are lit when it is
+       NUZLOCKE_SPIN_READY, or to the deaths still to come when it is
+       NUZLOCKE_SPIN_COUNTING. */
+    .macro GetNuzlockeSpin destState, destNumber
+    .short SCRCMD_GETNUZLOCKESPIN
+    .short \destState
+    .short \destNumber
+    .endm
+
+    /* Platinum Oxide: turns the lit reels, and sets \destCount to how many
+       came up with a Pokemon. The spin is paid for only by GiveNuzlockePrize. */
+    .macro TurnNuzlockeReels destCount
+    .short SCRCMD_TURNNUZLOCKEREELS
+    .short \destCount
+    .endm
+
+    /* Platinum Oxide: buffers the name of the place whose wild Pokemon \reel
+       (0 to 2) holds, and sets \destSpecies and \destGender to its result. */
+    .macro BufferNuzlockeReel templateArg, reel, destSpecies, destGender
+    .short SCRCMD_BUFFERNUZLOCKEREEL
+    .byte \templateArg
+    .short \reel
+    .short \destSpecies
+    .short \destGender
+    .endm
+
+    /* Platinum Oxide: gives \reel's result and takes the spin. \destSuccess
+       is FALSE, and the spin is kept, if the party is full. */
+    .macro GiveNuzlockePrize reel, destSuccess
+    .short SCRCMD_GIVENUZLOCKEPRIZE
+    .short \reel
+    .short \destSuccess
+    .endm
+
 #ifdef OXIDE_TESTKIT
     /* Platinum Oxide test kit only (make testkit): puts the Pokemon in
        \partySlot into \form. Rotom takes the game's own form change, which
@@ -5513,6 +5550,12 @@
 
     .macro Common_GriseousOrbCouldNotBeRemoved
     CallCommonScript 0x809
+    .endm
+
+    /* Platinum Oxide: the comeback spin's scene, with the lit reels in
+       VAR_0x8005 (GetNuzlockeSpin). VAR_RESULT says whether it was used. */
+    .macro Common_NuzlockeSpin
+    CallCommonScript 0x80B
     .endm
 
     .text

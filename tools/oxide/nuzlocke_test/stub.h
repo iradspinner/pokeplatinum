@@ -1,12 +1,14 @@
-// What src/nuzlocke.c needs of the game, small enough to run on the computer:
+// What src/nuzlocke.c and src/nuzlocke_spin.c need of the game, small enough to run on the computer:
 // a save of plain arrays and Pokemon of plain fields. tools/oxide/
 // test_nuzlocke.py makes every game header the file includes point here.
 #ifndef NUZLOCKE_TEST_STUB_H
 #define NUZLOCKE_TEST_STUB_H
 
+#include <assert.h>
 #include <stdint.h>
 #include <stdlib.h>
 
+typedef int8_t s8;
 typedef uint8_t u8;
 typedef uint16_t u16;
 typedef uint32_t u32;
@@ -15,12 +17,15 @@ typedef int BOOL;
 #define FALSE 0
 
 #define NELEMS(array)             (sizeof(array) / sizeof((array)[0]))
+#define GF_ASSERT(expr)           assert(expr)
 #define SDK_COMPILER_ASSERT(expr) _Static_assert(expr, #expr)
 
 #include "constants/species.h"
 #include "generated/map_headers.h"
 #include "generated/pokemon_data_params.h"
 #include "generated/poketch_apps.h"
+#include "generated/species_data_params.h"
+#include "generated/time_of_day.h"
 
 enum { HEAP_ID_FIELD2 };
 
@@ -33,7 +38,7 @@ enum { HEAP_ID_FIELD2 };
 
 typedef struct BoxPokemon {
     u16 species;
-    u8 isEgg, place, fallen, metLocation;
+    u8 isEgg, place, fallen, metLocation, level;
 } BoxPokemon;
 
 typedef struct Pokemon {
@@ -60,12 +65,25 @@ typedef struct Poketch {
     BOOL enabled, hasNuzlockeApp;
 } Poketch;
 
+typedef struct Pokedex {
+    BOOL caught[NATIONAL_DEX_COUNT + 1];
+} Pokedex;
+
+typedef struct TrainerInfo {
+    u32 id, badgeCount;
+} TrainerInfo;
+
 typedef struct SaveData {
     Party party;
     PCBoxes boxes;
     VarsFlags varsFlags;
     Poketch poketch;
+    Pokedex pokedex;
+    TrainerInfo trainerInfo;
 } SaveData;
+
+typedef struct FieldSystem FieldSystem;
+typedef struct FieldTask FieldTask;
 
 typedef struct FieldBattleDTO {
     u32 battleType, battleStatusMask;
@@ -79,6 +97,8 @@ SaveData *SaveData_Ptr(void);
 #define SaveData_GetPCBoxes(s)    (&(s)->boxes)
 #define SaveData_GetVarsFlags(s)  (&(s)->varsFlags)
 #define SaveData_GetPoketch(s)    (&(s)->poketch)
+#define SaveData_GetPokedex(s)    (&(s)->pokedex)
+#define SaveData_GetTrainerInfo(s) (&(s)->trainerInfo)
 #define SaveData_SetFullSaveRequired()
 
 #define VarsFlags_GetVarAddress(v, id) (&(v)->vars[(id) - TEST_FIRST_VAR_ID])
@@ -95,11 +115,31 @@ SaveData *SaveData_Ptr(void);
 #define Heap_AllocAtEnd(heapID, size)        malloc(size)
 #define Heap_Free                            free
 
+#define Pokedex_HasCaughtSpecies(p, species) ((p)->caught[species])
+#define TrainerInfo_BadgeCount(t)            ((t)->badgeCount)
+#define TrainerInfo_ID(t)                    ((t)->id)
+
 u32 BoxPokemon_GetValue(BoxPokemon *boxMon, int param, void *dest);
 void BoxPokemon_SetValue(BoxPokemon *boxMon, int param, const void *value);
 u32 Pokemon_GetValue(Pokemon *mon, int param, void *dest);
 #define Pokemon_SetValue(mon, param, value) BoxPokemon_SetValue(&(mon)->box, param, value)
 void Pokemon_LoadBaseSpeciesTable(u16 *dest);
+
+#define BoxPokemon_EnterDecryptionContext(boxMon)     FALSE
+#define BoxPokemon_ExitDecryptionContext(boxMon, was) (void)(was)
+u32 SpeciesData_GetSpeciesValue(int species, int param);
+
+#define INIT_IVS_RANDOM 32
+#define OTID_NOT_SET    0
+Pokemon *Pokemon_New(int heapID);
+#define Pokemon_Init(mon)
+void Pokemon_InitWith(Pokemon *mon, u32 species, u32 level, u32 ivs, BOOL hasPersonality, u32 personality, u32 otIDSource, u32 otID);
+void Pokemon_SetCatchData(Pokemon *mon, TrainerInfo *trainerInfo, int ball, int metLocation, int metTerrain, int heapID);
+BOOL Party_AddPokemon(Party *party, Pokemon *mon);
+#define SaveData_UpdateCatchRecords(saveData, mon) ((saveData)->pokedex.caught[(mon)->box.species] = TRUE)
+
+int GetTimeOfDay(void);
+void NARC_ReadWholeMemberByIndexPair(void *dest, int narcID, int member);
 
 u32 MapHeader_GetMapLabelTextID(enum MapHeaderID mapHeaderID);
 u16 SystemVars_GetLevelCapSplit(VarsFlags *varsFlags);

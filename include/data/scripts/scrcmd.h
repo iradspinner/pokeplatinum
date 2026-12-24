@@ -861,6 +861,10 @@ ScriptCommand(SCRCMD_GAUNTLETISOPEN,                                         Scr
 ScriptCommand(SCRCMD_GETHIDDENTEAM,                                        ScrCmd_GetHiddenTeam)
 ScriptCommand(SCRCMD_HEALLIVINGPARTY,                                      ScrCmd_HealLivingParty)
 ScriptCommand(SCRCMD_SETNUZLOCKERULES,                                     ScrCmd_SetNuzlockeRules)
+ScriptCommand(SCRCMD_GETNUZLOCKESPIN,                                      ScrCmd_GetNuzlockeSpin)
+ScriptCommand(SCRCMD_TURNNUZLOCKEREELS,                                    ScrCmd_TurnNuzlockeReels)
+ScriptCommand(SCRCMD_BUFFERNUZLOCKEREEL,                                   ScrCmd_BufferNuzlockeReel)
+ScriptCommand(SCRCMD_GIVENUZLOCKEPRIZE,                                    ScrCmd_GiveNuzlockePrize)
 
 #ifdef OXIDE_TESTKIT
 // The test kit's own commands, built only by `make testkit` (docs/oxide/test-kit.md).

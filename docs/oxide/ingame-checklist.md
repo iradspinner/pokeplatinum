@@ -557,6 +557,14 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   battle" on the memo's last line, and it is see-through in the boxes with its
   name in red. In the next battle it looks like any other (not seen yet). Catch a second
   Pokemon on one route: its memo says "2nd catch: can't battle".
+- [ ] **The comeback spin** (`claude/project-thread-p5b6d3`, Ian, 2026-12-23;
+  [comeback-spin.md](comeback-spin.md)). A cloud thread played both counters in
+  its emulator on 2026-12-23 with Pokemon marked as fallen by hand; a spin
+  earned by real deaths is not seen yet. After one or two deaths Felicity in
+  Jubilife TV says how many more it takes. After three she offers the spin:
+  one reel at once, or two after the next Badge. The prize joins the party, its
+  memo names the fallen one's place, and the Nuzlocke app lists it there. In
+  Veilstone's Game Corner the worker by the slot machines offers the same.
 
 ## 4. The ordinary ROM, mid-game
 

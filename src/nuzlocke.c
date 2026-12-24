@@ -5,6 +5,7 @@
 #include "constants/battle.h"
 #include "constants/heap.h"
 #include "constants/level_caps.h"
+#include "constants/nuzlocke_places.h"
 #include "constants/pokemon.h"
 #include "constants/savedata/vars_flags.h"
 #include "generated/map_headers.h"
@@ -18,6 +19,7 @@
 #include "heap.h"
 #include "location.h"
 #include "map_header.h"
+#include "nuzlocke_spin.h"
 #include "party.h"
 #include "pc_boxes.h"
 #include "pokemon.h"
@@ -43,11 +45,6 @@ typedef struct NuzlockeHonourCap {
 } NuzlockeHonourCap;
 
 #include "data/nuzlocke_tables.h"
-
-// A Pokemon's MON_DATA_NUZLOCKE_PLACE: the place's number, and this bit when
-// the place had already used its catch.
-#define SECOND_CATCH_BIT 0x80
-#define PLACE_MASK       0x7F
 
 #define BITS_PER_VAR 16
 
@@ -144,7 +141,7 @@ static void TakeFromPlace(SaveData *saveData, BoxPokemon *boxMon, u32 number)
     u8 value = number;
 
     if (Nuzlocke_IsPlaceUsed(saveData, number)) {
-        value |= SECOND_CATCH_BIT;
+        value |= NUZLOCKE_SECOND_CATCH_BIT;
     }
 
     BoxPokemon_SetValue(boxMon, MON_DATA_NUZLOCKE_PLACE, &value);
@@ -172,7 +169,7 @@ void Nuzlocke_OnHatched(SaveData *saveData, Pokemon *mon, enum MapHeaderID mapHe
 
 // The species a family is known by. baseSpecies is the game's own table of
 // base species, which keeps a few families apart that the dupes rule joins.
-static u16 GetFamily(const u16 *baseSpecies, u32 species)
+u16 Nuzlocke_GetFamily(const u16 *baseSpecies, u32 species)
 {
     if (species == SPECIES_NONE || species > NATIONAL_DEX_COUNT) {
         return SPECIES_NONE;
@@ -191,7 +188,7 @@ static u16 GetFamily(const u16 *baseSpecies, u32 species)
 
 static BOOL IsMonOfFamily(const u16 *baseSpecies, BoxPokemon *boxMon, u16 family)
 {
-    return GetFamily(baseSpecies, BoxPokemon_GetValue(boxMon, MON_DATA_SPECIES, NULL)) == family
+    return Nuzlocke_GetFamily(baseSpecies, BoxPokemon_GetValue(boxMon, MON_DATA_SPECIES, NULL)) == family
         && !BoxPokemon_GetValue(boxMon, MON_DATA_IS_EGG, NULL);
 }
 
@@ -232,7 +229,7 @@ static BOOL MetNewFamily(SaveData *saveData, const FieldBattleDTO *dto)
 
         for (int j = 0; j < Party_GetCurrentCount(enemyParty); j++) {
             u32 species = Pokemon_GetValue(Party_GetPokemonBySlotIndex(enemyParty, j), MON_DATA_SPECIES, NULL);
-            u16 family = GetFamily(baseSpecies, species);
+            u16 family = Nuzlocke_GetFamily(baseSpecies, species);
 
             if (family != SPECIES_NONE && !IsFamilyOwned(saveData, baseSpecies, family)) {
                 metNew = TRUE;
@@ -252,8 +249,17 @@ static void MarkFallen(SaveData *saveData)
     for (int i = 0; i < Party_GetCurrentCount(party); i++) {
         Pokemon *mon = Party_GetPokemonBySlotIndex(party, i);
 
-        if (Pokemon_GetValue(mon, MON_DATA_HP, NULL) == 0 && !Pokemon_GetValue(mon, MON_DATA_IS_EGG, NULL)) {
-            Pokemon_SetValue(mon, MON_DATA_FALLEN, &fallen);
+        if (Pokemon_GetValue(mon, MON_DATA_HP, NULL) != 0
+            || Pokemon_GetValue(mon, MON_DATA_IS_EGG, NULL)
+            || Pokemon_GetValue(mon, MON_DATA_FALLEN, NULL)) {
+            continue;
+        }
+
+        Pokemon_SetValue(mon, MON_DATA_FALLEN, &fallen);
+
+        // A second catch was never the run's to lose.
+        if (!(Pokemon_GetValue(mon, MON_DATA_NUZLOCKE_PLACE, NULL) & NUZLOCKE_SECOND_CATCH_BIT)) {
+            NuzlockeSpin_CountDeath(saveData);
         }
     }
 }
@@ -290,12 +296,12 @@ BOOL Nuzlocke_IsFallen(BoxPokemon *boxMon)
 
 BOOL Nuzlocke_IsSecondCatch(BoxPokemon *boxMon)
 {
-    return Nuzlocke_IsOn(SaveData_Ptr()) && (BoxPokemon_GetValue(boxMon, MON_DATA_NUZLOCKE_PLACE, NULL) & SECOND_CATCH_BIT);
+    return Nuzlocke_IsOn(SaveData_Ptr()) && (BoxPokemon_GetValue(boxMon, MON_DATA_NUZLOCKE_PLACE, NULL) & NUZLOCKE_SECOND_CATCH_BIT);
 }
 
 u32 Nuzlocke_GetPlaceOfMon(BoxPokemon *boxMon)
 {
-    return BoxPokemon_GetValue(boxMon, MON_DATA_NUZLOCKE_PLACE, NULL) & PLACE_MASK;
+    return BoxPokemon_GetValue(boxMon, MON_DATA_NUZLOCKE_PLACE, NULL) & NUZLOCKE_PLACE_MASK;
 }
 
 // A Pokemon from before this ROM carries no place, so it is read from where it
@@ -308,7 +314,7 @@ static void PlaceOldMon(SaveData *saveData, const u16 *baseSpecies, BoxPokemon *
     if (BoxPokemon_GetValue(boxMon, MON_DATA_SPECIES, NULL) == SPECIES_NONE
         || BoxPokemon_GetValue(boxMon, MON_DATA_IS_EGG, NULL)
         || BoxPokemon_GetValue(boxMon, MON_DATA_NUZLOCKE_PLACE, NULL)
-        || IsMonOfFamily(baseSpecies, boxMon, GetFamily(baseSpecies, SystemVars_GetPlayerStarter(SaveData_GetVarsFlags(saveData))))) {
+        || IsMonOfFamily(baseSpecies, boxMon, Nuzlocke_GetFamily(baseSpecies, SystemVars_GetPlayerStarter(SaveData_GetVarsFlags(saveData))))) {
         return;
     }
 

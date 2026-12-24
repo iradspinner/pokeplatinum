@@ -30,6 +30,12 @@ JubilifeTV1F_AceTrainerSnowF:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
+    @ Platinum Oxide (Ian, 2026-12-23): a Trainer who has lost enough Pokemon
+    @ is offered the comeback spin first, and can still draw a ticket after.
+    GetNuzlockeSpin VAR_0x8004, VAR_0x8005
+    CallIfEq VAR_0x8004, NUZLOCKE_SPIN_COUNTING, JubilifeTV1F_SpecialDrawNeedsMore
+    GoToIfEq VAR_0x8004, NUZLOCKE_SPIN_READY, JubilifeTV1F_SpecialDraw
+JubilifeTV1F_Lottery:
     GoToIfNe VAR_LOTTERY_PRIZE_ITEM, 0, JubilifeTV1F_GiveStoredLotteryPrize
     GoToIfSet FLAG_DAILY_RECEIVED_LOTTERY_PRIZE, JubilifeTV1F_AlreadyDrawnTicketToday
     GoToIfSet FLAG_DAILY_CHECKED_LUCKY_NUMBER, JubilifeTV1F_AskCheckLuckyNumberAgain
@@ -37,6 +43,21 @@ JubilifeTV1F_AceTrainerSnowF:
     ShowYesNoMenu VAR_RESULT
     GoToIfEq VAR_RESULT, MENU_YES, JubilifeTV1F_CheckTodaysLuckyNumber
     GoTo JubilifeTV1F_PleaseVisitAgain
+
+JubilifeTV1F_SpecialDrawNeedsMore:
+    BufferNumber 0, VAR_0x8005
+    Message JubilifeTV1F_Text_SpecialDrawNeedsMore
+    Return
+
+JubilifeTV1F_SpecialDraw:
+    Message JubilifeTV1F_Text_SpecialDrawIsReady
+    Common_NuzlockeSpin
+    GoToIfEq VAR_RESULT, FALSE, JubilifeTV1F_Lottery
+    Message JubilifeTV1F_Text_TakeGoodCareOfIt
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 
 JubilifeTV1F_AskCheckLuckyNumberAgain:
     Message JubilifeTV1F_Text_CheckLuckyNumberAgain

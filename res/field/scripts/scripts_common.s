@@ -69,6 +69,7 @@
     ScriptEntry Common_Entry41
     ScriptEntry Common_Entry57
     ScriptEntry Common_Entry58
+    ScriptEntry Common_NuzlockeSpin
     ScriptEntryEnd
 
 Common_Entry0:
@@ -1909,6 +1910,116 @@ Common_2F07:
     CloseMessage
     SetVarFromValue VAR_0x8004, 255
     GoTo Common_0BB2
+
+
+@ Platinum Oxide: the comeback spin (Ian, 2026-12-23; docs/oxide/
+@ comeback-spin.md), called through the Common_NuzlockeSpin macro by whoever
+@ runs a machine, once GetNuzlockeSpin has said NUZLOCKE_SPIN_READY and left
+@ the lit reels in VAR_0x8005. It explains, asks, turns every lit reel and
+@ gives the one the player picks. VAR_RESULT is TRUE if the player has a new
+@ Pokemon and FALSE if the spin is still theirs. The message box stays open.
+Common_NuzlockeSpin:
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_Spin_Explain
+    CallIfEq VAR_0x8005, NUZLOCKE_SPIN_REELS, Common_NuzlockeSpin_AllLit
+    CallIfNe VAR_0x8005, NUZLOCKE_SPIN_REELS, Common_NuzlockeSpin_SomeLit
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_Spin_Ask
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Common_NuzlockeSpin_Wait
+    GetPartyCount VAR_RESULT
+    GoToIfEq VAR_RESULT, MAX_PARTY_SIZE, Common_NuzlockeSpin_PartyIsFull
+    TurnNuzlockeReels VAR_0x8005
+    GoToIfEq VAR_0x8005, 0, Common_NuzlockeSpin_Nothing
+    SetVar VAR_0x8004, 0
+Common_NuzlockeSpin_NextReel:
+    BufferNuzlockeReel 1, VAR_0x8004, VAR_0x8006, VAR_0x8007
+    BufferSpeciesNameFromVar 0, VAR_0x8006, 0, 0
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_Spin_ReelTurns
+    PlaySE SEQ_SE_DP_JIHANKI_sseq
+    WaitSE SEQ_SE_DP_JIHANKI_sseq
+    WaitTime 15, VAR_RESULT
+    DrawPokemonPreview VAR_0x8006, VAR_0x8007
+    PlayCry VAR_0x8006
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_Spin_ReelStops
+    WaitCry
+    RemovePokemonPreview
+    AddVar VAR_0x8004, 1
+    GoToIfLt VAR_0x8004, VAR_0x8005, Common_NuzlockeSpin_NextReel
+    SetVar VAR_0x8004, 0
+    CallIfGt VAR_0x8005, 1, Common_NuzlockeSpin_Choose
+    BufferNuzlockeReel 1, VAR_0x8004, VAR_0x8006, VAR_0x8007
+    BufferSpeciesNameFromVar 0, VAR_0x8006, 0, 0
+    GiveNuzlockePrize VAR_0x8004, VAR_RESULT
+    BufferPlayerName 2
+    PlayFanfare SEQ_FANFA4_sseq
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_Spin_Received
+    WaitFanfare
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_Spin_TakesPlace
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_Spin_Nickname
+    ShowYesNoMenu VAR_RESULT
+    CallIfEq VAR_RESULT, MENU_YES, Common_NuzlockeSpin_GiveNickname
+    SetVar VAR_RESULT, TRUE
+    ReturnCommonScript
+    End
+
+Common_NuzlockeSpin_SomeLit:
+    BufferNumber 0, VAR_0x8005
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_Spin_SomeLit
+    Return
+
+Common_NuzlockeSpin_AllLit:
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_Spin_AllLit
+    Return
+
+@ The results are seen, so the player cannot back out: one of them is taken.
+Common_NuzlockeSpin_Choose:
+    BufferNuzlockeReel 7, 0, VAR_0x8006, VAR_0x8007
+    BufferSpeciesNameFromVar 0, VAR_0x8006, 0, 0
+    BufferNuzlockeReel 7, 1, VAR_0x8006, VAR_0x8007
+    BufferSpeciesNameFromVar 1, VAR_0x8006, 0, 0
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_Spin_Choose
+    InitGlobalTextMenu 1, 1, 0, VAR_0x8004, FALSE
+    AddMenuEntry MenuEntries_Text_NuzlockeSpin_1, 0
+    AddMenuEntry MenuEntries_Text_NuzlockeSpin_2, 1
+    CallIfEq VAR_0x8005, NUZLOCKE_SPIN_REELS, Common_NuzlockeSpin_AddThird
+    ShowMenu
+    Return
+
+Common_NuzlockeSpin_AddThird:
+    BufferNuzlockeReel 7, 2, VAR_0x8006, VAR_0x8007
+    BufferSpeciesNameFromVar 2, VAR_0x8006, 0, 0
+    AddMenuEntry MenuEntries_Text_NuzlockeSpin_3, 2
+    Return
+
+Common_NuzlockeSpin_GiveNickname:
+    CloseMessage
+    GetPartyCount VAR_0x8006
+    SubVar VAR_0x8006, 1
+    FadeScreenOut
+    WaitFadeScreen
+    OpenPokemonNamingScreen VAR_0x8006, VAR_RESULT
+    CallIfNe VAR_RESULT, 1, Common_NuzlockeSpin_RecordNickname
+    FadeScreenIn
+    WaitFadeScreen
+    Return
+
+Common_NuzlockeSpin_RecordNickname:
+    IncrementGameRecord RECORD_POKEMON_NICKNAMED
+    Return
+
+Common_NuzlockeSpin_Wait:
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_Spin_Wait
+    GoTo Common_NuzlockeSpin_Kept
+
+Common_NuzlockeSpin_PartyIsFull:
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_Spin_PartyIsFull
+    GoTo Common_NuzlockeSpin_Kept
+
+Common_NuzlockeSpin_Nothing:
+    MessageFromBank TEXT_BANK_POKETCH_NUZLOCKE, PoketchNuzlocke_Text_Spin_Nothing
+Common_NuzlockeSpin_Kept:
+    SetVar VAR_RESULT, FALSE
+    ReturnCommonScript
+    End
 
     .balign 4, 0
 Common_Movement_3002:

@@ -304,6 +304,56 @@
         "Oh, but your Bag, it is full!\n",
         "Make room, and we spin again."
       ]
+    },
+    {
+      "id": "GameCorner_Text_SpinMachineDark",
+      "en_US": [
+        "This old machine’s been dark for years.\r",
+        "They say it only lights up for a\n",
+        "Trainer who’s lost Pokémon in battle."
+      ]
+    },
+    {
+      "id": "GameCorner_Text_SpinMachineClean",
+      "en_US": [
+        "This old machine only lights up for a\n",
+        "Trainer who’s lost Pokémon in battle.\r",
+        "It’s stone dark with you around.\n",
+        "That’s the best luck in the house!"
+      ]
+    },
+    {
+      "id": "GameCorner_Text_SpinMachineFlickers",
+      "en_US": [
+        "This old machine only lights up for a\n",
+        "Trainer who’s lost Pokémon in battle.\r",
+        "It flickered when you walked up!\r",
+        "Lose {STRVAR_1 50, 0, 0} more, and it’ll light.\n",
+        "Let’s hope it stays dark, though."
+      ]
+    },
+    {
+      "id": "GameCorner_Text_SpinMachineLit",
+      "en_US": [
+        "Look, the old machine lit up!\r",
+        "It only does that for a Trainer who’s\n",
+        "lost Pokémon in battle.\r",
+        "It must be here for you.\r"
+      ]
+    },
+    {
+      "id": "GameCorner_Text_SpinMachineSpent",
+      "en_US": [
+        "The old machine’s dark again.\r",
+        "It lit up three times for you.\n",
+        "I don’t think it has any more to give."
+      ]
+    },
+    {
+      "id": "GameCorner_Text_SpinMachineEnd",
+      "en_US": [
+        "Funny old thing. I think it likes you."
+      ]
     }
   ]
 }

@@ -46,6 +46,9 @@ says no sees none of it.
 8. The caps are each split's cap and the mini-bosses' honour caps
    (`tools/oxide/balance/fights.json`), and count at the start of the fight.
 
+9. Three deaths buy the first comeback spin, whose prize takes over the place of
+   a fallen Pokemon ([comeback-spin.md](comeback-spin.md)).
+
 Rules 1, 4 and 6 are Claude's reading of the usual rule set, on the page Ian
 answered; he has not ruled on them one by one.
 
