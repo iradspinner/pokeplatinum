@@ -129,8 +129,8 @@ made in `fightsim.py` or `fightai.py` as ever, and the next run picks it up.
 `test_plengine` plays random sides, with abilities, items and moves from the
 whole game, turn by turn in both and compares the whole state and the dice. If
 a change uses something of Python's the writer does not know, the run stops
-and names the line. Without `gcc` the same search plays in Python, about
-fifteen times slower.
+and names the line; `--python` plays it in Python meanwhile, about fifteen
+times slower, as does a machine without `gcc`.
 
 Two things to know when reading its numbers. Practice comes out a few points
 better or worse each time, so each finalist practises twice and the better run

@@ -3,7 +3,7 @@ an earlier fast reading left.
 
     PYTHONPATH=. python3 -m tools.oxide.balance.plreread --was RUN --run NAME
         [--only slugs] [--boxes 1,2,3] [--procs 24]
-        [--practise reached|never|always]
+        [--practise reached|never|always] [--python]
 
 A reading by the fast search (plgoal3 --fast) leaves each boss's six with its
 moves, items and lead, and the player trained on it. This builds each box as
@@ -239,13 +239,14 @@ def main(argv=None):
     p.add_argument("--procs", type=int, default=24)
     p.add_argument("--practise", choices=("reached", "never", "always"), default="reached",
                    help="which bosses' sixes to practise again (default: those the change reached)")
+    p.add_argument("--python", action="store_true", help="play in Python: for when the C cannot be written")
     a = p.parse_args(argv)
     t0, only, seeds = time.time(), set(a.only.split(",")) if a.only else None, [int(s) for s in a.boxes.split(",")]
     todo = [(a.was, slug, seed) for slug in goal.play_order() for seed in seeds if (only is None or slug in only)
             and os.path.exists(os.path.join(goal.box_dir(a.was, slug, seed), "player.npz"))]
     if not todo:
         raise SystemExit(f"{a.was} has no fast reading of these")
-    if plengine.start():
+    if not a.python and plengine.start():
         plengine.prepare({"moves": {}})
     print(f"{len(todo)} readings of {a.was} again, in {'C' if plfast.ENGINE else 'Python'}", flush=True)
     rows = again(todo, a.procs, a.practise)

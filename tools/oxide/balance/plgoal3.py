@@ -776,12 +776,12 @@ def setup(run, slug, seed, spares=True):
                 built=built, stock=stock)
 
 
-def read_box(run, slug, seed, procs, fast=False, alone=False):
+def read_box(run, slug, seed, procs, fast=False, alone=False, in_c=True):
     """One fight on one box: the team search and its winner's reading for a
     boss, the blind reading for an Ace Trainer; its result.json, whose
     "chosen" (the boss's six, uses) the seed's later fights are built from.
     With `fast`, the fast search (plfastpick) picks a boss's six and reads
-    it. With `alone`, the box is built as if no earlier fight had been read,
+    it, in C unless told otherwise. With `alone`, the box is built as if no earlier fight had been read,
     so that two runs read the same box."""
     out_dir = box_dir(run, slug, seed)
     path = os.path.join(out_dir, "result.json")
@@ -808,7 +808,8 @@ def read_box(run, slug, seed, procs, fast=False, alone=False):
         result.update(how="blind", real=real, unlucky=unlucky, faints_to=faints_to, fainted=fainted, chosen=[])
     elif fast:
         from . import plfastpick
-        got = plfastpick.search(st, keys, boss_keys, flags, procs=procs, out_dir=out_dir, seed=seed if seed != PLANNED else 0)
+        got = plfastpick.search(st, keys, boss_keys, flags, procs=procs, out_dir=out_dir, seed=seed if seed != PLANNED else 0,
+                                in_c=in_c)
         win, rows = got["winner_keys"], got.pop("rows")
         got.pop("minutes")
         result.update(got, how=FAST, faints_to=plteam.losing_enemies(rows), fainted=plstudy.fainted(rows),
@@ -961,7 +962,7 @@ def run_all(run, todo, parallel, procs, how=()):
     later boxes a step behind its first. A job left waiting on one that
     failed cannot be read and is left for the next run; a failed first box
     only costs its later boxes their reuse of its networks. `how` is passed
-    on to each job (--fast, --alone)."""
+    on to each job (--fast, --alone, --python)."""
     def done(job):
         return os.path.exists(os.path.join(box_dir(run, *job), "result.json"))
 
@@ -1267,12 +1268,14 @@ def main(argv=None):
     p.add_argument("--store", action="store_true", help="pool the run's readings into the difficulty store")
     p.add_argument("--fast", action="store_true",
                    help="pick and read each boss's six with the fast search (off until Ian switches it on)")
+    p.add_argument("--python", action="store_true",
+                   help="with --fast, play in Python, some fifteen times slower: for when the C cannot be written")
     p.add_argument("--alone", action="store_true",
                    help="build each box as if no earlier fight had been read, so two runs read the same box")
     p.add_argument("--commit", help="the commit read, for the store's source (default: the run's name)")
     a = p.parse_args(argv)
     if a.one:
-        read_box(a.run, a.one[0], seed_of(a.one[1]), a.procs, a.fast, a.alone)
+        read_box(a.run, a.one[0], seed_of(a.one[1]), a.procs, a.fast, a.alone, not a.python)
     elif a.box:
         dry(a.run, a.box[0], seed_of(a.box[1]), a.screen)
     elif a.list:
@@ -1288,7 +1291,7 @@ def main(argv=None):
     else:
         seeds = tuple(int(s) for s in a.boxes.split(","))
         todo = jobs(set(a.only.split(",")) if a.only else None, tuple(a.kinds.split(",")), seeds, a.planned)
-        run_all(a.run, todo, a.parallel, a.procs, ["--fast"] * a.fast + ["--alone"] * a.alone)
+        run_all(a.run, todo, a.parallel, a.procs, ["--fast"] * a.fast + ["--alone"] * a.alone + ["--python"] * a.python)
 
 
 if __name__ == "__main__":
