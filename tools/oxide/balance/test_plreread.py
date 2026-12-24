@@ -82,6 +82,8 @@ def the_reading(old):
     [again] = [json.load(open(os.path.join(goal.box_dir("now", "roark", 1), "result.json"), encoding="utf-8"))]
     check("its result can be read again in its turn", again["each"]["real"] == [list(x) for x in old["each"]["real"]]
           and again["chosen"] == old["chosen"])
+    text = goal.summary("now", "a commit")
+    check("and a run's summary takes it as it takes any other", "| Roark |" in text and again["winner"][0] in text)
     # The earlier reading as it would stand had the fight been easier then.
     then = dict(old, each={k: [(True, 0, 1.0)] * len(v) for k, v in old["each"].items()}, real={"won": 1.0, "faints": 0.0})
     write(then)

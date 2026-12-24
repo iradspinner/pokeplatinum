@@ -95,6 +95,9 @@ def fight(was, slug, seed):
     return {"st": st, "boss_keys": boss_keys, "flags": flags, "lost": lost, "shared": shared,
             "player": dict(player, setup=setup) if fits else shared, "then": old.get("each"),
             "about": {**{k: old[k] for k in keep}, "level": s["lvl"], "chosen": used, "was": was, "how": AGAIN,
+                      "starter": s["whole"][0].species, "trainer": s["trainer"]["constant"],
+                      "winner": [pick.plteam.member_name(st["pokemon"][k]) for k in setup.team],
+                      "box": [f"{r['label']} ({r['area']})" for r in s["built"]["records"]],
                       "foes": foes, "lost": lost, "setup": setup._asdict(),
                       "before": {k: old.get(k) for k in ("real", "unlucky", "each", "foes")}}}
 

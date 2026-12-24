@@ -1178,6 +1178,8 @@ def web_lines(rs):
 def web_total(res):
     """The summary's line on Sticky Web over the whole run."""
     rs = [r for v in res.values() for r in v if r.get("how") == "search"]
+    if not rs:                                       # the fast search does not watch for it
+        return []
     carry = [r for r in rs if (r.get("sticky_web") or {}).get("carried_by")]
     lean = [r for r in carry if r["sticky_web"]["leans"]]
     return ["", f"Sticky Web: carried by the winners of {len(carry)} of {len(rs)} boss boxes read; their wins "
