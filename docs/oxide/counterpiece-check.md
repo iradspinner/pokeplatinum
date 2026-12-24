@@ -12,6 +12,8 @@ Its one limit is that it needs the old reading's own tree. The boxes re-rolled o
 
 The code is `tools/oxide/balance/plcounter.py`, its test `tools/oxide/balance/test_plcounter.py`.
 
+Since 2026-12-24 a boss is read by the fast search, whose readings this check does not take. For those, make the change in a worktree and run `plreread --was <run> --run <name> --only <boss> --practise never` there: the same six and player meet the new team on the same dice, in under a minute. Leave out `--practise never` to have the six learn the new team first. Either way the logic above holds.
+
 ## What it does
 
 Each box is rebuilt by `plgoal3.setup` under the old reading's run name, so its level, items, history (rules A and B) and seed are the reading's own. The driver refuses a box that differs from the one the reading recorded: members, level, starter or history. The six takes the reading's moves, and its items follow from them as they did. Only the trainer's team changes, and it changes because the tree the driver runs in holds the candidate's trainer file. No scorer function is patched.

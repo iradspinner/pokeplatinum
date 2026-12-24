@@ -1149,3 +1149,11 @@ Moved by the project check of that day (the thread "Keep the project clean and f
 - [x] **A ported element visibly works in-game**: Fairy and the rest, in `docs/oxide/ingame-checklist.md`
 - [x] **The Poketch move tester and the Pokedex info page on a Fairy Pokemon** (the NORMAL plate is the known gap, not a crash): in `docs/oxide/ingame-checklist.md`
 - [x] **The blind buff review** (2026-09-29): Ian's answers are applied and landed (2026-09-30, 9c8a3f3f5); the entry with all his answers is in the archive. Left: Glaceon's Ice Scales, which Ian sent to testing, is not in the data yet, so it needs the balance track to add it and a test-kit entry before it can be tried. Done on 2026-12-24: Glaceon has it, and the self-playing test kit checks it (`8/ice scales/glaceon`)
+
+## Scheduled entries met on 2026-12-24, when the scorer came to read every boss
+
+The first two are fixed on `claude/project-thread-ycu4a8`, each with a test that failed before it; the third became "Once the first whole reading is in the difficulty store".
+
+- **If Ian names Dahlia or Argenta for a reading**: fix goal 3's place for them first, with a test that fails before it, as he approved on 2026-11-01. Why: the Game Corner and Pal Park sit just past their splits' last capture areas, so goal 3 puts both fights at their split's start and a reading would build the box without that split's catches. Unneeded if: the zone order or the areas change so `plgoal3 --list` places them inside their splits.
+- **Before Flint is read**: fix Flash Fire so a move the battle makes Fire lights it, as the engine does (the QA pass of 2026-10-21, finding 8). Why: Flint's box 3 can meet it, and Ian left it as a gap to fix later. Unneeded if: Flint's teams and boxes no longer bring a Flash Fire holder against a retyped Fire move.
+- **DUE since 2026-12-22, at Ian's word: once the Galactic section is worked** (HQ's and Galactic's splits): spot-check readings of the hardest and the easiest placed boss or mini-boss not yet read, picked by one probe over every fight, as done first on 2026-11-01 (Cyrus 1 and the probe's easiest). Why: Ian, 2026-11-01, "now, and again after Galactic", to see whether the cheap checks still track the scorer at the game's hard end. Unneeded if: Ian drops it.

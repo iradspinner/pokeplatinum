@@ -119,6 +119,13 @@ harder than it is. The table gives each boss before and after, and says
 whether the move is more than chance. It keeps the six, so it names any that
 lost a member, a move or an item, which want a new pick.
 
+Both kinds follow the landings by themselves (Ian, 2026-12-24; `plwatch.py`). Once
+a landing that can change a fight is pushed, `merge-branch.sh` starts the quick
+one, and the landing's report says which bosses moved. The night after, at half
+past two by the PC's clock, a timer reads the whole game again with new sixes and
+leaves the numbers on a branch for the next landing. A landing that cannot
+reach a fight sets off neither.
+
 It plays in C. Each run writes the simulator, the trainer AI and the search as
 C from the scorer's own Python (`tools/oxide/balance/simc`), compiles them the
 first time they come out different, in about a minute, and plays every fight
