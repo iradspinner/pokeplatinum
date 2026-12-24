@@ -40,6 +40,29 @@ may give a weather ability as a hidden ability, and Defog, which still clears
 fog. A weather ability found in an obtainable line's regular slot moves to its
 hidden slot, so trainers keep their weather teams.
 
+## Abilities
+
+Where each line comes from is in `docs/oxide/rulings-detail.md`, "Abilities".
+
+- **The hidden slot is for trainers' Pokemon.** It holds what an opponent may
+  have and the player may not: Drizzle on Pelipper, Drought on Torkoal, Protean
+  on Greninja. No gift, egg, trade, static or wild Pokemon gives the player a
+  hidden ability, whatever the ability is.
+- **The one way through is the game's single Ability Patch.** The player may
+  spend it on any Pokemon, a starter's Libero or a weather ability included.
+  An Ability Capsule only swaps the two regular abilities.
+- **A hidden ability becomes a regular one only when Ian approves it for that
+  Pokemon by name**, as he did for Sylveon's Pixilate and Talonflame's Gale
+  Wings. "It is strong and the player never sees it" is no reason to propose
+  one: that is what the slot is for.
+- **A boss idea may give a species a new hidden ability** (Solrock's Drought for
+  Gardenia), since a trainer can only use an ability its species has.
+- **Regular slots are what the player rolls.** Keep a useful vanilla ability
+  beside a new one, and leave no ability there that never does anything.
+  Weather and double battle abilities do something: the player cannot set
+  weather but fights in it often, so judge them by those fights.
+- A species with one regular ability keeps one unless Ian approves a second.
+
 ## Learnsets
 
 - **What a move is worth** to the player is what the Pokemon knows at capture

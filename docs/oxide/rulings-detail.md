@@ -225,6 +225,29 @@ moves to or after it; and Eevee's evolutions are the exception to the
 stone rule's late, sparse lists, each learning a full moveset from 20, the
 level Bebe's Eevee is held at.
 
+## Abilities
+
+The rules are in `.claude/rules/moves-and-learnsets.md`; this is where they come from, collected on 2026-12-23 because the repo had never stated the main one. Ian confirmed the rules the same day. The session logs that held the long discussions are gone from his PC: his typed prompts survive for 2026-09-15 to 2026-10-31, his answers to question dialogs do not. So "Ian's words" below are quoted from a message of his, and "recorded" is what a session wrote down as his answer at the time.
+
+| Date | What | Source |
+|---|---|---|
+| 2026-09-20 | A third slot for every species, the Ability Patch as the player's route to it, and a script flag that lets chosen encounters roll it. A species with one ability stays single, and the 228 duplicated second slots wait for a larger ability pass | Recorded: `phase4-engine-change-answers.md`, answer 5 |
+| 2026-09-26 | The player never sets, changes or ends weather. Exactly one Ability Patch exists, and it may give a weather ability. Drizzle on Pelipper and Drought on Torkoal are for trainers' Pokemon only | Recorded: `staples-survey.md`, answers 6 and 9 |
+| 2026-09-27 | Those two go in the hidden slot, and no gift, egg or scripted battle may hand them out | Recorded: `tracker-archive.md`, "Pelipper's hidden ability" |
+| 2026-09-29 | Weather abilities in obtainable lines' regular slots move to the hidden slot, so trainers keep their weather teams | Recorded: `archive/standing-rulings-2026-12-21.md` |
+| 2026-09-29 | The buff review: keep a useful vanilla ability beside the new one, and junk left in a regular slot is an oversight. Named hidden abilities became regular ones (Sylveon's Pixilate, Talonflame's Gale Wings, Toucannon's Sheer Force) | Recorded: `tracker-archive.md`, "The blind buff review's findings", and commit a81aaf623 |
+| 2026-09-30 | "we have made it clear that any and all weather moves and abilities should be removed from player availability" | Ian's words |
+| 2026-10-13 | Gardenia's sun team: "This requires a variety of additions to movesets or hidden abilities". Solrock's hidden ability became Drought for it | Ian's words |
+| 2026-10-14 | "we have the ability patch in game which allows Libero to be accessible on one of our starters" | Ian's words |
+| 2026-12-23 | "the player can't set weather, but there are battles in the rain regardless so swift swim still does something as an ability" | Ian's words |
+| 2026-12-23 | "hidden abilities were specifically kept for NPC only abilities like Pelipper Drizzle, Zapdos Drizzle, Torkoal Drought, various other things like that" | Ian's words |
+
+Two later lines replace earlier ones. The script flag of 2026-09-20 is not used for any encounter, because the hidden slot is for trainers (2026-12-23). And a weather ability in a regular slot counts as useful, where the buff review's reviewer had called some of them junk (2026-12-23).
+
+Drizzle on Zapdos is not in the game. It was Ian's idea for Jupiter's last fight ("change drizzle pelipper to drizzle zapdos", 2026-10-13). On 2026-12-22 Ian picked the gas for that fight instead, so Zapdos keeps Static as its hidden ability.
+
+One line in `archive/reviews/buff-review/rules.md` (A5, "gimmick abilities that would define a boss-killer are refused") is the reviewer's own reading, not something Ian said.
+
 ## Trainer design
 
 Trainer design at about 6/10 of Platinum Kaizo (Ian's answers to the Kaizo
