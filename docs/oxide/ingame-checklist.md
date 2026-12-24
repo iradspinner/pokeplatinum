@@ -543,7 +543,7 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   these three entries in its emulator on 2026-12-23, except where an entry
   says "not seen yet"; Ian still looks at them.
   On a new game: the Route 202 scene explains the rules after the Poke Balls,
-  asks once, and ends as before with either answer ("No" not seen yet). On any save: the PC's
+  asks once, and ends as before with either answer. On any save: the PC's
   Misc. menu has "Nuzlocke Rules", which turns them on and off.
   With the rules on, walk onto a route: the banner says "Route 202: open",
   inside the frame, and "used" after a catch or a new Pokemon that fainted or
