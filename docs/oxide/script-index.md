@@ -14,11 +14,11 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 | Eggs given | 3 | 1 | 0 | 2 | 0 | 1 |
 | Trades | 4 | 4 | 0 | 0 | 0 | 0 |
 | Static and legendary battles | 31 | 15 | 15 | 1 | 0 | 2 |
-| Trainer battles | 603 | 492 | 70 | 41 | 0 | 29 |
+| Trainer battles | 604 | 492 | 70 | 42 | 0 | 29 |
 | Items given | 220 | 101 | 24 | 95 | 0 | 35 |
 | Item balls | 234 | 123 | 61 | 50 | 0 | 206 |
 | Hidden items | 112 | 105 | 0 | 7 | 0 | 157 |
-| Flags | 3221 | 2807 | 211 | 203 | 0 | 262 |
+| Flags | 3222 | 2807 | 211 | 204 | 0 | 262 |
 | Variables | 1109 | 1051 | 26 | 32 | 0 | 63 |
 
 Events or init scripts that name a script number past the end of their map's script file; if one runs, the engine reads its script's address from beyond the file's table:
@@ -4508,12 +4508,16 @@ Gone from vanilla: ITEM_LIFE_ORB x1, one time, flag FLAG_OBTAINED_STARK_MOUNTAIN
 
 Static and legendary battles:
 
-- StartLegendaryBattle: SPECIES_HEATRAN at level 50, by name. Vanilla. `scripts_stark_mountain_room_3.s:45`
+- StartLegendaryBattle: SPECIES_HEATRAN at level 50, by name. Vanilla. `scripts_stark_mountain_room_3.s:46`
+
+Trainer battles:
+
+- StartTrainerBattle: against TRAINER_SCIENTIST_CHARON_STARK_MOUNTAIN (Charon, level 63, 6 Pokemon), by name. Added by Oxide (8fcb7b2d8). `scripts_stark_mountain_room_3.s:83`
 
 Flags:
 
 - Set: FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_ARRESTED_CHARON_STARK_MOUNTAIN, FLAG_BATTLED_STARK_MOUNTAIN_ROOM_3_HEATRAN, FLAG_CAUGHT_HEATRAN, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_BUCK, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_HEATRAN, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_LOOKER, FLAG_HIDE_MT_CORONET_2F_CAVE_PAINTING (added, Oxide), FLAG_UNLOCKED_VS_SEEKER_LVL_5.
-- Cleared: FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_HIDE_MT_CORONET_2F_CAVE_PAINTING_SHARDS (added, Oxide), FLAG_HIDE_BATTLEGROUND_BUCK, FLAG_HIDE_SURVIVAL_AREA_RIVAL, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_HEATRAN (unreached), FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_BUCK, FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_LOOKER, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_POLICEMEN, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_LOOKER, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_CROAGUNK.
+- Cleared: FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_HIDE_MT_CORONET_2F_CAVE_PAINTING_SHARDS (added, Oxide), FLAG_HIDE_BATTLEGROUND_BUCK, FLAG_HIDE_SURVIVAL_AREA_RIVAL, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_HEATRAN (unreached), FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_MAGMA_STONE (added, Oxide), FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_BUCK, FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_LOOKER, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_POLICEMEN, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_LOOKER, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_CROAGUNK.
 - Checked: FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_BATTLED_STARK_MOUNTAIN_ROOM_3_HEATRAN, FLAG_CAUGHT_HEATRAN (unreached), FLAG_TALKED_TO_BATTLEGROUND_BUCK (unreached).
 - Hide an object: FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_BUCK, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_TEAM_GALACTIC, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_HEATRAN, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_MAGMA_STONE, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_POLICEMEN, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_LOOKER, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_CROAGUNK, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_ROCK_SMASH_LOOKER.
 
@@ -4524,7 +4528,7 @@ Variables:
 
 Gone from vanilla: flag FLAG_HIDE_GAME_CORNER_LOOKER (clear); flag FLAG_HIDE_SURVIVAL_AREA_BUCK (clear).
 
-Scripts nothing reaches: script 3 `StarkMountainRoom3_Entry2` (line 24).
+Scripts nothing reaches: script 3 `StarkMountainRoom3_Entry2` (line 25).
 
 Could not read: 1 commands with no name.
 
@@ -8183,66 +8187,66 @@ A shared script file: other scripts, events and the engine start it by number.
 
 Trainer battles:
 
-- StartTrainerBattle: against set by GetApproachingTrainerID, through a variable. Vanilla. `scripts_battles.s:1015`
-- StartTrainerBattle: against set by GetApproachingTrainerID, through a variable; and set by GetApproachingTrainerID, through a variable. Vanilla. `scripts_battles.s:1044`
-- StartTrainerBattle: against set by GetApproachingTrainerID, through a variable; and set by GetApproachingTrainerID, through a variable. Vanilla. `scripts_battles.s:1083`
-- StartTrainerBattle: against set by GetRematchTrainerID if VAR_RESULT (GetRematchTrainerID) != 0, set by GetTrainerID if defeated 32772 no; VAR_0x8001 (GetMovementType) != 54; VAR_0x8001 (GetMovementType) != 53, through a variable. Vanilla. `scripts_battles.s:1136`
+- StartTrainerBattle: against set by GetApproachingTrainerID, through a variable. Vanilla. `scripts_battles.s:1016`
+- StartTrainerBattle: against set by GetApproachingTrainerID, through a variable; and set by GetApproachingTrainerID, through a variable. Vanilla. `scripts_battles.s:1046`
+- StartTrainerBattle: against set by GetApproachingTrainerID, through a variable; and set by GetApproachingTrainerID, through a variable. Vanilla. `scripts_battles.s:1090`
+- StartTrainerBattle: against set by GetRematchTrainerID if VAR_RESULT (GetRematchTrainerID) != 0, set by GetTrainerID if defeated 32772 no; VAR_0x8001 (GetMovementType) != 54; VAR_0x8001 (GetMovementType) != 53, through a variable. Vanilla. `scripts_battles.s:1149`
 
 Items given:
 
-- ITEM_RING_TARGET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1252`
-- ITEM_TM92 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1263`
-- ITEM_TM21 x1. Added by Oxide (b77848cce). `scripts_battles.s:1279`
-- ITEM_TM70 x1. Added by Oxide (b77848cce). `scripts_battles.s:1282`
-- ITEM_ABILITY_PATCH x1. Added by Oxide (dc8db120e). `scripts_battles.s:1298`
-- ITEM_TM64 x1. Added by Oxide (dc8db120e). `scripts_battles.s:1301`
-- ITEM_TM87 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1312`
-- ITEM_TM27 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1323`
-- ITEM_AIR_BALLOON x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1334`
-- ITEM_PIXIE_PLATE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1345`
-- ITEM_CELL_BATTERY x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1356`
-- ITEM_TM86 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1367`
-- ITEM_ROCKY_HELMET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1378`
-- ITEM_SAFETY_GOGGLES x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1389`
-- ITEM_EVIOLITE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1400`
-- ITEM_ABSORB_BULB x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1411`
-- ITEM_FAIRY_FEATHER x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1422`
-- ITEM_TM62 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1433`
-- ITEM_TM34 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1444`
-- ITEM_BINDING_BAND x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1455`
-- ITEM_CLEAR_AMULET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1466`
-- ITEM_WIDE_LENS x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1477`
-- ITEM_COVERT_CLOAK x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1488`
-- ITEM_TM88 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1499`
-- ITEM_METRONOME x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1510`
-- ITEM_TM32 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1521`
-- ITEM_TM66 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1532`
-- ITEM_TM03 x1. Added by Oxide (b77848cce). `scripts_battles.s:1548`
-- ITEM_TM28 x1. Added by Oxide (b77848cce). `scripts_battles.s:1551`
-- ITEM_SILK_SCARF x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1562`
-- ITEM_TM40 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1573`
-- ITEM_TM10 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1584`
-- ITEM_TM72 x1. Added by Oxide (1ecd6aa1f). `scripts_battles.s:1595`
-- ITEM_TM57 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1606`
-- ITEM_LOADED_DICE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1617`
-- ITEM_TM60 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1628`
-- ITEM_FLAME_ORB x1. Added by Oxide (c4654599d). `scripts_battles.s:1639`
-- ITEM_TM22 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1650`
-- ITEM_WEAKNESS_POLICY x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1661`
-- ITEM_ABILITY_SHIELD x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1672`
-- ITEM_ZOOM_LENS x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1683`
-- ITEM_TM54 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1694`
-- ITEM_MIRROR_HERB x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1705`
-- ITEM_TM36 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1716`
-- ITEM_HM07 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1727`
-- ITEM_TM48 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1738`
-- ITEM_RED_CARD x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1749`
-- ITEM_EJECT_BUTTON x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1760`
-- ITEM_TOXIC_ORB x1. Added by Oxide (c4654599d). `scripts_battles.s:1771`
-- ITEM_PUNCHING_GLOVE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1782`
-- ITEM_FOCUS_BAND x1. Added by Oxide (e51370ca6). `scripts_battles.s:1793`
-- ITEM_BRIGHTPOWDER x1. Added by Oxide (e51370ca6). `scripts_battles.s:1804`
-- ITEM_ASSAULT_VEST x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1815`
+- ITEM_RING_TARGET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1293`
+- ITEM_TM92 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1304`
+- ITEM_TM21 x1. Added by Oxide (b77848cce). `scripts_battles.s:1320`
+- ITEM_TM70 x1. Added by Oxide (b77848cce). `scripts_battles.s:1323`
+- ITEM_ABILITY_PATCH x1. Added by Oxide (dc8db120e). `scripts_battles.s:1339`
+- ITEM_TM64 x1. Added by Oxide (dc8db120e). `scripts_battles.s:1342`
+- ITEM_TM87 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1353`
+- ITEM_TM27 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1364`
+- ITEM_AIR_BALLOON x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1375`
+- ITEM_PIXIE_PLATE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1386`
+- ITEM_CELL_BATTERY x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1397`
+- ITEM_TM86 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1408`
+- ITEM_ROCKY_HELMET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1419`
+- ITEM_SAFETY_GOGGLES x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1430`
+- ITEM_EVIOLITE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1441`
+- ITEM_ABSORB_BULB x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1452`
+- ITEM_FAIRY_FEATHER x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1463`
+- ITEM_TM62 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1474`
+- ITEM_TM34 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1485`
+- ITEM_BINDING_BAND x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1496`
+- ITEM_CLEAR_AMULET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1507`
+- ITEM_WIDE_LENS x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1518`
+- ITEM_COVERT_CLOAK x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1529`
+- ITEM_TM88 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1540`
+- ITEM_METRONOME x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1551`
+- ITEM_TM32 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1562`
+- ITEM_TM66 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1573`
+- ITEM_TM03 x1. Added by Oxide (b77848cce). `scripts_battles.s:1589`
+- ITEM_TM28 x1. Added by Oxide (b77848cce). `scripts_battles.s:1592`
+- ITEM_SILK_SCARF x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1603`
+- ITEM_TM40 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1614`
+- ITEM_TM10 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1625`
+- ITEM_TM72 x1. Added by Oxide (1ecd6aa1f). `scripts_battles.s:1636`
+- ITEM_TM57 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1647`
+- ITEM_LOADED_DICE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1658`
+- ITEM_TM60 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1669`
+- ITEM_FLAME_ORB x1. Added by Oxide (c4654599d). `scripts_battles.s:1680`
+- ITEM_TM22 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1691`
+- ITEM_WEAKNESS_POLICY x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1702`
+- ITEM_ABILITY_SHIELD x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1713`
+- ITEM_ZOOM_LENS x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1724`
+- ITEM_TM54 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1735`
+- ITEM_MIRROR_HERB x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1746`
+- ITEM_TM36 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1757`
+- ITEM_HM07 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1768`
+- ITEM_TM48 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1779`
+- ITEM_RED_CARD x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1790`
+- ITEM_EJECT_BUTTON x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1801`
+- ITEM_TOXIC_ORB x1. Added by Oxide (c4654599d). `scripts_battles.s:1812`
+- ITEM_PUNCHING_GLOVE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1823`
+- ITEM_FOCUS_BAND x1. Added by Oxide (e51370ca6). `scripts_battles.s:1834`
+- ITEM_BRIGHTPOWDER x1. Added by Oxide (e51370ca6). `scripts_battles.s:1845`
+- ITEM_ASSAULT_VEST x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1856`
 
 Flags:
 

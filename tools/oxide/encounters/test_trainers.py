@@ -73,10 +73,13 @@ def check_read(results, root):
                     and all(r["version"].startswith("if you chose") for r in versioned)
                     and by["leader_roark"].get("version") is None,
                     f"{len(versioned)} rows"))
-    # Cyrus 3's two hidden teams are told apart by name (Ian, 2026-12-22).
-    results.append(("Cyrus 3's two rows name their hidden team",
+    # Cyrus 3's two hidden teams are told apart by name (Ian, 2026-12-22), and
+    # Charon's two halves by their digits (Ian, 2026-12-24).
+    results.append(("Cyrus 3's and Charon's rows name their hidden team",
                     hidden == {"galactic_boss_cyrus_distortion_world": "hidden team: Blades",
-                               "galactic_boss_cyrus_distortion_world_minds": "hidden team: Minds"}, str(hidden)))
+                               "galactic_boss_cyrus_distortion_world_minds": "hidden team: Minds",
+                               "scientist_charon_stark_mountain": "hidden team: 015464",
+                               "scientist_charon_stark_mountain_second": "hidden team: 329873"}, str(hidden)))
     # Every row carries its difficulty slot (the scorer's reading, or None),
     # and no row carries the retired first scoring system's old fight scale.
     results.append(("each row carries the difficulty slot and no old fight-scale score",

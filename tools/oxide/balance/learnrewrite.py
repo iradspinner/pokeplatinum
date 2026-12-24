@@ -158,7 +158,9 @@ IAN_EGG_MOVES = {
     "SPECIES_MISDREAVUS": [("MOVE_NASTY_PLOT", "Ian, 2026-10-29: Fantina's Mismagius")],
     # Barry's pool (Ian, 2026-10-29, on barry-pool.md): Volcarona has no Quiver
     # Dance on any Oxide list, so it goes on Larvesta's, the trainers' palette.
-    "SPECIES_LARVESTA": [("MOVE_QUIVER_DANCE", "Ian, 2026-10-29: Barry's Volcarona, from Spear Pillar on")],
+    "SPECIES_LARVESTA": [("MOVE_QUIVER_DANCE", "Ian, 2026-10-29: Barry's Volcarona, from Spear Pillar on"),
+                         ("MOVE_FIERY_DANCE", "the egg-list rule (Ian, 2026-10-29): Charon's "
+                                              "Volcarona, at 62")],
     # Maylene's six (Ian, 2026-10-29: a move a team of his carries that no
     # list gives at its level goes on the egg list, without asking; level-up
     # lists never move for it). Close Combat is Heracross's level 37 move,
@@ -460,6 +462,14 @@ IAN_EGG_MOVES = {
                                                  "Tapu Fini"),
                           ("MOVE_LEECH_SEED", "the egg-list rule (Ian, 2026-10-29): Cyrus 3's "
                                               "Tapu Fini, kept by Ian on 2026-12-22")],
+    "SPECIES_VULPIX": [("MOVE_DAZZLING_GLEAM", "the egg-list rule (Ian, 2026-10-29): Charon's "
+                                               "Ninetales")],
+    "SPECIES_CLOBBOPUS": [("MOVE_LIQUIDATION", "the egg-list rule (Ian, 2026-10-29): Charon's "
+                                               "Grapploct")],
+    "SPECIES_REGIROCK": [("MOVE_BODY_PRESS", "the egg-list rule (Ian, 2026-10-29): Charon's "
+                                             "Regirock")],
+    "SPECIES_GALARIAN_MOLTRES": [("MOVE_HEAT_WAVE", "the egg-list rule (Ian, 2026-10-29): Charon's "
+                                                    "Galarian Moltres")],
 }
 # Damage that needs a condition the user rarely has, or comes out random:
 # never added (learnstudy's conditional moves, and Natural Gift, which Ian

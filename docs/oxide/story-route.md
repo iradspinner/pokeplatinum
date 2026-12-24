@@ -254,7 +254,7 @@ Base-ROM differences: B2F gained ten balls, and the HQ's other balls were re-sto
 | Area | What opens it | Mandatory |
 |---|---|---|
 | Routes 225, 226, 227 | the Snowpoint ferry, after the HQ; Surf, Rock Climb, the bike | Rodolfo, Dwayne, Graham, Griffin; Buck by script |
-| Stark Mountain | Mars 3 and Jupiter 2 (bosses) inside the entrance, then Charon's arrest in the last room | Drake and Jarrett, one double beside Buck |
+| Stark Mountain | Mars 3 and Jupiter 2 (bosses) inside the entrance, then Charon (boss) and his arrest in the last room | Drake and Jarrett, one double beside Buck |
 | Mt. Coronet 2F | Charon's arrest clears the cave painting; Rock Climb (Icicle) | none |
 | the tunnel, or 3F and 4F | gauntlet section 7, or section 8 | 3 by the tunnel; 4 by the south climb |
 | Mt. Coronet 5F, 6F | the two climbs meet | none; Officers Moira, Somnu, Hesperid and Argo are bosses, and the model reads all four unavoidable |

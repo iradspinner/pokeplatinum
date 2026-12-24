@@ -83,9 +83,12 @@ def main():
             # the base ROM match, the same rule verify_narcs --text applies.
             # The Pocket PC's texts (2026-09-27) grew the common scripts' bank
             # and the menu entries this way.
-            if len(mine) > len(decoded) and (
-                    [imp.message_body(x) for x in mine[:len(decoded)]]
-                    == [imp.message_body(x) for x in decoded]):
+            # Entries reworded on purpose (TEXT_ENTRIES_DIVERGED) are left out
+            # of that comparison, as they are there.
+            intended = imp.TEXT_ENTRIES_DIVERGED.get(i, {})
+            if len(mine) > len(decoded) and all(
+                    n in intended or imp.message_body(x) == imp.message_body(y)
+                    for n, (x, y) in enumerate(zip(mine, decoded))):
                 continue
         prefix = bank_prefix(names[i])
         out = {"key": current["key"], "messages": []}

@@ -159,6 +159,7 @@
       {"boss": "mars_3", "won": {"var": "VAR_STARK_MOUNTAIN_ROOM_1_STATE", "at_least": 1}},
       {"boss": "jupiter_2", "won": {"var": "VAR_STARK_MOUNTAIN_ROOM_1_STATE", "at_least": 1}},
       {"trainers": ["TRAINER_DRAGON_TAMER_DRAKE", "TRAINER_BLACK_BELT_JARRETT"]},
+      {"boss": "charon", "won": {"flag": "FLAG_ARRESTED_CHARON_STARK_MOUNTAIN"}},
       {"trainers": ["TRAINER_GALACTIC_GRUNT_MT_CORONET_TUNNEL_ROOM_1"], "either": "the south climb"},
       {"trainers": ["TRAINER_GALACTIC_GRUNT_MT_CORONET_TUNNEL_ROOM_3"], "either": "the south climb"},
       {"trainers": ["TRAINER_GALACTIC_GRUNT_MT_CORONET_TUNNEL_ROOM_2"], "either": "the south climb"},
