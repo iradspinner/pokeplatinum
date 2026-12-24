@@ -10,106 +10,89 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_MAGNEZONE",
+            "species": "SPECIES_ELECTRODE",
             "form": 0,
-            "level": 64,
-            "item": "ITEM_SHUCA_BERRY",
+            "level": 61,
+            "item": "ITEM_AIR_BALLOON",
             "moves": [
-                "MOVE_THUNDERBOLT",
-                "MOVE_FLASH_CANNON",
+                "MOVE_CHARGE",
                 "MOVE_VOLT_SWITCH",
-                "MOVE_THUNDER_WAVE"
+                "MOVE_SCREECH",
+                "MOVE_FOUL_PLAY"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_MODEST",
+            "nature": "NATURE_NAIVE",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_BRONZONG",
+            "form": 0,
+            "level": 61,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_GYRO_BALL",
+                "MOVE_CHARGE_BEAM",
+                "MOVE_STOMPING_TANTRUM",
+                "MOVE_CONFUSE_RAY"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_SASSY",
             "ball_seal": 0,
             "ability": 1,
             "gender": null
         },
         {
-            "species": "SPECIES_ROTOM",
+            "species": "SPECIES_TSAREENA",
             "form": 0,
-            "level": 63,
-            "item": "ITEM_SPOOKY_PLATE",
+            "level": 62,
+            "item": "ITEM_YACHE_BERRY",
             "moves": [
-                "MOVE_THUNDERBOLT",
-                "MOVE_SHADOW_BALL",
-                "MOVE_WILL_O_WISP",
-                "MOVE_VOLT_SWITCH"
+                "MOVE_TROP_KICK",
+                "MOVE_LOW_SWEEP",
+                "MOVE_PLAY_ROUGH",
+                "MOVE_REFLECT"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_TIMID",
+            "nature": "NATURE_IMPISH",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 2,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_LUXRAY",
+            "form": 0,
+            "level": 63,
+            "item": "ITEM_ZAP_PLATE",
+            "moves": [
+                "MOVE_CHARGE",
+                "MOVE_SPARK",
+                "MOVE_CRUNCH",
+                "MOVE_PSYCHIC_FANGS"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 1,
             "gender": null
         },
         {
             "species": "SPECIES_AMPHAROS",
             "form": 0,
-            "level": 63,
-            "item": "ITEM_LEFTOVERS",
-            "moves": [
-                "MOVE_THUNDERBOLT",
-                "MOVE_DRAGON_PULSE",
-                "MOVE_POWER_GEM",
-                "MOVE_LIGHT_SCREEN"
-            ],
-            "iv_scale": 255,
-            "nature": "NATURE_MODEST",
-            "ball_seal": 0,
-            "ability": 1,
-            "gender": "male"
-        },
-        {
-            "species": "SPECIES_MANECTRIC",
-            "form": 0,
-            "level": 63,
-            "item": "ITEM_LIFE_ORB",
-            "moves": [
-                "MOVE_THUNDERBOLT",
-                "MOVE_FLAMETHROWER",
-                "MOVE_SIGNAL_BEAM",
-                "MOVE_CRUNCH"
-            ],
-            "iv_scale": 255,
-            "nature": "NATURE_TIMID",
-            "ball_seal": 0,
-            "ability": 1,
-            "gender": "male"
-        },
-        {
-            "species": "SPECIES_GALVANTULA",
-            "form": 0,
             "level": 64,
-            "item": "ITEM_FOCUS_SASH",
+            "item": "ITEM_POWER_HERB",
             "moves": [
+                "MOVE_CHARGE",
                 "MOVE_THUNDERBOLT",
-                "MOVE_BUG_BUZZ",
-                "MOVE_ENERGY_BALL",
-                "MOVE_THUNDER_WAVE"
+                "MOVE_METEOR_BEAM",
+                "MOVE_COTTON_SPORE"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_TIMID",
+            "nature": "NATURE_QUIET",
             "ball_seal": 0,
             "ability": 1,
-            "gender": "male"
-        },
-        {
-            "species": "SPECIES_RAICHU",
-            "form": 0,
-            "level": 65,
-            "item": "ITEM_LUM_BERRY",
-            "moves": [
-                "MOVE_THUNDERBOLT",
-                "MOVE_FOCUS_BLAST",
-                "MOVE_SURF",
-                "MOVE_NASTY_PLOT"
-            ],
-            "iv_scale": 255,
-            "nature": "NATURE_TIMID",
-            "ball_seal": 0,
-            "ability": 3,
-            "gender": "male"
+            "gender": null
         }
     ],
     "messages": [

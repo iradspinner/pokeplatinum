@@ -32,9 +32,9 @@
             "item": "ITEM_LUM_BERRY",
             "moves": [
                 "MOVE_WATERFALL",
-                "MOVE_POISON_JAB",
-                "MOVE_KNOCK_OFF",
-                "MOVE_BOUNCE"
+                "MOVE_HORN_ATTACK",
+                "MOVE_SUPERSONIC",
+                "MOVE_AQUA_RING"
             ],
             "iv_scale": 238,
             "nature": "NATURE_BRAVE",

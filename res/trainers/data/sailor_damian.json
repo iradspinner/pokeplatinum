@@ -31,10 +31,10 @@
             "level": 41,
             "item": "ITEM_WHITE_HERB",
             "moves": [
-                "MOVE_WATERFALL",
-                "MOVE_STONE_EDGE",
+                "MOVE_AQUA_JET",
+                "MOVE_ROCK_SLIDE",
                 "MOVE_X_SCISSOR",
-                "MOVE_SWORDS_DANCE"
+                "MOVE_SCREECH"
             ],
             "iv_scale": 238,
             "nature": "NATURE_LONELY",
@@ -47,10 +47,10 @@
             "level": 42,
             "item": "ITEM_BLACKGLASSES",
             "moves": [
-                "MOVE_CRABHAMMER",
-                "MOVE_KNOCK_OFF",
-                "MOVE_SUPERPOWER",
-                "MOVE_SWORDS_DANCE"
+                "MOVE_DRAGON_DANCE",
+                "MOVE_WATERFALL",
+                "MOVE_NIGHT_SLASH",
+                "MOVE_VICE_GRIP"
             ],
             "iv_scale": 238,
             "nature": "NATURE_BRAVE",

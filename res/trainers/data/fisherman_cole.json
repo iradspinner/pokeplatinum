@@ -15,10 +15,10 @@
             "level": 64,
             "item": "ITEM_BLACK_SLUDGE",
             "moves": [
-                "MOVE_TOXIC_SPIKES",
-                "MOVE_RAPID_SPIN",
-                "MOVE_SCALD",
-                "MOVE_SLUDGE_BOMB"
+                "MOVE_TOXIC",
+                "MOVE_HEX",
+                "MOVE_MUDDY_WATER",
+                "MOVE_BARRIER"
             ],
             "iv_scale": 255,
             "nature": "NATURE_BOLD",

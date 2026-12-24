@@ -13,12 +13,12 @@
             "species": "SPECIES_KLEFKI",
             "form": 0,
             "level": 51,
-            "item": "ITEM_LIGHT_CLAY",
+            "item": "ITEM_BIG_ROOT",
             "moves": [
-                "MOVE_REFLECT",
-                "MOVE_LIGHT_SCREEN",
-                "MOVE_THUNDER_WAVE",
-                "MOVE_FOUL_PLAY"
+                "MOVE_CALM_MIND",
+                "MOVE_DRAINING_KISS",
+                "MOVE_FLASH_CANNON",
+                "MOVE_IMPRISON"
             ],
             "iv_scale": 225,
             "nature": "NATURE_BOLD",
@@ -32,10 +32,10 @@
             "level": 51,
             "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_BRAVE_BIRD",
+                "MOVE_DUAL_WINGBEAT",
+                "MOVE_REVENGE",
                 "MOVE_IRON_HEAD",
-                "MOVE_ROOST",
-                "MOVE_U_TURN"
+                "MOVE_SCARY_FACE"
             ],
             "iv_scale": 225,
             "nature": "NATURE_IMPISH",
@@ -81,10 +81,10 @@
             "level": 52,
             "item": "ITEM_CHOPLE_BERRY",
             "moves": [
-                "MOVE_IRON_HEAD",
-                "MOVE_STONE_EDGE",
-                "MOVE_METAL_BURST",
-                "MOVE_ROAR"
+                "MOVE_ROCK_SLIDE",
+                "MOVE_HARD_PRESS",
+                "MOVE_BODY_SLAM",
+                "MOVE_SCREECH"
             ],
             "iv_scale": 225,
             "nature": "NATURE_SASSY",
