@@ -12,21 +12,26 @@ before it shows.
 import struct
 
 BASE, SIZE = 0x02000000, 0x400000
-HEAP, FREE, USED = b"HPXE", 0x4652, 0x5544      # 'EXPH', 'FR' and 'UD', as the SDK writes them
+HEAP, FREE, USED = 0x45585048, 0x4652, 0x5544   # 'EXPH', 'FR' and 'UD', as the SDK writes them
+MAX_HEAPS = 24                                  # HeapInfo.maxHeaps, after five pointers and two counts
 START, END, FREE_LIST, USED_LIST = 24, 28, 36, 44
 HEADER = 16
 
 
-def heaps(ram):
-    """Every expanded heap in a picture of main memory, as (address, faults)."""
+def heaps(ram, info):
+    """Every heap in use in a picture of main memory, as (address, faults).
+    `info` is where the build keeps sHeapInfo; a heap that has been given back
+    leaves its mark behind, so the game's own list says which still count."""
     def word(at):
         return struct.unpack_from("<I", ram, at - BASE)[0] if BASE <= at <= BASE + len(ram) - 4 else 0
 
-    at = -1
-    while (at := ram.find(HEAP, at + 1)) >= 0:
-        here = BASE + at
+    for i in range(word(info + MAX_HEAPS) & 0xFFFF):
+        here = word(word(info) + 4 * i)
+        if not here:
+            continue
         start, end = word(here + START), word(here + END)
-        if at % 4 or not here < start < end <= BASE + SIZE:
+        if word(here) != HEAP or not here < start < end <= BASE + SIZE:
+            yield here, ["its own header is gone"]
             continue
         blocks, faults = [], []
         for mark, head in ((FREE, FREE_LIST), (USED, USED_LIST)):
@@ -50,6 +55,6 @@ def heaps(ram):
         yield here, faults
 
 
-def damage(ram):
+def damage(ram, info):
     """The faults of the heaps that have any, one line each; [] when all is well."""
-    return [f"heap {here:#x}: {faults[0]}" for here, faults in heaps(ram) if faults]
+    return [f"heap {here:#x}: {faults[0]}" for here, faults in heaps(ram, info) if faults]

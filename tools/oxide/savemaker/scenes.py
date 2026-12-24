@@ -153,7 +153,7 @@ scene("Saturn's button names the way on", ("saturn 2@galactic_hq_control_room", 
       "&SATURN @8,6 up talk", beats=["TRAINER_COMMANDER_SATURN_GALACTIC_HQ"],
       says=["Stark Mountain. Mars and Jupiter went along", "There’s a ferry from Snowpoint City"])
 scene("Cynthia, the Hall of Fame and the reload", ("cynthia@pokemon_league_champion_room", "pokemon_league_champion_room", 8, 13, "up"),
-      "play play", beats=["TRAINER_CHAMPION_CYNTHIA"], says=["Special Thanks"], ends="twinleaf_town_player_house_2f")
+      "play play", beats=["TRAINER_CHAMPION_CYNTHIA"], says=["Satoru Iwata"], ends="twinleaf_town_player_house_2f")
 scene("Barry on Route 209", ("maylene@route_209_gate_to_hearthome_city", "route_209_gate_to_hearthome_city", 3, 7, "right"),
       "right*2 play right*3", beats=["TRAINER_RIVAL_ROUTE_209_TURTWIG"], says=["sent out STARAPTOR", "sent out SERPERIOR"])
 scene("Tyche and Hermes in Veilstone", ("maylene@veilstone_city/2", "veilstone_city", 700, 597, "left"), "play &COUNTERPART play",

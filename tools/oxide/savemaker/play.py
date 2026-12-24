@@ -274,7 +274,7 @@ class Game:
     def watch(self):
         """Notes the first time the game's memory is found damaged, and what was
         on the screen; a freeze may come only much later (see heap.py)."""
-        if not self.hurt and (faults := heap.damage(self.ram().data)):
+        if not self.hurt and (faults := heap.damage(self.ram().data, symbol("sHeapInfo"))):
             self.hurt = f"{faults[0]}, on {self.header()}, after: {' / '.join(self.heard[-3:])}"
 
     def said(self, words):
