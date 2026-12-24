@@ -156,7 +156,7 @@ void MapPropManager_Render(const VecFx32 *positionOffset, const AreaDataManager 
             // Platinum Oxide: the view test waits for everything drawn so far, so
             // the halfway picture saves time by taking the last real one's answers.
             if (!halfway) {
-                loadedProp->inView = GFXBoxTest_IsModelInView(loadedProp->model, &position, &rotationMatrix, &loadedProp->scale) != 0;
+                loadedProp->inView = Easy3D_MayBeInView(loadedProp->model, &position, &loadedProp->scale) && GFXBoxTest_IsModelInView(loadedProp->model, &position, &rotationMatrix, &loadedProp->scale) != 0;
             }
 
             if (loadedProp->inView) {
