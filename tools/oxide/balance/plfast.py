@@ -38,15 +38,17 @@ import numpy as np
 
 from . import fightai, fightsim as fs, perfectline as pl, plplan, plteam
 
-LOOKS = 16           # looks ahead for each decision; 80 played no better
+LOOKS = 16           # looks ahead for each decision, in practice and the race
+READ_LOOKS = 160     # and in a reading, where more still help
 FAINT = 0.025        # what a faint costs in a won fight
 PROGRESS = 0.15      # the most a lost fight is worth, for the damage done
 STALLED = 0.1        # a fight still going at the turn cap
 DISCOUNT = 0.996     # a turn later is worth a little less, so it does not dawdle
-EXPLORE = 0.06       # the extra an option gets for being tried less often
+EXPLORE = 0.035      # the extra an option gets for being tried less often
 CAUTION = 0.05       # what a thinly tried option gives up when one is chosen
 TURN_CAP = 150
 DEPTH_CAP = 80
+FRESH = 1.0          # an option tried n times draws from up to n ** FRESH outcomes
 CROWDED = 25000      # positions kept before a reading's graph starts afresh
 PLAYER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "plfast_player.npz")
 
@@ -651,7 +653,7 @@ class Search:
             i = self.pick(nd)
             outs = nd.out[i]
             path.append((nd, i))
-            if len(outs) < (nd.tried[i] + 1) ** 0.5:
+            if len(outs) < (nd.tried[i] + 1) ** FRESH:
                 child, new = self.draw(nd, i)
                 outs.append(child)
                 if new:

@@ -568,7 +568,7 @@ def read_again(st, boss_keys, flags, player, seeds, luck="real"):
         value = plfast.SharedValue(features)
     hints = {k: list(v) for k, v in player["hints"].items()}
     search = plfast.new_search(start, features, value, hints, seed=1)
-    return [plfast.read_one(search, start, seed, luck=luck) for seed in seeds]
+    return [plfast.read_one(search, start, seed, plfast.READ_LOOKS, luck) for seed in seeds]
 
 
 def save_player(path, player):
