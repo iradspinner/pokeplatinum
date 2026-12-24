@@ -35,7 +35,8 @@ p { margin: 0 0 8px; max-width: 75ch; }
 
 #bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 8px 18px;
   background: var(--panel); border-bottom: 1px solid var(--rule); }
-#bar > span, #marks { display: flex; gap: 5px; }
+#bar > span, #marks { display: flex; flex-wrap: wrap; gap: 5px; }
+#marks button, #bar button { flex: none; }
 #news { color: var(--act); }
 #body { display: grid; grid-template-columns: minmax(0, 1fr) 430px; min-height: 0; }
 #left { overflow: auto; padding: 14px 18px 40px; }
@@ -356,9 +357,7 @@ $("#side").addEventListener("click", ev => {
   if (link) choose(+link.dataset.f);
   // In the OxiDex the frame's parent has the Dex; opened alone, go to it.
   if (ev.target.id === "todex") {
-    // The parent notes a place for its Back button only on its own clicks, so
-    // it is told of this one.
-    if (parent !== window && parent.openSpecies) parent.openSpecies(F[SEL].base).then(parent.remember);
+    if (parent !== window && parent.openSpecies) parent.openSpecies(F[SEL].base);
     else location.href = "/#dex/" + F[SEL].base;
   }
 });
