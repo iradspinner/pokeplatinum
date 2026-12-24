@@ -8,6 +8,7 @@
 #include "generated/text_banks.h"
 #include "res/text/bank/menu_entries.h"
 #include "res/text/bank/poketch_nuzlocke.h"
+#include "res/text/bank/route_209_lost_tower_1f.h"
 
 
     ScriptEntry Common_Entry0
@@ -70,6 +71,7 @@
     ScriptEntry Common_Entry57
     ScriptEntry Common_Entry58
     ScriptEntry Common_NuzlockeSpin
+    ScriptEntry Common_NuzlockeGrave
     ScriptEntryEnd
 
 Common_Entry0:
@@ -2019,6 +2021,50 @@ Common_NuzlockeSpin_Nothing:
 Common_NuzlockeSpin_Kept:
     SetVar VAR_RESULT, FALSE
     ReturnCommonScript
+    End
+
+@ Platinum Oxide: every gravestone of the Lost Tower (Ian, 2026-12-24;
+@ docs/oxide/lost-tower-keeper.md). The five floors' events files name it as
+@ script 2060, and which stone was read comes from where the player stands.
+Common_NuzlockeGrave:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    BufferNuzlockeGrave VAR_0x8006, VAR_0x8007, VAR_0x8008
+    GoToIfEq VAR_0x8006, SPECIES_NONE, Common_NuzlockeGrave_Blank
+    PlayCry VAR_0x8006
+    CallIfEq VAR_0x8007, FALSE, Common_NuzlockeGrave_Species
+    CallIfNe VAR_0x8007, FALSE, Common_NuzlockeGrave_Nickname
+    CallIfEq VAR_0x8008, NUZLOCKE_FATE_FOE, Common_NuzlockeGrave_FellToFoe
+    CallIfEq VAR_0x8008, NUZLOCKE_FATE_BATTLE, Common_NuzlockeGrave_FellInBattle
+    WaitCry
+    GoTo Common_NuzlockeGrave_Close
+
+Common_NuzlockeGrave_Species:
+    MessageFromBank TEXT_BANK_ROUTE_209_LOST_TOWER_1F, Route209LostTower1F_Text_Grave_Species
+    WaitButton
+    Return
+
+Common_NuzlockeGrave_Nickname:
+    MessageFromBank TEXT_BANK_ROUTE_209_LOST_TOWER_1F, Route209LostTower1F_Text_Grave_Nickname
+    WaitButton
+    Return
+
+Common_NuzlockeGrave_FellToFoe:
+    MessageFromBank TEXT_BANK_ROUTE_209_LOST_TOWER_1F, Route209LostTower1F_Text_Grave_FellToFoe
+    WaitButton
+    Return
+
+Common_NuzlockeGrave_FellInBattle:
+    MessageFromBank TEXT_BANK_ROUTE_209_LOST_TOWER_1F, Route209LostTower1F_Text_Grave_FellInBattle
+    WaitButton
+    Return
+
+Common_NuzlockeGrave_Blank:
+    MessageFromBank TEXT_BANK_ROUTE_209_LOST_TOWER_1F, Route209LostTower1F_Text_Grave_Blank
+    WaitButton
+Common_NuzlockeGrave_Close:
+    CloseMessage
+    ReleaseAll
     End
 
     .balign 4, 0

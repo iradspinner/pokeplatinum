@@ -8,7 +8,10 @@ search: plan and costs").
    gets four moves picked against this fight, and every six is scored by how
    well it answers every enemy (a member that needs fewer hits to knock an
    enemy out than the enemy needs for it, with who moves first), with the
-   least overlap. The top sixes, kept apart from one another, go on.
+   least overlap. The same is asked of each member once more as it switches
+   into the enemy's best hit (entry_margins), and speed reads backwards in a
+   trainer's permanent Trick Room. The top sixes, kept apart from one
+   another, go on.
 2. Labels. The play-out planner labels the screen's top five sixes and five
    drawn at random from the box (a tenth of a round, budget 64; the spread
    round from the network's own play helped once and hurt twice, at
@@ -27,8 +30,11 @@ search: plan and costs").
    the members that answer them by the screen's margins, sixes built from
    those are read on the same check, and the best is kept, up to three
    rounds.
+7. The tuning (pltune, Ian, 2026-12-23): the finalists' moves and leads are
+   chosen by playing them, before the play-out check reads them. Switched
+   off (TUNE) until the fast search can play its trials.
 
-search() runs all five on one box; plteam_test (the hand run's boxes) and
+search() runs them all on one box; plteam_test (the hand run's boxes) and
 plgoal2 (goal 2's fights) call it.
 
 A six's score in the race is Ian's order made one number: its win share
@@ -389,7 +395,8 @@ class Slots:
         if not sl.multi:
             return sl
         mine, theirs, speed = matchups(st, keys, boss_keys)
-        return cls(st, keys, margins(st, keys, boss_keys, {k: st["moves"][k] for k in keys}, mine, theirs, speed))
+        return cls(st, keys, table(st, keys, boss_keys, {k: st["moves"][k] for k in keys}, mine, theirs, speed,
+                                   st.get("pools")))
 
     def _undominated(self, vs, on_time):
         """The versions a six may take: the one on time first, then each held
@@ -656,15 +663,74 @@ def margins(st, keys, boss_keys, moves, mine, theirs, speed):
     """For each member and enemy, how far the member wins their one-on-one:
     the hits the enemy needs to knock the member out less the hits the
     member needs, half a hit more for moving first and half a hit less for
-    moving second. Positive means the member answers the enemy."""
+    moving second, the other way round in a permanent Trick Room. Positive
+    means the member answers the enemy."""
     out = np.zeros((len(keys), len(boss_keys)))
     for i, k in enumerate(keys):
         for j, e in enumerate(boss_keys):
             share = max([mine[(k, n)][j] for n in moves[k] if (k, n) in mine] or [0.0])
             hits = math.ceil(1.0 / share) if share > 0.01 else 99
             taken = math.ceil(1.0 / theirs[(e, k)]) if theirs[(e, k)] > 0.01 else 99
-            out[i, j] = min(taken - hits + (0.5 if speed[k] > speed[e] else -0.5), 3.0)
+            out[i, j] = min(taken - hits + (0.5 if first(st, speed, k, e) else -0.5), 3.0)
     return out
+
+
+def first(st, speed, k, e):
+    """Whether member k moves before enemy e, with nothing boosted."""
+    return speed[k] < speed[e] if st.get("trick_room") else speed[k] > speed[e]
+
+
+# The moves that give back half the user's HP, by their effects.
+HEALS = fs.HEAL_HALF | {"HEAL_HALF_MORE_IN_SUN", "STRENGTH_SAP"}
+
+
+def entry_margins(st, keys, boss_keys, moves, mine, theirs, speed, pools=None):
+    """margins for a member that first takes the enemy's best hit coming in,
+    since a six is mostly played by switching (Ian's lines, 2026-12-23: 27
+    of 37 switches went to the member the hit hurt least). One the hit
+    knocks out answers nothing. One with a healing move in its pool
+    (`pools`, else `moves`) that the enemy's best hit takes less than half
+    of outlasts it, so it answers the enemy by a hit at least, so long as
+    its own best attack does something."""
+    out = np.zeros((len(keys), len(boss_keys)))
+    for i, k in enumerate(keys):
+        heals = any(fs.move(n).effect in HEALS for n in (pools or moves)[k])
+        for j, e in enumerate(boss_keys):
+            share = max([mine[(k, n)][j] for n in moves[k] if (k, n) in mine] or [0.0])
+            hits = math.ceil(1.0 / share) if share > 0.01 else 99
+            t = theirs[(e, k)]
+            if t >= 1.0:
+                out[i, j] = -3.0
+                continue
+            taken = math.ceil((1.0 - t) / t) if t > 0.01 else 99
+            m = taken - hits + (0.5 if first(st, speed, k, e) else -0.5)
+            if heals and t < 0.5 and share > 0.15:
+                m = max(m, 1.0)
+            out[i, j] = max(-3.0, min(m, 3.0))
+    return out
+
+
+def table(st, keys, boss_keys, moves, mine, theirs, speed, pools=None, entry=True):
+    """The screen's table: each member's margin on each enemy from full
+    health and, with `entry`, beside it as many columns again for the member
+    switching in on that enemy, so a six is scored on both."""
+    M = margins(st, keys, boss_keys, moves, mine, theirs, speed)
+    if not entry:
+        return M
+    return np.hstack([M, entry_margins(st, keys, boss_keys, moves, mine, theirs, speed, pools)])
+
+
+def planning_count(st, keys, boss_keys):
+    """How hard each enemy is to plan for: the share of the box's catches
+    that can switch into its best hit and still beat it one on one, healing
+    allowed, {enemy key: share}, a low share being hard. Every member counts
+    with its whole move pool, and a catch counts once however many versions
+    it has. The five enemies Ian called hard after beating Cyrus 2 and
+    Saturn 2 (2026-12-22) sat between 1 and 6 percent."""
+    mine, theirs, speed = matchups(st, keys, boss_keys)
+    E = entry_margins(st, keys, boss_keys, {k: st["moves"][k] for k in keys}, mine, theirs, speed)
+    catch = [st["pokemon"][k].get("catch") or k for k in keys]
+    return {e: len({c for c, m in zip(catch, E[:, j]) if m > 0}) / len(set(catch)) for j, e in enumerate(boss_keys)}
 
 
 _STRENGTH = {}
@@ -781,19 +847,22 @@ QUICK_SIXES = None
 SCREEN_KEEP = 100000
 
 
-def screen(st, keys, boss_keys, top=20, apart=2):
+def screen(st, keys, boss_keys, top=20, apart=2, entry=True):
     """The screen: each member's moves for this fight (set into the state,
     so every later fight uses them) and the top sixes, each six of the box's
     catches at their best versions for it (Slots: a catch's versions share
     one slot) and differing from every one kept before it in at least
-    `apart` catches. Returns (sixes as key lists, their scores, the margin
-    table, each member's moves)."""
+    `apart` catches. The whole move pools stay in the state as st["pools"],
+    for the tuning (pltune). Returns (sixes as key lists, their scores, the
+    margin table, with `entry` its switch-in half too (table), each member's
+    moves)."""
     mine, theirs, speed = matchups(st, keys, boss_keys)
+    st["pools"] = {k: list(st["moves"][k]) for k in keys}
     moves = {k: pick_moves(st, k, boss_keys, mine) for k in keys}
     for k in keys:
         st["moves"][k] = moves[k]
         st["pokemon"][k] = dict(st["pokemon"][k], moves=moves[k])
-    M = margins(st, keys, boss_keys, moves, mine, theirs, speed)
+    M = table(st, keys, boss_keys, moves, mine, theirs, speed, st["pools"], entry)
     kept = Slots(st, keys, M).top(top, apart)
     return [list(six) for _s, six in kept], [s for s, _six in kept], M, moves
 
@@ -859,14 +928,42 @@ def train(name, data_dirs, seeds=(1, 2)):
 _LEADS = {}
 
 
+_TUNED = {}
+
+
+def with_moves(st, moves):
+    """The state with these members on these moves, everything else shared."""
+    return dict(st, moves=dict(st["moves"], **moves),
+                pokemon=dict(st["pokemon"], **{k: dict(st["pokemon"][k], moves=list(m)) for k, m in moves.items()}))
+
+
+def tuned(st, team):
+    """(the state, the lead) this six plays with: st["tuned"][six], its moves
+    and lead as pltune chose them, or the state as it stands and None (the
+    planner picks the lead). Two finalists can share a member and play it on
+    different moves, so the tuning goes by the six."""
+    t = (st.get("tuned") or {}).get(tuple(team))
+    if t is None:
+        return st, None
+    if not t["moves"]:
+        return st, t["lead"]
+    k = (id(st), tuple(team), json.dumps(t["moves"], sort_keys=True))
+    if k not in _TUNED:
+        _TUNED[k] = with_moves(st, t["moves"])
+    return _TUNED[k], t["lead"]
+
+
 def _fight_job(args):
     team, seed, cfg, luck, used = args
     j = _JOB
-    lk = (tuple(team), json.dumps(cfg, sort_keys=True))
-    if lk not in _LEADS:
-        _LEADS[lk] = plplan.Planner(0, **cfg).lead(j["st"], list(team), j["boss_keys"], j["flags"])[0]
+    st, lead = tuned(j["st"], team)
+    if lead is None:
+        lk = (tuple(team), json.dumps(cfg, sort_keys=True), id(st))
+        if lk not in _LEADS:
+            _LEADS[lk] = plplan.Planner(0, **cfg).lead(st, list(team), j["boss_keys"], j["flags"])[0]
+        lead = _LEADS[lk]
     turns = [] if used else None
-    r = plplan.play(j["st"], list(team), j["boss_keys"], j["flags"], _LEADS[lk], seed, cfg, luck, record=turns)
+    r = plplan.play(st, list(team), j["boss_keys"], j["flags"], lead, seed, cfg, luck, record=turns)
     # With `used`, the moves the player chose in the fight, switches left
     # out, for the reading's report of what its wins lean on.
     chose = sorted({t["chose"] for t in turns if not str(t["chose"]).startswith("switch to ")}) if used else None
@@ -1197,7 +1294,9 @@ def improve(st, keys, boss_keys, flags, M, best, po, check=25, procs=None, round
         if not lost:
             break
         weight = [lost.get(f, 0) for f in foes]
-        answer = {k: sum(weight[j] * M[i][j] for j in range(len(foes))) for i, k in enumerate(keys)}
+        # The table has a column per enemy, and as many again where it holds
+        # the switch-ins (table): both halves weigh by the enemy's faints.
+        answer = {k: sum(weight[j % len(foes)] * M[i][j] for j in range(M.shape[1])) for i, k in enumerate(keys)}
         ranked = sorted(sl.slots, key=lambda c: -max(answer[k] for k in sl.cands[c]))
         weakest = [of[k] for k in sorted(best, key=lambda k: answer[k])[:2]]
         stay = [of[k] for k in best if of[k] not in weakest]
@@ -1220,6 +1319,12 @@ def improve(st, keys, boss_keys, flags, M, best, po, check=25, procs=None, round
 
 
 # ---- the whole search on one box ----------------------------------------------------------------------
+
+# Whether search() tunes the best two sixes' moves and leads by playing them
+# (pltune). Off: it costs 20 to 40 minutes a six on Ian's PC and its gain is
+# not proven yet. `plgoal3 --tune` turns it on for a run.
+TUNE = False
+
 
 def search(fight, key, recs, stock, out_dir, variant=0, ours=None, bar=None, procs=10, check=25, prepared=None,
            model=None):
@@ -1259,6 +1364,9 @@ def search(fight, key, recs, stock, out_dir, variant=0, ours=None, bar=None, pro
     foes = [f"{st['pokemon'][k]['species']} {st['pokemon'][k]['level']}" for k in boss_keys]
     log(f"== {fight}: {', '.join(foes)}; box of {len(keys)}: {', '.join(names[k] for k in keys)}; "
         f"items {stock}; prepared in {time.time() - t0:.0f} s")
+    planning = planning_count(st, keys, boss_keys)
+    log("planning count, the share of the box that can switch in and win: "
+        + ", ".join(f"{st['pokemon'][e]['species']} {v:.0%}" for e, v in planning.items()))
     sixes, scores, M, moves = screen(st, keys, boss_keys)
     # The box's catches, a catch's versions sharing one slot: every six the
     # labels, the race and the loop read takes its catches' best versions.
@@ -1341,9 +1449,43 @@ def search(fight, key, recs, stock, out_dir, variant=0, ours=None, bar=None, pro
     log(f"winner by the play-outs after the loop ({time.time() - t1:.0f} s): {', '.join(names[k] for k in win)}; "
         f"{po.numbers(tuple(win))}; its faints fell to: " + str(losing_enemies(po.rows[tuple(win)])[:4]))
 
+    # The tuning (pltune, Ian, 2026-12-23): the best two sixes the check read
+    # get their moves and lead by playing them, and are read again on the
+    # check's own fights beside the winner as it stood. From here on the
+    # winner's tuned moves are the state's own, so that the readings, the
+    # items and the run's TM copies all follow from them. With TUNE off, the
+    # winner stays as it stood.
+    t1 = time.time()
+    from . import pltune
+    top_two = []
+    if TUNE:
+        second = [t for t in po.rows if t != tuple(win) and not overspent(st, [spends(st, k) for k in t])]
+        top_two = [tuple(win)] + ([ian_best(second, po.numbers)] if second else [])
+    tuning, trials = [], {("as it stood", tuple(win)): (st, po.numbers(tuple(win)))}
+    for t in top_two:
+        st2, rec = pltune.tune(st, t, boss_keys, flags, {}, procs, log=log)
+        fresh = play_jobs(st2, boss_keys, flags, [(t, seed_, {}, lk, False) for seed_, lk in po.fights[t]], procs)
+        rec["check"] = fresh.numbers(t)
+        tuning.append(rec)
+        trials[("tuned", t)] = (st2, rec["check"])
+        log(f"  tuned, {', '.join(names[k] for k in t)}: {rec['check']['won']:.1%} won, {rec['check']['faints']:.3f} "
+            f"faints, from {po.numbers(t)['won']:.1%} and {po.numbers(t)['faints']:.3f}")
+    how, kept = ian_best(list(trials), lambda x: trials[x][1])
+    win, untuned = list(kept), po.numbers(tuple(win))
+    lead = None
+    if how == "tuned":
+        now, lead = tuned(trials[(how, kept)][0], kept)
+        for k in win:
+            st["moves"][k] = moves[k] = list(now["moves"][k])
+            st["pokemon"][k] = dict(st["pokemon"][k], moves=list(now["moves"][k]))
+        st["tuned"] = {kept: {"moves": {}, "lead": lead}}
+    if TUNE:
+        log(f"tuning in {time.time() - t1:.0f} s; kept {', '.join(names[k] for k in win)}, {how}")
+
     # The winner's line: one fight on the trace seed by the play-out
     # planner, turn by turn, with the lead it chose and why.
-    lead, vals = plplan.Planner(0).lead(st, win, boss_keys, flags)
+    best_look, vals = plplan.Planner(0).lead(st, win, boss_keys, flags)
+    lead = best_look if lead is None else lead
     with open(os.path.join(out_dir, "line.txt"), "w") as fh:
         print(f"{fight}: {', '.join(names[k] for k in win)} with "
               + "; ".join(f"{names[k]} {', '.join(st['moves'][k])}" for k in win), file=fh)
@@ -1360,7 +1502,9 @@ def search(fight, key, recs, stock, out_dir, variant=0, ours=None, bar=None, pro
                              for t, r, u in results],
                "ours": {"network": ours_net, "playouts": ours_po} if mine else None, "bar": bar,
                "winner": [names[k] for k in win], "winner_keys": list(win), "model": model, "playoff": played,
-               "playouts_on_winner": po.numbers(tuple(win)),
+               "playouts_on_winner": trials[(how, tuple(win))][1],
+               "playouts_before_tuning": untuned, "tuning": tuning, "lead": names[win[lead]],
+               "planning": {st["pokemon"][e]["species"]: round(v, 3) for e, v in planning.items()},
                "winner_faints_to": losing_enemies(po.rows[tuple(win)]),
                # Every six the play-out check read, the loop's included.
                "checked": {", ".join(names[k] for k in t): po.numbers(t) for t in po.rows},

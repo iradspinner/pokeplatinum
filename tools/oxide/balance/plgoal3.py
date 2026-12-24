@@ -829,6 +829,10 @@ def read_box(run, slug, seed, procs, fast=False, alone=False, in_c=True):
                       real=real, unlucky=unlucky, faints_to=plteam.losing_enemies(rows),
                       fainted=plstudy.fainted(rows), chosen=uses(st, win, f, lvl),
                       held_used=[st["pokemon"][k]["label"] for k in win if st["pokemon"][k]["held"]])
+        # The planning count, and what the tuning tried and kept (Ian,
+        # 2026-12-23).
+        result.update({f: summary[f] for f in ("planning", "tuning", "playouts_before_tuning", "lead")
+                       if f in summary})
         result["sticky_web"] = web_report(st, boss_keys, flags, win, tallies, recs, real, procs)
         # The play-off's record, and the held versions it put in a finalist
         # (Ian's option 1, 2026-10-21).
@@ -962,7 +966,8 @@ def run_all(run, todo, parallel, procs, how=()):
     later boxes a step behind its first. A job left waiting on one that
     failed cannot be read and is left for the next run; a failed first box
     only costs its later boxes their reuse of its networks. `how` is passed
-    on to each job (--fast, --alone, --python)."""
+    on to each job (--fast, --alone, --python,
+    --tune)."""
     def done(job):
         return os.path.exists(os.path.join(box_dir(run, *job), "result.json"))
 
@@ -1256,6 +1261,8 @@ def main(argv=None):
     p.add_argument("--boxes", default=",".join(map(str, SEEDS)), help="box seeds, comma-separated")
     p.add_argument("--parallel", type=int, default=2)
     p.add_argument("--procs", type=int, default=14, help="workers for each job")
+    p.add_argument("--tune", action="store_true",
+                   help="tune the best two sixes' moves and leads by playing them (pltune; hours more a boss)")
     p.add_argument("--planned", action="store_true",
                    help="also read the planned-box sample: the planning player's box on " + ", ".join(PLANNED_FIGHTS))
     p.add_argument("--one", nargs=2, metavar=("SLUG", "SEED"),
@@ -1274,6 +1281,7 @@ def main(argv=None):
                    help="build each box as if no earlier fight had been read, so two runs read the same box")
     p.add_argument("--commit", help="the commit read, for the store's source (default: the run's name)")
     a = p.parse_args(argv)
+    plteam.TUNE = a.tune
     if a.one:
         read_box(a.run, a.one[0], seed_of(a.one[1]), a.procs, a.fast, a.alone, not a.python)
     elif a.box:
@@ -1291,7 +1299,7 @@ def main(argv=None):
     else:
         seeds = tuple(int(s) for s in a.boxes.split(","))
         todo = jobs(set(a.only.split(",")) if a.only else None, tuple(a.kinds.split(",")), seeds, a.planned)
-        run_all(a.run, todo, a.parallel, a.procs, ["--fast"] * a.fast + ["--alone"] * a.alone + ["--python"] * a.python)
+        run_all(a.run, todo, a.parallel, a.procs, ["--fast"] * a.fast + ["--alone"] * a.alone + ["--python"] * a.python + ["--tune"] * a.tune)
 
 
 if __name__ == "__main__":

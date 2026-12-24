@@ -13,12 +13,12 @@
             "species": "SPECIES_STARAPTOR",
             "form": 0,
             "level": 60,
-            "item": "ITEM_WHITE_HERB",
+            "item": "ITEM_MUSCLE_BAND",
             "moves": [
                 "MOVE_BRAVE_BIRD",
-                "MOVE_CLOSE_COMBAT",
-                "MOVE_U_TURN",
-                "MOVE_QUICK_ATTACK"
+                "MOVE_DOUBLE_EDGE",
+                "MOVE_TAILWIND",
+                "MOVE_ROOST"
             ],
             "iv_scale": 253,
             "nature": "NATURE_NAUGHTY",

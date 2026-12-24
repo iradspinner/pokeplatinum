@@ -18,9 +18,11 @@ FINAL = {"SPECIES_TURTWIG": "SPECIES_TORTERRA", "SPECIES_SCORBUNNY": "SPECIES_CI
 FRIENDS = ["SPECIES_STARAPTOR", "SPECIES_GARCHOMP", "SPECIES_GYARADOS", "SPECIES_LUCARIO", "SPECIES_GARDEVOIR"]
 
 
-def make(after, header, x, z, face="down", starter="SPECIES_TURTWIG", gender=0, party=None, level=None, money=50000):
+def make(after, header, x, z, face="down", starter="SPECIES_TURTWIG", gender=0, party=None, level=None, money=50000,
+         edit=None):
     """(the save's bytes, the world it came from). `party` lists species, or
-    (species, moves) pairs; without a level they stand at the cap in force."""
+    (species, moves) pairs; without a level they stand at the cap in force.
+    `edit` is called with the Save, the level and the trainer before it is written."""
     world = story.replay(after, starter=starter, gender=gender)
     lay = savefile._vars_layout()
     split = lay["splits"][world.vars[lay["values"]["VAR_LEVEL_CAP_SPLIT"]]]
@@ -32,6 +34,8 @@ def make(after, header, x, z, face="down", starter="SPECIES_TURTWIG", gender=0, 
     made.place(world.values["MAP_HEADER_" + header.upper()], x, z, FACING[face])
     members = [(m, None) if isinstance(m, str) else m for m in party or [FINAL[starter]] + FRIENDS]
     made.party([writer.pokemon(species, level, trainer, i, moves) for i, (species, moves) in enumerate(members)])
+    if edit:
+        edit(made, level, trainer)
     return made.write(), world
 
 

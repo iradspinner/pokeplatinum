@@ -659,7 +659,11 @@ def dex_detail(species):
                                      for k in ("class", "power", "accuracy")})
     out["machine_moves"] = [brief(by_machine[t], machine=t) for t in rec["by_tm"]
                             if t in by_machine]
-    out["tutor_moves"] = [brief(mv) for mv in rec["by_tutor"]]
+    # The tutor list: the moves a tutor teaches come first, each with the
+    # tutor's place; the rest is only the trainers' palette (Ian, 2026-12-24).
+    tutor = pokedex.tutors(root)
+    out["tutor_moves"] = ([brief(mv, place=tutor[mv]) for mv in rec["by_tutor"] if mv in tutor]
+                          + [brief(mv, place=None) for mv in rec["by_tutor"] if mv not in tutor])
     out["egg_moves"] = [brief(mv) for mv in rec["egg_moves"]]
     # An evolved species hatches as its first stage, so a trainer's team may
     # carry any earlier stage's egg moves (the egg lists are the trainers'
@@ -851,6 +855,9 @@ def move_detail(move):
                            if mv == move), None)
     source = machine_sources().get(out["machine"])
     out["machine_source"] = source
+    # The tutor's place, or None when no tutor teaches it and its tutor
+    # learners are only the trainers' palette.
+    out["tutor_place"] = pokedex.tutors(root).get(move)
     learners = []
     for row in pokedex.learners(root).get(move) or []:
         sp = pokedex.load(root, row["species"])

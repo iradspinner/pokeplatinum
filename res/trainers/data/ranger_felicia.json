@@ -31,10 +31,10 @@
             "level": 58,
             "item": "ITEM_SILK_SCARF",
             "moves": [
-                "MOVE_FAKE_OUT",
+                "MOVE_ENCORE",
                 "MOVE_DIZZY_PUNCH",
                 "MOVE_JUMP_KICK",
-                "MOVE_ICE_PUNCH"
+                "MOVE_BOUNCE"
             ],
             "iv_scale": 204,
             "nature": "NATURE_HASTY",

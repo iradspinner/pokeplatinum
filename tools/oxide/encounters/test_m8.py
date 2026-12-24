@@ -614,6 +614,21 @@ def check_moves_view(results):
                     and all("power" in m for m in garchomp["tutor_moves"])
                     and any(m["move"] == "MOVE_OUTRAGE" for m in gible["egg_moves"]),
                     str(claw)))
+    # Nine moves have a tutor (Ian, 2026-12-24). The tutor list says which of a
+    # species' moves those are and where, and puts them first; the rest stays
+    # listed, as the trainers' palette. A move's own page says the same.
+    taught = pokedex.tutors(root)
+    placed = [m for m in garchomp["tutor_moves"] if m["place"]]
+    results.append(("the tutor list names the tutor's place for the moves a tutor teaches, "
+                    "and keeps the rest as trainers only",
+                    len(taught) == 9 and set(taught.values()) == {"Route 212", "Snowpoint City",
+                                                                  "Survival Area"}
+                    and placed and garchomp["tutor_moves"][:len(placed)] == placed
+                    and all(taught.get(m["move"]) == m["place"] for m in garchomp["tutor_moves"])
+                    and any(not m["place"] for m in garchomp["tutor_moves"])
+                    and server.move_detail("MOVE_ICY_WIND")["tutor_place"] == "Route 212"
+                    and server.move_detail("MOVE_MUD_SLAP")["tutor_place"] is None,
+                    f"{taught}; {[(m['move'], m['place']) for m in garchomp['tutor_moves']]}"))
 
 
 def check_calculator(results):

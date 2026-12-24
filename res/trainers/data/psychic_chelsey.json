@@ -5,8 +5,7 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT",
-        "AI_FLAG_CHECK_HP"
+        "AI_FLAG_EXPERT"
     ],
     "double_battle": false,
     "party": [
@@ -52,8 +51,8 @@
             "moves": [
                 "MOVE_WILL_O_WISP",
                 "MOVE_HEX",
-                "MOVE_THUNDERBOLT",
-                "MOVE_DAZZLING_GLEAM"
+                "MOVE_POWER_GEM",
+                "MOVE_NASTY_PLOT"
             ],
             "iv_scale": 207,
             "nature": "NATURE_TIMID",

@@ -207,6 +207,7 @@ Static main
 	Object main.nef.p/src_scrcmd_fossil.c.o
 	Object main.nef.p/src_scrcmd_game_corner_prize.c.o
 	Object main.nef.p/src_scrcmd_nuzlocke_spin.c.o
+	Object main.nef.p/src_scrcmd_nuzlocke_memorial.c.o
 	Object main.nef.p/src_scrcmd_system_flags.c.o
 	Object main.nef.p/src_scrcmd_item.c.o
 	Object main.nef.p/src_scrcmd_underground_inventory.c.o
