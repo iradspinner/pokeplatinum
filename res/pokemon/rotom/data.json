@@ -92,7 +92,8 @@
         "egg_moves": [
             "MOVE_PAIN_SPLIT",
             "MOVE_OVERHEAT",
-            "MOVE_SUNNY_DAY"
+            "MOVE_SUNNY_DAY",
+            "MOVE_LEAF_STORM"
         ]
     },
     "evolutions": [  ],
