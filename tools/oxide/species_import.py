@@ -127,6 +127,16 @@ def enum_list(name):
     return [l.strip().split(" =")[0] for l in open(path) if l.strip()]
 
 
+def fill_palette(path):
+    """Black up to 16 colours. The game turns the hue of all 16 in place
+    (HueShiftPokemonPalette), so a shorter file has it write past its end."""
+    with open(path, newline="") as f:
+        head, version, count, *colours = f.read().splitlines()
+    colours += ["0 0 0"] * (16 - len(colours))
+    with open(path, "w", newline="") as f:
+        f.write("\r\n".join([head, version, str(len(colours)), *colours]) + "\r\n")
+
+
 # --------------------------------------------------------------- conversion
 class Converter:
     def __init__(self, d):
@@ -486,6 +496,7 @@ class Writer:
             with open(nclr, "wb") as f:
                 f.write(self.sprite(dp, slot))
             subprocess.run([NITROGFX, nclr, os.path.join(out, name + ".pal")], check=True)
+            fill_palette(os.path.join(out, name + ".pal"))
             pal_paths[name] = nclr
 
         ratio = data["gender_ratio"]
