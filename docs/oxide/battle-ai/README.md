@@ -1,5 +1,7 @@
 # How Platinum's trainer AI chooses a move
 
+For what the AI does in plain words, with its odds and every change from vanilla, read [how-the-ai-plays.md](how-the-ai-plays.md) (Ian, 2026-12-24). This folder is the technical write-up behind it.
+
 Phase 4 element 6, first step: understand the AI well enough to predict a change before it is made (tracker, element 6). This file is the engine and the map; the flag routines and the switching logic each have their own file, listed at the end. Everything here was read from the code before element 6's fixes, when `script.s` and the AI's C were still vanilla, so **every line number in these files is vanilla's, on `main`**. The fixes and changes since have shifted lines by about a thousand in `script.s` and by hundreds in `trainer_ai.c`; find a routine by its label, not its number, and read the README's later sections for what each routine now does. The code is the ground truth; where Ian's two references (pokemow.com's Gen 4 Trainer AI pages and lhearachel's gist) disagree with it, the part files say so.
 
 The AI lives in two files. `src/battle/trainer_ai/trainer_ai.c` is the interpreter: it sets up the scores, runs the script, picks the move, and holds the switching and item logic, which are plain C. `src/battle/trainer_ai/script.s` is the script itself, about 9,300 lines (8,100 in vanilla) of commands such as "if the target is asleep, add minus 10", one routine per AI flag. The commands are the `AICmd_*` functions in the C file. The game asks for a move from `src/battle/battle_display.c` line 3590, through `TrainerAI_Main`, but only for a trainer's Pokemon, a roaming legendary, the tutorial battle, or a partner on the player's side (lines 3586 to 3589). **Every other wild Pokemon picks a usable move at random** (lines 3600 to 3612) and never reaches anything described here. That would include both Pokemon in a wild double battle, but Oxide has none: Ian dropped wild double battles on 2026-09-29.
@@ -370,6 +372,7 @@ In doubles the AI judged whether to switch by the last move that hit its Pokemon
 
 | File | Covers |
 |---|---|
+| `how-the-ai-plays.md` | **the player's guide**: what a trainer will and won't do, with odds, and every change from vanilla. Any change to the AI updates it in the same commit |
 | `basic.md` | the Basic flag: refusing moves that cannot work |
 | `expert-1.md` | the Expert flag, its dispatch and its first half |
 | `expert-2.md` | the Expert flag, second half |
