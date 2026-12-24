@@ -1149,3 +1149,6 @@ Moved by the project check of that day (the thread "Keep the project clean and f
 - [x] **A ported element visibly works in-game**: Fairy and the rest, in `docs/oxide/ingame-checklist.md`
 - [x] **The Poketch move tester and the Pokedex info page on a Fairy Pokemon** (the NORMAL plate is the known gap, not a crash): in `docs/oxide/ingame-checklist.md`
 - [x] **The blind buff review** (2026-09-29): Ian's answers are applied and landed (2026-09-30, 9c8a3f3f5); the entry with all his answers is in the archive. Left: Glaceon's Ice Scales, which Ian sent to testing, is not in the data yet, so it needs the balance track to add it and a test-kit entry before it can be tried. Done on 2026-12-24: Glaceon has it, and the self-playing test kit checks it (`8/ice scales/glaceon`)
+
+- 2026-12-24, closed: a run over the tree as it stands now writes nothing, the tool finds its hooks beside Charon's digits, and its own test covers both. It read:
+- [x] **`place_rewards.py apply` is not safe to run twice** (found 2026-12-24): it gives Galactic HQ 3F's Ability Capsule ball a new script entry on every run, a copy of the one it already has, because Victory Road's capsule shares that entry. Harmless in the game, but restore `events_galactic_hq_3f.json` and `scripts_visible_items.s` after a run until it is fixed.

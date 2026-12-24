@@ -168,6 +168,7 @@ ITEM_FLAME_ORB	1	trainer	Volkner	MAP_HEADER_ROUTE_222			TRAINER_RICH_BOY_TREY		h
 ITEM_PIXIE_PLATE	1	trainer	Volkner	MAP_HEADER_ROUTE_222			TRAINER_BEAUTY_NICOLA		held item; reading 2.3
 ITEM_TM48	1	trainer	Volkner	MAP_HEADER_ROUTE_222			TRAINER_TUBER_HOLLY		Iron Defense, strong; an optional trainer late in the game; reading 2.3
 ITEM_TM15	1	ball	Barry	MAP_HEADER_ROUTE_223		ITEM_TM18			Hyper Beam, strong since the rework (180, no recharge, half as recoil): one copy
+ITEM_ABILITY_CAPSULE	1	ball	Barry	MAP_HEADER_VICTORY_ROAD_2F		ITEM_MAX_ELIXIR			the game's third Ability Capsule, in Victory Road 2F's east dead end past Ace Trainer Sydney and the Double Team Al and Kay, all optional (Ian, 2026-10-31 and 2026-12-22); the Max Elixir's ball today, which trades places with TM18's (docs/oxide/league-build.md)
 ITEM_TM65	2	ball	Barry	MAP_HEADER_VICTORY_ROAD_1F		ITEM_TM41			Shadow Claw, utility; a TM place today (ITEM_TM41)
 ITEM_TM18	2	ball	Barry	MAP_HEADER_VICTORY_ROAD_2F		ITEM_TM71			Scary Face, utility; a TM place today (ITEM_TM71)
 ITEM_TM68	1	ball	Barry	MAP_HEADER_VICTORY_ROAD_2F		ITEM_TM79			Giga Impact, strong since the rework (180, no recharge, half as recoil): one copy, in Barry's split, the first its power allows; a TM place today (ITEM_TM79)
@@ -176,4 +177,5 @@ ITEM_HM03	1	mart	Barry	MAP_HEADER_VEILSTONE_STORE_3F	MART_SPECIALTIES_ID_VEILSTO
 ITEM_TM52	1	mart	Barry	MAP_HEADER_VEILSTONE_STORE_3F	MART_SPECIALTIES_ID_VEILSTONE_3F_UP	ITEM_TM83		8	Focus Blast, strong; bought once, from 8 badges, giving 1
 ITEM_TM04	1	prize	Barry	MAP_HEADER_VEILSTONE_CITY_PRIZE_EXCHANGE	GameCornerPrizes	ITEM_TM75		8	Calm Mind, strong; bought once, from 8 badges, giving 1
 ITEM_TM54	2	trainer	Barry	MAP_HEADER_ROUTE_223			TRAINER_SWIMMER_CRYSTAL		False Swipe, utility; an optional trainer late in the game; reading 2.6
+ITEM_HEAVY_DUTY_BOOTS	1	trainer	Barry	MAP_HEADER_VICTORY_ROAD_2F			TRAINER_ACE_TRAINER_OMAR		held item, very strong in the right fight; his Aerodactyl leads with the Stealth Rock it keeps off (Ian, 2026-12-24)
 ITEM_TOXIC_ORB	1	trainer	Barry	MAP_HEADER_VICTORY_ROAD_2F			TRAINER_VETERAN_CLAYTON		held item, for his Lickilicky's line, which has Poison Heal (Ian, 2026-12-22: late game)

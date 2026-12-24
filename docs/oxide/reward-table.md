@@ -472,6 +472,7 @@ Each is optional (the census reads it as avoidable or off the story path) and gi
 | Ability Patch | Galactic | Ace Trainer Jose | Route 228 | the game's one Ability Patch, a second reward from a six-Pokemon optional fight (Ian, 2026-10-13: in the Battle Zone) |
 | Flame Orb | Volkner | Rich Boy Trey | Route 222 | held item, for his Luxray's line, which has Guts (Ian, 2026-12-22: late game) |
 | Pixie Plate | Volkner | Beauty Nicola | Route 222 | 2.3 |
+| Heavy-Duty Boots | Barry | Ace Trainer Omar | Victory Road 2F | held item, very strong in the right fight; his Aerodactyl leads with the Stealth Rock it keeps off (Ian, 2026-12-24) |
 | Toxic Orb | Barry | Veteran Clayton | Victory Road 2F | held item, for his Lickilicky's line, which has Poison Heal (Ian, 2026-12-22: late game) |
 | TM88 Pluck | Gardenia | Fisherman Zachary | Route 205 North | 2.3 |
 | TM57 Charge Beam | Gardenia | Picnicker Karina | Route 205 South | 2.3 |

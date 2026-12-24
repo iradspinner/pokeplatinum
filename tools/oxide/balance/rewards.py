@@ -860,6 +860,16 @@ ADDED = [
     Row("ITEM_TOXIC_ORB", "1", "trainer", "Barry", "MAP_HEADER_VICTORY_ROAD_2F", "", "",
         "TRAINER_VETERAN_CLAYTON", "", "held item, for his Lickilicky's line, which has Poison Heal "
         "(Ian, 2026-12-22: late game)"),
+    # Off wild Pokemon, so each has one home (Ian, 2026-12-24).
+    Row("ITEM_DRAGON_SCALE", "1", "trainer", "Byron", "MAP_HEADER_ROUTE_213", "", "", "TRAINER_SWIMMER_EVAN", "",
+        "evolution item, off wild Pokemon (Ian, 2026-12-24), for Seadra; his ace is a Kingdra"),
+    Row("ITEM_DEEPSEATOOTH", "1", "trainer", "Byron", "MAP_HEADER_ROUTE_213", "", "", "TRAINER_SWIMMER_SHELTIN", "",
+        "evolution item, off wild Pokemon (Ian, 2026-12-24), for Clamperl to Huntail; his ace is a Sharpedo"),
+    Row("ITEM_DEEPSEASCALE", "1", "trainer", "Byron", "MAP_HEADER_ROUTE_213", "", "", "TRAINER_SWIMMER_MARY", "",
+        "evolution item, off wild Pokemon (Ian, 2026-12-24), for Clamperl to Gorebyss; her team is the sea's beauties"),
+    Row("ITEM_HEAVY_DUTY_BOOTS", "1", "trainer", "Barry", "MAP_HEADER_VICTORY_ROAD_2F", "", "",
+        "TRAINER_ACE_TRAINER_OMAR", "", "held item, very strong in the right fight; his Aerodactyl leads with the "
+        "Stealth Rock it keeps off (Ian, 2026-12-24)"),
 ]
 
 
