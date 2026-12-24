@@ -12,7 +12,7 @@
         {
             "species": "SPECIES_HITMONCHAN",
             "form": 0,
-            "level": 54,
+            "level": 52,
             "item": "ITEM_PUNCHING_GLOVE",
             "moves": [
                 "MOVE_DRAIN_PUNCH",
@@ -28,7 +28,7 @@
         {
             "species": "SPECIES_PAWMOT",
             "form": 0,
-            "level": 54,
+            "level": 52,
             "item": "ITEM_EXPERT_BELT",
             "moves": [
                 "MOVE_ICE_PUNCH",
@@ -44,7 +44,7 @@
         {
             "species": "SPECIES_INFERNAPE",
             "form": 0,
-            "level": 55,
+            "level": 53,
             "item": "ITEM_LIFE_ORB",
             "moves": [
                 "MOVE_FIRE_PUNCH",
@@ -60,13 +60,13 @@
         {
             "species": "SPECIES_MACHAMP",
             "form": 0,
-            "level": 55,
-            "item": "ITEM_FLAME_ORB",
+            "level": 53,
+            "item": "ITEM_MUSCLE_BAND",
             "moves": [
                 "MOVE_DYNAMIC_PUNCH",
-                "MOVE_ICE_PUNCH",
-                "MOVE_BULLET_PUNCH",
-                "MOVE_KNOCK_OFF"
+                "MOVE_FIRE_PUNCH",
+                "MOVE_COUNTER",
+                "MOVE_THROAT_CHOP"
             ],
             "iv_scale": 225,
             "nature": "NATURE_BRAVE",

@@ -14,7 +14,7 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 | Eggs given | 3 | 1 | 0 | 2 | 0 | 1 |
 | Trades | 4 | 4 | 0 | 0 | 0 | 0 |
 | Static and legendary battles | 31 | 15 | 15 | 1 | 0 | 2 |
-| Trainer battles | 603 | 493 | 70 | 40 | 0 | 28 |
+| Trainer battles | 603 | 492 | 70 | 41 | 0 | 29 |
 | Items given | 220 | 101 | 24 | 95 | 0 | 35 |
 | Item balls | 234 | 123 | 61 | 50 | 0 | 206 |
 | Hidden items | 112 | 105 | 0 | 7 | 0 | 157 |
@@ -2786,7 +2786,7 @@ Trainer battles:
 
 - TRAINER_SWIMMER_SHELTIN (Sheltin, level 46, 4 Pokemon), sees the player. Vanilla. `events_route_213.json:35`
 - TRAINER_SWIMMER_EVAN (Evan, level 46, 3 Pokemon), sees the player. Vanilla. `events_route_213.json:52`
-- TRAINER_SWIMMER_MARY (Mary, level 46, 4 Pokemon), sees the player. Vanilla. `events_route_213.json:69`
+- TRAINER_SWIMMER_MARY (Mary, level 46, 3 Pokemon), sees the player. Vanilla. `events_route_213.json:69`
 - TRAINER_SWIMMER_HALEY (Haley, level 46, 3 Pokemon), sees the player. Vanilla. `events_route_213.json:86`
 - TRAINER_TUBER_JARED (Jared, level 40, 4 Pokemon), sees the player. Vanilla. `events_route_213.json:104`
 - TRAINER_TUBER_CHELSEA (Chelsea, level 40, 4 Pokemon), sees the player. Vanilla. `events_route_213.json:121`
@@ -3593,7 +3593,7 @@ Trainer battles:
 - TRAINER_WORKER_JACKSON (Jackson, level 52, 5 Pokemon), sees the player. Vanilla. `events_canalave_city_gym.json:57`
 - TRAINER_WORKER_GARY (Gary, level 50, 3 Pokemon), sees the player. Vanilla. `events_canalave_city_gym.json:72`
 - TRAINER_BLACK_BELT_RICKY (Ricky, level 50, 3 Pokemon), sees the player. Vanilla. `events_canalave_city_gym.json:102`
-- TRAINER_ACE_TRAINER_CESAR (Cesar, level 50, 5 Pokemon), sees the player. Vanilla. `events_canalave_city_gym.json:117`
+- TRAINER_ACE_TRAINER_CESAR (Cesar, level 50, 4 Pokemon), sees the player. Vanilla. `events_canalave_city_gym.json:117`
 - TRAINER_WORKER_GERARDO (Gerardo, level 51, 3 Pokemon), sees the player. Vanilla. `events_canalave_city_gym.json:132`
 - TRAINER_ACE_TRAINER_BREANNA (Breanna, level 51, 4 Pokemon), sees the player. Vanilla. `events_canalave_city_gym.json:147`
 - StartTrainerBattle: against TRAINER_LEADER_BYRON (Byron, level 53, 6 Pokemon), by number. Vanilla. `scripts_canalave_city_gym.s:49`
@@ -3867,7 +3867,7 @@ Trainer battles:
 - TRAINER_BATTLE_GIRL_TYLER (Tyler, level 50, 3 Pokemon), sees the player. Vanilla. `events_iron_island_b2f_left_room.json:131`
 - TRAINER_WORKER_BRENDON (Brendon, level 50, 3 Pokemon), sees the player. Vanilla. `events_iron_island_b2f_left_room.json:148`
 - TRAINER_WORKER_QUENTIN (Quentin, level 50, 3 Pokemon), sees the player. Vanilla. `events_iron_island_b2f_left_room.json:165`
-- TRAINER_ACE_TRAINER_JONAH (Jonah, level 51, 4 Pokemon), sees the player. Vanilla. `events_iron_island_b2f_left_room.json:182`
+- TRAINER_ACE_TRAINER_JONAH (Jonah, level 50, 4 Pokemon), sees the player. Vanilla. `events_iron_island_b2f_left_room.json:182`
 - TRAINER_ACE_TRAINER_BRENDA (Brenda, level 50, 4 Pokemon), sees the player. Vanilla. `events_iron_island_b2f_left_room.json:199`
 - StartTrainerBattle: against TRAINER_GALACTIC_GRUNT_IRON_ISLAND_1 (Officer Boreas, level 50, 4 Pokemon), by name; and TRAINER_GALACTIC_GRUNT_IRON_ISLAND_2 (Officer Laverna, level 51, 4 Pokemon), by name. Vanilla. `scripts_iron_island_b2f_left_room.s:172`
 
@@ -4091,7 +4091,7 @@ Trainer battles:
 - TRAINER_SKIER_MADISON (Madison, level 54, 3 Pokemon), sees the player. Vanilla. `events_route_217.json:61`
 - TRAINER_NINJA_BOY_MATTHEW (Matthew, level 54, 3 Pokemon), sees the player. Vanilla. `events_route_217.json:78`
 - TRAINER_NINJA_BOY_ETHAN (Ethan, level 54, 4 Pokemon), sees the player. Vanilla. `events_route_217.json:95`
-- TRAINER_BLACK_BELT_LUKE (Luke, level 55, 4 Pokemon), sees the player. Vanilla. `events_route_217.json:112`
+- TRAINER_BLACK_BELT_LUKE (Luke, level 53, 4 Pokemon), sees the player. Vanilla. `events_route_217.json:112`
 - TRAINER_ACE_TRAINER_DALTON (Dalton, level 54, 5 Pokemon), sees the player. Vanilla. `events_route_217.json:129`
 - TRAINER_ACE_TRAINER_OLIVIA (Olivia, level 54, 5 Pokemon), sees the player. Vanilla. `events_route_217.json:146`
 
@@ -4209,10 +4209,10 @@ Flags:
 
 Trainer battles:
 
-- TRAINER_ACE_TRAINER_ANTON (Anton, level 55, 5 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:57`
-- TRAINER_ACE_TRAINER_SAVANNAH (Savannah, level 55, 4 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:72`
-- TRAINER_ACE_TRAINER_ALICIA (Alicia, level 55, 3 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:87`
-- TRAINER_ACE_TRAINER_ISAIAH (Isaiah, level 55, 4 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:102`
+- TRAINER_ACE_TRAINER_ANTON (Anton, level 54, 4 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:57`
+- TRAINER_ACE_TRAINER_SAVANNAH (Savannah, level 53, 4 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:72`
+- TRAINER_ACE_TRAINER_ALICIA (Alicia, level 53, 3 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:87`
+- TRAINER_ACE_TRAINER_ISAIAH (Isaiah, level 53, 4 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:102`
 - TRAINER_ACE_TRAINER_BRENNA (Brenna, level 54, 3 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:117`
 - TRAINER_ACE_TRAINER_SERGIO (Sergio, level 54, 3 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:132`
 - StartTrainerBattle: against TRAINER_LEADER_CANDICE (Candice, level 56, 6 Pokemon), by number. Vanilla. `scripts_snowpoint_city_gym.s:35`
@@ -4364,7 +4364,7 @@ Gone from vanilla: ITEM_MAX_REVIVE x1, one time, flag FLAG_OBTAINED_MT_CORONET_2
 
 Trainer battles:
 
-- TRAINER_ACE_TRAINER_RODOLFO (Rodolfo, level 58, 6 Pokemon), sees the player. Vanilla. `events_route_225.json:262`
+- TRAINER_ACE_TRAINER_RODOLFO (Rodolfo, level 57, 5 Pokemon), sees the player. Vanilla. `events_route_225.json:262`
 - TRAINER_RANGER_ASHLEE (Ashlee, level 55, 3 Pokemon), sees the player. Vanilla. `events_route_225.json:280`
 - TRAINER_BIRD_KEEPER_AUDREY (Audrey, level 55, 3 Pokemon), sees the player. Vanilla. `events_route_225.json:297`
 - TRAINER_PSYCHIC_DAISY (Daisy, level 56, 2 Pokemon), sees the player. Vanilla. `events_route_225.json:314`
@@ -4569,20 +4569,20 @@ Trainer battles:
 
 - TRAINER_VETERAN_HARLAN (Harlan, level 60, 3 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:209`
 - TRAINER_DRAGON_TAMER_KENNY (Kenny, level 60, 3 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:224`
-- TRAINER_ACE_TRAINER_KEENAN (Keenan, level 63, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:255`
-- TRAINER_ACE_TRAINER_KASSANDRA (Kassandra, level 63, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:270`
-- TRAINER_ACE_TRAINER_SKYLAR (Skylar, level 63, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:285`
-- TRAINER_ACE_TRAINER_NATASHA (Natasha, level 63, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:300`
+- TRAINER_ACE_TRAINER_KEENAN (Keenan, level 61, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:255`
+- TRAINER_ACE_TRAINER_KASSANDRA (Kassandra, level 61, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:270`
+- TRAINER_ACE_TRAINER_SKYLAR (Skylar, level 61, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:285`
+- TRAINER_ACE_TRAINER_NATASHA (Natasha, level 61, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:300`
 - TRAINER_PSYCHIC_CHELSEY (Chelsey, level 60, 3 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:315`
 - TRAINER_PSYCHIC_STERLING (Sterling, level 60, 3 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:330`
 - TRAINER_BIRD_KEEPER_KRYSTAL (Krystal, level 60, 3 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:345`
 - TRAINER_BLACK_BELT_RAY (Ray, level 60, 3 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:360`
-- TRAINER_ACE_TRAINER_STEFAN (Stefan, level 63, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:375`
-- TRAINER_ACE_TRAINER_JASMIN (Jasmin, level 63, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:390`
+- TRAINER_ACE_TRAINER_STEFAN (Stefan, level 61, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:375`
+- TRAINER_ACE_TRAINER_JASMIN (Jasmin, level 61, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:390`
 - TRAINER_DRAGON_TAMER_DRAKE (Drake, level 60, 3 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:405`
 - TRAINER_BLACK_BELT_JARRETT (Jarrett, level 60, 3 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:420`
-- TRAINER_ACE_TRAINER_ABEL (Abel, level 63, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:435`
-- TRAINER_ACE_TRAINER_MONIQUE (Monique, level 63, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:450`
+- TRAINER_ACE_TRAINER_ABEL (Abel, level 61, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:435`
+- TRAINER_ACE_TRAINER_MONIQUE (Monique, level 61, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:450`
 
 Item balls:
 
@@ -5344,16 +5344,16 @@ Scripts nothing reaches: script 4 `SunyshoreGymRoom2_Dummy4` (line 24).
 
 Trainer battles:
 
-- TRAINER_ACE_TRAINER_DESTINY (Destiny, level 65, 6 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:25`
+- TRAINER_ACE_TRAINER_DESTINY (Destiny, level 63, 4 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:25`
 - TRAINER_GUITARIST_PRESTON (Preston, level 66, 3 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:40`
 - TRAINER_GUITARIST_LONNIE (Lonnie, level 66, 3 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:55`
-- TRAINER_ACE_TRAINER_ZACHERY (Zachery, level 65, 6 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:70`
-- StartTrainerBattle: against TRAINER_LEADER_VOLKNER (Volkner, level 68, 6 Pokemon), by number. Vanilla. `scripts_sunyshore_city_gym_room_3.s:40`
-- StartTrainerBattle: against TRAINER_LEADER_VOLKNER_REMATCH (Volkner, level 89, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_sunyshore_city_gym_room_3.s:95`
+- TRAINER_ACE_TRAINER_ZACHERY (Zachery, level 64, 5 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:70`
+- StartTrainerBattle: against TRAINER_LEADER_VOLKNER (Volkner, level 68, 6 Pokemon), by number; and TRAINER_LEADER_VOLKNER (Volkner, level 68, 6 Pokemon), by number. Added by Oxide (87c6e5189). `scripts_sunyshore_city_gym_room_3.s:43`
+- StartTrainerBattle: against TRAINER_LEADER_VOLKNER_REMATCH (Volkner, level 89, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_sunyshore_city_gym_room_3.s:107`
 
 Items given:
 
-- ITEM_TM74 x2. Added by Oxide (2f5fc736c). `scripts_sunyshore_city_gym_room_3.s:124`
+- ITEM_TM74 x2. Added by Oxide (2f5fc736c). `scripts_sunyshore_city_gym_room_3.s:136`
 
 Flags:
 
@@ -5365,7 +5365,7 @@ Variables:
 - Set: VAR_MAP_LOCAL_0x00, VAR_OBJ_GFX_ID_6 (added, base ROM), VAR_SUNYSHORE_CITY_STATE.
 - Checked: VAR_MAP_LOCAL_0x00.
 
-Gone from vanilla: ITEM_TM57 x1.
+Gone from vanilla: StartTrainerBattle: against TRAINER_LEADER_VOLKNER (Volkner, level 68, 6 Pokemon), by name; ITEM_TM57 x1.
 
 ### Sunyshore City Mart
 
@@ -7031,7 +7031,7 @@ Trainer battles:
 - TRAINER_GALACTIC_GRUNT_GALACTIC_HQ_2F_1 (Grunt, level 57, 3 Pokemon), sees the player. Vanilla. `events_galactic_hq_2f.json:91`
 - TRAINER_GALACTIC_GRUNT_GALACTIC_HQ_2F_2 (Grunt, level 57, 3 Pokemon), sees the player. Vanilla. `events_galactic_hq_2f.json:108`
 - TRAINER_GALACTIC_GRUNT_GALACTIC_HQ_2F_3 (Grunt, level 57, 3 Pokemon), sees the player. Vanilla. `events_galactic_hq_2f.json:125`
-- TRAINER_SCIENTIST_DARRIUS (Darrius, level 58, 5 Pokemon), sees the player. Vanilla. `events_galactic_hq_2f.json:142`
+- TRAINER_SCIENTIST_DARRIUS (Darrius, level 57, 4 Pokemon), sees the player. Vanilla. `events_galactic_hq_2f.json:142`
 
 Item balls:
 

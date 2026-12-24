@@ -16,10 +16,10 @@
             "level": 55,
             "item": "ITEM_BLACK_SLUDGE",
             "moves": [
-                "MOVE_TOXIC_SPIKES",
-                "MOVE_SLUDGE_BOMB",
-                "MOVE_WILL_O_WISP",
-                "MOVE_FIRE_BLAST"
+                "MOVE_SLUDGE_WAVE",
+                "MOVE_THUNDERBOLT",
+                "MOVE_PAIN_SPLIT",
+                "MOVE_DESTINY_BOND"
             ],
             "iv_scale": 230,
             "nature": "NATURE_BOLD",
@@ -48,10 +48,10 @@
             "level": 55,
             "item": "ITEM_CHARCOAL",
             "moves": [
-                "MOVE_TOXIC",
-                "MOVE_FLAMETHROWER",
-                "MOVE_SLUDGE_BOMB",
-                "MOVE_NASTY_PLOT"
+                "MOVE_FIRE_BLAST",
+                "MOVE_DRAGON_PULSE",
+                "MOVE_WILL_O_WISP",
+                "MOVE_ENCORE"
             ],
             "iv_scale": 230,
             "nature": "NATURE_NAIVE",

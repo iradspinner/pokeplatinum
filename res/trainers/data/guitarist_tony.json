@@ -31,10 +31,10 @@
             "level": 47,
             "item": "ITEM_METRONOME",
             "moves": [
-                "MOVE_HYPER_VOICE",
                 "MOVE_CHATTER",
-                "MOVE_HEAT_WAVE",
-                "MOVE_NASTY_PLOT"
+                "MOVE_OMINOUS_WIND",
+                "MOVE_SING",
+                "MOVE_ROOST"
             ],
             "iv_scale": 237,
             "nature": "NATURE_RASH",
