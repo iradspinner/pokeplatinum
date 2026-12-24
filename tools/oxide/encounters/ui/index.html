@@ -392,6 +392,12 @@ tr.got .spname { font-weight: 600; }
    parties, and its trainers folded under it, indented. */
 .trrow.pair .fold-pair { text-decoration: none; margin-right: 2px; }
 .trrow .pairgap { display: inline-block; width: 14px; }
+/* Who fights beside the player in a pair: a tag on the row, and the partner's
+   own team above the two sheets. */
+.trrow .tag.partner { background: var(--place-bg); color: var(--place-ink); }
+.partnerline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 2px 0 10px; font-size: 16px; }
+.partnerline .party { display: flex; gap: 8px; }
+.partnerline .pm { display: inline-flex; align-items: center; gap: 2px; }
 .trrow.sub { padding-left: 34px; font-size: 15px; }
 /* The team sheet: paper in every theme, as Ian's own trainer sheets are,
    with a slate header and legend; a move's cell takes its type's tint. */
@@ -1778,6 +1784,8 @@ function drawDexDetail() {
 const DEX_MOVE_LISTS = [
   ["level", "Level-up", d => d.learnset, m => lvText(m.level), "Lv"],
   ["machine", "TMs and HMs", d => d.machine_moves, m => esc(m.machine || ""), "TM"],
+  // Only the moves a tutor teaches count; the rest of the list sits under its
+  // own heading, as the trainers' palette (Ian, 2026-12-24).
   ["tutor", "Tutor", d => d.tutor_moves, null, ""],
   // An evolved species shows its earlier stages' egg moves too, each under the
   // stage it comes from (Ian, 2026-10-15).
@@ -1811,6 +1819,14 @@ function drawDexMoves(d, lineCard) {
   const byStage = (list, from, head, note) => [...new Set(list.map(m => m.stage))].map(st =>
     `<h3 title="${note}">Only from ${esc(st)}</h3>${table(list.filter(m => m.stage === st), from, head)}`).join("");
   const card = ([key, label, get, from, head]) => {
+    if (key === "tutor") {
+      const all = get(d) || [], list = all.filter(m => m.place), rest = all.filter(m => !m.place);
+      return `<section class="card" data-list="tutor"><h2 title="Each tutor teaches each of their three moves once a run, for two shards of every color">${label}<span class="num">${list.length}</span></h2>
+        ${list.length ? [...new Set(list.map(m => m.place))].map(pl =>
+            `<h3>Taught in ${esc(pl === "Route 212" ? "the house on Route 212" : pl)}</h3>${table(list.filter(m => m.place === pl), null, "", key)}`).join("")
+          : `<p class="sub">No tutor teaches it a move.</p>`}
+        ${rest.length ? `<h3 title="On its tutor list, but no tutor teaches these: a trainer's team may use them, you cannot learn them">Trainers only &middot; ${rest.length}</h3>${table(rest, null, "", key)}` : ""}</section>`;
+    }
     const all = get(d) || [], list = all.filter(m => !m.stage);
     const early = key === "level" ? byStage(d.prevo_moves || [], from, head,
       "Learnt by level-up before evolving, and on none of this species' own lists")
@@ -1847,7 +1863,7 @@ async function showDexMove(move) {
     <div class="dexsec"><h4>Flags</h4>${(m.flags || []).map(f =>
       `<span class="chip plain">${esc(tidy(f))}</span>`).join("") || `<span class="sub">none</span>`}</div>
     <div class="dexsec"><h4>Who learns it</h4>${Object.keys(HOW).filter(h => ways[h]).map(h =>
-      `<div>${HOW[h]}: <span class="num">${ways[h]}</span></div>`).join("")
+      `<div>${howLabel(h, m)}: <span class="num">${ways[h]}</span></div>`).join("")
       || `<p class="sub">No species learns it.</p>`}</div>`;
   box.hidden = false;
   box.scrollTop = 0;
@@ -1866,6 +1882,9 @@ let MOVES = [], MOVESEL = null, MOVEDETAIL = null, MOVEFILTER = "learnt";
 let MOVESORT = { key: null, dir: 1 };
 const HOW = { level: "Level-up", machine: "By machine", tutor: "By tutor",
               egg: "As an egg move" };
+// A tutor group names the tutor's place, or says that nobody teaches the move.
+const howLabel = (h, m) => h !== "tutor" ? HOW[h]
+  : m.tutor_place ? `By tutor, ${esc(m.tutor_place)}` : "Trainers only (no tutor teaches it)";
 
 function moveMatch(r) {
   // Every word typed has to be found, each in the name, the type, the class
@@ -2001,7 +2020,10 @@ function drawMoveDetail() {
   (d.learners || []).forEach(l => (groups[l.how] = groups[l.how] || []).push(l));
   const count = new Set((d.learners || []).map(l => l.species)).size;
   const who = Object.keys(HOW).filter(h => groups[h]).map(h => `
-    <h3>${HOW[h]}${h === "machine" && d.machine ? `, ${esc(d.machine)}` : ""} &middot; ${groups[h].length}</h3>
+    <h3>${howLabel(h, d)}${h === "machine" && d.machine ? `, ${esc(d.machine)}` : ""} &middot; ${groups[h].length}</h3>
+    ${h !== "tutor" ? "" : `<p class="sub" style="margin:0 0 4px">${d.tutor_place
+      ? "Taught once a run, for two shards of every color."
+      : "These species have it on their tutor lists, so a trainer's team may use it. You cannot learn it."}</p>`}
     ${h === "machine" && src ? `<p class="sub" style="margin:0 0 4px">The TM is ${esc(src.words)}. Each tag is the split a
       species can first have the move: the later of meeting it and getting the TM.</p>` : ""}
     <div class="learners">${groups[h].map(l => { const sp = h === "machine" ? l.move_split : l.first_split;
@@ -2956,12 +2978,19 @@ function trainerMatch(r) {
 const mapName = m => String(m).toLowerCase().split("_")
   .map(w => w.replace(/^\w/, c => c.toUpperCase())).join(" ");
 
-// How a pair is fought, in a few words, for its row and its header.
+// Who fights beside the player in a pair, by their own names: "Buck", or
+// "Dawn or Lucas" where the partner follows the player's gender.
+const pairPartners = p => [...new Set((p.partners || []).map(n => n.split(" ")[n.split(" ").length - 1]))].join(" or ");
+
+// How a pair is fought, in a few words, for its row and its header. A partner
+// is named for every kind of pair: the caves where one walks with the player
+// (Eterna Forest, Wayward Cave, Iron Island, Stark Mountain, Victory Road)
+// start their doubles by eye contact, not as tag battles.
 function pairHow(p) {
-  if (p.how === "tag") return `tag battle${p.partners.length ? ", beside " +
-    [...new Set(p.partners.map(n => n.split(" ")[n.split(" ").length - 1]))].join(" or ") : ""}`;
-  if (p.how === "scripted") return "one battle, started by a script";
-  return "both see you at once" + (p.each_alone ? ", or one at a time" : "");
+  const beside = pairPartners(p);
+  if (p.how === "tag") return `tag battle${beside ? ", beside " + beside : ""}`;
+  if (p.how === "scripted") return "one battle, started by a script" + (beside ? `, with ${beside} beside you` : "");
+  return "both see you at once" + (p.each_alone ? ", or one at a time" : "") + (beside ? `, with ${beside} beside you` : "");
 }
 
 
@@ -2984,7 +3013,8 @@ function pairRow(p) {
       <span class="nm"><button class="linkish fold-pair" data-open="${esc(p.key)}"
           title="${open ? "Fold" : "Show"} its two trainers">${open ? "▾" : "▸"}</button>
         ${esc(p.label)}</span>
-      <span><span class="tag" title="${esc(pairHow(p))}">double</span> ${splitTag(p.split)} <span class="num sub" title="The higher of the two teams' highest levels, and the split's level cap">${
+      <span><span class="tag" title="${esc(pairHow(p))}">double</span>${pairPartners(p)
+        ? ` <span class="tag partner" title="${esc(pairPartners(p))} fights beside you, so it is two teams against two">with ${esc(pairPartners(p))}</span>` : ""} ${splitTag(p.split)} <span class="num sub" title="The higher of the two teams' highest levels, and the split's level cap">${
         p.top}${p.cap ? " / " + p.cap : ""}</span>${hardNum(p.difficulty)}</span>
       <span class="party">${p.parties.map(party => party.map(m => icon(m.species)).join("")).join(
         '<span class="pairgap" title="and"></span>')}</span>
@@ -3487,6 +3517,9 @@ function drawPair() {
       : "Not placed in a split, so it has no level cap. "}One battle against both: ${esc(pairHow(info))}${
       info.maps.length ? ", " + esc(info.maps.map(mapName).join(", ")) : ""}. Save writes both teams,
       or neither if either has an error. Click into a team to work on it.</p>
+    ${(info.partner_teams || []).map(t => `<p class="partnerline"><b>${esc(t.label)}</b>${
+      t.version ? ` <span class="sub">(${esc(t.version)})</span>` : ""} fights beside you, with ${t.party.length} of their own:
+      <span class="party">${t.party.map(m => `<span class="pm">${icon(m.species)}<span class="num">${m.level}</span></span>`).join("")}</span></p>`).join("")}
     ${sheets.join("")}
     ${TR_TAIL}`;
   restoreMenus(menus);
