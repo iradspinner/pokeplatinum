@@ -163,7 +163,9 @@
         "by_tutor": [
             "MOVE_HELPING_HAND"
         ],
-        "egg_moves": []
+        "egg_moves": [
+            "MOVE_FOLLOW_ME"
+        ]
     },
     "evolutions": [],
     "offspring": "SPECIES_EMOLGA",

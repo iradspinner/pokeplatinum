@@ -241,6 +241,7 @@ The rules are in `.claude/rules/moves-and-learnsets.md`; this is where they come
 | 2026-10-14 | "we have the ability patch in game which allows Libero to be accessible on one of our starters" | Ian's words |
 | 2026-12-23 | "the player can't set weather, but there are battles in the rain regardless so swift swim still does something as an ability" | Ian's words |
 | 2026-12-23 | "hidden abilities were specifically kept for NPC only abilities like Pelipper Drizzle, Zapdos Drizzle, Torkoal Drought, various other things like that" | Ian's words |
+| 2026-12-24 | Glaceon's Ice Scales, sent to testing in the buff review: "Let's go ahead and add it, but that could be very strong. Let's add it though." It takes Snow Cloak's place in the regular slots, as the review proposed | Ian's words, on a voice call |
 
 Two later lines replace earlier ones. The script flag of 2026-09-20 is not used for any encounter, because the hidden slot is for trainers (2026-12-23). And a weather ability in a regular slot counts as useful, where the buff review's reviewer had called some of them junk (2026-12-23).
 
