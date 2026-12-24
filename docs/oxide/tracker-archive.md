@@ -6,6 +6,9 @@ A block that mixed finished and open items is kept whole, so each finished item 
 
 ## From the top of the tracker
 
+- 2026-12-24, closed when the tab landed (`oxide` at 8f0f22e6a) and went live in Ian's OxiDex the same day. It read:
+- [x] **The OxiDex's Likelihood tab** (Ian, 2026-12-24: "let's go ahead and add this to the Oxidex for reference"): built on `claude/project-thread-rkfebz`, to land and go live in his OxiDex. How likely a run is to have each family by each split, for three kinds of player, and which come together ([encounter-tool-visual-design.md](encounter-tool-visual-design.md), section 7b).
+
 - 2026-12-24, closed when Ian looked over the 22 pictures. They read:
 - [x] **The base ROM's visual overhaul**, carried over and merged on 2026-09-27, waits only for Ian's glance at the pictures.
 - [x] **The save maker** (Ian, 2026-12-24, "Finish it, then the alpha"; [save-maker.md](save-maker.md)): makes a save at any story point up to the Hall of Fame and plays it in the cloud emulator. The whole in-game checklist is played. Left for Ian: a glance at 22 pictures.
