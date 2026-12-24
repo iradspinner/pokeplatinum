@@ -1080,6 +1080,11 @@
     "ai_flags": "edited in the OxiDex team builder, 2026-10-29",
     "party": "edited in the OxiDex team builder, 2026-10-29"
   },
+  "leader_volkner": {
+    "party": "Ian's final draft of 2026-12-24, built from his thread: six Electric types as a double battle",
+    "ai_flags": "Ian's final draft of 2026-12-24, built from his thread: six Electric types as a double battle",
+    "double_battle": "Ian's final draft of 2026-12-24, built from his thread: six Electric types as a double battle"
+  },
   "leader_volkner_fight_area": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
   },

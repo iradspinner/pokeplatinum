@@ -1898,6 +1898,7 @@ def main():
         321: "Wailord: Pressure and Water Veil (Ian, 2026-09-29)",
         475: "Gallade: Hyper Cutter and Steadfast, as Kaizo's ROM has (Ian, 2026-09-29)",
         99: "Kingler: Hyper Cutter and Sheer Force; Shell Armor is hidden (Ian, 2026-09-29)",
+        471: "Glaceon: Ice Scales in place of Snow Cloak (Ian, 2026-12-24)",
         472: "Gliscor: Hyper Cutter and Sand Veil, as Gligar (Ian, 2026-12-23)",
     }
     # The two forms also take Overcoat beside Anticipation (Ian, 2026-09-29).

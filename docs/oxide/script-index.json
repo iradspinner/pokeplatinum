@@ -6154,43 +6154,46 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_sunyshore_city_gym_room_3:106"], "daily": false, "flag": 182, "name": "FLAG_RECEIVED_VOLKNER_TM57", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_sunyshore_city_gym_room_3:118"], "daily": false, "flag": 182, "name": "FLAG_RECEIVED_VOLKNER_TM57", "op": "check", "origin": "vanilla", "reached": true},
      {"at": ["scripts_sunyshore_city_gym_room_3:29"], "commit": "81d02e28e", "daily": false, "flag": 2391, "name": "FLAG_UNK_0x0957", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_sunyshore_city_gym_room_3:68"], "commit": "81d02e28e", "daily": false, "flag": 2667, "name": "FLAG_UNK_0x0A6B", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_sunyshore_city_gym_room_3:125"], "daily": false, "flag": 182, "name": "FLAG_RECEIVED_VOLKNER_TM57", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_sunyshore_city_gym_room_3:52"], "daily": false, "flag": 1641, "name": "FLAG_DEFEATED_TRAINER_ACE_TRAINER_ZACHERY", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_sunyshore_city_gym_room_3:53"], "daily": false, "flag": 1645, "name": "FLAG_DEFEATED_TRAINER_ACE_TRAINER_DESTINY", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_sunyshore_city_gym_room_3:54"], "daily": false, "flag": 1661, "name": "FLAG_DEFEATED_TRAINER_GUITARIST_JERRY", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_sunyshore_city_gym_room_3:55"], "daily": false, "flag": 1662, "name": "FLAG_DEFEATED_TRAINER_GUITARIST_PRESTON", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_sunyshore_city_gym_room_3:56"], "daily": false, "flag": 1663, "name": "FLAG_DEFEATED_TRAINER_GUITARIST_LONNIE", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_sunyshore_city_gym_room_3:57"], "daily": false, "flag": 1691, "name": "FLAG_DEFEATED_TRAINER_POKE_KID_MEGHAN", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_sunyshore_city_gym_room_3:58"], "daily": false, "flag": 1701, "name": "FLAG_DEFEATED_TRAINER_SCHOOL_KID_FORREST", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_sunyshore_city_gym_room_3:59"], "daily": false, "flag": 1704, "name": "FLAG_DEFEATED_TRAINER_SCHOOL_KID_TIERA", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_sunyshore_city_gym_room_3:100"], "commit": "81d02e28e", "daily": false, "flag": 2391, "name": "FLAG_UNK_0x0957", "op": "set", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_sunyshore_city_gym_room_3:148"], "commit": "81d02e28e", "daily": false, "flag": 2667, "name": "FLAG_UNK_0x0A6B", "op": "set", "origin": "added", "reached": true, "source": "base ROM"}
+     {"at": ["scripts_sunyshore_city_gym_room_3:71"], "commit": "81d02e28e", "daily": false, "flag": 2667, "name": "FLAG_UNK_0x0A6B", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_sunyshore_city_gym_room_3:137"], "daily": false, "flag": 182, "name": "FLAG_RECEIVED_VOLKNER_TM57", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_sunyshore_city_gym_room_3:55"], "daily": false, "flag": 1641, "name": "FLAG_DEFEATED_TRAINER_ACE_TRAINER_ZACHERY", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_sunyshore_city_gym_room_3:56"], "daily": false, "flag": 1645, "name": "FLAG_DEFEATED_TRAINER_ACE_TRAINER_DESTINY", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_sunyshore_city_gym_room_3:57"], "daily": false, "flag": 1661, "name": "FLAG_DEFEATED_TRAINER_GUITARIST_JERRY", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_sunyshore_city_gym_room_3:58"], "daily": false, "flag": 1662, "name": "FLAG_DEFEATED_TRAINER_GUITARIST_PRESTON", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_sunyshore_city_gym_room_3:59"], "daily": false, "flag": 1663, "name": "FLAG_DEFEATED_TRAINER_GUITARIST_LONNIE", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_sunyshore_city_gym_room_3:60"], "daily": false, "flag": 1691, "name": "FLAG_DEFEATED_TRAINER_POKE_KID_MEGHAN", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_sunyshore_city_gym_room_3:61"], "daily": false, "flag": 1701, "name": "FLAG_DEFEATED_TRAINER_SCHOOL_KID_FORREST", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_sunyshore_city_gym_room_3:62"], "daily": false, "flag": 1704, "name": "FLAG_DEFEATED_TRAINER_SCHOOL_KID_TIERA", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_sunyshore_city_gym_room_3:112"], "commit": "81d02e28e", "daily": false, "flag": 2391, "name": "FLAG_UNK_0x0957", "op": "set", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_sunyshore_city_gym_room_3:160"], "commit": "81d02e28e", "daily": false, "flag": 2667, "name": "FLAG_UNK_0x0A6B", "op": "set", "origin": "added", "reached": true, "source": "base ROM"}
     ],
     "items": [
-     {"command": "CallCommonScript", "commit": "2f5fc736c", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_sunyshore_city_gym_room_3", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM74", "value": 401, "when": ""}], "line": 124, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"}
+     {"command": "CallCommonScript", "commit": "2f5fc736c", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_sunyshore_city_gym_room_3", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM74", "value": 401, "when": ""}], "line": 136, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "trainers": [
      {"event": "object_events", "file": "events_sunyshore_city_gym_room_3", "how": "sees the player", "line": 25, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_DESTINY", "value": 285, "when": ""}]}]},
      {"event": "object_events", "file": "events_sunyshore_city_gym_room_3", "how": "sees the player", "line": 40, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_GUITARIST_PRESTON", "value": 302, "when": ""}]}]},
      {"event": "object_events", "file": "events_sunyshore_city_gym_room_3", "how": "sees the player", "line": 55, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_GUITARIST_LONNIE", "value": 303, "when": ""}]}]},
      {"event": "object_events", "file": "events_sunyshore_city_gym_room_3", "how": "sees the player", "line": 70, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_ZACHERY", "value": 281, "when": ""}]}]},
-     {"command": "StartTrainerBattle", "file": "scripts_sunyshore_city_gym_room_3", "how": "StartTrainerBattle", "line": 40, "origin": "vanilla", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_LEADER_VOLKNER", "value": 320, "when": ""}]}]},
-     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_sunyshore_city_gym_room_3", "how": "StartTrainerBattle", "line": 95, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_LEADER_VOLKNER_REMATCH", "value": 855, "when": ""}]}], "source": "base ROM"}
+     {"command": "StartTrainerBattle", "file": "scripts_sunyshore_city_gym_room_3", "how": "StartTrainerBattle", "line": 43, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_LEADER_VOLKNER", "value": 320, "when": ""}]}, {"mode": "number", "role": "enemyTrainer2", "values": [{"name": "TRAINER_LEADER_VOLKNER", "value": 320, "when": ""}]}], "source": "unclear"},
+     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_sunyshore_city_gym_room_3", "how": "StartTrainerBattle", "line": 107, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_LEADER_VOLKNER_REMATCH", "value": 855, "when": ""}]}], "source": "base ROM"}
     ],
     "vars": [
      {"at": ["events_sunyshore_city_gym_room_3:127", "events_sunyshore_city_gym_room_3:137", "events_sunyshore_city_gym_room_3:147", "events_sunyshore_city_gym_room_3:157"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
      {"at": ["scripts_sunyshore_city_gym_room_3:16"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384},
-     {"at": ["scripts_sunyshore_city_gym_room_3:120"], "commit": "81d02e28e", "name": "VAR_OBJ_GFX_ID_6", "op": "set", "origin": "added", "reached": true, "source": "base ROM", "var": 16422},
-     {"at": ["scripts_sunyshore_city_gym_room_3:60"], "name": "VAR_SUNYSHORE_CITY_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16510}
+     {"at": ["scripts_sunyshore_city_gym_room_3:132"], "commit": "81d02e28e", "name": "VAR_OBJ_GFX_ID_6", "op": "set", "origin": "added", "reached": true, "source": "base ROM", "var": 16422},
+     {"at": ["scripts_sunyshore_city_gym_room_3:63"], "name": "VAR_SUNYSHORE_CITY_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16510}
     ]
    },
    "events": "events_sunyshore_city_gym_room_3",
    "gone_from_vanilla": {
     "items": [
      {"command": "Common_GiveItemQuantity", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_sunyshore_city_gym_room_3", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM57", "value": 384, "when": ""}], "line": 61, "mode": "variable", "reached": false}
+    ],
+    "trainers": [
+     {"command": "StartTrainerBattle", "file": "scripts_sunyshore_city_gym_room_3", "how": "StartTrainerBattle", "line": 33, "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_LEADER_VOLKNER", "value": 320, "when": ""}]}]}
     ]
    },
    "header": "MAP_HEADER_SUNYSHORE_CITY_GYM_ROOM_3",
@@ -19807,9 +19810,10 @@
   "trainers": {
    "Oxide": 41,
    "base ROM": 70,
-   "gone": 28,
+   "gone": 29,
    "total": 604,
-   "vanilla": 493
+   "unclear": 1,
+   "vanilla": 492
   },
   "vars": {
    "Oxide": 32,

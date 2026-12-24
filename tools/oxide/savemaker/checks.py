@@ -567,6 +567,26 @@ def grave_tomb(game):
     return hear(game, ["Biscuit the STARAPTOR, level 60."], "First met: Route 201.")
 
 
+# Volkner's gym battle is a double against him alone (Ian, 2026-12-24), and
+# he turns away a player with fewer than two Pokemon able to fight.
+VOLKNER_ROOM = ("volkner@sunyshore_city_gym_room_3", "sunyshore_city_gym_room_3", 11, 4, "up")
+
+
+@check("Volkner turns away a single Pokemon",
+       VOLKNER_ROOM + ("SPECIES_TURTWIG", 0, [("SPECIES_GARCHOMP", ["MOVE_DRAGON_CLAW"])], 100))
+def volkner_one(game):
+    game.talk()
+    return ask(game, "Come back with two that can fight.") + [
+        ("no battle", "TRAINER_LEADER_VOLKNER" not in game.fought), ("you can walk on", game.free())]
+
+
+@check("Volkner fights as a double", VOLKNER_ROOM + STRONG)
+def volkner_double(game):
+    game.talk()
+    return [("he battles", "TRAINER_LEADER_VOLKNER" in game.fought)] + ask(
+        game, "LANTURN and VIKAVOLT!", "the Beacon Badge from Volkner.") + [("you can walk on", game.free())]
+
+
 def play(name, sheets):
     body, save, more = CHECKS[name]
     try:
