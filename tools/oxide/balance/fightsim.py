@@ -10840,26 +10840,34 @@ def brace_for(st, team):
     return best if best is not None and gain(best) else None
 
 
+def boosters_for(stock, members):
+    """{type: item} of the type boosters a run has for these members. Where
+    the stock counts its copies ("copies", {item: count}), one a member of
+    the team evolved holding is gone (the game takes it), and that type's
+    next item stands in for it, if the run has one."""
+    boosters = dict(stock["boosters"])
+    if stock.get("copies"):
+        from ..encounters import calc_trainers
+        used = [calc_trainers._item_name(it) for m in members for it in m.get("evolved_with") or ()]
+        left = collections.Counter(stock["copies"])
+        left.subtract(used)
+        for t, it in stock["boosters"].items():
+            if it in used and left[it] <= 0:
+                boosters.pop(t)
+                boosters.update({t: i for i in reversed(TYPE_BOOSTERS[t]) if left[i] > 0})
+    return boosters
+
+
 def assign_items(st, team):
     """{key: item} for a team: a booster for a member's main same-type
     attack when that type's booster is in reach and not yet given, else
     Leftovers, else a Sitrus Berry, while copies last; strongest first. A
     state may name its own stock (st["item_stock"], in player_items' form),
     as a real run's items (plstep3). In a permanent Trick Room the Macho
-    Brace goes out first, once the run has it (brace_for). Where the stock counts its booster
-    copies ("copies", {item: count}), one a member of the team evolved
-    holding is gone (the game takes it), so it is not handed out as well."""
+    Brace goes out first, once the run has it (brace_for). An item a member
+    evolved holding is not handed out as well (boosters_for)."""
     stock = st.get("item_stock") or player_items(st["split"])
-    boosters = dict(stock["boosters"])
-    if stock.get("copies"):
-        from ..encounters import calc_trainers
-        left = collections.Counter(stock["copies"])
-        used = {calc_trainers._item_name(it) for k in team for it in st["pokemon"][k].get("evolved_with") or ()}
-        left.subtract(calc_trainers._item_name(it) for k in team for it in st["pokemon"][k].get("evolved_with") or ())
-        for t, it in stock["boosters"].items():
-            if it in used and left[it] <= 0:
-                boosters.pop(t)
-                boosters.update({t: i for i in reversed(TYPE_BOOSTERS[t]) if left[i] > 0})
+    boosters = boosters_for(stock, [st["pokemon"][k] for k in team])
     left = {"Leftovers": stock["Leftovers"], "Sitrus Berry": stock["Sitrus Berry"]}
     out = {}
     slow = brace_for(st, team) if st.get("trick_room") and stock.get("Macho Brace") else None

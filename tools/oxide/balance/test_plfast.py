@@ -5,6 +5,7 @@
 import contextlib
 import inspect
 import io
+import math
 import os
 import random
 import sys
@@ -147,6 +148,23 @@ def practice(st, team, boss_keys, flags):
     check("a saved player comes back with its six, and plays the same fights",
           kept["setup"] == setup and plain(pick.read_again(st, boss_keys, flags, kept, range(3000, 3006))) == plain(
               pick.read_again(st, boss_keys, flags, player, range(3000, 3006))))
+    # Two practices joined: one network that answers with the average.
+    size = len(t.search.features(t.search.start))
+    nets = [plfast.OwnValue(size, seed=i) for i in (5, 6)]
+    for n in nets:
+        n.w[4], n.w[5] = np.linspace(-1, 1, len(n.w[4])).astype(np.float32), np.array([0.3 * n.w[0][0, 0]], np.float32)
+    both = pick.joined([dict(player, weights=n.w, worth=w, seconds=1.0, hints={"a": [w, 10.0]}) for n, w in zip(nets, (0.5, 0.7))])
+    one, logit = plfast.OwnValue(size), lambda v: math.log(v / (1 - v))
+    one.w, x = both["weights"], np.random.default_rng(2).normal(size=size).astype(np.float32)
+    check("players joined answer with the average of what each would say",
+          abs(logit(one.one(x)) - (logit(nets[0].one(x)) + logit(nets[1].one(x))) / 2) < 1e-4
+          and abs(both["hints"]["a"][0] - 0.6) < 1e-9, f"{one.one(x):.4f}")
+    with tempfile.TemporaryDirectory() as d:
+        path = os.path.join(d, "player.npz")
+        pick.save_player(path, dict(both, hints={}))
+        wide = pick.load_player(path)
+    check("and play whole fights, saved or not", plain(pick.read_again(st, boss_keys, flags, wide, range(3000, 3004)))
+          == plain(pick.read_again(st, boss_keys, flags, dict(both, hints={}), range(3000, 3004))))
     shared = {"setup": setup, "weights": [], "hints": {}}
     with tempfile.TemporaryDirectory() as d:
         path = os.path.join(d, "player.npz")
@@ -169,13 +187,18 @@ def the_choice(st, team, boss_keys, flags):
             got.append(pick.play_all(pool, [setup, other], 500, 14))
     check("a comparison does not depend on the number of workers", got[0] == got[1] and len(got[0][1]) == 14)
     # Items: one Miracle Seed between two, and a count of the rest.
-    s = {"split": "Roark", "item_stock": {"boosters": {"Grass": "Miracle Seed"}, "Leftovers": 0, "Sitrus Berry": 2,
+    s = {"split": "Roark", "pokemon": {"a": {}, "b": {}}, "item_stock": {"boosters": {"Grass": "Miracle Seed"}, "Leftovers": 0, "Sitrus Berry": 2,
                                           "Macho Brace": 1}}
     two = pick.Setup(("a", "b"), (("Giga Drain",), ("Giga Drain", "Tackle")), ("Miracle Seed", "Sitrus Berry"), 0)
     items = {c.held for c in pick._item_changes(s, two)}
     check("an item another member holds is swapped, and a spare copy is not",
           items == {("Sitrus Berry", "Sitrus Berry"), ("Macho Brace", "Sitrus Berry"), ("Sitrus Berry", "Miracle Seed"),
                     ("Miracle Seed", "Macho Brace")}, str(sorted(items)))
+    s["pokemon"] = {"a": {"evolved_with": ["ITEM_MIRACLE_SEED"]}, "b": {}}
+    s["item_stock"]["copies"] = {"Miracle Seed": 1, "Meadow Plate": 1}
+    items = {it for c in pick._item_changes(s, two._replace(held=("Meadow Plate", None))) for it in c.held}
+    check("an item a member evolved holding is not offered again, the type's next one is",
+          items == {"Meadow Plate", "Sitrus Berry", "Macho Brace", None}, str(items))
     s = {"moves": {}, "copies": {"ITEM_TM06": 1}, "pokemon": {k: {"by_machine": {"Toxic": "ITEM_TM06"}} for k in "ab"}}
     one = pick.Setup(("a", "b"), (("Toxic",), ("Tackle",)), (None, None), 0)
     check("one copy of a TM goes to one member", not pick.too_many(s, one)

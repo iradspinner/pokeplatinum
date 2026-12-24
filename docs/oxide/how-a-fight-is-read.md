@@ -27,7 +27,11 @@ those plays come out of the look-ahead on their own.
 
 One network, taught on fifteen other bosses, can play any six at once, and it
 sorts the candidates. Before a number is written, the player practises the
-chosen six for about 500 fights and learns that fight's own network.
+best two sixes, about 500 fights at a time, eight times each, and each practice
+learns that fight's own network. One practice can come out twenty points better
+or worse than the next. So the best four are joined into one player, which
+judges a position by the average of their answers: it plays better than most of
+the four, and comes out nearly the same each time.
 
 **The six.** An ordinary trainer is read blind: each of its simulated fights
 draws its own six at random from the stronger half of a realistic box,
@@ -126,7 +130,8 @@ a change uses something of Python's the writer does not know, the run stops
 and names the line; `--python` plays it in Python meanwhile, about fifteen
 times slower, as does a machine without `gcc`.
 
-@@TWO@@
+Practice learns slightly differently on different processors, so both halves of
+a before-and-after comparison run on the same machine.
 
 **The old search** stays behind `plgoal3 --old`, to compare with. Its player
 weighed each option by playing the rest of the fight out 64 times with a

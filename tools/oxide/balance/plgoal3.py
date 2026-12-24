@@ -738,6 +738,13 @@ def first_box_model(run, slug, seed):
         return json.load(fh).get("model")
 
 
+def with_copies(stock, split):
+    """The run's items, the copies it has of each type booster counted in
+    (fightsim.boosters_for)."""
+    named = {encounter_items._item_name(it): n for it, n in copies(split).items()}
+    return dict(stock, copies={i: named[i] for i in {i for v in fs.TYPE_BOOSTERS.values() for i in v} & set(named)})
+
+
 def fight_state(key, recs, stock, v, slug, split=None):
     """(st, keys, boss_keys, flags): the fight against this box, every member
     with its whole move pool, and the run's items by then. With `split`, the
@@ -748,8 +755,7 @@ def fight_state(key, recs, stock, v, slug, split=None):
     st = prep["st"]
     st["item_stock"] = dict(stock)
     if split:
-        named = {encounter_items._item_name(it): n for it, n in copies(split).items()}
-        st["item_stock"]["copies"] = {i: named[i] for i in {i for v in fs.TYPE_BOOSTERS.values() for i in v} & set(named)}
+        st["item_stock"] = with_copies(stock, split)
         # None counted means only wild Pokemon hold it: one for each catch.
         st["copies"] = {it: copies(split).get(it) or 99 for r in recs
                         for it in [*r["evolved_with"], *r["by_machine"].values()]}

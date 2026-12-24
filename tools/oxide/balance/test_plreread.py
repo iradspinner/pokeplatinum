@@ -10,7 +10,7 @@ import tempfile
 
 from . import plfastpick as pick, plgoal3 as goal, plplan, plreread as rr
 
-pick.REAL, pick.UNLUCKY = 12, 4          # a short reading: what is tested is that it is the same one
+pick.REAL, pick.UNLUCKY, pick.PROVED = 12, 4, 12     # a short reading: what is tested is that it is the same one
 RESULTS = []
 AT = ("was", "roark", 1)
 
@@ -71,6 +71,12 @@ def the_six(old, recs, setup, stock):
     got, used, now, lost = rr.six_now(recs, old["chosen"], setup._replace(held=("Life Orb",) + (None,) * 5), stock)
     check("an item the run no longer has is taken off and named",
           now.held[0] is None and lost == [f"{old['chosen'][0]['label']}'s Life Orb"])
+    # A member evolved holding the Metal Coat, so the search handed out the
+    # Iron Plate: on Ian's PC, 9 of 132 readings lost it with nothing changed.
+    steel = [dict(r, evolved_with=["ITEM_METAL_COAT"] if r["area"] == old["chosen"][1]["area"] else []) for r in recs]
+    got, used, now, lost = rr.six_now(steel, old["chosen"], setup._replace(held=("Iron Plate",) + (None,) * 5),
+                                      dict(stock, boosters={"Steel": "Metal Coat"}, copies={"Metal Coat": 1, "Iron Plate": 1}))
+    check("the item that stands in for one an evolution used is kept", now.held[0] == "Iron Plate" and not lost, str(lost))
 
 
 def the_reading(old):
@@ -90,6 +96,17 @@ def the_reading(old):
     rr.fight.cache_clear()
     [r] = rr.again([AT], 2, "never", quiet)
     check("a change that reaches the fight is seen, and which way", r["reached"] and "harder" in rr.table([r]))
+    # Practised again, in a small way.
+    real = pick.practised
+    pick.PRACTICES, pick.practised = 2, lambda *a: real(*a[:-1], dict(rounds=1, fights=4, endgames=4))
+    try:
+        [r] = rr.again([AT], 2, "reached", quiet)
+    finally:
+        pick.PRACTICES, pick.practised = 8, real
+    check("a boss it reaches practises again, and the best of the players reads it",
+          r["practised"] and 0 <= r["player"]["worth"] <= 1 and len(r["each"]["real"]) == pick.REAL
+          and tuple(r["player"]["setup"]) == tuple(pick.load_player(os.path.join(goal.box_dir(*AT), "player.npz"))["setup"]),
+          f"worth {r['player']['worth']:.3f}")
     write(dict(old, history_from=["barry_1"]))
     rr.fight.cache_clear()
     [r] = rr.again([AT], 2, "never", quiet)

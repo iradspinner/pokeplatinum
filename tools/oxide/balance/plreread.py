@@ -10,8 +10,8 @@ moves, items and lead, and the player trained on it. This builds each box as
 the game stands now, finds that six in it, and has the same player play the
 same dice. Where every fight comes out as it did, the change did not reach
 the boss, and that is its number. Where one differs, the six is practised
-again on the fight as it is now, twice, as a reading does it, and the best of
-the players reads it: a player trained on the old fight would make any change
+again on the fight as it is now, as a reading does it, and the best of the new
+player, the earlier one and the shared one reads it: a player trained on the old fight would make any change
 look harder than it is. --practise never leaves that out; always practises every
 boss, reached or not, which with no change made is how far practice alone
 moves a number.
@@ -32,7 +32,7 @@ import sys
 import time
 
 from . import plthreads  # noqa: F401  (one numpy thread per process, before numpy loads)
-from . import plengine, plfast, plfastpick as pick, plgoal3 as goal, plplan
+from . import fightsim as fs, plengine, plfast, plfastpick as pick, plgoal3 as goal, plplan
 import numpy as np
 
 AGAIN = "fast again"         # a result's "how"
@@ -45,7 +45,6 @@ def six_now(records, chosen, setup, stock):
     it can no longer know leaves it with the rest, and an item the run no
     longer has leaves it with none."""
     recs, used, moves, held, lost, lead = [], [], [], [], [], 0
-    has = {*stock["boosters"].values(), *(it for it in ("Leftovers", "Sitrus Berry", "Macho Brace") if stock.get(it))}
     for i, (u, four, item) in enumerate(zip(chosen, setup.moves, setup.held)):
         who = u["label"].replace(" (spare TMs)", "")
         r = next((r for r in records if r["area"] == u["area"] and r["caught"] == u["caught"]
@@ -57,15 +56,15 @@ def six_now(records, chosen, setup, stock):
         lost += [f"{who}'s {m}" for m in four if m not in kept]
         if not kept:
             continue
-        if item and item not in has:
-            lost.append(f"{who}'s {item}")
-            item = None
         if i == setup.lead:
             lead = len(recs)
         recs.append(dict(r, moves=kept))
         used.append(u)
         moves.append(tuple(kept))
         held.append(item)
+    has = {*fs.boosters_for(stock, recs).values(), *(it for it in ("Leftovers", "Sitrus Berry", "Macho Brace") if stock.get(it))}
+    lost += [f"{u['label'].replace(' (spare TMs)', '')}'s {it}" for u, it in zip(used, held) if it and it not in has]
+    held = [it if it in has else None for it in held]
     return recs, used, pick.Setup(tuple(f"p{i}" for i in range(len(recs))), tuple(moves), tuple(held), lead), lost
 
 
@@ -81,7 +80,8 @@ def fight(was, slug, seed):
     s = goal.setup(was if old["history_from"] else "none", slug, seed, spares=False)
     if s["hist_from"] != old["history_from"]:
         raise ValueError(f"{was} no longer has every earlier fight its box was built from")
-    recs, used, setup, lost = six_now(s["built"]["records"], old["chosen"], player["setup"], s["stock"])
+    recs, used, setup, lost = six_now(s["built"]["records"], old["chosen"], player["setup"],
+                                      goal.with_copies(s["stock"], s["f"]["split"]))
     if not recs:
         raise ValueError("none of its six is in the box any more")
     st, _keys, boss_keys, flags = goal.fight_state(s["key"], recs, s["stock"], s["v"], slug, s["f"]["split"])
@@ -131,19 +131,27 @@ def _same_player(at):
 
 
 def _practise(args):
-    """(at, a player for the fight as it is now, with its worth on the dice
-    that tell players apart): a fresh one, the earlier one, or the shared one."""
-    at, which = args
+    """One practice run on the fight as it is now."""
+    at, seed = args
     x = fight(*at)
-    if isinstance(which, int):
-        return at, pick.practised(x["st"], x["boss_keys"], x["flags"], x["shared"]["setup"], which, 4 * pick.BATCH, {})
-    rows = [r for dice in pick.batches(4 * pick.BATCH, pick.PROOF) for r in play(x, x[which], dice)]
-    return at, dict(x[which], worth=float(np.mean([r[2] for r in rows])))
+    return pick.practised(x["st"], x["boss_keys"], x["flags"], x["shared"]["setup"], seed, 4 * pick.BATCH, {})
 
 
 def _read(args):
+    """The fights of a player, or of the box's "player" (the earlier one) or
+    "shared"."""
     at, player, luck, dice = args
-    return play(fight(*at), player, dice, luck)
+    x = fight(*at)
+    return play(x, x[player] if isinstance(player, str) else player, dice, luck)
+
+
+def _best(at, runs, rows):
+    """The one that plays best of a fight's new player, the earlier and the
+    shared, by their rows of proof."""
+    worth = [float(np.mean([r[2] for r in got])) for got in rows]
+    i = max(range(len(worth)), key=lambda i: worth[i])
+    x = fight(*at)
+    return dict([runs, x["player"], x["shared"]][i], worth=worth[i])
 
 
 def again(todo, procs, practise="reached", log=print):
@@ -160,11 +168,14 @@ def again(todo, procs, practise="reached", log=print):
         log(f"the same players on the same dice: {len(good)} read, {sum(out[at][1] for at in good)} reached by the "
             f"change, {len(todo) - len(good)} failed; {time.time() - t0:.0f} s", flush=True)
         if stale:
-            players = collections.defaultdict(list)
-            jobs = [(at, w) for w in [*range(pick.PRACTICES), "player", "shared"] for at in stale]
-            for at, player in pool.imap_unordered(_practise, jobs, chunksize=1):
-                players[at].append(player)
-            best = {at: max(players[at], key=lambda p: p["worth"]) for at in stale}
+            n = pick.PRACTICES
+            got = pool.map(_practise, [(at, i) for at in stale for i in range(n)], chunksize=1)
+            fresh = {at: pick.joined(got[i * n:(i + 1) * n]) for i, at in enumerate(stale)}
+            jobs = [(at, p, "real", d) for at in stale for p in (fresh[at], "player", "shared") for d in pick.proof_dice()]
+            proof = collections.defaultdict(lambda: ([], [], []))
+            for i, rows in enumerate(pool.imap(_read, jobs, chunksize=1)):
+                proof[jobs[i][0]][i // len(pick.proof_dice()) % 3].extend(rows)
+            best = {at: _best(at, fresh[at], proof[at]) for at in stale}
             jobs = [(at, best[at], luck, dice) for at in stale for luck, dice in readings()]
             for at in stale:
                 out[at][0], out[at][2] = {"real": [], "unlucky": []}, best[at]

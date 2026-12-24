@@ -12,9 +12,11 @@ each spread over a pool of workers:
    most promising sets, then the held items, then the lead, each play whole
    fights against the six as it stands, and a change is kept only if it wins
    more on fights that had no say in choosing it.
-3. Practice (plfastlearn), twice each for the best two, since practice comes
-   out a few points better or worse each time. The best player of them reads
-   the fight; the shared player does where no practice beats it.
+3. Practice (plfastlearn), eight times each for the best two. One practice
+   comes out up to twenty points better or worse than the next, so the best
+   four are joined into one player (joined), which plays better than any of
+   them and comes out nearly the same each time. The better six's joined
+   player reads the fight; the shared player does where no practice beats it.
 4. The reading: 75 fights at real odds and 25 very unlucky ones.
 
 The result does not depend on how many workers there are: a job is a fixed
@@ -52,8 +54,10 @@ SHORT = 14                   # moves tried on more dice at every position
 CHANGES = 12                 # changes of moves a round plays out
 FINALS = 4                   # and how many of them, or of the items, play on
 GAIN, SURE = 0.02, 0.7       # what a change must be worth, and in standard errors
-PRACTICES = 2                # practice runs for each six
+PRACTICES = 8                # practice runs for each six
+JOINED = 4                   # and how many of them, the best, become one player
 REAL, UNLUCKY = 75, 25
+PROVED = 96                  # fights that tell the joined players and the shared one apart
 PROOF = 900_000              # the dice that tell practice runs apart start here, and the reading's own
 REAL_DICE, UNLUCKY_DICE = 3_000_000, 4_000_000
 
@@ -131,6 +135,30 @@ def practised(st, boss_keys, flags, setup, seed, fights, how):
     rows = plfastlearn.read(t, fights, seed0=PROOF)
     return {"setup": setup, "weights": t.value.w, "hints": t.search.hints, "rounds": t.rounds,
             "seconds": round(t.seconds, 1), "worth": float(np.mean([r["worth"] for r in rows]))}
+
+
+def joined(runs):
+    """One player from the best JOINED practice runs of a six. Their networks
+    sit side by side in a wider one whose answer, before it is squashed, is
+    the average of theirs: what one practice got wrong by chance, the others
+    mostly did not. An option's hint is theirs averaged by how often each saw
+    it."""
+    best = sorted(runs, key=lambda r: -r["worth"])[:JOINED]
+    nets, hints = [r["weights"] for r in best], {}
+    a, b, c, d, e, f = zip(*nets)
+    side = np.zeros((sum(len(x) for x in c), sum(x.shape[1] for x in c)), np.float32)
+    i = j = 0
+    for x in c:
+        side[i:i + len(x), j:j + x.shape[1]] = x
+        i, j = i + len(x), j + x.shape[1]
+    for r in best:
+        for k, v in r["hints"].items():
+            hints.setdefault(k, []).append(v)
+    return dict(best[0], weights=[np.concatenate(a, 1), np.concatenate(b), side, np.concatenate(d),
+                                  np.concatenate(e) / len(best), np.mean(f, 0)],
+                hints={k: [sum(g * n for g, n in v) / sum(n for _g, n in v), max(n for _g, n in v)]
+                       for k, v in hints.items()},
+                joined=[r["worth"] for r in best], seconds=round(sum(r["seconds"] for r in runs), 1))
 
 
 def _read_job(args):
@@ -432,14 +460,16 @@ def _move_changes(st, setup, sets):
 def _item_changes(st, setup):
     """Every item the run has, on each member it could help: the booster of
     each type it attacks with, and the Leftovers, Sitrus Berry and Macho Brace.
-    A copy another member holds is swapped with its own."""
+    A copy another member holds is swapped with its own, and one a member
+    evolved holding is gone."""
     stock = st.get("item_stock") or fs.player_items(st["split"])
-    count = dict({it: 1 for it in stock["boosters"].values()},
+    boosters = fs.boosters_for(stock, [st["pokemon"][k] for k in setup.team])
+    count = dict({it: 1 for it in boosters.values()},
                  **{it: stock.get(it, 0) for it in ("Leftovers", "Sitrus Berry", "Macho Brace")})
     out = []
     for i, k in enumerate(setup.team):
         types = {fs.move(m).type for m in setup.moves[i] if fs.move(m).damaging()}
-        for it in [stock["boosters"][t] for t in sorted(types) if t in stock["boosters"]] + [
+        for it in [boosters[t] for t in sorted(types) if t in boosters] + [
                 it for it in ("Leftovers", "Sitrus Berry", "Macho Brace") if count[it]]:
             if it == setup.held[i]:
                 continue
@@ -563,6 +593,12 @@ def batches(fights, seed0):
     return [range(seed0 + i, seed0 + min(i + BATCH, fights)) for i in range(0, fights, BATCH)]
 
 
+def proof_dice():
+    """The dice that tell the joined players and the shared one apart: not
+    those that picked which practices to join."""
+    return batches(PROVED, PROOF + 4 * BATCH)
+
+
 def read_all(pool, player, fights, seed0, luck):
     jobs = [(player, c, luck) for c in batches(fights, seed0)]
     return [r for rows in pool.map(_read_job, jobs, chunksize=1) for r in rows]
@@ -617,14 +653,16 @@ def search(st, keys, boss_keys, flags, procs=None, out_dir=None, seed=0, sixes=N
         took["tuning"] = time.time() - t
         t = time.time()
         jobs = [(s, 100 * seed + i, 4 * BATCH, practice or {}) for s, _c in tuned for i in range(PRACTICES)]
-        runs = pool.map(_practice_job, jobs, chunksize=1)
-        for (s, _c), rows in zip(tuned, play_all(pool, [s for s, _c in tuned], PROOF, 4 * BATCH)):
-            runs.append({"setup": s, "weights": [], "hints": {}, "rounds": [], "seconds": 0.0,
-                         "worth": float(np.mean([r[0] for r in rows]))})
-        took["practice"] = time.time() - t
-        for r in runs:
+        got = pool.map(_practice_job, jobs, chunksize=1)
+        runs = [joined(got[i:i + PRACTICES]) for i in range(0, len(got), PRACTICES)]
+        runs += [{"setup": s, "weights": [], "hints": {}, "rounds": [], "seconds": 0.0} for s, _c in tuned]
+        dice = proof_dice()
+        proof = pool.map(_read_job, [(r, d, "real") for r in runs for d in dice], chunksize=1)
+        for i, r in enumerate(runs):
+            r["worth"] = float(np.mean([x["worth"] for rows in proof[i * len(dice):(i + 1) * len(dice)] for x in rows]))
             log(f"  {'practised' if r['weights'] else 'shared player on'} {', '.join(name(k) for k in r['setup'].team)}: "
                 f"worth {r['worth']:.3f}, {r['seconds']:.0f} s of a core")
+        took["practice"] = time.time() - t
         player = max(runs, key=lambda r: r["worth"])
         win, changes = next((s, c) for s, c in tuned if s == player["setup"])
         t = time.time()
