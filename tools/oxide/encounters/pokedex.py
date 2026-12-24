@@ -286,9 +286,12 @@ def line_moves(root, species):
             out[mv] = min(lv, out.get(mv, lv))
         return out
 
+    tutor = tutors(root)
+
     def taught(r, mv):
+        # A move on the tutor list that no tutor teaches is not a way to it.
         return next((tm for tm in r["by_tm"] if machine.get(mv) == tm), None) or (
-            "Tutor" if mv in r["by_tutor"] else None)
+            "Tutor" if mv in r["by_tutor"] and mv in tutor else None)
     own, leaves = levels(rec), _leaves_at(rec)
     ahead, behind = [(r, levels(r)) for r in later], [(r, levels(r)) for r in earlier]
     reached = _leaves_at(earlier[0]) if earlier else 1
@@ -569,6 +572,23 @@ def move_delta(now, was):
     if gained or lost:
         out["flags"] = {"gained": gained, "lost": lost}
     return out or None
+
+
+# Where each of the three move tutors stands, by the constant the tutor table
+# gives a move's row.
+TUTOR_PLACES = {"TUTOR_LOCATION_ROUTE_212": "Route 212",
+                "TUTOR_LOCATION_SNOWPOINT_CITY": "Snowpoint City",
+                "TUTOR_LOCATION_SURVIVAL_AREA": "Survival Area"}
+
+
+def tutors(root):
+    """{MOVE: the place of the tutor who teaches it}, for the moves a tutor
+    teaches the player (nine of them, Ian, 2026-12-24). The rest of a species'
+    tutor list has no tutor: trainers' teams may still use it, the player
+    cannot learn it."""
+    rows = _read(root, "res/pokemon/move_tutors.json") or []
+    return {row["move"]: TUTOR_PLACES[row["location"]] for row in rows
+            if row.get("location") in TUTOR_PLACES}
 
 
 def machines(root):
