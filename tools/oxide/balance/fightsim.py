@@ -4507,6 +4507,9 @@ def attack(b, att, mv, dfn, first):
             dmg = int(dmg * doubled_power(att, mv))
     if dmg <= 0:
         rollout_break(att, mv)       # an immunity stops the run (subscript_missed)
+        if crash_immune(b, att, dfn, mv):
+            _crash(b, att, dfn, mv)  # High Jump Kick into a Ghost (crash_loss)
+            return
         if dfn.ability in ZEROING and effectiveness(b.st["chart"], mv.type, dfn.types) > 0:
             reveal(dfn)              # an absorbing ability, Levitate or Wonder Guard took it
             if dfn.ability == "Flash Fire" and mv.type == "Fire":
@@ -4559,16 +4562,34 @@ def attack(b, att, mv, dfn, first):
     _after_attack(b, att, mv, dfn, first, dealt)
 
 
-def crash_loss(att, dfn, damage):
+def crash_immune(b, att, dfn, mv):
+    """Whether a crash move meets a type immune to it: the chart gives 0 and
+    so does the row, which a Scrappy user's does not. A Wonder Guard holder's
+    row reads 0 too, but the game crashes that one by the hit's damage."""
+    if mv.effect not in CRASH:
+        return False
+    rolls = b.rolls(att, dfn, mv)
+    return bool(rolls) and rolls[-1] <= 0 and effectiveness(b.st["chart"], mv.type, chart_types(dfn, mv)) == 0
+
+
+def crash_loss(att, dfn, damage, immune=False):
     """The HP a Jump Kick, High Jump Kick or Supercell Slam that failed to
     hit costs its user (subscript_crash_on_miss, called from every path of
     subscript_missed): half the damage its hit would have done to the
     target, type chart and same-type bonus in, which the effect script
-    worked out before the checks (so nothing against a type that is immune),
-    at most half the target's maximum HP; nothing for a Magic Guard holder.
+    worked out before the checks, at most half the target's maximum HP;
+    nothing for a Magic Guard holder. Against a type immune to the move
+    (crash_immune) that damage is 0 and the user loses the whole half of the
+    target's maximum HP: BtlCmd_CompareVarToVar compares without a sign, so
+    0 fails the script's test for a loss within the cap and the cap is taken.
+    Until 2026-12-24 an immune type cost nothing here (Ian approved the fix).
     Until 2026-10-15 a miss cost half the user's own maximum HP, and a
     Protect or a target in the air cost nothing (Ian approved the fix)."""
-    if att.ability == "Magic Guard" or not damage:
+    if att.ability == "Magic Guard":
+        return 0
+    if immune:
+        return engine_divide(dfn.maxhp, 2)
+    if not damage:
         return 0
     return min(engine_divide(damage, 2), engine_divide(dfn.maxhp, 2))
 
@@ -4589,6 +4610,9 @@ def _crash(b, att, dfn, mv):
     """fightsim's own battle: a crash move that failed to hit, its damage
     rolled with a critical hit at its odds (crash_loss)."""
     if mv.effect not in CRASH or att.ability == "Magic Guard":
+        return
+    if crash_immune(b, att, dfn, mv):
+        hurt(b, att, crash_loss(att, dfn, 0, immune=True))
         return
     crit = b.rng.random() < crit_rate(b, att, dfn, mv)
     hurt(b, att, crash_loss(att, dfn, b.damage(att, dfn, mv, crit=crit) or 0))

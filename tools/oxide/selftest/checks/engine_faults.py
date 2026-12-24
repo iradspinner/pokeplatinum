@@ -63,3 +63,15 @@ def move_messages(t):
                        ("infestation", "The wild BLISSEY was afflicted with an infestation!")):
         r = t.fight(mon("garganacl", [move], level=50, ability="purifying salt"), foe, [1])
         t.said(r, line)
+
+
+@check("crash into a Ghost", "A crash move into a type immune to it costs half the target's maximum HP")
+def crash_into_immune(t):
+    """The simulator copies this rule (fightsim.crash_loss): the whole cap, however weak the hit."""
+    ghost, garchomp = (mon(s, ["splash"], level=100) for s in ("dusknoir", "garchomp"))
+    for move, foe, ability, crashes in (("hi jump kick", ghost, "no guard", True), ("axe kick", ghost, "no guard", True),
+                                        ("supercell slam", garchomp, "no guard", True), ("hi jump kick", ghost, "magic guard", False)):
+        r = t.fight(mon("blissey", [move], level=100, ability=ability), foe, [1])
+        user, target = r.turns[0].mons[:2]
+        lost, want = user["max_hp"] - user["hp"], target["max_hp"] // 2 if crashes else 0
+        t.ok(lost == want, f"{move} with {ability}: {lost} HP lost, wanted {want}")
