@@ -211,7 +211,7 @@ def check_spare_pool():
            or flags["TRAINER_DEFEATED_FLAGS_START"] <= v <= flags["TRAINER_DEFEATED_FLAGS_END"]
            or v >= flags["FLAG_VILLA_FURNITURE_START"]]
     expect(not bad, f"spare flags in a stretch the game clears or computes into: {bad}")
-    expect(len(pool) == 86, f"the pool holds {len(pool)} flags, not the 86 pret marks unused in its stretches")
+    expect(len(pool) == 85, f"the pool holds {len(pool)} flags, not the 85 left of those pret marks unused in its stretches")
     reached = []
     for path in sorted(os.listdir(os.path.join(ROOT, "res/field/events"))):
         if not path.startswith("events_") or not path.endswith(".json"):
