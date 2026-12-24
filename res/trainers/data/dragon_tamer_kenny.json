@@ -13,31 +13,15 @@
             "species": "SPECIES_SALAMENCE",
             "form": 0,
             "level": 60,
-            "item": "ITEM_SHARP_BEAK",
+            "item": "ITEM_ROCKY_HELMET",
             "moves": [
-                "MOVE_DRAGON_DANCE",
-                "MOVE_OUTRAGE",
+                "MOVE_DRAGON_CLAW",
                 "MOVE_DUAL_WINGBEAT",
-                "MOVE_EARTHQUAKE"
+                "MOVE_DRAGON_DANCE",
+                "MOVE_ROOST"
             ],
             "iv_scale": 248,
-            "nature": "NATURE_NAUGHTY",
-            "ball_seal": 0,
-            "ability": 1
-        },
-        {
-            "species": "SPECIES_FLYGON",
-            "form": 0,
-            "level": 60,
-            "item": "ITEM_DRAGON_FANG",
-            "moves": [
-                "MOVE_OUTRAGE",
-                "MOVE_EARTHQUAKE",
-                "MOVE_U_TURN",
-                "MOVE_THUNDER_PUNCH"
-            ],
-            "iv_scale": 213,
-            "nature": "NATURE_JOLLY",
+            "nature": "NATURE_IMPISH",
             "ball_seal": 0,
             "ability": 1
         },
@@ -47,13 +31,29 @@
             "level": 60,
             "item": "ITEM_CHARCOAL",
             "moves": [
-                "MOVE_FLARE_BLITZ",
-                "MOVE_OUTRAGE",
-                "MOVE_THUNDER_PUNCH",
+                "MOVE_WILL_O_WISP",
+                "MOVE_FLAMETHROWER",
+                "MOVE_DRAGON_PULSE",
                 "MOVE_ROOST"
             ],
             "iv_scale": 238,
-            "nature": "NATURE_LONELY",
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 1
+        },
+        {
+            "species": "SPECIES_FLYGON",
+            "form": 0,
+            "level": 60,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_EARTHQUAKE",
+                "MOVE_U_TURN",
+                "MOVE_TOXIC",
+                "MOVE_ROOST"
+            ],
+            "iv_scale": 213,
+            "nature": "NATURE_CAREFUL",
             "ball_seal": 0,
             "ability": 1
         }
