@@ -15,10 +15,10 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 | Trades | 4 | 4 | 0 | 0 | 0 | 0 |
 | Static and legendary battles | 31 | 15 | 15 | 1 | 0 | 2 |
 | Trainer battles | 603 | 492 | 70 | 41 | 0 | 29 |
-| Items given | 220 | 101 | 24 | 95 | 0 | 35 |
+| Items given | 223 | 101 | 24 | 98 | 0 | 35 |
 | Item balls | 234 | 123 | 61 | 50 | 0 | 206 |
 | Hidden items | 112 | 105 | 0 | 7 | 0 | 157 |
-| Flags | 3221 | 2807 | 211 | 203 | 0 | 262 |
+| Flags | 3227 | 2807 | 211 | 209 | 0 | 262 |
 | Variables | 1109 | 1051 | 26 | 32 | 0 | 63 |
 
 Events or init scripts that name a script number past the end of their map's script file; if one runs, the engine reads its script's address from beyond the file's table:
@@ -8190,64 +8190,67 @@ Trainer battles:
 
 Items given:
 
-- ITEM_RING_TARGET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1252`
-- ITEM_TM92 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1263`
-- ITEM_TM21 x1. Added by Oxide (b77848cce). `scripts_battles.s:1279`
-- ITEM_TM70 x1. Added by Oxide (b77848cce). `scripts_battles.s:1282`
-- ITEM_ABILITY_PATCH x1. Added by Oxide (dc8db120e). `scripts_battles.s:1298`
-- ITEM_TM64 x1. Added by Oxide (dc8db120e). `scripts_battles.s:1301`
-- ITEM_TM87 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1312`
-- ITEM_TM27 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1323`
-- ITEM_AIR_BALLOON x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1334`
-- ITEM_PIXIE_PLATE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1345`
-- ITEM_CELL_BATTERY x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1356`
-- ITEM_TM86 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1367`
-- ITEM_ROCKY_HELMET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1378`
-- ITEM_SAFETY_GOGGLES x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1389`
-- ITEM_EVIOLITE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1400`
-- ITEM_ABSORB_BULB x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1411`
-- ITEM_FAIRY_FEATHER x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1422`
-- ITEM_TM62 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1433`
-- ITEM_TM34 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1444`
-- ITEM_BINDING_BAND x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1455`
-- ITEM_CLEAR_AMULET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1466`
-- ITEM_WIDE_LENS x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1477`
-- ITEM_COVERT_CLOAK x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1488`
-- ITEM_TM88 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1499`
-- ITEM_METRONOME x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1510`
-- ITEM_TM32 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1521`
-- ITEM_TM66 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1532`
-- ITEM_TM03 x1. Added by Oxide (b77848cce). `scripts_battles.s:1548`
-- ITEM_TM28 x1. Added by Oxide (b77848cce). `scripts_battles.s:1551`
-- ITEM_SILK_SCARF x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1562`
-- ITEM_TM40 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1573`
-- ITEM_TM10 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1584`
-- ITEM_TM72 x1. Added by Oxide (1ecd6aa1f). `scripts_battles.s:1595`
-- ITEM_TM57 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1606`
-- ITEM_LOADED_DICE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1617`
-- ITEM_TM60 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1628`
-- ITEM_FLAME_ORB x1. Added by Oxide (c4654599d). `scripts_battles.s:1639`
-- ITEM_TM22 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1650`
-- ITEM_WEAKNESS_POLICY x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1661`
-- ITEM_ABILITY_SHIELD x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1672`
-- ITEM_ZOOM_LENS x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1683`
-- ITEM_TM54 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1694`
-- ITEM_MIRROR_HERB x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1705`
-- ITEM_TM36 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1716`
-- ITEM_HM07 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1727`
-- ITEM_TM48 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1738`
-- ITEM_RED_CARD x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1749`
-- ITEM_EJECT_BUTTON x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1760`
-- ITEM_TOXIC_ORB x1. Added by Oxide (c4654599d). `scripts_battles.s:1771`
-- ITEM_PUNCHING_GLOVE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1782`
-- ITEM_FOCUS_BAND x1. Added by Oxide (e51370ca6). `scripts_battles.s:1793`
-- ITEM_BRIGHTPOWDER x1. Added by Oxide (e51370ca6). `scripts_battles.s:1804`
-- ITEM_ASSAULT_VEST x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1815`
+- ITEM_RING_TARGET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1255`
+- ITEM_TM92 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1266`
+- ITEM_TM21 x1. Added by Oxide (b77848cce). `scripts_battles.s:1282`
+- ITEM_TM70 x1. Added by Oxide (b77848cce). `scripts_battles.s:1285`
+- ITEM_ABILITY_PATCH x1. Added by Oxide (dc8db120e). `scripts_battles.s:1301`
+- ITEM_TM64 x1. Added by Oxide (dc8db120e). `scripts_battles.s:1304`
+- ITEM_TM87 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1315`
+- ITEM_TM27 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1326`
+- ITEM_AIR_BALLOON x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1337`
+- ITEM_PIXIE_PLATE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1348`
+- ITEM_CELL_BATTERY x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1359`
+- ITEM_TM86 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1370`
+- ITEM_ROCKY_HELMET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1381`
+- ITEM_SAFETY_GOGGLES x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1392`
+- ITEM_EVIOLITE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1403`
+- ITEM_ABSORB_BULB x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1414`
+- ITEM_FAIRY_FEATHER x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1425`
+- ITEM_TM62 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1436`
+- ITEM_TM34 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1447`
+- ITEM_BINDING_BAND x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1458`
+- ITEM_CLEAR_AMULET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1469`
+- ITEM_WIDE_LENS x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1480`
+- ITEM_COVERT_CLOAK x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1491`
+- ITEM_TM88 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1502`
+- ITEM_METRONOME x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1513`
+- ITEM_TM32 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1524`
+- ITEM_TM66 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1535`
+- ITEM_TM03 x1. Added by Oxide (b77848cce). `scripts_battles.s:1551`
+- ITEM_TM28 x1. Added by Oxide (b77848cce). `scripts_battles.s:1554`
+- ITEM_SILK_SCARF x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1565`
+- ITEM_TM40 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1576`
+- ITEM_TM10 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1587`
+- ITEM_TM72 x1. Added by Oxide (1ecd6aa1f). `scripts_battles.s:1598`
+- ITEM_TM57 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1609`
+- ITEM_LOADED_DICE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1620`
+- ITEM_TM60 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1631`
+- ITEM_FLAME_ORB x1. Added by Oxide (c4654599d). `scripts_battles.s:1642`
+- ITEM_TM22 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1653`
+- ITEM_WEAKNESS_POLICY x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1664`
+- ITEM_ABILITY_SHIELD x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1675`
+- ITEM_ZOOM_LENS x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1686`
+- ITEM_TM54 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1697`
+- ITEM_DRAGON_SCALE x1. Added by Oxide (31047b702). `scripts_battles.s:1708`
+- ITEM_MIRROR_HERB x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1719`
+- ITEM_TM36 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1730`
+- ITEM_DEEPSEASCALE x1. Added by Oxide (31047b702). `scripts_battles.s:1741`
+- ITEM_HM07 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1752`
+- ITEM_DEEPSEATOOTH x1. Added by Oxide (31047b702). `scripts_battles.s:1763`
+- ITEM_TM48 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1774`
+- ITEM_RED_CARD x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1785`
+- ITEM_EJECT_BUTTON x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1796`
+- ITEM_TOXIC_ORB x1. Added by Oxide (c4654599d). `scripts_battles.s:1807`
+- ITEM_PUNCHING_GLOVE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1818`
+- ITEM_FOCUS_BAND x1. Added by Oxide (e51370ca6). `scripts_battles.s:1829`
+- ITEM_BRIGHTPOWDER x1. Added by Oxide (e51370ca6). `scripts_battles.s:1840`
+- ITEM_ASSAULT_VEST x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1851`
 
 Flags:
 
-- Set: FLAG_UNUSED_0x006F (added, Oxide), FLAG_UNUSED_0x0094 (added, Oxide), FLAG_UNUSED_0x0095 (added, Oxide), FLAG_UNUSED_0x0096 (added, Oxide), FLAG_UNUSED_0x00A4 (added, Oxide), FLAG_UNUSED_0x00AE (added, Oxide), FLAG_UNUSED_0x00D4 (added, Oxide), FLAG_UNUSED_0x00EC (added, Oxide), FLAG_UNUSED_0x0101 (added, Oxide), FLAG_UNUSED_0x0114 (added, Oxide), FLAG_UNUSED_0x0122 (added, Oxide), FLAG_UNUSED_0x015F (added, Oxide), FLAG_UNUSED_0x0163 (added, Oxide), FLAG_UNUSED_0x0167 (added, Oxide), FLAG_UNUSED_0x0168 (added, Oxide), FLAG_UNUSED_0x0169 (added, Oxide), FLAG_UNUSED_0x016A (added, Oxide), FLAG_UNUSED_0x016B (added, Oxide), FLAG_UNUSED_0x016C (added, Oxide), FLAG_UNUSED_0x016D (added, Oxide), FLAG_UNUSED_0x016E (added, Oxide), FLAG_UNUSED_0x016F (added, Oxide), FLAG_UNUSED_0x0170 (added, Oxide), FLAG_UNUSED_0x0171 (added, Oxide), FLAG_UNUSED_0x0187 (added, Oxide), FLAG_UNUSED_0x0193 (added, Oxide), FLAG_UNUSED_0x01C4 (added, Oxide), FLAG_UNUSED_0x01C6 (added, Oxide), FLAG_UNUSED_0x01CE (added, Oxide), FLAG_UNUSED_0x01CF (added, Oxide), FLAG_UNUSED_0x01D0 (added, Oxide), FLAG_UNUSED_0x021F (added, Oxide), FLAG_UNUSED_0x023E (added, Oxide), FLAG_UNUSED_0x02CD (added, Oxide), FLAG_UNUSED_0x02CE (added, Oxide), FLAG_UNUSED_0x02CF (added, Oxide), FLAG_UNUSED_0x02D0 (added, Oxide), FLAG_UNUSED_0x02D1 (added, Oxide), FLAG_UNUSED_0x02D2 (added, Oxide), FLAG_UNUSED_0x02D3 (added, Oxide), FLAG_UNUSED_0x02D4 (added, Oxide), FLAG_UNUSED_0x02D5 (added, Oxide), FLAG_UNUSED_0x02D6 (added, Oxide), FLAG_UNUSED_0x02D7 (added, Oxide), FLAG_UNUSED_0x02D8 (added, Oxide), FLAG_UNUSED_0x02D9 (added, Oxide), FLAG_UNUSED_0x03D0 (added, Oxide), FLAG_UNUSED_0x03D1 (added, Oxide), FLAG_UNUSED_0x03D2 (added, Oxide), FLAG_UNUSED_0x03D3 (added, Oxide).
-- Checked: FLAG_UNUSED_0x006F (added, Oxide), FLAG_UNUSED_0x0094 (added, Oxide), FLAG_UNUSED_0x0095 (added, Oxide), FLAG_UNUSED_0x0096 (added, Oxide), FLAG_UNUSED_0x00A4 (added, Oxide), FLAG_UNUSED_0x00AE (added, Oxide), FLAG_UNUSED_0x00D4 (added, Oxide), FLAG_UNUSED_0x00EC (added, Oxide), FLAG_UNUSED_0x0101 (added, Oxide), FLAG_UNUSED_0x0114 (added, Oxide), FLAG_UNUSED_0x0122 (added, Oxide), FLAG_UNUSED_0x015F (added, Oxide), FLAG_UNUSED_0x0163 (added, Oxide), FLAG_UNUSED_0x0167 (added, Oxide), FLAG_UNUSED_0x0168 (added, Oxide), FLAG_UNUSED_0x0169 (added, Oxide), FLAG_UNUSED_0x016A (added, Oxide), FLAG_UNUSED_0x016B (added, Oxide), FLAG_UNUSED_0x016C (added, Oxide), FLAG_UNUSED_0x016D (added, Oxide), FLAG_UNUSED_0x016E (added, Oxide), FLAG_UNUSED_0x016F (added, Oxide), FLAG_UNUSED_0x0170 (added, Oxide), FLAG_UNUSED_0x0171 (added, Oxide), FLAG_UNUSED_0x0187 (added, Oxide), FLAG_UNUSED_0x0193 (added, Oxide), FLAG_UNUSED_0x01C4 (added, Oxide), FLAG_UNUSED_0x01C6 (added, Oxide), FLAG_UNUSED_0x01CE (added, Oxide), FLAG_UNUSED_0x01CF (added, Oxide), FLAG_UNUSED_0x01D0 (added, Oxide), FLAG_UNUSED_0x021F (added, Oxide), FLAG_UNUSED_0x023E (added, Oxide), FLAG_UNUSED_0x02CD (added, Oxide), FLAG_UNUSED_0x02CE (added, Oxide), FLAG_UNUSED_0x02CF (added, Oxide), FLAG_UNUSED_0x02D0 (added, Oxide), FLAG_UNUSED_0x02D1 (added, Oxide), FLAG_UNUSED_0x02D2 (added, Oxide), FLAG_UNUSED_0x02D3 (added, Oxide), FLAG_UNUSED_0x02D4 (added, Oxide), FLAG_UNUSED_0x02D5 (added, Oxide), FLAG_UNUSED_0x02D6 (added, Oxide), FLAG_UNUSED_0x02D7 (added, Oxide), FLAG_UNUSED_0x02D8 (added, Oxide), FLAG_UNUSED_0x02D9 (added, Oxide), FLAG_UNUSED_0x03D0 (added, Oxide), FLAG_UNUSED_0x03D1 (added, Oxide), FLAG_UNUSED_0x03D2 (added, Oxide), FLAG_UNUSED_0x03D3 (added, Oxide).
+- Set: FLAG_UNUSED_0x006F (added, Oxide), FLAG_UNUSED_0x0094 (added, Oxide), FLAG_UNUSED_0x0095 (added, Oxide), FLAG_UNUSED_0x0096 (added, Oxide), FLAG_UNUSED_0x00A4 (added, Oxide), FLAG_UNUSED_0x00AE (added, Oxide), FLAG_UNUSED_0x00D4 (added, Oxide), FLAG_UNUSED_0x00EC (added, Oxide), FLAG_UNUSED_0x0101 (added, Oxide), FLAG_UNUSED_0x0114 (added, Oxide), FLAG_UNUSED_0x0122 (added, Oxide), FLAG_UNUSED_0x015F (added, Oxide), FLAG_UNUSED_0x0163 (added, Oxide), FLAG_UNUSED_0x0167 (added, Oxide), FLAG_UNUSED_0x0168 (added, Oxide), FLAG_UNUSED_0x0169 (added, Oxide), FLAG_UNUSED_0x016A (added, Oxide), FLAG_UNUSED_0x016B (added, Oxide), FLAG_UNUSED_0x016C (added, Oxide), FLAG_UNUSED_0x016D (added, Oxide), FLAG_UNUSED_0x016E (added, Oxide), FLAG_UNUSED_0x016F (added, Oxide), FLAG_UNUSED_0x0170 (added, Oxide), FLAG_UNUSED_0x0171 (added, Oxide), FLAG_UNUSED_0x0187 (added, Oxide), FLAG_UNUSED_0x0193 (added, Oxide), FLAG_UNUSED_0x01C4 (added, Oxide), FLAG_UNUSED_0x01C6 (added, Oxide), FLAG_UNUSED_0x01CE (added, Oxide), FLAG_UNUSED_0x01CF (added, Oxide), FLAG_UNUSED_0x01D0 (added, Oxide), FLAG_UNUSED_0x021F (added, Oxide), FLAG_UNUSED_0x023E (added, Oxide), FLAG_UNUSED_0x02CD (added, Oxide), FLAG_UNUSED_0x02CE (added, Oxide), FLAG_UNUSED_0x02CF (added, Oxide), FLAG_UNUSED_0x02D0 (added, Oxide), FLAG_UNUSED_0x02D1 (added, Oxide), FLAG_UNUSED_0x02D2 (added, Oxide), FLAG_UNUSED_0x02D3 (added, Oxide), FLAG_UNUSED_0x02D4 (added, Oxide), FLAG_UNUSED_0x02D5 (added, Oxide), FLAG_UNUSED_0x02D6 (added, Oxide), FLAG_UNUSED_0x02D7 (added, Oxide), FLAG_UNUSED_0x02D8 (added, Oxide), FLAG_UNUSED_0x02D9 (added, Oxide), FLAG_UNUSED_0x03D0 (added, Oxide), FLAG_UNUSED_0x03D1 (added, Oxide), FLAG_UNUSED_0x03D2 (added, Oxide), FLAG_UNUSED_0x03D3 (added, Oxide), FLAG_UNUSED_0x03D7 (added, Oxide), FLAG_UNUSED_0x03D8 (added, Oxide), FLAG_UNUSED_0x03D9 (added, Oxide).
+- Checked: FLAG_UNUSED_0x006F (added, Oxide), FLAG_UNUSED_0x0094 (added, Oxide), FLAG_UNUSED_0x0095 (added, Oxide), FLAG_UNUSED_0x0096 (added, Oxide), FLAG_UNUSED_0x00A4 (added, Oxide), FLAG_UNUSED_0x00AE (added, Oxide), FLAG_UNUSED_0x00D4 (added, Oxide), FLAG_UNUSED_0x00EC (added, Oxide), FLAG_UNUSED_0x0101 (added, Oxide), FLAG_UNUSED_0x0114 (added, Oxide), FLAG_UNUSED_0x0122 (added, Oxide), FLAG_UNUSED_0x015F (added, Oxide), FLAG_UNUSED_0x0163 (added, Oxide), FLAG_UNUSED_0x0167 (added, Oxide), FLAG_UNUSED_0x0168 (added, Oxide), FLAG_UNUSED_0x0169 (added, Oxide), FLAG_UNUSED_0x016A (added, Oxide), FLAG_UNUSED_0x016B (added, Oxide), FLAG_UNUSED_0x016C (added, Oxide), FLAG_UNUSED_0x016D (added, Oxide), FLAG_UNUSED_0x016E (added, Oxide), FLAG_UNUSED_0x016F (added, Oxide), FLAG_UNUSED_0x0170 (added, Oxide), FLAG_UNUSED_0x0171 (added, Oxide), FLAG_UNUSED_0x0187 (added, Oxide), FLAG_UNUSED_0x0193 (added, Oxide), FLAG_UNUSED_0x01C4 (added, Oxide), FLAG_UNUSED_0x01C6 (added, Oxide), FLAG_UNUSED_0x01CE (added, Oxide), FLAG_UNUSED_0x01CF (added, Oxide), FLAG_UNUSED_0x01D0 (added, Oxide), FLAG_UNUSED_0x021F (added, Oxide), FLAG_UNUSED_0x023E (added, Oxide), FLAG_UNUSED_0x02CD (added, Oxide), FLAG_UNUSED_0x02CE (added, Oxide), FLAG_UNUSED_0x02CF (added, Oxide), FLAG_UNUSED_0x02D0 (added, Oxide), FLAG_UNUSED_0x02D1 (added, Oxide), FLAG_UNUSED_0x02D2 (added, Oxide), FLAG_UNUSED_0x02D3 (added, Oxide), FLAG_UNUSED_0x02D4 (added, Oxide), FLAG_UNUSED_0x02D5 (added, Oxide), FLAG_UNUSED_0x02D6 (added, Oxide), FLAG_UNUSED_0x02D7 (added, Oxide), FLAG_UNUSED_0x02D8 (added, Oxide), FLAG_UNUSED_0x02D9 (added, Oxide), FLAG_UNUSED_0x03D0 (added, Oxide), FLAG_UNUSED_0x03D1 (added, Oxide), FLAG_UNUSED_0x03D2 (added, Oxide), FLAG_UNUSED_0x03D3 (added, Oxide), FLAG_UNUSED_0x03D7 (added, Oxide), FLAG_UNUSED_0x03D8 (added, Oxide), FLAG_UNUSED_0x03D9 (added, Oxide).
 
 ### scripts_berry_tree_interaction
 

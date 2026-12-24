@@ -882,7 +882,7 @@ static u32 BattleTower_CopySetToPokemonDataDTO(BattleTower *battleTower, Frontie
     }
 
     monDataDTO->friendship = friendship;
-    MessageLoader_GetSpeciesName(monDataDTO->species, heapID, &(monDataDTO->nickname[0]));
+    MessageLoader_GetSpeciesNameCut(monDataDTO->species, heapID, &(monDataDTO->nickname[0]));
 
     return randomPersonality;
 }

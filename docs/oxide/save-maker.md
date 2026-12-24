@@ -69,7 +69,8 @@ away a player with one Pokemon, and against six he sends out Lanturn and
 Vikavolt together and gives the badge after the win.
 
 The same day the whole in-game checklist was played: 107 of its 136 open checks
-passed, 22 wait only for Ian's glance at a picture, 4 are his alone, and 3 were
+passed, 22 were about how something looks and passed on
+Ian's look at their pictures, 4 are his alone, and 3 were
 no longer checks (`ingame-checklist.md` has each, with what was not looked at).
 It found two faults in the game. A battle froze or damaged memory when Pikipek or
 Litten came out, because their palettes were stored uncompressed, and the

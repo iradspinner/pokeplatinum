@@ -766,6 +766,15 @@ static inline u32 GetRibbon(u64 mask, enum PokemonDataParam param, enum PokemonD
     return (mask & (bit << (param - ribbonStart))) != 0;
 }
 
+// Platinum Oxide: a Pokemon with no nickname is called by its species' name,
+// read from the text and not from the copy the Pokemon stores. The stored field
+// holds MON_NAME_LEN characters and is part of the save, and some species names
+// are longer. An egg stores EGG with no nickname flag, so it keeps its copy.
+static BOOL UsesSpeciesName(const PokemonDataBlockB *monDataBlockB)
+{
+    return !monDataBlockB->hasNickname && !monDataBlockB->isEgg;
+}
+
 static u32 BoxPokemon_GetDataInternal(BoxPokemon *boxMon, enum PokemonDataParam param, void *dest)
 {
     u32 result = 0;
@@ -1075,12 +1084,19 @@ static u32 BoxPokemon_GetDataInternal(BoxPokemon *boxMon, enum PokemonDataParam 
     case MON_DATA_NICKNAME:
         if (boxMon->checksumFailed) {
             // TODO confirm this should be SPECIES_BAD_EGG (lines up with checksum failure check but not throughly checked this call tree)
-            MessageLoader_GetSpeciesName(SPECIES_BAD_EGG, 0, dest);
+            MessageLoader_GetSpeciesNameCut(SPECIES_BAD_EGG, 0, dest);
         } else {
             charcode_t *buf = dest;
+            const charcode_t *stored = monDataBlockC->nickname;
+            charcode_t speciesName[SPECIES_NAME_LEN + 1];
+
+            if (UsesSpeciesName(monDataBlockB)) {
+                MessageLoader_GetSpeciesNameCut(monDataBlockA->species, HEAP_ID_SYSTEM, speciesName);
+                stored = speciesName;
+            }
 
             for (result = 0; result < MON_NAME_LEN; result++) {
-                buf[result] = monDataBlockC->nickname[result];
+                buf[result] = stored[result];
             }
 
             buf[result] = CHAR_EOS;
@@ -1096,7 +1112,14 @@ static u32 BoxPokemon_GetDataInternal(BoxPokemon *boxMon, enum PokemonDataParam 
             String_Copy(dest, string);
             String_Free(string);
         } else {
-            String_CopyChars(dest, monDataBlockC->nickname);
+            charcode_t speciesName[SPECIES_NAME_LEN + 1];
+
+            if (UsesSpeciesName(monDataBlockB)) {
+                MessageLoader_GetSpeciesName(monDataBlockA->species, HEAP_ID_SYSTEM, speciesName);
+                String_CopyChars(dest, speciesName);
+            } else {
+                String_CopyChars(dest, monDataBlockC->nickname);
+            }
         }
         break;
 
@@ -1643,7 +1666,7 @@ static void BoxPokemon_SetDataInternal(BoxPokemon *boxMon, enum PokemonDataParam
     case MON_DATA_NICKNAME_AND_FLAG: {
         charcode_t baseName[MON_NAME_LEN + 1];
 
-        MessageLoader_GetSpeciesName(monDataBlockA->species, HEAP_ID_SYSTEM, baseName);
+        MessageLoader_GetSpeciesNameCut(monDataBlockA->species, HEAP_ID_SYSTEM, baseName);
         monDataBlockB->hasNickname = CharCode_Compare(baseName, u16Value);
     }
         // fall-through
@@ -1657,14 +1680,14 @@ static void BoxPokemon_SetDataInternal(BoxPokemon *boxMon, enum PokemonDataParam
         charcode_t baseName[MON_NAME_LEN + 1];
         charcode_t nickname[MON_NAME_LEN + 1];
 
-        MessageLoader_GetSpeciesName(monDataBlockA->species, HEAP_ID_SYSTEM, baseName);
-        String_ToChars(value, nickname, NELEMS(nickname));
+        MessageLoader_GetSpeciesNameCut(monDataBlockA->species, HEAP_ID_SYSTEM, baseName);
+        String_ToCharsCut(value, nickname, NELEMS(nickname));
 
         monDataBlockB->hasNickname = CharCode_Compare(baseName, nickname);
     }
         // fall-through
     case MON_DATA_NICKNAME_STRING:
-        String_ToChars(value, monDataBlockC->nickname, NELEMS(monDataBlockC->nickname));
+        String_ToCharsCut(value, monDataBlockC->nickname, NELEMS(monDataBlockC->nickname));
         break;
 
     case MON_DATA_NUZLOCKE_PLACE:
@@ -1804,7 +1827,7 @@ static void BoxPokemon_SetDataInternal(BoxPokemon *boxMon, enum PokemonDataParam
     case MON_DATA_SPECIES_NAME: {
         String *string = MessageUtil_SpeciesName(monDataBlockA->species, HEAP_ID_SYSTEM);
 
-        String_ToChars(string, monDataBlockC->nickname, NELEMS(monDataBlockC->nickname));
+        String_ToCharsCut(string, monDataBlockC->nickname, NELEMS(monDataBlockC->nickname));
         String_Free(string);
 
         break;

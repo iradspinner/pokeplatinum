@@ -637,7 +637,7 @@ Window *PokedexMain_DisplayNameNumber(PokedexGraphicData *pokedexgraphicData, co
 
 Window *PokedexMain_DisplayNameNumberNational(PokedexTextManager *textMan, enum HeapID heapID, int species)
 {
-    Window *window = PokedexTextManager_NewWindow(textMan, 15, 2);
+    Window *window = PokedexTextManager_NewWindow(textMan, 16, 2); // Platinum Oxide: 15 cut the 11th letter of a name
     PokedexMain_DisplayNameNumberText(window, species, species, heapID);
 
     return window;
@@ -651,7 +651,7 @@ Window *PokedexMain_DisplayNameNumberLocal(PokedexTextManager *textMan, enum Hea
         GF_ASSERT(dexNumber > 0);
     }
 
-    Window *window = PokedexTextManager_NewWindow(textMan, 15, 2);
+    Window *window = PokedexTextManager_NewWindow(textMan, 16, 2); // Platinum Oxide: 15 cut the 11th letter of a name
     PokedexMain_DisplayNameNumberText(window, dexNumber, species, heapID);
 
     return window;

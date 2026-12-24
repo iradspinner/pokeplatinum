@@ -220,8 +220,21 @@ void MessageLoader_Get(const MessageLoader *loader, u32 entryID, charcode_t *dst
  *
  * @param species   The target species ID; targets an entry in pl_personal.
  * @param heapID    Heap on which to allocate the temporary message bank load.
- * @param dst       The destination buffer.
+ * @param dst       The destination buffer, with room for SPECIES_NAME_LEN
+ *                  characters and the terminator.
  */
 void MessageLoader_GetSpeciesName(u32 species, u32 heapID, charcode_t *dst);
+
+/**
+ * @brief Platinum Oxide: load the name of a Pokemon species cut to
+ * MON_NAME_LEN characters, for the buffers that are as long as a nickname. Most
+ * of those are saved, so they cannot grow.
+ *
+ * @param species   The target species ID; targets an entry in pl_personal.
+ * @param heapID    Heap on which to allocate the temporary message bank load.
+ * @param dst       The destination buffer, with room for MON_NAME_LEN
+ *                  characters and the terminator.
+ */
+void MessageLoader_GetSpeciesNameCut(u32 species, u32 heapID, charcode_t *dst);
 
 #endif // POKEPLATINUM_MESSAGE_H
