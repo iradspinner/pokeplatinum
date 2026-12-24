@@ -18,7 +18,7 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 | Items given | 220 | 101 | 24 | 95 | 0 | 35 |
 | Item balls | 234 | 123 | 61 | 50 | 0 | 206 |
 | Hidden items | 112 | 105 | 0 | 7 | 0 | 157 |
-| Flags | 3220 | 2807 | 211 | 202 | 0 | 262 |
+| Flags | 3221 | 2807 | 211 | 203 | 0 | 262 |
 | Variables | 1109 | 1051 | 26 | 32 | 0 | 63 |
 
 Events or init scripts that name a script number past the end of their map's script file; if one runs, the engine reads its script's address from beyond the file's table:
@@ -395,16 +395,16 @@ Trainer battles:
 - TRAINER_YOUNGSTER_TRISTAN (Tristan, level 7, 2 Pokemon), sees the player. Vanilla. `events_route_202.json:10`
 - TRAINER_LASS_NATALIE (Natalie, level 8, 2 Pokemon), sees the player. Vanilla. `events_route_202.json:25`
 - TRAINER_YOUNGSTER_LOGAN (Logan, level 8, 2 Pokemon), sees the player. Vanilla. `events_route_202.json:40`
-- StartTrainerBattle: against TRAINER_DUMMY_787 (Dawn, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:298`
-- StartTrainerBattle: against TRAINER_DUMMY_788 (Dawn, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:301`
-- StartTrainerBattle: against TRAINER_DUMMY_789 (Dawn, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:304`
-- StartTrainerBattle: against TRAINER_DUMMY_790 (Lucas, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:307`
-- StartTrainerBattle: against TRAINER_DUMMY_791 (Lucas, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:310`
-- StartTrainerBattle: against TRAINER_DUMMY_792 (Lucas, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:313`
+- StartTrainerBattle: against TRAINER_DUMMY_787 (Dawn, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:300`
+- StartTrainerBattle: against TRAINER_DUMMY_788 (Dawn, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:303`
+- StartTrainerBattle: against TRAINER_DUMMY_789 (Dawn, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:306`
+- StartTrainerBattle: against TRAINER_DUMMY_790 (Lucas, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:309`
+- StartTrainerBattle: against TRAINER_DUMMY_791 (Lucas, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:312`
+- StartTrainerBattle: against TRAINER_DUMMY_792 (Lucas, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:315`
 
 Items given:
 
-- ITEM_POKE_BALL x5. Vanilla. `scripts_route_202.s:389`
+- ITEM_POKE_BALL x5. Vanilla. `scripts_route_202.s:391`
 
 Flags:
 
@@ -8263,19 +8263,19 @@ A shared script file: other scripts, events and the engine start it by number.
 
 Static and legendary battles:
 
-- StartHoneyTreeBattle: the honey tree's Pokemon. Vanilla. `scripts_common.s:673`
+- StartHoneyTreeBattle: the honey tree's Pokemon. Vanilla. `scripts_common.s:675`
 
 Items given:
 
-- set elsewhere xset elsewhere. Vanilla. `scripts_common.s:772`
-- ITEM_RARE_CANDY xset by SubVar. Added by Oxide (a09cb6669). `scripts_common.s:835`
-- set elsewhere xset elsewhere. Vanilla. `scripts_common.s:1016`
+- set elsewhere xset elsewhere. Vanilla. `scripts_common.s:774`
+- ITEM_RARE_CANDY xset by SubVar. Added by Oxide (a09cb6669). `scripts_common.s:837`
+- set elsewhere xset elsewhere. Vanilla. `scripts_common.s:1018`
 
 Flags:
 
 - Set: FLAG_MAP_LOCAL_SAVE_EXTRA_BLOCK, FLAG_POKECENTER_GOLD_TRAINER_CARD_SEEN, FLAG_POKECENTER_IDENTIFIED_POKERUS, FLAG_OBTAINED_ALL_BATTLE_FRONTIER_GOLD_PRINTS, FLAG_POCKET_PC_OPEN (added, Oxide).
 - Cleared: FLAG_MAP_LOCAL_SAVE_EXTRA_BLOCK, FLAG_POCKET_PC_OPEN (added, Oxide).
-- Checked: FLAG_MAP_LOCAL_SAVE_EXTRA_BLOCK, FLAG_POKECENTER_GOLD_TRAINER_CARD_SEEN, FLAG_POKECENTER_IDENTIFIED_POKERUS, FLAG_OBTAINED_ALL_BATTLE_FRONTIER_GOLD_PRINTS, FLAG_HAS_POKEDEX, FLAG_CAUGHT_ARCEUS, FLAG_GAME_COMPLETED, FLAG_CONTEST_HALL_VISITED, FLAG_POCKET_PC_OPEN (added, Oxide).
+- Checked: FLAG_MAP_LOCAL_SAVE_EXTRA_BLOCK, FLAG_POKECENTER_GOLD_TRAINER_CARD_SEEN, FLAG_POKECENTER_IDENTIFIED_POKERUS, FLAG_OBTAINED_ALL_BATTLE_FRONTIER_GOLD_PRINTS, FLAG_HAS_POKEDEX, FLAG_CAUGHT_ARCEUS, FLAG_GAME_COMPLETED, FLAG_NUZLOCKE_RULES (added, Oxide), FLAG_CONTEST_HALL_VISITED, FLAG_POCKET_PC_OPEN (added, Oxide).
 
 Variables:
 
@@ -8284,7 +8284,7 @@ Variables:
 
 Gone from vanilla: flag FLAG_MET_BEBE (check).
 
-Scripts nothing reaches: script 5 `Common_Entry4` (line 131), script 8 `Common_Entry7` (line 150), script 11 `Common_Entry10` (line 170), script 12 `Common_Entry11` (line 172), script 23 `Common_Entry22` (line 265), script 24 `Common_Entry23` (line 267), script 25 `Common_Entry24` (line 274), script 27 `Common_Entry26` (line 287).
+Scripts nothing reaches: script 5 `Common_Entry4` (line 133), script 8 `Common_Entry7` (line 152), script 11 `Common_Entry10` (line 172), script 12 `Common_Entry11` (line 174), script 23 `Common_Entry22` (line 267), script 24 `Common_Entry23` (line 269), script 25 `Common_Entry24` (line 276), script 27 `Common_Entry26` (line 289).
 
 Could not read: 8 commands with no name, 4 variables set elsewhere.
 
