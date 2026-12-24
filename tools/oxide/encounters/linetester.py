@@ -1371,10 +1371,9 @@ def weights(split):
 
 
 def n_left(have, item):
-    """How many the player can have, in words: none counted means only wild
-    Pokemon hold it, so as many as are caught."""
+    """How many the player can have, in words: a mart's stock has no end."""
     n = have.get(item, 0)
-    return "any number" if n == 0 or n >= 99 else f"{n} by now"
+    return "any number" if n >= 99 else f"{n} by now"
 
 
 def unspent(stock, split, spent):
