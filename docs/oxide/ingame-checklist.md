@@ -539,13 +539,15 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   their map: pink in the west (Route 218), blue in the east (Route 222).
 
 - [ ] **The nuzlocke rules** (`claude/project-thread-50rf3n`, Ian, 2026-12-23;
-  [nuzlocke-rules.md](nuzlocke-rules.md)). None of the screens has been seen.
+  [nuzlocke-rules.md](nuzlocke-rules.md)). A cloud thread saw every screen of
+  these three entries in its emulator on 2026-12-23, except where an entry
+  says "not seen yet"; Ian still looks at them.
   On a new game: the Route 202 scene explains the rules after the Poke Balls,
-  asks once, and ends as before with either answer. On any save: the PC's
+  asks once, and ends as before with either answer ("No" not seen yet). On any save: the PC's
   Misc. menu has "Nuzlocke Rules", which turns them on and off.
-  With the rules on, walk onto a route: the banner says "open" after the name,
+  With the rules on, walk onto a route: the banner says "Route 202: open",
   inside the frame, and "used" after a catch or a new Pokemon that fainted or
-  got away. Mt. Coronet's banner fits too.
+  got away (the catch itself not seen yet).
 - [ ] **The Nuzlocke app** (same branch): it comes with the Poketch, or at once
   when the rules are turned on later. The first page fits, names the right cap
   and fight, and follows the player from route to route. The right half turns
@@ -553,7 +555,7 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
 - [ ] **The mark of the fallen** (same branch): let a Pokemon faint, win, and heal
   it. It still says FNT in the party and the summary, with "Fallen: can't
   battle" on the memo's last line, and it is see-through in the boxes with its
-  name in red. In the next battle it looks like any other. Catch a second
+  name in red. In the next battle it looks like any other (not seen yet). Catch a second
   Pokemon on one route: its memo says "2nd catch: can't battle".
 
 ## 4. The ordinary ROM, mid-game

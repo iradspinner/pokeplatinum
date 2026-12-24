@@ -1248,7 +1248,7 @@ Common_1451:
     InitGlobalTextMenu 1, 1, 0, VAR_0x8006, 1
     AddMenuEntryImm 85, 0
     AddMenuEntryImm 86, 1
-    AddMenuEntryImm MenuEntries_Text_PocketPC_NuzlockeRules, 5
+    AddMenuEntry MenuEntries_Text_PocketPC_NuzlockeRules, 5
     CheckFlag FLAG_POCKET_PC_OPEN
     CallIf 0, Common_PCMenu_HallOfFameEntry
     ShowMenu

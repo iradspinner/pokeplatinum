@@ -10,7 +10,7 @@ says no sees none of it.
 - **On Route 202**, whoever gives the first Poke Balls explains the rules and
   asks whether to follow them. The PC's Misc. menu can turn them on or off
   later, and has the rules to read again.
-- **The place banner** says "open" or "used" after the name, on every map that
+- **The place banner** says "open" or "used" after the name ("Route 202: open"), on every map that
   has a catch.
 - **A fallen Pokemon** says FNT in the party and the summary even once healed,
   its memo says "Fallen: can't battle", and in the boxes it is see-through with

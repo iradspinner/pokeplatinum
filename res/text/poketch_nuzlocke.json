@@ -256,6 +256,14 @@
     {
       "id": "PoketchNuzlocke_Text_PCTurnedOff",
       "en_US": "The nuzlocke rules were turned off.\r"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_BannerOpen",
+      "en_US": ": open"
+    },
+    {
+      "id": "PoketchNuzlocke_Text_BannerUsed",
+      "en_US": ": used"
     }
   ]
 }

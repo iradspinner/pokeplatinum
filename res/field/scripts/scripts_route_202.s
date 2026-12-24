@@ -427,6 +427,10 @@ Route202_0628:
     SetVarFromValue VAR_ROUTE_202_STATE, 1
     ReleaseAll
     End
+
+@ The prompt above moved these off their even offsets, and movement data read
+@ from an odd address freezes the scene.
+    .balign 4, 0
 Route202_Movement_0642:
     WalkOnSpotNormalEast 1
     EmoteExclamationMark 1

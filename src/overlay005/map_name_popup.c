@@ -31,7 +31,6 @@
 // The part of the frame text can use, in pixels.
 #define FRAME_INSIDE_LEFT  6
 #define FRAME_INSIDE_WIDTH 122
-#define CATCH_STATUS_GAP   6
 
 enum MapNamePopUpState {
     MAP_NAME_POPUP_STATE_END,
@@ -75,7 +74,7 @@ static void MapNamePopUp_LoadAreaGfx(MapNamePopUp *mapPopUp, u8 bgLayer, u16 til
 }
 
 // Platinum Oxide: with the nuzlocke rules on, a place that has a catch says
-// after its name whether that catch is open or used.
+// after its name whether that catch is open or used, as in "Route 202: open".
 static String *MapNamePopUp_NewCatchStatus(const MapNamePopUp *mapPopUp)
 {
     SaveData *saveData = SaveData_Ptr();
@@ -84,7 +83,7 @@ static String *MapNamePopUp_NewCatchStatus(const MapNamePopUp *mapPopUp)
         return NULL;
     }
 
-    return MessageBank_GetNewStringFromNARC(NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_POKETCH_NUZLOCKE, Nuzlocke_IsPlaceUsed(saveData, mapPopUp->place) ? PoketchNuzlocke_Text_Used : PoketchNuzlocke_Text_Open, HEAP_ID_FIELD1);
+    return MessageBank_GetNewStringFromNARC(NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_POKETCH_NUZLOCKE, Nuzlocke_IsPlaceUsed(saveData, mapPopUp->place) ? PoketchNuzlocke_Text_BannerUsed : PoketchNuzlocke_Text_BannerOpen, HEAP_ID_FIELD1);
 }
 
 static void MapNamePopUp_DrawWindowFrame(MapNamePopUp *mapPopUp, s32 strWidth)
@@ -210,11 +209,11 @@ static void MapNamePopUp_PrintMapName(MapNamePopUp *mapPopUp, const String *stri
     if (status != NULL) {
         // The two go side by side in the middle of the frame.
         int nameWidth = Font_CalcStringWidth(FONT_SYSTEM, string, 0);
-        int width = nameWidth + CATCH_STATUS_GAP + Font_CalcStringWidth(FONT_SYSTEM, status, 0);
+        int width = nameWidth + Font_CalcStringWidth(FONT_SYSTEM, status, 0);
         int x = FRAME_INSIDE_LEFT + (FRAME_INSIDE_WIDTH - width) / 2;
 
         mapPopUp->xOffset = x < FRAME_INSIDE_LEFT ? FRAME_INSIDE_LEFT : x;
-        Text_AddPrinterWithParamsAndColor(&mapPopUp->window, FONT_SYSTEM, status, mapPopUp->xOffset + nameWidth + CATCH_STATUS_GAP, 8 * 2, TEXT_SPEED_NO_TRANSFER, color, NULL);
+        Text_AddPrinterWithParamsAndColor(&mapPopUp->window, FONT_SYSTEM, status, mapPopUp->xOffset + nameWidth, 8 * 2, TEXT_SPEED_NO_TRANSFER, color, NULL);
         String_Free(status);
     }
 
