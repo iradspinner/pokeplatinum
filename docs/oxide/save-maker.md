@@ -64,10 +64,9 @@ to 58 Pokemon lost. `make()` takes an `edit` that can add boxed Pokemon, fallen 
 nicknames and a battle log, and `Game.said` reads the text of the message on
 screen.
 
-The same day it played Volkner's gym script from a save standing in his room
-at the Spear Pillar stop: he turns away a player with one Pokemon, and sends
-out Lanturn and Vikavolt together against six. A check that presses A through
-a whole boss battle gets stuck when a Pokemon faints, so it stops at the start.
+The same day it played Volkner's gym script, now a double battle: he turns
+away a player with one Pokemon, and against six he sends out Lanturn and
+Vikavolt together and gives the badge after the win.
 
 The same day the whole in-game checklist was played: 107 of its 136 open checks
 passed, 22 wait only for Ian's glance at a picture, 4 are his alone, and 3 were

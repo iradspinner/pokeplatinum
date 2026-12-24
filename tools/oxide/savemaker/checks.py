@@ -566,38 +566,24 @@ def grave_tomb(game):
     return hear(game, ["Biscuit the STARAPTOR, level 60."], "First met: Route 201.")
 
 
-# Volkner's gym battle is a double against him alone (Ian, 2026-12-24). The
-# road ends at Spear Pillar, so the save stands in his room with Cyrus beaten
-# and the Sunyshore story unplayed: it shows his script, not the city's.
-VOLKNER_ROOM = ("spear pillar", "sunyshore_city_gym_room_3", 11, 4, "up", "SPECIES_TURTWIG", 0)
-VOLKNER_ONE_LINE = "Come back with two that can fight."
-VOLKNER_OUT = "LANTURN and VIKAVOLT!"
+# Volkner's gym battle is a double against him alone (Ian, 2026-12-24), and
+# he turns away a player with fewer than two Pokemon able to fight.
+VOLKNER_ROOM = ("volkner@sunyshore_city_gym_room_3", "sunyshore_city_gym_room_3", 11, 4, "up")
 
 
-@check("Volkner turns away a single Pokemon", VOLKNER_ROOM + (STRONG[:1], 100))
+@check("Volkner turns away a single Pokemon",
+       VOLKNER_ROOM + ("SPECIES_TURTWIG", 0, [("SPECIES_GARCHOMP", ["MOVE_DRAGON_CLAW"])], 100))
 def volkner_one(game):
-    heard = False
-    for _ in range(8):
-        game.press("a", after=100)
-        game.shot()
-        heard = heard or bool(game.said([VOLKNER_ONE_LINE]))
-    return [("he asks for two that can fight", heard),
-            ("no fight is recorded", not game.beaten("TRAINER_LEADER_VOLKNER")),
-            ("you are still in his room", game.where()[0] == header("sunyshore_city_gym_room_3"))]
+    game.talk()
+    return ask(game, "Come back with two that can fight.") + [
+        ("no battle", "TRAINER_LEADER_VOLKNER" not in game.fought), ("you can walk on", game.free())]
 
 
-@check("Volkner fights as a double", VOLKNER_ROOM + (STRONG, 100))
+@check("Volkner fights as a double", VOLKNER_ROOM + STRONG)
 def volkner_double(game):
-    out = False
-    for _ in range(40):
-        game.press("a", after=100)
-        game.shot()
-        out = out or bool(game.said([VOLKNER_OUT]))
-        if out:
-            break
-    game.run(600)
-    game.shot()
-    return [("he sends out Lanturn and Vikavolt together", out)]
+    game.talk()
+    return [("he battles", "TRAINER_LEADER_VOLKNER" in game.fought)] + ask(
+        game, "LANTURN and VIKAVOLT!", "the Beacon Badge from Volkner.") + [("you can walk on", game.free())]
 
 
 def play(name, sheets):

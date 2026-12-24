@@ -146,6 +146,7 @@ IAN_EGG_MOVES = {
                        ("MOVE_BODY_PRESS", "Ian, 2026-10-29: Fantina's Runerigus"),
                        ("MOVE_PAIN_SPLIT", "the egg-list rule (Ian, 2026-10-29): Officer Argo 1's "
                                            "Cofagrigus at 41, a draft")],
+    "SPECIES_EMOLGA": [("MOVE_FOLLOW_ME", "Ian, 2026-12-24: Volkner's Emolga, in Encore's place, beside its Red Card")],
     # Krystal's Heat Rotom shares plain Rotom's lists, so its moves are read here too.
     "SPECIES_ROTOM": [("MOVE_PAIN_SPLIT", "Ian, 2026-10-29: Fantina's Rotom"),
                       ("MOVE_OVERHEAT", "Ian, 2026-10-31: Krystal's Heat Rotom"),

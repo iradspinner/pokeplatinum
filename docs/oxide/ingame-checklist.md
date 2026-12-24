@@ -309,6 +309,12 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   **Passed 2026-12-24** in the cloud emulator, at Snowpoint's tutor: Torterra
   learns Synthesis, two shards of each color go, and asked again he has nothing
   to teach it.
+- [x] **Volkner's gym battle is a double** ([volkner-build.md](volkner-build.md),
+  2026-12-24). Talk to him with two or more Pokemon able to fight: Lanturn and
+  Vikavolt come out together, and the badge follows a win. With one, he asks
+  for two and no battle starts.
+  **Passed 2026-12-24** in the cloud emulator from a made save, both ways, and
+  the self-playing kit fought the team as the ROM holds it with no fault.
 
 ## 5. The ordinary ROM, after the League
 

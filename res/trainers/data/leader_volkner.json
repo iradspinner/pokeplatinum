@@ -69,7 +69,7 @@
                 "MOVE_DISCHARGE",
                 "MOVE_AIR_SLASH",
                 "MOVE_TAUNT",
-                "MOVE_ENCORE"
+                "MOVE_FOLLOW_ME"
             ],
             "iv_scale": 255,
             "nature": "NATURE_TIMID",
