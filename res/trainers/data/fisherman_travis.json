@@ -44,18 +44,18 @@
             "gender": null
         },
         {
-            "species": "SPECIES_WHISCASH",
+            "species": "SPECIES_WAILMER",
             "form": 0,
             "level": 39,
-            "item": "ITEM_SOFT_SAND",
+            "item": "ITEM_LEFTOVERS",
             "moves": [
                 "MOVE_CURSE",
-                "MOVE_AQUA_TAIL",
-                "MOVE_BULLDOZE",
-                "MOVE_ZEN_HEADBUTT"
+                "MOVE_WATERFALL",
+                "MOVE_BODY_SLAM",
+                "MOVE_AVALANCHE"
             ],
             "iv_scale": 251,
-            "nature": "NATURE_BRAVE",
+            "nature": "NATURE_CAREFUL",
             "ball_seal": 0,
             "ability": 1
         },

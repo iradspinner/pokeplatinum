@@ -10,20 +10,19 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_BUTTERFREE",
+            "species": "SPECIES_BURMY",
             "form": 0,
-            "level": 21,
+            "level": 19,
             "item": "ITEM_SILVERPOWDER",
             "moves": [
-                "MOVE_SLEEP_POWDER",
-                "MOVE_PSYBEAM",
-                "MOVE_SILVER_WIND",
-                "MOVE_GUST"
+                "MOVE_BUG_BITE",
+                "MOVE_CONFUSION",
+                "MOVE_ROOST"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_MILD",
+            "nature": "NATURE_BOLD",
             "ball_seal": 0,
-            "ability": 1,
+            "ability": 3,
             "gender": null
         },
         {
@@ -44,20 +43,20 @@
             "gender": null
         },
         {
-            "species": "SPECIES_NINJASK",
+            "species": "SPECIES_VENONAT",
             "form": 0,
             "level": 22,
             "item": "ITEM_SHELL_BELL",
             "moves": [
                 "MOVE_LEECH_LIFE",
-                "MOVE_AERIAL_ACE",
-                "MOVE_FURY_SWIPES",
-                "MOVE_SCREECH"
+                "MOVE_PSYBEAM",
+                "MOVE_POISON_POWDER",
+                "MOVE_SUPERSONIC"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_DOCILE",
+            "nature": "NATURE_BASHFUL",
             "ball_seal": 0,
-            "ability": 1,
+            "ability": 2,
             "gender": null
         }
     ],

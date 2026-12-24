@@ -77,20 +77,20 @@
             "gender": null
         },
         {
-            "species": "SPECIES_QWILFISH",
+            "species": "SPECIES_KRABBY",
             "form": 0,
             "level": 20,
-            "item": "ITEM_ROCKY_HELMET",
+            "item": "ITEM_QUICK_CLAW",
             "moves": [
-                "MOVE_SPIKES",
-                "MOVE_BARB_BARRAGE",
-                "MOVE_BUBBLE_BEAM",
-                "MOVE_TAUNT"
+                "MOVE_VICE_GRIP",
+                "MOVE_METAL_CLAW",
+                "MOVE_ROCK_TOMB",
+                "MOVE_AQUA_JET"
             ],
             "iv_scale": 200,
             "nature": "NATURE_BRAVE",
             "ball_seal": 0,
-            "ability": 3,
+            "ability": 1,
             "gender": null
         }
     ],

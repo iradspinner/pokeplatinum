@@ -501,6 +501,12 @@ and `FLAG_UNUSED_0x0541` to `FLAG_UNUSED_0x0549` are set as each is taught
 Oxide, read or wrote them. They keep their pret names, so the reward placer
 counts them as taken. An older save meets all nine moves untaught.
 
+## The never-used Pokemon's trainers take free slots (2026-12-24)
+
+Nothing moves. Nineteen new trainers use free trainer slots, whose defeated
+flags are already in the save: 169, 238, 239, 241, 252 to 255, 321, 375, 385,
+402, 449, 467, 468, 484, 485, 495 and 502 (`docs/oxide/unused-pokemon.md`).
+
 ## Not yet moved, but expected to
 
 Listed so the next change can be planned rather than discovered:

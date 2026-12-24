@@ -1,21 +1,104 @@
 {
-    "name": "Mickey",
-    "class": "TRAINER_CLASS_GENTLEMAN",
+    "name": "Kieran",
+    "class": "TRAINER_CLASS_DRAGON_TAMER",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_RATTATA",
+            "species": "SPECIES_DRAGONAIR",
             "form": 0,
-            "level": 5,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 40,
+            "item": "ITEM_WIDE_LENS",
+            "moves": [
+                "MOVE_THUNDER_WAVE",
+                "MOVE_DRAGON_PULSE",
+                "MOVE_AQUA_TAIL",
+                "MOVE_EXTREME_SPEED"
+            ],
+            "iv_scale": 245,
+            "nature": "NATURE_NAUGHTY",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_SHELGON",
+            "form": 0,
+            "level": 40,
+            "item": "ITEM_SCOPE_LENS",
+            "moves": [
+                "MOVE_FOCUS_ENERGY",
+                "MOVE_DRAGON_CLAW",
+                "MOVE_ZEN_HEADBUTT",
+                "MOVE_FIRE_FANG"
+            ],
+            "iv_scale": 245,
+            "nature": "NATURE_BRAVE",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_SEADRA",
+            "form": 0,
+            "level": 40,
+            "item": "ITEM_MYSTIC_WATER",
+            "moves": [
+                "MOVE_FOCUS_ENERGY",
+                "MOVE_OCTAZOOKA",
+                "MOVE_ICE_BEAM",
+                "MOVE_SIGNAL_BEAM"
+            ],
+            "iv_scale": 245,
+            "nature": "NATURE_MILD",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_SLIGGOO",
+            "form": 0,
+            "level": 40,
+            "item": "ITEM_EVIOLITE",
+            "moves": [
+                "MOVE_DRAGON_BREATH",
+                "MOVE_THUNDERBOLT",
+                "MOVE_SLUDGE_BOMB",
+                "MOVE_CHARM"
+            ],
+            "iv_scale": 245,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
         }
     ],
-    "messages": []
+    "messages": [
+        {
+            "type": "TRMSG_PRE_BATTLE",
+            "en_US": [
+                "I said come and see me when they\n",
+                "are not small.\r"
+            ]
+        },
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "Bigger, but not big enough."
+            ]
+        },
+        {
+            "type": "TRMSG_POST_BATTLE",
+            "en_US": [
+                "One stage more and they will be\n",
+                "Dragons. Then I’ll stop asking for\r",
+                "rematches."
+            ]
+        }
+    ]
 }

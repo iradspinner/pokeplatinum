@@ -1,34 +1,119 @@
 {
-    "name": "Mickey",
+    "name": "Barney",
     "class": "TRAINER_CLASS_FISHERMAN",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_RATTATA",
+            "species": "SPECIES_SEEL",
             "form": 0,
-            "level": 5,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 26,
+            "item": "ITEM_NEVERMELTICE",
+            "moves": [
+                "MOVE_BRINE",
+                "MOVE_ICICLE_SPEAR",
+                "MOVE_HEADBUTT",
+                "MOVE_ENCORE"
+            ],
+            "iv_scale": 220,
+            "nature": "NATURE_CAREFUL",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_CARVANHA",
+            "form": 0,
+            "level": 26,
+            "item": "ITEM_SHELL_BELL",
+            "moves": [
+                "MOVE_AQUA_JET",
+                "MOVE_ASSURANCE",
+                "MOVE_ZEN_HEADBUTT",
+                "MOVE_SCREECH"
+            ],
+            "iv_scale": 220,
+            "nature": "NATURE_NAUGHTY",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_FEEBAS",
+            "form": 0,
+            "level": 26,
+            "item": "ITEM_LUM_BERRY",
+            "moves": [
+                "MOVE_MIRROR_COAT",
+                "MOVE_WATER_PULSE",
+                "MOVE_HYPNOSIS",
+                "MOVE_ICY_WIND"
+            ],
+            "iv_scale": 220,
+            "nature": "NATURE_GENTLE",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_MANTYKE",
+            "form": 0,
+            "level": 26,
+            "item": "ITEM_WIDE_LENS",
+            "moves": [
+                "MOVE_BUBBLE_BEAM",
+                "MOVE_AIR_CUTTER",
+                "MOVE_SIGNAL_BEAM",
+                "MOVE_CONFUSE_RAY"
+            ],
+            "iv_scale": 220,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_POLIWHIRL",
+            "form": 0,
+            "level": 27,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_CHILLING_WATER",
+                "MOVE_BODY_SLAM",
+                "MOVE_BRICK_BREAK",
+                "MOVE_BULLDOZE"
+            ],
+            "iv_scale": 220,
+            "nature": "NATURE_BRAVE",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
         }
     ],
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 55
+            "en_US": [
+                "Full bucket today. Want to see?\r"
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 10
+            "en_US": [
+                "The bucket tipped over!"
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 24
+            "en_US": [
+                "That ragged one is a Feebas. Nobody\n",
+                "wants it. I say give it time."
+            ]
         }
     ]
 }

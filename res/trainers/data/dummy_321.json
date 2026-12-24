@@ -1,21 +1,120 @@
 {
-    "name": "Angelica",
-    "class": "TRAINER_CLASS_LASS",
+    "name": "Nani",
+    "class": "TRAINER_CLASS_SCHOOL_KID_FEMALE",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_HARRASSMENT"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_RATTATA",
+            "species": "SPECIES_ROWLET",
             "form": 0,
-            "level": 5,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 15,
+            "item": "ITEM_SHARP_BEAK",
+            "moves": [
+                "MOVE_RAZOR_LEAF",
+                "MOVE_PECK",
+                "MOVE_ASTONISH",
+                "MOVE_CONFUSE_RAY"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_GENTLE",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_LITTEN",
+            "form": 0,
+            "level": 15,
+            "item": "ITEM_PERSIM_BERRY",
+            "moves": [
+                "MOVE_FLAME_WHEEL",
+                "MOVE_LICK",
+                "MOVE_TAUNT",
+                "MOVE_SCRATCH"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_BRAVE",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_POPPLIO",
+            "form": 0,
+            "level": 15,
+            "item": "ITEM_MYSTIC_WATER",
+            "moves": [
+                "MOVE_CHILLING_WATER",
+                "MOVE_DISARMING_VOICE",
+                "MOVE_AQUA_JET",
+                "MOVE_BABY_DOLL_EYES"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_QUIET",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_FENNEKIN",
+            "form": 0,
+            "level": 15,
+            "item": "ITEM_TWISTEDSPOON",
+            "moves": [
+                "MOVE_INCINERATE",
+                "MOVE_PSYBEAM",
+                "MOVE_CHARM"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_MILD",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_SPRIGATITO",
+            "form": 0,
+            "level": 15,
+            "item": "ITEM_MIRACLE_SEED",
+            "moves": [
+                "MOVE_MAGICAL_LEAF",
+                "MOVE_BITE",
+                "MOVE_QUICK_ATTACK",
+                "MOVE_TAIL_WHIP"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_NAIVE",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
         }
     ],
-    "messages": []
+    "messages": [
+        {
+            "type": "TRMSG_PRE_BATTLE",
+            "en_US": [
+                "Five in the bag! I wanted a full\n",
+                "set.\r"
+            ]
+        },
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "My full set!"
+            ]
+        },
+        {
+            "type": "TRMSG_POST_BATTLE",
+            "en_US": [
+                "Bram got Hoenn, Milo got Kanto. I\n",
+                "couldn’t choose, so I took five."
+            ]
+        }
+    ]
 }

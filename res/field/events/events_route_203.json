@@ -227,6 +227,51 @@
             "x": 231,
             "z": 754,
             "y": 0
+        },
+        {
+            "id": "LOCALID_YOUNGSTER_RORY",
+            "graphics_id": "OBJ_EVENT_GFX_YOUNGSTER",
+            "movement_type": "MOVEMENT_TYPE_LOOK_SOUTH",
+            "trainer_type": "TRAINER_TYPE_NORMAL",
+            "hidden_flag": "0",
+            "script": "TRAINER_DUMMY_495",
+            "initial_dir": 1,
+            "data": [ 3 ],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 195,
+            "z": 757,
+            "y": 1
+        },
+        {
+            "id": "LOCALID_BUG_CATCHER_SILAS",
+            "graphics_id": "OBJ_EVENT_GFX_BUG_CATCHER",
+            "movement_type": "MOVEMENT_TYPE_LOOK_SOUTH",
+            "trainer_type": "TRAINER_TYPE_NORMAL",
+            "hidden_flag": "0",
+            "script": "TRAINER_DUMMY_252",
+            "initial_dir": 1,
+            "data": [ 5 ],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 213,
+            "z": 755,
+            "y": 4
+        },
+        {
+            "id": "LOCALID_BREEDER_MABEL",
+            "graphics_id": "OBJ_EVENT_GFX_POKEMON_BREEDER_F",
+            "movement_type": "MOVEMENT_TYPE_LOOK_SOUTH",
+            "trainer_type": "TRAINER_TYPE_NORMAL",
+            "hidden_flag": "0",
+            "script": "TRAINER_DUMMY_375",
+            "initial_dir": 1,
+            "data": [ 5 ],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 226,
+            "z": 753,
+            "y": 4
         }
     ],
     "warp_events": [
