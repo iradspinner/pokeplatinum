@@ -1313,13 +1313,43 @@ def check_borrowed_box(results):
                     and "23. **`js/oxide/borrowed_box.js`" in read("VENDORED.md"), ""))
 
 
+def check_calc_tidy(results):
+    """Patch 24 (the usability review, 2026-12-23): the calculator posts
+    nothing to upstream's server, and upstream's leftovers are hidden. The
+    send was reproduced in headless Chromium before the patch, with outbound
+    requests blocked, and is gone after it."""
+    root = model.repo_root()
+    calc_dir = os.path.join(root, "tools", "oxide", "encounters", "calc")
+
+    def read(*parts):
+        return open(os.path.join(calc_dir, *parts), encoding="utf-8").read()
+    js = read("js", "analytics", "index.js")
+    post = js[js.index("async function postSnapshotToSupabase"):]
+    results.append(("the calculator's analytics holds no upstream project or key, and its post returns "
+                    "before any fetch",
+                    'SUPABASE_PROJECT_REF = "";' in js and 'SUPABASE_ANON_KEY = "";' in js and "eyJ" not in js
+                    and "return {" in post[:post.index("fetch(")], ""))
+    page, css, tidy = read("index.html"), read("js", "oxide", "tidy.css"), read("js", "oxide", "tidy.js")
+    results.append(("the tidy sheet loads after the skin and the tidy script after upstream's own, and the "
+                    "emulator icon asks for no picture",
+                    page.index("./oxide-skin.css") < page.index("./js/oxide/tidy.css")
+                    and page.index("./js/oxide/save_sync.js") < page.index('<script src="./js/oxide/tidy.js"')
+                    and "img/desmume.png" not in page, ""))
+    results.append(("the romhack browser, the Discord link and the analytics switch are hidden, and the lists "
+                    "are cut to the game's own",
+                    all(x in css for x in ("#open-romhack-modal", "#romhack-browser-modal", "a.pokeweb-link",
+                                           "#toggle-analytics"))
+                    and "backup_data.includes" in tidy and "o.selected" in tidy
+                    and "24. **`js/oxide/tidy.css`" in read("VENDORED.md"), ""))
+
+
 def main():
     results = []
     for check in (check_species, check_delta, check_chart, check_moves_and_sprites,
                   check_captures, check_endpoints, check_canon, check_page,
                   check_weather_flag, check_qa_findings, check_moves_view, check_calculator,
                   check_calc_mechanics, check_trainer_sets, check_fight_button,
-                  check_borrowed_box, check_dex_page,
+                  check_borrowed_box, check_calc_tidy, check_dex_page,
                   check_line_moves):
         check(results)
     width = max(len(l) for l, _, _ in results)
