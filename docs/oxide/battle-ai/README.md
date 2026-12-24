@@ -358,6 +358,10 @@ The Air Balloon. Every check that goes through the type chart already saw it: `I
 
 The simulator does not run `TagStrategy_Gravity` at all, so that row has no mirror there. Two Levitate tests are left: Skill Swap's in Tag Strategy, which is about swapping the ability itself, and the roaming Pokemon's escape test, which no trainer reaches. On 2026-11-02 seven trainers hold an Air Balloon (Leader Wake, Ace Trainer Ernest, Cyclist Kayla, Worker Noel, Picnicker Summer, Ninja Boy Brennan and Scientist Shaun), all in single battles, and Ninja Boy Matthew's Shedinja holds Safety Goggles.
 
+## Taunt into a taunted target, 2026-12-24
+
+Ian, on the Volkner drafts: "you can never put taunt on an enemy Pokemon because they're just going to taunt over and over and over again". The engine fails Taunt into a target already taunted, and Basic never looked, in vanilla or in Oxide, so an AI with nothing better to do chose it again every turn until the first one ran out, 3 to 5 turns later. `Basic_CheckTaunt` now scores it -10, as `Basic_CheckTorment` does for Torment: a VANILLA FIX, ahead of the Oblivious check and outside its Mold Breaker gate. Expert has no Taunt routine and no other flag asks. Two AI Pokemon in a double can still both choose Taunt for the same target on one turn, since each chooses before either moves. `fightai._basic_effect` mirrors it, and the self-playing kit's check `taunt` holds it.
+
 ## The parts
 
 | File | Covers |

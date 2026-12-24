@@ -158,3 +158,19 @@ def soundproof(t):
     exploud = foe("hyper voice", "flamethrower", "focus blast", "ice beam", species="exploud", ability="scrappy")
     r = t.fight(user("loudred", "soundproof", "splash", level=100), exploud, [1] * 8, trainer=True, ai_foe=True, ai=USUAL)
     t.ok(r.count("used Hyper Voice") <= 1, f"Hyper Voice {r.count('used Hyper Voice')} times in {len(r.turns)} turns into Soundproof")
+
+
+@check("taunt", "The AI never aims Taunt at a Pokemon already taunted (VANILLA FIX)")
+def taunt(t):
+    # Taunt runs out in 3 to 5 turns, so a long fight sees it land more than once.
+    liepard = foe("taunt", "fake tears", "scratch", species="liepard", ability="limber")
+    used = landed = 0
+    for s in range(1, 5):
+        r = t.fight(wall("pound", level=60), liepard, [1] * 14, trainer=True, ai_foe=True, ai=USUAL, seed=s)
+        used += r.count("used Taunt")
+        landed += r.count("fell for the taunt!")
+    t.ok(landed >= 5, f"Taunt still lands, {landed} times in 4 fights")
+    t.ok(used == landed, f"{used - landed} of {used} Taunts failed")
+    rows = [t.fight(wall("pound", level=60), foe("taunt", species="liepard", ability="limber"), [1, 1], trainer=True, ai_foe=True, ai=BASIC, seed=s) for s in (1, 2)]
+    scores_ = [(r.ai_scores(1)[0], r.ai_scores(2)[0]) for r in rows]
+    t.ok(all(a == 100 and b == 90 for a, b in scores_), f"scores {scores_[0][0]}, then {scores_[0][1]} once taunted")
