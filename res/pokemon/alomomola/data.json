@@ -114,12 +114,12 @@
                 "MOVE_SCALE_SHOT"
             ],
             [
-                45,
-                "MOVE_SAFEGUARD"
+                44,
+                "MOVE_WATERFALL"
             ],
             [
-                49,
-                "MOVE_WHIRLPOOL"
+                45,
+                "MOVE_SAFEGUARD"
             ],
             [
                 53,
@@ -166,7 +166,10 @@
             "HM03",
             "HM07"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_ICY_WIND",
+            "MOVE_HELPING_HAND"
+        ],
         "egg_moves": []
     },
     "evolutions": [],

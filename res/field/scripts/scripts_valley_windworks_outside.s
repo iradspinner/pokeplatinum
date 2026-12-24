@@ -169,6 +169,9 @@ ValleyWindworksOutside_027B:
     End
     .byte 0
 
+@ Oxide's edit above moved these to odd offsets, and movement data read from an
+@ odd address freezes the scene.
+    .balign 4, 0
 ValleyWindworksOutside_Movement_0282:
     WalkOnSpotNormalNorth 1
     EndMovement

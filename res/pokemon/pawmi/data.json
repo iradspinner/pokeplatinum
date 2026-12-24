@@ -105,7 +105,9 @@
             "TM64",
             "TM73"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_HELPING_HAND"
+        ],
         "egg_moves": [
             "MOVE_SUCKER_PUNCH",
             "MOVE_VOLT_SWITCH"

@@ -18,6 +18,7 @@
 #include "heap.h"
 #include "message.h"
 #include "move_table.h"
+#include "nuzlocke.h"
 #include "pokemon.h"
 #include "render_window.h"
 #include "ribbon.h"
@@ -28,6 +29,7 @@
 #include "unk_02094EDC.h"
 
 #include "res/text/bank/pokemon_summary_screen.h"
+#include "res/text/bank/poketch_nuzlocke.h"
 
 // todo: consolidate this with more generic ones if this scheme is used elsewhere
 enum SummaryTextAlignment {
@@ -1094,6 +1096,27 @@ static void DrawInfoPageWindows(PokemonSummaryScreen *summaryScreen)
     Window_ScheduleCopyToVRAM(&summaryScreen->extraWindows[SUMMARY_WINDOW_EXP_NEXT_LV]);
 }
 
+#define MEMO_LINES     9
+#define MARK_TEXT_NONE 0xFFFF
+
+static u32 GetNuzlockeMarkTextID(Pokemon *mon)
+{
+    BOOL isFallen = Nuzlocke_IsFallen(Pokemon_GetBoxPokemon(mon));
+    BOOL isSecondCatch = Nuzlocke_IsSecondCatch(Pokemon_GetBoxPokemon(mon));
+
+    if (isFallen) {
+        return isSecondCatch ? PoketchNuzlocke_Text_MemoFallenSecondCatch : PoketchNuzlocke_Text_MemoFallen;
+    }
+
+    // A shiny can always be caught and kept, but it is a trophy when it was
+    // not its place's encounter (Ian, 2026-12-23).
+    if (isSecondCatch) {
+        return Pokemon_IsShiny(mon) ? PoketchNuzlocke_Text_MemoTrophy : PoketchNuzlocke_Text_MemoSecondCatch;
+    }
+
+    return MARK_TEXT_NONE;
+}
+
 static void PrintTrainerMemo(Window *window, Pokemon *mon, BOOL monOTMatches)
 {
     PokemonInfoDisplayStruct *infoDisplay = sub_02092494(mon, monOTMatches, HEAP_ID_POKEMON_SUMMARY_SCREEN);
@@ -1110,7 +1133,18 @@ static void PrintTrainerMemo(Window *window, Pokemon *mon, BOOL monOTMatches)
         Text_AddPrinterWithParamsAndColor(window, FONT_SYSTEM, infoDisplay->unk_24.unk_04, 0, (infoDisplay->unk_24.unk_00 - 1) * 16, TEXT_SPEED_NO_TRANSFER, SUMMARY_TEXT_BLACK, NULL);
     }
 
-    if (infoDisplay->unk_2C.unk_04 != NULL) {
+    // Platinum Oxide: the memo's last line says when a Pokemon has fallen or
+    // was not its place's encounter. A hatched Pokemon's memo fills all nine
+    // lines, so there it takes the place of the favorite flavor.
+    u32 markTextID = GetNuzlockeMarkTextID(mon);
+
+    if (markTextID != MARK_TEXT_NONE) {
+        String *mark = MessageBank_GetNewStringFromNARC(NARC_INDEX_MSGDATA__PL_MSG, TEXT_BANK_POKETCH_NUZLOCKE, markTextID, HEAP_ID_POKEMON_SUMMARY_SCREEN);
+        Text_AddPrinterWithParamsAndColor(window, FONT_SYSTEM, mark, 0, (MEMO_LINES - 1) * 16, TEXT_SPEED_NO_TRANSFER, SUMMARY_TEXT_RED, NULL);
+        String_Free(mark);
+    }
+
+    if (infoDisplay->unk_2C.unk_04 != NULL && (markTextID == MARK_TEXT_NONE || infoDisplay->unk_2C.unk_00 != MEMO_LINES)) {
         Text_AddPrinterWithParamsAndColor(window, FONT_SYSTEM, infoDisplay->unk_2C.unk_04, 0, (infoDisplay->unk_2C.unk_00 - 1) * 16, TEXT_SPEED_NO_TRANSFER, SUMMARY_TEXT_BLACK, NULL);
     }
 

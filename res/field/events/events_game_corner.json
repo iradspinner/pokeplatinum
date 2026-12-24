@@ -272,6 +272,21 @@
             "x": 6,
             "z": 10,
             "y": 0
+        },
+        {
+            "id": "LOCALID_SPIN_MACHINE_WORKER",
+            "graphics_id": "OBJ_EVENT_GFX_WORKER",
+            "movement_type": "MOVEMENT_TYPE_LOOK_WEST",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "0",
+            "script": 24,
+            "initial_dir": 2,
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 12,
+            "z": 4,
+            "y": 0
         }
     ],
     "warp_events": [

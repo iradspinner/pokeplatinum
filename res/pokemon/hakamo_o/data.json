@@ -125,7 +125,10 @@
             "TM80",
             "TM81"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_VACUUM_WAVE",
+            "MOVE_IRON_HEAD"
+        ],
         "egg_moves": []
     },
     "evolutions": [

@@ -65,6 +65,7 @@
 #include "map_matrix.h"
 #include "map_object.h"
 #include "narc.h"
+#include "nuzlocke.h"
 #include "overlay_manager.h"
 #include "overworld_map_history.h"
 #include "persisted_map_features.h"
@@ -439,7 +440,7 @@ static BOOL FieldMap_ChangeZone(FieldSystem *fieldSystem)
             mapLabelWindowID--;
         }
 
-        MapNamePopUp_Show(fieldSystem->unk_04->mapPopup, newMapLabelTextID, mapLabelWindowID);
+        MapNamePopUp_Show(fieldSystem->unk_04->mapPopup, newMapLabelTextID, mapLabelWindowID, Nuzlocke_GetPlaceOfMap(newMapHeaderID));
     }
 
     return TRUE;

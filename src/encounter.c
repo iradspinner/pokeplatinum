@@ -38,6 +38,7 @@
 #include "journal.h"
 #include "location.h"
 #include "map_object.h"
+#include "nuzlocke.h"
 #include "party.h"
 #include "pc_boxes.h"
 #include "pokemon.h"
@@ -159,6 +160,7 @@ static void UpdateFieldSystemFromDTO(const FieldBattleDTO *dto, FieldSystem *fie
     }
 
     FieldBattleDTO_UpdateFieldSystem(dto, fieldSystem);
+    Nuzlocke_OnBattleEnd(fieldSystem->saveData, dto);
 }
 
 static BOOL FieldTask_Encounter(FieldTask *task)

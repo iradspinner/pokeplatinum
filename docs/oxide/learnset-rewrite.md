@@ -163,7 +163,8 @@ Totodile at 61; Annihilape, Feraligatr, Nidoking, Primeape and Tyranitar
 at 66), Petal Dance on 3 (Cherrim and Roselia at 45, Arboliva at 58), and
 Outrage on 10 (Hakamo-o and Jangmo-o at 61; Gabite, Goodra, Hisuian Goodra,
 Litten and Torracat at 66; Annihilape and Incineroar at 69; Kommo-o at
-70), Gabite's being a delay demon's prize.
+70). Gabite's prize for waiting is now Earthquake at 66, not Outrage, one
+level past the Galactic split's cap on purpose (Ian, 2026-12-23).
 
 ### 2. The thresholds
 
@@ -228,7 +229,7 @@ The others, kept unless Ian changes them:
   are gone, as ruled. Recommendation: move each out of the split it
   starts in, as Ian ruled for Charmander.
 - **Delay demons** (R19): four lines earned a payoff for holding a middle
-  stage past 66: Gabite learns Outrage, Pupitar and Croconaw Dragon Dance,
+  stage past 66: Gabite learns Outrage (Earthquake since), Pupitar and Croconaw Dragon Dance,
   Grotle Shell Smash. The generator gives a payoff only where it is big
   (an attack of 100 or more stronger than the final form's, or an SSS
   setup move the line is linked to), so Luxio's kind (the middle stage

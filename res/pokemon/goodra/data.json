@@ -156,7 +156,9 @@
             "TM85",
             "HM03"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_AQUA_TAIL"
+        ],
         "egg_moves": []
     },
     "evolutions": [],

@@ -7,6 +7,7 @@
 #include <fstream>
 #include <ios>
 #include <regex>
+#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <string_view>
@@ -52,8 +53,11 @@ void Json::ReadHeader(const string &_filename) {
 // Write header constants to the supplied file.
 // Print constants in the format `#define {name} {int value}` such that the
 // integer values are sequentially ordered starting from 0.
+// Platinum Oxide: a header whose text has not changed is left alone. Rewriting
+// it gave it a new date, so an edit to one Pokemon's data made the next build
+// recompile every file that includes the species names and link again.
 void Json::WriteHeader(const string &_filename) {
-    ofstream hstrm(_filename);
+    ostringstream hstrm;
     string guard(_filename);
     for (auto &c : guard) {
         switch (c) {
@@ -90,6 +94,14 @@ void Json::WriteHeader(const string &_filename) {
     hstrm << "\n";
     hstrm << "#endif // MSGENC_" << guard << "\n";
     hstrm.flush();
+
+    ifstream current(_filename);
+    ostringstream before;
+    before << current.rdbuf();
+    if (!current || before.str() != hstrm.str()) {
+        current.close();
+        ofstream(_filename) << hstrm.str();
+    }
 }
 
 // Read messages from JSON into memory to be converted

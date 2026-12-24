@@ -741,7 +741,7 @@ static void Evolution_ProcessEvolutionEffects(EvolutionData *evolutionData)
             Pokemon_SetValue(shedinja, MON_DATA_HELD_ITEM, &value);
             Pokemon_SetValue(shedinja, MON_DATA_MARKINGS, &value);
 
-            for (i = MON_DATA_SINNOH_CHAMP_RIBBON; i < MON_DATA_UNUSED_RIBBON_53 + 1; i++) {
+            for (i = MON_DATA_SINNOH_CHAMP_RIBBON; i < MON_DATA_FALLEN + 1; i++) {
                 Pokemon_SetValue(shedinja, i, &value);
             }
 

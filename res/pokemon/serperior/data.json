@@ -140,7 +140,9 @@
             "TM70",
             "TM86"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_HELPING_HAND"
+        ],
         "egg_moves": []
     },
     "evolutions": [],

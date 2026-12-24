@@ -782,7 +782,7 @@ static enum PartyMenuState PartyMenuCB_UseItem_RestoreHP(PartyMenuApplication *a
     StringTemplate_Format(application->template, application->tmpString, string);
     String_Free(string);
 
-    u32 summaryCondition = PokemonSummaryScreen_StatusIconAnimIdx(mon);
+    u32 summaryCondition = PokemonSummaryScreen_MenuStatusIconAnimIdx(mon);
     PartyMenu_DrawMemberStatusCondition(application, application->currPartySlot, summaryCondition);
 
     if (summaryCondition == SUMMARY_CONDITION_NONE) {
@@ -885,7 +885,7 @@ enum PartyMenuState PartyMenuCB_HandleSacredAsh(PartyMenuApplication *applicatio
         StringTemplate_Format(application->template, application->tmpString, string);
         String_Free(string);
 
-        application->partyMembers[application->currPartySlot].statusIcon = SUMMARY_CONDITION_NONE;
+        application->partyMembers[application->currPartySlot].statusIcon = PokemonSummaryScreen_MenuStatusIconAnimIdx(mon);
 
         PartyMenu_DrawMemberStatusCondition(application, application->currPartySlot, application->partyMembers[application->currPartySlot].statusIcon);
         PartyMenu_PrintMemberLevel(application, application->currPartySlot);
@@ -973,7 +973,7 @@ static enum PartyMenuState PartyMenuCB_UseItem_RareCandy(PartyMenuApplication *a
     StringTemplate_Format(application->template, application->tmpString, string);
     String_Free(string);
 
-    u32 summaryCondition = PokemonSummaryScreen_StatusIconAnimIdx(mon);
+    u32 summaryCondition = PokemonSummaryScreen_MenuStatusIconAnimIdx(mon);
     PartyMenu_DrawMemberStatusCondition(application, application->currPartySlot, summaryCondition);
 
     if (summaryCondition == SUMMARY_CONDITION_NONE) {

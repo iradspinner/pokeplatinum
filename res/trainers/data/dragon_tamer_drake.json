@@ -13,43 +13,49 @@
             "species": "SPECIES_DRAGONITE",
             "form": 0,
             "level": 60,
-            "item": null,
+            "item": "ITEM_LEFTOVERS",
             "moves": [
                 "MOVE_DRAGON_DANCE",
-                "MOVE_ROOST",
                 "MOVE_OUTRAGE",
-                "MOVE_EXTREME_SPEED"
+                "MOVE_EXTREME_SPEED",
+                "MOVE_ROOST"
             ],
             "iv_scale": 216,
-            "ball_seal": 0
+            "nature": "NATURE_CAREFUL",
+            "ball_seal": 0,
+            "ability": 1
         },
         {
             "species": "SPECIES_KINGDRA",
             "form": 0,
             "level": 60,
-            "item": null,
+            "item": "ITEM_SCOPE_LENS",
             "moves": [
-                "MOVE_ICE_BEAM",
+                "MOVE_FOCUS_ENERGY",
                 "MOVE_HYDRO_PUMP",
-                "MOVE_DRAGON_DANCE",
-                "MOVE_DRAGON_PULSE"
+                "MOVE_DRACO_METEOR",
+                "MOVE_ICE_BEAM"
             ],
             "iv_scale": 233,
-            "ball_seal": 0
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 2
         },
         {
             "species": "SPECIES_ALTARIA",
             "form": 0,
             "level": 60,
-            "item": null,
+            "item": "ITEM_PIXIE_PLATE",
             "moves": [
+                "MOVE_MOONBLAST",
                 "MOVE_FLAMETHROWER",
                 "MOVE_DRAGON_PULSE",
-                "MOVE_ROOST",
-                "MOVE_HIDDEN_POWER"
+                "MOVE_ROOST"
             ],
             "iv_scale": 247,
-            "ball_seal": 0
+            "nature": "NATURE_BOLD",
+            "ball_seal": 0,
+            "ability": 1
         }
     ],
     "messages": [

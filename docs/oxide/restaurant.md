@@ -64,7 +64,7 @@ The team was pitched with Crawdaunt and Arboliva. The checks found it far too ea
 | Roman | Miltank | 65 | Leftovers | Scrappy | Impish | Body Slam, High Horsepower, Milk Drink, Thunder Wave |
 | Roman | Vespiquen | 65 | Sharp Beak | Tinted Lens | Hasty | Attack Order, Air Slash, Tailwind, Heal Order |
 | Kylie | Ambipom | 64 | Silk Scarf | Technician | Jolly | Fake Out, Double Hit, Low Kick, Knock Off |
-| Kylie | Florges | 65 | Sitrus Berry | Flower Veil | Modest | Calm Mind, Moonblast, Energy Ball, Synthesis |
+| Kylie | Florges | 65 | Sitrus Berry | Magic Guard | Modest | Calm Mind, Moonblast, Energy Ball, Synthesis |
 | Kylie | Tsareena | 66 | Wide Lens | Sweet Veil | Adamant | Power Whip, Triple Axel, Close Combat, Swords Dance |
 
 **Bitter** (Sp. Def): thick special walls in a sandstorm.

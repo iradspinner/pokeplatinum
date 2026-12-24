@@ -51,6 +51,7 @@
             [ 32, "MOVE_NATURAL_GIFT" ],
             [ 35, "MOVE_DRAGON_BREATH" ],
             [ 40, "MOVE_BULLDOZE" ],
+            [ 41, "MOVE_ALLURING_VOICE" ],
             [ 46, "MOVE_REFRESH" ],
             [ 48, "MOVE_DRAGON_RUSH" ],
             [ 54, "MOVE_DRAGON_PULSE" ],

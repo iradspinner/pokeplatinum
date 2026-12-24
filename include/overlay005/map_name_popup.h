@@ -20,6 +20,7 @@ typedef struct MapNamePopUp {
     Window window;
     u8 xOffset;
     u8 windowID;
+    u8 place; // Platinum Oxide: the nuzlocke place, or NUZLOCKE_PLACE_NONE
     NNSG2dCharacterData *charData;
     void *tiles;
     MessageLoader *msgLoader;
@@ -28,7 +29,7 @@ typedef struct MapNamePopUp {
 
 MapNamePopUp *MapNamePopUp_Create(BgConfig *bgConfig);
 void MapNamePopUp_Destroy(MapNamePopUp *mapPopUp);
-void MapNamePopUp_Show(MapNamePopUp *mapPopUp, s32 mapLabelTextID, s32 mapLabelWindowID);
+void MapNamePopUp_Show(MapNamePopUp *mapPopUp, s32 mapLabelTextID, s32 mapLabelWindowID, u32 place);
 void MapNamePopUp_Hide(MapNamePopUp *mapPopUp);
 void FieldSystem_RequestLocationName(FieldSystem *fieldSystem);
 

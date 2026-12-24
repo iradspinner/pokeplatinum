@@ -45,6 +45,7 @@
             [ 32, "MOVE_ROCK_THROW" ],
             [ 34, "MOVE_COSMIC_POWER" ],
             [ 35, "MOVE_TWIN_BEAM" ],
+            [ 40, "MOVE_POWER_GEM" ],
             [ 42, "MOVE_HEAL_BLOCK" ],
             [ 45, "MOVE_PSYCHIC" ],
             [ 53, "MOVE_FUTURE_SIGHT" ],

@@ -12,7 +12,8 @@ move it to the bottom section with the date; when it fails, it becomes an
 Checks marked **(live)** need a local agent attached to melonDS over the GDB stub
 (the `debug-live` skill). Ian drives; the agent reads memory. Nothing here asks
 an agent to launch an emulator. A battle check that needs no eyes belongs in the
-self-playing kit instead (`self-test.md`), which a cloud thread runs.
+self-playing kit instead (`self-test.md`), and a story, event or item check in
+the save maker (`save-maker.md`). A cloud thread runs both.
 
 ## The first five splits, in play order (compiled 2026-10-31)
 
@@ -90,6 +91,14 @@ how many of your Pokemon faint in each.
   list; a purchase ticks; a faint marks the Pokemon dead and names what did
   it; in a double battle both teams show; and the place changes as you cross
   to the next map.
+- [ ] **OxiDex Live holds the checks and your notes** (2026-12-23). On
+  "Items and encounters", the third panel lists the checks to make in the
+  place you stand in, and changes as you cross into the next place. After a
+  boss, "Team and fights" offers "Rate" beside the next fight: the rating and
+  a note save, the Pokemon that fell and what felled it are filled in for
+  you, and the Alpha tab shows the same rating and note on that boss's row.
+  When this passes, the Alpha tab can leave the bar (the tracker's Scheduled
+  list).
 
 ## 2. The test kit ROM
 
@@ -538,6 +547,34 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   City): most catches are the opposite gender. Fished Shellos match the sea of
   their map: pink in the west (Route 218), blue in the east (Route 222).
 
+- [ ] **The nuzlocke rules** (landed 2026-12-23, Ian;
+  [nuzlocke-rules.md](nuzlocke-rules.md)). A cloud thread saw every screen of
+  these three entries in its emulator on 2026-12-23, except where an entry
+  says "not seen yet"; Ian still looks at them.
+  On a new game: the Route 202 scene explains the rules after the Poke Balls,
+  asks once, and ends as before with either answer. On any save: the PC's
+  Misc. menu has "Nuzlocke Rules", which turns them on and off.
+  With the rules on, walk onto a route: the banner says "Route 202: open",
+  inside the frame, and "used" after a catch or a new Pokemon that fainted or
+  got away (the catch itself not seen yet).
+- [ ] **The Nuzlocke app** (same branch): it comes with the Poketch, or at once
+  when the rules are turned on later. The first page fits, names the right cap
+  and fight, and follows the player from route to route. The right half turns
+  the page forward, the left half back, and each place has the right catch.
+- [ ] **The mark of the fallen** (same branch): let a Pokemon faint, win, and heal
+  it. It still says FNT in the party and the summary, with "Fallen: can't
+  battle" on the memo's last line, and it is see-through in the boxes with its
+  name in red. In the next battle it looks like any other (not seen yet). Catch a second
+  Pokemon on one route: its memo says "2nd catch: can't battle".
+- [ ] **The comeback spin** (landed 2026-12-23, Ian;
+  [comeback-spin.md](comeback-spin.md)). A cloud thread played both counters in
+  its emulator on 2026-12-23 with Pokemon marked as fallen by hand; a spin
+  earned by real deaths is not seen yet. After one or two deaths Felicity in
+  Jubilife TV says how many more it takes. After three she offers the spin:
+  one reel at once, or two after the next Badge. The prize joins the party, its
+  memo names the fallen one's place, and the Nuzlocke app lists it there. In
+  Veilstone's Game Corner the worker by the slot machines offers the same.
+
 ## 4. The ordinary ROM, mid-game
 
 - [ ] **Barry 3 at the Route 209 gate** (`overseer-barry-pool`, `archive/splits/barry-pool.md`,
@@ -562,6 +599,9 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   through, and mind your step!" On the test kit: a new kit game's Veilstone
   warp (no badges) for the first half; then "Route 208, all badges", Fly
   back to Twinleaf, and the bedroom's Veilstone warp again for the second.
+  In the cloud emulator on 2026-12-24 (`save-maker.md`) all three columns
+  stopped the player before the badge and let him through after it. Left:
+  talking to him, before and after.
 - [ ] **The Veilstone tag battle, Officers Tyche and Hermes** (`overseer-tyche-hermes-1`,
   `archive/splits/tyche-hermes-1.md`), after Maylene's badge, with the party at or under the
   honour cap of 42, which runs to Barry 4 (their aces are at 41). The north warehouse grunt is a female grunt; the scene's
@@ -700,9 +740,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   G-ARTICUNO, G-ZAPDOS, G-MOLTRES, M-GYARADOS, M-LOPUNNY, H-SLIGGOO, H-GOODRA
   and ZYGARDE-10. A Pokemon already caught as "-----" in an older save keeps
   that nickname until the Name Rater in Eterna City renames it.
-- [ ] Snowpoint ferry, before Galactic HQ: the sailor refuses with the line
-  about Team Galactic. After HQ it sails, and the first voyage plays Cynthia's
-  scene.
 - [ ] Fight Area without the Beacon Badge: the rival walks you to Volkner and
   Flint, Volkner turns the challenge down, the rival says he will wait, Buck
   introduces himself and leaves in a fade. Route 225 is open. Talking to the
@@ -1034,6 +1071,26 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   boulders gives TM18.
 - [ ] **The Fight Area tag's new teams**: Raichu and Infernape both use Fake
   Out, and Torkoal's sun is up before the others' Solar Beams.
+- [x] **A move tutor's menu opens** (`claude/project-thread-7padtc`, Ian,
+  2026-12-24). Pick a Pokemon at a tutor: the list of moves shows, and the
+  game carries on after a choice.
+  **Passed 2026-12-24** in the cloud emulator, at Snowpoint's tutor from a
+  made save: the ROM before the fix froze there, and the fixed one showed
+  Snore, Synthesis and Exit, then "You don't have enough Shards." The other
+  two houses run the same code.
+- [x] **A tutor teaches each move once, for eight shards** (the same branch).
+  **Passed 2026-12-24** in the cloud emulator, at Snowpoint's tutor: Torterra
+  learns Synthesis, two shards of each color go, and asked again he has nothing
+  to teach it.
+- [ ] **An item handed over with Trick is not doubled** (the same branch). Give
+  a Pokemon that knows Trick or Switcheroo an item, use the move on a wild
+  Pokemon holding nothing, and catch it. After the battle your Pokemon holds
+  the item and the caught one holds nothing, in the party and, with a full
+  party, in the box.
+- [ ] **The new defeat lines** (the same branch): Officer Argo on Mt. Coronet
+  6F, Dawn or Lucas on Routes 202 and 207 and Victory Road, Cheryl, Mira,
+  Riley, Buck, Marley and Palmer as each is beaten, and Cyrus beside Giratina.
+  Each says a line, and none is cut off.
 
 ## 5. The ordinary ROM, after the League
 
@@ -1614,3 +1671,8 @@ no game played.
 - [ ] **The Battleground's gifts** (`claude/project-thread-np29nh`, Ian,
   2026-12-22): each of the six partners gives five Sitrus Berries, and the line
   says so.
+- [x] Snowpoint ferry, before Galactic HQ: the sailor refuses with the line
+  about Team Galactic. After HQ it sails, and the first voyage plays Cynthia's
+  scene.
+  **Passed 2026-12-24** in the cloud emulator, both halves, from made saves
+  (`save-maker.md`).

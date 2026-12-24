@@ -42,6 +42,10 @@
             [ 34, "MOVE_SWAGGER" ],
             [ 40, "MOVE_CLEAR_SMOG" ],
             [ 42, "MOVE_SWIFT" ],
+            [ 45, "MOVE_ICE_BEAM" ],
+            [ 49, "MOVE_FLAMETHROWER" ],
+            [ 54, "MOVE_SURF" ],
+            [ 57, "MOVE_TRI_ATTACK" ],
             [ 64, "MOVE_THUNDER_WAVE" ]
         ],
         "by_tm": [

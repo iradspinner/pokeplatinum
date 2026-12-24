@@ -52,6 +52,7 @@
             [ 30, "MOVE_KARATE_CHOP" ],
             [ 37, "MOVE_DISCHARGE" ],
             [ 43, "MOVE_THUNDERBOLT" ],
+            [ 48, "MOVE_BRICK_BREAK" ],
             [ 52, "MOVE_SCREECH" ],
             [ 54, "MOVE_FIRE_PUNCH" ],
             [ 56, "MOVE_ICE_PUNCH" ],

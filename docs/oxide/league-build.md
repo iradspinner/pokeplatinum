@@ -46,7 +46,7 @@ Optional, cap 71. Volkner brings plain speed and power, opening with Raichu's Fa
 | Pokemon | Lv | Item | Ability | Nature | Moves |
 |---|---:|---|---|---|---|
 | Togedemaru | 70 | Focus Sash | Lightning Rod | Jolly | Fake Out, Nuzzle, Iron Head, U-turn |
-| Florges | 70 | Leftovers | Flower Veil | Calm | Moonblast, Helping Hand, Wish, Energy Ball |
+| Florges | 70 | Leftovers | Magic Guard | Calm | Moonblast, Helping Hand, Wish, Energy Ball |
 | Serperior | 70 | Miracle Seed | Contrary | Timid | Leaf Storm, Glare, Dragon Pulse, Knock Off |
 | Greninja | 70 | Expert Belt | Protean | Rash | Hydro Pump, Ice Beam, Dark Pulse, Water Shuriken |
 | Stakataka | 70 | Shuca Berry | Beast Boost | Lax | Wide Guard, Rock Slide, Gyro Ball, Body Press |

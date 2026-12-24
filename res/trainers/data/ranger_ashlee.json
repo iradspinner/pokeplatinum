@@ -10,52 +10,55 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_LINOONE",
-            "form": 0,
-            "level": 55,
-            "item": null,
-            "moves": [
-                "MOVE_SLASH",
-                "MOVE_REST",
-                "MOVE_BELLY_DRUM",
-                "MOVE_FLING"
-            ],
-            "iv_scale": 244,
-            "ball_seal": 0,
-            "ability": 0,
-            "gender": null
-        },
-        {
             "species": "SPECIES_ARBOK",
             "form": 0,
             "level": 55,
-            "item": null,
+            "item": "ITEM_BLACK_SLUDGE",
             "moves": [
                 "MOVE_GLARE",
+                "MOVE_GUNK_SHOT",
                 "MOVE_ICE_FANG",
-                "MOVE_FIRE_FANG",
-                "MOVE_GUNK_SHOT"
+                "MOVE_FIRE_FANG"
             ],
             "iv_scale": 226,
             "ball_seal": 0,
-            "ability": 0,
-            "gender": null
+            "ability": 1,
+            "gender": null,
+            "nature": "NATURE_LAX"
+        },
+        {
+            "species": "SPECIES_LINOONE",
+            "form": 0,
+            "level": 55,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_BELLY_DRUM",
+                "MOVE_EXTREME_SPEED",
+                "MOVE_THROAT_CHOP",
+                "MOVE_SEED_BOMB"
+            ],
+            "iv_scale": 244,
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null,
+            "nature": "NATURE_ADAMANT"
         },
         {
             "species": "SPECIES_SKARMORY",
             "form": 0,
             "level": 55,
-            "item": null,
+            "item": "ITEM_ROCKY_HELMET",
             "moves": [
-                "MOVE_STEEL_WING",
                 "MOVE_BRAVE_BIRD",
-                "MOVE_ROOST",
-                "MOVE_NIGHT_SLASH"
+                "MOVE_STEEL_WING",
+                "MOVE_WHIRLWIND",
+                "MOVE_ROOST"
             ],
             "iv_scale": 214,
             "ball_seal": 0,
-            "ability": 0,
-            "gender": null
+            "ability": 1,
+            "gender": null,
+            "nature": "NATURE_IMPISH"
         }
     ],
     "messages": [

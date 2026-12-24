@@ -250,6 +250,8 @@ for _m, _why in (("game_corner", "Dahlia, the Arcade Star, added inside the entr
     _why += " (Ian, 2026-10-31)"
     DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; " + _why
                                 if f"events_{_m}" in DIVERGED else _why)
+# The comeback spin's machine stands by the slot machines (docs/oxide/comeback-spin.md).
+DIVERGED["events_game_corner"] += "; then the comeback spin's worker added (Ian, 2026-12-23)"
 # Route 214's gate from Veilstone is closed until the Cobble Badge (Ian,
 # 2026-10-31; bulk_scripts.py says why): a policeman beside the corridor, and
 # a trigger across its mouth that runs only without the badge. The base ROM

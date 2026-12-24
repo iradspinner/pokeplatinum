@@ -125,7 +125,11 @@
             "TM91",
             "TM92"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_MAGNET_RISE",
+            "MOVE_SUPERPOWER",
+            "MOVE_IRON_HEAD"
+        ],
         "egg_moves": [
             "MOVE_BODY_PRESS"
         ]

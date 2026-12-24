@@ -135,6 +135,7 @@
 #include "message_util.h"
 #include "network_icon.h"
 #include "npc_trade_task.h"
+#include "nuzlocke.h"
 #include "party.h"
 #include "pc_boxes.h"
 #include "persisted_map_features_init.h"
@@ -170,6 +171,7 @@
 #include "scrcmd_jubilife_lottery.h"
 #include "scrcmd_money.h"
 #include "scrcmd_mystery_gift.h"
+#include "scrcmd_nuzlocke_spin.h"
 #include "scrcmd_party.h"
 #include "scrcmd_party_mon_moves.h"
 #include "scrcmd_shop.h"
@@ -447,6 +449,7 @@ static BOOL ScrCmd_GauntletStepOnLine(ScriptContext *ctx);
 static BOOL ScrCmd_GauntletIsOpen(ScriptContext *ctx);
 static BOOL ScrCmd_GetHiddenTeam(ScriptContext *ctx);
 static BOOL ScrCmd_HealLivingParty(ScriptContext *ctx);
+static BOOL ScrCmd_SetNuzlockeRules(ScriptContext *ctx);
 static BOOL ScrCmd_StartLegendaryBattle(ScriptContext *ctx);
 static BOOL ScrCmd_StartFatefulEncounter(ScriptContext *ctx);
 static BOOL ScrCmd_StartFirstBattle(ScriptContext *ctx);
@@ -7203,5 +7206,11 @@ static BOOL ScrCmd_GetHiddenTeam(ScriptContext *ctx)
 static BOOL ScrCmd_HealLivingParty(ScriptContext *ctx)
 {
     Party_HealLivingMembers(SaveData_GetParty(ctx->fieldSystem->saveData));
+    return FALSE;
+}
+
+static BOOL ScrCmd_SetNuzlockeRules(ScriptContext *ctx)
+{
+    Nuzlocke_SetOn(ctx->fieldSystem->saveData, ScriptContext_GetVar(ctx));
     return FALSE;
 }

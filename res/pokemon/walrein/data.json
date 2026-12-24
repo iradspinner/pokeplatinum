@@ -55,6 +55,7 @@
             [ 52, "MOVE_ICE_BEAM" ],
             [ 54, "MOVE_BRICK_BREAK" ],
             [ 56, "MOVE_BULLDOZE" ],
+            [ 57, "MOVE_SURF" ],
             [ 61, "MOVE_YAWN" ],
             [ 63, "MOVE_ROCK_TOMB" ],
             [ 69, "MOVE_BODY_PRESS" ],

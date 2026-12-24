@@ -50,6 +50,7 @@
             [ 33, "MOVE_AMNESIA" ],
             [ 38, "MOVE_TAKE_DOWN" ],
             [ 43, "MOVE_SUPER_FANG" ],
+            [ 45, "MOVE_LIQUIDATION" ],
             [ 48, "MOVE_SUPERPOWER" ],
             [ 50, "MOVE_ICE_FANG" ],
             [ 53, "MOVE_CURSE" ],
