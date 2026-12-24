@@ -66,10 +66,10 @@
             "level": 57,
             "item": "ITEM_SOFT_SAND",
             "moves": [
-                "MOVE_EARTHQUAKE",
-                "MOVE_DRAGON_TAIL",
-                "MOVE_ICE_SHARD",
-                "MOVE_KNOCK_OFF"
+                "MOVE_DEFENSE_CURL",
+                "MOVE_ROLLOUT",
+                "MOVE_STOMPING_TANTRUM",
+                "MOVE_PLAY_ROUGH"
             ],
             "iv_scale": 255,
             "nature": "NATURE_SASSY",

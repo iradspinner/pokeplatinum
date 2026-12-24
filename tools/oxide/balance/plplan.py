@@ -1046,6 +1046,7 @@ class Planner:
         self.last_end = None     # the last play-out's final position
         self.last_parts = None   # the last weighing's (chance of losing, faints) per option
         self.choices = None      # with a list: every decision kept for the stand-in player (record_choice)
+        self.seen = None         # with a list: a copy of the battle at every decision (pltune)
 
     def tables(self, b):
         """plfeat's per-fight tables for b's fight, made once per fight."""
@@ -1210,6 +1211,8 @@ class Planner:
     def decide(self, b):
         """The turn's action."""
         self.decisions += 1
+        if self.seen is not None:
+            self.seen.append(clone(b))
         key = _mix(self.seed, "turn", self.decisions)
         acts = options(b)
         if len(acts) == 1:
@@ -1315,20 +1318,22 @@ def real_turn(b, a, rng):
     return aa
 
 
-def play(st, team, boss_keys, flags, lead, seed, cfg, luck="real", log=None, record=None):
+def play(st, team, boss_keys, flags, lead, seed, cfg, luck="real", log=None, record=None, seen=None):
     """One run on the harness's dice for this seed, the world's luck `luck`
     ("real", or "unlucky" for the stress test; the planner itself always
     reckons at real odds): {"clean", "won", "deaths", "faints" [(fainted,
     foe out)], "seconds", "decisions", "notes"}. With `log`, each turn is
     written to it with the options the planner weighed; with `record` (a
     list), each turn's whole outcome is appended to it, for plspeed's
-    seed-for-seed comparison."""
+    seed-for-seed comparison; with `seen` (a list), a copy of the battle at
+    each of the player's decisions."""
     reset()                  # each fight starts with empty caches, so memory stays bounded
     rng = random.Random(seed)
     b = make_battle(st, team, boss_keys, flags, lead)
     b.dice = pl.RunDice(rng, luck=luck)
     b.rng = rng
     planner = Planner(seed, **cfg)
+    planner.seen = seen
     _REAL.update(b=b, planner=planner)
     faints = []
     t0 = time.perf_counter()

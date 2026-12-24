@@ -15,10 +15,10 @@
             "level": 50,
             "item": "ITEM_METAL_COAT",
             "moves": [
-                "MOVE_BULLET_PUNCH",
-                "MOVE_U_TURN",
-                "MOVE_KNOCK_OFF",
-                "MOVE_SWORDS_DANCE"
+                "MOVE_METAL_CLAW",
+                "MOVE_X_SCISSOR",
+                "MOVE_WING_ATTACK",
+                "MOVE_FOCUS_ENERGY"
             ],
             "iv_scale": 208,
             "nature": "NATURE_BRAVE",
@@ -49,9 +49,9 @@
             "item": "ITEM_LIFE_ORB",
             "moves": [
                 "MOVE_AURA_SPHERE",
-                "MOVE_FLASH_CANNON",
-                "MOVE_VACUUM_WAVE",
-                "MOVE_DARK_PULSE"
+                "MOVE_PSYCHIC",
+                "MOVE_CALM_MIND",
+                "MOVE_DRAGON_PULSE"
             ],
             "iv_scale": 208,
             "nature": "NATURE_HASTY",
@@ -64,10 +64,10 @@
             "level": 51,
             "item": "ITEM_ASSAULT_VEST",
             "moves": [
-                "MOVE_WILD_CHARGE",
-                "MOVE_BRICK_BREAK",
-                "MOVE_ICE_PUNCH",
-                "MOVE_FAKE_OUT"
+                "MOVE_NUZZLE",
+                "MOVE_THUNDEROUS_KICK",
+                "MOVE_SUPER_FANG",
+                "MOVE_QUICK_ATTACK"
             ],
             "iv_scale": 208,
             "nature": "NATURE_NAIVE",
