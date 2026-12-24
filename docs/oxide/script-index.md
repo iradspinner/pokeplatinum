@@ -7201,11 +7201,11 @@ Scripts nothing reaches: script 1 `GalacticHQLaboratory_ScientistM` (line 10).
 Trainer battles:
 
 - TRAINER_GAME_CORNER_CHALLENGER (Rocco, level 37, 3 Pokemon), sees the player. Added by Oxide (483932033). `events_game_corner.json:250`
-- StartTrainerBattle: against TRAINER_DUMMY_007 (Dahlia, level 40, 6 Pokemon), by name. Added by Oxide (36da16866). `scripts_game_corner.s:331`
+- StartTrainerBattle: against TRAINER_DUMMY_007 (Dahlia, level 40, 6 Pokemon), by name. Added by Oxide (36da16866). `scripts_game_corner.s:332`
 
 Items given:
 
-- set by AddVar x1. Added by Oxide (db3d896ed). `scripts_game_corner.s:359`
+- set by AddVar x1. Added by Oxide (db3d896ed). `scripts_game_corner.s:360`
 
 Flags:
 
@@ -7342,7 +7342,7 @@ Gone from vanilla: flag FLAG_CAUGHT_ARCEUS (check).
 
 Items given:
 
-- ITEM_MASTER_BALL if VAR_0x8008 == 5, ITEM_ULTRA_BALL if VAR_0x8008 == 1, ITEM_EXP_SHARE if VAR_0x8008 == 3, ITEM_MAX_REVIVE if VAR_0x8008 == 4, ITEM_PP_UP if VAR_0x8008 == 2 x1. Vanilla. `scripts_jubilife_tv_1f.s:154`
+- ITEM_MASTER_BALL if VAR_0x8008 == 5, ITEM_ULTRA_BALL if VAR_0x8008 == 1, ITEM_EXP_SHARE if VAR_0x8008 == 3, ITEM_MAX_REVIVE if VAR_0x8008 == 4, ITEM_PP_UP if VAR_0x8008 == 2 x1. Vanilla. `scripts_jubilife_tv_1f.s:175`
 
 Flags:
 
@@ -7354,7 +7354,7 @@ Variables:
 - Set: VAR_LOTTERY_PRIZE_ITEM.
 - Checked: VAR_LOTTERY_PRIZE_ITEM.
 
-Scripts nothing reaches: script 1 `JubilifeTV1F_Dummy1` (line 19), script 3 `JubilifeTV1F_Dummy3` (line 26), script 7 `JubilifeTV1F_Dummy7` (line 188).
+Scripts nothing reaches: script 1 `JubilifeTV1F_Dummy1` (line 19), script 3 `JubilifeTV1F_Dummy3` (line 26), script 7 `JubilifeTV1F_Dummy7` (line 209).
 
 ### Jubilife Tv 2F
 
@@ -8263,13 +8263,13 @@ A shared script file: other scripts, events and the engine start it by number.
 
 Static and legendary battles:
 
-- StartHoneyTreeBattle: the honey tree's Pokemon. Vanilla. `scripts_common.s:675`
+- StartHoneyTreeBattle: the honey tree's Pokemon. Vanilla. `scripts_common.s:676`
 
 Items given:
 
-- set elsewhere xset elsewhere. Vanilla. `scripts_common.s:774`
-- ITEM_RARE_CANDY xset by SubVar. Added by Oxide (a09cb6669). `scripts_common.s:837`
-- set elsewhere xset elsewhere. Vanilla. `scripts_common.s:1018`
+- set elsewhere xset elsewhere. Vanilla. `scripts_common.s:775`
+- ITEM_RARE_CANDY xset by SubVar. Added by Oxide (a09cb6669). `scripts_common.s:838`
+- set elsewhere xset elsewhere. Vanilla. `scripts_common.s:1019`
 
 Flags:
 
@@ -8284,7 +8284,7 @@ Variables:
 
 Gone from vanilla: flag FLAG_MET_BEBE (check).
 
-Scripts nothing reaches: script 5 `Common_Entry4` (line 133), script 8 `Common_Entry7` (line 152), script 11 `Common_Entry10` (line 172), script 12 `Common_Entry11` (line 174), script 23 `Common_Entry22` (line 267), script 24 `Common_Entry23` (line 269), script 25 `Common_Entry24` (line 276), script 27 `Common_Entry26` (line 289).
+Scripts nothing reaches: script 5 `Common_Entry4` (line 134), script 8 `Common_Entry7` (line 153), script 11 `Common_Entry10` (line 173), script 12 `Common_Entry11` (line 175), script 23 `Common_Entry22` (line 268), script 24 `Common_Entry23` (line 270), script 25 `Common_Entry24` (line 277), script 27 `Common_Entry26` (line 290).
 
 Could not read: 8 commands with no name, 4 variables set elsewhere.
 
