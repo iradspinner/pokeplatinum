@@ -955,6 +955,7 @@ PERSONAL_ABILITIES_DIVERGED = {
     321: ((46, 41), "Wailord: Pressure and Water Veil (Ian, 2026-09-29)"),
     475: ((52, 80), "Gallade: Hyper Cutter and Steadfast, as Kaizo's ROM has (Ian, 2026-09-29)"),
     99: ((52, 125), "Kingler: Hyper Cutter and Sheer Force; Shell Armor is hidden (Ian, 2026-09-29)"),
+    471: ((246, 246), "Glaceon: Ice Scales in place of Snow Cloak (Ian, 2026-12-24)"),
     472: ((52, 8), "Gliscor: Hyper Cutter and Sand Veil, as Gligar (Ian, 2026-12-23)"),
 }
 

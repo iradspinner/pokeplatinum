@@ -165,6 +165,10 @@ halves("8/fluffy", "Fluffy halves contact", *pair("dubwool", "fluffy"), foe("tac
 halves("8/fluffy/fire", "Fluffy doubles Fire", *pair("dubwool", "fluffy"), EMBER, 1.7, 2.4)
 halves("8/ice scales", "Ice Scales halves special hits", *pair("frosmoth", "ice scales"), SWIFT, .4, .62)
 halves("8/ice scales/physical", "Ice Scales leaves physical hits alone", *pair("frosmoth", "ice scales"), foe("tackle", species="porygon", level=60), .8, 1.25)
+# Glaceon with no ability named, so it fights with the one its own data gives it (Ian, 2026-12-24).
+GLACEON = mon("glaceon", ["splash"], level=100), mon("glaceon", ["splash"], level=100, ability="battle armor")
+halves("8/ice scales/glaceon", "Glaceon's own ability is Ice Scales", *GLACEON, SWIFT, .4, .62)
+halves("8/ice scales/glaceon/physical", "Glaceon takes physical hits in full", *GLACEON, foe("tackle", species="porygon", level=60), .8, 1.25)
 lines("8/water bubble", "Water Bubble", user("araquanid", "water bubble", "splash"), foe("will-o-wisp", species="gengar"), [1, 1, 1], ["Water Bubble prevents burns!"])
 
 
