@@ -80,7 +80,7 @@ Rules 4, 6 and 7 are the ones you can use, and all three turn on your last hit.
 
 "Last hit" means an attack of yours that landed after the AI's Pokemon last acted. So you get one from a Pokemon that moves after it, or by hitting it as it comes in. When your Pokemon moves first, the AI's Pokemon acts afterwards and the hit is forgotten, so a Pokemon slower than yours almost never switches.
 
-The attack does not have to do anything. One the target is immune to still counts, and so by the code does one that misses. A status move does not. Hidden Power and Judgment count for rule 4 as Normal, whatever their real type.
+The attack does not have to do anything. One the target is immune to still counts, and so does one that misses. A status move does not. Hidden Power and Judgment count for rule 4 as Normal, whatever their real type.
 
 These are the odds that a teammate comes in under rules 6 and 7:
 
@@ -155,7 +155,7 @@ And these do not hold in vanilla either, from reading both versions of the code:
 |---|---|
 | The switch odds are for each teammate | They are for each super-effective move, so a teammate with two has two chances |
 | Natural Cure with no hit switches half the time | 7 times in 8, because a second and third roll follow |
-| A move that missed or failed does not count as the last hit | It counts. In the game, an attack that did nothing brought in the immune teammate in 4 of 8 fights |
+| A move that missed or failed does not count as the last hit | It counts. In the game, an attack that missed brought in the immune teammate in 5 of 13 fights, and one that did nothing in 4 of 8 |
 | A Speed tie is a coin flip between faster and slower | "Faster" half the time and "tie" the other half. Rules that ask for "slower" never fire on a tie |
 
 ## Every change from vanilla
