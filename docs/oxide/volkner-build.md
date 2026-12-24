@@ -43,7 +43,8 @@ The random player shows that the team works, and says nothing useful about how h
 
 ## Open, for Ian
 
-- Emolga's Encore did not come out in 48 fights. The AI uses Encore only after a move on its own list, mostly status and setup moves, and these players only attacked. It should punish a setup turn, but Follow Me, his idea for that slot, would act every fight.
+- Emolga's Encore did not come out in 48 fights. The AI uses Encore only after a move on its own list, mostly status and setup moves, and these players only attacked. Taunt already stops a setup turn, so Encore mostly repeats it. Follow Me, his idea for that slot, was played over the same 24 fights on today's AI: Emolga used it 11 times, in 9 of the 19 fights it entered, and the Red Card went off 8 times where it had 3. Volkner won 11 of the 12 random fights either way, and 7 of the 12 planned openings where he had won 10, too few fights to call a difference. The branch holds Encore until he chooses.
 - Electivire is four attacks of four types, the shape he called out the same night as repeated across late teams. It is the ace and his approved sheet, so it stays unless he says otherwise.
 - The Fight Area tag's Volkner half brings Raichu, Rotom and Electivire again. It was built before this team and may want other Pokemon now.
+- Rich Boy Trey on Route 222 has had five Pokemon since the League build, so nothing is left to do there.
 - The player's best opening is two Earthquake users, which drop Lanturn on turn 1. An Air Balloon on Lanturn in place of Leftovers is the lever if that proves too easy.
