@@ -2,7 +2,7 @@
 
 Each gravestone in the Lost Tower carries one of the Pokemon this run has lost
 (Ian, 2026-12-24: the idea "absolute yes, slam dunk", then one Pokemon to a
-stone). Built on `claude/project-thread-uq01ox`; not landed until Ian says so.
+stone), landed on his word the same day.
 
 Facing a stone and pressing A plays the Pokemon's cry and gives its nickname
 and species, its level, where it was met and, when the save knows, what it
