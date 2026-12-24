@@ -50,10 +50,10 @@
             "level": 66,
             "item": "ITEM_LIFE_ORB",
             "moves": [
-                "MOVE_THUNDERBOLT",
                 "MOVE_DRAGON_PULSE",
-                "MOVE_POWER_GEM",
-                "MOVE_FOCUS_BLAST"
+                "MOVE_DISCHARGE",
+                "MOVE_CONFUSE_RAY",
+                "MOVE_SIGNAL_BEAM"
             ],
             "iv_scale": 255,
             "nature": "NATURE_MODEST",

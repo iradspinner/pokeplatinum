@@ -47,10 +47,10 @@
             "level": 53,
             "item": "ITEM_TOXIC_ORB",
             "moves": [
-                "MOVE_SEED_BOMB",
-                "MOVE_MACH_PUNCH",
-                "MOVE_ROCK_TOMB",
-                "MOVE_SPORE"
+                "MOVE_LEECH_SEED",
+                "MOVE_FORCE_PALM",
+                "MOVE_BULLET_SEED",
+                "MOVE_CHARM"
             ],
             "iv_scale": 255,
             "nature": "NATURE_NAIVE",

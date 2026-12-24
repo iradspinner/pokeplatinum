@@ -47,10 +47,10 @@
             "level": 58,
             "item": "ITEM_LUM_BERRY",
             "moves": [
-                "MOVE_FACADE",
-                "MOVE_CLOSE_COMBAT",
-                "MOVE_CRUNCH",
-                "MOVE_SWORDS_DANCE"
+                "MOVE_CROSS_CHOP",
+                "MOVE_SHADOW_CLAW",
+                "MOVE_TAKE_DOWN",
+                "MOVE_SCARY_FACE"
             ],
             "iv_scale": 230,
             "nature": "NATURE_BRAVE",

@@ -31,10 +31,10 @@
             "level": 50,
             "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_STEALTH_ROCK",
-                "MOVE_POWER_GEM",
-                "MOVE_EARTH_POWER",
-                "MOVE_THUNDER_WAVE"
+                "MOVE_DISCHARGE",
+                "MOVE_ANCIENT_POWER",
+                "MOVE_TAUNT",
+                "MOVE_FLASH_CANNON"
             ],
             "iv_scale": 244,
             "nature": "NATURE_SASSY",

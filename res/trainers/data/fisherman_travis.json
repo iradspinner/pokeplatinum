@@ -49,10 +49,10 @@
             "level": 39,
             "item": "ITEM_SOFT_SAND",
             "moves": [
-                "MOVE_EARTHQUAKE",
-                "MOVE_WATERFALL",
-                "MOVE_STONE_EDGE",
-                "MOVE_CURSE"
+                "MOVE_CURSE",
+                "MOVE_AQUA_TAIL",
+                "MOVE_BULLDOZE",
+                "MOVE_ZEN_HEADBUTT"
             ],
             "iv_scale": 251,
             "nature": "NATURE_BRAVE",
