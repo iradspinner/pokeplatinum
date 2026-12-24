@@ -1,21 +1,101 @@
 {
-    "name": "Angelica",
-    "class": "TRAINER_CLASS_LASS",
+    "name": "Fern",
+    "class": "TRAINER_CLASS_AROMA_LADY",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_CHECK_HP"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_RATTATA",
+            "species": "SPECIES_SUNKERN",
             "form": 0,
-            "level": 5,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 18,
+            "item": "ITEM_BIG_ROOT",
+            "moves": [
+                "MOVE_MEGA_DRAIN",
+                "MOVE_LEECH_SEED",
+                "MOVE_GROWTH",
+                "MOVE_LIGHT_SCREEN"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_ODDISH",
+            "form": 0,
+            "level": 18,
+            "item": "ITEM_BLACK_SLUDGE",
+            "moves": [
+                "MOVE_ACID",
+                "MOVE_GRASS_KNOT",
+                "MOVE_STUN_SPORE",
+                "MOVE_CHARM"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_COMBEE",
+            "form": 0,
+            "level": 18,
+            "item": "ITEM_SILVERPOWDER",
+            "moves": [
+                "MOVE_BUG_BITE",
+                "MOVE_AIR_CUTTER",
+                "MOVE_PURSUIT"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_HASTY",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_SHROOMISH",
+            "form": 0,
+            "level": 19,
+            "item": "ITEM_TOXIC_ORB",
+            "moves": [
+                "MOVE_BULLET_SEED",
+                "MOVE_MACH_PUNCH",
+                "MOVE_SYNTHESIS"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_IMPISH",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
         }
     ],
-    "messages": []
+    "messages": [
+        {
+            "type": "TRMSG_PRE_BATTLE",
+            "en_US": [
+                "Do mind the flower bed, dear.\r"
+            ]
+        },
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "Oh, you’ve trampled the petals."
+            ]
+        },
+        {
+            "type": "TRMSG_POST_BATTLE",
+            "en_US": [
+                "A garden wins slowly, dear. It\n",
+                "drinks a little at a time."
+            ]
+        }
+    ]
 }

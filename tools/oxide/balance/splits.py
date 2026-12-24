@@ -386,6 +386,11 @@ TRAINER_SPLITS = {
     # 101) fights only once Lake Acuity's scene has played.
     **{c: "HQ" for c in ("TRAINER_HIKER_ALEXANDER", "TRAINER_DRAGON_TAMER_PATRICK",
                          "TRAINER_DUMMY_109", "TRAINER_DUMMY_101")},
+    # School Kid Bram (free slot 253) stands in Ravaged Path past the rocks
+    # that Rock Smash clears, so he is first met in Gardenia's split, though
+    # the path's south half opens in Roark's (Ian, 2026-12-24;
+    # docs/oxide/unused-pokemon.md).
+    "TRAINER_DUMMY_253": "Gardenia",
     # The second half of Charon's hidden team, which the engine swaps in place
     # by place (src/trainer_data.c), so no script names it (Ian, 2026-12-24).
     "TRAINER_SCIENTIST_CHARON_STARK_MOUNTAIN_SECOND": "Galactic",

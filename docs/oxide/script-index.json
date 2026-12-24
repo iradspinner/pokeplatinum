@@ -7257,6 +7257,9 @@
     "items": [
      {"command": "Common_GiveItemQuantity", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_oreburgh_mine_b1f", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_FLAME_PLATE", "value": 298, "when": ""}], "line": 43, "mode": "variable", "origin": "vanilla", "reached": true}
     ],
+    "trainers": [
+     {"commit": "8f24a0060", "event": "object_events", "file": "events_oreburgh_mine_b1f", "how": "sees the player", "line": 55, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_485", "value": 485, "when": ""}]}], "source": "Oxide"}
+    ],
     "vars": [
      {"at": ["scripts_oreburgh_mine_b1f:15"], "name": "VAR_ARCEUS_EVENT_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16470},
      {"at": ["scripts_oreburgh_mine_b1f:73"], "name": "VAR_ARCEUS_EVENT_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16470}
@@ -7305,7 +7308,8 @@
     ],
     "trainers": [
      {"event": "object_events", "file": "events_oreburgh_mine_b2f", "how": "sees the player", "line": 70, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_WORKER_COLIN", "value": 195, "when": ""}]}]},
-     {"event": "object_events", "file": "events_oreburgh_mine_b2f", "how": "sees the player", "line": 85, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_WORKER_MASON", "value": 196, "when": ""}]}]}
+     {"event": "object_events", "file": "events_oreburgh_mine_b2f", "how": "sees the player", "line": 85, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_WORKER_MASON", "value": 196, "when": ""}]}]},
+     {"commit": "8f24a0060", "event": "object_events", "file": "events_oreburgh_mine_b2f", "how": "sees the player", "line": 220, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_502", "value": 502, "when": ""}]}], "source": "Oxide"}
     ]
    },
    "events": "events_oreburgh_mine_b2f",
@@ -7705,8 +7709,12 @@
     "item_balls": [
      {"count": 1, "daily": false, "event": "object_events", "file": "events_mt_coronet_1f_south", "flag": 1061, "flag_name": "FLAG_OBTAINED_MT_CORONET_1F_SOUTH_DAWN_STONE", "item": "ITEM_DAWN_STONE", "item_id": 109, "line": 70, "origin": "vanilla", "reached": true}
     ],
+    "trainers": [
+     {"commit": "8f24a0060", "event": "object_events", "file": "events_mt_coronet_1f_south", "how": "sees the player", "line": 100, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_254", "value": 254, "when": ""}]}], "source": "Oxide"},
+     {"commit": "8f24a0060", "event": "object_events", "file": "events_mt_coronet_1f_south", "how": "sees the player", "line": 115, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_255", "value": 255, "when": ""}]}], "source": "Oxide"}
+    ],
     "vars": [
-     {"at": ["events_mt_coronet_1f_south:123"], "name": "VAR_MT_CORONET_1F_SOUTH_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16534},
+     {"at": ["events_mt_coronet_1f_south:153"], "name": "VAR_MT_CORONET_1F_SOUTH_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16534},
      {"at": ["scripts_mt_coronet_1f_south:28"], "name": "VAR_MT_CORONET_1F_SOUTH_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16534}
     ]
    },
@@ -8900,6 +8908,9 @@
      {"commit": "9cf282b53", "count": 1, "daily": false, "event": "object_events", "file": "events_ravaged_path", "flag": 1025, "flag_name": "FLAG_OBTAINED_RAVAGED_PATH_TM39", "item": "ITEM_LUM_BERRY", "item_id": 157, "line": 415, "origin": "added", "reached": true, "replaces": "ITEM_TM39 x1, one time, flag FLAG_OBTAINED_RAVAGED_PATH_TM39", "source": "base ROM"},
      {"commit": "be5a05bed", "count": 1, "daily": false, "event": "object_events", "file": "events_ravaged_path", "flag": 1026, "flag_name": "FLAG_OBTAINED_RAVAGED_PATH_LUCK_INCENSE", "item": "ITEM_PASSHO_BERRY", "item_id": 185, "line": 430, "origin": "added", "reached": true, "replaces": "ITEM_LUCK_INCENSE x1, one time, flag FLAG_OBTAINED_RAVAGED_PATH_LUCK_INCENSE", "source": "Oxide"},
      {"commit": "9cf282b53", "count": 1, "daily": false, "event": "object_events", "file": "events_ravaged_path", "flag": 1027, "flag_name": "FLAG_OBTAINED_RAVAGED_PATH_TM03", "item": "ITEM_SITRUS_BERRY", "item_id": 158, "line": 445, "origin": "added", "reached": true, "replaces": "ITEM_TM03 x1, one time, flag FLAG_OBTAINED_RAVAGED_PATH_TM03", "source": "base ROM"}
+    ],
+    "trainers": [
+     {"commit": "8f24a0060", "event": "object_events", "file": "events_ravaged_path", "how": "sees the player", "line": 460, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_253", "value": 253, "when": ""}]}], "source": "Oxide"}
     ]
    },
    "events": "events_ravaged_path",
@@ -11978,6 +11989,8 @@
      {"event": "object_events", "file": "events_route_202", "how": "sees the player", "line": 10, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_YOUNGSTER_TRISTAN", "value": 1, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_202", "how": "sees the player", "line": 25, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_LASS_NATALIE", "value": 3, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_202", "how": "sees the player", "line": 40, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_YOUNGSTER_LOGAN", "value": 2, "when": ""}]}]},
+     {"commit": "8f24a0060", "event": "object_events", "file": "events_route_202", "how": "sees the player", "line": 130, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_238", "value": 238, "when": ""}]}], "source": "Oxide"},
+     {"commit": "8f24a0060", "event": "object_events", "file": "events_route_202", "how": "sees the player", "line": 145, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_484", "value": 484, "when": ""}]}], "source": "Oxide"},
      {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_202", "how": "StartTrainerBattle", "line": 300, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_787", "value": 787, "when": ""}]}], "source": "base ROM"},
      {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_202", "how": "StartTrainerBattle", "line": 303, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_788", "value": 788, "when": ""}]}], "source": "base ROM"},
      {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_202", "how": "StartTrainerBattle", "line": 306, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_789", "value": 789, "when": ""}]}], "source": "base ROM"},
@@ -11987,7 +12000,7 @@
     ],
     "vars": [
      {"at": ["scripts_route_202:22", "scripts_route_202:24"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
-     {"at": ["events_route_202:135", "scripts_route_202:19"], "name": "VAR_ROUTE_202_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16519},
+     {"at": ["events_route_202:165", "scripts_route_202:19"], "name": "VAR_ROUTE_202_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16519},
      {"at": ["scripts_route_202:21"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384},
      {"at": ["scripts_route_202:130", "scripts_route_202:133"], "name": "VAR_OBJ_GFX_ID_0", "op": "set", "origin": "vanilla", "reached": true, "var": 16416},
      {"at": ["scripts_route_202:210", "scripts_route_202:427"], "name": "VAR_ROUTE_202_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16519}
@@ -12034,12 +12047,15 @@
      {"event": "object_events", "file": "events_route_203", "how": "sees the player", "line": 44, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_LASS_KAITLIN", "value": 323, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_203", "how": "sees the player", "line": 61, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_YOUNGSTER_DALLAS", "value": 355, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_203", "how": "sees the player", "line": 78, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_LASS_MADELINE", "value": 322, "when": ""}]}]},
+     {"commit": "8f24a0060", "event": "object_events", "file": "events_route_203", "how": "sees the player", "line": 237, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_495", "value": 495, "when": ""}]}], "source": "Oxide"},
+     {"commit": "8f24a0060", "event": "object_events", "file": "events_route_203", "how": "sees the player", "line": 252, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_252", "value": 252, "when": ""}]}], "source": "Oxide"},
+     {"commit": "8f24a0060", "event": "object_events", "file": "events_route_203", "how": "sees the player", "line": 267, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_375", "value": 375, "when": ""}]}], "source": "Oxide"},
      {"command": "StartTrainerBattle", "file": "scripts_route_203", "how": "StartTrainerBattle", "line": 78, "origin": "vanilla", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_RIVAL_ROUTE_203_PIPLUP", "value": 247, "when": ""}]}]},
      {"command": "StartTrainerBattle", "file": "scripts_route_203", "how": "StartTrainerBattle", "line": 82, "origin": "vanilla", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_RIVAL_ROUTE_203_TURTWIG", "value": 248, "when": ""}]}]},
      {"command": "StartTrainerBattle", "file": "scripts_route_203", "how": "StartTrainerBattle", "line": 86, "origin": "vanilla", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_RIVAL_ROUTE_203_CHIMCHAR", "value": 249, "when": ""}]}]}
     ],
     "vars": [
-     {"at": ["events_route_203:248"], "name": "VAR_ROUTE_203_RIVAL_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16520},
+     {"at": ["events_route_203:293"], "name": "VAR_ROUTE_203_RIVAL_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16520},
      {"at": ["scripts_route_203:124"], "name": "VAR_ROUTE_203_RIVAL_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16520}
     ]
    },
@@ -12118,7 +12134,8 @@
      {"event": "object_events", "file": "events_route_204_north", "how": "sees the player", "line": 10, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_BUG_CATCHER_BRANDON", "value": 13, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_204_north", "how": "sees the player", "line": 27, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_AROMA_LADY_TAYLOR", "value": 14, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_204_north", "how": "sees the player", "line": 44, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_TWINS_LIV_AND_LIZ", "value": 15, "when": ""}]}]},
-     {"event": "object_events", "file": "events_route_204_north", "how": "sees the player, double battle", "line": 62, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_TWINS_LIV_AND_LIZ", "value": 15, "when": ""}]}]}
+     {"event": "object_events", "file": "events_route_204_north", "how": "sees the player, double battle", "line": 62, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_TWINS_LIV_AND_LIZ", "value": 15, "when": ""}]}]},
+     {"commit": "8f24a0060", "event": "object_events", "file": "events_route_204_north", "how": "sees the player", "line": 187, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_321", "value": 321, "when": ""}]}], "source": "Oxide"}
     ]
    },
    "events": "events_route_204_north",
@@ -12167,10 +12184,11 @@
      {"event": "object_events", "file": "events_route_205_south", "how": "sees the player", "line": 307, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_PICNICKER_KARINA", "value": 456, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_205_south", "how": "sees the player", "line": 324, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_CAMPER_ZACKARY", "value": 377, "when": ""}]}]},
      {"commit": "74d0a38e9", "event": "object_events", "file": "events_route_205_south", "how": "sees the player", "line": 461, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_FISHERMAN_ANDREW", "value": 22, "when": ""}]}], "source": "Oxide"},
-     {"commit": "74d0a38e9", "event": "object_events", "file": "events_route_205_south", "how": "sees the player", "line": 478, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_FISHERMAN_JOSEPH", "value": 23, "when": ""}]}], "source": "Oxide"}
+     {"commit": "74d0a38e9", "event": "object_events", "file": "events_route_205_south", "how": "sees the player", "line": 478, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_FISHERMAN_JOSEPH", "value": 23, "when": ""}]}], "source": "Oxide"},
+     {"commit": "8f24a0060", "event": "object_events", "file": "events_route_205_south", "how": "sees the player", "line": 495, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_239", "value": 239, "when": ""}]}], "source": "Oxide"}
     ],
     "vars": [
-     {"at": ["events_route_205_south:518", "events_route_205_south:528"], "name": "VAR_VALLEY_WINDWORKS_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16521},
+     {"at": ["events_route_205_south:533", "events_route_205_south:543"], "name": "VAR_VALLEY_WINDWORKS_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16521},
      {"at": ["scripts_route_205_south:131"], "name": "VAR_VALLEY_WINDWORKS_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16521}
     ]
    },
@@ -12272,7 +12290,8 @@
      {"event": "object_events", "file": "events_route_206", "how": "sees the player", "line": 104, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_CYCLIST_KAYLA", "value": 31, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_206", "how": "sees the player", "line": 121, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_CYCLIST_RYAN", "value": 28, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_206", "how": "sees the player", "line": 138, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_CYCLIST_RACHEL", "value": 32, "when": ""}]}]},
-     {"event": "object_events", "file": "events_route_206", "how": "sees the player", "line": 363, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_HIKER_THEODORE", "value": 451, "when": ""}]}]}
+     {"event": "object_events", "file": "events_route_206", "how": "sees the player", "line": 363, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_HIKER_THEODORE", "value": 451, "when": ""}]}]},
+     {"commit": "8f24a0060", "event": "object_events", "file": "events_route_206", "how": "sees the player", "line": 395, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_241", "value": 241, "when": ""}]}], "source": "Oxide"}
     ],
     "vars": [
      {"at": ["scripts_route_206:19", "scripts_route_206:20", "scripts_route_206:26", "scripts_route_206:27"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
@@ -12476,7 +12495,9 @@
      {"event": "object_events", "file": "events_route_208", "how": "sees the player", "line": 70, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_BLACK_BELT_KYLE", "value": 42, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_208", "how": "sees the player", "line": 87, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_FISHERMAN_CODY", "value": 43, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_208", "how": "sees the player", "line": 102, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_AROMA_LADY_HANNAH", "value": 44, "when": ""}]}]},
-     {"event": "object_events", "file": "events_route_208", "how": "sees the player", "line": 119, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ARTIST_WILLIAM", "value": 45, "when": ""}]}]}
+     {"event": "object_events", "file": "events_route_208", "how": "sees the player", "line": 119, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ARTIST_WILLIAM", "value": 45, "when": ""}]}]},
+     {"commit": "8f24a0060", "event": "object_events", "file": "events_route_208", "how": "sees the player", "line": 388, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_449", "value": 449, "when": ""}]}], "source": "Oxide"},
+     {"commit": "8f24a0060", "event": "object_events", "file": "events_route_208", "how": "sees the player", "line": 403, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_385", "value": 385, "when": ""}]}], "source": "Oxide"}
     ]
    },
    "events": "events_route_208",
@@ -12575,7 +12596,8 @@
      {"event": "object_events", "file": "events_route_209", "how": "sees the player", "line": 133, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_TWINS_EMMA_AND_LIL", "value": 294, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_209", "how": "sees the player, double battle", "line": 148, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_YOUNG_COUPLE_TY_AND_SUE", "value": 55, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_209", "how": "sees the player", "line": 164, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_YOUNG_COUPLE_TY_AND_SUE", "value": 55, "when": ""}]}]},
-     {"event": "object_events", "file": "events_route_209", "how": "sees the player, double battle", "line": 329, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_TWINS_EMMA_AND_LIL", "value": 294, "when": ""}]}]}
+     {"event": "object_events", "file": "events_route_209", "how": "sees the player, double battle", "line": 329, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_TWINS_EMMA_AND_LIL", "value": 294, "when": ""}]}]},
+     {"commit": "8f24a0060", "event": "object_events", "file": "events_route_209", "how": "sees the player", "line": 496, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_467", "value": 467, "when": ""}]}], "source": "Oxide"}
     ],
     "vars": [
      {"at": ["scripts_route_209:92", "scripts_route_209:94", "scripts_route_209:96", "scripts_route_209:98", "scripts_route_209:100"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
@@ -13423,7 +13445,8 @@
      {"event": "object_events", "file": "events_route_213", "how": "sees the player", "line": 138, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_BEAUTY_CYNDY", "value": 346, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_213", "how": "sees the player", "line": 155, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_FISHERMAN_KENNETH", "value": 111, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_213", "how": "sees the player", "line": 170, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_SAILOR_PAUL", "value": 110, "when": ""}]}]},
-     {"commit": "db3d896ed", "event": "object_events", "file": "events_route_213", "how": "sees the player", "line": 483, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_FISHERMAN_TRAVIS", "value": 93, "when": ""}]}], "source": "Oxide"}
+     {"commit": "db3d896ed", "event": "object_events", "file": "events_route_213", "how": "sees the player", "line": 483, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_FISHERMAN_TRAVIS", "value": 93, "when": ""}]}], "source": "Oxide"},
+     {"commit": "8f24a0060", "event": "object_events", "file": "events_route_213", "how": "sees the player", "line": 575, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_402", "value": 402, "when": ""}]}], "source": "Oxide"}
     ],
     "vars": [
      {"at": ["scripts_route_213:22"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
@@ -13581,7 +13604,8 @@
      {"event": "object_events", "file": "events_route_214", "how": "sees the player", "line": 109, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_BEAUTY_DEVON", "value": 491, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_214", "how": "sees the player", "line": 124, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_PSYCHIC_MITCHELL", "value": 119, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_214", "how": "sees the player", "line": 139, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_PSYCHIC_ABIGAIL", "value": 120, "when": ""}]}]},
-     {"commit": "be5a05bed", "event": "object_events", "file": "events_route_214", "how": "sees the player", "line": 274, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_795", "value": 795, "when": ""}]}], "source": "Oxide"}
+     {"commit": "be5a05bed", "event": "object_events", "file": "events_route_214", "how": "sees the player", "line": 274, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_795", "value": 795, "when": ""}]}], "source": "Oxide"},
+     {"commit": "8f24a0060", "event": "object_events", "file": "events_route_214", "how": "sees the player", "line": 471, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_169", "value": 169, "when": ""}]}], "source": "Oxide"}
     ],
     "vars": [
      {"at": ["scripts_route_214:13", "scripts_route_214:14", "scripts_route_214:15", "scripts_route_214:35", "scripts_route_214:36", "scripts_route_214:37"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
@@ -13689,7 +13713,8 @@
      {"event": "object_events", "file": "events_route_215", "how": "sees the player", "line": 70, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_RUIN_MANIAC_CALVIN", "value": 304, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_215", "how": "sees the player", "line": 85, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_DENNIS", "value": 278, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_215", "how": "sees the player", "line": 100, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_MAYA", "value": 287, "when": ""}]}]},
-     {"event": "object_events", "file": "events_route_215", "how": "sees the player", "line": 115, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_JOGGER_CRAIG", "value": 307, "when": ""}]}]}
+     {"event": "object_events", "file": "events_route_215", "how": "sees the player", "line": 115, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_JOGGER_CRAIG", "value": 307, "when": ""}]}]},
+     {"commit": "8f24a0060", "event": "object_events", "file": "events_route_215", "how": "sees the player", "line": 445, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_468", "value": 468, "when": ""}]}], "source": "Oxide"}
     ],
     "vars": [
      {"at": ["scripts_route_215:17", "scripts_route_215:18"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
@@ -19817,10 +19842,10 @@
    "vanilla": 4
   },
   "trainers": {
-   "Oxide": 42,
+   "Oxide": 61,
    "base ROM": 70,
    "gone": 29,
-   "total": 604,
+   "total": 623,
    "vanilla": 492
   },
   "vars": {

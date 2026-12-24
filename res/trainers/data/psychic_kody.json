@@ -10,15 +10,15 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_GALARIAN_MR_MIME",
+            "species": "SPECIES_SMOOCHUM",
             "form": 0,
             "level": 21,
             "item": "ITEM_MENTAL_HERB",
             "moves": [
                 "MOVE_TRICK_ROOM",
+                "MOVE_FAKE_OUT",
                 "MOVE_ICY_WIND",
-                "MOVE_CONFUSION",
-                "MOVE_ENCORE"
+                "MOVE_CONFUSION"
             ],
             "iv_scale": 200,
             "nature": "NATURE_QUIET",

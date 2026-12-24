@@ -1,21 +1,83 @@
 {
-    "name": "Mickey",
+    "name": "Milo",
     "class": "TRAINER_CLASS_SCHOOL_KID_MALE",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_RATTATA",
+            "species": "SPECIES_BULBASAUR",
             "form": 0,
-            "level": 5,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 8,
+            "item": "ITEM_ORAN_BERRY",
+            "moves": [
+                "MOVE_TACKLE",
+                "MOVE_LEECH_SEED"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_DOCILE",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_CHARMANDER",
+            "form": 0,
+            "level": 8,
+            "item": "ITEM_PERSIM_BERRY",
+            "moves": [
+                "MOVE_EMBER",
+                "MOVE_SCRATCH"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_RASH",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_SQUIRTLE",
+            "form": 0,
+            "level": 8,
+            "item": "ITEM_CHESTO_BERRY",
+            "moves": [
+                "MOVE_BUBBLE",
+                "MOVE_TACKLE",
+                "MOVE_LIFE_DEW"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_BOLD",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
         }
     ],
-    "messages": []
+    "messages": [
+        {
+            "type": "TRMSG_PRE_BATTLE",
+            "en_US": [
+                "Our class trip starts today, and I\n",
+                "got the Kanto three!\r"
+            ]
+        },
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "Grass, fire, water... I got it\n",
+                "backward!"
+            ]
+        },
+        {
+            "type": "TRMSG_POST_BATTLE",
+            "en_US": [
+                "We each drew a region. Odette got\n",
+                "Johto and ran off to the mine in\r",
+                "Oreburgh."
+            ]
+        }
+    ]
 }

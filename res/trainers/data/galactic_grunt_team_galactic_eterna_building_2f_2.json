@@ -44,6 +44,23 @@
             "gender": null
         },
         {
+            "species": "SPECIES_MEOWTH",
+            "form": 0,
+            "level": 23,
+            "item": "ITEM_SILK_SCARF",
+            "moves": [
+                "MOVE_FAKE_OUT",
+                "MOVE_BITE",
+                "MOVE_AERIAL_ACE",
+                "MOVE_SCREECH"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_JOLLY",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
+        },
+        {
             "species": "SPECIES_NIDORINA",
             "form": 0,
             "level": 24,

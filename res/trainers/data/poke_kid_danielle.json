@@ -44,6 +44,23 @@
             "gender": "female"
         },
         {
+            "species": "SPECIES_HAPPINY",
+            "form": 0,
+            "level": 32,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_COUNTER",
+                "MOVE_THUNDER_WAVE",
+                "MOVE_CHARM",
+                "MOVE_CHILLING_WATER"
+            ],
+            "iv_scale": 220,
+            "nature": "NATURE_BOLD",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
             "species": "SPECIES_PIKACHU",
             "form": 0,
             "level": 33,

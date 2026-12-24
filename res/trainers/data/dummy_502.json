@@ -1,34 +1,83 @@
 {
-    "name": "Mickey",
+    "name": "Gus",
     "class": "TRAINER_CLASS_WORKER",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
     ],
     "double_battle": false,
     "party": [
         {
+            "species": "SPECIES_WHISMUR",
+            "form": 0,
+            "level": 13,
+            "item": "ITEM_PERSIM_BERRY",
+            "moves": [
+                "MOVE_POUND",
+                "MOVE_ASTONISH",
+                "MOVE_WATER_PULSE"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_QUIET",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_BIDOOF",
+            "form": 0,
+            "level": 13,
+            "item": "ITEM_ORAN_BERRY",
+            "moves": [
+                "MOVE_DEFENSE_CURL",
+                "MOVE_ROLLOUT",
+                "MOVE_AQUA_JET"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_RELAXED",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
+        },
+        {
             "species": "SPECIES_RATTATA",
             "form": 0,
-            "level": 5,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 13,
+            "item": "ITEM_SCOPE_LENS",
+            "moves": [
+                "MOVE_FOCUS_ENERGY",
+                "MOVE_BITE",
+                "MOVE_QUICK_ATTACK"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_NAUGHTY",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
         }
     ],
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 80
+            "en_US": [
+                "You hear scratching in the walls?\n",
+                "That is my crew.\r"
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 30
+            "en_US": [
+                "My crew’s on strike!"
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 60
+            "en_US": [
+                "They dig better than we do. We just\n",
+                "follow with the carts."
+            ]
         }
     ]
 }
