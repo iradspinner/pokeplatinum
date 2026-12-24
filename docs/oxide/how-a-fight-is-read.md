@@ -94,11 +94,12 @@ scale, so the difficulty store refuses them. The battle, the boxes and the
 - The player looks 16 times ahead at each decision, one or more turns deep,
   and asks a small network how good each position is instead of playing it to
   the end. It remembers every position it has met, so later fights on the same
-  six start from what earlier ones found. A fight takes under half a second of
-  one core, against one to five minutes.
+  six start from what earlier ones found. A fight takes a few hundredths of a
+  second of one core, against one to five minutes.
 - One network, taught on fifteen other bosses, can play any six at once. It
   sorts candidates. Before a number is written, the player practises the
-  chosen six for two to four minutes and learns that fight's own network.
+  chosen six for about 500 fights, some 20 seconds of one core, and learns
+  that fight's own network.
 - The race starts from the same paper screen, then breeds the winning sixes by
   swapping one member at a time.
 - Moves, held items and the lead are chosen by play. At positions the six
@@ -109,6 +110,17 @@ scale, so the difficulty store refuses them. The battle, the boxes and the
   goes without it.
 - The trained player is saved with its six, so after a change to the game the
   same six is read again in seconds, by the same player on the same dice.
+
+It plays in C. Each run writes the simulator, the trainer AI and the search as
+C from the scorer's own Python (`tools/oxide/balance/simc`), compiles them the
+first time they come out different, in about a minute, and plays every fight
+there. The Python stays the one source: a change to the engine or the AI is
+made in `fightsim.py` or `fightai.py` as ever, and the next run picks it up.
+`test_plengine` plays random sides, with abilities, items and moves from the
+whole game, turn by turn in both and compares the whole state and the dice. If
+a change uses something of Python's the writer does not know, the run stops
+and names the line. Without `gcc` the same search plays in Python, about
+fifteen times slower.
 
 Two things to know when reading its numbers. Practice comes out a few points
 better or worse each time, so each finalist practises twice and the better run

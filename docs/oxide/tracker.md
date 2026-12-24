@@ -114,7 +114,9 @@ Items the old status homes and plans held that this tracker lacked or held only 
 - [ ] **The fast search** (Ian, 2026-12-24, his option 2; `how-a-fight-is-read.md` says how it works; branch `claude/project-thread-ycu4a8`). In order:
   - [x] The new search beside today's, switched off (`plgoal3 --fast`), and the two gaps fixed: the Macho Brace, and the moves learned by evolving.
   - [ ] One night on Ian's PC reads about ten bosses both ways (`--alone`, so both read the same boxes). He sees the comparison before anything switches over.
-  - [ ] The simulator and trainer AI in C, checked roll for roll against the Python. Every later engine change is then made twice.
+  - [x] The simulator, the trainer AI and the search in C, checked roll for roll against the Python (`test_plengine`, 68,000 turns of random sides with no difference). It is written from the Python at each run, so a later engine change is still made once.
+  - [ ] Time the C on Ian's PC once the ten-boss run there is done, and correct the whole-game time: the first run in Python came to 31 minutes for nine bosses on one box, so near 7 hours for all, not the 3.5 to 5 first given.
+  - [ ] Ian decides: today's planner stores the trainer's choice odds and the duels by Python's hash, in which -1 and -2 are the same, so it can take a stat lowered once for one lowered twice (`plplan.Store`). Found 2026-12-24 and not fixed. It goes with the planner if the fast search takes over.
 
 **Tidying**
 - [ ] The 30-box PC dial's thumbnail cache flush, a vanilla oddity reported and never fixed: check once in QA.
