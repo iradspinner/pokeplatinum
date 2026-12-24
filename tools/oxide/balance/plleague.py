@@ -18,14 +18,17 @@ six may do here (between):
 How the fast search (plfast) comes to play five fights as one: winning a fight
 is worth the odds of finishing the League with whoever is left standing
 (Search.onward), so a faint in front of Aaron costs what it costs in front of
-Cynthia. Those odds are found backwards. Cynthia is practised first, from every
-number of members a six may arrive with; how her practised player does with each
-set of survivors is then what beating Lucian with them is worth, and so on to
-Aaron's door.
+Cynthia. Those odds are found backwards. Cynthia is practised first, with some
+members already down; how often her practised player wins with each set of
+survivors is then what beating Lucian with them is worth, and so on to Aaron's
+door. Before any of that is known, a member lost leaves KEEP of the odds.
 
-The six is picked by whole runs (race), its moves, items, TMs and statuses by
-what they change in each of the five (tune), and its number is read over whole
-runs. Each fight is met at its ace's level, as its own reading meets it.
+The six is picked by all five fights together, first by an unpractised player
+(race), then by one that has practised each fight with it (climb), because five
+fights in a row ask more of a six than any player gets out of it at sight. Its
+moves, items, TMs and statuses are picked by what they change in each of the
+five (tune), and its number is read over whole runs. Each fight is met at its
+ace's level, as its own reading meets it.
 """
 import argparse
 import collections
@@ -45,18 +48,21 @@ NAME = "The League, all five with one six"
 SLUGS = ("aaron", "bertha", "flint", "lucian", "cynthia")
 LAST = len(SLUGS) - 1
 RUNS, UNLUCKY = 300, 100             # whole runs a reading plays
-RACE = dict(top=24, first=((3, 16), (8, 8)), new=((3, 12), (8, 6)), breed=24, generations=8,
-            last=((32, 3), (48, 2)), keep=8, step=3)   # each "fight" of the race is all five
-DEAR = 0.08                          # what a faint costs before anyone knows what it costs
+RACE = dict(top=24, first=((3, 16), (8, 12)), new=((3, 12), (8, 8)), breed=24, generations=5,
+            last=((32, 12),), keep=12, step=3)         # each "fight" of the race is all five
+CLIMB = dict(generations=5, breed=40, look=3, new=10, keep=5)
+KEEP = 0.6                           # what of the odds a member lost leaves, before they are read
+LOSS = 0.06                          # the most the search makes of a lost fight, for the damage done
 SCREENED = 28                        # catches the sixes on paper are drawn from, the best against each enemy added
 LISTED = 4000                        # sixes on paper weighed with each catch at its best version
 SIXES = 2                            # the race's best, tuned and practised
 ROUNDS = 2                           # of tuning
-ROUGH, FINE = (8, 4, 2), (32, 16, 4)  # fights that say what a set of survivors is worth: before practice, after
+ODDS = (32, 16, 4)                   # fights that say what a set of survivors is worth: with two down, three, more
 SHORT, LONG = 24, 72                 # fights a change plays in each of the five, first and to decide
 OPTIONS, FINALS = 14, 5              # changes a round plays, and how many of them go on
 PRACTICES, PROOF = 8, 48
-MISSING = (0.45, 0.25, 0.18, 0.12)   # how often practice starts with so many members already down
+LOST = (0.7, 0.27, 0.03)             # practice at a later door: how often each door before it cost none, one or
+                                     # two; the runs that can still finish are mostly those that lost few
 LEAD_LOOKS = 24
 SHORT_OF = 8                         # a move with fewer uses left than this is short of PP
 
@@ -147,6 +153,26 @@ def screen(fights, keys):
         if not plteam.overspent(st, [slots.cost[k] for k in six]) and all(len(set(six) - set(t)) >= 2 for t in tops):
             tops.append(six)
     return [list(six) for six in tops[:RACE["top"]]], slots, moves
+
+
+def proven(run, seed, x):
+    """[{member: moves}] for each of the five: the six this box's own reading
+    of that trainer picked, with the moves it was tuned to, where the run has
+    one. Nobody knows an answer to Flint better than the six picked for him."""
+    out = []
+    for slug in SLUGS:
+        at, found = os.path.join(goal.box_dir(run, slug, seed), "result.json"), {}
+        if os.path.exists(at):
+            with open(at, encoding="utf-8") as fh:
+                r = json.load(fh)
+            for u, four in zip(r["chosen"], r["setup"]["moves"]):
+                same = [k for k, m in zip(x["keys"], x["recs"]) if m["area"] == u["area"] and m["caught"] == u["caught"]
+                        and (m.get("hold") or {}) == u["hold"] and (m.get("take") or {}) == u["take"]
+                        and set(four) <= set(m["moves"])]
+                if same:
+                    found[same[0]] = tuple(four)
+        out.append(found)
+    return out
 
 
 # ---- a six ---------------------------------------------------------------------------------------------------
@@ -255,11 +281,27 @@ def arriving(six, mask):
 
 def worths(i, onward):
     """What the search is to make of this fight's endings (Search.result): a
-    loss is worth less than any later one, a win what `onward` says of the
-    survivors."""
-    n = len(SLUGS)
-    return {"lost": plfast.PROGRESS * i / n, "hurt": plfast.PROGRESS / n,
-            "onward": [float(x) for x in onward[i]] if i < LAST else None}
+    loss next to nothing, a win what `onward` says of the survivors. The odds of
+    finishing with all six are stretched to 1, because the search is set for
+    worths between 0 and 1: at Aaron's door the odds themselves can be so small
+    that it would see no difference between a good turn and a bad one."""
+    if i == LAST:
+        return {"lost": 0.0, "hurt": LOSS, "onward": None}
+    top = max(onward[i])
+    return {"lost": 0.0, "hurt": LOSS, "onward": [LOSS + (1 - LOSS) * x / top for x in onward[i]]}
+
+
+def chance(i, r, onward):
+    """The odds of finishing the League as this fight has left the six."""
+    if not r["won"]:
+        return 0.0
+    return 1.0 if i == LAST else onward[i][sum(1 << j for j, (hp, *_rest) in enumerate(r["left"]) if hp > 0)]
+
+
+def told(i, r):
+    """What a fight by the unpractised player says of a six: the odds it leaves
+    by the number standing, or a little for the damage done in a lost one."""
+    return chance(i, r, by_count()) if r["won"] else r["worth"] * LOSS / plfast.PROGRESS
 
 
 def seated(i, six):
@@ -274,13 +316,17 @@ SHARED = {"weights": [], "hints": {}}
 
 
 def table(i, six, player, onward):
-    """(state, openings, a search that plays fight i as `player` learned to)."""
+    """(state, openings, a search that plays fight i as `player` learned to).
+    The unpractised player's network was taught on single fights, so it plays
+    this one as a single fight too: told that two faints leave a win worth a
+    third, it stalls, since every position still looks better to it than the
+    end does."""
     s, bases = seated(i, six)
     search = pick.played_by(player, s, six.team, _JOB["fights"][i][1], bases[0])
     if player["weights"]:
         plfast.for_reading(search)
-    for name, v in worths(i, onward).items():
-        setattr(search, name, v)
+        for name, v in worths(i, onward).items():
+            setattr(search, name, v)
     return s, bases, search
 
 
@@ -292,7 +338,8 @@ def fight(search, s, bases, six, i, carry, seed, looks, luck="real"):
 
 
 def runs(six, seeds, onward, players=None, looks=plfast.LOOKS, luck="real"):
-    """[a whole run on each of these dice]: {"worth", "won", "deaths", "lead",
+    """[a whole run on each of these dice]: {"worth" (the share of the five
+    beaten), "won", "deaths", "lead",
     "used" (Ethers and Elixirs), "fights" [{"won", "up" (who walked in),
     "lead", "faints", "turns"}]}. All the runs' fights with one trainer are
     played on one search, which learns as it goes."""
@@ -308,7 +355,7 @@ def runs(six, seeds, onward, players=None, looks=plfast.LOOKS, luck="real"):
             lead, r = fight(search, s, bases, six, i, carry, x * 10 + i, looks, luck)
             out[x]["fights"].append({"won": r["won"], "up": survivors(carry), "lead": lead, "turns": r["turns"],
                                      "faints": r["faints"], "down": r["deaths"]})
-            out[x].update(worth=r["worth"], won=r["won"] and i == LAST, deaths=r["deaths"], used=carry["used"],
+            out[x].update(worth=(i + r["won"]) / len(SLUGS), won=r["won"] and i == LAST, deaths=r["deaths"], used=carry["used"],
                           lead=out[x]["fights"][0]["lead"])
             if r["won"]:
                 carries[x] = between(carry, r["left"], six.fights[i], LAST - i)
@@ -324,20 +371,20 @@ SIZE = [bin(m).count("1") for m in range(64)]
 
 
 def _odds_job(args):
-    """The summed worth of fight i, and the fights played, for each set of
-    members walking in."""
+    """The summed odds of finishing, and the fights played, for each set of
+    members walking up to fight i."""
     i, six, player, onward, plan = args
     s, bases, search = table(i, six, player, onward)
     out = {}
     for mask, seeds in plan:
-        rows = [fight(search, s, bases, six, i, arriving(six, mask), x, plfast.LOOKS)[1]["worth"] for x in seeds]
+        rows = [chance(i, fight(search, s, bases, six, i, arriving(six, mask), x, plfast.LOOKS)[1], onward) for x in seeds]
         out[mask] = (sum(rows), len(rows))
     return out
 
 
-def smoothed(got, floor):
-    """64 worths, one for each set of survivors, from {mask: (sum, fights)}.
-    A few fights a set say little, so each set's own average is drawn towards
+def smoothed(got):
+    """64 odds, one for each set of survivors, from {mask: (sum, fights)}. A
+    few fights a set say little, so each set's own average is drawn towards
     what its members and their number say across all the sets."""
     masks = [m for m in got if got[m][1]]
     row = lambda m: [1.0, SIZE[m], SIZE[m] ** 2, SIZE[m] ** 3] + [float(m >> i & 1) for i in range(5)]
@@ -345,19 +392,24 @@ def smoothed(got, floor):
     w = np.sqrt([got[m][1] for m in masks])
     fit = np.linalg.lstsq(np.vstack([X * w[:, None], 0.3 * np.eye(X.shape[1])]),
                           np.concatenate([y * w, np.zeros(X.shape[1])]), rcond=None)[0]
-    out = np.full(64, floor)
+    out = np.zeros(64)
     for m in MASKS:
         total, n = got.get(m, (0.0, 0))
-        out[m] = min(1.0, max(floor, (total + 16 * float(np.dot(row(m), fit))) / (n + 16)))
-    # Nobody is worth less than nobody: a member more never lowers it.
-    for m in sorted(MASKS, key=SIZE.__getitem__):
-        out[m] = max([out[m]] + [out[m & ~(1 << i)] for i in range(6) if m >> i & 1 and m != 1 << i])
+        out[m] = min(1.0, max(1e-6, (total + 16 * float(np.dot(row(m), fit))) / (n + 16)))
+    # A member more never lowers the odds: where chance says so, the two meet
+    # half way.
+    for _ in range(50):
+        for m in MASKS:
+            for i in range(6):
+                less = m & ~(1 << i)
+                if less and less != m and out[less] > out[m]:
+                    out[less] = out[m] = (out[less] + out[m]) / 2
     return [float(x) for x in out]
 
 
-def odds(pool, i, sixes, players, onwards, each):
-    """For each six, what walking up to fight i with each set of survivors is
-    worth: `each` is the fights played with up to two members down, with
+def odds(pool, i, sixes, players, onwards, each=ODDS):
+    """For each six, the odds of finishing from fight i's door with each set of
+    survivors: `each` is the fights played with up to two members down, with
     three, and with more."""
     jobs = []
     for n, (six, player, onward) in enumerate(zip(sixes, players, onwards)):
@@ -368,45 +420,100 @@ def odds(pool, i, sixes, players, onwards, each):
     got = [{} for _ in sixes]
     for (n, _j), out in zip(jobs, pool.map(_odds_job, [j for _n, j in jobs], chunksize=1)):
         got[n].update(out)
-    return [smoothed(g, plfast.PROGRESS * i / len(SLUGS)) for g in got]
-
-
-def backwards(pool, sixes, players=None, each=ROUGH):
-    """For each six, `onward`: [what beating fight i with each set of
-    survivors is worth], from Cynthia back."""
-    onwards = [[None] * LAST for _ in sixes]
-    for i in range(LAST, 0, -1):
-        got = odds(pool, i, sixes, [p[i] if p else SHARED for p in players or [None] * len(sixes)], onwards, each)
-        for o, g in zip(onwards, got):
-            o[i - 1] = g
-    return onwards
+    return [smoothed(g) for g in got]
 
 
 # ---- 1. the race -------------------------------------------------------------------------------------------------------
 
 def by_count():
-    """What beating each fight is worth before a six has been read: a set
-    amount less for each member lost on the way (DEAR)."""
-    return [[max(0.0, 1.0 - DEAR * (6 - SIZE[m])) for m in range(64)] for _ in range(LAST)]
+    """The odds before a six has been read: KEEP of them for each member lost
+    on the way."""
+    return [[KEEP ** (6 - SIZE[m]) if m else 0.0 for m in range(64)] for _ in range(LAST)]
 
 
 def _race_job(args):
     """Each of these dice is all five fights, each met with all six standing.
     Whole runs would say little here: with no practice nearly all of them end
-    early, a good six's too. What five fights come to on average, each faint
-    dear, ranks the sixes."""
+    early, a good six's too. What five fights come to on average, each member
+    lost dear, ranks the sixes."""
     six, seeds, hints = args
     hints, rows = dict(hints), [[] for _ in seeds]
     for i in range(len(SLUGS)):
-        s, bases, search = table(i, six, dict(SHARED, hints=hints.get(i, {})), by_count())
+        s, bases, search = table(i, six, dict(SHARED, hints=hints.get(i, {})), None)
         for row, x in zip(rows, seeds):
             row.append(fight(search, s, bases, six, i, fresh(six), x * 10 + i, plfast.LOOKS))
         hints[i] = search.hints
-    return [(float(np.mean([r["worth"] for _l, r in row])), all(r["won"] for _l, r in row),
+    return [(float(np.mean([told(i, r) for i, (_l, r) in enumerate(row)])), all(r["won"] for _l, r in row),
              sum(r["deaths"] for _l, r in row), row[0][0]) for row in rows], hints
 
 
-# ---- 2. the tuning -----------------------------------------------------------------------------------------------------
+# ---- 2. the climb ------------------------------------------------------------------------------------------------------
+
+def _trial_job(args):
+    """One practice of fight i with all six standing: (the odds its player
+    leaves them, how often each member fell)."""
+    i, six, seed = args
+    t, s, bases, search = _practised(i, six, by_count(), seed, lambda rng: 63)
+    rows = [fight(search, s, bases, six, i, fresh(six), pick.PROOF + n, plfast.LOOKS)[1] for n in range(PROOF)]
+    fell = collections.Counter(a for r in rows for a, _b in r["faints"])
+    return float(np.mean([chance(i, r, by_count()) for r in rows])), fell
+
+
+def climb(pool, sixes, slots, moves, known, seed, log, how=CLIMB):
+    """The sixes that do best once they have practised, best first. Each new
+    one is a good one with a member changed: mostly the member that falls most,
+    and mostly for a catch from the trainer's own six (`known`) or one that
+    does well on paper, against the trainer the six does worst against. An
+    unpractised player looks at each first, and only the likeliest are
+    practised."""
+    st, keys, rng = _JOB["fights"][0][0], slots.keys, random.Random(seed)
+    ends = np.cumsum([0] + [len(bk) for _st, bk, _f in _JOB["fights"]])
+    margins = np.clip(slots.upper(), -3, 3)
+    against = [[slots.slot_of[k] for k in had] * 2 + [slots.slots[j] for j in np.argsort(-margins[:, a:b].sum(1))[:12]]
+               for had, a, b in zip(known, ends, ends[1:])]
+    order = lambda team: tuple(sorted(team, key=keys.index))
+    doors, fell, all_of = {}, {}, {}                 # by team: its odds at each door, who fell, the six
+    odds_of = lambda team: float(np.prod(np.maximum(doors[team], 0.005)))
+
+    def trial(new):
+        jobs = [(six, (i, six, seed)) for six in new for i in range(len(SLUGS))]
+        for (six, (i, _six, _s)), (w, f) in zip(jobs, pool.map(_trial_job, [j for _x, j in jobs], chunksize=1)):
+            team = order(six.team)
+            all_of[team] = six
+            doors.setdefault(team, []).append(w)
+            fell.setdefault(team, collections.Counter()).update(f)
+
+    def note(what):
+        best = max(doors, key=odds_of)
+        log(f"  {what}: {len(doors)} sixes practised, best {odds_of(best):.3f} ("
+            + " ".join(f"{w:.2f}" for w in doors[best]) + "): " + ", ".join(plteam.member_name(st["pokemon"][k]) for k in best))
+
+    trial(sixes)
+    note("practised race")
+    for g in range(how["generations"]):
+        parents = sorted(doors, key=odds_of, reverse=True)[:how["keep"]]
+        new = {}
+        for _ in range(400):
+            if len(new) >= how["breed"]:
+                break
+            team = parents[min(int(rng.expovariate(0.7)), len(parents) - 1)]
+            out = rng.choices(team, [1 + 4 * fell[team][st["pokemon"][k]["species"]] / PROOF for k in team])[0]
+            worst = rng.choices(range(len(SLUGS)), [1.02 - w for w in doors[team]])[0]
+            into = rng.choice(against[worst]) if rng.random() < 0.7 else rng.choice(slots.slots)
+            rest = [slots.slot_of[k] for k in team if k != out]
+            if into in rest or into == slots.slot_of[out]:
+                continue
+            six = slots.team(rest + [into])
+            if order(six) not in doors and not plteam.overspent(st, [slots.cost[k] for k in six]):
+                new[order(six)] = make(order(six), moves)
+        looked = pool.map(_race_job, [(six, range(41_000, 41_000 + how["look"]), {}) for six in new.values()], chunksize=1)
+        ranked = sorted(zip(new.values(), looked), key=lambda t: -np.mean([r[0] for r in t[1][0]]))
+        trial([six for six, _r in ranked[:how["new"]]])
+        note(f"climb {g + 1}")
+    return [all_of[t] for t in sorted(doors, key=odds_of, reverse=True)]
+
+
+# ---- 3. the tuning -----------------------------------------------------------------------------------------------------
 
 def _runs_job(args):
     return runs(*args)
@@ -418,39 +525,27 @@ def all_runs(pool, six, seeds, onward, players=None, looks=plfast.LOOKS, luck="r
             for r in rows]
 
 
-def arrivals(rows):
-    """[(how often fight i is reached, [who walked in])]."""
-    out = []
-    for i in range(len(SLUGS)):
-        ups = [r["fights"][i]["up"] for r in rows if len(r["fights"]) > i]
-        out.append((len(ups) / len(rows), ups or [63]))
-    return out
-
-
 def _fights_job(args):
-    """[worth] of fight i for this six on these dice, each with who walks in."""
-    i, six, onward, lots = args
-    s, bases, search = table(i, six, SHARED, onward)
-    return [fight(search, s, bases, six, i, arriving(six, mask), x, plfast.LOOKS)[1]["worth"] for x, mask in lots]
+    """[what fight i says of this six (told)] on these dice."""
+    i, six, dice = args
+    s, bases, search = table(i, six, SHARED, None)
+    return [told(i, fight(search, s, bases, six, i, fresh(six), x, plfast.LOOKS)[1]) for x in dice]
 
 
-def compared(pool, now, options, onward, reach, dice, fights):
-    """[(gain in worth over a whole run, its error)] of each option over the
-    six as it stands: the fights it changes, played on the same dice from the
-    same arrivals, each weighed by how often a run gets there."""
+def compared(pool, now, options, dice, fights):
+    """[(gain in worth over the five fights, its error)] of each option over
+    the six as it stands: the fights it changes, played on the same dice."""
     changed = [[i for i in range(len(SLUGS)) if o.fights[i] != now.fights[i] or o.status != now.status] for o in options]
-    lots = {i: [(dice + 1000 * i + n, reach[i][1][n % len(reach[i][1])]) for n in range(fights)] for i in range(len(SLUGS))}
     todo = [(-1, i) for i in sorted({i for c in changed for i in c})] + [(o, i) for o, c in enumerate(changed) for i in c]
-    jobs = [(at, i, a) for at, i in todo for a in range(0, fights, 24)]
+    jobs = [(at, i, range(dice + 1000 * i + a, dice + 1000 * i + min(a + 24, fights))) for at, i in todo
+            for a in range(0, fights, 24)]
     got = collections.defaultdict(list)
-    for (at, i, _a), rows in zip(jobs, pool.map(_fights_job, [
-            (i, now if at < 0 else options[at], onward, lots[i][a:a + 24]) for at, i, a in jobs], chunksize=1)):
+    for (at, i, _d), rows in zip(jobs, pool.map(_fights_job, [(i, now if at < 0 else options[at], d) for at, i, d in jobs], chunksize=1)):
         got[at, i] += rows
     out = []
     for o, c in enumerate(changed):
-        d = {i: np.array(got[o, i]) - np.array(got[-1, i]) for i in c}
-        out.append((sum(reach[i][0] * float(x.mean()) for i, x in d.items()),
-                    sum((reach[i][0] * float(x.std())) ** 2 / len(x) for i, x in d.items()) ** .5))
+        d = [np.array(got[o, i]) - np.array(got[-1, i]) for i in c]
+        out.append((sum(float(x.mean()) for x in d), sum(float(x.var()) / len(x) for x in d) ** .5))
     return out
 
 
@@ -458,15 +553,13 @@ def _probe_job(args):
     """What other moves would be worth to each member at the positions it
     reaches in fight i. Without `names`, {member: {move: gain}} of every move
     it could know; with them ({member: moves}), {member: {set of four: gain}}."""
-    i, six, onward, ups, seed, names = args
+    i, six, seed, names = args
     s, bases = seated(i, six)
     bk, setup = _JOB["fights"][i][1], six.fights[i]
     features = plfast.RaceFeatures(s, six.team, bk)
     search = plfast.new_search(bases[0], features, plfast.SharedValue(features), seed=seed, keep=True, kind=pick._Prober)
-    for name, v in worths(i, onward).items():
-        setattr(search, name, v)
     for n in range(pick.PROBE_FIGHTS):
-        doors = [b for _l, b in door(bases, setup, arriving(six, ups[n % len(ups)]), s)]
+        doors = [b for _l, b in door(bases, setup, fresh(six), s)]
         lead = plfast.best_lead(search, doors, LEAD_LOOKS) if len(doors) > 1 else 0
         pick.probe_fight(search, doors[lead], 7000 + 100 * seed + n)
     counts, rng = pick.reached(search), random.Random(seed)
@@ -493,12 +586,12 @@ def _with(six, member, moves, since=0):
     return six._replace(fights=tuple(pick._swapped(s, member, moves) if i >= since else s for i, s in enumerate(six.fights)))
 
 
-def move_changes(pool, six, onward, reach, seed):
+def move_changes(pool, six, seed):
     """[Six]: the changes of moves worth playing, the most promising first:
     for each member its best other sets, and its best single-use TM written
     over a move at one of the four doors."""
-    ask = lambda names: pool.map(_probe_job, [(i, six, onward, reach[i][1], seed + i, names) for i in range(len(SLUGS))], chunksize=1)
-    weigh = lambda got, k: {x: sum(reach[i][0] * g[k].get(x, 0.0) for i, g in enumerate(got)) for x in {x for g in got for x in g[k]}}
+    ask = lambda names: pool.map(_probe_job, [(i, six, seed + i, names) for i in range(len(SLUGS))], chunksize=1)
+    weigh = lambda got, k: {x: sum(g[k].get(x, 0.0) for g in got) for x in {x for g in got for x in g[k]}}
     first = ask(None)
     names = {}
     for k in six.team:
@@ -519,7 +612,7 @@ def move_changes(pool, six, onward, reach, seed):
             for m in tms:
                 for lost in own:
                     four = frozenset(own - {lost} | {m})
-                    g = sum(reach[i][0] * sets[i][k].get(four, 0.0) for i in range(since, len(SLUGS)))
+                    g = sum(sets[i][k].get(four, 0.0) for i in range(since, len(SLUGS)))
                     if g > 0 and len(four) == 4:
                         found.append((g - 0.01, _with(six, j, tuple(four), since)))    # a TM kept is worth a little
         found = [x for x in sorted(found, key=lambda t: -t[0]) if not too_many(x[1])]
@@ -547,15 +640,15 @@ def status_changes(six):
     return out
 
 
-def best_change(pool, now, options, onward, reach, dice):
+def best_change(pool, now, options, dice):
     """[(gain, its error, option)] of the options that beat the six as it
     stands, best first; the fights that decide had no say in the short list."""
     options = [o for o in dict.fromkeys(options) if o != now]
     if not options:
         return []
-    first = compared(pool, now, options, onward, reach, dice, SHORT)
+    first = compared(pool, now, options, dice, SHORT)
     order = sorted(range(len(options)), key=lambda n: -first[n][0])[:FINALS]
-    second = compared(pool, now, [options[n] for n in order], onward, reach, dice + 100_000, LONG)
+    second = compared(pool, now, [options[n] for n in order], dice + 100_000, LONG)
     got = [(g, e, options[n]) for (g, e), n in zip(second, order)]
     return sorted((x for x in got if x[0] > pick.GAIN / 2 and x[0] > x[1]), key=lambda x: -x[0])
 
@@ -571,28 +664,27 @@ def tune(pool, six, seed, log):
         changes.append({"change": what, "gain": round(gain, 3), "error": round(err, 3)})
         log(f"    {what}: +{gain:.3f} (error {err:.3f})")
 
-    reach, onward = [(1.0, [63])] * len(SLUGS), by_count()
     for r in range(ROUNDS):
         before, dice = six, 10_000_000 * (seed + 1) + 1_000_000 * r
-        for gain, err, new in best_change(pool, six, move_changes(pool, six, onward, reach, seed * 10 + r), onward, reach, dice):
+        for gain, err, new in best_change(pool, six, move_changes(pool, six, seed * 10 + r), dice):
             # Each change is one member's; a second member's goes in with the
             # first unless the two together play worse than the first.
             j = next(j for j in range(len(six.team)) if any(a.moves[j] != b.moves[j] for a, b in zip(new.fights, before.fights)))
             if any(a.moves[j] != b.moves[j] for a, b in zip(six.fights, before.fights)):
                 continue
             both = six._replace(fights=tuple(pick._swapped(s, j, n.moves[j]) for s, n in zip(six.fights, new.fights)))
-            if too_many(both) or (six != before and compared(pool, six, [both], onward, reach, dice + 200_000, LONG)[0][0] < 0):
+            if too_many(both) or (six != before and compared(pool, six, [both], dice + 200_000, LONG)[0][0] < 0):
                 continue
             since = next(i for i, (a, b) in enumerate(zip(new.fights, before.fights)) if a.moves[j] != b.moves[j])
             note(f"{name(j)} takes {', '.join(new.fights[-1].moves[j])}"
                  + (f" from {SLUGS[since].title()} on, by TM" if since else ""), gain, err)
             six = both
-        for gain, err, new in best_change(pool, six, status_changes(six), onward, reach, dice + 300_000)[:1]:
+        for gain, err, new in best_change(pool, six, status_changes(six), dice + 300_000)[:1]:
             j = next(j for j, (a, b) in enumerate(zip(new.status, six.status)) if a != b)
             note(f"{name(j)} walks in {({'psn': 'poisoned', 'brn': 'burned'}).get(new.status[j], 'healthy')}", gain, err)
             six = new
         for i in range(len(SLUGS)):
-            for gain, err, new in best_change(pool, six, item_changes(six, i), onward, reach, dice + 400_000 + 10_000 * i)[:1]:
+            for gain, err, new in best_change(pool, six, item_changes(six, i), dice + 400_000 + 10_000 * i)[:1]:
                 note(f"against {SLUGS[i].title()}: " + ", ".join(
                     f"{name(j)} {b or 'nothing'}" for j, (a, b) in enumerate(zip(six.fights[i].held, new.fights[i].held)) if a != b),
                      gain, err)
@@ -602,60 +694,67 @@ def tune(pool, six, seed, log):
     return six, changes
 
 
-# ---- 3 and 4. practice and the reading ------------------------------------------------------------------------------
+# ---- 4 and 5. practice and the reading ------------------------------------------------------------------------------
 
-def _practice_job(args):
-    """One practice of fight i, from the door with every number of members,
-    and how what it learned plays on dice kept for telling practices apart."""
-    i, six, onward, ups, seed = args
+def standing(i, rng):
+    """Who may be standing at fight i's door, for practice."""
+    down = min(3, sum(rng.choices(range(len(LOST)), LOST)[0] for _ in range(i)))
+    return 63 & ~sum(1 << j for j in rng.sample(range(6), down))
+
+
+def _practised(i, six, onward, seed, who):
+    """(the trained player, and `table`'s three with it playing) of one
+    practice of fight i. `who` draws the members standing at the door."""
     s, bases = seated(i, six)
-    st, bk, flags = _JOB["fights"][i]
+    _st, bk, flags = _JOB["fights"][i]
     kept = {}
 
-    def mask(rng):
-        if i == 0:
-            return 63
-        if rng.random() < 0.5:
-            return rng.choice(ups)
-        down = rng.choices(range(len(MISSING)), MISSING)[0]
-        return 63 & ~sum(1 << j for j in rng.sample(range(6), down))
-
     def starts(rng):
-        m = mask(rng)
+        m = who(rng)
         if m not in kept:                            # the engine keeps each battle it is handed
             kept[m] = [b for _l, b in door(bases, six.fights[i], arriving(six, m), s)]
         return kept[m]
 
     whole = door(bases, six.fights[i], fresh(six), s)[0][1]
     t = plfastlearn.practise(s, six.team, bk, flags, 0, seed=seed, start=whole, starts=starts, worth=worths(i, onward))
-    rng, search = random.Random(77), t.fresh()
+    search = t.fresh()
     for name, v in worths(i, onward).items():
         setattr(search, name, v)
-    worth = []
-    for n in range(PROOF):
-        carry = arriving(six, mask(rng))
-        worth.append(fight(search, s, bases, six, i, carry, pick.PROOF + n, plfast.LOOKS)[1]["worth"])
+    return t, s, bases, search
+
+
+def _practice_job(args):
+    """One practice of fight i, some members already down, and how what it
+    learned plays on dice kept for telling practices apart."""
+    i, six, onward, seed = args
+    t, s, bases, search = _practised(i, six, onward, seed, lambda rng: standing(i, rng))
+    rng = random.Random(77)
+    worth = [fight(search, s, bases, six, i, arriving(six, standing(i, rng)), pick.PROOF + n, plfast.LOOKS)[1]["worth"]
+             for n in range(PROOF)]
     return {"setup": six.fights[i], "weights": t.value.w, "hints": search.hints, "rounds": t.rounds,
             "seconds": round(t.seconds, 1), "worth": float(np.mean(worth))}
 
 
-def practise(pool, sixes, reaches, log, practices=PRACTICES):
-    """(each six's five players, each six's onward tables), from Cynthia back
-    to Aaron."""
+def practise(pool, sixes, log, practices=PRACTICES, each=ODDS):
+    """(each six's five players, each six's odds from each door on), from
+    Cynthia back to Aaron."""
     players, onwards = [[None] * len(SLUGS) for _ in sixes], [[None] * LAST for _ in sixes]
     for i in range(LAST, -1, -1):
         t = time.time()
-        jobs = [(n, (i, six, onwards[n], reaches[n][i][1], 1000 * n + p)) for n, six in enumerate(sixes) for p in range(practices)]
+        jobs = [(n, (i, six, onwards[n], 1000 * n + p)) for n, six in enumerate(sixes) for p in range(practices)]
         got = collections.defaultdict(list)
         for (n, _j), r in zip(jobs, pool.map(_practice_job, [j for _n, j in jobs], chunksize=1)):
             got[n].append(r)
         for n in range(len(sixes)):
             players[n][i] = pick.joined(got[n])
         if i:
-            for o, w in zip(onwards, odds(pool, i, sixes, [p[i] for p in players], onwards, FINE)):
+            for o, w in zip(onwards, odds(pool, i, sixes, [p[i] for p in players], onwards, each)):
                 o[i - 1] = w
         log(f"  practised {SLUGS[i].title()} in {time.time() - t:.0f} s: worth "
-            + "; ".join(", ".join(f"{r['worth']:.2f}" for r in got[n]) for n in range(len(sixes))))
+            + "; ".join(", ".join(f"{r['worth']:.2f}" for r in got[n]) for n in range(len(sixes)))
+            + ("; odds from this door with six, five ... standing: " + "; ".join(
+                " ".join(f"{np.mean([o[i - 1][m] for m in MASKS if SIZE[m] == k]):.2f}" for k in range(6, 0, -1))
+                for o in onwards) if i else ""))
     return players, onwards
 
 
@@ -695,6 +794,13 @@ def read(run, seed, procs=None, log=print, out_dir=None, how=None):
     pools = {k: list(fights[0][0]["moves"][k]) for k in keys}
     quick = plengine.start()                         # the screen scores its sixes in C too
     tops, slots, moves = screen(fights, keys)
+    known = proven(run, seed, x)
+    for had in known:
+        moves.update(had)
+        if len(had) == 6:
+            tops.insert(0, list(had))
+    slots.st["moves"].update(moves)
+    slots.cost.update({k: plteam.spends(slots.st, k) for had in known for k in had})
     _JOB.update(fights=fights, keys=keys, pools=pools, refills=x["refills"])
     if quick:
         for st, _bk, _f in fights:
@@ -703,11 +809,17 @@ def read(run, seed, procs=None, log=print, out_dir=None, how=None):
     name = lambda k: plteam.member_name(st["pokemon"][k])
     took["box"] = time.time() - t0
     log(f"  the League, box {seed}: {len(keys)} members, screened in {took['box']:.0f} s; "
-        f"{sum(x['refills'].values())} Ethers and Elixirs; fights are played in {'C' if quick else 'Python'}")
+        f"{sum(x['refills'].values())} Ethers and Elixirs; {sum(map(bool, known))} of the five have a six of their own; "
+        f"fights are played in {'C' if quick else 'Python'}")
     t = time.time()
     with plplan.fork_pool(procs or plplan.pool_size()) as pool:
         raced = pick.race(st, tops, slots, moves, pool, seed, log, how.get("race", RACE), _race_job, lambda team: make(team, moves))
         took["race"] = time.time() - t
+        t = time.time()
+        own = [make(tuple(sorted(had, key=keys.index)), moves) for had in known if len(had) == 6]
+        raced += [six for six in dict.fromkeys(own) if six.team not in {r.team for r in raced} and not too_many(six)]
+        raced = climb(pool, raced, slots, moves, known, seed, log, how.get("climb", CLIMB))
+        took["climb"] = time.time() - t
         t = time.time()
         sixes, notes = [], []
         for n, six in enumerate(raced[:how.get("sixes", SIXES)]):
@@ -716,10 +828,8 @@ def read(run, seed, procs=None, log=print, out_dir=None, how=None):
             notes.append(changes)
         took["tuning"] = time.time() - t
         t = time.time()
-        shared = backwards(pool, sixes)
-        reaches = [arrivals(all_runs(pool, s, range(8_000_000, 8_000_096), o)) for s, o in zip(sixes, shared)]
-        players, onwards = practise(pool, sixes, reaches, log, how.get("practices", PRACTICES))
-        proof = [float(np.mean([r["worth"] for r in all_runs(pool, s, range(8_500_000, 8_500_192), o, p)]))
+        players, onwards = practise(pool, sixes, log, how.get("practices", PRACTICES), how.get("odds", ODDS))
+        proof = [float(np.mean([r["won"] + 0.05 * r["worth"] for r in all_runs(pool, s, range(8_500_000, 8_500_192), o, p)]))
                  for s, o, p in zip(sixes, onwards, players)]
         took["practice"] = time.time() - t
         t = time.time()

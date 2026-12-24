@@ -15,15 +15,18 @@ odds. The player uses no items in battle. Held items come from what the run
 can have by then: a type booster for a member's main attack, then Leftovers
 or a Sitrus Berry while copies last.
 
-**The player.** Since 2026-12-24 a boss is read by the fast search (Ian: "switch
-over and land it", after ten bosses read both ways: 96.9% won against the old
-search's 95.3 on average, the same two hardest, in a small part of the time).
-At each decision its player looks 16 times ahead, one or more turns deep, and
+**The player.** Since 2026-12-24 a boss is read by the fast search (Ian:
+"switch over and land it", after ten bosses read both ways: 96.9% won against
+the old search's 95.3 on average, the same two hardest, in a small part of the
+time). At each decision its player looks 16 times ahead while it picks and
+practises, and 160 times for the number itself, one or more turns deep each. It
 asks a small network how good each position is instead of playing it to the
-end. It remembers every position it has met, so later fights on the same six
-start from what earlier ones found. A win is worth most, less a little for each
-faint, and a loss next to nothing. Nothing tells it to stall, bait or pivot;
-those plays come out of the look-ahead on their own.
+end. On the 132 boss readings of 2026-12-24, looking 160 times cut the lost
+fights from 1.1% to 0.4%, and 400 cut no more. It remembers every position it
+has met, so later fights on the same six start from what earlier ones found. A
+win is worth most, less a little for each faint, and a loss next to nothing.
+Nothing tells it to stall, bait or pivot; those plays come out of the look-
+ahead on their own.
 
 One network, taught on fifteen other bosses, can play any six at once, and it
 sorts the candidates. Before a number is written, the player practises the
