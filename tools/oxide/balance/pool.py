@@ -61,7 +61,6 @@ CLOSING = {"Roark": "roark", "Gardenia": "gardenia", "Fantina": "fantina",
            "Maylene": "maylene", "Wake": "wake", "Byron": "byron",
            "Candice": "candice", "HQ": "cyrus_2", "Galactic": "cyrus_3", "Volkner": "volkner", "Barry": "barry_6",
            "League": "cynthia"}
-LAND_KEYS = ("land_encounters", "day", "night")
 HONEY_SPLIT = "Gardenia"
 SOURCES = os.path.join(data.ROOT, "docs", "oxide", "pokemon-sources.csv")
 TUTOR_MAPS = {"TUTOR_LOCATION_ROUTE_212": "ROUTE_212_HOUSE",
@@ -547,7 +546,6 @@ def pool(split, blob):
         name = canon.showdown_name(sp)
         if not name or name not in blob["poks"]:
             continue
-        rec = pokedex.load(data.ROOT, sp)
         moves = damaging_moves(sorted({names[m] for m in moves_at(sp, split) if m in names}), blob)
         stats = blob["poks"][name]["bs"]
         kinds = sorted(((blob["moves"][m]["type"], blob["moves"][m]["category"],

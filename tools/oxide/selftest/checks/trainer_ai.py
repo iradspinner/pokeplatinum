@@ -146,7 +146,6 @@ trick_room("155", "Thorton: a Trick Room that never ends", "TRAINER_DUMMY_077")
 @check("118", "The AI avoids Electric moves into Lightning Rod")
 def lightning_rod(t):
     foes = foe("thunderbolt", "thunder wave", "shadow ball", species="jolteon", ability="volt absorb")
-    a = scores(t, user("rhyhorn", "rock head", "splash", level=100), foe("thunderbolt", "thunder wave", species="jolteon", ability="volt absorb"), ai=BASIC, seeds=1)
     r = t.fight(user("raichu", "lightning rod", "splash", level=100), foes, [1] * 6, trainer=True, ai_foe=True, ai=BASIC)
     rows = [r.ai_scores(n) for n in range(1, 7)]
     t.ok(any(row[0] <= 90 for row in rows), f"Thunderbolt, turn by turn: {[row[0] for row in rows]}")

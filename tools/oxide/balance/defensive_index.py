@@ -31,7 +31,7 @@ import os
 import re
 
 from . import data, gauntlet, pool, splits
-from ..encounters import evolve, model, pokedex, scripted, simulate
+from ..encounters import model, pokedex, scripted, simulate
 
 ROOT = data.ROOT
 TYPES = ["NORMAL", "FIRE", "WATER", "ELECTRIC", "GRASS", "ICE", "FIGHTING", "POISON", "GROUND",

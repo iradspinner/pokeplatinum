@@ -426,7 +426,6 @@ def _gift_flags():
 def items_view(sv, zone, header, spot, items, claims):
     """The place's items, those on this map first: each with what it still
     needs, or taken."""
-    root = _root()
     split = (sv.progress.get("split") or {}).get("name")
     rank = SPLITS.index(split) if split in SPLITS else len(SPLITS)
     moves, badge_of = sv.moves(), bsplits.field_move_badges()

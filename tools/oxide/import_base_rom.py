@@ -1095,18 +1095,6 @@ def render_var_or_header(value, current):
     return VARS_FLAGS.get(value, value)
 
 
-def var_or_header_value(current):
-    """The number `current` stands for, whichever enum it came from."""
-    _event_enums()
-    if current == "0" or current == 0:
-        return 0
-    if isinstance(current, int):
-        return current
-    if current.startswith("MAP_HEADER_"):
-        return load_enum_values("map_headers")[current]
-    return load_enum_values("vars_flags")[current]
-
-
 def events_json(index):
     global _EVENT_ORDER
     if _EVENT_ORDER is None:

@@ -30,7 +30,6 @@ seconds after a change to the game (save_player, read_again).
 import collections
 import itertools
 import json
-import math
 import os
 import random
 import time

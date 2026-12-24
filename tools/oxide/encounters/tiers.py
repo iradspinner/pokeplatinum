@@ -26,7 +26,6 @@ import csv
 import os
 import struct
 
-from . import analysis as A
 from . import dex
 from . import model
 

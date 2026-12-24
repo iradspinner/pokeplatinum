@@ -504,7 +504,7 @@ class Writer:
             self.block(node.body if isinstance(node, ast.FunctionDef) else [ast.copy_location(ast.Return(node.body), node)])
             if self.kind == before:
                 break
-        head = [f"    (void)env;"] if f.nested else []
+        head = ["    (void)env;"] if f.nested else []
         head += [f"    V *c_{x} = (V *)(uintptr_t)env[{i}];" for i, x in enumerate(f.free)]
         head += [f"    V *c_{x} = cell({cv(x)});" for x in self.params if x in self.cells]
         head += [f"    V *c_{x} = cell(UNSET);" for x in sorted(self.local) if x in self.cells]

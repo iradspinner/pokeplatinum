@@ -40,7 +40,6 @@ import sys
 import threading
 
 from . import alpha, locations, model
-from ..balance import data
 from ..balance import splits as bsplits
 from ..balance import walk
 

@@ -55,7 +55,6 @@ TERRAIN = {
                    "which Oxide does not have",
     "HADRON_ENGINE": "sets Electric Terrain and powers up on it",
 }
-LAND_HOW = {"land": "grass", "land by day": "grass by day", "land at night": "grass at night"}
 WATER_HOW = {"surf": "Surf", "old_rod": "Old Rod", "good_rod": "Good Rod", "super_rod": "Super Rod"}
 
 

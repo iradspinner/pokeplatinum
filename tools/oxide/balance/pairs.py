@@ -27,7 +27,6 @@ kinds, from the game's own rules:
   same way.
 """
 import argparse
-import collections
 import json
 import os
 import re
@@ -186,7 +185,6 @@ def scripted():
             command, operands = m.group(1), m.group(2)
             tokens = [t.strip() for t in operands.split(",")]
             before = text[:m.start()].splitlines()
-            near = "\n".join(before[-40:])
             if command == "StartTagBattle":
                 foes = tokens[1:3]
                 partners = _partner_stems(_token_ids(tokens[0], text))

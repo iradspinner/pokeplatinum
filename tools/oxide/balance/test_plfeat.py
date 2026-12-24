@@ -8,7 +8,6 @@ stat stages.
 import random
 import sys
 
-from . import fightsim as fs
 from . import perfectline as pl
 from . import plfeat
 from . import plplan
