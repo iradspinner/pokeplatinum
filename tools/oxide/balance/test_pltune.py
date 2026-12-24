@@ -131,6 +131,12 @@ def main():
                         e["enemies"] == [["Onix", 0.2]] and e["boxes"] == [1, 2]
                         and e["team"] == plplanning.fingerprint(party)
                         and plplanning.fingerprint([dict(party[0], level=1)] + party[1:]) != e["team"], e))
+        plplanning.put({"TRAINER_LEADER_BYRON": [(1, [("Onix", 0.5), ("Steelix", 0.02)])],
+                        "TRAINER_LEADER_WAKE": [(1, [("Gyarados", 0.1)])]}, path)
+        order = plplanning.ranked(path)
+        results.append(("the ranking puts the lowest average first, and each boss's hardest enemy first",
+                        [r[1] for r in order] == ["TRAINER_LEADER_WAKE", "TRAINER_LEADER_ROARK", "TRAINER_LEADER_BYRON"]
+                        and order[2][2][0][0] == "Steelix", [(round(r[0], 2), r[1]) for r in order]))
     known = {t["constant"] for t in plplanning.data.oxide_trainers().values()}
     results.append(("every trainer in the store is one of the game's", set(plplanning.load()) <= known,
                     f"{len(plplanning.load())} trainers"))

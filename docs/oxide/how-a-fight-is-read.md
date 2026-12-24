@@ -55,12 +55,14 @@ useful move a member could know is tried beside its four. A new move has to be
 worth more on fights that had no say in choosing it, and then win more on fresh
 ones. No rule says to heal or to lead with anything.
 
-**The planning count.** For each of a boss's Pokemon, it is the share of the
-player's box that can switch into its best hit and still beat it one on one,
+**The planning count.** For each of a boss's Pokemon, it is the share of a
+box that can switch into its best hit and still beat it one on one,
 healing allowed. A few percent means the player has to plan the fight around
 that Pokemon. It plays no fight, so it is a guide to where the planning is, not
-to how often the fight is won. The Trainers tab shows it on the difficulty card
-as "Hard to plan for", and `tools/oxide/balance/plplanning.py` counts it.
+to how often the fight is won. The boxes are ones the scorer rolls for itself,
+never the player's save. It is for rating bosses, so nothing a player opens
+shows it (Ian, 2026-12-24): `plplanning.py --rank` in `tools/oxide/balance/`
+lists the bosses, hardest to plan first.
 
 **The box.** Since 2026-10-15 each box is one run through the game, each
 capture area rolled once at the run's first visit. A boss's box also offers

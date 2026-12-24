@@ -1,17 +1,19 @@
 """The planning count beside each boss (Ian, 2026-12-23): for each of a
-trainer's Pokemon, the share of the player's box that can switch into its
+trainer's Pokemon, the share of a box that can switch into its
 best hit and still beat it one on one, healing allowed
 (plteam.planning_count). A low share marks the enemy a player has to plan
 the fight around; a win rate cannot say which one that is.
 
-It plays no fight. Each boss is counted on goal 3's boxes, a minute or so a
-box, and the shares are averaged into planning.json beside this file, which
-the OxiDex's Trainers tab shows on the difficulty card. An entry keeps a
-fingerprint of the team it counted, so the tab marks it stale once the
-trainer's file changes.
+It plays no fight. Each boss is counted on goal 3's boxes, which the scorer
+rolls for itself, a minute or so a box, and the shares are averaged into
+planning.json beside this file. It never reads a save, and nothing a player
+opens shows it: Ian wants it for rating bosses, not as a hint about the run
+he is playing (2026-12-24). An entry keeps a fingerprint of the team it
+counted, so --rank marks it stale once the trainer's file changes.
 
     PYTHONPATH=. python3 -m tools.oxide.balance.plplanning               # every boss, boxes 1 to 3
     PYTHONPATH=. python3 -m tools.oxide.balance.plplanning --only byron
+    PYTHONPATH=. python3 -m tools.oxide.balance.plplanning --rank        # the counted bosses, hardest first
 """
 import argparse
 import datetime
@@ -77,6 +79,17 @@ def put(counts, path=PATH):
         fh.write("\n")
 
 
+def ranked(path=PATH):
+    """[(the average share, the trainer, [(species, share), hardest first],
+    whether the team has changed since)], the hardest boss to plan first."""
+    out = []
+    for trainer, e in load(path).items():
+        enemies = sorted(e["enemies"], key=lambda x: x[1])
+        out.append((sum(v for _sp, v in enemies) / len(enemies), trainer, enemies,
+                    fingerprint(party_of(trainer)) != e["team"]))
+    return sorted(out, key=lambda r: r[:2])
+
+
 def main(argv=None):
     from . import plgoal3, plplan
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
@@ -84,7 +97,13 @@ def main(argv=None):
     p.add_argument("--boxes", default=",".join(map(str, plgoal3.SEEDS)))
     p.add_argument("--procs", type=int)
     p.add_argument("--path", default=PATH)
+    p.add_argument("--rank", action="store_true", help="list the counted bosses, hardest to plan first, and stop")
     a = p.parse_args(argv)
+    if a.rank:
+        for share, trainer, enemies, stale in ranked(a.path):
+            print(f"{share:4.0%}  {trainer[len('TRAINER_'):].lower():52}"
+                  + ", ".join(f"{sp} {v:.0%}" for sp, v in enemies[:3]) + ("  (stale)" if stale else ""))
+        return
     only = set(a.only.split(",")) if a.only else None
     slugs = [f["slug"] for f in plgoal3.fights() if (f["slug"] in only if only else f["kind"] != plgoal3.ACE)]
     todo = [(slug, int(seed)) for slug in slugs for seed in a.boxes.split(",")]

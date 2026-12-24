@@ -14,7 +14,6 @@ import os
 import re
 import subprocess
 import sys
-import tempfile
 import threading
 
 from . import calc_trainers
@@ -55,37 +54,6 @@ def check_difficulty(results, root):
                     ok, f"Gardenia {d('leader_gardenia').get('difficulty')}, Michael "
                     f"{d('youngster_michael').get('difficulty')}, Roark {d('leader_roark').get('difficulty')}, "
                     f"{len(trainers.stored_difficulty(root))} trainers read"))
-def check_planning(results, root):
-    """The planning count (Ian, 2026-12-23): each boss's enemies in the
-    trainer file's order with the share of the box that answers each
-    (balance/plplanning.py), marked stale once the file's team is not the
-    one that was counted, and none for a trainer never counted."""
-    from ..balance import plplanning
-    with tempfile.TemporaryDirectory() as tmp:
-        path = os.path.join(tmp, "planning.json")
-        party = plplanning.party_of("TRAINER_LEADER_ROARK")
-        plplanning.put({"TRAINER_LEADER_ROARK": [(1, [(m["species"], 0.25) for m in party])],
-                        "TRAINER_LEADER_BYRON": [(1, [("Onix", 0.5)])]}, path)
-        with open(path, encoding="utf-8") as fh:
-            store = json.load(fh)
-        store["trainers"]["TRAINER_LEADER_BYRON"]["team"] = "another team"
-        with open(path, "w", encoding="utf-8") as fh:
-            json.dump(store, fh)
-        was = os.environ.get("OXIDE_PLANNING_FILE")
-        os.environ["OXIDE_PLANNING_FILE"] = path
-        try:
-            rows = {r["stem"]: r["planning"] for r in trainers.summary(root)}
-        finally:
-            if was is None:
-                del os.environ["OXIDE_PLANNING_FILE"]
-            else:
-                os.environ["OXIDE_PLANNING_FILE"] = was
-    roark = rows["leader_roark"]
-    results.append(("a boss carries its planning count, marked stale once its team changes",
-                    len(roark["enemies"]) == len(party) and roark["enemies"][0][1] == 0.25 and not roark["stale"]
-                    and rows["leader_byron"]["stale"] and rows["youngster_michael"] is None, roark))
-
-
 def check_read(results, root):
     rows = trainers.summary(root)
     files = [f for f in os.listdir(os.path.join(root, *trainers.DATA)) if f.endswith(".json")]
@@ -751,7 +719,6 @@ def main():
                             capture_output=True, text=True).stdout
     check_read(results, root)
     check_difficulty(results, root)
-    check_planning(results, root)
     check_move_lists(results, root)
     check_editor_details(results, root)
     check_lint(results, root)
