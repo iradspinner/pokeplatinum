@@ -1069,6 +1069,10 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   made save: the ROM before the fix froze there, and the fixed one showed
   Snore, Synthesis and Exit, then "You don't have enough Shards." The other
   two houses run the same code.
+- [x] **A tutor teaches each move once, for eight shards** (the same branch).
+  **Passed 2026-12-24** in the cloud emulator, at Snowpoint's tutor: Torterra
+  learns Synthesis, two shards of each color go, and asked again he has nothing
+  to teach it.
 - [ ] **An item handed over with Trick is not doubled** (the same branch). Give
   a Pokemon that knows Trick or Switcheroo an item, use the move on a wild
   Pokemon holding nothing, and catch it. After the battle your Pokemon holds

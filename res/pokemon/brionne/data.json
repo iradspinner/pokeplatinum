@@ -121,7 +121,10 @@
             "HM03",
             "HM07"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_ICY_WIND",
+            "MOVE_HELPING_HAND"
+        ],
         "egg_moves": []
     },
     "evolutions": [

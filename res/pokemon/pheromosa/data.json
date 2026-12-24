@@ -124,7 +124,9 @@
             "TM85",
             "TM89"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_ICY_WIND"
+        ],
         "egg_moves": [
             "MOVE_TRIPLE_KICK"
         ]

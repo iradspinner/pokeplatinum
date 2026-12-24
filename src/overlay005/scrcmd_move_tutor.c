@@ -8,6 +8,7 @@
 #include "constants/species.h"
 #include "generated/items.h"
 #include "generated/moves.h"
+#include "generated/vars_flags.h"
 
 #include "field/field_system.h"
 #include "overlay005/field_menu.h"
@@ -67,11 +68,33 @@ typedef struct {
     u16 cursorPos;
 } MoveTutorManager;
 
+// Platinum Oxide (Ian, 2026-12-24): each tutor teaches three moves, each once a
+// run, like a TM. A flag remembers each move that has been taught. The rest of
+// vanilla's 38 moves keep their place in sTeachableMoves, at TUTOR_LOCATION_NONE,
+// since the species' tutor lists count on its order and the trainers' teams on
+// those lists.
+static const struct {
+    u16 move;
+    u16 flag;
+} sTaughtFlags[] = {
+    { MOVE_ICY_WIND, FLAG_UNUSED_0x0541 },
+    { MOVE_VACUUM_WAVE, FLAG_UNUSED_0x0542 },
+    { MOVE_SUCKER_PUNCH, FLAG_UNUSED_0x0543 },
+    { MOVE_SYNTHESIS, FLAG_UNUSED_0x0544 },
+    { MOVE_MAGNET_RISE, FLAG_UNUSED_0x0545 },
+    { MOVE_HELPING_HAND, FLAG_UNUSED_0x0546 },
+    { MOVE_SUPERPOWER, FLAG_UNUSED_0x0547 },
+    { MOVE_IRON_HEAD, FLAG_UNUSED_0x0548 },
+    { MOVE_AQUA_TAIL, FLAG_UNUSED_0x0549 },
+};
+
 static BOOL ScriptContextShouldResume(ScriptContext *ctx);
 static u16 GetMoveID(u16 moveIndex);
 static u16 GetMoveIndex(u16 moveID);
 static u8 Pokemon_ReadMovesetMaskByte(Pokemon *mon, u8 offset);
-static BOOL Pokemon_HasLearnableMovesAt(Pokemon *mon, enum TutorLocation location);
+static u16 TaughtFlag(u16 moveID);
+static BOOL IsStillTaught(FieldSystem *fieldSystem, u16 moveID);
+static BOOL Pokemon_HasLearnableMovesAt(FieldSystem *fieldSystem, Pokemon *mon, enum TutorLocation location);
 static void MoveTutorManager_SetMessageLoader(MoveTutorManager *moveTutorManager, MessageLoader *messageLoader);
 static void MoveTutorManager_Init(FieldSystem *fieldSystem, MoveTutorManager *moveTutorManager, u8 tilemapLeft, u8 tilemapTop, u8 initialCursorPos, u8 canExitWithB, u16 *selectedOptionPtr, StringTemplate *stringTemplate, Window *scriptManagerWindow, MessageLoader *messageLoader);
 MoveTutorManager *MoveTutorManager_New(FieldSystem *fieldSystem, u8 tilemapLeft, u8 tilemapTop, u8 initialCursorPos, u8 canExitWithB, u16 *selectedOptionPtr, StringTemplate *stringTemplate, Window *window, MessageLoader *messageLoader);
@@ -99,7 +122,7 @@ BOOL ScrCmd_CheckHasLearnableTutorMoves(ScriptContext *ctx)
     u16 *hasLearnableMoves = ScriptContext_GetVarPointer(ctx);
 
     Pokemon *mon = Party_GetPokemonBySlotIndex(SaveData_GetParty(ctx->fieldSystem->saveData), partySlot);
-    *hasLearnableMoves = Pokemon_HasLearnableMovesAt(mon, location);
+    *hasLearnableMoves = Pokemon_HasLearnableMovesAt(ctx->fieldSystem, mon, location);
 
     return FALSE;
 }
@@ -188,6 +211,11 @@ BOOL ScrCmd_PayShardCost(ScriptContext *ctx)
     Bag_TryRemoveItem(bag, ITEM_YELLOW_SHARD, yellowCost, HEAP_ID_FIELD3);
     Bag_TryRemoveItem(bag, ITEM_GREEN_SHARD, greenCost, HEAP_ID_FIELD3);
 
+    // The scripts pay once the move has been learned, so this is where it is used up.
+    if (TaughtFlag(toTeach) != 0) {
+        FieldSystem_SetFlag(ctx->fieldSystem, TaughtFlag(toTeach));
+    }
+
     return FALSE;
 }
 
@@ -259,7 +287,25 @@ static u8 Pokemon_ReadMovesetMaskByte(Pokemon *mon, u8 offset)
     return sSpeciesLearnsetsByTutor[moveset - 1].maskData[offset];
 }
 
-static BOOL Pokemon_HasLearnableMovesAt(Pokemon *mon, enum TutorLocation location)
+// The flag that says this move has been taught, or 0 for a move no tutor teaches.
+static u16 TaughtFlag(u16 moveID)
+{
+    for (int i = 0; i < NELEMS(sTaughtFlags); i++) {
+        if (sTaughtFlags[i].move == moveID) {
+            return sTaughtFlags[i].flag;
+        }
+    }
+
+    return 0;
+}
+
+static BOOL IsStillTaught(FieldSystem *fieldSystem, u16 moveID)
+{
+    u16 flag = TaughtFlag(moveID);
+    return flag != 0 && FieldSystem_CheckFlag(fieldSystem, flag) == FALSE;
+}
+
+static BOOL Pokemon_HasLearnableMovesAt(FieldSystem *fieldSystem, Pokemon *mon, enum TutorLocation location)
 {
     int movesetMaskByteOffset, movesetMaskBitOffset, knownMovesIndex;
     u8 movesetMask, canLearn;
@@ -278,7 +324,8 @@ static BOOL Pokemon_HasLearnableMovesAt(Pokemon *mon, enum TutorLocation locatio
         for (movesetMaskBitOffset = 0; movesetMaskBitOffset < 8; movesetMaskBitOffset++) {
             canLearn = ((movesetMask >> movesetMaskBitOffset) & 0x1);
 
-            if ((canLearn == TRUE) && (location == sTeachableMoves[movesetMaskByteOffset * 8 + movesetMaskBitOffset].location)) {
+            if ((canLearn == TRUE) && (location == sTeachableMoves[movesetMaskByteOffset * 8 + movesetMaskBitOffset].location)
+                && IsStillTaught(fieldSystem, sTeachableMoves[movesetMaskByteOffset * 8 + movesetMaskBitOffset].moveID)) {
                 for (knownMovesIndex = 0; knownMovesIndex < LEARNED_MOVES_MAX; knownMovesIndex++) {
                     if (knownMoves[knownMovesIndex] == sTeachableMoves[movesetMaskByteOffset * 8 + movesetMaskBitOffset].moveID) {
                         break;
@@ -339,7 +386,7 @@ BOOL ScrCmd_ShowMoveTutorMoveSelectionMenu(ScriptContext *scriptContext)
             for (int j = 0; j < 8; j++) {
                 canLearn = ((movesetMaskByte >> j) & 0x1);
 
-                if (canLearn == TRUE && location == sTeachableMoves[i * 8 + j].location) {
+                if (canLearn == TRUE && location == sTeachableMoves[i * 8 + j].location && IsStillTaught(fieldSystem, sTeachableMoves[i * 8 + j].moveID)) {
                     for (knownMoveIndex = 0; knownMoveIndex < LEARNED_MOVES_MAX; knownMoveIndex++) {
                         if (knownMoves[knownMoveIndex] == sTeachableMoves[i * 8 + j].moveID) {
                             break;
@@ -355,7 +402,7 @@ BOOL ScrCmd_ShowMoveTutorMoveSelectionMenu(ScriptContext *scriptContext)
         }
     } else {
         for (int teachableMove = 0; teachableMove < NELEMS(sTeachableMoves); teachableMove++) {
-            if (location == sTeachableMoves[teachableMove].location) {
+            if (location == sTeachableMoves[teachableMove].location && IsStillTaught(fieldSystem, sTeachableMoves[teachableMove].moveID)) {
                 learnableMoves[learnableMovesCount] = GetMoveID(teachableMove);
                 learnableMovesCount++;
             }

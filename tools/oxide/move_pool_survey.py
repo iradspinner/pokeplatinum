@@ -173,7 +173,8 @@ def collect():
     machines = pokedex.machines(ROOT)
     machine_of = {m: k for k, m in machines.items()}
     tutors = {t["move"]: t["location"].replace("TUTOR_LOCATION_", "").replace("_", " ").title()
-              for t in json.load(open(os.path.join(ROOT, "res", "pokemon", "move_tutors.json")))}
+              for t in json.load(open(os.path.join(ROOT, "res", "pokemon", "move_tutors.json")))
+              if t["location"] != "TUTOR_LOCATION_NONE"}
     lines = dex.lines(ROOT)
     obtainable = obtainable_lines()
     records = species_records()

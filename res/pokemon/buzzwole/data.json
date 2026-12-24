@@ -125,7 +125,10 @@
             "TM82",
             "TM84"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_SUPERPOWER",
+            "MOVE_IRON_HEAD"
+        ],
         "egg_moves": []
     },
     "evolutions": [],

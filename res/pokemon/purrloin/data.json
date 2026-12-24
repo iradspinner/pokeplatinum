@@ -132,7 +132,9 @@
             "TM86",
             "TM89"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_SUCKER_PUNCH"
+        ],
         "egg_moves": [
             "MOVE_FAINT_ATTACK"
         ]

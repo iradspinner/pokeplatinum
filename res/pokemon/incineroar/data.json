@@ -153,7 +153,10 @@
             "TM87",
             "TM89"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_HELPING_HAND",
+            "MOVE_IRON_HEAD"
+        ],
         "egg_moves": []
     },
     "evolutions": [],
