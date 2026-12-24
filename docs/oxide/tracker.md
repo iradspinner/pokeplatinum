@@ -111,7 +111,10 @@ Items the old status homes and plans held that this tracker lacked or held only 
 - [ ] Youngsters Darius and Jonathon (Roark's split) were read without the gym's sand; they are read only if Ian names them (the Scheduled list).
 - [ ] **Five moves whose effects are not written yet** (batch 9b, 2026-10-15): when each is built, Tar Shot comes down to 5 PP under the ruling of 2026-10-02, and No Retreat, Stuff Cheeks, Gear Up and Magnetic Flux take Snatch's flag (the Scheduled list); Take Heart still targets an ally, where the later games make it its user's alone.
 - [ ] The Z-moves (53) and Max moves (19) came in by accident: no player or trainer has one today, and they are neither simulated nor fixed (Ian, 2026-10-14). Remove them from the game data at some point; the test kit's Mew carries Alolan Guardian for its effect test.
-- [ ] Long term: a whole-game reading in hours (`scorer-speed-plan.md`, goal 4); a compiled simulator and a cheaper opponent AI are its parked levers.
+- [ ] **The fast search** (Ian, 2026-12-24, his option 2; `how-a-fight-is-read.md` says how it works; branch `claude/project-thread-ycu4a8`). In order:
+  - [x] The new search beside today's, switched off (`plgoal3 --fast`), and the two gaps fixed: the Macho Brace, and the moves learned by evolving.
+  - [ ] One night on Ian's PC reads about ten bosses both ways (`--alone`, so both read the same boxes). He sees the comparison before anything switches over.
+  - [ ] The simulator and trainer AI in C, checked roll for roll against the Python. Every later engine change is then made twice.
 
 **Tidying**
 - [ ] The 30-box PC dial's thumbnail cache flush, a vanilla oddity reported and never fixed: check once in QA.

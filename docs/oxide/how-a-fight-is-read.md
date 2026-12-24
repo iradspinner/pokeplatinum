@@ -85,6 +85,36 @@ Kaizo's own bosses of the same splits, read on the same boxes, are won 0 to
 81% of the time (Barry 2 0%, Roark 81%, Gardenia 24%, Jupiter 80%,
 Fantina 40%).
 
+**The fast search, built beside it and switched off.** Ian approved it on
+2026-12-24, and nothing uses it until he has seen about ten bosses read both
+ways. `plgoal3 --fast` turns it on for a run; its numbers are on their own
+scale, so the difficulty store refuses them. The battle, the boxes and the
+100 fights are the same. What changes is the player and how the six is chosen:
+
+- The player looks 16 times ahead at each decision, one or more turns deep,
+  and asks a small network how good each position is instead of playing it to
+  the end. It remembers every position it has met, so later fights on the same
+  six start from what earlier ones found. A fight takes under half a second of
+  one core, against one to five minutes.
+- One network, taught on fifteen other bosses, can play any six at once. It
+  sorts candidates. Before a number is written, the player practises the
+  chosen six for two to four minutes and learns that fight's own network.
+- The race starts from the same paper screen, then breeds the winning sixes by
+  swapping one member at a time.
+- Moves, held items and the lead are chosen by play. At positions the six
+  really reaches, each move a member could know is tried for a turn, and the
+  promising sets play whole fights against the set as it stands. A change
+  stays only if it wins more on dice that had no say in choosing it.
+- Each single-use TM the six spends gets a price: how much worse the fight
+  goes without it.
+- The trained player is saved with its six, so after a change to the game the
+  same six is read again in seconds, by the same player on the same dice.
+
+Two things to know when reading its numbers. Practice comes out a few points
+better or worse each time, so each finalist practises twice and the better run
+counts. And practice learns slightly differently on different processors, so
+both halves of a before-and-after comparison run on the same machine.
+
 **What it does not yet model.** Double and tag battles, which no reading
 reads until a doubles planner is built. Every other gap `simulator-gaps.md`
 listed is fixed, or left as it is by Ian's choice. The learned judge misreads
