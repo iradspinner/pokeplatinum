@@ -16,6 +16,7 @@ import json
 import os
 import subprocess
 import sys
+import threading
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import jsonstyle  # noqa: E402
@@ -66,22 +67,70 @@ BAND_EARLY_MAX = 12
 BAND_MID_MAX = 29
 
 
+_ROOTS = {}
+
+
 def repo_root():
-    out = subprocess.run(
-        ["git", "rev-parse", "--show-toplevel"],
-        capture_output=True, text=True, check=True)
-    return out.stdout.strip()
+    """The checkout's top folder. Git is asked once per working directory:
+    every read of a file comes through here, and starting git each time was
+    most of the encounter suites' running time until 2026-12-23."""
+    cwd = os.getcwd()
+    if cwd not in _ROOTS:
+        out = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            capture_output=True, text=True, check=True)
+        _ROOTS[cwd] = out.stdout.strip()
+    return _ROOTS[cwd]
+
+
+class _RefReader:
+    """Files read from a git ref through one `git cat-file --batch` that stays
+    open, in place of a `git show` started for each file. Git resolves the ref
+    afresh on every request, so a branch that moves is seen at once."""
+
+    def __init__(self, root):
+        self.pid = os.getpid()
+        self.lock = threading.Lock()   # the server reads from several threads
+        self.proc = subprocess.Popen(
+            ["git", "cat-file", "--batch"], cwd=root,
+            stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+
+    def alive(self):
+        # A forked worker must not share its parent's pipe.
+        return self.pid == os.getpid() and self.proc.poll() is None
+
+    def read(self, spec):
+        """The text at "ref:path", or None when git has no such file."""
+        with self.lock:
+            self.proc.stdin.write(spec.encode("utf-8") + b"\n")
+            self.proc.stdin.flush()
+            head = self.proc.stdout.readline().split()
+            if len(head) != 3 or head[1] != b"blob":
+                if len(head) == 3 and head[2].isdigit():   # a folder: skip it
+                    self.proc.stdout.read(int(head[2]) + 1)
+                return None
+            size = int(head[2])
+            return self.proc.stdout.read(size + 1)[:size].decode("utf-8")
+
+
+_READERS = {}
 
 
 def _read(path, ref=None):
     """Read a repo-relative path from the working tree, or from a git ref."""
+    root = repo_root()
     if ref is None:
-        with open(os.path.join(repo_root(), path), encoding="utf-8") as f:
+        with open(os.path.join(root, path), encoding="utf-8") as f:
             return f.read()
-    out = subprocess.run(
-        ["git", "show", f"{ref}:{path}"],
-        cwd=repo_root(), capture_output=True, text=True, check=True)
-    return out.stdout
+    reader = _READERS.get(root)
+    if reader is None or not reader.alive():
+        reader = _READERS[root] = _RefReader(root)
+    spec = f"{ref}:{path}"
+    text = reader.read(spec)
+    if text is None:
+        raise subprocess.CalledProcessError(128, ["git", "show", spec],
+                                            stderr=f"fatal: no file at {spec}")
+    return text
 
 
 def area_names(ref=None):
