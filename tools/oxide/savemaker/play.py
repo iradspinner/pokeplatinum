@@ -30,7 +30,8 @@ BODY = 20       # SaveData's fields ahead of its body
 RAM, RAM_SIZE = livegame.RAM_BASE, 0x400000
 STRING_LIVE = struct.pack("<I", 0xB6F8D2EC)         # STRING_MAGIC_NUMBER, on every String in use
 # MapObjectManager and MapObject (src/map_object.c), with livegame's offsets.
-MANAGER_COUNT, MANAGER_OBJECTS, OBJECT_SIZE, OBJECT_ID = 0x04, 0x124, 0x128, 0x08
+MANAGER_COUNT, MANAGER_OBJECTS, OBJECT_SIZE, OBJECT_ID, OBJECT_MOVES = 0x04, 0x124, 0x128, 0x08, 0x14
+FOLLOW_PLAYER = 48              # MOVEMENT_TYPE_FOLLOW_PLAYER
 FIELD_OBJECTS = 0x38
 CONTEXT = multiprocessing.get_context("spawn")       # an emulator does not survive a fork
 STEP = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
@@ -125,6 +126,13 @@ class Game:
         self.emu.input.keypad_add_key(mask)
         self.run(hold)
         self.emu.input.keypad_rm_key(mask)
+        self.run(after)
+
+    def touch(self, x, y, hold=6, after=40):
+        """Taps the bottom screen."""
+        self.emu.input.touch_set_pos(x, y)
+        self.run(hold)
+        self.emu.input.touch_release()
         self.run(after)
 
     def boot(self):
@@ -240,6 +248,22 @@ class Game:
                                                      livegame.FACING[ram.get(at + livegame.OBJECT_FACING, "i") & 3])
         return out
 
+    def player(self, field):
+        """A word of the player's own map object."""
+        ram = self.ram()
+        manager = ram.get(ram.get(symbol("sFieldSystem"), "I") + FIELD_OBJECTS, "I")
+        first = ram.get(manager + MANAGER_OBJECTS, "I")
+        return next((ram.get(at + field, "I") for at in range(first, first + 80 * OBJECT_SIZE, OBJECT_SIZE)
+                     if ram.get(at, "I") & 1 and ram.get(at + OBJECT_ID, "I") == 255), None)
+
+    def followers(self):
+        """Local ids of partners walking behind the player, who step aside."""
+        ram = self.ram()
+        manager = ram.get(ram.get(symbol("sFieldSystem"), "I") + FIELD_OBJECTS, "I")
+        first = ram.get(manager + MANAGER_OBJECTS, "I")
+        at = [first + i * OBJECT_SIZE for i in range(ram.get(manager + MANAGER_COUNT, "i"))]
+        return {ram.get(a + OBJECT_ID, "I") for a in at if ram.get(a, "I") & 1 and ram.get(a + OBJECT_MOVES, "I") == FOLLOW_PLAYER}
+
     def where(self):
         """(map header id, x, z) of the player."""
         ram = self.ram()
@@ -273,9 +297,18 @@ class Game:
 
     def watch(self):
         """Notes the first time the game's memory is found damaged, and what was
-        on the screen; a freeze may come only much later (see heap.py)."""
-        if not self.hurt and (faults := heap.damage(self.ram().data, symbol("sHeapInfo"))):
-            self.hurt = f"{faults[0]}, on {self.header()}, after: {' / '.join(self.heard[-3:])}"
+        on the screen; a freeze may come only much later (see heap.py). A block
+        being handed out as the frame ends looks the same, so it must last."""
+        def faults():
+            return heap.damage(self.ram().data, symbol("sHeapInfo"))
+        first = [] if self.hurt else faults()
+        for _ in range(3):
+            if first:
+                self.run(15)
+                now = {f.split(":")[0] for f in faults()}
+                first = [f for f in first if f.split(":")[0] in now]
+        if first:
+            self.hurt = f"{first[0]}, on {self.header()}, after: {' / '.join(self.heard[-3:])}"
 
     def said(self, words):
         """Whether a text with these words has come up since the last forget()."""

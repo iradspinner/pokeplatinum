@@ -32,7 +32,7 @@ FIELDS = {
     "SpecialEncounter": ["trophyGarden.slot1", "treeStates.lastSlatheredTree", "repelSteps"],
     "RecordMixedRNG": ["playerName"],
     "BattleContext": ["battleMons[0].curHP", "battleMons[1].curHP", "battleMons[0].maxHP", "battleMons[1].species",
-                      "battleMons[1].personality"],
+                      "battleMons[1].personality", "battleMons[1].type2"],
     "PCBoxes": ["currentBoxID", "boxMons", "names", "wallpapers"],
 }
 HEADERS = ["system_data.h", "save_player.h", "bag.h", "poketch.h", "field_overworld_state.h", "pokedex.h",

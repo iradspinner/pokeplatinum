@@ -41,7 +41,7 @@ def make(after, header, x, z, face="down", starter="SPECIES_TURTWIG", gender=0, 
         if isinstance(back, tuple) and back[0].startswith("FLAG_"):
             (world.flags.add if back[1] else world.flags.discard)(world.values[back[0]])
         elif isinstance(back, tuple):
-            world.vars[world.values[back[0]]] = back[1]
+            world.vars[world.values[back[0]]] = world.values.get(back[1], back[1])
         elif back.startswith("BADGE_"):
             world.badges.discard(world.values.get(back, back))
         elif back.startswith("TRAINER_"):

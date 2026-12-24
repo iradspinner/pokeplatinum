@@ -26,9 +26,9 @@ class Road:
     def around(self):
         """Puts everybody where they are now into the model."""
         graphics = {(o["x"], o["z"]): required.OBSTACLES.get(o["graphics_id"]) for o in self.events["object_events"]}
-        can = self.field.can
+        can, partners = self.field.can, self.game.followers()
         self.field.objects = {(x, z): who for who, (x, z, _) in self.game.objects().items()
-                              if who != 255 and not (graphics.get((x, z)) in can and graphics.get((x, z)) != "strength")}
+                              if who != 255 and who not in partners and not (graphics.get((x, z)) in can and graphics.get((x, z)) != "strength")}
 
     def kind(self, tile):
         return (self.field.tiles.attr(tile) or ("",))[0]

@@ -271,6 +271,19 @@ def hurt_party(game):
             ("the fallen one stays down", len(second) == 4 and second[2][0] == 0)]
 
 
+@check("the Department Store sells a TM once", ("volkner", "veilstone_store_3f", 5, 4, "left"), money=900000)
+def sold_once(game):
+    before = game.count("ITEM_TM26")
+    act(game, None, "a wait*2 a wait*2")
+    listed = game.said("Earthquake")
+    act(game, None, "down wait a wait*2 a wait*2 a wait*2 a wait*2 b wait*2 b wait*2 b wait*2")
+    found = [("Earthquake is listed", listed), (f"one copy comes, seen {game.count('ITEM_TM26') - before}", game.count("ITEM_TM26") - before == 1)]
+    act(game, None, "%7,8 wait %12,8 wait @5,4 left")
+    game.forget()
+    act(game, None, "a wait*2 a wait*3")
+    return found + [("after leaving the floor the counter still lists Iron Tail", game.said("Iron Tail")), ("and not Earthquake", not game.said("Earthquake"))]
+
+
 # -- wild Pokemon ------------------------------------------------------------
 def table(name):
     """Every species the map's own encounter table can give on foot."""
@@ -291,6 +304,17 @@ def bare_grass(game):
     return [("nothing is met in 150 steps", not wild.meet(game, "down", "up", 1, steps=150))]
 
 
+for _where, _map, _x, _z, _ways in (("Lost Tower", "route_209_lost_tower_2f", 8, 11, ("left", "right")), ("Lost Tower", "route_209_lost_tower_4f", 8, 8, ("left", "right")),
+                                    ("Route 209", "route_209", 556, 696, ("left", "right"))):
+    @check(f"a catch in {_map}", ("fantina", _map, _x, _z, "up"), bag={"ITEM_MASTER_BALL": 5}, party=["SPECIES_KOFFING"])
+    def caught(game, where=_where, ways=_ways):
+        met = wild.meet(game, *ways, 1)
+        wild.catch(game)
+        team = game.look()["party"]
+        return [(f"{met} is caught, party {[m['species'] for m in team]}", len(team) == 2),
+                (f"it was met at {team[-1]['met_location']}", len(team) == 2 and team[-1]["met_location"] == where)]
+
+
 def share(game, wanted, ways, count=8):
     met = wild.meet(game, *ways, count)
     return met, sum(who == wanted or sex == wanted for who, sex in met)
@@ -306,6 +330,29 @@ for _ability, (_save, _lead, _wanted) in DRAWN.items():
         def drawn(game, wanted=_wanted, there=_with):
             met, seen = share(game, wanted, ("down", "up"))
             return [(f"{seen} of {len(met)} are {wanted}", len(met) == 8 and (seen >= 2 if there else seen <= 2))]
+
+
+for _with in (True, False):
+    @check(f"Suction Cups {'in front' if _with else 'away'}", ("fantina", "route_203", 220, 749, "right"), bag={"ITEM_OLD_ROD": 1}, register="ITEM_OLD_ROD",
+           party=[("SPECIES_OCTILLERY", None, "ABILITY_SUCTION_CUPS", 0)] * _with + ["SPECIES_SNORLAX"])
+    def bites(game, there=_with):
+        met = wild.fish(game, 16)
+        seen = sum(m is not None for m in met)
+        return [(f"{seen} of 16 casts bite", seen >= 6 if there else 0 < seen <= 6)]
+
+@check("Cute Charm in front", ("gardenia", "jubilife_city", 169, 763, "up"), level=20, party=[("SPECIES_SKITTY", None, "ABILITY_CUTE_CHARM", 0), "SPECIES_SNORLAX"])
+def charmed(game):
+    lead = game.look()["party"][0]
+    lead, met = wild.sex(lead["species"], lead["personality"]), [g for _, g in wild.meet(game, "down", "up", 10)]
+    return [(f"the lead is {lead}, met {met}", sum(g not in (None, lead) for g in met) >= 6)]
+
+
+for _sea, _save, _form in (("west", ("maylene", "route_218", 79, 746, "right"), 0), ("east", ("volkner", "route_222", 731, 796, "down"), 1)):
+    @check(f"Shellos fished in the {_sea}", _save, bag={"ITEM_GOOD_ROD": 1}, register="ITEM_GOOD_ROD", party=["SPECIES_SNORLAX"])
+    def shellos(game, form=_form):
+        met = [m for m in wild.fish(game, 14, lambda g: (wild.foe(g)[0], wild.form(g))) if m]
+        forms = [f for who, f in met if who == "SPECIES_SHELLOS"]
+        return [(f"{len(met)} fish ({' '.join(sorted({who[8:].title() for who, _ in met}))}), the Shellos of form {forms}", bool(forms) and set(forms) == {form})]
 
 
 # -- battles fought in earnest, with nobody's HP touched ------------------------

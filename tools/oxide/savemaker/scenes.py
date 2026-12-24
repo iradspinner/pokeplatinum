@@ -36,6 +36,8 @@ def act(game, header, do):
                 game.run(120)
             elif word in ("up", "down", "left", "right"):
                 game.step(word)
+            elif word[0] == "#":            # a tap on the bottom screen
+                game.touch(*map(int, word[1:].split(",")))
             elif word[0] == "%":
                 Road(game, game.header().upper(), "Barry").leave({tuple(map(int, word[1:].split(",")))})
                 game.settle(300)
@@ -152,8 +154,6 @@ scene("the chef's special", ("volkner@route_222", "restaurant", 5, 10, "down"), 
 scene("Saturn's button names the way on", ("saturn 2@galactic_hq_control_room", "galactic_hq_control_room", 8, 12, "up"),
       "&SATURN @8,6 up talk", beats=["TRAINER_COMMANDER_SATURN_GALACTIC_HQ"],
       says=["Stark Mountain. Mars and Jupiter went along", "There’s a ferry from Snowpoint City"])
-scene("Cynthia, the Hall of Fame and the reload", ("cynthia@pokemon_league_champion_room", "pokemon_league_champion_room", 8, 13, "up"),
-      "play play", beats=["TRAINER_CHAMPION_CYNTHIA"], says=["Satoru Iwata"], ends="twinleaf_town_player_house_2f")
 scene("Barry on Route 209", ("maylene@route_209_gate_to_hearthome_city", "route_209_gate_to_hearthome_city", 3, 7, "right"),
       "right*2 play right*3", beats=["TRAINER_RIVAL_ROUTE_209_TURTWIG"], says=["sent out STARAPTOR", "sent out SERPERIOR"])
 scene("Tyche and Hermes in Veilstone", ("maylene@veilstone_city/2", "veilstone_city", 700, 597, "left"), "play &COUNTERPART play",
@@ -174,12 +174,15 @@ scene("Lucas in Victory Road for a girl", ("barry 6@victory_road_1f", "victory_r
       beats=["TRAINER_DUMMY_782"], says=["Lucas"], gender=1)
 scene("Cyrus in the Distortion World", ("cyrus 3@distortion_world_b7f#5", "distortion_world_b7f", 85, 78, "up"), "play up*2 play up*4 a play",
       says=["DUSKNOIR", "Now let\u2019s go meet GIRATINA"])
-scene("Uxie's stand-in", ("volkner", "acuity_cavern", 14, 12, "up"), "&UXIE")
-scene("Mesprit's stand-in", ("volkner", "verity_cavern", 12, 15, "up"), "&MESPRIT play")
+for _who in ("ARTICUNO", "CRESSELIA", "PHEROMOSA"):
+    scene(f"Acuity Cavern holds {_who.title()}", ("volkner", "acuity_cavern", 14, 12, "up"), "&UXIE", says=[f"{_who} disappeared deep into its cavern..."],
+          undo=[("VAR_LEGENDARY_POOL_ACUITY_SPECIES", "SPECIES_" + _who)])
+scene("Verity Cavern is empty while the roamers are off", ("volkner", "verity_cavern", 12, 15, "up"), "", absent=["MESPRIT"])
 scene("Mindy's trade", ("candice", "snowpoint_city_west_house", 4, 7, "up"), "&MINDY", says=["SUICUNE"], party=["SPECIES_SNOVER"] * 2)
 scene("the Meister's trade", ("volkner", "route_226_house", 4, 7, "up"), "&MEISTER &MEISTER", says=["MELOETTA"], party=["SPECIES_FINNEON"] * 2)
 for _who, _n in (("Buck", "BUCK"), ("Barry", "OBJECT_7"), ("Cheryl", "TRAINER_2"), ("Riley", "TRAINER_3"), ("Marley", "TRAINER_4"), ("Mira", "OBJECT_6")):
-    scene(f"the Battleground's gift from {_who}", ("hall of fame", "battleground", 7, 10, "up"), f"&{_n}", gets={"ITEM_SITRUS_BERRY": 5})
+    scene(f"the Battleground's gift from {_who}", ("hall of fame", "battleground", 7, 10, "up"), f"&{_n}",
+          gets={"ITEM_SITRUS_BERRY": 0 if _who == "Barry" else 5})        # Barry only battles
 scene("the Battleground is shut before the League", ("volkner", "survival_area", 652, 339, "up"), "up*2 play", ends="survival_area")
 
 # -- field moves by badge, with nobody in the party who knows them ------------
@@ -259,7 +262,10 @@ scene("Argenta waits for the Pal Park double", ("byron@pal_park_lobby", "pal_par
 scene("Argenta comes with the double's win", ("byron@pal_park_lobby", "pal_park_lobby", 7, 18, "up"), "up play @2,5", there=["HALL_MATRON_ARGENTA"], absent=[])
 for _room, _x, _to in (("Trophy Garden", 33, "trophy_garden"), ("office", 48, "pokemon_mansion_office"), ("maids' middle room", 21, "pokemon_mansion_maids_room")):
     scene(f"after Darach, the {_room}", ("cynthia", "pokemon_mansion", 33, 14, "up"), f"@{_x},{3 if _x == 33 else 6} up*2 wait*3", ends=_to)
-scene("the Hall of Fame on a Center's PC", ("hall of fame", "oreburgh_city_pokecenter_1f", 12, 4, "up"), "a wait*2 a wait a wait up a wait*2 a wait*3 a wait*3")
+FLY = "x wait down wait a wait*3 a wait*2 down wait a wait*4 "         # the first in the party flies, field moves by badge
+scene("Cynthia, the Hall of Fame and the reload", ("cynthia@pokemon_league_champion_room", "pokemon_league_champion_room", 8, 13, "up"),
+      "play*4 %8,4 %6,10 " + FLY + "right wait right wait up wait a wait*5 %177,842 @12,4 up a wait*2 a wait down*4 a wait*2 down*3 a wait*3 a wait*2 b wait*3",
+      beats=["TRAINER_CHAMPION_CYNTHIA"], says=["Satoru Iwata", "Sandgem Town", "Hall of Fame", "OT/"], never=["corrupted"], ends="sandgem_town_pokecenter_1f")
 scene("Dig out of a cave", ("gardenia", "oreburgh_city", 282, 775, "down"), "wait x wait down a wait*2 a wait down a wait*8", ends="oreburgh_city",
       party=[("SPECIES_GARCHOMP", ["MOVE_DIG", "MOVE_TACKLE"], None)])
 
@@ -300,3 +306,68 @@ for _where, _save in (("a cave", ("gardenia", "oreburgh_mine_b1f", 16, 18, "up")
           says=["Tester booted up the PC.", "Withdraw Pokémon"], **POCKET_PC)
 scene("the Hidden Power APP", TOWN, "y wait*2 a wait down*3 a wait*2 down a wait*2 a wait*3 a wait*2 a wait*2 a wait*2", party=["SPECIES_KOFFING"], **POCKET_PC)
 scene("a TM bought once", ("cynthia", "veilstone_store_3f", 5, 4, "left"), "a wait*2 a wait*2 a wait*2 a wait*2 a wait*2 a wait*2", **POCKET_PC)
+
+# -- the boxes, on a Center's PC and on the Pocket PC, and levels past the cap --
+STORAGE = "y wait*2 a wait a wait*2 a wait "
+BOX_30 = STORAGE + "down*2 a wait*3 l wait up a wait "
+TWO = ["SPECIES_KOFFING", "SPECIES_PONYTA"]
+CENTER = ("roark", "oreburgh_city_pokecenter_1f", 12, 4, "up")
+for _row, _what in enumerate(("Deposit", "Withdraw", "Move")):
+    for _pc, _save, _open, _more in (("a Center's PC", CENTER, "a wait*2 a wait a wait*2 ", {}), ("the Pocket PC", TOWN, "y wait*2 a wait a wait*2 ", POCKET_PC)):
+        scene(f"{_what} opened and left with B on {_pc}", _save, _open + "a wait " + "down " * _row + "a wait*4 b wait*2 b wait*2 b wait*2 b wait*2 b wait down*2",
+              says=[f"{_what} Pokémon", "Continue Box operations?"], at=(_save[2], _save[3] + (1 if _save is TOWN else 2)), party=TWO, **_more)
+scene("Deposit left by the on-screen exit", CENTER, "a wait*2 a wait a wait*2 a wait a wait*3 up wait a wait*3 b wait*2 b wait*2 b wait*2 b wait down*2",
+      says=["Continue Box operations?"], at=(12, 6), party=TWO)
+scene("BOX 30's name", TOWN, BOX_30 + "down*2 a wait*4 a*4 wait start wait a wait*4", says=["Box name?", "BOX30AAA"], **POCKET_PC)
+scene("BOX 30's wallpaper", TOWN, BOX_30 + "down a wait a wait a wait*2", says=["Please pick a theme.", "Pick the wallpaper."], **POCKET_PC)
+scene("a level 16 Pokemon passes the cap", ("roark@oreburgh_city_gym", "oreburgh_city_gym", 5, 5, "up"), "&ROARK", beats=["TRAINER_LEADER_ROARK"],
+      party_is={0: {"level": 18}}, level=16, quick=True, party=["SPECIES_GROTLE"])
+scene("a level past the cap survives the boxes", ("roark@oreburgh_city_gym", "oreburgh_city", 300, 752, "up"),
+      STORAGE + "a wait*3 a wait a wait*2 a wait*3 b wait*2 b wait*2 down wait a wait*3 a wait a wait*3 b wait*2 b wait*2 b wait*2 b wait",
+      party_is={1: {"species": "SPECIES_KOFFING", "level": 19}}, level=19, party=TWO, **POCKET_PC)
+
+# -- field moves in the party menu, by badge ---------------------------------
+for _after, _have, _not in (("gardenia", [], ["Fly", "Surf", "Defog"]), ("fantina", ["Defog"], ["Fly", "Surf"]), ("maylene", ["Defog", "Fly"], ["Surf"]),
+                            ("wake", ["Defog", "Fly"], ["Surf"]), ("byron", ["Defog", "Fly", "Surf"], [])):     # Surf waits on Cyrus in Celestic Town too
+    scene(f"the party menu after {_after.title()}", (_after, "oreburgh_city", 300, 752, "up"), "x wait down a wait*3 a wait*2", says=["SWITCH", *_have], never=_not,
+          party=[("SPECIES_KOFFING", ["MOVE_TACKLE"], None)])
+scene("Waterfall up and down", ("volkner", "mt_coronet_4f_rooms_1_and_2", 23, 24, "left"), "@17,11 wait @17,20 wait up*2", says=["Would you like to use Waterfall?"], at=(17, 18))
+
+# -- places, and what the game writes down about them ------------------------
+JOURNAL = dict(bag={"ITEM_JOURNAL": 1}, register="ITEM_JOURNAL")
+scene("Ironworks Hall's name", ("cynthia", "fuego_ironworks_outside", 169, 588, "up"), "%169,587 wait*2 %26,26 wait*2 y wait*3",
+      says=["Ironworks Hall", "Fuego Ironworks", "Got through Ironworks Hall."], **JOURNAL)
+scene("the Lost Tower's name", ("fantina", "route_209", 568, 681, "up"), "%568,680 wait*2 %4,3 wait %11,3 wait %7,14 wait*2 y wait*3",
+      says=["Lost Tower", "Route 209", "Departed from Lost Tower."], **JOURNAL)
+scene("Riley's double and his Egg", ("byron@iron_island_b2f_left_room", "iron_island_b2f_left_room", 37, 3, "left"),
+      "@35,3 play @28,22 play @21,41 play @21,41 play*3", says=["I have a Pokémon Egg here", "Let’s meet again!"],
+      beats=["TRAINER_" + t for t in ("BLACK_BELT_KENDAL", "BATTLE_GIRL_TYLER", "WORKER_BRENDON", "WORKER_QUENTIN", "ACE_TRAINER_JONAH", "ACE_TRAINER_BRENDA",
+                                      "GALACTIC_GRUNT_IRON_ISLAND_1", "GALACTIC_GRUNT_IRON_ISLAND_2")],
+      party_is={3: {"level": 1}}, party="strong")
+
+# -- one save, one Mint: the draw is made at the start of the game (45: the third of a dish's four, Dahlia's fifth) --
+scene("the meal's Mint is the save's own", ("volkner@route_222", "restaurant", 9, 11, "up"), "&WAITER &WAITER", gets={"ITEM_NAUGHTY_MINT": 1},
+      undo=[("VAR_UNUSED_0x40AF", 45)])
+scene("Dahlia's Mint is the save's own", ("volkner", "game_corner", 5, 10, "up"), "&ARCADE_STAR_DAHLIA &ARCADE_STAR_DAHLIA", gets={"ITEM_BOLD_MINT": 1},
+      undo=[("VAR_UNUSED_0x40AF", 45)])
+
+# -- the way to Palmer: Marley's room, whose boulders are pushed by hand and whose last pair stands over the water --
+STRENGTH = "up a wait a wait a wait*2 a wait*3 a wait*2 " + "up wait " * 4
+PUSH = "right wait right wait "
+PAIRS = ("ACE_TRAINER_MICAH ACE_TRAINER_BRANDI PSYCHIC_DESIREE PSYCHIC_LANDON BLACK_BELT_EDDIE VETERAN_TERRELL BIRD_KEEPER_AUTUMN DRAGON_TAMER_JOE "
+         "PSYCHIC_DEANDRE PSYCHIC_KENDRA BLACK_BELT_WILLIE VETERAN_BRENDEN ACE_TRAINER_ARTHUR ACE_TRAINER_CLARICE").split()
+scene("Marley and the seven pairs before Palmer", ("cynthia", "victory_road_1f_room_2", 3, 57, "right"),
+      "@6,57 play @6,52 " + STRENGTH + "@10,46 play @6,32 up " + PUSH + "@7,29 @6,28 " + PUSH + "@6,25 " + PUSH + "@7,14 play @16,11 play @20,11 " + PUSH
+      + "@28,11 play @37,17 play @46,24 play @52,19 wait play @43,57 play %56,13 wait",
+      says=["decided to go with Marley!"], beats=["TRAINER_MARLEY_VICTORY_ROAD"] + ["TRAINER_" + p for p in PAIRS], ends="victory_road_1f_room_3", party="strong")
+
+# -- the early givers ---------------------------------------------------------
+scene("Rowan's Roost in Sandgem", ("roark@sandgem_town", "sandgem_town", 163, 845, "right"), "right play*2 %7,15 play*2", says=["Roost"], gets={"ITEM_TM51": 1, "ITEM_VS_SEEKER": 1})
+scene("the Oreburgh Gate man's TM", ("roark@oreburgh_gate_1f", "oreburgh_gate_1f", 6, 22, "right"), "right play", gets={"ITEM_TM90": 1})
+scene("the Oreburgh Gate man sees the Coal Badge", ("gardenia", "oreburgh_gate_1f", 7, 22, "up"), "&HIKER", says=["City\u2019s Gym Badge!", "smash small boulders"])
+scene("Cynthia's two Brick Breaks in Eterna", ("gardenia@eterna_city_gym", "eterna_city", 303, 522, "right"), "right play", says=["Brick Break"], gets={"ITEM_TM31": 2},
+      undo=[("VAR_ETERNA_CITY_STATE", 1)])
+scene("Fantina's two Strengths", ("fantina@hearthome_city_gym_leader_room", "hearthome_city_gym_leader_room", 4, 12, "up"), "&FANTINA", says=["Strength"],
+      beats=["TRAINER_LEADER_FANTINA"], gets={"ITEM_HM04": 2})
+scene("the Route 204 teacher's Lum Berry", ("fantina", "route_204_north", 191, 678, "up"), "&ACE_TRAINER_F &ACE_TRAINER_F", gets={"ITEM_LUM_BERRY": 1},
+      undo=["FLAG_RECEIVED_ROUTE_204_NORTH_TM78"])
