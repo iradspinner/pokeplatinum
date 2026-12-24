@@ -538,7 +538,7 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   City): most catches are the opposite gender. Fished Shellos match the sea of
   their map: pink in the west (Route 218), blue in the east (Route 222).
 
-- [ ] **The nuzlocke rules** (`claude/project-thread-50rf3n`, Ian, 2026-12-23;
+- [ ] **The nuzlocke rules** (landed 2026-12-23, Ian;
   [nuzlocke-rules.md](nuzlocke-rules.md)). A cloud thread saw every screen of
   these three entries in its emulator on 2026-12-23, except where an entry
   says "not seen yet"; Ian still looks at them.
