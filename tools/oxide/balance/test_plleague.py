@@ -166,6 +166,42 @@ def the_answers():
           got == [{}, {}, {"p1": ("Fly", "Roost")}, {}, {}], str(got))
 
 
+def the_climb(st, six):
+    """The search for the six, with made-up results in place of play."""
+    import collections
+    import types
+    import numpy as np
+    keys, moves = list(six.team), {k: tuple(st["moves"][k][:4]) for k in six.team}
+    slots = types.SimpleNamespace(keys=keys, slots=keys, slot_of={k: k for k in keys}, cost={}, st={"moves": {}, "pokemon": st["pokemon"]},
+                                  upper=lambda: np.zeros((len(keys), sum(len(bk) for _s, bk, _f in league._JOB["fights"]))),
+                                  team=lambda picked: tuple(picked))
+    played, taught = [], ("Tackle", "Growl", "Leer", "Ember")
+
+    def trial(job):
+        i, tried, seed = job
+        played.append((i, seed, tried.fights[-1].moves[0]))
+        lucky = seed % 100 != 0 or i != 4                      # the first practice against Cynthia fails outright
+        return (0.0 if not lucky else 0.9 if tried.fights[-1].moves[0] == taught else 0.5), collections.Counter()
+
+    def tune(_pool, was, _seed, _log, rounds=0):
+        return league._with(was, 0, taught, 0), []
+
+    had = {name: getattr(league, name) for name in ("_trial_job", "tune")}
+    spends, league.plteam.spends = league.plteam.spends, lambda st, k: collections.Counter()
+    league._trial_job, league.tune = trial, tune
+    said = []
+    how = dict(generations=2, breed=0, look=1, new=1, keep=1, tries=2, tune=(1,))
+    pool = types.SimpleNamespace(map=lambda f, jobs, chunksize=1: [f(j) for j in jobs])
+    best = league.climb(pool, [six], slots, moves, [{}] * 5, 1, said.append, how)[0]
+    league.plteam.spends = spends
+    for name, f in had.items():
+        setattr(league, name, f)
+    check("a practice that failed outright does not count against a six that did well on another",
+          "best 0.000" in said[0] and "0.50 0.50 0.50 0.50 0.50" in said[1], str(said))
+    check("no practice is the same one twice", len({p[:2] for p in played}) == len(played))
+    check("what the leader's members learn is kept", best.fights[-1].moves[0] == taught and moves[six.team[0]] == taught, str(said))
+
+
 def main():
     quick = plengine.start()
     st, six = five()
@@ -176,6 +212,7 @@ def main():
     the_runs(st, six, onward)
     the_six(st, six)
     the_answers()
+    the_climb(st, six)
     print(f"{sum(RESULTS)} of {len(RESULTS)} checks passed")
     return 0 if all(RESULTS) else 1
 

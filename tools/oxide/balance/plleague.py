@@ -53,7 +53,7 @@ LAST = len(SLUGS) - 1
 RUNS, UNLUCKY = 300, 100             # whole runs a reading plays
 RACE = dict(top=24, first=((3, 16), (8, 12)), new=((3, 12), (8, 8)), breed=24, generations=5,
             last=((32, 12),), keep=12, step=3)         # each "fight" of the race is all five
-CLIMB = dict(generations=12, breed=100, look=5, new=10, keep=6)
+CLIMB = dict(generations=12, breed=100, look=5, new=10, keep=6, tries=3, tune=(3, 7))
 KEEP = 0.6                           # what of the odds a member lost leaves, before they are read
 LOSS = 0.06                          # the most the search makes of a lost fight, for the damage done
 SCREENED = 28                        # catches the sixes on paper are drawn from, the best against each enemy added
@@ -490,23 +490,44 @@ def climb(pool, sixes, slots, moves, known, seed, log, how=CLIMB):
     and mostly for a catch from the trainer's own six (`known`) or one that
     does well on paper, against the trainer the six does worst against. An
     unpractised player looks at each first, and only the likeliest are
-    practised."""
+    practised.
+
+    One practice can fail outright (Cynthia once won 0 and 94 percent with one
+    six), so the leaders practise again each time, up to `tries`, and a door
+    counts at its best. After the generations in `tune` the leader's moves are
+    tuned, and what its members learn, the sixes after it use."""
     st, keys, rng = _JOB["fights"][0][0], slots.keys, random.Random(seed)
     ends = np.cumsum([0] + [len(bk) for _st, bk, _f in _JOB["fights"]])
     margins = np.clip(slots.upper(), -3, 3)
     against = [[slots.slot_of[k] for k in had] * 2 + [slots.slots[j] for j in np.argsort(-margins[:, a:b].sum(1))[:12]]
                for had, a, b in zip(known, ends, ends[1:])]
     order = lambda team: tuple(sorted(team, key=keys.index))
-    doors, fell, all_of = {}, {}, {}                 # by team: its odds at each door, who fell, the six
+    doors, fell, all_of, tried = {}, {}, {}, collections.Counter()   # by team: its odds at each door, who fell, the six
     odds_of = lambda team: float(np.prod(np.maximum(doors[team], 0.005)))
+    leaders = lambda: sorted(doors, key=odds_of, reverse=True)[:how["keep"]]
 
-    def trial(new):
-        jobs = [(six, (i, six, seed)) for six in new for i in range(len(SLUGS))]
-        for (six, (i, _six, _s)), (w, f) in zip(jobs, pool.map(_trial_job, [j for _x, j in jobs], chunksize=1)):
-            team = order(six.team)
-            all_of[team] = six
-            doors.setdefault(team, []).append(w)
+    def trial(new, times=1):
+        jobs = [(order(six.team), (i, six, 100 * seed + tried[order(six.team)] + n)) for six in new for n in range(times)
+                for i in range(len(SLUGS))]
+        for six in new:
+            all_of[order(six.team)] = six
+            tried[order(six.team)] += times
+        for (team, (i, _six, _s)), (w, f) in zip(jobs, pool.map(_trial_job, [j for _t, j in jobs], chunksize=1)):
+            had = doors.setdefault(team, [0.0] * len(SLUGS))
+            had[i] = max(had[i], w)
             fell.setdefault(team, collections.Counter()).update(f)
+
+    def taught(team):
+        """The leader with its moves tuned, if it does better so."""
+        six, was, times = all_of[team], doors.pop(team), tried[team]
+        new, _changes = tune(pool, six, 50 + seed, log, rounds=1)
+        trial([new], max(2, times))
+        if odds_of(team) < float(np.prod(np.maximum(was, 0.005))):
+            doors[team], all_of[team] = was, six
+        else:
+            moves.update({k: new.fights[-1].moves[j] for j, k in enumerate(new.team)})
+            slots.st["moves"].update(moves)
+            slots.cost.update({k: plteam.spends(slots.st, k) for k in new.team})
 
     def note(what):
         best = max(doors, key=odds_of)
@@ -516,13 +537,12 @@ def climb(pool, sixes, slots, moves, known, seed, log, how=CLIMB):
     trial(sixes)
     note("practised race")
     for g in range(how["generations"]):
-        parents = sorted(doors, key=odds_of, reverse=True)[:how["keep"]]
-        new = {}
+        parents, new = leaders(), {}
         for _ in range(400):
             if len(new) >= how["breed"]:
                 break
             team = parents[min(int(rng.expovariate(0.7)), len(parents) - 1)]
-            out = rng.choices(team, [1 + 4 * fell[team][st["pokemon"][k]["species"]] / PROOF for k in team])[0]
+            out = rng.choices(team, [1 + 4 * fell[team][st["pokemon"][k]["species"]] / PROOF / tried[team] for k in team])[0]
             worst = rng.choices(range(len(SLUGS)), [1.02 - w for w in doors[team]])[0]
             into = rng.choice(against[worst]) if rng.random() < 0.7 else rng.choice(slots.slots)
             rest = [slots.slot_of[k] for k in team if k != out]
@@ -534,6 +554,9 @@ def climb(pool, sixes, slots, moves, known, seed, log, how=CLIMB):
         looked = pool.map(_race_job, [(six, range(41_000, 41_000 + how["look"]), {}) for six in new.values()], chunksize=1)
         ranked = sorted(zip(new.values(), looked), key=lambda t: -np.mean([r[0] for r in t[1][0]]))
         trial([six for six, _r in ranked[:how["new"]]])
+        trial([all_of[t] for t in leaders() if tried[t] < how["tries"]])
+        if g in how["tune"]:
+            taught(leaders()[0])
         note(f"climb {g + 1}")
     return [all_of[t] for t in sorted(doors, key=odds_of, reverse=True)]
 
@@ -678,7 +701,7 @@ def best_change(pool, now, options, dice):
     return sorted((x for x in got if x[0] > pick.GAIN / 2 and x[0] > x[1]), key=lambda x: -x[0])
 
 
-def tune(pool, six, seed, log):
+def tune(pool, six, seed, log, rounds=ROUNDS):
     """(the six with its moves, items, TMs and statuses chosen by play, what
     changed), by the race's reckoning: every fight met with all six."""
     st = _JOB["fights"][0][0]
@@ -689,7 +712,7 @@ def tune(pool, six, seed, log):
         changes.append({"change": what, "gain": round(gain, 3), "error": round(err, 3)})
         log(f"    {what}: +{gain:.3f} (error {err:.3f})")
 
-    for r in range(ROUNDS):
+    for r in range(rounds):
         before, dice = six, 10_000_000 * (seed + 1) + 1_000_000 * r
         for gain, err, new in best_change(pool, six, move_changes(pool, six, seed * 10 + r), dice):
             # Each change is one member's; a second member's goes in with the
