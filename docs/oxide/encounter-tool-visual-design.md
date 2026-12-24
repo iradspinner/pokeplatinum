@@ -264,6 +264,12 @@ A grid of the eighteen type chips, six by three, each with its multiplier. Weakn
 | ×0.25 | `--stat-4` at 45% |
 | ×0 | no fill, dashed `--rule` border: an immunity drawn as absence |
 
+## 7b. Likelihood view
+
+Added on 2026-12-24 at Ian's request ("a heat map of Pokemon"): how likely a run is to have each family by the end of each split, and which families come together. `likelihood.py` works it out with the Box sim's rules, in C (`likelihood.c`), whenever an encounter table or anything else it reads has changed: about a minute, in the background, with the last figures on screen meanwhile. The result stays under `build/oxide-likelihood` and is never committed. The page is `ui/likelihood.html`, shown in a frame.
+
+Players bias the odds with repels and route choices, so there is no single neutral chart. The view offers three players (takes what comes, steers half the time, steers at every place) and, as a gold mark, how often a run planned around one family gets it. How much each player steers is Claude's assumption. Teal is the chance, as everywhere; the warm end of the stat scale marks a chance that drops.
+
 ## 8. The damage calculator (D5)
 
 The vendored Dynamic Calc keeps its own markup and layout. Since D5 landed, `calc/oxide-skin.css` comes after its stylesheets. The skin links `../ui/theme.css`, loads `../ui/theme.js` so the calculator follows the same toggle, and maps its backgrounds, text, borders, buttons and select menus onto the tokens. Record the skin in `VENDORED.md`'s patch list so an upstream update re-applies it. Do not restyle its layout.
