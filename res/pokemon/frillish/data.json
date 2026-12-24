@@ -123,7 +123,9 @@
             "HM03",
             "HM07"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_ICY_WIND"
+        ],
         "egg_moves": [
             "MOVE_DESTINY_BOND",
             "MOVE_STRENGTH_SAP"

@@ -108,5 +108,12 @@
             "gender": null
         }
     ],
-    "messages": []
+    "messages": [
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "Ha! Now that’s what I call a battle!\n"
+            ]
+        }
+    ]
 }

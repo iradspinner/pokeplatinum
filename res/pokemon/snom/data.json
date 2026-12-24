@@ -93,7 +93,9 @@
             "TM42",
             "TM85"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_ICY_WIND"
+        ],
         "egg_moves": []
     },
     "evolutions": [

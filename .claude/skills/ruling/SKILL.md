@@ -56,6 +56,11 @@ make a ruling.
 | The design doc | only if it changes a fact or a working rule the design doc states |
 | `docs/oxide/staples-survey.md` and other decision docs | when the ruling answers a question that doc asked |
 
+A ruling with an exact number, a ban or a fixed count that the game's data can
+show also becomes a rule in `tools/oxide/test_rulings.py`, which the gate runs
+on every landing (Ian, 2026-12-24). A ruling that changes one already there
+changes its rule in the same commit. One that takes judgement stays out.
+
 In the rules files, state the ruling as it now holds, replacing the sentence it
 changes instead of adding a later one beside it. The commit message carries
 the date, Ian's words and what the old rule was. Quote him in the file only

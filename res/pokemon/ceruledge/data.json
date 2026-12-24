@@ -176,7 +176,11 @@
             "TM81",
             "TM84"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_VACUUM_WAVE",
+            "MOVE_HELPING_HAND",
+            "MOVE_IRON_HEAD"
+        ],
         "egg_moves": []
     },
     "evolutions": [],

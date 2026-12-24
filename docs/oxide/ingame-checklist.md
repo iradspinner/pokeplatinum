@@ -12,7 +12,8 @@ move it to the bottom section with the date; when it fails, it becomes an
 Checks marked **(live)** need a local agent attached to melonDS over the GDB stub
 (the `debug-live` skill). Ian drives; the agent reads memory. Nothing here asks
 an agent to launch an emulator. A battle check that needs no eyes belongs in the
-self-playing kit instead (`self-test.md`), which a cloud thread runs.
+self-playing kit instead (`self-test.md`), and a story, event or item check in
+the save maker (`save-maker.md`). A cloud thread runs both.
 
 ## The first five splits, in play order (compiled 2026-10-31)
 
@@ -590,6 +591,9 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   through, and mind your step!" On the test kit: a new kit game's Veilstone
   warp (no badges) for the first half; then "Route 208, all badges", Fly
   back to Twinleaf, and the bedroom's Veilstone warp again for the second.
+  In the cloud emulator on 2026-12-24 (`save-maker.md`) all three columns
+  stopped the player before the badge and let him through after it. Left:
+  talking to him, before and after.
 - [ ] **The Veilstone tag battle, Officers Tyche and Hermes** (`overseer-tyche-hermes-1`,
   `archive/splits/tyche-hermes-1.md`), after Maylene's badge, with the party at or under the
   honour cap of 42, which runs to Barry 4 (their aces are at 41). The north warehouse grunt is a female grunt; the scene's
@@ -728,9 +732,6 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   G-ARTICUNO, G-ZAPDOS, G-MOLTRES, M-GYARADOS, M-LOPUNNY, H-SLIGGOO, H-GOODRA
   and ZYGARDE-10. A Pokemon already caught as "-----" in an older save keeps
   that nickname until the Name Rater in Eterna City renames it.
-- [ ] Snowpoint ferry, before Galactic HQ: the sailor refuses with the line
-  about Team Galactic. After HQ it sails, and the first voyage plays Cynthia's
-  scene.
 - [ ] Fight Area without the Beacon Badge: the rival walks you to Volkner and
   Flint, Volkner turns the challenge down, the rival says he will wait, Buck
   introduces himself and leaves in a fade. Route 225 is open. Talking to the
@@ -1062,6 +1063,26 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   boulders gives TM18.
 - [ ] **The Fight Area tag's new teams**: Raichu and Infernape both use Fake
   Out, and Torkoal's sun is up before the others' Solar Beams.
+- [x] **A move tutor's menu opens** (`claude/project-thread-7padtc`, Ian,
+  2026-12-24). Pick a Pokemon at a tutor: the list of moves shows, and the
+  game carries on after a choice.
+  **Passed 2026-12-24** in the cloud emulator, at Snowpoint's tutor from a
+  made save: the ROM before the fix froze there, and the fixed one showed
+  Snore, Synthesis and Exit, then "You don't have enough Shards." The other
+  two houses run the same code.
+- [x] **A tutor teaches each move once, for eight shards** (the same branch).
+  **Passed 2026-12-24** in the cloud emulator, at Snowpoint's tutor: Torterra
+  learns Synthesis, two shards of each color go, and asked again he has nothing
+  to teach it.
+- [ ] **An item handed over with Trick is not doubled** (the same branch). Give
+  a Pokemon that knows Trick or Switcheroo an item, use the move on a wild
+  Pokemon holding nothing, and catch it. After the battle your Pokemon holds
+  the item and the caught one holds nothing, in the party and, with a full
+  party, in the box.
+- [ ] **The new defeat lines** (the same branch): Officer Argo on Mt. Coronet
+  6F, Dawn or Lucas on Routes 202 and 207 and Victory Road, Cheryl, Mira,
+  Riley, Buck, Marley and Palmer as each is beaten, and Cyrus beside Giratina.
+  Each says a line, and none is cut off.
 
 ## 5. The ordinary ROM, after the League
 
@@ -1642,3 +1663,8 @@ no game played.
 - [ ] **The Battleground's gifts** (`claude/project-thread-np29nh`, Ian,
   2026-12-22): each of the six partners gives five Sitrus Berries, and the line
   says so.
+- [x] Snowpoint ferry, before Galactic HQ: the sailor refuses with the line
+  about Team Galactic. After HQ it sails, and the first voyage plays Cynthia's
+  scene.
+  **Passed 2026-12-24** in the cloud emulator, both halves, from made saves
+  (`save-maker.md`).

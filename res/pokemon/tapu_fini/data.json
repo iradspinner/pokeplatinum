@@ -133,7 +133,9 @@
             "HM05",
             "HM07"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_ICY_WIND"
+        ],
         "egg_moves": [
             "MOVE_SCALD",
             "MOVE_DRAINING_KISS",

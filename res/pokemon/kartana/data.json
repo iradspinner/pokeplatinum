@@ -112,7 +112,10 @@
             "TM81",
             "HM05"
         ],
-        "by_tutor": [],
+        "by_tutor": [
+            "MOVE_VACUUM_WAVE",
+            "MOVE_SYNTHESIS"
+        ],
         "egg_moves": [
             "MOVE_SMART_STRIKE",
             "MOVE_SWORDS_DANCE",
