@@ -860,7 +860,14 @@ table.facts td { padding: 1px 0; }
 /* One row per move, the numbers in columns so they line up down the list. */
 .movecols, .moverow { display: grid; align-items: center; gap: 6px;
   grid-template-columns: 78px 1fr 70px 38px 38px 34px; }
-.movecols { margin-top: 8px; font-size: 13px; color: var(--dim); line-height: 1.2; }
+.movecols { margin-top: 8px; font-size: 14px; color: var(--dim); line-height: 1.2; }
+/* A heading sorts the list by its column; the one in use says which way. */
+.movecols [data-sort] { cursor: pointer; user-select: none; }
+.movecols [data-sort]:hover { color: var(--ink); }
+.movecols [data-sort].on { color: var(--place-ink); font-weight: 700; }
+.movecols [data-sort].on::after { content: " \25BE"; }
+.movecols [data-sort].on.rev::after { content: " \25B4"; }
+.moveflags { margin: 6px 0 0; padding-left: 18px; color: var(--dim); font-size: 15px; }
 .movecols .num { font-family: inherit; }
 .moverow { min-height: 34px; padding: 2px 12px; cursor: pointer; }
 .moverow:hover { background: var(--sunken); }
@@ -1029,20 +1036,24 @@ table.was td.old { color: var(--dim); text-decoration: line-through; }
 /* The Battle tab (the line tester, docs/oxide/line-tester.md): the setup,
    the saved lines and the tree on the left; the position in the middle; the
    turn on the right, its menu, its chance checks and its outcomes. */
-#btmain { grid-template-columns: 370px minmax(600px, 1fr) 470px; }
+/* The turn screen's columns grow with the window, so a wide one gives the
+   turn list and the move menu room and leaves less empty middle (Ian,
+   2026-12-23). Its text is set at the Trainers tab's sizes: 16px to read,
+   nothing under 14. */
+#btmain { grid-template-columns: clamp(364px, 18vw, 460px) minmax(600px, 1fr) clamp(450px, 24vw, 620px); }
 #btleft { padding: 14px; border-right: 1px solid var(--rule); background: var(--panel);
   display: flex; flex-direction: column; gap: 12px; }
-#btmid { padding: 14px 18px 40px; display: flex; flex-direction: column; gap: 12px; font-size: 15.5px; }
+#btmid { padding: 14px 18px 40px; display: flex; flex-direction: column; gap: 12px; font-size: 16px; }
 #btright { padding: 14px; border-left: 1px solid var(--rule); background: var(--panel);
-  display: flex; flex-direction: column; gap: 12px; font-size: 15px; }
+  display: flex; flex-direction: column; gap: 12px; font-size: 16px; }
 #btmain .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px;
   padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 #btleft .card, #btright .card { background: var(--ground); }
 #btmain .card[hidden] { display: none; }
-#btmain h2 { margin: 0; font-size: 16px; padding: 0; border: 0; color: var(--ink); }
-#btmain h3 { margin: 6px 0 0; font-size: 14.5px; color: var(--dim); font-weight: 600; }
+#btmain h2 { margin: 0; font-size: 17.5px; padding: 0; border: 0; color: var(--ink); }
+#btmain h3 { margin: 6px 0 0; font-size: 15.5px; color: var(--dim); font-weight: 600; }
 #btmain p { margin: 0; }
-#btmain label { display: flex; flex-direction: column; gap: 3px; font-size: 14.5px; color: var(--dim); }
+#btmain label { display: flex; flex-direction: column; gap: 3px; font-size: 15px; color: var(--dim); }
 #btmain label.inline { flex-direction: row; align-items: center; gap: 6px; }
 #btmain .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 #btmain .btgo { background: var(--place-bg); border-color: var(--place-ink); color: var(--place-ink);
@@ -1053,28 +1064,29 @@ table.was td.old { color: var(--dim); text-decoration: line-through; }
 .btmon { display: grid; grid-template-columns: 64px 1fr; gap: 2px 10px; align-items: center; }
 .btmon .ico { width: 64px; height: 64px; grid-row: 1 / 4; }
 .btmon .ico img { width: 64px; height: 128px; }
-.btmon .nm { font-weight: 700; font-size: 17px; }
+.btmon .nm { font-weight: 700; font-size: 20px; }
+#btmain .chip.mini { font-size: 14px; }
 .hpbar { height: 9px; border: 1px solid var(--rule); border-radius: 3px; background: var(--sunken);
   overflow: hidden; }
 .hpbar span { display: block; height: 100%; background: var(--mass); }
 .hpbar span.low { background: var(--act); }
 .hpbar span.crit { background: var(--error); }
-.btbench { display: flex; flex-wrap: wrap; gap: 4px; font-size: 13.5px; }
+.btbench { display: flex; flex-wrap: wrap; gap: 4px; font-size: 14.5px; }
 .btbench span { padding: 0 6px; border: 1px solid var(--rule); border-radius: 3px; white-space: nowrap; }
 .btbench .down { color: var(--faint); text-decoration: line-through; }
-#btmain table.grid td, #btmain table.grid th { font-size: 14px; padding: 2px 6px; }
+#btmain table.grid td, #btmain table.grid th { font-size: 15.5px; padding: 3px 8px; }
 #btmain table.grid td.p { font-family: var(--mono); color: var(--mass); font-weight: 600; text-align: right; }
-#btmain details summary { cursor: pointer; color: var(--dim); font-size: 14px; }
-.btrolls { font: 13px/1.5 var(--mono); color: var(--dim); }
+#btmain details summary { cursor: pointer; color: var(--dim); font-size: 15px; }
+.btrolls { font: 14px/1.5 var(--mono); color: var(--dim); }
 .btmenu { display: flex; flex-wrap: wrap; gap: 6px; }
 .btmenu button.on { background: var(--place-bg); border-color: var(--place-ink); color: var(--place-ink);
   font-weight: 700; }
 .btcheck { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 4px 0;
-  border-bottom: 1px solid var(--rule); font-size: 14px; align-items: center; }
-.btcheck select { max-width: 230px; font-size: 13.5px; }
+  border-bottom: 1px solid var(--rule); font-size: 15.5px; align-items: center; }
+.btcheck select { max-width: 260px; font-size: 14.5px; }
 .btcheck.pinned .lbl { color: var(--place-ink); font-weight: 600; }
-.btcheck .how { grid-column: 1 / -1; font-size: 13px; color: var(--faint); }
-.btout { padding: 5px 0; border-bottom: 1px solid var(--rule); font-size: 14px; display: flex;
+.btcheck .how { grid-column: 1 / -1; font-size: 14px; color: var(--dim); }
+.btout { padding: 5px 0; border-bottom: 1px solid var(--rule); font-size: 15.5px; display: flex;
   flex-direction: column; gap: 2px; }
 .btout .top { display: flex; gap: 8px; align-items: baseline; justify-content: space-between; }
 .btout .pc { font-family: var(--mono); color: var(--mass); font-weight: 600; }
@@ -1082,16 +1094,41 @@ table.was td.old { color: var(--dim); text-decoration: line-through; }
 .btout.on { background: var(--place-bg); }
 .btpick { flex-direction: row !important; align-items: center; gap: 6px !important; color: var(--ink) !important; }
 .btset { border-top: 1px solid var(--rule); padding-top: 6px; display: flex; flex-direction: column; gap: 3px; }
-.btset select { font-size: 13.5px; }
+.btset select { font-size: 14.5px; }
 .btset .mvs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
-.bttree { font-size: 13.5px; display: flex; flex-direction: column; }
-.bttree .n { padding: 1px 4px; cursor: pointer; border-radius: 3px; white-space: nowrap; overflow: hidden;
-  text-overflow: ellipsis; }
+/* The turn list (Ian, 2026-12-23: the tree's text was gone past about 20
+   turns). The line being played runs flat down the column, one turn a row,
+   and a row may take two lines. Only a second way tried from the same
+   position steps in, one step, so a long battle never runs out of room. */
+.bttree { font-size: 15.5px; display: flex; flex-direction: column; max-height: calc(100vh - 330px); min-height: 180px;
+  overflow-y: auto; border-top: 1px solid var(--rule); }
+.bttree .n { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 0 6px; align-items: baseline;
+  padding: 5px 6px 5px calc(6px + var(--d, 0) * 16px); cursor: pointer; border-bottom: 1px solid var(--rule); }
+.bttree .n .t { font: 600 14px/1.4 var(--mono); color: var(--dim); }
+.bttree .n .foe { color: var(--dim); font-weight: 400; }
+.bttree .n .pc { font: 14px/1.4 var(--mono); color: var(--dim); }
+.bttree .n .sub { grid-column: 2 / -1; font-size: 14px; font-weight: 400; }
+/* In a narrower window the second line runs the row's whole width. */
+@media (max-width: 1800px) { .bttree .n .sub { grid-column: 1 / -1; } }
+.bttree .n.alt { box-shadow: inset 3px 0 0 var(--rule); }
 .bttree .n:hover { background: var(--sunken); }
 .bttree .n.on { background: var(--place-bg); color: var(--place-ink); font-weight: 600; }
-.bttree .n.won { box-shadow: inset 3px 0 0 var(--mass); }
-.bttree .n.lost { box-shadow: inset 3px 0 0 var(--error); }
-.btwarn { color: var(--warn); font-size: 14px; }
+.bttree .n.on .t, .bttree .n.on .sub, .bttree .n.on .foe, .bttree .n.on .pc { color: var(--place-ink); }
+.bttree .n.won { box-shadow: inset 4px 0 0 var(--mass); }
+.bttree .n.lost { box-shadow: inset 4px 0 0 var(--error); }
+.btwarn { color: var(--warn); font-size: 15px; }
+/* What the last turn did, in plain words, above the position it led to. */
+.btacct { border-color: var(--place-ink) !important; }
+.btacct .said { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; font-size: 17px; }
+.btacct .hprow { display: grid; grid-template-columns: minmax(150px, 230px) minmax(120px, 520px) auto; gap: 10px;
+  align-items: center; justify-content: start; }
+.btacct .hprow .hpbar { height: 12px; position: relative; }
+.btacct .hprow .hpbar i { position: absolute; top: 0; bottom: 0; background: var(--error); opacity: .45; }
+.btacct .hprow .hpbar i.up { background: var(--mass); }
+.btacct .hprow.out b.end { color: var(--error); }
+.btkeys { font-size: 14px; color: var(--dim); }
+.btkeys kbd { font: 600 13.5px/1 var(--mono); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px;
+  background: var(--sunken); color: var(--ink); }
 /* Choosing a team (Ian, 2026-12-22: the box, its moves and the team to beat
    were squeezed into the left column). While no battle is on screen the tab
    is one wide page: the team to beat along the top, the whole box under it,
@@ -1133,10 +1170,10 @@ table.was td.old { color: var(--dim); text-decoration: line-through; }
   .btstats { grid-template-columns: repeat(2, 1fr); gap: 0 16px; }
   .btstats span { display: flex; justify-content: space-between; align-items: baseline; }
 }
-.btmv { display: flex; justify-content: space-between; gap: 6px; border-radius: 3px; padding: 0 6px; font-size: 14px;
+.btmv { display: flex; justify-content: space-between; gap: 6px; border-radius: 3px; padding: 1px 7px; font-size: 15px;
   min-width: 0; }
 .btmv > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.btmv .num { font-size: 13px; }
+.btmv .num { font-size: 14px; }
 .btmvs { display: grid; grid-template-columns: 1fr; gap: 2px; }
 .btmvs.two { grid-template-columns: 1fr 1fr; }
 .btboxhead { display: flex; align-items: center; gap: 6px 10px; flex-wrap: wrap; }
@@ -1187,22 +1224,25 @@ table.btpool .typed { border-radius: 3px; padding: 0 5px; display: inline-block;
 table.btpool .how { color: var(--dim); font-size: 13px; }
 /* In a battle: both whole teams stay in view, moves and all, and a move's
    button says what it does to the Pokemon in front of it. */
-.btteam { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px; }
+.btteam { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 6px; }
 .btmate { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 0 8px; align-items: center; padding: 5px 8px;
-  border: 1px solid var(--rule); border-radius: 8px; font-size: 13.5px; }
+  border: 1px solid var(--rule); border-radius: 8px; font-size: 15px; }
 .btmate .ico { width: 32px; height: 32px; }
-.btmate .mv { grid-column: 1 / -1; color: var(--dim); font-size: 13px; line-height: 1.35; }
+.btmate .mv { grid-column: 1 / -1; color: var(--dim); font-size: 14px; line-height: 1.35; }
 .btmate.down { opacity: .45; }
 .btmate.down b { text-decoration: line-through; }
 .btacts { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .btacts button { display: flex; flex-direction: column; align-items: flex-start; gap: 0; text-align: left;
-  padding: 6px 10px; border-radius: 6px; }
+  padding: 8px 12px; border-radius: 6px; font-size: 17px; min-height: 76px; }
 .btacts button.on { box-shadow: 0 0 0 2px var(--place-ink); font-weight: 700; }
 .btacts button:disabled { opacity: .5; }
-.btacts .sub { font-size: 13px; }
+.btacts .sub { font-size: 14.5px; }
+.btacts.sw button { min-height: 0; font-size: 16px; }
+.btplayrow { position: sticky; bottom: 0; }
+#btmain .btplayrow .btgo { padding: 8px 26px; font-size: 17px; }
 .btacts.sw button { flex-direction: row; align-items: center; gap: 8px; }
 .btedit { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 10px; }
-.btedit input, .btedit select { width: 100%; font-size: 13.5px; }
+.btedit input, .btedit select { width: 100%; font-size: 14.5px; }
 </style>
 </head>
 <body>
@@ -1216,7 +1256,12 @@ table.btpool .how { color: var(--dim); font-size: 13px; }
     <button data-view="trainers">Trainers</button>
     <button data-view="calc">Calc</button>
     <button data-view="battle" title="Play a line turn by turn against a trainer, on the readings' simulator and AI">Battle</button>
-    <button data-view="sim">Box sim</button>
+    <!-- The Box sim's tab is hidden, by Ian's word of 2026-12-23: its "worth"
+         is a first draft from other games' tier lists, and no doc or tool
+         relied on the tab. Its page, its engine (simulate.py, which the
+         scorer's random boxes run on) and its tests all stay; the page still
+         opens at #sim. Take `hidden` off to bring the tab back. -->
+    <button data-view="sim" hidden>Box sim</button>
     <button data-view="alpha" title="Every zone in walking order, with what to check there in the alpha run">Alpha</button>
   </nav>
   <a id="golive" href="/live.html" title="The run companion: the running game's team, the next fight, this place's items">Live</a>
@@ -1285,18 +1330,18 @@ table.btpool .how { color: var(--dim); font-size: 13px; }
 <main id="movemain" hidden>
   <section id="movelist">
     <div class="listhead">
-      <input id="movefilter" placeholder="Find a move, a type or an effect">
+      <input id="movefilter" placeholder="Find moves: a name, a type, a class, an effect (ground physical)">
       <div class="sortbar">
-        <button data-f="all" class="on">All</button>
-        <button data-f="learnt" title="Moves at least one species can learn">Learnt</button>
+        <button data-f="learnt" class="on" title="Moves at least one species can learn">Learnt</button>
+        <button data-f="all" title="Every move, the ones no species learns among them">All</button>
         <button data-f="changed" title="Natives whose numbers differ from vanilla Platinum">Changed</button>
         <button data-f="new">New</button>
         <button data-f="stub" title="Moves whose effect is still a placeholder script">Unscripted</button>
       </div>
-      <div class="movecols">
-        <span>Type</span><span>Move</span><span>Class</span>
-        <span class="num">Pow</span><span class="num">Acc</span>
-        <span class="num" title="Species that learn it, by any means">Who</span>
+      <div class="movecols" title="Click a heading to sort by it; again to turn it round">
+        <span data-sort="type">Type</span><span data-sort="name">Move</span><span data-sort="class">Class</span>
+        <span class="num" data-sort="power">Pow</span><span class="num" data-sort="accuracy">Acc</span>
+        <span class="num" data-sort="learners" title="Species that learn it, by any means">Who</span>
       </div>
     </div>
     <div id="moverows"></div>
@@ -1848,15 +1893,19 @@ document.addEventListener("keydown", ev => {
 // Every move in res/moves, what changed from vanilla, whether its effect is
 // still a placeholder, and who learns it. The reverse index is the part a
 // species page cannot give: which species, and from which split.
-let MOVES = [], MOVESEL = null, MOVEDETAIL = null, MOVEFILTER = "all";
+let MOVES = [], MOVESEL = null, MOVEDETAIL = null, MOVEFILTER = "learnt";
+// The list's order: a column and a direction, or the moves' own numbers.
+let MOVESORT = { key: null, dir: 1 };
 const HOW = { level: "Level-up", machine: "By machine", tutor: "By tutor",
               egg: "As an egg move" };
 
 function moveMatch(r) {
-  const q = ($("#movefilter").value || "").trim().toLowerCase();
-  if (q && !r.name.toLowerCase().includes(q)
-        && !r.type.toLowerCase().includes(q)
-        && !r.effect.toLowerCase().replace(/_/g, " ").includes(q)) return false;
+  // Every word typed has to be found, each in the name, the type, the class
+  // or the effect, so "ground physical" and "fire burn" both narrow the list.
+  const words = ($("#movefilter").value || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const hay = [r.name.toLowerCase(), r.type.toLowerCase(), r.class.toLowerCase(),
+               r.effect.toLowerCase().replace(/_/g, " ")];
+  if (!words.every(w => hay.some(h => h.includes(w)))) return false;
   if (MOVEFILTER === "learnt") return r.learners > 0;
   if (MOVEFILTER === "changed") return r.changed;
   if (MOVEFILTER === "new") return r.new;
@@ -1866,6 +1915,17 @@ function moveMatch(r) {
 
 function drawMoveList() {
   const rows = MOVES.filter(moveMatch);
+  const k = MOVESORT.key;
+  // Numbers sort high to low first, words A to Z; an empty cell goes last.
+  if (k) rows.sort((a, b) => {
+    const x = a[k], y = b[k];
+    if (typeof x === "string") return MOVESORT.dir * x.localeCompare(y) || a.id - b.id;
+    return ((!x) - (!y)) || MOVESORT.dir * ((y || 0) - (x || 0)) || a.id - b.id;
+  });
+  document.querySelectorAll("#movelist .movecols [data-sort]").forEach(el => {
+    el.classList.toggle("on", el.dataset.sort === k);
+    el.classList.toggle("rev", el.dataset.sort === k && MOVESORT.dir < 0);
+  });
   $("#moverows").innerHTML = rows.map(r => `
     <div class="moverow${r.move === MOVESEL ? " on" : ""}${r.new ? " is-new" : ""}${r.stub ? " is-stub" : ""}"
          data-mv="${r.move}"${r.stub ? ' title="Its effect is still a placeholder script"' : ""}>
@@ -1917,6 +1977,21 @@ function moveNumbers(d) {
         ${row("Machine", d.machine || "")}
       </table>`;
 }
+// The engine's flags as what they mean in a battle. A flag with no meaning
+// for the player (how the HP bar or the shadow is drawn) is left out.
+const MOVEFLAGS = {
+  MAKES_CONTACT: "Makes contact, so Rough Skin, Static and the like answer it.",
+  CAN_PROTECT: "Protect and Detect block it.",
+  CAN_MAGIC_COAT: "Magic Coat sends it back.",
+  CAN_SNATCH: "Snatch can steal it.",
+  CAN_MIRROR_MOVE: "Mirror Move can copy it.",
+  TRIGGERS_KINGS_ROCK: "A King's Rock or Razor Fang can add a flinch.",
+};
+function moveFlagWords(flags) {
+  const out = flags.filter(f => MOVEFLAGS[f]).map(f => MOVEFLAGS[f]);
+  if (!flags.includes("CAN_PROTECT")) out.push("Goes through Protect.");
+  return out;
+}
 function moveStub(d) {
   return d.stub ? `<div class="stubnote">Its effect, ${esc(tidy(d.effect))}, is still a
       placeholder script. ${d.class === "STATUS" ? "Used in battle it says \u201cBut nothing happened!\u201d"
@@ -1946,7 +2021,9 @@ function drawMoveDetail() {
   const status = d.class === "STATUS";
   const tile = (k, v, words) => `<div class="tile"><div class="k">${k}</div>
     <div class="v${words ? " words" : ""}">${v}</div></div>`;
-  const extra = [d.priority ? `Priority ${signed(d.priority)}` : "", d.machine || ""]
+  const src = d.machine_source;
+  const extra = [d.priority ? `Priority ${signed(d.priority)}` : "",
+                 d.machine ? `<b>${esc(d.machine)}</b>${src ? `: ${esc(src.words)}` : ""}` : ""]
     .filter(Boolean).join(" &middot; ");
 
   // Who learns it, one group per way of learning, over the whole width (Ian's
@@ -1956,14 +2033,17 @@ function drawMoveDetail() {
   (d.learners || []).forEach(l => (groups[l.how] = groups[l.how] || []).push(l));
   const count = new Set((d.learners || []).map(l => l.species)).size;
   const who = Object.keys(HOW).filter(h => groups[h]).map(h => `
-    <h3>${HOW[h]} &middot; ${groups[h].length}</h3>
-    <div class="learners">${groups[h].map(l => `<div class="learner" data-sp="${l.species}" title="Open ${esc(l.label)}">
+    <h3>${HOW[h]}${h === "machine" && d.machine ? `, ${esc(d.machine)}` : ""} &middot; ${groups[h].length}</h3>
+    ${h === "machine" && src ? `<p class="sub" style="margin:0 0 4px">The TM is ${esc(src.words)}. Each tag is the split a
+      species can first have the move: the later of meeting it and getting the TM.</p>` : ""}
+    <div class="learners">${groups[h].map(l => { const sp = h === "machine" ? l.move_split : l.first_split;
+      return `<div class="learner" data-sp="${l.species}" title="Open ${esc(l.label)}${
+          h === "machine" && l.first_split && l.move_split !== l.first_split ? `. First met in ${esc(l.first_split)}'s split` : ""}">
         ${icon(l.species)}
         ${h === "level" ? `<span class="num lv">${l.level === 0 ? lvText(0) : "Lv " + l.level}</span>` : ""}
-        ${h === "machine" && l.machine ? `<span class="num lv">${esc(l.machine)}</span>` : ""}
         <span class="nm">${esc(l.label)}</span>
-        ${l.first_split ? splitTag(l.first_split) : `<span class="sub">not wild</span>`}
-      </div>`).join("")}</div>`).join("");
+        ${sp ? splitTag(sp) : `<span class="sub">not wild</span>`}
+      </div>`; }).join("")}</div>`).join("");
 
   // Its peers: the moves of its type and class, by power, with this one
   // marked, a window of sixteen around it when there are more.
@@ -1996,11 +2076,10 @@ function drawMoveDetail() {
 
     <section class="card">
       <h2>What it does in Oxide</h2>
-      <p style="margin:0">${esc(tidy(d.effect))}${d.effect_chance
-        ? `, ${d.effect_chance}% of the time` : ""}.
-        <span class="sub num">effect #${d.effect_id}</span></p>
-      <div class="flagchips">${(d.flags || []).map(f => `<span class="chip plain">${esc(tidy(f))}</span>`).join("")
-        || `<span class="sub">No flags.</span>`}</div>
+      ${d.effect_chance ? `<p style="margin:0">Its added effect lands ${d.effect_chance}% of the time.</p>` : ""}
+      <ul class="moveflags">${moveFlagWords(d.flags || []).map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+      <p class="sub" style="margin:6px 0 0">The engine's name for its effect: ${esc(tidy(d.effect).toLowerCase())}
+        <span class="num">(#${d.effect_id})</span>.</p>
     </section>
 
     <section class="card">
@@ -4041,41 +4120,55 @@ function btLineToCalc() {
 }
 
 function drawBtLeft() {
-  let h = `<div class="card"><button id="btnew">Choose another team</button>
-    <span class="sub">This battle stays in your saved lines.</span></div>`;
-  h += `<div class="card"><h2>This line</h2><div class="row"><input id="btname" value="${esc(BT.line)}" spellcheck="false" style="flex:1;min-width:0">
+  let h = btTreeCard(BT.view.tree);
+  h += `<div class="card"><div class="row"><button id="btnew" title="This battle stays in your saved lines">Choose another team</button>
+      <button id="bttranscript">Transcript</button></div>
+    <details><summary>Rename this line, or fight it again</summary>
+    <div class="row"><input id="btname" value="${esc(BT.line)}" spellcheck="false" style="flex:1;min-width:0">
       <button id="btrename" title="Rename this line's file">Rename</button></div>
-    <div class="row"><button id="bttranscript">Transcript</button>
-      <span class="sub">Saved after every change.</span></div>
     <div class="row"><input id="btagain" placeholder="a branch, or empty for this tree" spellcheck="false"
         value="${esc((BT.view && BT.view.branch) || "")}" style="flex:1;min-width:0">
-      <button id="btagaingo" title="The same party against this fight's trainer read from that branch, as a new line">Fight again</button></div></div>`;
-  h += btTreeCard(BT.view.tree);
-  h += `<div class="card"><details><summary>Saved lines (${(BT.lines || []).length})</summary>${btLinesList()}</details></div>`;
+      <button id="btagaingo" title="The same party against this fight's trainer read from that branch, as a new line">Fight again</button></div>
+    <p class="sub">Saved after every change.</p></details>
+    <details><summary>Saved lines (${(BT.lines || []).length})</summary>${btLinesList()}</details></div>`;
   $("#btleft").innerHTML = h;
+  const on = document.querySelector(".bttree .n.on");
+  if (on) on.scrollIntoView({ block: "nearest" });
 }
 
+// The turn list. The first line played from a position carries on at the
+// same depth; another way tried from that position is listed straight after
+// the turn it replaces, one step in. So depth counts the times a line turned
+// off an earlier one, never the turns played, and row 60 is as wide as row 1.
 function btTreeCard(tree) {
   const kids = {};
   tree.nodes.forEach(n => { if (n.parent != null) (kids[n.parent] = kids[n.parent] || []).push(n); });
   const rows = [];
-  const walk = (n, depth) => {
-    const what = n.kind === "root" ? "Start" : n.kind === "set" ? "Set by hand"
-      : `T${n.turn}: ${n.action}${n.ai ? ` / ${n.ai}` : ""}`;
-    const ch = n.chance != null && n.kind === "turn" ? ` ${btPct(n.chance)}` + (n.path != null && n.path !== n.chance
-      ? `, path ${btPct(n.path)}` : "") : "";
-    rows.push(`<span class="n${n.id === BT.node ? " on" : ""}${n.finished ? " " + n.finished : ""}" data-node="${n.id}"
-      style="padding-left:${4 + depth * 12}px" title="${esc((n.summary || "") + (n.note ? " | note: " + n.note : ""))}">${esc(what)}${esc(ch)}
+  const row = (n, depth) => {
+    const what = n.kind === "root" ? "Start" : n.kind === "set" ? "Set by hand" : n.action;
+    const tip = [n.summary, n.path != null && n.path !== n.chance ? `chance along its path ${btPct(n.path)}` : "",
+                 n.note ? `note: ${n.note}` : ""].filter(Boolean).join(" | ");
+    rows.push(`<span class="n${n.id === BT.node ? " on" : ""}${n.finished ? " " + n.finished : ""}${depth ? " alt" : ""}" data-node="${n.id}"
+      style="--d:${depth}" title="${esc(tip)}"><span class="t">${n.kind === "turn" ? `T${n.turn}` : ""}</span>
+      <span><b>${esc(what)}</b>${n.ai ? ` <span class="foe">/ ${esc(n.ai)}</span>` : ""}${
+        n.finished ? ` <b>${n.finished === "won" ? "Won" : "Lost"}</b>` : ""}</span>
+      <span class="pc">${n.kind === "turn" && n.chance != null ? btPct(n.chance) : ""}</span>
       <span class="sub">${esc(n.me)} vs ${esc(n.foe)}${n.faints ? `, ${n.faints} down` : ""}</span></span>`);
-    (kids[n.id] || []).forEach(c => walk(c, depth + 1));
+  };
+  const emit = (n, depth, others) => {
+    row(n, depth);
+    (others || []).forEach(o => emit(o, depth + 1));
+    const k = kids[n.id] || [];
+    if (k.length) emit(k[0], depth, k.slice(1));
   };
   const root = tree.nodes.find(n => n.parent == null);
-  if (root) walk(root, 0);
+  if (root) emit(root, 0);
   const s = tree.summary;
   const played = tree.nodes.some(n => n.kind === "turn");
-  return `<div class="card"><h2>The tree</h2>
-    <p class="sub">${!s ? "A blind trial: the odds stay hidden." : played ? `Your latest choices cover ${btPct(s.covered)} of the chance; ${btPct(s.won_of_covered)} of
-      that ends in a win (${btPct(s.won)} of all). From the played leaves alone, each outcome of the overview once.`
+  return `<div class="card"><h2>Turns</h2>
+    <p class="sub">${!s ? "Your move / the trainer's. A blind trial: the odds stay hidden."
+      : played ? `Your move / the trainer's, with the turn's chance. Your latest choices cover ${btPct(s.covered)} of the
+      chance; ${btPct(s.won_of_covered)} of that ends in a win (${btPct(s.won)} of all).`
       : "No turn played yet."}</p>
     <div class="bttree">${rows.join("")}</div></div>`;
 }
@@ -4178,10 +4271,37 @@ function btEditCard(v) {
     <div class="row"><button id="btsetgo">Make this position</button></div></details></div>`;
 }
 
+// What the last turn did: both sides' actions, each HP that moved as a bar
+// with the part lost marked, then whatever else changed. `stopped` is a turn
+// waiting for a Pokemon to be sent in, told as far as it got.
+function btAccountCard(v, acc, stopped) {
+  const hp = acc.hp.map(x => { const a = Math.round(x.after), b = Math.round(x.before), max = x.maxhp || 1;
+    const lo = Math.min(a, b), hi = Math.max(a, b), share = a / max;
+    return `<div class="hprow${x.fainted ? " out" : ""}"><span>${x.side === "p" ? "Your" : "The trainer's"} <b>${esc(x.species)}</b></span>
+      <div class="hpbar"><span class="${share <= 0.2 ? "crit" : share <= 0.5 ? "low" : ""}" style="width:${(100 * lo / max).toFixed(1)}%"></span>
+        <i class="${a > b ? "up" : ""}" style="left:${(100 * lo / max).toFixed(1)}%;width:${(100 * (hi - lo) / max).toFixed(1)}%"></i></div>
+      <span><span class="num">${b} to ${a}</span> <span class="sub">of ${x.maxhp}, ${a > b ? `${a - b} back` : `${b - a} lost`}</span>${
+        x.fainted ? ` <b class="end">fainted</b>` : ""}</span></div>`; }).join("");
+  const more = acc.notes.concat(acc.changes);
+  const detail = !stopped && v.checks && v.checks.length ? `<details><summary>Each chance check of this turn</summary>
+      ${v.checks.map(ch => btCheckRow(ch, false)).join("")}
+      ${v.chance != null ? `<p class="sub">It fell in an outcome of ${btPct(v.chance)} in the overview${v.path_chance != null
+        && v.path_chance !== v.chance ? `; this position's chance along its path is ${btPct(v.path_chance)}` : ""}.</p>` : ""}</details>` : "";
+  return `<div class="card btacct"><h2>${stopped ? "This turn so far" : "Last turn"}</h2>
+    <div class="said"><span>${esc(acc.you)}</span><span>${esc(acc.them || "")}</span></div>
+    ${hp || `<p class="sub">No HP changed.</p>`}
+    ${more.map(t => `<p>${esc(t)}</p>`).join("")}
+    ${(v.dropped || []).map(d => `<p class="btwarn">Pin dropped: ${esc(d.label)} (${esc(d.why)}).</p>`).join("")}${detail}</div>`;
+}
+
 function drawBtMid() {
   const v = BT.view;
-  const me = v.player.mons[v.player.active], foe = v.trainer.mons[v.trainer.active];
-  const f = v.field;
+  // A turn that stopped for a replacement is shown as it stands: the hit
+  // that made the hole has landed, and the old position's tables are held back.
+  const stop = BT.needs && BT.needs.now;
+  const sides = stop || v;
+  const me = sides.player.mons[sides.player.active], foe = sides.trainer.mons[sides.trainer.active];
+  const f = sides.field;
   const fieldBits = [f.weather ? `${f.weather}${f.weather_turns ? ` (${f.weather_turns} turns left)` : " (lasting)"}` : "no weather",
                      f.trick_room ? `Trick Room ${f.trick_room > 900 ? "lasting" : f.trick_room}` : "",
                      f.gravity ? `Gravity ${f.gravity}` : "", f.magic_room ? `Magic Room ${f.magic_room}` : "",
@@ -4191,9 +4311,12 @@ function drawBtMid() {
       <span class="sub">${esc(v.line)}, position ${v.node}, turn ${f.turn + 1}${v.branch ? `, the trainer from ${esc(v.branch)}` : ""}
         <button id="btcalcline" title="This party and this trainer's team in a calculator of their own; your save's box is left alone">Open in Calc</button></span></div>
     ${v.finished ? `<p class="headline ${v.finished === "won" ? "good" : "bad"}">${v.finished === "won" ? "Won" : "Lost"}</p>` : ""}
-    <p class="sub">Field: ${esc(fieldBits.join(", "))}. Your side: ${esc(btSideText(v.player))}. Theirs: ${esc(btSideText(v.trainer))}.</p></div>
-    <div class="btsides"><div class="card"><h3>Yours</h3>${btMonCard(me)}${btBench(v.player)}</div>
-      <div class="card"><h3>The trainer's</h3>${btMonCard(foe)}${btBench(v.trainer)}</div></div>`;
+    <p class="sub">Field: ${esc(fieldBits.join(", "))}. Your side: ${esc(btSideText(sides.player))}. Theirs: ${esc(btSideText(sides.trainer))}.</p></div>`;
+  if (stop) h += btAccountCard(v, stop.account, true);
+  else if (v.account) h += btAccountCard(v, v.account, false);
+  h += `<div class="btsides"><div class="card"><h3>Yours</h3>${btMonCard(me)}${btBench(sides.player)}</div>
+      <div class="card"><h3>The trainer's</h3>${btMonCard(foe)}${btBench(sides.trainer)}</div></div>`;
+  if (stop) { $("#btmid").innerHTML = h; return; }
   if (!v.finished) {
     h += `<div class="card"><h2>Speed and order</h2><p>${esc(me.species)} <b class="num">${o.mine}</b>, ${esc(foe.species)}
       <b class="num">${o.theirs}</b>${o.trick_room ? " under Trick Room" : ""}: at equal priority, ${esc(o.first)}.</p>
@@ -4257,42 +4380,44 @@ function drawBtRight() {
   const v = BT.view;
   if (!v) { $("#btright").innerHTML = ""; return; }
   let h = "";
-  if (v.kind === "turn" && v.checks.length) {
-    h += `<div class="card"><h2>The turn that led here</h2>${v.checks.map(ch => btCheckRow(ch, false)).join("")}
-      ${v.chance != null ? `<p class="sub">It fell in an outcome of ${btPct(v.chance)} in the overview${v.path_chance != null
-        && v.path_chance !== v.chance ? `; this position's chance along its path is ${btPct(v.path_chance)}` : ""}.</p>` : ""}
-      ${(v.dropped || []).map(d => `<p class="btwarn">Pin dropped: ${esc(d.label)} (${esc(d.why)}).</p>`).join("")}</div>`;
-  }
-  if (BT.needs) {
-    h += `<div class="card"><h2>Send in a Pokemon</h2><p>${esc(BT.needs.why)}: who comes in?</p>
-      <div class="btmenu">${BT.needs.options.map(o => `<button data-replace="${o.index}">${esc(o.species)}</button>`).join("")}</div></div>`;
-  }
   if (v.finished) {
-    h += `<div class="card"><p>The battle is ${esc(v.finished)} at this position. Open another position in the tree to play on.</p></div>`;
-    $("#btright").innerHTML = h;
+    $("#btright").innerHTML = `<div class="card"><p>The battle is ${esc(v.finished)} at this position. Open another turn in the list to play on from it.</p></div>`;
+    return;
+  }
+  // Sending in a Pokemon takes the menu's own place, so the eye and the
+  // mouse stay where they were.
+  if (BT.needs) {
+    const n = BT.needs, mons = (n.now || v).player.mons;
+    $("#btright").innerHTML = `<div class="card"><h2>Send in a Pokemon</h2><p>${esc(n.why.charAt(0).toUpperCase() + n.why.slice(1))}. Who comes in?</p>
+      <div class="btacts sw">${n.options.map(o => { const m = mons[o.index] || {};
+        return `<button data-replace="${o.index}">${icon(m.constant)}<span>${esc(o.species)}<br>
+          <span class="sub">${m.hp != null ? `${Math.round(m.hp)}/${m.maxhp}` : ""}${m.status ? `, ${esc(m.status_words || m.status)}` : ""}</span></span></button>`; }).join("")}</div></div>`;
     return;
   }
   const menu = v.menu;
   const isOn = a => BT.action && btSame(BT.action, a);
   const typeOf = Object.fromEntries(v.player.mons[v.player.active].moves.map(x => [x.name, x.type]));
   const hits = Object.fromEntries(v.damage.mine.map(r => [r.move, r]));
+  const ready = BT.action && !BT.busy && (v.blind || BT.preview);
   h += `<div class="card"><h2>Your move</h2><div class="btacts">${menu.moves.map(m => { const r = hits[m.name], t = typeOf[m.name] || m.type;
       return `<button data-act='${esc(JSON.stringify(["move", m.name])).replace(/'/g, "&#39;")}' ${m.ok ? "" : "disabled"}
         class="${t ? "typed" : ""}${isOn(["move", m.name]) ? " on" : ""}"${t ? ` style="--t: var(--type-${t.toLowerCase()})"` : ""} title="${esc(m.why || `${m.type || ""} ${m.cat || ""}`)}">
         <span>${esc(m.name)}</span><span class="sub">${r ? `${r.pct[0]}-${r.pct[r.pct.length - 1]}%${r.ko_chance ? `, KO ${btPct(r.ko_chance)}` : ""}` : "no damage"}${
           m.maxpp ? `<br>${m.pp}/${m.maxpp} PP` : ""}</span></button>`; }).join("")}</div>
     ${menu.switches.length ? `<h3>Or switch to</h3><div class="btacts sw">${menu.switches.map(s => `<button data-act='${esc(JSON.stringify(["switch", s.index]))}' class="${isOn(["switch", s.index]) ? "on" : ""}">
-      ${icon((v.player.mons[s.index] || {}).constant)}<span>${esc(s.species)}<br><span class="sub">${s.hp}/${s.maxhp}</span></span></button>`).join("")}</div>` : ""}${menu.trapped ? `<p class="sub">Trapped: no switch.</p>` : ""}</div>`;
-  if (BT.action && v.blind) h += `<div class="card"><div class="row"><button class="btgo" id="btblindgo"${BT.busy ? " disabled" : ""}>Play the turn</button></div>
-    <p class="sub">A blind trial rolls every chance at its real odds.</p></div>`;
+      ${icon((v.player.mons[s.index] || {}).constant)}<span>${esc(s.species)}<br><span class="sub">${s.hp}/${s.maxhp}</span></span></button>`).join("")}</div>` : ""}${menu.trapped ? `<p class="sub">Trapped: no switch.</p>` : ""}
+    <div class="row btplayrow">${v.blind
+      ? `<button class="btgo" id="btblindgo"${ready ? "" : " disabled"}>Play the turn</button>`
+      : `<button class="btgo" id="btplay"${ready ? "" : " disabled"}>Play</button>
+        <button id="btroll"${ready ? "" : " disabled"} title="Play with nothing pinned">Roll</button>
+        <button id="btclear"${Object.keys(BT.pins).length ? "" : " disabled"}>Clear the pins</button>`}
+      <span class="btkeys"><kbd>1</kbd> to <kbd>4</kbd> pick a move, <kbd>Enter</kbd> plays</span></div>
+    ${v.blind ? `<p class="sub">A blind trial rolls every chance at its real odds.</p>` : ""}</div>`;
   if (BT.action && BT.preview) {
     h += `<div class="card"><h2>Its chance checks</h2><p class="sub">In order, each left to chance unless you pin it. A pin
       can change the checks after it, so the list is made again each time.</p>
       ${BT.preview.checks.map(ch => btCheckRow(ch, true)).join("") || `<p class="sub">This turn makes no chance check.</p>`}
-      ${(BT.preview.dropped || []).map(d => `<p class="btwarn">Pin dropped: ${esc(d.label)} (${esc(d.why)}).</p>`).join("")}
-      <div class="row"><button class="btgo" id="btplay"${BT.busy ? " disabled" : ""}>Play</button>
-        <button id="btroll"${BT.busy ? " disabled" : ""} title="Play with nothing pinned">Roll</button>
-        <button id="btclear"${Object.keys(BT.pins).length ? "" : " disabled"}>Clear the pins</button></div></div>`;
+      ${(BT.preview.dropped || []).map(d => `<p class="btwarn">Pin dropped: ${esc(d.label)} (${esc(d.why)}).</p>`).join("")}</div>`;
     h += `<div class="card"><h2>Every way it can go</h2>`;
     if (!BT.outcomes) h += `<p class="sub">The planner's own enumeration of this turn: each line an outcome with its chance,
       most likely first. Following one plays an exact roll inside its band.</p><div class="row"><button id="btoverview">Show the outcomes</button></div>`;
@@ -4316,7 +4441,7 @@ async function btAfterPlay(out) {
   if (out.needs) {
     BT.needs = Object.assign({}, out.needs, { pins: out.pins, seed: out.seed, action: BT.action,
                                               followed: out.followed });
-    drawBtRight();
+    drawBtMid(); drawBtRight();
     return;
   }
   btLand(out.view);
@@ -4474,6 +4599,21 @@ $("#btright").addEventListener("click", async ev => {
     }
     catch (e) { toast(e.message, true); }
     BT.busy = false; drawBtRight();
+  }
+});
+
+// On the turn screen 1 to 4 pick a move and Enter plays the turn. A key typed
+// into a box, or held with Ctrl or Alt, is left alone, and no key ever sends
+// in a Pokemon: that choice cannot be taken back in a blind trial.
+document.addEventListener("keydown", ev => {
+  if ($("#btmain").hidden || btSetup() || !BT.view || BT.needs || BT.busy) return;
+  if (ev.ctrlKey || ev.altKey || ev.metaKey || ev.target.closest("input, select, textarea, [contenteditable]")) return;
+  if (/^[1-4]$/.test(ev.key)) {
+    const b = document.querySelectorAll("#btright .btacts:not(.sw) button")[Number(ev.key) - 1];
+    if (b && !b.disabled) { ev.preventDefault(); b.click(); }
+  } else if (ev.key === "Enter") {
+    const go = $("#btblindgo") || $("#btplay");
+    if (go && !go.disabled) { ev.preventDefault(); go.click(); }
   }
 });
 
@@ -5237,6 +5377,15 @@ async function boot() {
 $("#filter").oninput = drawList;
 $("#dexfilter").oninput = drawDexList;
 $("#movefilter").oninput = drawMoveList;
+// A heading sorts by its column: once for its natural order (numbers high to
+// low, words A to Z), again to turn it round, a third time back to move order.
+document.querySelectorAll("#movelist .movecols [data-sort]").forEach(el => el.onclick = () => {
+  const k = el.dataset.sort;
+  if (MOVESORT.key !== k) MOVESORT = { key: k, dir: 1 };
+  else if (MOVESORT.dir === 1) MOVESORT = { key: k, dir: -1 };
+  else MOVESORT = { key: null, dir: 1 };
+  drawMoveList();
+});
 document.querySelectorAll("#movelist .sortbar button").forEach(b => b.onclick = () => {
   MOVEFILTER = b.dataset.f;
   document.querySelectorAll("#movelist .sortbar button")
