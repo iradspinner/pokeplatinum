@@ -25,9 +25,13 @@
     ScriptEntry PokemonCenterDailyTrainers_SecondNPC
     ScriptEntryEnd
 
+@ Platinum Oxide: hidden for alpha 1 (Ian, 2026-12-24). These trainers still have
+@ vanilla's teams, so nobody is placed until they get Oxide's. To bring them back,
+@ take out the first End below.
 PokemonCenterDailyTrainers_CheckUnlockedVSSeeker:
     SetFlag FLAG_HIDE_POKECENTER_DAILY_TRAINER_1
     SetFlag FLAG_HIDE_POKECENTER_DAILY_TRAINER_2
+    End
     GoToIfUnset FLAG_UNLOCKED_VS_SEEKER_LVL_1, PokemonCenterDailyTrainers_End
     Call PokemonCenterDailyTrainers_SetNPCs
     End
