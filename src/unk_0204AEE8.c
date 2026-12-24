@@ -391,7 +391,7 @@ static u32 sub_0204B1E8(BattleTower *battleTower, FrontierPokemon *param1, u16 p
     }
 
     param1->friendship = friendship;
-    MessageLoader_GetSpeciesName(param1->species, heapID, &(param1->nickname[0]));
+    MessageLoader_GetSpeciesNameCut(param1->species, heapID, &(param1->nickname[0]));
 
     return v2;
 }

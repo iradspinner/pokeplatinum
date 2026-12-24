@@ -3,6 +3,10 @@
 #include <nitro.h>
 #include <string.h>
 
+#include "constants/charcode.h"
+#include "constants/string.h"
+
+#include "charcode_util.h"
 #include "heap.h"
 #include "narc.h"
 #include "string_gf.h"
@@ -339,4 +343,13 @@ void MessageLoader_GetSpeciesName(u32 species, u32 heapID, charcode_t *dst)
 
     MessageLoader_Get(loader, species, dst);
     MessageLoader_Free(loader);
+}
+
+void MessageLoader_GetSpeciesNameCut(u32 species, u32 heapID, charcode_t *dst)
+{
+    charcode_t name[SPECIES_NAME_LEN + 1];
+
+    MessageLoader_GetSpeciesName(species, heapID, name);
+    name[MON_NAME_LEN] = CHAR_EOS;
+    CharCode_Copy(dst, name);
 }

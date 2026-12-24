@@ -229,7 +229,7 @@ static u32 FrontierPokemon_Init(FrontierPokemon *mon, u16 narcIdx, u32 otID, u32
     }
 
     mon->friendship = friendship;
-    MessageLoader_GetSpeciesName(mon->species, heapID, &mon->nickname[0]);
+    MessageLoader_GetSpeciesNameCut(mon->species, heapID, &mon->nickname[0]);
 
     return personality;
 }
@@ -310,7 +310,7 @@ void FrontierPokemon_InitPokemon(const FrontierPokemon *frontierMon, Pokemon *mo
         String_Free(speciesName);
         MessageLoader_Free(msgLoader);
     } else {
-        Pokemon_SetValue(mon, MON_DATA_NICKNAME, frontierMon->nickname);
+        Pokemon_SetValue(mon, MON_DATA_NICKNAME_AND_FLAG, frontierMon->nickname); // Platinum Oxide: without the flag it would go by its species' name
     }
 
     Pokemon_SetValue(mon, MON_DATA_LANGUAGE, &frontierMon->language);
