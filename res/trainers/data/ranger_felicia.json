@@ -13,29 +13,33 @@
             "species": "SPECIES_JUMPLUFF",
             "form": 0,
             "level": 58,
-            "item": null,
+            "item": "ITEM_BIG_ROOT",
             "moves": [
                 "MOVE_SLEEP_POWDER",
-                "MOVE_U_TURN",
-                "MOVE_BOUNCE",
-                "MOVE_SEED_BOMB"
+                "MOVE_LEECH_SEED",
+                "MOVE_GIGA_DRAIN",
+                "MOVE_U_TURN"
             ],
             "iv_scale": 244,
-            "ball_seal": 0
+            "nature": "NATURE_TIMID",
+            "ball_seal": 0,
+            "ability": 3
         },
         {
             "species": "SPECIES_LOPUNNY",
             "form": 0,
             "level": 58,
-            "item": null,
+            "item": "ITEM_SILK_SCARF",
             "moves": [
+                "MOVE_FAKE_OUT",
                 "MOVE_DIZZY_PUNCH",
                 "MOVE_JUMP_KICK",
-                "MOVE_BOUNCE",
-                "MOVE_QUICK_ATTACK"
+                "MOVE_ICE_PUNCH"
             ],
             "iv_scale": 204,
-            "ball_seal": 0
+            "nature": "NATURE_HASTY",
+            "ball_seal": 0,
+            "ability": 1
         }
     ],
     "messages": [

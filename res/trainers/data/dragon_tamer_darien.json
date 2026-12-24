@@ -13,15 +13,17 @@
             "species": "SPECIES_DRAGONITE",
             "form": 0,
             "level": 60,
-            "item": null,
+            "item": "ITEM_LUM_BERRY",
             "moves": [
+                "MOVE_DRAGON_DANCE",
                 "MOVE_DRAGON_RUSH",
                 "MOVE_FIRE_PUNCH",
-                "MOVE_DRAGON_DANCE",
-                "MOVE_WING_ATTACK"
+                "MOVE_DUAL_WINGBEAT"
             ],
             "iv_scale": 219,
-            "ball_seal": 0
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 3
         }
     ],
     "messages": [

@@ -10,46 +10,52 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_SPINDA",
+            "species": "SPECIES_GRANBULL",
             "form": 0,
             "level": 56,
-            "item": null,
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_SUCKER_PUNCH",
-                "MOVE_DOUBLE_EDGE",
+                "MOVE_PLAY_ROUGH",
+                "MOVE_CRUNCH",
                 "MOVE_FIRE_PUNCH",
-                "MOVE_THRASH"
+                "MOVE_THUNDER_WAVE"
             ],
-            "iv_scale": 254,
-            "ball_seal": 0
+            "iv_scale": 215,
+            "ball_seal": 0,
+            "nature": "NATURE_BRAVE",
+            "ability": 1
         },
         {
             "species": "SPECIES_KECLEON",
             "form": 0,
             "level": 56,
-            "item": null,
+            "item": "ITEM_EXPERT_BELT",
             "moves": [
-                "MOVE_SUBSTITUTE",
-                "MOVE_SUCKER_PUNCH",
+                "MOVE_DRAIN_PUNCH",
                 "MOVE_SHADOW_CLAW",
-                "MOVE_ICE_PUNCH"
+                "MOVE_ICE_PUNCH",
+                "MOVE_SHADOW_SNEAK"
             ],
             "iv_scale": 247,
-            "ball_seal": 0
+            "ball_seal": 0,
+            "nature": "NATURE_ADAMANT",
+            "ability": 3
         },
         {
-            "species": "SPECIES_GRANBULL",
+            "species": "SPECIES_SPINDA",
             "form": 0,
             "level": 56,
-            "item": null,
+            "item": "ITEM_SITRUS_BERRY",
             "moves": [
-                "MOVE_HEADBUTT",
-                "MOVE_FIRE_PUNCH",
-                "MOVE_SUPERPOWER",
-                "MOVE_CRUNCH"
+                "MOVE_OVERHEAT",
+                "MOVE_LEAF_STORM",
+                "MOVE_HYPER_VOICE",
+                "MOVE_SUCKER_PUNCH"
             ],
-            "iv_scale": 215,
-            "ball_seal": 0
+            "iv_scale": 254,
+            "ball_seal": 0,
+            "nature": "NATURE_RASH",
+            "ability": 3
         }
     ],
     "messages": [
