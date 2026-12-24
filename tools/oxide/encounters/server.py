@@ -42,6 +42,7 @@ from . import companion
 from . import dex
 from . import docview
 from . import learnsets
+from . import likelihood
 from . import lint
 from . import locations
 from . import model
@@ -1255,6 +1256,10 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                                    next(src["pool"] for src in st.scripted
                                         if src["kind"] == "starter")]
                 return self._send(out)
+            # Which Pokemon a run ends up with (the Likelihood tab), worked out in
+            # the background when the tables changed.
+            if parts[1] == "likelihood":
+                return self._send(likelihood.KEEPER.view())
             # The alpha checklist (alpha readiness step 17): every zone in
             # walking order with what the player meets there (alpha.py).
             if parts[1] == "alpha" and len(parts) == 2:

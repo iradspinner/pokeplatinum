@@ -1,0 +1,373 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OxiDex likelihood map</title>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<!-- The Likelihood tab (Ian, 2026-12-24), shown in a frame by index.html: how
+     likely a run is to have each family by each split, for three kinds of
+     player, and which families come together. likelihood.py works it out and
+     /api/likelihood gives it; while an edited table is being worked out again
+     the page shows the last result and says so. Every colour is a theme.css
+     token: teal is probability, gold the run aimed at one family, and the warm
+     end of the stat scale a chance that drops. -->
+<style>
+* { box-sizing: border-box; min-width: 0; }
+html, body { height: 100%; }
+body { margin: 0; display: grid; grid-template-rows: auto 1fr; background: var(--ground); color: var(--ink);
+  font: 16px/1.45 var(--sans); }
+[hidden] { display: none !important; }
+button, input, select { font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--rule);
+  border-radius: 6px; padding: 5px 11px; }
+button { cursor: pointer; }
+button:hover { background: var(--sunken); }
+button.on { background: var(--place-bg); color: var(--place-ink); border-color: var(--place-ink); }
+:focus-visible { outline: 2px solid var(--place-ink); outline-offset: 1px; }
+h1 { font-size: 24px; margin: 0; }
+h2 { font-size: 19px; margin: 0 0 6px; }
+h3 { font-size: 16px; margin: 16px 0 4px; }
+p { margin: 0 0 8px; max-width: 75ch; }
+.dim { color: var(--dim); font-size: 15px; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+
+#bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 8px 18px;
+  background: var(--panel); border-bottom: 1px solid var(--rule); }
+#bar > span, #marks { display: flex; gap: 5px; }
+#news { color: var(--act); }
+#body { display: grid; grid-template-columns: minmax(0, 1fr) 430px; min-height: 0; }
+#left { overflow: auto; padding: 14px 18px 40px; }
+#side { overflow: auto; padding: 16px 18px 40px; background: var(--panel); border-left: 1px solid var(--rule); }
+
+.row, .head { display: grid; grid-template-columns: 34px 150px minmax(0, 1fr) 62px 210px; gap: 10px;
+  align-items: center; width: 100%; text-align: left; }
+.row { border: 0; background: none; height: 36px; padding: 0 6px 0 2px; }
+.row.on { background: var(--place-bg); color: var(--place-ink); }
+.row b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .num { text-align: right; }
+.head { font-size: 14.5px; color: var(--dim); align-items: end; padding: 6px 6px 6px 2px; position: sticky;
+  top: -14px; background: var(--ground); z-index: 1; }
+.cells { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 2px; }
+.cells i { height: 26px; border-radius: 3px; }
+.head .cells span { overflow: hidden; text-overflow: ellipsis; text-align: center; font-size: 13.5px; }
+.icon { width: 32px; height: 32px; object-fit: cover; object-position: 0 0; image-rendering: pixelated; display: block;
+  flex: none; }
+.range { position: relative; height: 20px; }
+.range::before { content: ""; position: absolute; inset: 9px 0; background: var(--rule); }
+.range u { position: absolute; top: 6px; height: 8px; border-radius: 4px; background: var(--mass); opacity: .45; }
+.range s { position: absolute; top: 3px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
+  background: var(--mass); border: 2px solid var(--ground); }
+.range em { position: absolute; top: 0; width: 4px; height: 20px; margin-left: -2px; background: var(--act); }
+
+.who { display: flex; align-items: center; gap: 12px; }
+.who .icon { width: 64px; height: 64px; }
+.who button { margin-left: auto; white-space: nowrap; }
+.four { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; font-size: 14.5px;
+  line-height: 1.25; color: var(--dim); }
+.four b { display: block; font: 600 23px/1.3 var(--mono); color: var(--ink); }
+.four .on b { color: var(--mass); }
+.four .aim b { color: var(--act); }
+table { width: 100%; border-collapse: collapse; font-size: 15px; }
+th { text-align: left; color: var(--dim); font-weight: 400; }
+td, th { padding: 3px 0; }
+td + td, th + th { text-align: right; padding-left: 10px; white-space: nowrap; }
+.link { display: flex; align-items: center; gap: 8px; width: 100%; border: 0; background: none; padding: 1px 4px;
+  text-align: left; }
+.link span { flex: 1; }
+.link i { font-style: normal; }
+.up { color: var(--mass); }
+.down { color: var(--stat-0); }
+
+#mapbox { display: grid; grid-template-columns: minmax(0, 900px) minmax(240px, 1fr); gap: 24px; align-items: start; }
+canvas { width: 100%; display: block; cursor: crosshair; image-rendering: pixelated; border: 1px solid var(--rule); }
+.key { display: flex; align-items: center; gap: 8px; margin: 6px 0; }
+.key i { width: 22px; height: 14px; border-radius: 3px; }
+#tip { min-height: 90px; margin-top: 14px; padding-top: 12px; border-top: 2px solid var(--rule); font-size: 17px; }
+.sure { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 0 30px; }
+.sure div { padding: 10px 0; border-top: 1px solid var(--rule); }
+.sure div > span { display: flex; align-items: center; gap: 6px; font-weight: 700; }
+@media (max-width: 1700px) {
+  .row, .head { grid-template-columns: 34px 126px minmax(0, 1fr) 58px 130px; }
+  #body { grid-template-columns: minmax(0, 1fr) 380px; }
+  .head .cells span { writing-mode: vertical-rl; transform: rotate(180deg); justify-self: center; line-height: 1; }
+}
+</style>
+</head>
+<body>
+<div id="bar">
+  <span id="shows"><button data-show="list" class="on">Heat map</button><button data-show="map">Pair map</button><button
+    data-show="sure">Guarantees</button><button data-show="how">How it counts</button></span>
+  <span id="players"><button data-player="0">Takes what comes</button><button data-player="1" class="on">Steers half the
+    time</button><button data-player="2">Steers every time</button></span>
+  <label id="sortbox">Sort <select id="sort">
+    <option value="likely">Most likely first</option><option value="rare">Hardest to get on purpose</option>
+    <option value="swing">Most changed by the player</option><option value="met">Order first met</option>
+    <option value="name">Name</option></select></label>
+  <input id="find" type="search" placeholder="Find a Pokemon" aria-label="Find a Pokemon">
+  <span id="news" role="status"></span>
+</div>
+<div id="body">
+  <div id="left">
+    <section id="list">
+      <p class="dim">Each row is a family, since the dupes clause counts families. The fuller the teal, the more runs have
+        caught it by the end of that split. On the right: the dot is this player, the bar the spread over all three, and
+        the gold mark a run planned around that family.</p>
+      <div class="head"><span></span><span>Family</span><div class="cells" id="splits"></div><span>League</span><span>By
+        player</span></div>
+      <div id="rows"></div>
+    </section>
+    <section id="map" hidden>
+      <div id="mapbox"><canvas id="pairs" aria-label="Pair map of every family"></canvas><div>
+        <h2>Who brings whom</h2>
+        <p>Read across. If a run has the row's Pokemon, the cell says how the column's chance moves. Blank is under 3
+          points either way.</p>
+        <div id="marks"></div>
+        <div class="key"><i style="background: var(--mass)"></i>More likely together</div>
+        <div class="key"><i style="background: var(--stat-0)"></i>Less likely together</div>
+        <p class="dim" id="quiet"></p>
+        <p class="dim">Rows and columns run in the order a player first meets each family. Click to choose the row.</p>
+        <div id="tip">Point at a cell.</div>
+      </div></div>
+    </section>
+    <section id="sure" hidden>
+      <h2>Repels that make a catch certain</h2>
+      <p>Behind each of these repels only two families are left. Own the first already, from somewhere else, and the second
+        is the only catch that counts. Pools that need two families owned are listed under each Pokemon.</p>
+      <div class="sure" id="chains"></div>
+    </section>
+    <section id="how" hidden>
+      <h2>How it counts</h2>
+      <p id="runs"></p>
+      <h3>The three players</h3>
+      <p>One takes the first thing in the grass at a random hour, with no repel. One compares every table, rod, honey tree
+        and repel at every place and goes for the Pokemon they rate. The third does that at half the places. Each run draws
+        its own tastes around the values the Box sim uses, so no single list of favourites decides the map.</p>
+      <h3>A run aimed at one Pokemon</h3>
+      <p>The gold mark is how often a run planned around that family gets it: every place that has it is spent on it at its
+        best odds, and earlier places go to whatever clears its tables. A long way from dot to mark means the player
+        decides. A mark that is low itself means the tables do.</p>
+      <h3>What is counted</h3>
+      <p>One catch per place up to the League, with gifts, trades, eggs and fossils, and one repel trick before Gardenia's
+        split. A Pokemon counts once caught, even if it later falls or is traded away.</p>
+      <h3>What is left out</h3>
+      <p>Deaths, the comeback spin, failed catches, leads such as Flash Fire that call a type, the Great Marsh and Trophy
+        Garden dailies, roamers, Unown, the Regis, Giratina, and anything after the League.</p>
+    </section>
+  </div>
+  <aside id="side"></aside>
+</div>
+<script>
+"use strict";
+const $ = q => document.querySelector(q);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const pc = x => x >= 99.95 ? "100%" : x > 0 && x < 1 ? "<1%" : Math.round(x) + "%";
+const icon = f => `<img class="icon" loading="lazy" alt="" src="/api/sprite/${F[f].folder}/icon">`;
+let D = null, F = [], PLAYER = 1, MARK = 0, SEL = 0, ORDER = [], PLACE = [], CELLS = new Map();
+
+const have = (f, player = PLAYER) => F[f].by_split[player].at(-1);
+const swing = f => { const v = [0, 1, 2].map(p => have(f, p)); return Math.max(...v) - Math.min(...v); };
+const SORTS = {
+  likely: (a, b) => have(b) - have(a), rare: (a, b) => F[a].hunt - F[b].hunt, swing: (a, b) => swing(b) - swing(a),
+  met: (a, b) => F[a].met - F[b].met, name: (a, b) => F[a].name.localeCompare(F[b].name),
+};
+
+function drawRows() {
+  const q = $("#find").value.trim().toLowerCase();
+  const ids = F.map((_, i) => i).filter(i => !q || [F[i].name, ...F[i].others].some(n => n.toLowerCase().includes(q)))
+    .sort(SORTS[$("#sort").value]);
+  $("#rows").innerHTML = ids.map(i => {
+    const f = F[i], v = [0, 1, 2].map(p => have(i, p)), lo = Math.min(...v), hi = Math.max(...v);
+    const cells = f.by_split[PLAYER].map((x, s) => `<i title="${esc(D.splits[s])}: ${pc(x)}" style="background:${
+      x < .5 ? "var(--sunken)" : `color-mix(in oklab, var(--mass) ${Math.round(10 + x * .9)}%, var(--sunken))`}"></i>`).join("");
+    return `<button class="row${i === SEL ? " on" : ""}" data-f="${i}">${icon(i)}<b>${esc(f.name)}</b><span class="cells">${
+      cells}</span><span class="num">${pc(have(i))}</span><span class="range" title="${pc(lo)} to ${pc(hi)} over the three players, ${
+      pc(f.hunt)} aimed at it"><u style="left:${lo}%;width:${hi - lo}%"></u><em style="left:${f.hunt}%"></em><s style="left:${
+      have(i)}%"></s></span></button>`;
+  }).join("") || "<p>No family by that name can be caught before the League.</p>";
+}
+
+function linksOf(a) {
+  const { p, links } = D.pairs[PLAYER][MARK], out = [];
+  for (let i = 0; i < links.length; i += 4) {
+    if (links[i] === a) out.push({ b: links[i + 1], to: links[i + 2], first: links[i + 3], from: p[links[i + 1]] });
+  }
+  return out;
+}
+
+function drawSide() {
+  const f = F[SEL], links = linksOf(SEL);
+  const up = links.filter(l => l.to > l.from).sort((a, b) => (b.to - b.from) - (a.to - a.from));
+  const down = links.filter(l => l.to < l.from).sort((a, b) => (a.to - a.from) - (b.to - b.from));
+  const block = (title, list, none) => `<h3>${title}</h3>` + (list.slice(0, 7).map(l => `<button class="link" data-f="${l.b}">${
+    icon(l.b)}<span>${esc(F[l.b].name)}</span><i class="num dim">${pc(l.from)} to</i><b class="num ${l.to > l.from ? "up" : "down"}">${
+    pc(l.to)}</b></button>`).join("") || `<p class="dim">${none}</p>`);
+  const sure = D.guarantees.filter(g => g.family === SEL).slice(0, 5);
+  const odds = x => x ? pc(x) : "";
+  $("#side").innerHTML = `
+    <div class="who">${icon(SEL)}<div><h1>${esc(f.name)}</h1><span class="dim">${esc(f.others.join(", "))}</span></div>
+      <button id="todex">Open in Dex</button></div>
+    <div class="four">${["Takes what comes", "Steers half", "Steers always"].map((w, p) =>
+      `<div class="${p === PLAYER ? "on" : ""}"><b>${pc(have(SEL, p))}</b>${w}</div>`).join("")}
+      <div class="aim"><b>${pc(f.hunt)}</b>Aimed at it</div></div>
+    <h3>Every place that has it</h3>
+    ${f.chances.length ? `<table><tr><th>Place</th><th>From</th><th>Open</th><th>Best repel</th></tr>${f.chances.map(c =>
+      `<tr><td>${esc(c[0])}</td><td>${esc(D.splits[c[1]])}</td><td class="num">${odds(c[2])}</td><td class="num">${
+        odds(c[3])}</td></tr>`).join("")}</table>` : `<p class="dim">Only as your starter.</p>`}
+    <h3>Where this player gets it</h3>
+    ${f.from[PLAYER].length ? `<table>${f.from[PLAYER].map(s => `<tr><td>${esc(s[0])}${s[1] ? ", " + esc(s[1]) : ""}</td><td class="num">${
+      pc(s[2])}</td></tr>`).join("")}</table>` : `<p class="dim">This player never picks it.</p>`}
+    <h3>If a run has it by <select id="mark" aria-label="By the end of">${D.marks.map((m, i) =>
+      `<option value="${i}"${i === MARK ? " selected" : ""}>${esc(m)}</option>`).join("")}</select></h3>
+    ${block("You likely had these first", up.filter(l => l.first >= 50), "Nothing earlier moves by 3 points.")}
+    ${block("These become likelier after", up.filter(l => l.first < 50), "Nothing later moves by 3 points.")}
+    ${block("These become less likely", down, "It shuts nothing out by 3 points.")}
+    ${sure.length ? "<h3>How to make it certain</h3>" + sure.map(g => `<p>${esc(g.place)}${g.hour ? ", " + esc(g.hour) : ""}: own ${
+      g.keys.map(k => esc(F[k].name)).join(" and ")}, and repel with a level ${g.lead} lead. It is ${g.base}% in the open grass.</p>`).join("") : ""}`;
+}
+
+// The canvas needs real colours, so the tokens are read back as pixels.
+function tokenPixels(name) {
+  const probe = document.createElement("span"), one = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  probe.style.color = `var(${name})`;
+  document.body.append(probe);
+  one.fillStyle = getComputedStyle(probe).color;
+  probe.remove();
+  one.fillRect(0, 0, 1, 1);
+  return [...one.getImageData(0, 0, 1, 1).data].slice(0, 3);
+}
+
+function drawMap() {
+  if ($("#map").hidden) return;
+  const cv = $("#pairs"), g = cv.getContext("2d"), n = F.length, side = 5;
+  const up = tokenPixels("--mass"), down = tokenPixels("--stat-0"), none = tokenPixels("--sunken"), mark = tokenPixels("--place-ink");
+  const { p, links, quiet } = D.pairs[PLAYER][MARK];
+  cv.width = cv.height = n * side;
+  g.fillStyle = `rgb(${none})`;
+  g.fillRect(0, 0, cv.width, cv.height);
+  CELLS = new Map();
+  for (let i = 0; i < links.length; i += 4) {
+    const [a, b, to] = links.slice(i, i + 3), d = to - p[b], v = .3 + .7 * Math.min(1, Math.abs(d) / 30), c = d > 0 ? up : down;
+    CELLS.set(a * n + b, to);
+    g.fillStyle = `rgb(${none.map((x, j) => Math.round(x + (c[j] - x) * v))})`;
+    g.fillRect(PLACE[b] * side, PLACE[a] * side, side, side);
+  }
+  g.fillStyle = `rgb(${mark})`;
+  g.fillRect(0, PLACE[SEL] * side, cv.width, 1);
+  $("#quiet").textContent = `By ${D.marks[MARK]}, ${quiet}% of the pairs a run can own by then barely move each other.`;
+}
+
+function cellAt(ev) {
+  const box = $("#pairs").getBoundingClientRect(), n = F.length;
+  const at = v => ORDER[Math.max(0, Math.min(n - 1, Math.floor(v * n)))];
+  return [at((ev.clientY - box.top) / box.height), at((ev.clientX - box.left) / box.width)];
+}
+
+function drawTip(ev) {
+  const [a, b] = cellAt(ev), { p } = D.pairs[PLAYER][MARK], to = CELLS.get(a * F.length + b), by = esc(D.marks[MARK]);
+  const A = esc(F[a].name), B = esc(F[b].name);
+  $("#tip").innerHTML = `<div class="who" style="gap:4px">${icon(a)}${a === b ? "" : icon(b)}</div>` +
+    (a === b ? `${A}: ${pc(p[a])} of runs by ${by}.` : p[a] < .5 ? `Too few runs have ${A} by ${by} to say.`
+      : to === undefined ? `With ${A} in the box, ${B} is about as likely as ever (${pc(p[b])}).`
+        : `With ${A} in the box, ${B} is at <b>${pc(to)}</b> in place of ${pc(p[b])}.`);
+}
+
+function drawSure() {
+  $("#chains").innerHTML = D.guarantees.filter(g => g.keys.length === 1).map(g => `<div><span>${icon(g.keys[0])}${
+    esc(F[g.keys[0]].name)} makes ${icon(g.family)}${esc(F[g.family].name)} certain</span>${esc(g.place)}${g.hour ? ", " + esc(g.hour) : ""}, level ${
+    g.lead} lead: ${g.base}% in the open grass, ${g.repel}% behind the repel, certain once ${esc(F[g.keys[0]].name)} is owned. First from ${
+    esc(g.where[0].join(", "))}.</div>`).join("");
+}
+
+function draw() {
+  document.querySelectorAll("[data-player]").forEach(b => b.classList.toggle("on", +b.dataset.player === PLAYER));
+  document.querySelectorAll("[data-mark]").forEach(b => b.classList.toggle("on", +b.dataset.mark === MARK));
+  drawRows();
+  drawSide();
+  drawMap();
+}
+
+function choose(f) {
+  SEL = f;
+  draw();
+  $("#side").scrollTop = 0;
+}
+
+function take(data) {
+  const kept = D ? F[SEL].name : "Gligar";
+  D = data;
+  F = D.families;
+  SEL = Math.max(0, F.findIndex(f => f.name === kept));
+  ORDER = F.map((_, i) => i).sort(SORTS.met);
+  ORDER.forEach((f, i) => { PLACE[f] = i; });
+  $("#splits").innerHTML = D.splits.map(s => `<span title="${esc(s)}">${esc(s)}</span>`).join("");
+  $("#marks").innerHTML = D.marks.map((m, i) => `<button data-mark="${i}">${esc(m)}</button>`).join("");
+  $("#runs").textContent = `${D.runs.toLocaleString("en-US")} simulated runs for each kind of player, on the tables as they are. ` +
+    `${F.length} families can be caught before the League, and a run makes ${D.catches} catches, the starter and gifts included.`;
+  drawSure();
+  draw();
+}
+
+// The first look after a table changed takes about a minute to work out, in the
+// background; the page asks again until the new figures are there.
+async function load() {
+  let out;
+  try {
+    out = await (await fetch("/api/likelihood")).json();
+  } catch (e) {
+    out = { error: e.message };
+  }
+  if (out.data && (!D || out.data.digest !== D.digest)) take(out.data);
+  $("#body").style.visibility = D ? "" : "hidden";
+  $("#news").textContent = out.error ? `Couldn't work out the figures: ${out.error}`
+    : out.working ? D ? "The tables changed. Working out the new figures, about a minute; these are the last ones."
+      : "Playing the runs for the first time, about a minute." : "";
+  if (out.working) setTimeout(load, 3000);
+}
+
+$("#bar").addEventListener("click", ev => {
+  const b = ev.target.closest("button");
+  if (b && b.dataset.player) { PLAYER = +b.dataset.player; draw(); }
+  if (b && b.dataset.show) {
+    document.querySelectorAll("[data-show]").forEach(x => {
+      x.classList.toggle("on", x === b);
+      $("#" + x.dataset.show).hidden = x !== b;
+    });
+    $("#sortbox").hidden = b.dataset.show !== "list";
+    drawMap();
+  }
+});
+$("#sort").addEventListener("change", drawRows);
+$("#find").addEventListener("input", () => {
+  if ($("#list").hidden) $("[data-show=list]").click();
+  drawRows();
+});
+$("#marks").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-mark]");
+  if (b) { MARK = +b.dataset.mark; draw(); }
+});
+$("#rows").addEventListener("click", ev => {
+  const row = ev.target.closest(".row");
+  if (row) choose(+row.dataset.f);
+});
+$("#side").addEventListener("click", ev => {
+  const link = ev.target.closest(".link");
+  if (link) choose(+link.dataset.f);
+  // In the OxiDex the frame's parent has the Dex; opened alone, go to it.
+  if (ev.target.id === "todex") {
+    if (parent !== window && parent.openSpecies) parent.openSpecies(F[SEL].base);
+    else location.href = "/#dex/" + F[SEL].base;
+  }
+});
+$("#side").addEventListener("change", ev => {
+  if (ev.target.id === "mark") { MARK = +ev.target.value; draw(); }
+});
+$("#pairs").addEventListener("pointermove", drawTip);
+$("#pairs").addEventListener("click", ev => choose(cellAt(ev)[0]));
+window.oxideTheme.onChange(drawMap);
+window.likelihoodShown = load;
+load();
+</script>
+</body>
+</html>
