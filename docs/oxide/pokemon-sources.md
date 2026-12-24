@@ -47,7 +47,7 @@ replace a slot:
 | 6, 7 | `daily_encounters` (Trophy Garden) or the Great Marsh daily | National Dex, or a running Safari Game |
 | 8, 9 | `ruby`..`leafgreen` | National Dex and that GBA cartridge in the slot |
 
-167 rows across 31 locations, generated 2026-11-02.
+167 rows across 31 locations, generated 2026-12-24.
 
 ## Rows by method
 
