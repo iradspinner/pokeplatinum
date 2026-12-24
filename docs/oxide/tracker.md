@@ -96,8 +96,8 @@ Items the old status homes and plans held that this tracker lacked or held only 
 **Item and learnset passes**
 - [ ] Four kept evolution stones come later than planned (Eterna's Moon Stone, Coronet 1F's Dawn Stone and Route 213's Water Stone need Surf; Valor Lakefront's Sun Stone needs Rock Climb); each goes to Ian at the item pass (Ian, 2026-11-02: settled there, with the stone census).
 
-- [ ] **The learnset gap check** (Ian, 2026-12-23, "All 29"): 29 of the 229 final evolutions the player can own had a type with no real attack, a good attack that came too late, or a move lost to the evolution level. Reasons are in `learnsets_by_hand.txt`; the levels, and the fights each is for, on [the page](https://claude.ai/artifact/1hYX8RmSigV3Ar6K6eZJD5). Landed on 2026-12-23 on Ian's word, with the two ability fixes below. No new save is needed. Left: seeing the new moves in play.
-- [ ] The learnset rewrite's leftovers for after the alpha: its named cases, the staple coverage question and check 8's late shortfall (`learnset-rewrite.md`, action items 1 and 2). Its trigger is in the Scheduled list.
+- [ ] **The learnset gap check** (Ian, 2026-12-23, "All 29"): 29 of 229 final evolutions had a type with no real attack, a good attack too late, or a move lost to the evolution level. Reasons are in `learnsets_by_hand.txt`; the levels, and the fights each is for, on [the page](https://claude.ai/artifact/1hYX8RmSigV3Ar6K6eZJD5). Landed on 2026-12-23 on Ian's word, with the two ability fixes below. No new save is needed. Left: seeing the new moves in play.
+- [ ] The learnset rewrite's leftovers for after the alpha: its named cases, the staple coverage question and check 8's late shortfall, Mawile's 54 to 61 included since 2026-12-23 (`learnset-rewrite.md`, action items 1 and 2). Its trigger is in the Scheduled list.
 - [ ] The census corrections, due before any reading that reaches Fantina's split (the milestone reading was dropped on 2026-10-29): Cynthia's Togepi egg in Fantina's split, and the fossils from Fantina's split. Amity Square's table has been in use since 506b11dbec, so its correction is dropped.
 
 **Encounters**
