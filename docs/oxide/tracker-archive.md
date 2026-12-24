@@ -6,6 +6,10 @@ A block that mixed finished and open items is kept whole, so each finished item 
 
 ## From the top of the tracker
 
+- 2026-12-24, closed when the tab landed (`oxide` at 8f0f22e6a) and went live in Ian's OxiDex the same day. It read:
+- [x] **Gligar off Oreburgh Gate** (encounter track, Ian's question of 2026-12-24 on the Likelihood tab's guarantees): on `claude/project-thread-rkfebz`, approved by Ian the same day ("A is good to go, and build and land"). Its 1% slot in the passage becomes Bonsly, so Gligar starts at its home, Route 206. A run set on Gligar had it 87% of the time by Roark (one Repel, a level 8 lead, Purrloin caught first), and over three rolled boxes it took Roark from 3.6 deaths to 2.6 (Abra 2.6, Onix 1.9, both common anyway through Jubilife City and the Oreburgh Mine). The other eleven two-line top rungs of Roark's split stay as they are, his choice.
+- [x] **The OxiDex's Likelihood tab** (Ian, 2026-12-24: "let's go ahead and add this to the Oxidex for reference"): built on `claude/project-thread-rkfebz`, to land and go live in his OxiDex. How likely a run is to have each family by each split, for three kinds of player, and which come together ([encounter-tool-visual-design.md](encounter-tool-visual-design.md), section 7b).
+
 - 2026-12-24, closed when Ian looked over the 22 pictures. They read:
 - [x] **The base ROM's visual overhaul**, carried over and merged on 2026-09-27, waits only for Ian's glance at the pictures.
 - [x] **The save maker** (Ian, 2026-12-24, "Finish it, then the alpha"; [save-maker.md](save-maker.md)): makes a save at any story point up to the Hall of Fame and plays it in the cloud emulator. The whole in-game checklist is played. Left for Ian: a glance at 22 pictures.
@@ -1150,3 +1154,4 @@ Moved by the project check of that day (the thread "Keep the project clean and f
 - [x] **A ported element visibly works in-game**: Fairy and the rest, in `docs/oxide/ingame-checklist.md`
 - [x] **The Poketch move tester and the Pokedex info page on a Fairy Pokemon** (the NORMAL plate is the known gap, not a crash): in `docs/oxide/ingame-checklist.md`
 - [x] **The blind buff review** (2026-09-29): Ian's answers are applied and landed (2026-09-30, 9c8a3f3f5); the entry with all his answers is in the archive. Left: Glaceon's Ice Scales, which Ian sent to testing, is not in the data yet, so it needs the balance track to add it and a test-kit entry before it can be tried. Done on 2026-12-24: Glaceon has it, and the self-playing test kit checks it (`8/ice scales/glaceon`)
+- [x] **A true 60 fps overworld** (Ian's question, 2026-09-27; taken up again at his word, 2026-12-24): built on `claude/project-thread-h5kxts`, to land on his yes of 2026-12-24 ("Land it, smooth without fast battles"). UNLOCK FPS's third choice is SMOOTH, which draws an extra picture between two steps and leaves the game's speed and battles alone (`src/field_smooth.c`; findings log, 2026-12-24), and BATTLE, which never worked, now doubles the speed of battles. Left: his look at it in melonDS (`ingame-checklist.md`). Landed 2026-12-24 at 20ed693af.
