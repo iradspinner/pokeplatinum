@@ -270,7 +270,7 @@ static void sub_02049288(FieldSystem *fieldSystem, StringTemplate *param1)
 
 static void sub_020492A0(FieldSystem *fieldSystem, StringTemplate *param1)
 {
-    u16 v0[10 + 1];
+    u16 v0[SPECIES_NAME_LEN + 1];
     TVBroadcast *broadcast = SaveData_GetTVBroadcast(fieldSystem->saveData);
     UnkStruct_0202E7E4 *v2 = sub_0202E7E4(broadcast);
 
@@ -280,7 +280,7 @@ static void sub_020492A0(FieldSystem *fieldSystem, StringTemplate *param1)
 
 static void sub_020492D4(FieldSystem *fieldSystem, StringTemplate *param1)
 {
-    u16 v0[10 + 1];
+    u16 v0[SPECIES_NAME_LEN + 1];
     TVBroadcast *broadcast = SaveData_GetTVBroadcast(fieldSystem->saveData);
     UnkStruct_0202E810 *v2 = sub_0202E810(broadcast);
 

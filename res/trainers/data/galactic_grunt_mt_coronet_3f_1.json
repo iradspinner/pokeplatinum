@@ -50,10 +50,10 @@
             "level": 58,
             "item": "ITEM_SPELL_TAG",
             "moves": [
-                "MOVE_HEX",
-                "MOVE_WILL_O_WISP",
-                "MOVE_DAZZLING_GLEAM",
-                "MOVE_MYSTICAL_FIRE"
+                "MOVE_OMINOUS_WIND",
+                "MOVE_MAGICAL_LEAF",
+                "MOVE_CONFUSE_RAY",
+                "MOVE_PAIN_SPLIT"
             ],
             "iv_scale": 255,
             "nature": "NATURE_SERIOUS",

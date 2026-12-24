@@ -47,10 +47,10 @@
             "level": 53,
             "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_BLIZZARD",
-                "MOVE_SURF",
-                "MOVE_PROTECT",
-                "MOVE_TOXIC"
+                "MOVE_AURORA_BEAM",
+                "MOVE_BRINE",
+                "MOVE_STOCKPILE",
+                "MOVE_SWALLOW"
             ],
             "iv_scale": 225,
             "nature": "NATURE_RASH",
@@ -63,10 +63,10 @@
             "level": 54,
             "item": "ITEM_MUSCLE_BAND",
             "moves": [
-                "MOVE_EARTHQUAKE",
-                "MOVE_ICE_FANG",
-                "MOVE_ICE_SHARD",
-                "MOVE_STONE_EDGE"
+                "MOVE_AVALANCHE",
+                "MOVE_DIG",
+                "MOVE_ENDEAVOR",
+                "MOVE_ROCK_TOMB"
             ],
             "iv_scale": 225,
             "nature": "NATURE_LONELY",

@@ -1,7 +1,8 @@
 #ifndef POKEPLATINUM_CONSTANTS_STRING_H
 #define POKEPLATINUM_CONSTANTS_STRING_H
 
-#define MON_NAME_LEN         10
+#define MON_NAME_LEN         10 // A nickname, and the name field stored in every Pokemon
+#define SPECIES_NAME_LEN     11 // Platinum Oxide: a species name, which is never stored whole
 #define TRAINER_NAME_LEN     7
 #define TABLET_NAME_LEN      10
 #define MOVE_NAME_LEN        16

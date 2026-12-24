@@ -123,7 +123,8 @@
         ],
         "by_tutor": [],
         "egg_moves": [
-            "MOVE_QUIVER_DANCE"
+            "MOVE_QUIVER_DANCE",
+            "MOVE_FIERY_DANCE"
         ]
     },
     "evolutions": [

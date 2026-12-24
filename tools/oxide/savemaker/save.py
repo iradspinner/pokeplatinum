@@ -120,6 +120,8 @@ def pokemon(species, level, trainer, slot=0, moves=None, item=None, ability=None
 
 
 OPTIONS = 2 | 0 << 4 | 1 << 6         # fast text, stereo, Set
+if os.environ.get("OXIDE_SMOOTH"):
+    OPTIONS |= 2 << 8                 # UNLOCK FPS on SMOOTH, to play any check with it
 
 
 class Save:

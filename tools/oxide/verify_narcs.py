@@ -552,8 +552,23 @@ REWORK_TRIPLE_KICK = {167}
 # The rampage moves: Thrash, Petal Dance, Outrage, Uproar.
 REWORK_RAMPAGE = {37, 80, 200, 253}
 
+# The natives whose wild ones held an evolution item until Ian took them off:
+# an evolution item is never a matter of luck (2026-12-24).
+# test_rulings.py's "wild-evolution-items" rule keeps every species clear.
+WILD_EVOLUTION_ITEMS_REMOVED = {
+    15, 35, 36, 61, 62, 72, 73, 80, 81, 82, 113, 116, 117, 125, 126, 147,
+    148, 149, 170, 171, 173, 186, 199, 208, 211, 222, 230, 239, 240, 242,
+    297, 299, 304, 305, 306, 315, 318, 319, 337, 338, 367, 368, 369, 374,
+    375, 376, 406, 407, 416, 436, 437, 440, 451, 452, 462, 466, 467, 476,
+}
+
 DIVERGED = {
     "poketool/personal/pl_personal.narc": [
+        {
+            "offsets": (12, 13, 14, 15),  # common held item, rare held item
+            "members": WILD_EVOLUTION_ITEMS_REMOVED,
+            "why": "no wild Pokemon holds an evolution item (Ian, 2026-12-24)",
+        },
         {
             "offsets": (6, 7),  # type1, type2
             "members": {35, 36, 39, 40, 122, 173, 174, 175, 176, 183, 184,
@@ -830,7 +845,7 @@ DIVERGED_MEMBERS = {
     "poketool/personal/evo.narc": {
         "members": {57, 123, 130, 133, 194, 370, 428,
                     42, 113, 172, 173, 174, 175, 298, 406, 427, 433, 446, 447,
-                    77, 109, 37, 228, 218}
+                    77, 109, 37, 228, 218, 300}
                    | TRADE_EVOLUTIONS_STRIPPED,
         "why": "seven natives gain an evolution into a new species "
                "(Primeape, Scyther, Gyarados, Eevee, Wooper, Luvdisc, Lopunny; "
@@ -845,7 +860,8 @@ DIVERGED_MEMBERS = {
                "level evolutions, and Vulpix the Ice Stone's Alolan Ninetales "
                "(Ian, 2026-09-28); Houndour evolves at 27, after Gardenia's split "
                "(Ian, 2026-09-29); Slugma evolves at 30, by Fantina's split "
-               "(Ian, 2026-10-14)",
+               "(Ian, 2026-10-14); Skitty evolves by levelling up knowing Charm "
+               "(Ian, 2026-12-24)",
     },
 }
 REF_NATIVE_COUNT = 494  # 0 plus the 493 species the reference ROM has
@@ -955,6 +971,7 @@ PERSONAL_ABILITIES_DIVERGED = {
     321: ((46, 41), "Wailord: Pressure and Water Veil (Ian, 2026-09-29)"),
     475: ((52, 80), "Gallade: Hyper Cutter and Steadfast, as Kaizo's ROM has (Ian, 2026-09-29)"),
     99: ((52, 125), "Kingler: Hyper Cutter and Sheer Force; Shell Armor is hidden (Ian, 2026-09-29)"),
+    471: ((246, 246), "Glaceon: Ice Scales in place of Snow Cloak (Ian, 2026-12-24)"),
     472: ((52, 8), "Gliscor: Hyper Cutter and Sand Veil, as Gligar (Ian, 2026-12-23)"),
 }
 

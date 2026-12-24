@@ -483,7 +483,7 @@ static void sub_0206CE08(enum HeapID heapID, u16 *param1, Pokemon *mon)
     String *string = String_Init(64, heapID);
 
     Pokemon_GetValue(mon, MON_DATA_NICKNAME_STRING, string);
-    String_ToChars(string, param1, TEMPLATE_NAME_SIZE);
+    String_ToCharsCut(string, param1, TEMPLATE_NAME_SIZE);
     String_Free(string);
 }
 
@@ -497,7 +497,7 @@ static void TVSegment_CopyPokemonValues(Pokemon *mon, u16 *species, u8 *gender, 
 
 static void TVSegment_SetTemplatePokemonSpecies(StringTemplate *template, int idx, u16 species, u8 unused3, u8 language, u8 unused5)
 {
-    u16 speciesName[TEMPLATE_NAME_SIZE];
+    u16 speciesName[SPECIES_NAME_LEN + 1];
 
     MessageLoader_GetSpeciesName(species, HEAP_ID_FIELD1, speciesName);
     sub_0206CD94(template, idx, speciesName, unused3, language, 1);
@@ -505,7 +505,7 @@ static void TVSegment_SetTemplatePokemonSpecies(StringTemplate *template, int id
 
 static void TVSegment_SetTemplateOwnPokemonSpecies(StringTemplate *template, int idx, u16 species)
 {
-    u16 speciesName[TEMPLATE_NAME_SIZE];
+    u16 speciesName[SPECIES_NAME_LEN + 1];
 
     MessageLoader_GetSpeciesName(species, HEAP_ID_FIELD1, speciesName);
     sub_0206CD94(template, idx, speciesName, 0, GAME_LANGUAGE, 1);
@@ -519,7 +519,7 @@ static void sub_0206CED0(enum HeapID heapID, Pokemon *mon, u8 *param2, u16 *para
         String *string = String_Init(64, heapID);
 
         Pokemon_GetValue(mon, MON_DATA_NICKNAME_STRING, string);
-        String_ToChars(string, param3, TEMPLATE_NAME_SIZE);
+        String_ToCharsCut(string, param3, TEMPLATE_NAME_SIZE);
         String_Free(string);
     }
 }

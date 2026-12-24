@@ -1435,7 +1435,7 @@ static int ov21_021D70C0(PokedexGraphicData *param0, enum HeapID heapID)
     Window *v0;
     int v1;
 
-    v0 = PokedexTextManager_NewWindow(param0->textMan, 15, 2);
+    v0 = PokedexTextManager_NewWindow(param0->textMan, 16, 2); // Platinum Oxide: the size of PokedexMain_DisplayNameNumber's window
     v1 = sub_02012898(v0, NNS_G2D_VRAM_TYPE_2DMAIN, heapID);
 
     PokedexTextManager_FreeWindow(v0);

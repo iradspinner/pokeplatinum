@@ -2,6 +2,7 @@
 @ Byte-exact but machine-shaped: labels are offsets and operands are mostly
 @ numbers. Rewrite in the repo's idiom when this map gets proper attention.
 #include "macros/scrcmd.inc"
+#include "res/text/bank/stark_mountain_room_3.h"
 
 
     ScriptEntry StarkMountainRoom3_Entry0
@@ -73,6 +74,16 @@ StarkMountainRoom3_Entry4:
     WaitMovement
     RemoveObject 3
     Message 2
+    @ Oxide: Charon battles here, as the end of the Battle Zone (Ian,
+    @ 2026-12-24; docs/oxide/charon-build.md). His six are drawn from two
+    @ trainers by the save file (src/trainer_data.c). A loss puts the Magma
+    @ Stone back, since the scene plays again from its start.
+    Message StarkMountainRoom3_Text_TheCodeToMyTeam
+    CloseMessage
+    StartTrainerBattle TRAINER_SCIENTIST_CHARON_STARK_MOUNTAIN
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, StarkMountainRoom3_LostToCharon
+    Message StarkMountainRoom3_Text_MySumsWereWrong
     Message 3
     PlayCry SPECIES_CROAGUNK, 0
     WaitCry
@@ -170,6 +181,11 @@ StarkMountainRoom3_Entry4:
     Warp 262, 751, 233, 0
     FadeScreen 6, 1, 1, 0
     WaitFadeScreen
+    End
+StarkMountainRoom3_LostToCharon:
+    ClearFlag FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_MAGMA_STONE
+    BlackOutFromBattle
+    ReleaseAll
     End
 StarkMountainRoom3_02AB:
     SetFlag FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_BUCK

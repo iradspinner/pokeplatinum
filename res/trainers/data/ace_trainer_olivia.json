@@ -15,10 +15,10 @@
             "level": 52,
             "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_ICE_BEAM",
-                "MOVE_SURF",
-                "MOVE_THUNDERBOLT",
-                "MOVE_SING"
+                "MOVE_BRINE",
+                "MOVE_ICY_WIND",
+                "MOVE_ANCIENT_POWER",
+                "MOVE_CONFUSE_RAY"
             ],
             "iv_scale": 255,
             "nature": "NATURE_RASH",
@@ -31,10 +31,10 @@
             "level": 52,
             "item": "ITEM_LUM_BERRY",
             "moves": [
-                "MOVE_DRAGON_DANCE",
-                "MOVE_WATERFALL",
+                "MOVE_BOUNCE",
+                "MOVE_AQUA_TAIL",
                 "MOVE_ICE_FANG",
-                "MOVE_EARTHQUAKE"
+                "MOVE_SPITE"
             ],
             "iv_scale": 255,
             "nature": "NATURE_HASTY",

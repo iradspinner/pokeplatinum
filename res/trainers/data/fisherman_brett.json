@@ -34,10 +34,10 @@
             "level": 64,
             "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_THUNDER_WAVE",
-                "MOVE_SCALD",
-                "MOVE_DISCHARGE",
-                "MOVE_ICE_BEAM"
+                "MOVE_HYDRO_PUMP",
+                "MOVE_THUNDER",
+                "MOVE_SIGNAL_BEAM",
+                "MOVE_SUPERSONIC"
             ],
             "iv_scale": 255,
             "nature": "NATURE_CALM",

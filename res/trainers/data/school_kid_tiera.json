@@ -47,10 +47,10 @@
             "level": 65,
             "item": "ITEM_SHUCA_BERRY",
             "moves": [
-                "MOVE_FAKE_OUT",
-                "MOVE_ZING_ZAP",
-                "MOVE_IRON_HEAD",
-                "MOVE_U_TURN"
+                "MOVE_WILD_CHARGE",
+                "MOVE_SMART_STRIKE",
+                "MOVE_SUPER_FANG",
+                "MOVE_TICKLE"
             ],
             "iv_scale": 255,
             "nature": "NATURE_ADAMANT",

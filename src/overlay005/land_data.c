@@ -20,6 +20,8 @@
 
 #include "comm_manager.h"
 #include "easy3d.h"
+#include "field_smooth.h"
+#include "gfx_box_test.h"
 #include "heap.h"
 #include "map_matrix.h"
 #include "narc.h"
@@ -1216,7 +1218,11 @@ static void LandDataManager_RenderLoadedMap(const u8 index, const LandDataManage
         VecFx32 scale = { FX32_ONE, FX32_ONE, FX32_ONE };
         MtxFx33 rotationMatrix = { FX32_ONE, 0, 0, 0, FX32_ONE, 0, 0, 0, FX32_ONE };
 
-        Easy3D_DrawRenderObj(&landDataMan->loadedMaps[index]->mapRenderObj, &position, &rotationMatrix, &scale);
+        // Platinum Oxide: vanilla draws all four loaded maps, and the screen often
+        // shows one or two. Two pictures a step leave no time for the others.
+        if (!FieldSmooth_IsEnabled() || GFXBoxTest_IsModelInView(landDataMan->loadedMaps[index]->mapRenderObj.resMdl, &position, &rotationMatrix, &scale)) {
+            Easy3D_DrawRenderObj(&landDataMan->loadedMaps[index]->mapRenderObj, &position, &rotationMatrix, &scale);
+        }
     }
 
     if (landDataMan->loadedMaps[index]->valid == TRUE && landDataMan->loadedMaps[index]->mapPropManager != NULL) {
@@ -1683,6 +1689,12 @@ void LandDataManager_FreeNARCAndLoadedMapBuffers(LandDataManager *landDataMan)
     NARC_dtor(landDataMan->landDataNARC);
     LoadedMapBuffers_Free(landDataMan->loadedMapBufs);
     Heap_Free(&landDataMan->loadedMapBufs);
+}
+
+// Platinum Oxide: whether a neighbouring piece of the map is being read in.
+BOOL LandDataManager_IsLoading(const LandDataManager *landDataMan)
+{
+    return landDataMan->runningLazyLoaderManCount != 0;
 }
 
 BOOL LandDataManager_HasEnded(const LandDataManager *landDataMan)

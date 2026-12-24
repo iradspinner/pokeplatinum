@@ -250,9 +250,11 @@ def pre_evolutions():
 @functools.lru_cache(maxsize=None)
 def evolution_items_first():
     """{item constant: the first split the player can have it in}, for the
-    items an evolution needs: the player's own items, and a wild Pokemon's
-    held item from the split its holder is first caught in, since a catch or
-    Thief takes it (Seadra's Dragon Scale, Clamperl's Deep Sea Scale)."""
+    items an evolution needs: the player's own items, which are found, bought,
+    given or won. One that only a wild Pokemon holds does not count (Ian,
+    2026-12-24): a run gets one catch an area and most holders carry it 5
+    times in 100, yet Maylene's boxes held a Steelix on the strength of a
+    wild Bronzor's Metal Coat."""
     first = dict(_items_first())
     # A place evolution's stand-in item: the first split any of its maps opens in.
     for method, headers in place_maps().items():
@@ -260,13 +262,6 @@ def evolution_items_first():
         reached = [s for s in reached if s in SPLITS]
         if reached:
             first[place_item(method)] = min(reached, key=split_index)
-    for sp, (split, _how) in caught().items():
-        rec = pokedex.load(data.ROOT, sp) or {}
-        for item in (rec.get("held_items") or {}).values():
-            if not item or item == "ITEM_NONE" or split not in SPLITS:
-                continue
-            if item not in first or split_index(split) < split_index(first[item]):
-                first[item] = split
     return first
 
 

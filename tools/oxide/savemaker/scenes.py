@@ -124,6 +124,11 @@ scene("Toxic Orb from Clayton", ("cynthia", "victory_road_2f", 23, 27, "down"), 
       beats=["TRAINER_VETERAN_CLAYTON"], gets={"ITEM_TOXIC_ORB": 1})
 scene("Ability Patch and TM64 from Jose", ("volkner", "route_228", 777, 330, "up"), "&ACE_TRAINER_JOSE &ACE_TRAINER_JOSE",
       beats=["TRAINER_ACE_TRAINER_JOSE"], gets={"ITEM_ABILITY_PATCH": 1, "ITEM_TM64": 1})
+# Evan and Mary float side by side, so one tile brings both, and each prize still comes.
+scene("the Dragon Scale and DeepSeaScale from Evan and Mary", ("byron", "route_213", 663, 836, "down"), "&SWIMMER_MARY &SWIMMER_MARY",
+      beats=["TRAINER_SWIMMER_HALEY", "TRAINER_SWIMMER_EVAN", "TRAINER_SWIMMER_MARY"], gets={"ITEM_DRAGON_SCALE": 1, "ITEM_DEEPSEASCALE": 1})
+scene("the DeepSeaTooth from Sheltin", ("byron", "route_213", 663, 836, "down"), "&SWIMMER_SHELTIN*4",
+      beats=["TRAINER_SWIMMER_SHELTIN"], gets={"ITEM_DEEPSEATOOTH": 1})
 scene("the two Brine TMs on Route 210", ("byron@celestic_town", "route_210_north", 570, 537, "up"), "&BLACK_BELT &BLACK_BELT",
       says=["How does Defog work?"], gets={"ITEM_TM55": 2}, undo=["FLAG_UNUSED_0x03CE"])
 scene("the Lum Berry in Eterna's flats", ("fantina@cycle_shop", "eterna_city_condominiums_2f", 8, 5, "down"),
@@ -199,6 +204,27 @@ scene("Lucas in Victory Road for a girl", ("barry 6@victory_road_1f", "victory_r
 for _secret, _team in ((32454, "DIALGA"), (32455, "PALKIA")):
     scene(f"Cyrus in the Distortion World, with {_team.title()}", ("cyrus 3@distortion_world_b7f#5", "distortion_world_b7f", 85, 78, "up"), "play up*2 play up*4 a play",
           says=["DUSKNOIR", _team, "Now let\u2019s go meet GIRATINA"], edit=lambda made, level, trainer, secret=_secret: made.word(writer.PLAYER, "PlayerSave.info.id", 25097 | secret << 16))
+# Charon's six places are the next six bits of it (src/trainer_data.c), and six Ace Trainers read the digits out.
+CHARON = (("NIHILEGO", 0, "FERROTHORN", 3), ("ARTICUNO", 1, "PORYGON2", 2), ("STARMIE", 5, "NINETALES", 9),
+          ("MACHAMP", 4, "GRAPPLOCT", 8), ("VOLCARONA", 6, "REGIROCK", 7), ("METAGROSS", 4, "MOLTRES", 3))
+CODE_HOLDERS = (("DEANNA", "route_225"), ("QUINN", "route_225"), ("SAUL", "route_227"), ("MIKAYLA", "route_227"), ("JOSE", "route_228"), ("SANDRA", "route_229"))
+
+
+def secret_id(bits):
+    return lambda made, level, trainer: made.word(writer.PLAYER, "PlayerSave.info.id", 25097 | bits << 17)
+
+
+for _bits in (0b000000, 0b111111, 0b101010, 0b010101, 0b110010):
+    _six = [CHARON[i][2 * (_bits >> i & 1)] for i in range(6)]
+    _not = [CHARON[i][2 - 2 * (_bits >> i & 1)] for i in range(6)]
+    _code = "".join(str(CHARON[i][1 + 2 * (_bits >> i & 1)]) for i in range(6))
+    scene(f"Charon with the code {_code}", ("stark@stark_mountain_room_3", "stark_mountain_room_3", 7, 16, "up"), "play up play",
+          beats=["TRAINER_SCIENTIST_CHARON_STARK_MOUNTAIN"], says=["let me check your sums!", *_six, "My sums! All of them wrong!"], never=[f"sent out {x}" for x in _not],
+          edit=secret_id(_bits))
+for _place, (_who, _map) in enumerate(CODE_HOLDERS):
+    _x, _z = {"DEANNA": (621, 340), "QUINN": (624, 365), "SAUL": (755, 308), "MIKAYLA": (751, 295), "JOSE": (777, 330), "SANDRA": (820, 420)}[_who]
+    scene(f"{_who.title()} gives a digit of Charon's code", ("volkner", _map, _x, _z, "up"), f"&ACE_TRAINER_{_who} &ACE_TRAINER_{_who}",
+          beats=[f"TRAINER_ACE_TRAINER_{_who}"], says=[f"number {_place + 1} of 6: {CHARON[_place][1 + 2 * (_place % 2)]}"], edit=secret_id(0b101010))
 for _who in ("ARTICUNO", "CRESSELIA", "PHEROMOSA"):
     scene(f"Acuity Cavern holds {_who.title()}", ("volkner", "acuity_cavern", 14, 12, "up"), "&UXIE", says=[f"{_who} disappeared deep into its cavern..."],
           undo=[("VAR_LEGENDARY_POOL_ACUITY_SPECIES", "SPECIES_" + _who)])
@@ -262,6 +288,10 @@ for _mon, _level, _into, _more in (
     scene(f"a Rare Candy makes {_mon.title()} evolve", TOWN, BAG + MEDICINE + "a wait a wait*2 a wait*3 a wait*2 " + EVOLVE,
           party_is={0: {"species": "SPECIES_" + _into, "level": _level + 1, **_more}}, bag={"ITEM_RARE_CANDY": 1}, level=_level,
           party=[("SPECIES_" + _mon, ["MOVE_TACKLE"], "ABILITY_INTIMIDATE" if _mon == "LITTEN" else None)])
+scene("Skitty evolves by levelling up knowing Charm", TOWN, BAG + MEDICINE + "a wait a wait*2 a wait*3 a wait*2 " + EVOLVE,
+      party_is={0: {"species": "SPECIES_DELCATTY", "level": 26}}, bag={"ITEM_RARE_CANDY": 1}, level=25, party=[("SPECIES_SKITTY", ["MOVE_CHARM"], None)])
+scene("Skitty without Charm stays Skitty", TOWN, BAG + MEDICINE + "a wait a wait*2 a wait*3 a wait*2 " + EVOLVE,
+      party_is={0: {"species": "SPECIES_SKITTY", "level": 27}}, bag={"ITEM_RARE_CANDY": 1}, level=26, party=[("SPECIES_SKITTY", ["MOVE_TACKLE"], None)])
 scene("Rare Candies past the cap", ("roark", "jubilife_city", 170, 750, "down"), BAG + MEDICINE + "a wait a wait*2 a wait*3 a wait*2 a wait*2 a wait*2 a wait*3 a wait*2 a wait*2",
       party_is={0: {"level": 28}}, bag={"ITEM_RARE_CANDY": 5}, level=26, party=["SPECIES_SNORLAX"])
 scene("a TM is used up", TOWN, BAG + MACHINES + "a wait a wait*2 a wait*2 a wait*2 a wait*3 a wait*2", gets={"ITEM_TM26": -1},
@@ -391,6 +421,8 @@ scene("Marley and the seven pairs before Palmer", ("cynthia", "victory_road_1f_r
       says=["decided to go with Marley!"], beats=["TRAINER_MARLEY_VICTORY_ROAD"] + ["TRAINER_" + p for p in PAIRS], ends="victory_road_1f_room_3", party="strong")
 
 # -- the early givers ---------------------------------------------------------
+scene("the first walk into Sandgem and Rowan's lab", ("roark@sandgem_town", "route_201", 152, 845, "right"), "right*13 play*3", says=["Pokédex"],
+      ends="sandgem_town_pokemon_research_lab")
 scene("Rowan's Roost in Sandgem", ("roark@sandgem_town", "sandgem_town", 163, 845, "right"), "right play*2 %7,15 play*2", says=["Roost"], gets={"ITEM_TM51": 1, "ITEM_VS_SEEKER": 1})
 scene("the Oreburgh Gate man's TM", ("roark@oreburgh_gate_1f", "oreburgh_gate_1f", 6, 22, "right"), "right play", gets={"ITEM_TM90": 1})
 scene("the Oreburgh Gate man sees the Coal Badge", ("gardenia", "oreburgh_gate_1f", 7, 22, "up"), "&HIKER", says=["City\u2019s Gym Badge!", "smash small boulders"])
@@ -440,7 +472,7 @@ scene("Saturn at HQ", ("saturn 2@galactic_hq_control_room", "galactic_hq_control
 scene("Thorton's Trick Room never ends", ("volkner", "fuego_ironworks_building", 31, 20, "up"), "~FACTORY_HEAD_THORTON",
       says=["The dimensions became distorted!", "SNORLAX used Trick Room!", "But it failed!", "Not making me happy at all, losing."], never=["The twisted dimensions"], party=bystander("SPECIES_SNORLAX", "TRICK_ROOM", "SPLASH", count=3), level=90)
 scene("Mars and Jupiter beside Barry", ("spear pillar@spear_pillar", "spear_pillar", 31, 33, "up"), "up linger",
-      says=["Commander Mars sent out SLAKING! Commander Jupiter sent out G-WEEZING!", "sent out DRAGONITE!", "VOLCARONA"], after={"loafing around": "G-WEEZING fainted!"}, party=bystander("SPECIES_SNORLAX", "BODY_SLAM", count=6), level=72,
+      says=["Commander Mars sent out SLAKING! Commander Jupiter sent out WEEZING!", "sent out DRAGONITE!"], after={"loafing around": "WEEZING fainted!"}, party=bystander("SPECIES_SNORLAX", "BODY_SLAM", count=6), level=72,
       undo=[("VAR_SPEAR_PILLAR_STATE", 1)])
 scene("Volkner and Flint against you and Barry", ("fight area tag@fight_area", "fight_area", 651, 428, "up"), "~RIVAL",
       says=["TORKOAL\u2019s Drought intensified the sun", "RAICHU used Fake Out!", "sent out INFERNAPE!", "used SolarBeam!"], party=bystander("SPECIES_SNORLAX", "BODY_SLAM", count=6), level=75)

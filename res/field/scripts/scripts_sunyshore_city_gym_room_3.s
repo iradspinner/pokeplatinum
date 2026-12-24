@@ -34,10 +34,13 @@ SunyshoreCityGymRoom3_Entry3:
     CheckBadgeAcquired 7, VAR_0x800C
     CompareVarToValue VAR_0x800C, 1
     GoToIf 1, SunyshoreCityGymRoom3_0169
+    CountAliveMonsExcept VAR_0x800C, 6
+    CompareVarToValue VAR_0x800C, 2
+    GoToIf 0, SunyshoreCityGymRoom3_NeedTwoPokemon
     CreateJournalEvent 9, 156, 0, 0, 0
     Message 0
     CloseMessage
-    StartTrainerBattle 320, 0
+    StartTrainerBattle 320, 320
     CheckWonBattle VAR_0x800C
     CompareVarToValue VAR_0x800C, 0
     GoToIf 1, SunyshoreCityGymRoom3_017F
@@ -81,6 +84,15 @@ SunyshoreCityGymRoom3_Entry5:
     CompareVarToValue VAR_0x800C, 0
     GoToIf 1, SunyshoreCityGymRoom3_021F
     GoTo SunyshoreCityGymRoom3_01D8
+@ Volkner's gym battle is a double against him alone (Ian, 2026-12-24). The
+@ game makes it one when both foe slots name the same trainer, and he turns
+@ away a player with fewer than two Pokemon able to fight, as the twins do.
+SunyshoreCityGymRoom3_NeedTwoPokemon:
+    Message 14
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 SunyshoreCityGymRoom3_012F:
     Message 8
     WaitButton

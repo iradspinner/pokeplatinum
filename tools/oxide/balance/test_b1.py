@@ -12,7 +12,7 @@ import os
 import re
 import sys
 
-from . import data
+from . import data, pool
 
 # Sets per file, counted by hand from the raw JSON on 2026-09-22. A loader
 # that drops or duplicates members fails here before anything is scored.
@@ -487,6 +487,17 @@ def check_item_reach(results):
                     f"{len(rows)} items from {sum(len(m) for _r, m in keys.values())} map copies"))
 
 
+def check_wild_held_items(results):
+    """An evolution's item counts only from where it is found, bought, given
+    or won, never from a wild Pokemon that might hold it (Ian, 2026-12-24)."""
+    first = pool.evolution_items_first()
+    got = {it: first.get("ITEM_" + it) for it in ("METAL_COAT", "MOON_STONE", "DRAGON_SCALE")}
+    results.append(("a wild Pokemon's held item opens no evolution: the Metal Coat, the Moon Stone "
+                    "and the Dragon Scale are Byron's",
+                    got == {"METAL_COAT": "Byron", "MOON_STONE": "Byron", "DRAGON_SCALE": "Byron"}
+                    and not pool.reachable(0, "ITEM_METAL_COAT", "Maylene"), str(got)))
+
+
 # Gifts the census placed by their map's split though the game gates them
 # (gates.py, 2026-10-22): (map, item, the split the gift counts from, or
 # None for none, and why). The Flame Plate's Hiker was found in the boxes at
@@ -598,7 +609,7 @@ def main():
                   check_league_after_volkner, check_roark, check_megas_folded,
                   check_milestones_resolve,
                   check_split_map, check_split_overrides, check_items_and_marts, check_tm_sources,
-                  check_weather, check_yearly_weather, check_item_reach, check_gated_gifts, check_prize_counter_dahlia, check_testkit):
+                  check_weather, check_yearly_weather, check_item_reach, check_gated_gifts, check_wild_held_items, check_prize_counter_dahlia, check_testkit):
         check(results)
     width = max(len(label) for label, _, _ in results)
     failed = 0

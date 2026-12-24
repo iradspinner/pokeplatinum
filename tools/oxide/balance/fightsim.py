@@ -9508,8 +9508,11 @@ def _end_of_turn_mon(b, side, m):
     if m.aqua_ring and not heal_blocked(m):
         heal(m, m.maxhp // 16)
     # Speed Boost (BattleSystem_TriggerTurnEndAbility): +1 Speed at each
-    # turn's end but the one it came in on.
-    if m.ability == "Speed Boost" and m.turns_in > 0:
+    # turn's end but that of the turn it switched in during, whose turns_in
+    # is still -1 here (switch_in). A lead and a knockout's replacement start
+    # at 0 and are boosted on their first turn. Until 2026-12-24 every one
+    # came a turn late (Ian saw it in a blind trial and approved the fix).
+    if m.ability == "Speed Boost" and m.turns_in >= 0:
         change_stages(m, {"spe": 1})
     elif m.ability == "Moody":
         moody(b, m)

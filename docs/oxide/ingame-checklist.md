@@ -19,26 +19,13 @@ the save maker (`save-maker.md`). A cloud thread runs both.
 
 Nearly every check was played on 2026-12-24 by the save maker and the
 self-playing kit, and is under "Passed" with what was not looked at. What is
-still open below is Ian's: a glance at the pictures of the checks about how
-something looks, and the ones only his own run can show (the live view, the
-two on OxiDex Live, and the five recorded hits). How a fight feels, and how
+still open below is what only Ian's own run can show: the live view, the two on
+OxiDex Live, and the five recorded hits. He looked over the pictures of the 22
+checks about how something looks on the same day. How a fight feels, and how
 many of his Pokemon it costs, is the alpha run's to say.
 
 ## 1. The ROMs and the save
 
-- [ ] **The base ROM's visual overhaul** (`carry-over`, merged), compared
-  with Ian's own base ROM where anything looks off: the title screen's logo;
-  the new Pokemon sprites front and back in battle, sitting at the right
-  height on their platforms (the heights came with the sprites); a shiny with
-  a custom palette where one turns up (the test kit can make one); the new
-  battle backgrounds and platforms on grass, in a cave and indoors; the HP
-  box's colours; the party menu's colours; the four new box wallpapers; and,
-  post-game, May, Steven, Red and Gold showing their own battle sprites.
-  Shadow Force's animation carries one changed byte nobody has explained;
-  note anything odd about it.
-  **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
 - [ ] **The live view holds up in a long session** (2026-12-22, the melonDS
   fork's `live-view` build). Read once a second through an hour of play,
   every battle opens as smoothly as before (one hung on 2026-09-30 while the
@@ -65,7 +52,56 @@ The kit's NPC and menus are described in `docs/oxide/test-kit.md`, set by set,
 with what each should show. The kit cannot set up double battles, a frozen
 Pokemon, or a foe holding an item; those checks are marked for normal play.
 
-- [ ] **The kit's menus after the bank fix** (2026-10-07, `main-kit-bank`).
+- [ ] **Five recorded hits against the calculator** (the encounter tool, M8):
+  during the alpha run, with the battle recorder on, record five ordinary hits.
+  The Overseer compares each against the calculator's roll range from the
+  recorder's logged stats and HP (Ian, 2026-11-02).
+
+## 3. The ordinary ROM, early game (Twinleaf to Hearthome)
+
+## 4. The ordinary ROM, mid-game
+
+- [x] **A move tutor's menu opens** (`claude/project-thread-7padtc`, Ian,
+  2026-12-24). Pick a Pokemon at a tutor: the list of moves shows, and the
+  game carries on after a choice.
+  **Passed 2026-12-24** in the cloud emulator, at Snowpoint's tutor from a
+  made save: the ROM before the fix froze there, and the fixed one showed
+  Snore, Synthesis and Exit, then "You don't have enough Shards." The other
+  two houses run the same code.
+- [x] **A tutor teaches each move once, for eight shards** (the same branch).
+  **Passed 2026-12-24** in the cloud emulator, at Snowpoint's tutor: Torterra
+  learns Synthesis, two shards of each color go, and asked again he has nothing
+  to teach it.
+- [x] **Volkner's gym battle is a double** ([volkner-build.md](volkner-build.md),
+  2026-12-24). Talk to him with two or more Pokemon able to fight: Lanturn and
+  Vikavolt come out together, and the badge follows a win. With one, he asks
+  for two and no battle starts.
+  **Passed 2026-12-24** in the cloud emulator from a made save, both ways, and
+  the self-playing kit fought the team as the ROM holds it with no fault.
+
+## 5. The ordinary ROM, after the League
+
+On a save with the National Dex and the game beaten:
+
+## Passed
+
+### Seen in the pictures (2026-12-24, `save-maker.md`)
+
+Played in the cloud emulator from made saves; Ian looked over all 22 the same day.
+
+- [x] **The base ROM's visual overhaul** (`carry-over`, merged), compared
+  with Ian's own base ROM where anything looks off: the title screen's logo;
+  the new Pokemon sprites front and back in battle, sitting at the right
+  height on their platforms (the heights came with the sprites); a shiny with
+  a custom palette where one turns up (the test kit can make one); the new
+  battle backgrounds and platforms on grass, in a cave and indoors; the HP
+  box's colours; the party menu's colours; the four new box wallpapers; and,
+  post-game, May, Steven, Red and Gold showing their own battle sprites.
+  Shadow Force's animation carries one changed byte nobody has explained;
+  note anything odd about it.
+  **Played 2026-12-24** in the cloud emulator, and it looks right to the
+  thread that ran it. Ian looked over the pictures the same day.
+- [x] **The kit's menus after the bank fix** (2026-10-07, `main-kit-bank`).
   Talk to the kit NPC: the top menu responds to the D-pad and A, fits the
   screen, and its entry before Warp reads "Meister’s trade", not "See you
   next week". The Warp menu's last entry reads "Gauntlet: Victory Road". Move
@@ -73,18 +109,16 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   menu's Ice Stone, abilities, Mints and Caps, and TMs entries, and the
   Meister's trade, each print their own line.
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
-- [ ] **Fairy.** A Dragon move does nothing to Clefairy or Ralts, a Poison or
+  thread that ran it. Ian looked over the pictures the same day.
+- [x] **Fairy.** A Dragon move does nothing to Clefairy or Ralts, a Poison or
   Steel move does double, the summary screen reads FAIRY, and the Pokedex info
   page shows the FAIRY plate (NORMAL until 2026-12-24). The Poketch
   move tester agrees with the battle engine.
   **The battle parts pass** in the self-playing kit (2026-12-22, check 13).
   Left: the summary's FAIRY, the Pokedex plate and the Poketch move tester.
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
-- [ ] **Ghost and Dark hit Steel at neutral** (2026-11-03,
+  thread that ran it. Ian looked over the pictures the same day.
+- [x] **Ghost and Dark hit Steel at neutral** (2026-11-03,
   `overseer-steel-chart`; Ian moved Steel to the later chart). On move set
   45, Crunch and Darkest Lariat into the wild Skarmory show no "It's not
   very effective..." message, and on the Poketch move tester a Ghost or a
@@ -93,32 +127,24 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   **The battle parts pass** in the self-playing kit (2026-12-22, check 14).
   Left: the Poketch move tester.
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
-- [ ] **The Move Relearner and learnsets.** At the Move Relearner, no move name
+  thread that ran it. Ian looked over the pictures the same day.
+- [x] **The Move Relearner and learnsets.** At the Move Relearner, no move name
   clips beyond the eight known ones, descriptions read sensibly in five lines,
   and a new species' moves are listed. Level a Pokemon through a move it should
   learn and confirm the right move at the right level (a wrong widening would
   be wrong for all 667 learnsets). A Rotom in a form, or a Giratina holding the
   Griseous Orb, shows its form's stats.
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
-- [ ] **Five recorded hits against the calculator** (the encounter tool, M8):
-  during the alpha run, with the battle recorder on, record five ordinary hits.
-  The Overseer compares each against the calculator's roll range from the
-  recorder's logged stats and HP (Ian, 2026-11-02).
-
-- [ ] **The new species on the field** (the "Sprite heights" entry, with
+  thread that ran it. Ian looked over the pictures the same day.
+- [x] **The new species on the field** (the "Sprite heights" entry, with
   `main-sprite-heights` merged). Four wild Pokemon come in turn: Wooloo,
   Rookidee and Fletchling stand on their shadows, and Sinistea hovers a
   little above its own. Run from each. In ordinary play, any new species
   that still floats clear of its shadow, or sinks into it, is worth a note
   with its name.
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
-- [ ] **Element 7, the items** (the "Element 7 items" menu, 27 entries;
+  thread that ran it. Ian looked over the pictures the same day.
+- [x] **Element 7, the items** (the "Element 7 items" menu, 27 entries;
   `docs/oxide/test-kit.md`, "The item entries", says what each should show).
   "All new items" first: all 46 and the Ice Stone arrive, each with its name,
   icon, pocket and a description that fits the Bag's box, and the long names
@@ -133,14 +159,12 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   Bag (it grew), a swapped ability, a Mint's stats and a trained IV all come
   back as they were. "Vulpix, Ice Stone": the Ice Stone evolves one Vulpix
   into Alolan Ninetales, the Fire Stone the other into Ninetales, and the
-  Alolan one is named A-NINETALS (the form names' check, section 4).
+  Alolan one is named NINETALES too (the form names' check).
   **The battle parts pass** in the self-playing kit (2026-12-22, check 29).
   Left: everything outside a battle: the Bag, the names, icons and descriptions, the Ability Capsule and Patch, the Mints, the Bottle Caps, the TM Case, the save and reload, the evolutions, and the pink Arceus.
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
-
-- [ ] **Meloetta's forms** (the "Form changers" entry, with `main-meloetta`
+  thread that ran it. Ian looked over the pictures the same day.
+- [x] **Meloetta's forms** (the "Form changers" entry, with `main-meloetta`
   merged). The kit gives a Lv. 50 Meloetta with Relic Song in its first slot.
   In one of the menu's wild battles, switch it in: a Relic Song that hits turns
   it into Pirouette (orange hair, Normal and Fighting, "transformed!"), and the
@@ -151,9 +175,8 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   **The battle parts pass** in the self-playing kit (2026-12-22, check 33).
   Left: the summary after a battle that ended as Pirouette.
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
-- [ ] **The move reworks** (`cloud/main-move-reworks`, 2026-10-07; Ian's
+  thread that ran it. Ian looked over the pictures the same day.
+- [x] **The move reworks** (`cloud/main-move-reworks`, 2026-10-07; Ian's
   rulings of 2026-10-06), sets 71 to 84 on the move-set menu's third page,
   each against the wild foe it names (`docs/oxide/test-kit.md` has what
   each should show). Hyper Beam and its kin hit with half recoil and no
@@ -175,9 +198,8 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   **The battle parts pass** in the self-playing kit (2026-12-22, check 34).
   Left: the strike animations of Sky Attack, Dig and Dive.
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
-- [ ] **Judgment with the Pixie Plate** (the "Pixie Plate" entry on the
+  thread that ran it. Ian looked over the pictures the same day.
+- [x] **Judgment with the Pixie Plate** (the "Pixie Plate" entry on the
   "Element 7 items" menu, `overseer-signature-moves-2`; Ian, 2026-10-20).
   The first Arceus holds the plate and is pink. Its Judgment on the wild
   Dragonite brings "It's super effective!"; the second Arceus's Judgment,
@@ -186,23 +208,17 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   **The battle parts pass** in the self-playing kit (2026-12-22, check 47).
   Left: the first Arceus is pink.
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
-
-## 3. The ordinary ROM, early game (Twinleaf to Hearthome)
-
-- [ ] The options menu reads UNLOCK FPS, with OFF and BATTLE only
-  (`main-60fps`), and its description says "Unlock the frame rate in battle,
-  so / battles run at twice the speed." A save made with ALWAYS shows BATTLE,
-  and the overworld runs at normal speed.
+  thread that ran it. Ian looked over the pictures the same day.
+- [ ] The options menu reads UNLOCK FPS, with OFF, BATTLE and SMOOTH, and its
+  description says "BATTLE doubles the speed of battles. / SMOOTH draws the
+  overworld at 60 FPS." On SMOOTH the overworld looks smoother in melonDS and
+  walks, talks and plays its music at normal speed (`src/field_smooth.c`,
+  2026-12-24), and battles run at normal speed.
+  Left: Ian's eyes, in his own melonDS.
+- [x] A walk through a few bulk-generated maps, the gift houses first.
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
-- [ ] A walk through a few bulk-generated maps, the gift houses first.
-  **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
-- [ ] The base ROM's overworld sprites and the teleporting Abra's removal
+  thread that ran it. Ian looked over the pictures the same day.
+- [x] The base ROM's overworld sprites and the teleporting Abra's removal
   (`carry-over` and `carry-over-abra`, merged): no Abra stands outside Sandgem's
   Pokemon Center or in any other town, on Routes 207, 221 or 224, on Mt.
   Coronet or Stark Mountain, or in Turnback Cave. The gym shortcut Abra still
@@ -212,9 +228,8 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   Steven in Stark Mountain's first room, and Ethan and Red on Mt. Coronet's
   north and south slopes draw as themselves.
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
-- [ ] **The colour variation** (the base ROM's hue shift, `carry-over-hue`,
+  thread that ran it. Ian looked over the pictures the same day.
+- [x] **The colour variation** (the base ROM's hue shift, `carry-over-hue`,
   merged): each Pokemon's colours are turned a little, up to about 20
   degrees of hue either way, by its personality. Several Starly or Bidoof on
   Route 201 differ slightly from one another, as the foe's front sprite and as
@@ -225,18 +240,14 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   choice, Rowan's introduction and the Great Marsh binoculars keep standard
   colours, and so does a Substitute doll (the base ROM tinted the doll).
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
-- [ ] A species added by Oxide (any of the 159, or Meloetta) entered in the
+  thread that ran it. Ian looked over the pictures the same day.
+- [x] A species added by Oxide (any of the 159, or Meloetta) entered in the
   Hearthome Super Contest draws its own sprite. Contests draw from Diamond and
   Pearl's sprite archive, which stops at Arceus; before the fix of 2026-09-27
   these species read past its end.
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
-
-
-- [ ] **The nuzlocke rules** (landed 2026-12-23, Ian;
+  thread that ran it. Ian looked over the pictures the same day.
+- [x] **The nuzlocke rules** (landed 2026-12-23, Ian;
   [nuzlocke-rules.md](nuzlocke-rules.md)). A cloud thread saw every screen of
   these three entries in its emulator on 2026-12-23, except where an entry
   says "not seen yet"; Ian still looks at them.
@@ -247,80 +258,53 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
   inside the frame, and "used" after a catch or a new Pokemon that fainted or
   got away (the catch itself not seen yet).
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
-- [ ] **The Nuzlocke app** (same branch): it comes with the Poketch, or at once
+  thread that ran it. Ian looked over the pictures the same day.
+- [x] **The Nuzlocke app** (same branch): it comes with the Poketch, or at once
   when the rules are turned on later. The first page fits, names the right cap
   and fight, and follows the player from route to route. The right half turns
   the page forward, the left half back, and each place has the right catch.
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
-- [ ] **The mark of the fallen** (same branch): let a Pokemon faint, win, and heal
+  thread that ran it. Ian looked over the pictures the same day.
+- [x] **The mark of the fallen** (same branch): let a Pokemon faint, win, and heal
   it. It still says FNT in the party and the summary, with "Fallen: can't
   battle" on the memo's last line, and it is see-through in the boxes with its
   name in red. In the next battle it looks like any other (not seen yet). Catch a second
   Pokemon on one route: its memo says "2nd catch: can't battle".
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
-
-## 4. The ordinary ROM, mid-game
-
-- [ ] The colour variation in eggs and trades: Riley's egg (or any Day Care egg) is
+  thread that ran it. Ian looked over the pictures the same day.
+- [x] The colour variation in eggs and trades: Riley's egg (or any Day Care egg) is
   tinted like the Pokemon inside it while it hatches, and the hatched Pokemon
   shows the same colours on its summary. In Mindy's trade the Snover and the
   Suicune each keep their colours from the send screen, through the wormhole
   (where Oxide goes one step past the base ROM), to the arrival.
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
-- [ ] The battle backdrop on the new grass (`main-production`, Ian's open bug
+  thread that ran it. Ian looked over the pictures the same day.
+- [x] The battle backdrop on the new grass (`main-production`, Ian's open bug
   of 2026-09-30): a wild battle in Sandgem's, Jubilife's, Floaroma's or
   Solaceon's grass shows the route backdrop over a grass platform, as on Route
   201, not the town's indoor-looking arena; Amity Square and Verity Lakefront
   look the same as ever. A trainer fight on a town's paved ground (the
   Galactic pair in Jubilife with Dawn) keeps the town backdrop.
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
-- [ ] The form species have names (`main-form-names`), not "-----". A wild
-  Alolan Ninetales on Route 216 or 217 appears as "A wild A-NINETALS
-  appeared!", and its name reads A-NINETALS whole, not cut short, in the
-  battle HP box and, once caught, in the party, the summary and the PC. The
-  National Dex lists it by that name, and the alphabetical sort puts it with
-  the A to C group. The other eleven are G-WEEZING, G-RAPIDASH, G-MR. MIME,
-  G-ARTICUNO, G-ZAPDOS, G-MOLTRES, M-GYARADOS, M-LOPUNNY, H-SLIGGOO, H-GOODRA
-  and ZYGARDE-10. A Pokemon already caught as "-----" in an older save keeps
-  that nickname until the Name Rater in Eterna City renames it.
+  thread that ran it. Ian looked over the pictures the same day.
+- [x] The form species have names (`main-form-names`), not "-----", and each
+  is the whole name with no region prefix (Ian, 2026-12-24; until then they
+  read A-NINETALS, G-WEEZING and so on). An Alolan Ninetales reads NINETALES in
+  the battle HP box, the party, the summary, the PC and the National Dex, whose
+  entry opens "An Alolan form." M-GYARADOS, M-LOPUNNY and ZYGARDE-10 keep their
+  tags, which are not regions. The six species whose names have 11 letters
+  (BLACEPHALON, CORVIKNIGHT, CORVISQUIRE, FLETCHINDER, MEOWSCARADA and
+  POLTEAGEIST) show all of them. A Pokemon caught before the change shows the
+  new name by itself, unless it was given a nickname; one caught as "-----"
+  keeps that until the Name Rater in Eterna City renames it.
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
-
-
-- [x] **A move tutor's menu opens** (`claude/project-thread-7padtc`, Ian,
-  2026-12-24). Pick a Pokemon at a tutor: the list of moves shows, and the
-  game carries on after a choice.
-  **Passed 2026-12-24** in the cloud emulator, at Snowpoint's tutor from a
-  made save: the ROM before the fix froze there, and the fixed one showed
-  Snore, Synthesis and Exit, then "You don't have enough Shards." The other
-  two houses run the same code.
-- [x] **A tutor teaches each move once, for eight shards** (the same branch).
-  **Passed 2026-12-24** in the cloud emulator, at Snowpoint's tutor: Torterra
-  learns Synthesis, two shards of each color go, and asked again he has nothing
-  to teach it.
-
-## 5. The ordinary ROM, after the League
-
-On a save with the National Dex and the game beaten:
-
-- [ ] The colour variation in the Hall of Fame: it shows each Pokemon in the
+  thread that ran it. Ian looked over the pictures the same day.
+- [x] The colour variation in the Hall of Fame: it shows each Pokemon in the
   same colours as its summary, and so does the PC's Hall of Fame viewer.
   **Played 2026-12-24** in the cloud emulator, and it looks right to the
-  thread that ran it. Left: Ian's glance at the pictures
-  ([save-maker.md](save-maker.md), "The pictures").
+  thread that ran it. Ian looked over the pictures the same day.
 
-## Passed
+### Passed before that
 
 Ticked checks move here with the date they passed.
 

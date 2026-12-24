@@ -32,10 +32,10 @@
             "level": 49,
             "item": "ITEM_BLACK_BELT",
             "moves": [
-                "MOVE_HI_JUMP_KICK",
-                "MOVE_ZEN_HEADBUTT",
-                "MOVE_ICE_PUNCH",
-                "MOVE_BULLET_PUNCH"
+                "MOVE_FORCE_PALM",
+                "MOVE_PSYCHO_CUT",
+                "MOVE_MEDITATE",
+                "MOVE_POISON_JAB"
             ],
             "iv_scale": 251,
             "nature": "NATURE_NAIVE",

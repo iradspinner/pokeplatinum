@@ -12,6 +12,7 @@ typedef enum OverlayLoadType {
 void Overlay_UnloadByID(const FSOverlayID overlayID);
 int Overlay_GetLoadDestination(const FSOverlayID overlayID);
 BOOL Overlay_LoadByID(const FSOverlayID overlayID, enum OverlayLoadType loadType);
+BOOL Overlay_IsLoaded(const FSOverlayID overlayID);
 
 #ifdef GDB_DEBUGGING
 // describes a single overlay entry, which GDB can inspect to determine which overlays are loaded.

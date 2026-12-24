@@ -432,12 +432,19 @@ def held_state_checks():
     barboach.ability, barboach.status, barboach.turns_in = "Speed Boost", None, 1
     fs.end_of_turn(b)
     boosted = barboach.stages["spe"]
+    # A lead's or a replacement's first turn boosts, and the turn a switch
+    # came in on does not (the test kit's "10/speed boost" plays the game).
+    firsts = []
+    for turns_in in (-1, 0):
+        barboach.turns_in, barboach.stages["spe"] = turns_in, 0
+        fs.end_of_turn(b)
+        firsts.append(barboach.stages["spe"])
     out.append(("Aftermath, Unburden, Truant, Natural Cure, Regenerator, Poison Heal, Speed Boost",
                 after == grubbin.maxhp // 4 and s2 == 2 * s1 and acted == [True, False, True]
                 and cured is None and regen == nacli.maxhp // 3 + nacli.maxhp // 3 and healed == barboach.maxhp // 8
-                and boosted == 1,
+                and boosted == 1 and firsts == [0, 1],
                 f"Aftermath {after}, speed {s1} then {s2}, Truant {acted}, cured {cured}, Regenerator {regen}, "
-                f"Poison Heal +{healed}, Speed Boost {boosted}"))
+                f"Poison Heal +{healed}, Speed Boost {boosted}, switched in then on its first turn {firsts}"))
     # Inner Focus, Synchronize, Magnet Pull, Unaware, Super Luck's stage.
     b = battle()
     foe, barboach = b.b.cur(), b.p.cur()
