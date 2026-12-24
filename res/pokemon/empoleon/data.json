@@ -54,6 +54,7 @@
             [ 43, "MOVE_ICICLE_SPEAR" ],
             [ 46, "MOVE_MIST" ],
             [ 48, "MOVE_THROAT_CHOP" ],
+            [ 50, "MOVE_IRON_HEAD" ],
             [ 52, "MOVE_DRILL_PECK" ],
             [ 56, "MOVE_FLIP_TURN" ],
             [ 59, "MOVE_SURF" ],

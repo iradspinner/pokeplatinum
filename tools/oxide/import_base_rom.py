@@ -1892,6 +1892,7 @@ def main():
         321: "Wailord: Pressure and Water Veil (Ian, 2026-09-29)",
         475: "Gallade: Hyper Cutter and Steadfast, as Kaizo's ROM has (Ian, 2026-09-29)",
         99: "Kingler: Hyper Cutter and Sheer Force; Shell Armor is hidden (Ian, 2026-09-29)",
+        472: "Gliscor: Hyper Cutter and Sand Veil, as Gligar (Ian, 2026-12-23)",
     }
     # The two forms also take Overcoat beside Anticipation (Ian, 2026-09-29).
     ABILITIES_DIVERGED[499] += "; Overcoat too (Ian, 2026-09-29)"

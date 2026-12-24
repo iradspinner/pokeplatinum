@@ -48,6 +48,7 @@
             [ 43, "MOVE_EARTH_POWER" ],
             [ 48, "MOVE_DRILL_PECK" ],
             [ 50, "MOVE_SHADOW_BALL" ],
+            [ 53, "MOVE_POISON_JAB" ],
             [ 56, "MOVE_TOXIC" ],
             [ 58, "MOVE_SUPERPOWER" ],
             [ 64, "MOVE_ICE_BEAM" ],
