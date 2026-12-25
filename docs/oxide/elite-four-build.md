@@ -8,7 +8,7 @@ Ian designs these five teams himself, one after another (from 2026-12-24). They 
 | Bertha | locked in by Ian on 2026-12-24, 4:54 pm, built on `claude/project-thread-mks9wx`, not landed |
 | Flint | locked in by Ian on 2026-12-25, 12:22 pm, built on `claude/project-thread-mks9wx`, not landed |
 | Lucian | approved by Ian on 2026-12-25, 1:42 pm, built on `claude/project-thread-mks9wx`, not landed |
-| Cynthia | her six are settled, her sets wait on the four before her |
+| Cynthia | locked in by Ian on 2026-12-25, 2:53 pm ("Good to land"), built on `claude/project-thread-3wj03p`, not landed |
 
 ## How the five are judged
 
@@ -159,3 +159,36 @@ Magnezone already learns Psychic, and the swap costs nothing. No list of Annihil
 | Eight strong player teams on each box, each given practice, playing to lose nobody | The best one keeps all six in 90 and 98 fights of 100. Over all eight, about 1.2 and 0.6 Pokemon are lost a fight |
 
 These readings are not on the scale of the three above, which used one team a box. The Rage Fist fix they rest on is in the simulator ([simulator-gaps.md](simulator-gaps.md)).
+
+## Cynthia
+
+A single battle, cap 78. The tags are Basic, Evaluate Attack and Expert, as before.
+
+| Pokemon | Level | Item | Ability | Nature | Moves |
+|---|---|---|---|---|---|
+| Milotic | 76 | Wise Glasses | Filter | Modest | Scald, Ice Beam, Draco Meteor, Recover |
+| Spiritomb | 76 | Leftovers | Pressure | Impish | Spite, Grudge, Will-O-Wisp, Foul Play |
+| Glaceon | 75 | NeverMeltIce | Ice Scales | Quiet | Calm Mind, Ice Beam, Freeze-Dry, Shadow Ball |
+| Togekiss | 77 | Sitrus Berry | Serene Grace | Timid | Nasty Plot, Air Slash, Aura Sphere, Flamethrower |
+| Lucario | 77 | Expert Belt | Adaptability | Adamant | Close Combat, Meteor Mash, Extreme Speed, Crunch |
+| Garchomp | 78 | Loaded Dice | Rough Skin | Jolly | Swords Dance, Scale Shot, Earthquake, Fire Fang |
+
+**What Ian decided.** Her team is the most famous in the series, so only one species changed: Glaceon, from her Black 2 and White 2 team, takes the place of Roserade, already Gardenia's ace. He wanted Scald on Milotic, a Spiritomb that drains PP with Pressure and Spite and need not lead, Freeze-Dry and Calm Mind on Glaceon, and knockouts shared among the other five. He turned down a version with five boosters, because losing a champion fight to one bad switch is the most frustrating way to lose. Lucario lost Swords Dance for the same reason: with Life Orb, 2 of the 81 Pokemon in box 1 could take a hit after one dance.
+
+**How she is judged.** The player means to win with one Pokemon standing and may sacrifice as much as it takes, so she is judged by fights won, with six, five, four and three Pokemon. Three is the miracle run, which must have a chance.
+
+**Why Spiritomb is there.** Pressure makes each hit on it cost 2 PP, and Spite takes 4 more, so a move with 5 PP is empty after one use and one with 10 after two. Grudge empties the move that knocks it out. It is the easiest of the six to beat one on one.
+
+**Moves off their species' lists**, now on the line's egg list: Swords Dance (Gible).
+
+| Check | Result |
+|---|---|
+| 57 fights in the real engine, the player's moves at random: 18 straight from the ROM, 21 with another of the six in the lead, 18 one on one with Lucario or Spiritomb | No fault. Every member came in and every move came out. Spite emptied Close Combat after one use, and Grudge emptied the move that knocked Spiritomb out |
+| A strong player on boxes 1 and 2, playing to win, 100 fights each with a full six | Won 100 and 98 |
+| The same player arriving short, average of every group of survivors | Five: 73 and 84 of 100. Four: 37 and 46. Three: 3 and 6; the best three, 21 and 25 |
+| Who lands the knockouts, over those 200 fights | Togekiss 126, Glaceon 92, Lucario 82, Milotic 31, Garchomp 31, Spiritomb 25 |
+| 27 other natures, items and moves, one on one over both boxes | Only a Rash Togekiss gained clearly. It stays Timid, since it already leads the knockouts |
+
+The six the player brings moves these numbers as much as a move swap does: another six on box 1 won 59 of 100 with four left. Bullet Punch for Extreme Speed on Lucario is the way to soften her for short teams (the best three then win 38 and 63); Ian saw both and kept Extreme Speed.
+
+**What the send-in rule does here.** Garchomp comes out before last about one time in seven, mostly against Electric and Poison types. The vanilla fault that wraps a four times type score (number 13 in [switching-and-items.md](battle-ai/switching-and-items.md)) keeps Glaceon back from Pokemon such as Torterra and Gliscor.
