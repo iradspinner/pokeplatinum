@@ -180,8 +180,9 @@ def the_climb(st, six):
     def trial(job):
         i, tried, seed = job
         played.append((i, seed, tried.fights[-1].moves[0]))
-        lucky = seed % 100 != 0 or i != 4                      # the first practice against Cynthia fails outright
-        return (0.0 if not lucky else 0.9 if tried.fights[-1].moves[0] == taught else 0.5), collections.Counter()
+        if seed % 100 == 0 and i in (0, 4):                    # the first practice is lucky with Aaron, and fails
+            return (0.8 if i == 0 else 0.0), collections.Counter()               # outright against Cynthia
+        return (0.9 if tried.fights[-1].moves[0] == taught else 0.5), collections.Counter()
 
     def tune(_pool, was, _seed, _log, rounds=0):
         return league._with(was, 0, taught, 0), []
@@ -190,14 +191,14 @@ def the_climb(st, six):
     spends, league.plteam.spends = league.plteam.spends, lambda st, k: collections.Counter()
     league._trial_job, league.tune = trial, tune
     said = []
-    how = dict(generations=2, breed=0, new=1, keep=1, tries=2, tune=(1,))
+    how = dict(generations=3, breed=0, new=1, keep=1, tries=3, tune=(2,))
     pool = types.SimpleNamespace(map=lambda f, jobs, chunksize=1: [f(j) for j in jobs])
     best = league.climb(pool, [six], slots, moves, [{}] * 5, 1, said.append, how)[0]
     league.plteam.spends = spends
     for name, f in had.items():
         setattr(league, name, f)
-    check("a practice that failed outright does not count against a six that did well on another",
-          "best 0.000" in said[0] and "0.50 0.50 0.50 0.50 0.50" in said[1], str(said))
+    check("a practice that failed outright does not count against a six that did well on two others",
+          "0.80 0.50 0.50 0.50 0.00" in said[0] and "0.65 0.50 0.50 0.50 0.50" in said[2], str(said))
     good = {tuple(t): [0.2 + 0.6 * ("a" in t)] * 5 for t in (("a", "b"), ("a", "c"), ("b", "c"), ("c", "d"), ("a", "d"))}
     opinion = league.member_worths(good, np.random.default_rng(1))
     guess, draws = opinion(open_minded=False), [opinion() for _ in range(200)]

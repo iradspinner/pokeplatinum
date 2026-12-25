@@ -53,12 +53,12 @@ LAST = len(SLUGS) - 1
 RUNS, UNLUCKY = 300, 100             # whole runs a reading plays
 RACE = dict(top=24, first=((3, 16), (8, 12)), new=((3, 12), (8, 8)), breed=24, generations=5,
             last=((32, 12),), keep=12, step=3)         # each "fight" of the race is all five
-CLIMB = dict(generations=24, breed=400, new=10, keep=6, tries=3, tune=(5, 11, 17))
+CLIMB = dict(generations=18, breed=400, new=10, keep=6, tries=3, tune=(5, 11))
 KEEP = 0.6                           # what of the odds a member lost leaves, before they are read
 LOSS = 0.06                          # the most the search makes of a lost fight, for the damage done
 SCREENED = 28                        # catches the sixes on paper are drawn from, the best against each enemy added
 LISTED = 4000                        # sixes on paper weighed with each catch at its best version
-SIXES = 2                            # the race's best, tuned and practised
+SIXES = 5                            # the climb's best, tuned and practised for the whole run
 ROUNDS = 2                           # of tuning
 ODDS = (32, 16, 4)                   # fights that say what a set of survivors is worth: with two down, three, more
 SHORT, LONG = 24, 72                 # fights a change plays in each of the five, first and to decide
@@ -525,8 +525,8 @@ def climb(pool, sixes, slots, moves, known, seed, log, how=CLIMB, kept=None):
     practice, where the members' record had 0.44.)
 
     One practice can fail outright (Cynthia once won 0 and 94 percent with one
-    six), so the leaders practise again each time, up to `tries`, and a door
-    counts at its best. After the generations in `tune` the leader's moves are
+    six) and another can be lucky, so the leaders practise again each time, up
+    to `tries`, and a door counts at the average of its best two. After the generations in `tune` the leader's moves are
     tuned, and what its members learn, the sixes after it use. `kept` is
     given a record of every six that practised."""
     st, keys, rng, dice = _JOB["fights"][0][0], slots.keys, random.Random(seed), np.random.default_rng(seed)
@@ -536,6 +536,7 @@ def climb(pool, sixes, slots, moves, known, seed, log, how=CLIMB, kept=None):
                for had, a, b in zip(known, ends, ends[1:])]
     order = lambda team: tuple(sorted(team, key=keys.index))
     doors, fell, all_of, tried = {}, {}, {}, collections.Counter()   # by team: its odds at each door, who fell, the six
+    every = {}                                       # and what each practice of it came to, door by door
     odds_of = lambda team: float(np.prod(np.maximum(doors[team], 0.005)))
     leaders = lambda: sorted(doors, key=odds_of, reverse=True)[:how["keep"]]
 
@@ -546,17 +547,18 @@ def climb(pool, sixes, slots, moves, known, seed, log, how=CLIMB, kept=None):
             all_of[order(six.team)] = six
             tried[order(six.team)] += times
         for (team, (i, _six, _s)), (w, f) in zip(jobs, pool.map(_trial_job, [j for _t, j in jobs], chunksize=1)):
-            had = doors.setdefault(team, [0.0] * len(SLUGS))
-            had[i] = max(had[i], w)
+            had = every.setdefault(team, [[] for _ in SLUGS])
+            had[i].append(w)
+            doors[team] = [float(np.mean(sorted(ws)[-2:])) if ws else 0.0 for ws in had]
             fell.setdefault(team, collections.Counter()).update(f)
 
     def taught(team):
         """The leader with its moves tuned, if it does better so."""
-        six, was, times = all_of[team], doors.pop(team), tried[team]
+        six, was, times, kept_by = all_of[team], doors.pop(team), tried[team], every.pop(team)
         new, _changes = tune(pool, six, 50 + seed, log, rounds=1)
         trial([new], max(2, times))
         if odds_of(team) < float(np.prod(np.maximum(was, 0.005))):
-            doors[team], all_of[team] = was, six
+            doors[team], all_of[team], every[team] = was, six, kept_by
         else:
             moves.update({k: new.fights[-1].moves[j] for j, k in enumerate(new.team)})
             slots.st["moves"].update(moves)
@@ -898,7 +900,7 @@ def read(run, seed, procs=None, log=print, out_dir=None, how=None):
         f"{sum(x['refills'].values())} Ethers and Elixirs; {sum(map(bool, known))} of the five have a six of their own; "
         f"fights are played in {'C' if quick else 'Python'}")
     t = time.time()
-    with plplan.fork_pool(procs or plplan.pool_size()) as pool:
+    with plplan.fork_pool(procs or plplan.pool_size(), jobs=25) as pool:
         raced = pick.race(st, tops, slots, moves, pool, seed, log, how.get("race", RACE), _race_job, lambda team: make(team, moves))
         took["race"] = time.time() - t
         t = time.time()
@@ -1011,7 +1013,7 @@ def again(was, run, seed, procs=None, log=print):
     player = [dict(pick.load_player(os.path.join(there, f"player-{slug}.npz")), setup=f) for slug, f in zip(SLUGS, six.fights)]
     onward, looks = old["onward"], plfast.READING["looks"]
     n, hard = len(old["runs"]["real"]), len(old["runs"]["unlucky"])
-    with plplan.fork_pool(procs or plplan.pool_size()) as pool:
+    with plplan.fork_pool(procs or plplan.pool_size(), jobs=25) as pool:
         def rows():
             return (all_runs(pool, six, range(3_000_000, 3_000_000 + n), onward, player, looks),
                     all_runs(pool, six, range(4_000_000, 4_000_000 + hard), onward, player, looks, "unlucky"))

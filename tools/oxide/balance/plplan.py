@@ -1427,13 +1427,15 @@ def pool_size(worker_mb=WORKER_MB, budget_mb=MEM_BUDGET_MB):
     return min(by_cores, by_memory)
 
 
-def fork_pool(procs):
+def fork_pool(procs, jobs=None):
     """A pool of forked workers. The prepared fight is frozen first, so the
-    collector never touches its objects in a worker and they stay shared."""
+    collector never touches its objects in a worker and they stay shared.
+    Using them still copies them bit by bit, so a long run has its workers
+    replaced after so many `jobs`."""
     import gc
     gc.collect()
     gc.freeze()
-    return mp.get_context("fork").Pool(procs)
+    return mp.get_context("fork").Pool(procs, maxtasksperchild=jobs)
 
 
 _JOB = {}
