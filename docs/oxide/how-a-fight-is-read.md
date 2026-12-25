@@ -114,13 +114,16 @@ A door is practised with 144 fights a round, three times a single boss's 48: the
 members already down make it harder to learn. With 48, the same six won from 2 to
 24 percent of runs by the luck of its practice; with 144 it won 45 to 47.
 
-It is still on trial. The readings of 2026-12-24 (18 and 20 percent of runs won
-on the old Elite Four teams) used 48 and are too low: three of the same sixes won
-14, 46 and 50 percent with 144. Start each reading from the sixes of the ones
-before (`--start RUN,RUN`), since one search does not always find a box's best.
-Until the boxes hold still, the timed readings leave the League out (`LEAGUE` in
-`plwatch.py`), and the five are read one at a time with the other bosses, which
-shows a change to one of them but not how hard the League is.
+The baseline for the new Elite Four teams is league-try7 (2026-12-25, on the
+teams of 00eecfa3a): 39, 74 and 68 percent of runs won on boxes 1 to 3, 60 on
+average, about 80 minutes a box on Ian's PC. The readings of 2026-12-24 (18 and
+20 percent) used 48 and are too low. Read the new teams on the same boxes: put
+`OXIDE_NO_TRADES=1` in front once the trades for Meloetta and Suicune are in.
+Start each reading from the sixes of the ones before (`--start RUN,RUN`), since
+one search does not always find a box's best. Until it is shown to hold still,
+the timed readings leave the League out (`LEAGUE` in `plwatch.py`), and the five
+are read one at a time with the other bosses, which shows a change to one of
+them but not how hard the League is.
 
 **What the numbers look like.** Readings on the simulator of 2026-10-03,
 real odds, with the six the scorer chose (before the Roark and Gardenia
