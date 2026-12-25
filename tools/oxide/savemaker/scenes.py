@@ -122,8 +122,11 @@ scene("Flame Orb from Trey", ("volkner@route_222_gate_to_sunyshore_city", "route
       "&RICH_BOY_TREY &RICH_BOY_TREY", beats=["TRAINER_RICH_BOY_TREY"], gets={"ITEM_FLAME_ORB": 1})
 scene("Toxic Orb from Clayton", ("cynthia", "victory_road_2f", 23, 27, "down"), "&VETERAN_CLAYTON &VETERAN_CLAYTON",
       beats=["TRAINER_VETERAN_CLAYTON"], gets={"ITEM_TOXIC_ORB": 1})
-scene("Heavy-Duty Boots from Omar", ("cynthia", "victory_road_2f", 5, 28, "up"), "&ACE_TRAINER_OMAR &ACE_TRAINER_OMAR",
-      beats=["TRAINER_ACE_TRAINER_OMAR"], gets={"ITEM_HEAVY_DUTY_BOOTS": 1})
+# The hiker's words change only once his boots are found, and he pays for them once.
+scene("the hiker's boots lost on Route 217", ("candice", "route_217_west_house", 4, 7, "up"),
+      "&HIKER !lost %4,8 &ITEM_HM08 !boots %293,311 &HIKER !found &HIKER",
+      says=["run home in my socks", "could stop me", "You found my boots?"], after={"You found my boots?": "could stop me"},
+      gets={"ITEM_HEAVY_DUTY_BOOTS": 1, "ITEM_ICICLE_PLATE": 1})
 scene("Ability Patch and TM64 from Jose", ("volkner", "route_228", 777, 330, "up"), "&ACE_TRAINER_JOSE &ACE_TRAINER_JOSE",
       beats=["TRAINER_ACE_TRAINER_JOSE"], gets={"ITEM_ABILITY_PATCH": 1, "ITEM_TM64": 1})
 # Evan and Mary float side by side, so one tile brings both, and each prize still comes.

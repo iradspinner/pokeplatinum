@@ -43,7 +43,7 @@ A single battle, cap 72. The tags are Basic, Evaluate Attack, Expert and Baton P
 
 The quick player is weak, so its numbers only put fights in a rough order.
 
-**The boots for the player** (Ian, 2026-12-24, on a card): Ace Trainer Omar in Victory Road 2F gives a pair when beaten. He is optional, and his Aerodactyl leads with the Stealth Rock they keep off. Played from a made save. The simulator knows the boots too, on his yes the same day.
+**The boots for the player** (Ian, 2026-12-25, on a card, in place of his pick of the day before, Ace Trainer Omar): they lie in the snow on Route 217, in Candice's split, where Rock Climb lay before the Veilstone store sold it. The hiker in the west cabin says he lost them there, lets the player keep them, and gives the Icicle Plate for it, as he did for Rock Climb. The Lum Berry that lay there is gone. He reads the ball's flag, not the bag, so it works with a Pokemon wearing them. A save that already took that Lum Berry never finds the boots. Played from a made save. The simulator knows the boots too, on his yes of 2026-12-24.
 
 **Open.** The AI heals only while it is the slower one, so the web, which makes her faster, keeps her from using Heal Order much.
 

@@ -124,7 +124,7 @@ ITEM_DEEPSEASCALE	1	trainer	Byron	MAP_HEADER_ROUTE_213			TRAINER_SWIMMER_MARY		e
 ITEM_TM42	2	ball	Candice	MAP_HEADER_LAKE_ACUITY		ITEM_TM14			Facade, utility; a TM place today (ITEM_TM14)
 ITEM_TM94	2	ball	Candice	MAP_HEADER_MT_CORONET_1F_NORTH_ROOM_1		ITEM_TM69			Psybeam, utility; a TM place today (ITEM_TM69)
 ITEM_TM20	2	ball	Candice	MAP_HEADER_OREBURGH_GATE_B1F		ITEM_TM01			Safeguard, utility; a TM place today (ITEM_TM01)
-ITEM_LUM_BERRY	1	ball	Candice	MAP_HEADER_ROUTE_217		ITEM_HM08			a TM place the spread leaves to another item
+ITEM_HEAVY_DUTY_BOOTS	1	ball	Candice	MAP_HEADER_ROUTE_217	LOCALID_ITEM_HM08	ITEM_LUM_BERRY			held item, very strong in the right fight; the boots the hiker in Route 217's west cabin lost in the blizzard, where Rock Climb lay in vanilla (Ian, 2026-12-25)
 ITEM_SITRUS_BERRY	1	ball	Candice	MAP_HEADER_ROUTE_217		ITEM_TM07			a TM place the spread leaves to another item
 ITEM_LUM_BERRY	1	gift	Candice	MAP_HEADER_SNOWPOINT_CITY_GYM		ITEM_TM72			a TM place the spread leaves to another item
 ITEM_HM08	1	mart	Candice	MAP_HEADER_VEILSTONE_STORE_3F	MART_SPECIALTIES_ID_VEILSTONE_3F_DOWN	ITEM_TM52		6	Rock Climb, strong; bought once, from 6 badges, giving 1
@@ -177,5 +177,4 @@ ITEM_HM03	1	mart	Barry	MAP_HEADER_VEILSTONE_STORE_3F	MART_SPECIALTIES_ID_VEILSTO
 ITEM_TM52	1	mart	Barry	MAP_HEADER_VEILSTONE_STORE_3F	MART_SPECIALTIES_ID_VEILSTONE_3F_UP	ITEM_TM83		8	Focus Blast, strong; bought once, from 8 badges, giving 1
 ITEM_TM04	1	prize	Barry	MAP_HEADER_VEILSTONE_CITY_PRIZE_EXCHANGE	GameCornerPrizes	ITEM_TM75		8	Calm Mind, strong; bought once, from 8 badges, giving 1
 ITEM_TM54	2	trainer	Barry	MAP_HEADER_ROUTE_223			TRAINER_SWIMMER_CRYSTAL		False Swipe, utility; an optional trainer late in the game; reading 2.6
-ITEM_HEAVY_DUTY_BOOTS	1	trainer	Barry	MAP_HEADER_VICTORY_ROAD_2F			TRAINER_ACE_TRAINER_OMAR		held item, very strong in the right fight; his Aerodactyl leads with the Stealth Rock it keeps off (Ian, 2026-12-24)
 ITEM_TOXIC_ORB	1	trainer	Barry	MAP_HEADER_VICTORY_ROAD_2F			TRAINER_VETERAN_CLAYTON		held item, for his Lickilicky's line, which has Poison Heal (Ian, 2026-12-22: late game)

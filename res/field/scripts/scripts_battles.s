@@ -1237,7 +1237,6 @@ Battles_TrainerRewards:
     GoToIfEq VAR_0x8004, TRAINER_ACE_TRAINER_DEANNA, Battles_TrainerReward_AceTrainerDeanna
     GoToIfEq VAR_0x8004, TRAINER_ACE_TRAINER_JOSE, Battles_TrainerReward_AceTrainerJose
     GoToIfEq VAR_0x8004, TRAINER_ACE_TRAINER_MIKAYLA, Battles_TrainerReward_AceTrainerMikayla
-    GoToIfEq VAR_0x8004, TRAINER_ACE_TRAINER_OMAR, Battles_TrainerReward_AceTrainerOmar
     GoToIfEq VAR_0x8004, TRAINER_ACE_TRAINER_QUINN, Battles_TrainerReward_AceTrainerQuinn
     GoToIfEq VAR_0x8004, TRAINER_ARTIST_WILLIAM, Battles_TrainerReward_ArtistWilliam
     GoToIfEq VAR_0x8004, TRAINER_BEAUTY_NICOLA, Battles_TrainerReward_BeautyNicola
@@ -1356,17 +1355,6 @@ Battles_TrainerReward_AceTrainerMikayla:
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
     Common_GiveItemQuantity
     SetFlag FLAG_UNUSED_0x00A4
-    CloseMessage
-    Return
-
-@ TRAINER_ACE_TRAINER_OMAR: ITEM_HEAVY_DUTY_BOOTS x1, under FLAG_UNUSED_0x040F
-Battles_TrainerReward_AceTrainerOmar:
-    GoToIfSet FLAG_UNUSED_0x040F, Battles_TrainerRewardsDone
-    SetVar VAR_0x8004, ITEM_HEAVY_DUTY_BOOTS
-    SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
-    Common_GiveItemQuantity
-    SetFlag FLAG_UNUSED_0x040F
     CloseMessage
     Return
 
