@@ -7,7 +7,8 @@ Ian designs these five teams himself, one after another (from 2026-12-24). They 
 | Aaron | locked in by Ian on 2026-12-24 ("lock it in as shown"), built on `claude/project-thread-mks9wx`, not landed |
 | Bertha | locked in by Ian on 2026-12-24, 4:54 pm, built on `claude/project-thread-mks9wx`, not landed |
 | Flint | locked in by Ian on 2026-12-25, 12:22 pm, built on `claude/project-thread-mks9wx`, not landed |
-| Lucian, Cynthia | waiting on Ian's designs |
+| Lucian | approved by Ian on 2026-12-25, 1:42 pm, built on `claude/project-thread-8sk6wt`, not landed. His natures, and a Psychic move for Annihilape and Magnezone, are still to settle |
+| Cynthia | her six are settled, her sets wait on the four before her |
 
 ## How the five are judged
 
@@ -99,3 +100,41 @@ A single battle in his room's permanent sun. The tags are Basic, Evaluate Attack
 | The search, playing to lose nobody, boxes 1 and 2 | Nobody down in 83 and 88 fights of 100 |
 
 That number says nothing about the wear Flint puts on the fights after him.
+
+## Lucian
+
+A single battle. The tags are Basic, Evaluate Attack and Expert; the old team's Setup First Turn tag is gone, since its readings were taken without it and Orbeetle sets the screens anyway.
+
+| Pokemon | Level | Item | Ability | Nature | Moves |
+|---|---|---|---|---|---|
+| Orbeetle | 72 | Light Clay | Frisk | Impish | Reflect, Light Screen, Body Press, U-turn |
+| Delphox | 74 | Life Orb | Blaze | Timid | Flamethrower, Psyshock, Focus Blast, Will-O-Wisp |
+| Magnezone | 74 | Magnet | Levitate | Modest | Thunderbolt, Flash Cannon, Tri Attack, Volt Switch |
+| Girafarig | 74 | Silk Scarf | Sap Sipper | Rash | Hyper Voice, Psychic, Energy Ball, Shadow Ball |
+| Latias | 73 | Haban Berry | Levitate | Bold | Mist Ball, Thunderbolt, Ice Beam, Thunder Wave |
+| Annihilape | 75 | Lum Berry | Defiant | Adamant | Rage Fist, Drain Punch, Thunder Punch, Bulk Up |
+
+**What Ian decided.** He put Annihilape in first, and the six is built back from it and Delphox, the pair he picked from four on a card. In a box of 81 about 13 Pokemon can come in on a fresh Annihilape and win, and almost none once it has been hit twice, because Rage Fist grows with every hit it takes. Florges, Leafeon and Milotic answer it fresh, and Delphox beats all three. Orbeetle, the lead, came from his own question. He ruled out Bronzong (too many trainers have it) and Uxie (Saturn's). Lucian is judged by how many Pokemon the player has left for Cynthia, so a planned sacrifice is fine here, as it is not at Aaron.
+
+**Two rules he gave with the approval.** An off-type Pokemon carries a move of the boss's type, and the ace goes in the sixth slot. Annihilape is last for the second. The first is not met yet: Annihilape and Magnezone have no Psychic move, and he settles that in the Elite Four thread. One on one with real dice, the player's average share of wins over a whole box (lower is harder):
+
+| Set | Box 1 | Box 2 |
+|---|---|---|
+| Annihilape as built | 5.5 | 6.6 |
+| Zen Headbutt for Thunder Punch | 8.4 | 8.4 |
+| Zen Headbutt for Bulk Up | 8.5 | 8.3 |
+| Psychic Fangs for Thunder Punch | 8.5 | 8.3 |
+| Meditate for Bulk Up | 6.6 | 8.4 |
+| Magnezone as built | 18.8 | 18.5 |
+| Psychic for Tri Attack | 17.2 | 18.7 |
+
+Magnezone already learns Psychic, and the swap costs nothing. No list of Annihilape's line has a Psychic attack, only Meditate on Mankey's, so an attack would be a new egg move.
+
+**Moves off their species' lists**, now on the line's egg list: Hyper Voice (Girafarig).
+
+| Check | Result |
+|---|---|
+| 42 fights in the real engine against three ordinary sixes, the player's moves at random | No fault. Every member came in and every move came out. Defiant answered an Intimidate in 11 of them. The Haban Berry was never touched, since no player there hit Latias with a Dragon move |
+| Eight strong player teams on each box, each given practice, playing to lose nobody | The best one keeps all six in 90 and 98 fights of 100. Over all eight, about 1.2 and 0.6 Pokemon are lost a fight |
+
+These readings are not on the scale of the three above, which used one team a box. The Rage Fist fix they rest on is in the simulator ([simulator-gaps.md](simulator-gaps.md)).
