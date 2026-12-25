@@ -35,7 +35,8 @@ and Oval.
 Unevolved Pokemon have strong moves to make up for their stats (Ian). Mira
 leads with an Unown, which does little beside the player. Her four were 23 to
 25 in the first build, and Ian raised them to about the grunts' levels. No team
-has Trick or Switcheroo, which always fail for a trainer.
+has Trick or Switcheroo, which always failed for a trainer when these were
+written (they work since 2026-12-25).
 
 This is the first of Boreas and Laverna's three fights. On Iron Island they
 have other lines for a player who met them here.
