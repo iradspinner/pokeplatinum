@@ -158,7 +158,8 @@ a landing that can change a fight is pushed, `merge-branch.sh` starts the quick
 one, and the landing's report says which bosses moved. The night after, at half
 past two by the PC's clock, a timer reads the whole game again with new sixes and
 leaves the numbers on a branch for the next landing. A landing that cannot
-reach a fight sets off neither.
+reach a fight sets off neither, and a reading that prints nothing for 90 minutes
+is taken for stuck and stopped.
 
 It plays in C. Each run writes the simulator, the trainer AI and the search as
 C from the scorer's own Python (`tools/oxide/balance/simc`), compiles them the

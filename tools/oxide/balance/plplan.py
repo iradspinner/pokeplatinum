@@ -32,6 +32,7 @@ import os
 import random
 import sys
 import time
+import traceback
 import zlib
 
 from . import plthreads  # noqa: F401  (one numpy thread per process, before numpy loads)
@@ -1427,51 +1428,124 @@ def pool_size(worker_mb=WORKER_MB, budget_mb=MEM_BUDGET_MB):
     return min(by_cores, by_memory)
 
 
-def fork_pool(procs, jobs=None):
+def fork_pool(procs, room=None):
     """A pool of forked workers. The prepared fight is frozen first, so the
     collector never touches its objects in a worker and they stay shared.
-    Using them still copies them bit by bit, so a long run has its workers
-    replaced after about so many `jobs` each (Workers)."""
-    if jobs:
-        return Workers(procs, jobs)
+    Using them still copies them bit by bit, so a long run gives the MB a
+    worker may hold of its own (`room`) and gets Workers."""
     import gc
     gc.collect()
     gc.freeze()
-    return mp.get_context("fork").Pool(procs)
+    return Workers(procs, room) if room else mp.get_context("fork").Pool(procs)
+
+
+def _worker(ours, others):
+    """A worker of Workers: its jobs come one at a time, and each answer goes
+    back with the MB it now holds of its own."""
+    for end in others:
+        end.close()
+    while True:
+        try:
+            n, job, what = ours.recv()
+        except EOFError:
+            return
+        try:
+            got = (n, True, job(what))
+        except Exception as e:      # raised again where the answer is read
+            got = (n, False, f"{type(e).__name__}: {e}\n{traceback.format_exc()}")
+        ours.send(got + (memory()[1],))
 
 
 class Workers:
-    """A pool whose workers are all replaced at once, while none of them works.
-    multiprocessing's own way (maxtasksperchild) forks each new worker from a
-    thread while other threads run, and a lock one of them holds at that moment
-    is never released in the new worker. A League reading stopped like that on
-    2026-12-25, six minutes in, and sat idle for an hour and a half."""
+    """A pool for long runs. A worker that holds more than `room` MB of its own
+    after a job is replaced, and one that is lost at work (killed for memory,
+    say) has its job done again by a new one, up to three times.
 
-    def __init__(self, procs, jobs):
-        self.procs, self.most, self.had, self.pool = procs, procs * jobs, 0, None
+    multiprocessing's Pool does neither safely. It forks a replacement
+    (maxtasksperchild) from a thread beside its other threads, so a lock held
+    at that moment stays held in the new worker, and it waits for ever for the
+    answer of a worker that was killed. A League reading stopped without a word
+    on 2026-12-25 and sat idle for an hour and a half. Here one thread does it
+    all."""
+
+    def __init__(self, procs, room):
+        self.procs, self.room, self.idle, self.busy, self.lost, self.turn = procs, room, [], {}, 0, 0
+
+    def _new(self):
+        context = mp.get_context("fork")
+        ours, theirs = context.Pipe()
+        others = [ours] + [end for end, _p in self.idle] + list(self.busy)
+        p = context.Process(target=_worker, args=(theirs, others), daemon=True)
+        p.start()
+        theirs.close()
+        return ours, p
+
+    def _end(self, end, p):
+        end.close()
+        p.terminate()
+        p.join()
+
+    def _stop_work(self):
+        """Ends the workers still at a job, whose answers nobody reads now."""
+        for end, (p, _n) in self.busy.items():
+            self._end(end, p)
+        self.busy = {}
+
+    def imap(self, job, todo, chunksize=1):
+        """The answers in order. Jobs go out one at a time, whatever the
+        chunksize, which is taken so that this stands in for a Pool."""
+        from multiprocessing.connection import wait
+        self._stop_work()
+        self.turn += 1
+        turn, todo = self.turn, list(todo)
+        waiting, tries, answers = collections.deque(range(len(todo))), collections.Counter(), {}
+        try:
+            for at in range(len(todo)):
+                while at not in answers:
+                    while waiting and len(self.busy) < self.procs:
+                        end, p = self.idle.pop() if self.idle else self._new()
+                        n = waiting.popleft()
+                        self.busy[end] = p, n
+                        try:
+                            end.send((n, job, todo[n]))
+                        except (BrokenPipeError, ConnectionResetError):
+                            pass        # lost while idle: the wait below finds it out
+                    for end in wait(list(self.busy)):
+                        p, n = self.busy.pop(end)
+                        try:
+                            _n, fine, got, own = end.recv()
+                        except (EOFError, ConnectionResetError):
+                            self._end(end, p)
+                            self.lost += 1
+                            tries[n] += 1
+                            if tries[n] == 3:
+                                raise RuntimeError(f"three workers were lost at the same job (last exit code {p.exitcode}; -9 is "
+                                                   "a kill, most often for memory)") from None
+                            waiting.appendleft(n)
+                            continue
+                        if own > self.room:
+                            self._end(end, p)
+                        else:
+                            self.idle.append((end, p))
+                        if not fine:
+                            raise RuntimeError(f"a job failed in a worker: {got}")
+                        answers[n] = got
+                yield answers.pop(at)
+        finally:
+            if turn == self.turn:       # not where a later call is already at work
+                self._stop_work()
 
     def map(self, job, todo, chunksize=1):
-        todo, out, lot = list(todo), [], self.most * chunksize
-        for at in range(0, len(todo), lot):
-            now = todo[at:at + lot]
-            if self.pool is None or self.had and self.had + len(now) / chunksize > self.most:
-                self.stop()
-                self.pool = fork_pool(self.procs)
-            self.had += len(now) / chunksize
-            out += self.pool.map(job, now, chunksize)
-        return out
-
-    def stop(self):
-        if self.pool is not None:
-            self.pool.terminate()
-            self.pool.join()
-        self.pool, self.had = None, 0
+        return list(self.imap(job, todo))
 
     def __enter__(self):
         return self
 
     def __exit__(self, *_exc):
-        self.stop()
+        self._stop_work()
+        for end, p in self.idle:
+            self._end(end, p)
+        self.idle = []
 
 
 _JOB = {}

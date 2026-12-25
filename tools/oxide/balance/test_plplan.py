@@ -7,7 +7,9 @@ exact outcomes against the turn sampled at real odds.
 import collections
 import os
 import random
+import signal
 import sys
+import tempfile
 import threading
 import time
 
@@ -430,17 +432,60 @@ def _who(i):
     return i, os.getpid()
 
 
+def _heavy(i):
+    """A job that leaves 60 MB in its worker where i is even."""
+    if i % 2 == 0:
+        _heavy.kept = bytearray(os.urandom(1 << 20) * 60)
+    return i, os.getpid()
+
+
+def _killed_once(what):
+    """The job a worker is killed at, the first time it is asked."""
+    i, mark = what
+    if i == 3 and not os.path.exists(mark):
+        open(mark, "w").close()
+        os.kill(os.getpid(), signal.SIGKILL)
+    return i
+
+
+def _killed(_i):
+    os.kill(os.getpid(), signal.SIGKILL)
+
+
+def _fails(i):
+    return 1 // (i - 2)
+
+
+def raised(f):
+    try:
+        f()
+    except RuntimeError as e:
+        return str(e)
+    return None
+
+
 def workers_replaced():
-    """A long run's workers are replaced, and only while nothing else runs: a
-    League reading of 2026-12-25 froze after a worker was forked beside the
-    pool's own threads."""
+    """A long run's workers (plplan.Workers): the League reading of 2026-12-25
+    sat idle for an hour and a half behind multiprocessing's own Pool."""
     beside = []
     os.register_at_fork(before=lambda: beside.append(threading.active_count()))
-    with plplan.fork_pool(2, jobs=3) as pool:
-        rounds = [pool.map(_who, range(n), chunksize=1) for n in (4, 4, 13)]
-    workers = {pid for r in rounds for _i, pid in r}
-    check("every job is done once and in order", [[i for i, _p in r] for r in rounds] == [list(range(n)) for n in (4, 4, 13)])
-    check("the workers are replaced after their share of jobs", len(workers) >= 8, str(len(workers)))
+    with plplan.fork_pool(2, room=40) as pool:
+        got = pool.map(_heavy, range(8), chunksize=1)
+        check("every job is done once and in order", [i for i, _p in got] == list(range(8)))
+        after_heavy = [got[i][1] for i in range(0, 8, 2)]
+        check("a worker that holds too much is replaced", len(set(after_heavy)) == 4, str(len(set(after_heavy))))
+        few = {p for _i, p in pool.map(_who, range(20))}
+        check("one that holds little is kept", len(few) == 2, str(len(few)))
+        for _x, (i, _p) in zip([0], pool.imap(_who, range(20))):
+            pass
+        check("a reading left half way leaves nothing behind", [i for i, _p in pool.map(_who, range(5))] == list(range(5)))
+        with tempfile.TemporaryDirectory() as there:
+            mark = os.path.join(there, "killed")
+            check("the job of a killed worker is done again", pool.map(_killed_once, [(i, mark) for i in range(6)]) == list(range(6))
+                  and pool.lost == 1, str(pool.lost))
+        check("a job that kills every worker stops the run with the reason", "lost at the same job" in (raised(lambda: pool.map(_killed, [1])) or ""))
+        check("a fault in a job is raised here", "ZeroDivisionError" in (raised(lambda: pool.map(_fails, range(4))) or ""))
+        check("and the pool still works after it", pool.map(_who, range(3))[2][0] == 2)
     check("no worker is forked while another thread runs", set(beside) == {1}, str(sorted(set(beside))))
 
 
