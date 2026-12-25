@@ -1050,6 +1050,11 @@
     "SPECIES_XERNEAS": "static, post-League, Sendoff Spring's shrine (the life tree by the spring)",
     "SPECIES_YVELTAL": "static, post-League, Route 224's shrine stone, the mirror of Xerneas"
   },
+  "gone": {
+    "_comment": ["Gate lines whose only source Ian took out of the game, so nothing gives them."],
+    "SPECIES_LATIAS": "only Twinleaf's legendary menu gave it, and that is out of the game (Ian, 2026-12-25)",
+    "SPECIES_LATIOS": "only Twinleaf's legendary menu gave it, and that is out of the game (Ian, 2026-12-25)"
+  },
   "water": {
     "SPECIES_TENTACOOL": ["encounters_route_213", "encounters_route_218", "encounters_route_230"],
     "SPECIES_BARBOACH": ["encounters_route_212_south", "encounters_great_marsh_1"],
