@@ -8034,6 +8034,46 @@ def check_last_respects(results):
 
 
 @b13
+def check_rage_fist(results):
+    """Rage Fist (approved by Ian on 2026-12-25, with Lucian's Annihilape;
+    Battler_AddRageFistHit): 50 power and 50 more for each hit its user has
+    taken from an attack, up to 350, each strike of a multi-hit move counted
+    and a hit on its Substitute not. Both battles count it, the trainer's AI
+    reads the same power, and the best play's saved positions tell two
+    counts apart."""
+    from . import perfectline as pl
+    fist = fs.move("Rage Fist")
+
+    def fight(theirs):
+        b, p, foe = battle([theirs], ["Rage Fist"], {("p", theirs): [1] * 16, ("b", "Rage Fist"): [20] * 16}, hp=500)
+        b.dice, b.rng = pl.RunDice(random.Random(1), True), random.Random(1)
+        return b, p, foe
+    out = {}
+    for case, engine in (("measured battle", fs), ("best play", pl)):
+        b, p, foe = fight("Tackle")
+        got = [b.damage(foe, p, fist, roll=0)]
+        before = pl.mon_key(foe)
+        for _ in range(8):
+            foe.hp = foe.maxhp
+            engine.attack(b, p, fs.move("Tackle"), foe, True)
+            got.append(b.damage(foe, p, fist, roll=0))
+        out[case] = (got, b.damage(foe, p, fist, ai_view=True), pl.mon_key(foe) != before)
+        b, p, foe = fight("Double Kick")
+        engine.attack(b, p, fs.move("Double Kick"), foe, True)
+        out[case + ", Double Kick"] = b.damage(foe, p, fist, roll=0)
+        b, p, foe = fight("Tackle")
+        foe.sub = 50
+        engine.attack(b, p, fs.move("Tackle"), foe, True)
+        out[case + ", Substitute"] = b.damage(foe, p, fist, roll=0)
+    want = {}
+    for case in ("measured battle", "best play"):
+        want[case] = ([20, 40, 60, 80, 100, 120, 140, 140, 140], 140, True)
+        want[case + ", Double Kick"] = 60
+        want[case + ", Substitute"] = 20
+    results.append(("Rage Fist gains 50 power for each hit its user has taken, to 350", out == want, str(out)))
+
+
+@b13
 def check_heal_bell(results):
     """Heal Bell and Aromatherapy (Ian's addition of 2026-10-20; effect
     script 102, subscript_heal_bell): Heal Bell cures its user's party but

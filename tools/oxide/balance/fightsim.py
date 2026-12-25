@@ -739,6 +739,8 @@ class Mon:
     last_resort_count = 0
     ate_berry = False
     belch = False
+    rager = False
+    rage_hits = 0
     # Likewise for the trainer's AI, which reads these for every move it
     # scores (fightai.ability_of, check_ability, invalid).
     suppressed = False
@@ -769,6 +771,8 @@ class Mon:
         # whether it has eaten a Berry this battle.
         self.last_resort = any(m.effect == "FAIL_IF_NOT_USED_ALL_OTHER_MOVES" for m in self.moves)
         self.belch = any(m.const == "MOVE_BELCH" for m in self.moves)
+        self.rager = any(m.const == "MOVE_RAGE_FIST" for m in self.moves)
+        self.rage_hits = 0
         if any(m.effect == "COPY_MOVE" for m in self.moves):
             self.mirror_user = True      # its record of the moves aimed at it counts (mirror)
         # A Berry it ate this battle (berryEatenMask, kept by party slot, so
@@ -2882,6 +2886,8 @@ def land_hits(b, att, dfn, mv, first, hits, hit_damage, crits, chance, pick):
         if crits[i]:
             anger_point(dfn)             # the hit's first answer (MULTI_HIT_CRITICAL)
         dfn.hit_this_turn = (mv.cat, dealt)
+        if dfn.rager and dealt > 0 and dfn.rage_hits < 6:
+            dfn.rage_hits += 1
         if dfn.bide:
             bide_store(dfn, dealt)       # a Bide user stores what it took
         if dealt <= 0:
@@ -4561,6 +4567,8 @@ def attack(b, att, mv, dfn, first):
         if mv.effect in TAKES_FIRST and dealt > 0:
             take_first(b, att, dfn, mv, lambda kind, n: b.rng.randrange(n))     # Knock Off's and Bug Bite's (take_first)
         dfn.hit_this_turn = (mv.cat, dealt)
+        if dfn.rager and dealt > 0 and dfn.rage_hits < 6:
+            dfn.rage_hits += 1
         if dfn.bide:
             bide_store(dfn, dealt)       # a Bide user stores what it took
         if dfn.status == "frz" and mv.type == "Fire":
@@ -7030,7 +7038,7 @@ STATE_POWER_EFFECTS = frozenset({"INCREASE_POWER_WITH_LESS_HP", "DECREASE_POWER_
                                  "POWER_BASED_ON_LOW_SPEED", "HIGHER_POWER_WHEN_LOW_PP",
                                  "INCREASE_POWER_WITH_MORE_HP", "INCREASE_POWER_WITH_MORE_STAT_UP"})
 STATE_POWER_MOVES = frozenset({"MOVE_PAYBACK", "MOVE_STORED_POWER", "MOVE_POWER_TRIP", "MOVE_ELECTRO_BALL",
-                               "MOVE_HARD_PRESS", "MOVE_LAST_RESPECTS"})
+                               "MOVE_HARD_PRESS", "MOVE_LAST_RESPECTS", "MOVE_RAGE_FIST"})
 
 
 def state_mult(b, att, dfn, mv):
@@ -7142,6 +7150,8 @@ def state_mult(b, att, dfn, mv):
             # (TrainerAI_ComputedMovePower). Until 2026-10-20 it hit at 50
             # whatever had fainted (Ian approved the fix on 2026-10-20).
             m *= power_ratio(att, 50, 50 + 50 * fainted_party(b, att))
+        elif c == "MOVE_RAGE_FIST":
+            m *= power_ratio(att, 50, 50 + 50 * att.rage_hits)
     if (att.rare or dfn.rare) and (att.lightened or dfn.lightened) and mv.effect in WEIGHT_EFFECTS:
         # An Autotomize on either side: the power at the weights now, over
         # the rows' at the species' own (weight_move_power).

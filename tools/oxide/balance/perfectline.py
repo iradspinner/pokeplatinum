@@ -984,6 +984,8 @@ def attack(b, att, mv, dfn, first):
             fs.take_first(b, att, dfn, mv, lambda kind, n: b.dice.choice(kind, n))
         fs.berry_check(dfn, b)
         dfn.hit_this_turn = (mv.cat, dealt)
+        if dfn.rager and dealt > 0 and dfn.rage_hits < 6:
+            dfn.rage_hits += 1
         if dfn.bide:
             fs.bide_store(dfn, dealt)        # a Bide user stores what it took (fightsim.bide_store)
         if dfn.status == "frz" and mv.type == "Fire":
@@ -1598,6 +1600,8 @@ def mon_key(m):
            m.last_resort_count if m.last_resort else None)
     if m.stockpile:
         key += ("stockpile", m.stockpile, m.stockpile_def, m.stockpile_spd)
+    if m.rager:
+        key += ("rage", m.rage_hits)
     if m.belch:
         key += ("ate", m.ate_berry)      # Belch fails until its user has eaten a Berry (fightsim.fails_before)
     if (m.ingrained or m.aqua_ring or m.trapped_by is not None or m.flash_fire or m.rollout or m.curled
