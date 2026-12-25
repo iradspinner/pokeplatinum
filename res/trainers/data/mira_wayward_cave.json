@@ -12,7 +12,7 @@
         {
             "species": "SPECIES_UNOWN",
             "form": 12,
-            "level": 23,
+            "level": 27,
             "item": "ITEM_ORAN_BERRY",
             "moves": [
                 "MOVE_HIDDEN_POWER"
@@ -26,7 +26,7 @@
         {
             "species": "SPECIES_LEDIAN",
             "form": 0,
-            "level": 23,
+            "level": 27,
             "item": "ITEM_PERSIM_BERRY",
             "moves": [
                 "MOVE_REFLECT",
@@ -43,7 +43,7 @@
         {
             "species": "SPECIES_TOGETIC",
             "form": 0,
-            "level": 24,
+            "level": 28,
             "item": "ITEM_LUM_BERRY",
             "moves": [
                 "MOVE_METRONOME",
@@ -60,7 +60,7 @@
         {
             "species": "SPECIES_KADABRA",
             "form": 0,
-            "level": 25,
+            "level": 29,
             "item": "ITEM_SITRUS_BERRY",
             "moves": [
                 "MOVE_PSYBEAM",
