@@ -1,53 +1,53 @@
 {
-    "land_rate": 0,
+    "land_rate": 30,
     "land_encounters": [
         {
-            "level": 23,
-            "species": "SPECIES_SANDYGAST"
+            "level": 29,
+            "species": "SPECIES_CROAGUNK"
         },
         {
-            "level": 24,
-            "species": "SPECIES_CLOBBOPUS"
+            "level": 30,
+            "species": "SPECIES_CARNIVINE"
         },
         {
-            "level": 24,
-            "species": "SPECIES_DEWPIDER"
+            "level": 30,
+            "species": "SPECIES_YANMA"
         },
         {
-            "level": 24,
-            "species": "SPECIES_TRUMBEAK"
+            "level": 30,
+            "species": "SPECIES_YANMA"
         },
         {
-            "level": 25,
-            "species": "SPECIES_FLETCHINDER"
+            "level": 31,
+            "species": "SPECIES_STUNKY"
         },
         {
-            "level": 25,
-            "species": "SPECIES_DUBWOOL"
+            "level": 31,
+            "species": "SPECIES_TANGELA"
         },
         {
-            "level": 25,
-            "species": "SPECIES_SHELLOS"
+            "level": 31,
+            "species": "SPECIES_JUMPLUFF"
         },
         {
-            "level": 25,
-            "species": "SPECIES_BUIZEL"
+            "level": 31,
+            "species": "SPECIES_SKORUPI"
         },
         {
-            "level": 25,
-            "species": "SPECIES_DOLLIV"
+            "level": 32,
+            "species": "SPECIES_CROAGUNK"
         },
         {
-            "level": 25,
-            "species": "SPECIES_STEENEE"
+            "level": 32,
+            "species": "SPECIES_CROAGUNK"
         },
         {
-            "level": 26,
-            "species": "SPECIES_STEENEE"
+            "level": 32,
+            "species": "SPECIES_JUMPLUFF"
         },
         {
-            "level": 26,
-            "species": "SPECIES_WARTORTLE"
+            "level": 32,
+            "species": "SPECIES_GOOMY"
         }
     ],
     "swarms": [
@@ -55,12 +55,12 @@
         "SPECIES_NONE"
     ],
     "day": [
-        "SPECIES_TRUMBEAK",
-        "SPECIES_CORVISQUIRE"
+        "SPECIES_YANMA",
+        "SPECIES_YANMA"
     ],
     "night": [
-        "SPECIES_DEWPIDER",
-        "SPECIES_LIEPARD"
+        "SPECIES_STUNKY",
+        "SPECIES_SKORUPI"
     ],
     "radar": [
         "SPECIES_NONE",
@@ -104,22 +104,22 @@
         {
             "level_max": 34,
             "level_min": 28,
-            "species": "SPECIES_ARAQUANID"
+            "species": "SPECIES_YANMA"
         },
         {
             "level_max": 37,
             "level_min": 31,
-            "species": "SPECIES_QUAGSIRE"
+            "species": "SPECIES_CROAGUNK"
         },
         {
             "level_max": 37,
             "level_min": 31,
-            "species": "SPECIES_FRILLISH"
+            "species": "SPECIES_TANGELA"
         },
         {
             "level_max": 40,
             "level_min": 34,
-            "species": "SPECIES_FRILLISH"
+            "species": "SPECIES_GOOMY"
         }
     ],
     "old_rod_rate": 25,
@@ -142,12 +142,12 @@
         {
             "level_max": 17,
             "level_min": 13,
-            "species": "SPECIES_CARVANHA"
+            "species": "SPECIES_STUNKY"
         },
         {
             "level_max": 18,
             "level_min": 14,
-            "species": "SPECIES_CARVANHA"
+            "species": "SPECIES_CARNIVINE"
         }
     ],
     "good_rod_rate": 50,
@@ -160,22 +160,22 @@
         {
             "level_max": 26,
             "level_min": 20,
-            "species": "SPECIES_LOTAD"
+            "species": "SPECIES_LOMBRE"
         },
         {
             "level_max": 28,
             "level_min": 22,
-            "species": "SPECIES_MASQUERAIN"
+            "species": "SPECIES_CROAGUNK"
         },
         {
             "level_max": 28,
             "level_min": 22,
-            "species": "SPECIES_ARAQUANID"
+            "species": "SPECIES_STUNKY"
         },
         {
             "level_max": 30,
             "level_min": 24,
-            "species": "SPECIES_ARAQUANID"
+            "species": "SPECIES_SKORUPI"
         }
     ],
     "super_rod_rate": 75,
@@ -193,17 +193,17 @@
         {
             "level_max": 45,
             "level_min": 38,
-            "species": "SPECIES_LOMBRE"
+            "species": "SPECIES_CARNIVINE"
         },
         {
             "level_max": 45,
             "level_min": 38,
-            "species": "SPECIES_LUDICOLO"
+            "species": "SPECIES_TOXICROAK"
         },
         {
             "level_max": 48,
             "level_min": 41,
-            "species": "SPECIES_GRENINJA"
+            "species": "SPECIES_SLIGGOO"
         }
     ],
     "map_category": {

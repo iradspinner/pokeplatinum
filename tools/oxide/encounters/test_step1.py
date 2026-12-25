@@ -90,7 +90,7 @@ def check_tiers(results):
     # 34 lines that took the list to Platinum's size the same day, and
     # Meloetta's row (2026-09-27).
     results.append(("every pick-list row has one of the four tiers",
-                    len(rows) == 499 and not bad, f"{len(rows)} rows, bad {bad[:4]}"))
+                    len(rows) == 504 and not bad, f"{len(rows)} rows, bad {bad[:4]}"))
     by = {r["name"]: r["tier"] for r in rows}
     # The classic starters left the gate tier on 2026-09-27 (Ian); the
     # briefcase's three are still gate.
@@ -127,9 +127,10 @@ def check_r12(results):
     # the Moon Stone takes Koffing to Galarian Weezing and Ponyta to Galarian
     # Rapidash (main-galar-stones, 2026-09-28): one family each, Ian's ruling.
     # Still 237 with Meloetta's line in and the Ice Stone taking Vulpix to
-    # Alolan Ninetales (element 7, 2026-09-28), one family again.
+    # Alolan Ninetales (element 7, 2026-09-28), one family again. 239 with
+    # Grimer's and Dratini's lines (Ian, 2026-12-25).
     results.append(("availability rows exist once the tiers are written",
-                    avail is not None and len(avail) == 237
+                    avail is not None and len(avail) == 239
                     and all(r["tier"] for r in avail), f"{len(avail or [])} rows"))
     by = {r["name"]: r for r in avail}
     results.append(("a scripted line is non_wild; a wild face has a cost near 1/share",
@@ -168,10 +169,10 @@ def check_r12(results):
     # land slots, and only areas with grass, so these read as absent.
     by = {r["name"]: r for r in avail}
     results.append(("R12 finds a line as a later stage, by day, at night and by rod in a "
-                    "grass-less area: Pichu as a Raichu, Torchic by day, Hoothoot at night, "
+                    "grass-less area: Pichu as a Raichu, Torchic by day, Seedot at night, "
                     "Spheal at Snowpoint", by["Pichu"]["cost"] is not None and by["Pichu"]["met_as"]
                     and "by day" in by["Torchic"]["where"][1]
-                    and "night" in by["Hoothoot"]["where"][1]
+                    and "night" in by["Seedot"]["where"][1]
                     and by["Spheal"]["cost"] is not None, ""))
     skipped = lint.lint_all(payload, sidecar, None)
     results.append(("without availability rows R12 still reports itself skipped",

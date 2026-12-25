@@ -104,7 +104,7 @@
         {
             "level_max": 46,
             "level_min": 38,
-            "species": "SPECIES_CORPHISH"
+            "species": "SPECIES_GOLBAT"
         },
         {
             "level_max": 49,
@@ -114,12 +114,12 @@
         {
             "level_max": 49,
             "level_min": 41,
-            "species": "SPECIES_JELLICENT"
+            "species": "SPECIES_SOLROCK"
         },
         {
             "level_max": 52,
             "level_min": 44,
-            "species": "SPECIES_JELLICENT"
+            "species": "SPECIES_CLEFABLE"
         }
     ],
     "old_rod_rate": 25,
@@ -132,12 +132,12 @@
         {
             "level_max": 24,
             "level_min": 20,
-            "species": "SPECIES_CHINCHOU"
+            "species": "SPECIES_MEDITITE"
         },
         {
             "level_max": 25,
             "level_min": 21,
-            "species": "SPECIES_FINNEON"
+            "species": "SPECIES_GOOMY"
         },
         {
             "level_max": 25,
@@ -147,7 +147,7 @@
         {
             "level_max": 26,
             "level_min": 22,
-            "species": "SPECIES_GOLDEEN"
+            "species": "SPECIES_MAWILE"
         }
     ],
     "good_rod_rate": 55,
@@ -165,7 +165,7 @@
         {
             "level_max": 40,
             "level_min": 34,
-            "species": "SPECIES_BARBOACH"
+            "species": "SPECIES_LUNATONE"
         },
         {
             "level_max": 40,
@@ -198,12 +198,12 @@
         {
             "level_max": 53,
             "level_min": 45,
-            "species": "SPECIES_CRAWDAUNT"
+            "species": "SPECIES_SOLROCK"
         },
         {
             "level_max": 56,
             "level_min": 48,
-            "species": "SPECIES_CRAWDAUNT"
+            "species": "SPECIES_LUNATONE"
         }
     ],
     "map_category": {

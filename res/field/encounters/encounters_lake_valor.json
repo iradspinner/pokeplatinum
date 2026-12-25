@@ -109,17 +109,17 @@
         {
             "level_max": 39,
             "level_min": 33,
-            "species": "SPECIES_JELLICENT"
+            "species": "SPECIES_HONCHKROW"
         },
         {
             "level_max": 39,
             "level_min": 33,
-            "species": "SPECIES_FLOATZEL"
+            "species": "SPECIES_KOFFING"
         },
         {
             "level_max": 42,
             "level_min": 36,
-            "species": "SPECIES_FROGADIER"
+            "species": "SPECIES_MISMAGIUS"
         }
     ],
     "old_rod_rate": 25,
@@ -132,12 +132,12 @@
         {
             "level_max": 18,
             "level_min": 14,
-            "species": "SPECIES_CHINCHOU"
+            "species": "SPECIES_KOFFING"
         },
         {
             "level_max": 19,
             "level_min": 15,
-            "species": "SPECIES_CORSOLA"
+            "species": "SPECIES_STUNKY"
         },
         {
             "level_max": 19,
@@ -147,7 +147,7 @@
         {
             "level_max": 20,
             "level_min": 16,
-            "species": "SPECIES_HORSEA"
+            "species": "SPECIES_DUSKULL"
         }
     ],
     "good_rod_rate": 50,
@@ -165,7 +165,7 @@
         {
             "level_max": 32,
             "level_min": 26,
-            "species": "SPECIES_BARBOACH"
+            "species": "SPECIES_KOFFING"
         },
         {
             "level_max": 32,
@@ -175,7 +175,7 @@
         {
             "level_max": 34,
             "level_min": 28,
-            "species": "SPECIES_FROGADIER"
+            "species": "SPECIES_STUNKY"
         }
     ],
     "super_rod_rate": 75,
@@ -193,17 +193,17 @@
         {
             "level_max": 47,
             "level_min": 39,
-            "species": "SPECIES_CRAWDAUNT"
+            "species": "SPECIES_DUSKNOIR"
         },
         {
             "level_max": 47,
             "level_min": 39,
-            "species": "SPECIES_LANTURN"
+            "species": "SPECIES_WEEZING"
         },
         {
             "level_max": 50,
             "level_min": 42,
-            "species": "SPECIES_CORSOLA"
+            "species": "SPECIES_CHIMECHO"
         }
     ],
     "map_category": {

@@ -162,6 +162,17 @@
       "note": "One of eight lines at random since 2026-09-26, Riolu among them. Given where Iron Island's tables are, so hatch it somewhere with none, such as Verity Lakefront."
     },
     {
+      "id": "canalave_trade",
+      "label": "Canalave City, the quay sailor's trade",
+      "kind": "trade",
+      "capture_area": "Canalave City",
+      "split": "Byron",
+      "from": {"file": "res/npc_trades/murmur_chatot.json"},
+      "pick": "random",
+      "requires": "SPECIES_TENTACOOL",
+      "note": "Wants a Tentacool, gives a shiny Chatot, Hasty, with Punk Rock and 20 in every IV (Ian, 2026-12-25), at the Tentacool's level, so the city's catch need not come out of the water."
+    },
+    {
       "id": "snowpoint_trade",
       "label": "Snowpoint City, Mindy's trade",
       "kind": "trade",

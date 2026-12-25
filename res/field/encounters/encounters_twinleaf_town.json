@@ -104,22 +104,22 @@
         {
             "level_max": 26,
             "level_min": 20,
-            "species": "SPECIES_LOMBRE"
+            "species": "SPECIES_YANMA"
         },
         {
             "level_max": 29,
             "level_min": 23,
-            "species": "SPECIES_MASQUERAIN"
+            "species": "SPECIES_SKIPLOOM"
         },
         {
             "level_max": 29,
             "level_min": 23,
-            "species": "SPECIES_GOLDEEN"
+            "species": "SPECIES_BEAUTIFLY"
         },
         {
             "level_max": 32,
             "level_min": 26,
-            "species": "SPECIES_SQUIRTLE"
+            "species": "SPECIES_CASTFORM"
         }
     ],
     "old_rod_rate": 100,
@@ -147,7 +147,7 @@
         {
             "level_max": 6,
             "level_min": 3,
-            "species": "SPECIES_BUIZEL"
+            "species": "SPECIES_SENTRET"
         }
     ],
     "good_rod_rate": 50,
@@ -165,17 +165,17 @@
         {
             "level_max": 21,
             "level_min": 16,
-            "species": "SPECIES_CHINCHOU"
+            "species": "SPECIES_LICKITUNG"
         },
         {
             "level_max": 21,
             "level_min": 16,
-            "species": "SPECIES_CARVANHA"
+            "species": "SPECIES_CROAGUNK"
         },
         {
             "level_max": 22,
             "level_min": 17,
-            "species": "SPECIES_SQUIRTLE"
+            "species": "SPECIES_MUNCHLAX"
         }
     ],
     "super_rod_rate": 75,
@@ -193,17 +193,17 @@
         {
             "level_max": 39,
             "level_min": 33,
-            "species": "SPECIES_SHARPEDO"
+            "species": "SPECIES_CROAGUNK"
         },
         {
             "level_max": 39,
             "level_min": 33,
-            "species": "SPECIES_FLOATZEL"
+            "species": "SPECIES_TANGELA"
         },
         {
             "level_max": 42,
             "level_min": 36,
-            "species": "SPECIES_SWAMPERT"
+            "species": "SPECIES_SKUNTANK"
         }
     ],
     "map_category": {

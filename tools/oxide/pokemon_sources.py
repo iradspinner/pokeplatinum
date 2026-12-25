@@ -315,7 +315,8 @@ def egg_giver(operand):
 
 def trade_hookups():
     """{trade index: script archive} from the InitNPCTrade calls."""
-    order = ["kazza_abra", "charap_chatot", "gaspar_haunter", "foppa_magikarp"]
+    order = ["kazza_abra", "charap_chatot", "gaspar_haunter", "foppa_magikarp",
+             "murmur_chatot"]
     by_name = {f"NPC_TRADE_{n.upper()}": i for i, n in enumerate(order)}
     out = {}
     for path in sorted(glob.glob(os.path.join(ROOT, SCRIPT_DIR, "*.s"))):

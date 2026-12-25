@@ -109,17 +109,17 @@
         {
             "level_max": 29,
             "level_min": 23,
-            "species": "SPECIES_CORPHISH"
+            "species": "SPECIES_CASTFORM"
         },
         {
             "level_max": 29,
             "level_min": 23,
-            "species": "SPECIES_FLOATZEL"
+            "species": "SPECIES_NOCTOWL"
         },
         {
             "level_max": 32,
             "level_min": 26,
-            "species": "SPECIES_CROCONAW"
+            "species": "SPECIES_DRIFLOON"
         }
     ],
     "old_rod_rate": 25,
@@ -165,17 +165,17 @@
         {
             "level_max": 21,
             "level_min": 16,
-            "species": "SPECIES_CORPHISH"
+            "species": "SPECIES_CHINGLING"
         },
         {
             "level_max": 21,
             "level_min": 16,
-            "species": "SPECIES_CHINCHOU"
+            "species": "SPECIES_CLEFAIRY"
         },
         {
             "level_max": 22,
             "level_min": 17,
-            "species": "SPECIES_WAILMER"
+            "species": "SPECIES_GIRAFARIG"
         }
     ],
     "super_rod_rate": 75,
@@ -193,17 +193,17 @@
         {
             "level_max": 39,
             "level_min": 33,
-            "species": "SPECIES_KINGLER"
+            "species": "SPECIES_GIRAFARIG"
         },
         {
             "level_max": 39,
             "level_min": 33,
-            "species": "SPECIES_FLOATZEL"
+            "species": "SPECIES_CLEFABLE"
         },
         {
             "level_max": 42,
             "level_min": 36,
-            "species": "SPECIES_GRENINJA"
+            "species": "SPECIES_CHIMECHO"
         }
     ],
     "map_category": {

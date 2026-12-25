@@ -109,17 +109,17 @@
         {
             "level_max": 37,
             "level_min": 31,
-            "species": "SPECIES_LOMBRE"
+            "species": "SPECIES_TANGELA"
         },
         {
             "level_max": 37,
             "level_min": 31,
-            "species": "SPECIES_MASQUERAIN"
+            "species": "SPECIES_YANMA"
         },
         {
             "level_max": 40,
             "level_min": 34,
-            "species": "SPECIES_FERALIGATR"
+            "species": "SPECIES_SKORUPI"
         }
     ],
     "old_rod_rate": 25,
@@ -142,7 +142,7 @@
         {
             "level_max": 17,
             "level_min": 13,
-            "species": "SPECIES_CARVANHA"
+            "species": "SPECIES_SKORUPI"
         },
         {
             "level_max": 18,
@@ -165,17 +165,17 @@
         {
             "level_max": 28,
             "level_min": 22,
-            "species": "SPECIES_CARVANHA"
+            "species": "SPECIES_CROAGUNK"
         },
         {
             "level_max": 28,
             "level_min": 22,
-            "species": "SPECIES_LOMBRE"
+            "species": "SPECIES_GOOMY"
         },
         {
             "level_max": 30,
             "level_min": 24,
-            "species": "SPECIES_CROCONAW"
+            "species": "SPECIES_STUNKY"
         }
     ],
     "super_rod_rate": 75,
@@ -193,17 +193,17 @@
         {
             "level_max": 45,
             "level_min": 38,
-            "species": "SPECIES_WHISCASH"
+            "species": "SPECIES_CARNIVINE"
         },
         {
             "level_max": 45,
             "level_min": 38,
-            "species": "SPECIES_QUAGSIRE"
+            "species": "SPECIES_SKUNTANK"
         },
         {
             "level_max": 48,
             "level_min": 41,
-            "species": "SPECIES_PELIPPER"
+            "species": "SPECIES_FERROTHORN"
         }
     ],
     "map_category": {

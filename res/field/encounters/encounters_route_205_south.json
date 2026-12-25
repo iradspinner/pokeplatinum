@@ -109,17 +109,17 @@
         {
             "level_max": 31,
             "level_min": 25,
-            "species": "SPECIES_QUAGSIRE"
+            "species": "SPECIES_EMOLGA"
         },
         {
             "level_max": 31,
             "level_min": 25,
-            "species": "SPECIES_LOMBRE"
+            "species": "SPECIES_DRIFLOON"
         },
         {
             "level_max": 34,
             "level_min": 28,
-            "species": "SPECIES_POLIWHIRL"
+            "species": "SPECIES_KOFFING"
         }
     ],
     "old_rod_rate": 100,
@@ -137,7 +137,7 @@
         {
             "level_max": 12,
             "level_min": 8,
-            "species": "SPECIES_CHINCHOU"
+            "species": "SPECIES_PLUSLE"
         },
         {
             "level_max": 12,
@@ -147,7 +147,7 @@
         {
             "level_max": 12,
             "level_min": 8,
-            "species": "SPECIES_SQUIRTLE"
+            "species": "SPECIES_MINUN"
         }
     ],
     "good_rod_rate": 50,
@@ -165,17 +165,17 @@
         {
             "level_max": 22,
             "level_min": 17,
-            "species": "SPECIES_GOLDEEN"
+            "species": "SPECIES_MINUN"
         },
         {
             "level_max": 22,
             "level_min": 17,
-            "species": "SPECIES_BARBOACH"
+            "species": "SPECIES_KOFFING"
         },
         {
             "level_max": 24,
             "level_min": 19,
-            "species": "SPECIES_PSYDUCK"
+            "species": "SPECIES_CROAGUNK"
         }
     ],
     "super_rod_rate": 75,
@@ -193,17 +193,17 @@
         {
             "level_max": 41,
             "level_min": 33,
-            "species": "SPECIES_CRAWDAUNT"
+            "species": "SPECIES_PLUSLE"
         },
         {
             "level_max": 41,
             "level_min": 33,
-            "species": "SPECIES_LANTURN"
+            "species": "SPECIES_MAGNEZONE"
         },
         {
             "level_max": 44,
             "level_min": 36,
-            "species": "SPECIES_GOLDUCK"
+            "species": "SPECIES_MINUN"
         }
     ],
     "map_category": {

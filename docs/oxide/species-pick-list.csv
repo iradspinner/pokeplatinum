@@ -498,3 +498,8 @@ dex_pos,name,status,natdex,kind,donor_index,verified,t1,t2,evo,tier
 501,Skiploom,native,188,platinum,,yes,Grass,Flying,,filler
 502,Jumpluff,native,189,platinum,,yes,Grass,Flying,,filler
 503,Meloetta,new,648,species,698,yes,Normal,Psychic,,gate
+504,Grimer,native,88,platinum,,yes,Poison,Poison,,filler
+505,Muk,native,89,platinum,,yes,Poison,Poison,,filler
+506,Dratini,native,147,platinum,,yes,Dragon,Dragon,,preferred
+507,Dragonair,native,148,platinum,,yes,Dragon,Dragon,,preferred
+508,Dragonite,native,149,platinum,,yes,Dragon,Flying,,preferred

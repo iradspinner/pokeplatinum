@@ -105,9 +105,10 @@ def check_dex(results):
     # 199 natives on Ian's sheet, 227 with the seven cave, fourteen fishing, two
     # Mantyke and five ghost rows of 2026-09-21, 264 with the 37 rows of the
     # seventeen water lines, then 335 with the Magikarp line cut and the 73
-    # rows of the Platinum-size pick-list (all 2026-09-26).
+    # rows of the Platinum-size pick-list (all 2026-09-26); 340 with Grimer's and
+    # Dratini's lines (Ian, 2026-12-25).
     results.append(("every native on the pick-list resolves to a species in the tree",
-                    len(natives) == 335 and not unresolved,
+                    len(natives) == 340 and not unresolved,
                     f"{len(natives)} natives, unresolved {unresolved[:5]}"))
     # Phase 4 element 3 landed the 159 new species (2026-09-20), so every
     # `new` row must now resolve too; before that this asserted the opposite.
@@ -222,9 +223,10 @@ def check_audit(results):
     n_files = len(model.area_names())
     # 386 until Ian's seventeen water lines (37 species), 493 once the list
     # reached Platinum's size, less the Magikarp line (all 2026-09-26); 494
-    # with Meloetta (2026-09-27).
-    results.append(("audit sees all 494 pick-list species and every encounter file",
-                    s["natives"] == 494 and s["files"] == n_files,
+    # with Meloetta (2026-09-27); 499 with Grimer's and Dratini's lines (Ian,
+    # 2026-12-25).
+    results.append(("audit sees all 499 pick-list species and every encounter file",
+                    s["natives"] == 499 and s["files"] == n_files,
                     f"{s['natives']} natives, {s['files']} files"))
     water = sum(s["by_key"][k]["off"] for k in
                 ("surf_encounters", "old_rod_encounters", "good_rod_encounters",
@@ -250,8 +252,8 @@ def check_coverage(results):
     out = audit.coverage()
     lines = out["lines"]
     covered = sum(len(r["members"]) for r in lines)
-    results.append(("coverage groups all 494 pick-list species into lines, each on one row",
-                    covered == 494 and len({m for r in lines for m in r["members"]}) == 494,
+    results.append(("coverage groups all 499 pick-list species into lines, each on one row",
+                    covered == 499 and len({m for r in lines for m in r["members"]}) == 499,
                     f"{covered} members over {len(lines)} lines"))
     by = {r["name"]: r for r in lines}
     results.append(("gift, trade, static battle and starter sources are found",

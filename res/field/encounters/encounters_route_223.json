@@ -104,7 +104,7 @@
         {
             "level_max": 46,
             "level_min": 38,
-            "species": "SPECIES_TENTACRUEL"
+            "species": "SPECIES_DRIFBLIM"
         },
         {
             "level_max": 49,
@@ -119,7 +119,7 @@
         {
             "level_max": 52,
             "level_min": 44,
-            "species": "SPECIES_TOXAPEX"
+            "species": "SPECIES_RELICANTH"
         }
     ],
     "old_rod_rate": 100,
@@ -132,12 +132,12 @@
         {
             "level_max": 24,
             "level_min": 20,
-            "species": "SPECIES_CHINCHOU"
+            "species": "SPECIES_CARVANHA"
         },
         {
             "level_max": 25,
             "level_min": 21,
-            "species": "SPECIES_SHELLOS"
+            "species": "SPECIES_DHELMISE"
         },
         {
             "level_max": 25,
@@ -147,7 +147,7 @@
         {
             "level_max": 26,
             "level_min": 22,
-            "species": "SPECIES_FROGADIER"
+            "species": "SPECIES_DWEBBLE"
         }
     ],
     "good_rod_rate": 50,
@@ -160,7 +160,7 @@
         {
             "level_max": 38,
             "level_min": 32,
-            "species": "SPECIES_TENTACOOL"
+            "species": "SPECIES_TENTACRUEL"
         },
         {
             "level_max": 40,
@@ -170,12 +170,12 @@
         {
             "level_max": 40,
             "level_min": 34,
-            "species": "SPECIES_MAREANIE"
+            "species": "SPECIES_GRAPPLOCT"
         },
         {
             "level_max": 42,
             "level_min": 36,
-            "species": "SPECIES_WAILMER"
+            "species": "SPECIES_KLEFKI"
         }
     ],
     "super_rod_rate": 75,
@@ -193,17 +193,17 @@
         {
             "level_max": 53,
             "level_min": 45,
-            "species": "SPECIES_JELLICENT"
+            "species": "SPECIES_DHELMISE"
         },
         {
             "level_max": 53,
             "level_min": 45,
-            "species": "SPECIES_LANTURN"
+            "species": "SPECIES_GRAPPLOCT"
         },
         {
             "level_max": 56,
             "level_min": 48,
-            "species": "SPECIES_LANTURN"
+            "species": "SPECIES_METAGROSS"
         }
     ],
     "map_category": {

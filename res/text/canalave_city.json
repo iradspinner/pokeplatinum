@@ -420,6 +420,63 @@
         "Go check it out, then come back.\n",
         "I’ll be waiting, so hurry it up!\r"
       ]
+    },
+    {
+      "id": "CanalaveCity_Text_CrewCantSleep",
+      "en_US": [
+        "Yaaawn... Ahoy...\n",
+        "None of my crew has slept in days.\r",
+        "It’s this CHATOT! It roosted by\n",
+        "Sailor Eldritch’s window, and his boy\f",
+        "talks in his sleep.\r",
+        "Now it says the same words all night,\n",
+        "even from inside its Ball. Listen...\r"
+      ]
+    },
+    {
+      "id": "CanalaveCity_Text_ChatotIsWatchingMe",
+      "en_US": [
+        "CHATOT: Dark... Dark...\n",
+        "is watching me...!\r"
+      ]
+    },
+    {
+      "id": "CanalaveCity_Text_AskTradeTentacoolForChatot",
+      "en_US": [
+        "A TENTACOOL never says a word.\n",
+        "Would you trade one for my CHATOT?"
+      ]
+    },
+    {
+      "id": "CanalaveCity_Text_ThatsNoTentacool",
+      "en_US": [
+        "That’s no TENTACOOL.\r",
+        "I want one that can’t talk, see?"
+      ]
+    },
+    {
+      "id": "CanalaveCity_Text_AnotherNightAwake",
+      "en_US": [
+        "No? Then it’s another night with my\n",
+        "pillow over my ears..."
+      ]
+    },
+    {
+      "id": "CanalaveCity_Text_PeaceAndQuiet",
+      "en_US": [
+        "Listen to that! Not a peep!\r",
+        "It’s called MURMUR. Pay no mind to\n",
+        "what it says after dark."
+      ]
+    },
+    {
+      "id": "CanalaveCity_Text_CrewSleptLikeLogs",
+      "en_US": [
+        "The whole crew slept like logs!\r",
+        "Does MURMUR still say it?\n",
+        "“Dark... is watching me...”?\r",
+        "Brrr. I’m glad it’s you and not me."
+      ]
     }
   ]
 }

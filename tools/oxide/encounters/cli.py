@@ -280,7 +280,7 @@ def water_payload(sidecar, root=None):
                   for sp in seen}
     info = {
         "line": lines_of, "name": names, "line_name": line_names, "water_type": water_type,
-        "palettes": {b: {line(const(n)) for n in v["palette"] if const(n)}
+        "palettes": {b: {line(const(n)) for n in v["palette"] + v.get("visitors", []) if const(n)}
                      for b, v in spec["biomes"].items()},
         "inland": set(spec.get("inland") or []),
         "sea_only": {const(n) for n in spec.get("sea_only") or [] if const(n)},

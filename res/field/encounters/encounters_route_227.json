@@ -43,7 +43,7 @@
         },
         {
             "level": 54,
-            "species": "SPECIES_CHATOT"
+            "species": "SPECIES_MAGMORTAR"
         },
         {
             "level": 54,
@@ -109,17 +109,17 @@
         {
             "level_max": 52,
             "level_min": 43,
-            "species": "SPECIES_CORPHISH"
+            "species": "SPECIES_MAGCARGO"
         },
         {
             "level_max": 52,
             "level_min": 43,
-            "species": "SPECIES_GOLDEEN"
+            "species": "SPECIES_SALAZZLE"
         },
         {
             "level_max": 55,
             "level_min": 46,
-            "species": "SPECIES_CORSOLA"
+            "species": "SPECIES_LARVESTA"
         }
     ],
     "old_rod_rate": 25,
@@ -132,22 +132,22 @@
         {
             "level_max": 26,
             "level_min": 22,
-            "species": "SPECIES_TENTACOOL"
+            "species": "SPECIES_POLIWAG"
         },
         {
             "level_max": 28,
             "level_min": 24,
-            "species": "SPECIES_GOLDEEN"
+            "species": "SPECIES_SLUGMA"
         },
         {
             "level_max": 28,
             "level_min": 24,
-            "species": "SPECIES_BARBOACH"
+            "species": "SPECIES_MAGBY"
         },
         {
             "level_max": 30,
             "level_min": 26,
-            "species": "SPECIES_FROGADIER"
+            "species": "SPECIES_SALANDIT"
         }
     ],
     "good_rod_rate": 50,
@@ -165,7 +165,7 @@
         {
             "level_max": 43,
             "level_min": 37,
-            "species": "SPECIES_BARBOACH"
+            "species": "SPECIES_MAGCARGO"
         },
         {
             "level_max": 43,
@@ -175,7 +175,7 @@
         {
             "level_max": 45,
             "level_min": 39,
-            "species": "SPECIES_STARMIE"
+            "species": "SPECIES_TURTONATOR"
         }
     ],
     "super_rod_rate": 75,
@@ -198,12 +198,12 @@
         {
             "level_max": 57,
             "level_min": 48,
-            "species": "SPECIES_CRAWDAUNT"
+            "species": "SPECIES_SALAZZLE"
         },
         {
             "level_max": 60,
             "level_min": 51,
-            "species": "SPECIES_SHARPEDO"
+            "species": "SPECIES_TURTONATOR"
         }
     ],
     "map_category": {

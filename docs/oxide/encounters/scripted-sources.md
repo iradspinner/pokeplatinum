@@ -125,7 +125,12 @@ express, because the game hands you a Pokemon at the level of the one you gave
 up, which is no longer sensible when it will take anything. A short table in
 `src/overlay006/npc_trade.c` names the level per trade, and 0 keeps vanilla's
 behaviour for the Snowpoint and Route 226 trades, which ask for a species
-(today a Snover for Suicune and a Finneon for Meloetta).
+(today a Snover for Suicune and a Finneon for Meloetta) and for Canalave's.
+
+Canalave's trade is new (Ian, 2026-12-25): a sailor on the west quay gives a
+shiny Chatot, Murmur, for a Tentacool. It is Hasty with 20 IVs across and Punk
+Rock, comes at the Tentacool's level holding a Chesto Berry, and spends the
+city's catch. `docs/oxide/water-tables.md` says why it is there.
 
 The nicknames are unchanged, so the Vullaby is still called Kazza and the
 Popplio Charap. Say the word and they move, but each one is a text bank.

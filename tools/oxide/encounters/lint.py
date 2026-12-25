@@ -93,8 +93,10 @@ DEFAULT_THRESHOLDS = {
     # before it is a running gag (the blind review's principle 19).
     "r21_one_percent_max_areas": 3,
     # R23: the share of a water table a non-Water line may hold, outside a
-    # cave pool, where the bat may lead as vanilla had it (principle 15).
-    "r23_non_water_share_max": 0.30,
+    # cave pool, where the bat may lead as vanilla had it (principle 15). 40%
+    # since 2026-12-25, when Ian approved the visitors: a second line at 30%
+    # and the three rare slots, at the most.
+    "r23_non_water_share_max": 0.40,
     # R24: the distinct lines, from distinct families, a water table holds
     # (principle 18).
     "r24_water_lines_min": 5,
