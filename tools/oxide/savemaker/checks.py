@@ -348,6 +348,22 @@ def stolen(game):
     return [(f"a wild Vulpix is met ({met}), and after the battle the thief holds {held}", held == "Rawst Berry")]
 
 
+@check("a trainer's Switcheroo gives the item back after the battle", ("roark", "route_205_south", 215, 621, "up"), level=30,
+       party=[("SPECIES_SNORLAX", ["MOVE_LICK"], None, None, 0, "ITEM_LEFTOVERS")])
+def swapped(game):
+    game.talk()                         # Picnicker Siena, whose Linoone hands over an Iron Ball
+    for _ in range(80):                 # her foes are left whole until it has been used
+        game.listen()
+        if game.said("obtained one Iron Ball"):
+            break
+        game.press("a", after=30)
+    game.fight()
+    held = game.look()["party"][0]["item"]
+    return [("Siena is fought", "TRAINER_PICNICKER_SIENA" in game.fought),
+            ("Linoone's Switcheroo is used", bool(game.said("obtained one Iron Ball"))),
+            (f"after the battle mine holds {held}", held == "Leftovers")]
+
+
 for _full in (False, True):
     @check(f"an item handed over with Trick, {'to the box' if _full else 'to the party'}", ("roark", "route_201", 118, 853, "left"), level=40, bag={"ITEM_MASTER_BALL": 5},
            party=[("SPECIES_ALAKAZAM", ["MOVE_TRICK"], None, None, 0, "ITEM_ORAN_BERRY")] + ["SPECIES_SNORLAX"] * 5 * _full)
@@ -565,6 +581,26 @@ def grave_item(game):
 @check("the Lost Tower's graves, the first big tomb", tower(2, 8, 7, crowd(58)))
 def grave_tomb(game):
     return hear(game, ["Biscuit the STARAPTOR, level 60."], "First met: Route 201.")
+
+
+# Mira asks before she comes along (Ian, 2026-12-25), and nobody else is in the cave until then.
+@check("Mira waits for a player who says no", ("fantina@hearthome_city", "wayward_cave_1f", 72, 15, "up"), undo=[("FLAG_UNK_0x0A74", 1)])
+def mira_waits(game):
+    road = Road(game, "WAYWARD_CAVE_1F", "Fantina")
+    mira, first = (next(i for i, o in enumerate(road.events["object_events"]) if o["id"] == "LOCALID_" + who)
+                   for who in ("MIRA", "GRUNT_WAY_OUT_1"))
+    for _ in range(8):              # she wanders
+        x, z, _ = game.objects()[mira]
+        beside = {(x, z + 1): "up", (x, z - 1): "down", (x + 1, z): "left", (x - 1, z): "right"}
+        if game.where()[1:] in beside or road.travel(beside, limit=40):
+            game.step(beside.get(game.where()[1:], "up"))
+            game.press("a", after=40)
+            if not game.free():
+                break
+    game.talk(key="b")
+    return ask(game, "I counted eight", "hide here and wait") + [
+        ("no battle", not game.fought), ("nobody walks behind", not game.followers()),
+        ("Team Galactic is not there", first not in game.objects()), ("you can walk on", game.free())]
 
 
 # Volkner's gym battle is a double against him alone (Ian, 2026-12-24), and

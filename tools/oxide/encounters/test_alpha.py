@@ -4,18 +4,23 @@ against the data it is read from.
     PYTHONPATH=. python3 -m tools.oxide.encounters.test_alpha
 
 Read-only. Each source is counted on its own and then found on the page:
-every story fight and every trainer the census places once, every ball and
+every story fight and every trainer the census places today once, the
+mandatory ones being run-order.json's, every ball and
 hidden item once, every NPC gift once, every row of the reward table once
 (a trainer's reward on that trainer, a ball or gift on the place it
 replaces, a shop TM in the shop list), every wild table a map uses once,
-every scripted capture once, and every in-game checklist item once.
+every scripted capture once, and every in-game checklist item once. The
+play-order commands (gameorder.py) read the same page, so their few lines are
+here too.
 """
 import collections
 import json
 import os
 import sys
 
-from . import alpha, locations, model, scripted
+from . import alpha, gameorder, locations, model, scripted
+from ..balance import pool, required
+from ..balance import data as bdata
 from ..balance import splits as bsplits
 
 
@@ -39,9 +44,14 @@ def check_trainers(results, data, root):
     ids = alpha._trainer_ids(root)
     want_bosses = [f["key"] for f in fights if any(c in ids for c in f["trainers"])]
     bosses = {c for f in fights for c in f["trainers"]}
-    want_ordinary = [r["trainer_id"] for r in roles if r["trainer_id"] not in bosses]
+    known = bdata.oxide_trainers()
+    # The census as it stands today, every trainer the reward table lists,
+    # and the partners fought once, whom the census leaves out as partners.
+    want_ordinary = ({known[i]["constant"] for i in required.placements()} | {r["trainer_id"] for r in roles}
+                     | {"TRAINER_CHERYL_ETERNA_FOREST", "TRAINER_MIRA_WAYWARD_CAVE", "TRAINER_BUCK_STARK_MOUNTAIN",
+                        "TRAINER_MARLEY_VICTORY_ROAD"}) - bosses
     got = collections.Counter(t["key"] for _s, _z, t in _all(data, "trainers"))
-    once = all(got[k] == 1 for k in want_bosses + want_ordinary)
+    once = all(got[k] == 1 for k in [*want_bosses, *want_ordinary])
     extra = set(got) - set(want_bosses) - set(want_ordinary)
     results.append(("every story fight and every trainer the census places shows once",
                     once and not extra and len(want_ordinary) > 0,
@@ -59,11 +69,16 @@ def check_trainers(results, data, root):
     results.append(("every gauntlet trainer sits in its section",
                     shown == gauntlet and sections == shown_sections,
                     f"{gauntlet} trainers, {len(sections)} sections"))
-    required = sum(1 for r in roles if r["required"] == "yes" and r.get("role") != "gauntlet"
-                   and r["trainer_id"] not in bosses)
-    counted = sum(z["counts"]["mandatory"] for s in data["splits"] for z in s["zones"])
-    results.append(("the mandatory counts add up to the census's required trainers and the fights",
-                    counted == required + len(want_bosses), f"{counted} = {required} + {len(want_bosses)}"))
+    with open(os.path.join(root, alpha.RUN_ORDER), encoding="utf-8") as f:
+        order = [x for s in json.load(f)["splits"] for x in s["fights"]]
+    must = {k for x in order if not x.get("optional") for k in ([x["boss"]] if "boss" in x else x["trainers"])}
+    marked = {t["key"] for t in teams if t["required"]}
+    results.append(("the mandatory rows are the story order's fights, as on the Live page", marked == must,
+                    f"{len(marked)} rows, differ {sorted(marked ^ must)[:4]}"))
+    counted = sum(z["counts"]["mandatory"] + sum(t["required"] for g in z["gauntlets"] for t in g["trainers"])
+                  for s in data["splits"] for z in s["zones"])
+    results.append(("the mandatory counts add up to them", counted == len(must), f"{counted} of {len(must)}"))
+
 
 
 def check_items(results, data, root):
@@ -324,12 +339,43 @@ def check_notes(results, data, root):
                 os.environ["OXIDE_ALPHA_DIR"] = old_env
 
 
+def check_order(results, data, root):
+    # who: the trainers whose files name the species, counted straight from
+    # the page's teams.
+    want = {t["key"] for _s, _z, t in _all(data, "trainers")
+            if any(m["species"] == "SPECIES_STEELIX" for v in t["teams"] for m in v["team"])}
+    got = gameorder.who(root, "steelix")
+    results.append(("who uses a Pokemon: every trainer whose team has it, in play order",
+                    len(got["uses"]) == len(want) > 0
+                    and [u["split"] for u in got["uses"]] == sorted((u["split"] for u in got["uses"]),
+                                                                    key=alpha.SPLITS.index),
+                    f"{len(got['uses'])} of {len(want)} trainers with a Steelix"))
+    rock = gameorder.who(root, "stealth rock")
+    results.append(("who uses a move: only members that know it",
+                    rock["uses"] and all("Stealth Rock" in m["moves"] for u in rock["uses"] for m in u["members"]),
+                    f"{len(rock['uses'])} trainers with Stealth Rock"))
+    # have: a place never offers more than its split, nor less than the
+    # split before, and the split's last place offers no less than an earlier.
+    first, last = gameorder.have(root, "Eterna Forest"), gameorder.have(root, "Eterna City", "Gardenia")
+    end, before = pool.species_by_split()["Gardenia"], pool.species_by_split()["Roark"]
+    results.append(("what the player can have grows from split to place to split",
+                    set(before) <= first["species"] <= last["species"] <= set(end)
+                    and first["items"] <= last["items"] <= gameorder.have(root, "Gardenia")["items"],
+                    f"{len(before)}, {len(first['species'])}, {len(last['species'])}, {len(end)} Pokemon"))
+    # The story walk's legs are named by hand, so a new leg must have a split.
+    walk, events = gameorder.story(root)
+    zones = {z["zone"] for s in data["splits"] for z in s["zones"]}
+    results.append(("the story's walk covers every split up to the League, and its events sit in places",
+                    list(walk) == list(pool.SPLITS) and len(zones & set(events)) > 50,
+                    f"{len(walk)} splits, events in {len(zones & set(events))} places"))
+
+
 def main():
     root = model.repo_root()
     data = alpha.build(root)
     results = []
     for check in (check_trainers, check_items, check_rewards, check_wild, check_zones,
-                  check_checklist, check_ticks, check_versions, check_notes):
+                  check_checklist, check_ticks, check_versions, check_notes, check_order):
         check(results, data, root)
     width = max(len(l) for l, _, _ in results)
     failed = 0

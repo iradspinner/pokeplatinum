@@ -7,6 +7,7 @@ feeds the vendored damage calculator Oxide's own numbers.
 Read-only. The point of the milestone is that the dex cannot drift from the
 game, so these checks pin real values out of the tree rather than fixtures.
 """
+import json
 import os
 import re
 import sys
@@ -135,6 +136,30 @@ def check_chart(results):
                     and pokedex.effectiveness(chart, "GROUND", ["FIRE"]) == 2.0
                     and pokedex.effectiveness(chart, "ELECTRIC", ["GROUND"]) == 0.0,
                     ""))
+    # The top bar's reference chart (Ian, 2026-12-25): the same table, whole,
+    # in the order a chart is printed in, on the main page and on Live.
+    table = server.type_table()
+    ui = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ui")
+    pages = [open(os.path.join(ui, f), encoding="utf-8").read() for f in ("index.html", "live.html")]
+    results.append(("the top bar's type chart is the engine's table, and both pages carry its button",
+                    table["types"] == list(server.TYPE_ORDER)
+                    and sum(len(v) for v in table["chart"].values()) == len(chart)
+                    and table["chart"]["FAIRY"].get("DRAGON") == 2.0
+                    and table["chart"]["DRAGON"].get("FAIRY") == 0.0
+                    and "STEEL" not in table["chart"]["GHOST"]
+                    and os.path.exists(os.path.join(ui, "typechart.js"))
+                    and all('src="typechart.js"' in p and 'id="typesbtn"' in p for p in pages),
+                    f"{table['types']}"))
+    # The top bar also links the trainer AI lookup, which the server serves
+    # as the page ai_lookup.py writes (Ian asked where it was, 2026-12-25).
+    body, kind = server.AI_LOOKUP.file("index.html")
+    data, _ = server.AI_LOOKUP.file("data.json")
+    results.append(("the top bar links the trainer AI lookup, served as its own tool writes it",
+                    'id="goai" href="/ai/"' in pages[0]
+                    and kind.startswith("text/html") and b"trainer AI" in (body or b"")
+                    and data and json.loads(data)
+                    and server.AI_LOOKUP.file("other")[0] is None,
+                    f"{kind}: {str(body)[:200] if body is None else len(body)}"))
 
 
 def check_moves_and_sprites(results):

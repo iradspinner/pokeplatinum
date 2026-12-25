@@ -2191,8 +2191,9 @@ def check_steal_item(results):
 
 def check_swap_items(results):
     """Trick and Switcheroo (approved 2026-10-14; effect script 177,
-    BtlCmd_TrySwapItems) swap nothing in a trainer battle, from either side
-    and in every case that once swapped (Ian, 2026-12-22)."""
+    BtlCmd_TrySwapItems): the player's swaps nothing in a trainer battle, in
+    every case that once swapped (Ian, 2026-12-22), and a trainer's swaps
+    unless the engine's own checks stop it (Ian, 2026-12-25)."""
     def trick(user_item="Charcoal", foe_item="Leftovers", foe_ability=None, ability=None, sub=0,
               knocked=False, trainer=False, name="Trick"):
         if trainer:
@@ -2205,15 +2206,24 @@ def check_swap_items(results):
         foe.knocked_off = knocked
         fs.status_move(b, p, fs.move(name), foe, True)
         return p.item, foe.item
-    got = {"Trick": trick(), "Switcheroo": trick(name="Switcheroo"), "an empty hand": trick(user_item=None),
-           "neither holds one": trick(user_item=None, foe_item=None), "through a Substitute": trick(sub=30),
-           "Sticky Hold": trick(foe_ability="Sticky Hold"),
-           "Sticky Hold, Mold Breaker": trick(foe_ability="Sticky Hold", ability="Mold Breaker"),
-           "the target's item knocked off": trick(foe_item=None, knocked=True), "a trainer's Trick": trick(trainer=True)}
+    def both(trainer):
+        return {"Trick": trick(trainer=trainer), "Switcheroo": trick(name="Switcheroo", trainer=trainer),
+                "an empty hand": trick(user_item=None, trainer=trainer),
+                "neither holds one": trick(user_item=None, foe_item=None, trainer=trainer),
+                "through a Substitute": trick(sub=30, trainer=trainer),
+                "Sticky Hold": trick(foe_ability="Sticky Hold", trainer=trainer),
+                "Sticky Hold, Mold Breaker": trick(foe_ability="Sticky Hold", ability="Mold Breaker", trainer=trainer),
+                "the target's item knocked off": trick(foe_item=None, knocked=True, trainer=trainer)}
+    got = both(False)
     want = {case: ("Charcoal", "Leftovers") for case in got}
     want.update({"an empty hand": (None, "Leftovers"), "neither holds one": (None, None),
                  "the target's item knocked off": ("Charcoal", None)})
-    results.append(("Trick and Switcheroo swap nothing in a trainer battle, from either side", got == want,
+    results.append(("the player's Trick and Switcheroo swap nothing in a trainer battle", got == want,
+                    f"(user's item, target's item) {got}"))
+    got = both(True)
+    want.update({"Trick": ("Leftovers", "Charcoal"), "Switcheroo": ("Leftovers", "Charcoal"),
+                 "an empty hand": ("Leftovers", None), "Sticky Hold, Mold Breaker": ("Leftovers", "Charcoal")})
+    results.append(("a trainer's Trick and Switcheroo swap the two items", got == want,
                     f"(user's item, target's item) {got}"))
 
 

@@ -198,6 +198,33 @@
         "I don’t like this...\n",
         "Let’s hurry."
       ]
+    },
+    {
+      "id": "IronIslandB2FLeftRoom_Text_YouFromTheCave",
+      "en_US": [
+        "Boreas: You! From that cave under\n",
+        "the Cycling Road!\r",
+        "You’ve got no little girl to save\n",
+        "this time! Isn’t that right, Laverna?\r"
+      ]
+    },
+    {
+      "id": "IronIslandB2FLeftRoom_Text_IStillDreamAboutIt",
+      "en_US": [
+        "Laverna: You said it, Boreas!\n",
+        "I still have nightmares about it!\r",
+        "So we’re abducting all the Pokémon\n",
+        "from this rusted-out Iron Island!\r"
+      ]
+    },
+    {
+      "id": "IronIslandB2FLeftRoom_Text_ThatsTwiceNow",
+      "en_US": [
+        "Boreas: That’s twice now! Twice!\r",
+        "First the kid with the Kadabra,\n",
+        "and now this one with the hat!\r",
+        "Let’s beat it, Laverna!\r"
+      ]
     }
   ]
 }

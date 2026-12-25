@@ -324,13 +324,17 @@ def member_name(rec):
 # names the copies the run has (st["copies"], {item: count}), each record the
 # items its evolutions took ("evolved_with") and the TM behind each move it
 # has only by one ("by_machine"), and the team search never fields a six that
-# needs more copies than there are.
+# needs more copies than there are. A Pokemon that can be traded away is
+# counted the same way (Ian, 2026-12-25): it and what it is traded for each
+# "spend" the one catch, so no six holds both.
 
 def spends(st, k):
-    """Counter of the items member k takes: its evolutions', and the TMs of
-    its four moves once the screen has picked them."""
+    """Counter of the items member k takes: its evolutions', the TMs of its
+    four moves once the screen has picked them, and the catch a trade hands
+    over (a record's "spends")."""
     r = st["pokemon"][k]
     out = collections.Counter(r.get("evolved_with") or ())
+    out.update(r.get("spends") or ())
     tm, moves = r.get("by_machine") or {}, st["moves"][k] if "moves" in st else ()
     if len(moves) <= 4:
         out.update(tm[m] for m in moves if m in tm)

@@ -812,6 +812,7 @@ BOOL Move_IsGhostCurse(BattleContext *battleCtx, u16 move, int battler);
  */
 BOOL BattleSystem_CanStealItem(BattleSystem *battleSys, BattleContext *battleCtx, int battler);
 BOOL BattleSystem_IsTrainersItem(BattleSystem *battleSys, int taker, int owner);
+BOOL BattleSystem_FoeSharesMove(BattleSystem *battleSys, BattleContext *battleCtx, int battler);
 
 /**
  * @brief Check if a battler is *not* holding Mail.

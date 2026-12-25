@@ -1,34 +1,105 @@
 {
-    "name": "Mickey",
-    "class": "TRAINER_CLASS_SCIENTIST",
+    "name": "Grunt",
+    "class": "TRAINER_CLASS_GALACTIC_GRUNT_FEMALE",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_RATTATA",
+            "species": "SPECIES_MIENFOO",
             "form": 0,
-            "level": 5,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 30,
+            "item": "ITEM_EXPERT_BELT",
+            "moves": [
+                "MOVE_FAKE_OUT",
+                "MOVE_DRAIN_PUNCH",
+                "MOVE_POISON_JAB",
+                "MOVE_BOUNCE"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_JOLLY",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_TEDDIURSA",
+            "form": 0,
+            "level": 29,
+            "item": "ITEM_QUICK_CLAW",
+            "moves": [
+                "MOVE_TAKE_DOWN",
+                "MOVE_CRUNCH",
+                "MOVE_PLAY_ROUGH",
+                "MOVE_YAWN"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_FARFETCHD",
+            "form": 0,
+            "level": 30,
+            "item": "ITEM_LUM_BERRY",
+            "moves": [
+                "MOVE_SLASH",
+                "MOVE_POISON_JAB",
+                "MOVE_AERIAL_ACE",
+                "MOVE_FEATHER_DANCE"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_HASTY",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_ZANGOOSE",
+            "form": 0,
+            "level": 31,
+            "item": "ITEM_MUSCLE_BAND",
+            "moves": [
+                "MOVE_CRUSH_CLAW",
+                "MOVE_X_SCISSOR",
+                "MOVE_SHADOW_CLAW",
+                "MOVE_QUICK_ATTACK"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_NAUGHTY",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
         }
     ],
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 27
+            "en_US": [
+                "Aww, are you playing the hero?\n",
+                "That’s so cute. Get them!\r"
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 16
+            "en_US": [
+                "That wasn’t cute at all!\n",
+                "That was just mean!\n"
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 27
+            "en_US": [
+                "Two officers are watching the exit.\n",
+                "They don’t lose to children.\r",
+                "So good luck with that!"
+            ]
         }
     ]
 }

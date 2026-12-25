@@ -66,19 +66,19 @@
    {
     "label": "Cynthia",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_CHAMPION_CYNTHIA",
     "won": 0.9956,
-    "clean": 0.2667,
-    "faints": 1.2622,
+    "clean": 0.2756,
+    "faints": 1.0533,
     "fights": 225,
     "unlucky": {
-     "won": 0.9467,
-     "clean": 0.2133,
-     "faints": 1.4667,
+     "won": 0.9867,
+     "clean": 0.2533,
+     "faints": 1.2133,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -86,19 +86,19 @@
    {
     "label": "Jupiter 2",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_COMMANDER_JUPITER_STARK_MOUNTAIN",
     "won": 1.0,
     "clean": 0.9822,
-    "faints": 0.0222,
+    "faints": 0.0178,
     "fights": 225,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.9867,
-     "faints": 0.0133,
+     "clean": 0.96,
+     "faints": 0.0533,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -106,19 +106,19 @@
    {
     "label": "Jupiter 1",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_COMMANDER_JUPITER_TEAM_GALACTIC_ETERNA_BUILDING",
-    "won": 0.9644,
-    "clean": 0.2578,
-    "faints": 1.3511,
+    "won": 0.9956,
+    "clean": 0.4622,
+    "faints": 0.8533,
     "fights": 225,
     "unlucky": {
-     "won": 0.88,
-     "clean": 0.2,
-     "faints": 1.9467,
+     "won": 0.9467,
+     "clean": 0.36,
+     "faints": 1.2667,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
@@ -144,19 +144,19 @@
    {
     "label": "Mars 2",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_COMMANDER_MARS_LAKE_VERITY",
     "won": 1.0,
-    "clean": 0.7156,
-    "faints": 0.3689,
+    "clean": 0.7556,
+    "faints": 0.3022,
     "fights": 225,
     "unlucky": {
-     "won": 0.9867,
-     "clean": 0.5467,
-     "faints": 0.7067,
+     "won": 1.0,
+     "clean": 0.7467,
+     "faints": 0.28,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -164,19 +164,19 @@
    {
     "label": "Mars 3",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_COMMANDER_MARS_STARK_MOUNTAIN",
     "won": 1.0,
-    "clean": 0.9422,
-    "faints": 0.0622,
+    "clean": 0.9822,
+    "faints": 0.0178,
     "fights": 225,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.8933,
-     "faints": 0.1067,
+     "clean": 0.9467,
+     "faints": 0.0667,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -184,19 +184,19 @@
    {
     "label": "Mars 1",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_COMMANDER_MARS_VALLEY_WINDWORKS",
     "won": 1.0,
-    "clean": 0.3911,
-    "faints": 1.2089,
+    "clean": 0.5333,
+    "faints": 0.9022,
     "fights": 225,
     "unlucky": {
-     "won": 0.9867,
-     "clean": 0.36,
-     "faints": 1.52,
+     "won": 1.0,
+     "clean": 0.4667,
+     "faints": 1.1067,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -204,19 +204,19 @@
    {
     "label": "Saturn 2",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_COMMANDER_SATURN_GALACTIC_HQ",
-    "won": 0.96,
-    "clean": 0.2267,
-    "faints": 1.5378,
+    "won": 0.9778,
+    "clean": 0.32,
+    "faints": 1.2133,
     "fights": 225,
     "unlucky": {
-     "won": 0.88,
-     "clean": 0.2267,
-     "faints": 1.9467,
+     "won": 0.9333,
+     "clean": 0.2933,
+     "faints": 1.4667,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -224,19 +224,19 @@
    {
     "label": "Saturn 1",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_COMMANDER_SATURN_VALOR_CAVERN",
-    "won": 0.9956,
-    "clean": 0.6622,
-    "faints": 0.48,
+    "won": 1.0,
+    "clean": 0.6267,
+    "faints": 0.5289,
     "fights": 225,
     "unlucky": {
-     "won": 0.9733,
-     "clean": 0.3733,
-     "faints": 1.12,
+     "won": 0.9867,
+     "clean": 0.4933,
+     "faints": 0.8667,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -244,19 +244,19 @@
    {
     "label": "Dahlia",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_DUMMY_007",
-    "won": 0.9822,
-    "clean": 0.2756,
-    "faints": 1.2756,
+    "won": 0.9956,
+    "clean": 0.3644,
+    "faints": 0.8489,
     "fights": 225,
     "unlucky": {
-     "won": 0.8933,
-     "clean": 0.16,
-     "faints": 2.0533,
+     "won": 0.9467,
+     "clean": 0.2933,
+     "faints": 1.48,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -264,19 +264,19 @@
    {
     "label": "Thorton",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_DUMMY_077",
     "won": 1.0,
-    "clean": 0.6044,
-    "faints": 0.4489,
+    "clean": 0.6533,
+    "faints": 0.4,
     "fights": 225,
     "unlucky": {
-     "won": 0.9867,
-     "clean": 0.4533,
+     "won": 1.0,
+     "clean": 0.3867,
      "faints": 0.8133,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -284,19 +284,19 @@
    {
     "label": "Argenta",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_DUMMY_086",
-    "won": 0.9956,
-    "clean": 0.5244,
-    "faints": 0.7244,
+    "won": 1.0,
+    "clean": 0.3778,
+    "faints": 0.7956,
     "fights": 225,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.44,
-     "faints": 0.9467,
+     "clean": 0.3067,
+     "faints": 1.0667,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -304,19 +304,19 @@
    {
     "label": "Argo (HQ)",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_DUMMY_123",
-    "won": 0.9867,
-    "clean": 0.4622,
-    "faints": 0.76,
+    "won": 1.0,
+    "clean": 0.5111,
+    "faints": 0.5644,
     "fights": 225,
     "unlucky": {
-     "won": 0.9733,
-     "clean": 0.2,
-     "faints": 1.3467,
+     "won": 0.9867,
+     "clean": 0.2933,
+     "faints": 0.8667,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -324,19 +324,19 @@
    {
     "label": "Hesperid (HQ)",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_DUMMY_124",
-    "won": 0.9956,
-    "clean": 0.5289,
-    "faints": 0.8222,
+    "won": 1.0,
+    "clean": 0.6711,
+    "faints": 0.4267,
     "fights": 225,
     "unlucky": {
-     "won": 0.9867,
-     "clean": 0.3467,
-     "faints": 1.2667,
+     "won": 1.0,
+     "clean": 0.6133,
+     "faints": 0.5067,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -344,19 +344,19 @@
    {
     "label": "Galactic Officer Argo (dummy_834)",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_DUMMY_834",
     "won": 1.0,
-    "clean": 0.5644,
-    "faints": 0.4844,
+    "clean": 0.84,
+    "faints": 0.2089,
     "fights": 225,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.5067,
-     "faints": 0.52,
+     "clean": 0.7867,
+     "faints": 0.2933,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -364,19 +364,19 @@
    {
     "label": "Aaron",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_ELITE_FOUR_AARON",
     "won": 1.0,
-    "clean": 0.5689,
-    "faints": 0.4978,
+    "clean": 0.8089,
+    "faints": 0.2311,
     "fights": 225,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.5067,
-     "faints": 0.6,
+     "clean": 0.76,
+     "faints": 0.3067,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -384,19 +384,19 @@
    {
     "label": "Bertha",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_ELITE_FOUR_BERTHA",
     "won": 1.0,
-    "clean": 0.4489,
-    "faints": 0.8178,
+    "clean": 0.6311,
+    "faints": 0.4533,
     "fights": 225,
     "unlucky": {
-     "won": 0.9867,
-     "clean": 0.4,
-     "faints": 0.96,
+     "won": 1.0,
+     "clean": 0.5733,
+     "faints": 0.5333,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -404,19 +404,19 @@
    {
     "label": "Flint",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_ELITE_FOUR_FLINT",
     "won": 1.0,
-    "clean": 0.4489,
-    "faints": 1.04,
+    "clean": 0.2622,
+    "faints": 1.0267,
     "fights": 225,
     "unlucky": {
-     "won": 0.9867,
-     "clean": 0.4133,
-     "faints": 1.1467,
+     "won": 1.0,
+     "clean": 0.2267,
+     "faints": 1.28,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -424,19 +424,19 @@
    {
     "label": "Lucian",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_ELITE_FOUR_LUCIAN",
-    "won": 0.9867,
-    "clean": 0.7822,
-    "faints": 0.3733,
+    "won": 0.9911,
+    "clean": 0.8044,
+    "faints": 0.2756,
     "fights": 225,
     "unlucky": {
-     "won": 0.9867,
-     "clean": 0.7067,
-     "faints": 0.4533,
+     "won": 1.0,
+     "clean": 0.7867,
+     "faints": 0.3067,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -444,19 +444,19 @@
    {
     "label": "Cyrus 1",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_GALACTIC_BOSS_CYRUS_CELESTIC_TOWN_RUINS",
     "won": 1.0,
-    "clean": 0.1556,
-    "faints": 1.8178,
+    "clean": 0.3378,
+    "faints": 1.1333,
     "fights": 225,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.12,
-     "faints": 1.92,
+     "clean": 0.3067,
+     "faints": 1.4,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -464,19 +464,19 @@
    {
     "label": "Cyrus 2",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_GALACTIC_BOSS_CYRUS_GALACTIC_HQ",
-    "won": 0.9422,
-    "clean": 0.1022,
-    "faints": 2.0622,
+    "won": 0.9644,
+    "clean": 0.1556,
+    "faints": 1.9867,
     "fights": 225,
     "unlucky": {
-     "won": 0.9067,
-     "clean": 0.0933,
-     "faints": 2.0133,
+     "won": 0.9333,
+     "clean": 0.1333,
+     "faints": 2.12,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -484,19 +484,19 @@
    {
     "label": "Argo 1",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_GALACTIC_GRUNT_CELESTIC_TOWN",
-    "won": 0.9911,
-    "clean": 0.6756,
-    "faints": 0.4667,
+    "won": 1.0,
+    "clean": 0.7422,
+    "faints": 0.3022,
     "fights": 225,
     "unlucky": {
      "won": 0.9733,
-     "clean": 0.64,
-     "faints": 0.6933,
+     "clean": 0.6933,
+     "faints": 0.5733,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -504,19 +504,19 @@
    {
     "label": "Hesperid 1",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_GALACTIC_GRUNT_LAKE_VALOR_2",
-    "won": 0.9956,
-    "clean": 0.8267,
-    "faints": 0.2089,
+    "won": 1.0,
+    "clean": 0.8844,
+    "faints": 0.1289,
     "fights": 225,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.7333,
-     "faints": 0.3733,
+     "clean": 0.88,
+     "faints": 0.1333,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -524,19 +524,19 @@
    {
     "label": "Galactic Officer Moira (galactic_grunt_mt_coronet_5f_1)",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_GALACTIC_GRUNT_MT_CORONET_5F_1",
     "won": 1.0,
-    "clean": 0.7956,
-    "faints": 0.2311,
+    "clean": 0.8844,
+    "faints": 0.1156,
     "fights": 225,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.72,
-     "faints": 0.3467,
+     "clean": 0.8133,
+     "faints": 0.1867,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -544,19 +544,19 @@
    {
     "label": "Galactic Officer Somnu (galactic_grunt_mt_coronet_5f_2)",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_GALACTIC_GRUNT_MT_CORONET_5F_2",
     "won": 1.0,
-    "clean": 0.8089,
-    "faints": 0.2133,
+    "clean": 0.9333,
+    "faints": 0.0667,
     "fights": 225,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.7867,
-     "faints": 0.24,
+     "clean": 0.84,
+     "faints": 0.16,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -564,19 +564,19 @@
    {
     "label": "Galactic Officer Hesperid (galactic_grunt_mt_coronet_6f)",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_GALACTIC_GRUNT_MT_CORONET_6F",
     "won": 1.0,
-    "clean": 0.8756,
-    "faints": 0.1378,
+    "clean": 0.9156,
+    "faints": 0.1022,
     "fights": 225,
     "unlucky": {
-     "won": 1.0,
-     "clean": 0.76,
-     "faints": 0.2667,
+     "won": 0.9867,
+     "clean": 0.88,
+     "faints": 0.2,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -604,19 +604,19 @@
    {
     "label": "Galactic Officer Moira (galactic_grunt_team_galactic_eterna_building_3f)",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_GALACTIC_GRUNT_TEAM_GALACTIC_ETERNA_BUILDING_3F",
-    "won": 0.9822,
-    "clean": 0.0444,
-    "faints": 1.6756,
+    "won": 0.9956,
+    "clean": 0.0889,
+    "faints": 1.4,
     "fights": 225,
     "unlucky": {
-     "won": 0.9067,
+     "won": 0.9867,
      "clean": 0.0267,
-     "faints": 2.2,
+     "faints": 2.0133,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -624,19 +624,19 @@
    {
     "label": "Galactic Officer Somnu (galactic_grunt_valley_windworks_3)",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_GALACTIC_GRUNT_VALLEY_WINDWORKS_3",
-    "won": 0.9689,
-    "clean": 0.2578,
-    "faints": 1.4578,
+    "won": 0.9911,
+    "clean": 0.2978,
+    "faints": 1.0978,
     "fights": 225,
     "unlucky": {
-     "won": 0.8933,
-     "clean": 0.24,
-     "faints": 2.0,
+     "won": 0.9467,
+     "clean": 0.2133,
+     "faints": 1.4667,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -704,19 +704,19 @@
    {
     "label": "Byron",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_LEADER_BYRON",
     "won": 1.0,
-    "clean": 0.4267,
-    "faints": 0.7778,
+    "clean": 0.4711,
+    "faints": 0.6089,
     "fights": 225,
     "unlucky": {
-     "won": 0.9467,
-     "clean": 0.4,
-     "faints": 1.1467,
+     "won": 1.0,
+     "clean": 0.4267,
+     "faints": 0.7467,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -724,19 +724,19 @@
    {
     "label": "Candice",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_LEADER_CANDICE",
     "won": 0.9956,
-    "clean": 0.1644,
-    "faints": 1.3689,
+    "clean": 0.2311,
+    "faints": 1.1289,
     "fights": 225,
     "unlucky": {
-     "won": 0.9467,
-     "clean": 0.0667,
-     "faints": 2.2,
+     "won": 0.9867,
+     "clean": 0.24,
+     "faints": 1.5333,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -744,19 +744,19 @@
    {
     "label": "Fantina",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_LEADER_FANTINA",
     "won": 1.0,
-    "clean": 0.2578,
-    "faints": 0.9511,
+    "clean": 0.2311,
+    "faints": 0.8622,
     "fights": 225,
     "unlucky": {
-     "won": 0.9867,
-     "clean": 0.1733,
-     "faints": 1.3067,
+     "won": 1.0,
+     "clean": 0.2133,
+     "faints": 1.0667,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
@@ -800,19 +800,19 @@
    {
     "label": "Gardenia",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_LEADER_GARDENIA",
-    "won": 0.9511,
-    "clean": 0.2578,
-    "faints": 1.6622,
+    "won": 0.9956,
+    "clean": 0.1156,
+    "faints": 1.4889,
     "fights": 225,
     "unlucky": {
-     "won": 0.92,
-     "clean": 0.0933,
-     "faints": 2.2533,
+     "won": 0.96,
+     "clean": 0.0667,
+     "faints": 1.8133,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
@@ -856,19 +856,19 @@
    {
     "label": "Maylene",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_LEADER_MAYLENE",
     "won": 1.0,
-    "clean": 0.6622,
-    "faints": 0.4222,
+    "clean": 0.8178,
+    "faints": 0.2133,
     "fights": 225,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.7067,
-     "faints": 0.4533,
+     "clean": 0.8267,
+     "faints": 0.24,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
@@ -894,19 +894,19 @@
    {
     "label": "Roark",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_LEADER_ROARK",
-    "won": 0.9644,
-    "clean": 0.0267,
-    "faints": 3.0489,
+    "won": 0.9733,
+    "clean": 0.0578,
+    "faints": 2.72,
     "fights": 225,
     "unlucky": {
      "won": 0.9333,
-     "clean": 0.0133,
-     "faints": 3.3467,
+     "clean": 0.0533,
+     "faints": 2.8667,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
@@ -950,19 +950,19 @@
    {
     "label": "Wake",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_LEADER_WAKE",
-    "won": 0.9778,
-    "clean": 0.4,
-    "faints": 1.0267,
+    "won": 1.0,
+    "clean": 0.6,
+    "faints": 0.5511,
     "fights": 225,
     "unlucky": {
-     "won": 0.9333,
-     "clean": 0.2267,
-     "faints": 1.6667,
+     "won": 0.96,
+     "clean": 0.44,
+     "faints": 1.0933,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -1210,55 +1210,55 @@
    {
     "label": "Barry 2, the team TRAINER_RIVAL_ROUTE_203_TURTWIG fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 1), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 1), the fast search's six on each",
     "trainer": "TRAINER_RIVAL_ROUTE_203_TURTWIG",
     "won": 1.0,
-    "clean": 0.16,
-    "faints": 1.0933,
+    "clean": 0.3467,
+    "faints": 0.72,
     "fights": 75,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.04,
-     "faints": 1.48,
+     "clean": 0.16,
+     "faints": 1.08,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
     "label": "Barry 2, the team TRAINER_RIVAL_ROUTE_203_CHIMCHAR fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 2), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 2), the fast search's six on each",
     "trainer": "TRAINER_RIVAL_ROUTE_203_CHIMCHAR",
     "won": 1.0,
     "clean": 0.0,
-    "faints": 1.52,
+    "faints": 1.08,
     "fights": 75,
     "unlucky": {
      "won": 1.0,
      "clean": 0.0,
-     "faints": 1.48,
+     "faints": 1.16,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
     "label": "Barry 2, the team TRAINER_RIVAL_ROUTE_203_PIPLUP fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 3), the fast search's six on each",
     "trainer": "TRAINER_RIVAL_ROUTE_203_PIPLUP",
     "won": 1.0,
-    "clean": 0.9333,
-    "faints": 0.0667,
+    "clean": 0.9867,
+    "faints": 0.0133,
     "fights": 75,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.88,
-     "faints": 0.12,
+     "clean": 0.96,
+     "faints": 0.04,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
@@ -1302,55 +1302,55 @@
    {
     "label": "Barry 3, the team TRAINER_RIVAL_ROUTE_209_TURTWIG fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 1), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 1), the fast search's six on each",
     "trainer": "TRAINER_RIVAL_ROUTE_209_TURTWIG",
-    "won": 0.9733,
-    "clean": 0.7467,
-    "faints": 0.4667,
+    "won": 1.0,
+    "clean": 0.8267,
+    "faints": 0.1867,
     "fights": 75,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.76,
-     "faints": 0.32,
+     "clean": 0.84,
+     "faints": 0.16,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
     "label": "Barry 3, the team TRAINER_RIVAL_ROUTE_209_CHIMCHAR fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 2), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 2), the fast search's six on each",
     "trainer": "TRAINER_RIVAL_ROUTE_209_CHIMCHAR",
     "won": 1.0,
-    "clean": 0.3867,
-    "faints": 0.6667,
+    "clean": 0.36,
+    "faints": 0.7067,
     "fights": 75,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.12,
-     "faints": 1.04,
+     "clean": 0.44,
+     "faints": 0.68,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
     "label": "Barry 3, the team TRAINER_RIVAL_ROUTE_209_PIPLUP fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 3), the fast search's six on each",
     "trainer": "TRAINER_RIVAL_ROUTE_209_PIPLUP",
     "won": 1.0,
-    "clean": 0.6133,
-    "faints": 0.5067,
+    "clean": 0.6533,
+    "faints": 0.3467,
     "fights": 75,
     "unlucky": {
-     "won": 0.92,
-     "clean": 0.44,
-     "faints": 1.08,
+     "won": 0.96,
+     "clean": 0.76,
+     "faints": 0.44,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -1358,47 +1358,47 @@
    {
     "label": "Barry 4, the team TRAINER_RIVAL_PASTORIA_CITY_TURTWIG fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 1), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 1), the fast search's six on each",
     "trainer": "TRAINER_RIVAL_PASTORIA_CITY_TURTWIG",
     "won": 1.0,
-    "clean": 0.88,
-    "faints": 0.12,
+    "clean": 0.9867,
+    "faints": 0.0133,
     "fights": 75,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.76,
-     "faints": 0.24,
+     "clean": 0.88,
+     "faints": 0.12,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
     "label": "Barry 4, the team TRAINER_RIVAL_PASTORIA_CITY_CHIMCHAR fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 2), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 2), the fast search's six on each",
     "trainer": "TRAINER_RIVAL_PASTORIA_CITY_CHIMCHAR",
     "won": 1.0,
-    "clean": 0.92,
-    "faints": 0.08,
+    "clean": 0.9867,
+    "faints": 0.0133,
     "fights": 75,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.76,
-     "faints": 0.36,
+     "clean": 0.92,
+     "faints": 0.08,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
     "label": "Barry 4, the team TRAINER_RIVAL_PASTORIA_CITY_PIPLUP fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 3), the fast search's six on each",
     "trainer": "TRAINER_RIVAL_PASTORIA_CITY_PIPLUP",
-    "won": 0.9867,
-    "clean": 0.8,
-    "faints": 0.3067,
+    "won": 1.0,
+    "clean": 0.8533,
+    "faints": 0.1467,
     "fights": 75,
     "unlucky": {
      "won": 1.0,
@@ -1406,7 +1406,7 @@
      "faints": 0.2,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -1414,55 +1414,55 @@
    {
     "label": "Barry 5, the team TRAINER_RIVAL_CANALAVE_CITY_TURTWIG fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 1), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 1), the fast search's six on each",
     "trainer": "TRAINER_RIVAL_CANALAVE_CITY_TURTWIG",
     "won": 1.0,
-    "clean": 0.4667,
-    "faints": 0.6933,
+    "clean": 0.7067,
+    "faints": 0.36,
     "fights": 75,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.4,
-     "faints": 0.8,
+     "clean": 0.76,
+     "faints": 0.32,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
     "label": "Barry 5, the team TRAINER_RIVAL_CANALAVE_CITY_CHIMCHAR fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 2), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 2), the fast search's six on each",
     "trainer": "TRAINER_RIVAL_CANALAVE_CITY_CHIMCHAR",
     "won": 1.0,
-    "clean": 0.76,
-    "faints": 0.2533,
+    "clean": 0.8,
+    "faints": 0.2267,
     "fights": 75,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.84,
-     "faints": 0.32,
+     "clean": 0.6,
+     "faints": 0.52,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
     "label": "Barry 5, the team TRAINER_RIVAL_CANALAVE_CITY_PIPLUP fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 3), the fast search's six on each",
     "trainer": "TRAINER_RIVAL_CANALAVE_CITY_PIPLUP",
     "won": 1.0,
-    "clean": 0.84,
-    "faints": 0.16,
+    "clean": 0.9067,
+    "faints": 0.0933,
     "fights": 75,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.8,
-     "faints": 0.28,
+     "clean": 0.76,
+     "faints": 0.24,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -1470,55 +1470,55 @@
    {
     "label": "Barry 6, the team TRAINER_RIVAL_POKEMON_LEAGUE_TURTWIG fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 1), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 1), the fast search's six on each",
     "trainer": "TRAINER_RIVAL_POKEMON_LEAGUE_TURTWIG",
-    "won": 1.0,
-    "clean": 0.1333,
-    "faints": 1.5067,
+    "won": 0.9867,
+    "clean": 0.16,
+    "faints": 1.1867,
     "fights": 75,
     "unlucky": {
-     "won": 0.96,
-     "clean": 0.08,
-     "faints": 2.12,
+     "won": 0.92,
+     "clean": 0.04,
+     "faints": 2.2,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
     "label": "Barry 6, the team TRAINER_RIVAL_POKEMON_LEAGUE_CHIMCHAR fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 2), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 2), the fast search's six on each",
     "trainer": "TRAINER_RIVAL_POKEMON_LEAGUE_CHIMCHAR",
     "won": 1.0,
-    "clean": 0.7333,
-    "faints": 0.2933,
+    "clean": 0.8133,
+    "faints": 0.24,
     "fights": 75,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.64,
-     "faints": 0.36,
+     "clean": 0.84,
+     "faints": 0.16,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
     "label": "Barry 6, the team TRAINER_RIVAL_POKEMON_LEAGUE_PIPLUP fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 3), the fast search's six on each",
     "trainer": "TRAINER_RIVAL_POKEMON_LEAGUE_PIPLUP",
     "won": 1.0,
-    "clean": 0.0267,
-    "faints": 1.6,
+    "clean": 0.8533,
+    "faints": 0.1467,
     "fights": 75,
     "unlucky": {
-     "won": 0.96,
-     "clean": 0.0,
-     "faints": 1.8,
+     "won": 1.0,
+     "clean": 0.68,
+     "faints": 0.32,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -1526,19 +1526,19 @@
    {
     "label": "Charon",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_SCIENTIST_CHARON_STARK_MOUNTAIN",
-    "won": 0.96,
-    "clean": 0.4444,
-    "faints": 0.9422,
+    "won": 0.9911,
+    "clean": 0.3867,
+    "faints": 1.1422,
     "fights": 225,
     "unlucky": {
-     "won": 0.8667,
+     "won": 0.9467,
      "clean": 0.28,
-     "faints": 1.8133,
+     "faints": 1.6133,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -1546,19 +1546,19 @@
    {
     "label": "Cyrus 3",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 3 rolled boxes (seeds 1, 2, 3), the fast search's six on each",
     "trainer": "TRAINER_GALACTIC_BOSS_CYRUS_DISTORTION_WORLD",
-    "won": 0.9422,
-    "clean": 0.1022,
-    "faints": 1.7867,
+    "won": 0.96,
+    "clean": 0.08,
+    "faints": 1.8711,
     "fights": 225,
     "unlucky": {
-     "won": 0.9467,
-     "clean": 0.0667,
-     "faints": 2.0267,
+     "won": 0.8933,
+     "clean": 0.1067,
+     "faints": 2.0533,
      "fights": 75
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -1566,7 +1566,7 @@
    {
     "label": "Lucas and Dawn 1, the team TRAINER_DUMMY_787 fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 1), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 1), the fast search's six on each",
     "trainer": "TRAINER_DUMMY_787",
     "won": 1.0,
     "clean": 1.0,
@@ -1578,13 +1578,13 @@
      "faints": 0.0,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
     "label": "Lucas and Dawn 1, the team TRAINER_DUMMY_788 fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 2), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 2), the fast search's six on each",
     "trainer": "TRAINER_DUMMY_788",
     "won": 1.0,
     "clean": 1.0,
@@ -1596,13 +1596,13 @@
      "faints": 0.0,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
     "label": "Lucas and Dawn 1, the team TRAINER_DUMMY_789 fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 3), the fast search's six on each",
     "trainer": "TRAINER_DUMMY_789",
     "won": 1.0,
     "clean": 1.0,
@@ -1614,7 +1614,7 @@
      "faints": 0.0,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -1622,55 +1622,55 @@
    {
     "label": "Lucas and Dawn 2, the team TRAINER_DUMMY_799 fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 1), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 1), the fast search's six on each",
     "trainer": "TRAINER_DUMMY_799",
     "won": 1.0,
-    "clean": 0.7867,
-    "faints": 0.24,
+    "clean": 0.9067,
+    "faints": 0.12,
     "fights": 75,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.72,
-     "faints": 0.36,
+     "clean": 0.88,
+     "faints": 0.12,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
     "label": "Lucas and Dawn 2, the team TRAINER_DUMMY_793 fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 2), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 2), the fast search's six on each",
     "trainer": "TRAINER_DUMMY_793",
     "won": 1.0,
-    "clean": 0.5733,
-    "faints": 0.6,
+    "clean": 0.4267,
+    "faints": 0.5733,
     "fights": 75,
     "unlucky": {
-     "won": 0.96,
-     "clean": 0.4,
-     "faints": 0.96,
+     "won": 1.0,
+     "clean": 0.48,
+     "faints": 0.68,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
     "label": "Lucas and Dawn 2, the team TRAINER_DUMMY_794 fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 3), the fast search's six on each",
     "trainer": "TRAINER_DUMMY_794",
     "won": 1.0,
-    "clean": 0.56,
-    "faints": 0.5867,
+    "clean": 0.3733,
+    "faints": 0.72,
     "fights": 75,
     "unlucky": {
      "won": 0.96,
-     "clean": 0.4,
-     "faints": 1.12,
+     "clean": 0.24,
+     "faints": 1.28,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ],
@@ -1678,55 +1678,55 @@
    {
     "label": "Lucas and Dawn 3, the team TRAINER_DUMMY_779 fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 1), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 1), the fast search's six on each",
     "trainer": "TRAINER_DUMMY_779",
     "won": 1.0,
-    "clean": 0.0133,
-    "faints": 1.3733,
+    "clean": 0.1733,
+    "faints": 1.1067,
     "fights": 75,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.04,
-     "faints": 1.32,
+     "clean": 0.12,
+     "faints": 1.16,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
     "label": "Lucas and Dawn 3, the team TRAINER_DUMMY_780 fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 2), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 2), the fast search's six on each",
     "trainer": "TRAINER_DUMMY_780",
     "won": 1.0,
-    "clean": 0.8933,
-    "faints": 0.12,
+    "clean": 0.68,
+    "faints": 0.4,
     "fights": 75,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.68,
-     "faints": 0.32,
+     "clean": 0.76,
+     "faints": 0.28,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    },
    {
     "label": "Lucas and Dawn 3, the team TRAINER_DUMMY_781 fields",
     "team": "oxide",
-    "source": "goal 3 on a5c600ee7: 1 rolled box (seeds 3), the fast search's six on each",
+    "source": "goal 3 on 00eecfa3a: 1 rolled box (seeds 3), the fast search's six on each",
     "trainer": "TRAINER_DUMMY_781",
     "won": 1.0,
-    "clean": 0.2933,
-    "faints": 0.76,
+    "clean": 0.8933,
+    "faints": 0.16,
     "fights": 75,
     "unlucky": {
      "won": 1.0,
-     "clean": 0.24,
-     "faints": 1.04,
+     "clean": 0.6,
+     "faints": 0.68,
      "fights": 25
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "stale": null
    }
   ]
