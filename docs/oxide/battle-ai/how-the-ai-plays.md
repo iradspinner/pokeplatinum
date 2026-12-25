@@ -198,6 +198,9 @@ Three kinds. A **fix** repairs what vanilla plainly meant to do. **In step** tea
 | 11-02 | In step | It sees Safety Goggles against powder, and an Air Balloon against Ground moves |
 | 12-24 | Fix | **Taunt** is never used on a Pokemon already taunted. Before, half of all trainers' Taunts were wasted |
 | 12-24 | Fix | **Doubles:** it no longer pulls a Pokemon out because its own ally's move hit it |
+| 12-25 | Fix | **Wish, Yawn, Teeter Dance and Imprison** are no longer repeated when they must fail: Wish while one is on its way, Yawn on a drowsy Pokemon, Teeter Dance on a confused one, Imprison when the player's Pokemon shares no move. Before, a third of these were wasted |
+| 12-25 | Change | It does not repeat **Burn Up** or **Double Shock** once the type is spent |
+| 12-25 | Change | A trainer's **Trick** and **Switcheroo** work, where they always failed before. The player's Pokemon gets its own item back after the battle |
 | 12-25 | Change | Skull Bash hits in one turn now, so it is weighed as an ordinary attack |
 
 Trainers also carry more flags than in vanilla, so more of them play with Evaluate Attack and Expert. And they no longer use bag items, which vanilla's gym leaders did.

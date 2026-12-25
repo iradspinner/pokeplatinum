@@ -348,6 +348,22 @@ def stolen(game):
     return [(f"a wild Vulpix is met ({met}), and after the battle the thief holds {held}", held == "Rawst Berry")]
 
 
+@check("a trainer's Switcheroo gives the item back after the battle", ("roark", "route_205_south", 215, 621, "up"), level=30,
+       party=[("SPECIES_SNORLAX", ["MOVE_LICK"], None, None, 0, "ITEM_LEFTOVERS")])
+def swapped(game):
+    game.talk()                         # Picnicker Siena, whose Linoone hands over an Iron Ball
+    for _ in range(80):                 # her foes are left whole until it has been used
+        game.listen()
+        if game.said("obtained one Iron Ball"):
+            break
+        game.press("a", after=30)
+    game.fight()
+    held = game.look()["party"][0]["item"]
+    return [("Siena is fought", "TRAINER_PICNICKER_SIENA" in game.fought),
+            ("Linoone's Switcheroo is used", bool(game.said("obtained one Iron Ball"))),
+            (f"after the battle mine holds {held}", held == "Leftovers")]
+
+
 for _full in (False, True):
     @check(f"an item handed over with Trick, {'to the box' if _full else 'to the party'}", ("roark", "route_201", 118, 853, "left"), level=40, bag={"ITEM_MASTER_BALL": 5},
            party=[("SPECIES_ALAKAZAM", ["MOVE_TRICK"], None, None, 0, "ITEM_ORAN_BERRY")] + ["SPECIES_SNORLAX"] * 5 * _full)

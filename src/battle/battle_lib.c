@@ -3445,6 +3445,32 @@ BOOL BattleSystem_IsTrainersItem(BattleSystem *battleSys, int taker, int owner)
     return taker != owner && (battleType & (BATTLE_TYPE_AI | BATTLE_TYPE_TAG));
 }
 
+// Platinum Oxide: whether a foe on the field knows a move this battler knows,
+// which Imprison needs. Taken out of BtlCmd_TryImprison so that the trainer AI
+// can ask it too (Ian, 2026-12-25).
+BOOL BattleSystem_FoeSharesMove(BattleSystem *battleSys, BattleContext *battleCtx, int battler)
+{
+    int side = BattleSystem_GetBattlerSide(battleSys, battler);
+
+    for (int foe = 0; foe < BattleSystem_GetMaxBattlers(battleSys); foe++) {
+        if (BattleSystem_GetBattlerSide(battleSys, foe) == side) {
+            continue;
+        }
+
+        for (int i = 0; i < LEARNED_MOVES_MAX; i++) {
+            for (int j = 0; j < LEARNED_MOVES_MAX; j++) {
+                u16 move = battleCtx->battleMons[battler].moves[i];
+
+                if (move != MOVE_NONE && move == battleCtx->battleMons[foe].moves[j]) {
+                    return TRUE;
+                }
+            }
+        }
+    }
+
+    return FALSE;
+}
+
 BOOL BattleSystem_NotHoldingMail(BattleContext *battleCtx, int battler)
 {
     return Item_IsMail(battleCtx->battleMons[battler].heldItem) == FALSE;

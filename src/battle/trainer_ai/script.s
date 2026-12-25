@@ -356,7 +356,7 @@ Basic_ScoreMoveEffectByEffect:
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_GROUND_TRAP_USER_CONTINUOUS_HEAL, Basic_CheckAlreadyIngrained
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_LOWER_OWN_ATK_AND_DEF, Basic_CheckNonStandardDamageOrChargeTurn
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_RECYCLE, Basic_CheckCanRecycle
-    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_STATUS_SLEEP_NEXT_TURN, Basic_CheckCannotSleep
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_STATUS_SLEEP_NEXT_TURN, Basic_CheckYawn
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_REMOVE_HELD_ITEM, Basic_CheckCanRemoveItem
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SET_HP_EQUAL_TO_USER, Basic_CheckNonStandardDamageOrChargeTurn
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_MAKE_SHARED_MOVES_UNUSEABLE, Basic_CheckCanImprison
@@ -468,6 +468,39 @@ Basic_ScoreMoveEffectByEffect:
     // Oxide, change (Ian, 2026-09-27): Oblivious now stops Taunt. Vanilla fix (Ian,
     // 2026-12-24): so does a Taunt still running.
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_TAUNT, Basic_CheckTaunt
+    // Oxide, vanilla fix (Ian, 2026-12-25): Basic never checked Wish or Teeter Dance.
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_HEAL_IN_3_TURNS, Basic_CheckWish
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_CONFUSE_ALL, Basic_CheckCannotConfuse
+    // Oxide (Ian, 2026-12-25): Burn Up and Double Shock fail once their type is spent.
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_REMOVE_USER_FIRE_TYPE_HIT, Basic_CheckBurnUp
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_REMOVE_USER_ELECTRIC_TYPE_HIT, Basic_CheckDoubleShock
+    PopOrEnd 
+
+Basic_CheckWish:
+    // Oxide, vanilla fix (Ian, 2026-12-25). Wish fails while the attacker's last one is still
+    // on its way, so score -10.
+    IfWishIsPending ScoreMinus10
+    PopOrEnd 
+
+Basic_CheckBurnUp:
+    // Oxide (Ian, 2026-12-25). Burn Up fails for an attacker that is not a Fire type, which
+    // it is not after a first Burn Up, so score -10.
+    LoadTypeFrom LOAD_ATTACKER_TYPE_1
+    IfLoadedEqualTo TYPE_FIRE, Basic_CheckBurnUp_End
+    LoadTypeFrom LOAD_ATTACKER_TYPE_2
+    IfLoadedNotEqualTo TYPE_FIRE, ScoreMinus10
+
+Basic_CheckBurnUp_End:
+    PopOrEnd 
+
+Basic_CheckDoubleShock:
+    // Oxide (Ian, 2026-12-25). The same for Double Shock and an Electric type.
+    LoadTypeFrom LOAD_ATTACKER_TYPE_1
+    IfLoadedEqualTo TYPE_ELECTRIC, Basic_CheckDoubleShock_End
+    LoadTypeFrom LOAD_ATTACKER_TYPE_2
+    IfLoadedNotEqualTo TYPE_ELECTRIC, ScoreMinus10
+
+Basic_CheckDoubleShock_End:
     PopOrEnd 
 
 Basic_CheckRest:
@@ -548,6 +581,11 @@ Basic_CheckSapSipper:
     LoadBattlerAbility AI_BATTLER_DEFENDER
     IfLoadedEqualTo ABILITY_SAP_SIPPER, ScoreMinus10
     GoTo Basic_ScoreMoveEffectByEffect
+
+Basic_CheckYawn:
+    // Oxide, vanilla fix (Ian, 2026-12-25). Yawn fails into a target that is already drowsy,
+    // so score -10. It then fails for every reason a sleep move does.
+    IfMoveEffect AI_BATTLER_DEFENDER, MOVE_EFFECT_YAWN, ScoreMinus10
 
 Basic_CheckCannotSleep:
     // If the target cannot be put to sleep for any reason, score -10.
@@ -1284,6 +1322,9 @@ Basic_CheckCanImprison:
     // If either the attacker or a target are under the effect of Imprison, score -10.
     IfMoveEffect AI_BATTLER_ATTACKER, MOVE_EFFECT_IMPRISON, ScoreMinus10
     IfMoveEffect AI_BATTLER_DEFENDER, MOVE_EFFECT_IMPRISONED, ScoreMinus10
+    // Oxide, vanilla fix (Ian, 2026-12-25): Imprison also fails when no foe on the field
+    // knows one of the attacker's moves. The real moves are read, so it is never wasted.
+    IfNoFoeSharesMove ScoreMinus10
     PopOrEnd 
 
 Basic_CheckCanRefreshStatus:

@@ -201,6 +201,47 @@ void BattleSystem_TakeBackLentItem(BattleSystem *battleSys, int battler, int slo
     }
 }
 
+// Platinum Oxide: a trainer's Trick or Switcheroo lasts only for the battle
+// (Ian, 2026-12-25). Each of the player's Pokemon that ends it holding
+// something else, a partner handed the trainer's item included, goes back to
+// what it held at the start. One that ends it holding nothing is left alone:
+// RestoreSpentHeldItems (src/field_battle_data_transfer.c) gives it its own
+// item back, and Pickup may find it one if it had none. Runs before Pickup
+// after a win, and as the battle closes for every other ending.
+void BattleSystem_ReturnSwappedItems(BattleSystem *battleSys)
+{
+    if (battleSys->trainerSwappedItems == FALSE) {
+        return;
+    }
+
+    battleSys->trainerSwappedItems = FALSE;
+
+    Party *party = BattleSystem_GetParty(battleSys, BATTLER_PLAYER_1);
+
+    for (int i = 0; i < Party_GetCurrentCount(party); i++) {
+        Pokemon *mon = Party_GetPokemonBySlotIndex(party, i);
+        u16 held = Pokemon_GetValue(mon, MON_DATA_HELD_ITEM, NULL);
+        u16 own = battleSys->startingItems[BATTLER_PLAYER_1][i];
+
+        if (held != ITEM_NONE && held != own) {
+            Pokemon_SetValue(mon, MON_DATA_HELD_ITEM, &own);
+        }
+    }
+
+    // The Pokemon on the field write their item to the party again if anything
+    // updates them after this.
+    for (int battler = 0; battler < BattleSystem_GetMaxBattlers(battleSys); battler++) {
+        if (BattleSystem_GetParty(battleSys, battler) == party) {
+            BattleMon *mon = &battleSys->battleCtx->battleMons[battler];
+            u16 own = battleSys->startingItems[BATTLER_PLAYER_1][battleSys->battleCtx->selectedPartySlot[battler]];
+
+            if (mon->heldItem != ITEM_NONE) {
+                mon->heldItem = own;
+            }
+        }
+    }
+}
+
 PokemonSpriteManager *BattleSystem_GetPokemonSpriteManager(BattleSystem *battleSys)
 {
     return battleSys->monSpriteMan;

@@ -365,6 +365,22 @@ The simulator does not run `TagStrategy_Gravity` at all, so that row has no mirr
 
 Ian, on the Volkner drafts: "you can never put taunt on an enemy Pokemon because they're just going to taunt over and over and over again". The engine fails Taunt into a target already taunted, and Basic never looked, in vanilla or in Oxide, so an AI with nothing better to do chose it again every turn until the first one ran out, 3 to 5 turns later. `Basic_CheckTaunt` now scores it -10, as `Basic_CheckTorment` does for Torment: a VANILLA FIX, ahead of the Oblivious check and outside its Mold Breaker gate. Expert has no Taunt routine and no other flag asks. Two AI Pokemon in a double can still both choose Taunt for the same target on one turn, since each chooses before either moves. `fightai._basic_effect` mirrors it, and the self-playing kit's check `taunt` holds it.
 
+## Moves that could only fail, 2026-12-25
+
+Ian picked "Fix the moves that always fail" on the findings of the odd-movesets search. Every trainer Pokemon carrying one of these moves (145 of them) fought the kit's test pair once on each build: before, 57 of 164 uses failed; after, none of 112.
+
+| Move | Basic now | Kind |
+|---|---|---|
+| Wish | -10 while the attacker's own Wish is on its way (`IfWishIsPending`) | VANILLA FIX |
+| Yawn | -10 into a target already drowsy, then the sleep checks as before | VANILLA FIX |
+| Teeter Dance | Confuse Ray's checks: -5 into a confused target, -10 into Own Tempo or Safeguard | VANILLA FIX |
+| Imprison | -10 when no foe on the field knows one of the attacker's moves (`IfNoFoeSharesMove`, the engine's own test on the real moves) | VANILLA FIX |
+| Burn Up, Double Shock | -10 when the attacker is not, or is no longer, of the type the move spends | Oxide |
+
+Trick and Switcheroo were an engine rule, not a score: a trainer's always failed. They now swap (`BtlCmd_TrySwapItems`), and the player's Pokemon gets its item back when the battle ends, before Pickup, win or lose (`BattleSystem_ReturnSwappedItems`). A wild Pokemon's still fails, and so does the player's on a trainer's Pokemon.
+
+Two findings of the same search stay as they are, by Ian's choice. Knock Off's -10 against a Pokemon that holds nothing is **on purpose**: a player may leave the item off to turn a matchup round. The overflow that sends a 4x single-type counter in last (`switching-and-items.md`, bug 13) also stays for now. `fightai._basic_effect` and `fightsim` mirror the changes, and the kit's checks `waste` and `trick` hold them.
+
 ## A hit from its own partner, 2026-12-24
 
 In doubles the AI judged whether to switch by the last move that hit its Pokemon, whoever used it, and then brought in a teammate that resisted that move and could hurt its user. When the user was its own partner (Discharge, Earthquake, Surf), it pulled out a Pokemon that was in no danger, to bring in a counter to its own side. `AI_HasPartyMemberWithSuperEffectiveMove` now answers no to a hit from its own side: a VANILLA FIX (Ian: "Fix it"), switching bug 11, held by the kit's check `ownhit`. The switch to an absorber is a separate rule and unchanged. The simulator's copy of the rule still reads a partner's hit; that matters only in a double battle, which no reading reads yet, so it waits with the other doubles gaps in the tracker's Scheduled list.
