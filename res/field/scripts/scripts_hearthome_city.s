@@ -347,21 +347,6 @@ HearthomeCity_Entry31:
     ReleaseAll
     End
 HearthomeCity_Entry32:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message 61
-    ShowYesNoMenu VAR_0x800C
-    CompareVarToValue VAR_0x800C, 1
-    GoToIf 1, HearthomeCity_063D
-    GetPartyCount VAR_0x8001
-    CountPartyMonsBelowLevelThreshold VAR_0x8002, 32
-    SubVar VAR_0x8001, VAR_0x8002
-    CompareVarToValue VAR_0x8001, 0
-    GoToIf 2, HearthomeCity_0648
-    Message 63
-    CloseMessage
-    Call HearthomeCity_0653
     End
 HearthomeCity_Entry33:
     PlaySE SE_CONFIRM_sseq_3
@@ -468,24 +453,6 @@ HearthomeCity_0627:
     SetObjectEventPos 32, 471, 729
     SetObjectEventPos 31, 471, 729
     GoTo HearthomeCity_0817
-HearthomeCity_063D:
-    Message 62
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-HearthomeCity_0648:
-    Message 65
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-HearthomeCity_0653:
-    StartTrainerBattle 210, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, HearthomeCity_0872
-    GoTo HearthomeCity_0878
 HearthomeCity_0670:
     Message 66
     SetFlag FLAG_UNK_0x0A85
@@ -618,16 +585,6 @@ HearthomeCity_0817:
     WaitMovement
     RemoveObject 32
     SetVarFromValue VAR_HEARTHOME_CITY_STATE, 1
-    ReleaseAll
-    End
-HearthomeCity_0872:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-HearthomeCity_0878:
-    Message 64
-    WaitButton
-    CloseMessage
     ReleaseAll
     End
 HearthomeCity_0883:
@@ -786,6 +743,8 @@ HearthomeCity_0B29:
     CloseMessage
     ReleaseAll
     End
+    .balign 4, 0
+
 HearthomeCity_Movement_0B34:
     EmoteExclamationMark 1
     EndMovement

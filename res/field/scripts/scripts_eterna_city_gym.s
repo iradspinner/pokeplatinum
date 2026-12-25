@@ -11,7 +11,6 @@
     ScriptEntry EternaCityGym_Entry4
     ScriptEntry EternaCityGym_Entry5
     ScriptEntry EternaCityGym_Entry6
-    ScriptEntry EternaCityGym_Entry7
     ScriptEntryEnd
 
 EternaCityGym_Entry0:
@@ -46,11 +45,6 @@ EternaCityGym_Entry3:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    CheckFlag FLAG_UNK_0x095D
-    GoToIf 1, EternaCityGym_0249
-    GetLeagueVictories 32780
-    CompareVarToValue VAR_0x800C, 1
-    GoToIf 4, EternaCityGym_0254
     CheckBadgeAcquired 1, VAR_0x800C
     CompareVarToValue VAR_0x800C, 1
     GoToIf 1, EternaCityGym_0283
@@ -141,15 +135,6 @@ EternaCityGym_Entry6:
     ReleaseAll
     AdvanceEternaGymClock
     End
-EternaCityGym_Entry7:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message 21
-    ShowYesNoMenu VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, EternaCityGym_03D7
-    GoTo EternaCityGym_03D1
 EternaCityGym_0227:
     BufferPlayerName 0
     Message 14
@@ -165,27 +150,6 @@ EternaCityGym_0235:
     WaitButton
     CloseMessage
     ReleaseAll
-    End
-EternaCityGym_0249:
-    Message 19
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-EternaCityGym_0254:
-    Message 17
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    StartTrainerBattle 857, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, EternaCityGym_0299
-    Message 18
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    SetFlag FLAG_UNK_0x095D
     End
 EternaCityGym_0283:
     CheckFlag FLAG_RECEIVED_GARDENIA_TM86
@@ -286,20 +250,6 @@ EternaCityGym_03B9:
     Return
 EternaCityGym_03C7:
     CallCommonScript 2017
-    CloseMessage
-    ReleaseAll
-    End
-EternaCityGym_03D1:
-    CloseMessage
-    ReleaseAll
-    End
-EternaCityGym_03D7:
-    CloseMessage
-    PlayCry SPECIES_HAPPINY, 0
-    WaitCry
-    HealParty
-    Message 22
-    WaitButton
     CloseMessage
     ReleaseAll
     End

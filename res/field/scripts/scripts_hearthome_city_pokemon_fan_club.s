@@ -10,7 +10,6 @@
     ScriptEntry HearthomeCityPokemonFanClub_Entry3
     ScriptEntry HearthomeCityPokemonFanClub_Entry4
     ScriptEntry HearthomeCityPokemonFanClub_Entry5
-    ScriptEntry HearthomeCityPokemonFanClub_Entry6
     ScriptEntryEnd
 
 HearthomeCityPokemonFanClub_Entry0:
@@ -95,13 +94,6 @@ HearthomeCityPokemonFanClub_Entry5:
     GoToIf 1, HearthomeCityPokemonFanClub_028C
     ClearFlag FLAG_HIDE_HEARTHOME_CITY_POKEMON_FAN_CLUB_REPORTER
     End
-HearthomeCityPokemonFanClub_Entry6:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    @ Platinum Oxide (Ian, 2026-09-26): the random starter gift is gone, since
-    @ Hearthome's capture is Bebe's Eevee; this member only says goodbye.
-    GoTo HearthomeCityPokemonFanClub_041E
 HearthomeCityPokemonFanClub_022A:
     Message 2
     WaitButton
@@ -157,10 +149,4 @@ HearthomeCityPokemonFanClub_0281:
     End
 HearthomeCityPokemonFanClub_028C:
     SetFlag FLAG_HIDE_HEARTHOME_CITY_POKEMON_FAN_CLUB_REPORTER
-    End
-HearthomeCityPokemonFanClub_041E:
-    Message 24
-    WaitButton
-    CloseMessage
-    ReleaseAll
     End

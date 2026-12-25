@@ -78,19 +78,18 @@
     {
       "id": "EternaCityCondominiums1F_Text_AskTradeBuizelForChatot",
       "en_US": [
-        "Excuse me, but do you got that\n",
-        "Pokémon named BUIZEL?\r",
-        "Wanna trade it for my CHATOT?"
+        "Excuse me, but do you got a Pokémon\n",
+        "you totally don’t need?\r",
+        "Wanna trade it for my POPPLIO?"
       ]
     },
     {
       "id": "EternaCityCondominiums1F_Text_YesSoAwesomeABuizel",
       "en_US": [
-        "Yes! So awesome! A BUIZEL!\n",
+        "Yes! So awesome!\n",
         "I so promise I’ll be good to it!\r",
-        "Oh yeah, CHATOT can learn some human\n",
-        "speech pretty quickly.\r",
-        "Try out its move Chatter.\n",
+        "Oh yeah, POPPLIO blows these big\n",
+        "balloons out of water.\r",
         "You’ll totally see what I mean."
       ]
     },
@@ -110,12 +109,9 @@
     {
       "id": "EternaCityCondominiums1F_Text_DidChatotLearnChatter",
       "en_US": [
-        "Did that CHATOT I traded you totally\n",
-        "learn that Chatter move?\r",
-        "It will mimic your speech if you use\n",
-        "that move outside of battle.\r",
-        "It’ll forget any speech you taught it\n",
-        "if you stick it in a PC Box, though."
+        "Is that POPPLIO I traded you\n",
+        "totally blowing balloons?\r",
+        "It practices, like, every single day."
       ]
     },
     {

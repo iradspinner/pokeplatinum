@@ -59,9 +59,10 @@ def load_sources():
 # tier; `tail-only` a line that appears only as a 4% or 1% one-off; `pool`
 # is a legendary in the random pool the two lake caverns and the roamer slot
 # draw from; `proposed` is a gate line with a proposal for where its script
-# should go. All count as sourced on paper. `none` fails the gate.
+# should go. All count as sourced on paper. `gone` is a gate line whose only
+# source Ian took out of the game. `none` fails the gate.
 STATUSES = ("home", "non-wild", "water", "honey", "cameo-only", "tail-only",
-            "pool", "proposed", "none")
+            "pool", "proposed", "gone", "none")
 WATER_KINDS = ("surf", "old_rod", "good_rod", "super_rod")
 
 
@@ -179,6 +180,11 @@ def build(ref=None):
         lid = resolve(sp, "proposals")
         if lid:
             proposals[lid] = text
+    gone = {}
+    for sp, why in (plan.get("gone") or {}).items():
+        lid = None if sp.startswith("_") else resolve(sp, "gone")
+        if lid:
+            gone[lid] = why
     pool = set()
     for sp in pool_candidates(plan):
         lid = resolve(sp, "pool")
@@ -329,6 +335,8 @@ def build(ref=None):
             status = "pool"
         elif lid in proposals:
             status = "proposed"
+        elif lid in gone:
+            status = "gone"
         else:
             status = "none"
         per_branch = collections.defaultdict(list)
@@ -353,7 +361,7 @@ def build(ref=None):
             "home": h, "cameo": sorted(cameos.get(lid, []), key=lambda n: order_of.get(n) or 0),
             "tail": sorted(tails.get(lid, []), key=lambda n: order_of.get(n) or 0),
             "water": water.get(lid, []), "non_wild": non_wild,
-            "proposal": proposals.get(lid, ""),
+            "proposal": proposals.get(lid, ""), "gone": gone.get(lid, ""),
             "honey": honey.get(lid, []), "pool": lid in pool,
             "sources": catalogued,
             "home_order": order_of.get(h[0]) if h else None,
@@ -510,6 +518,13 @@ def render(out):
         lines.append("")
         for r in proposed:
             lines.append(f"- **{r['name']}**: {r['proposal']}")
+        lines.append("")
+    lost = [r for r in rows if r["status"] == "gone"]
+    if lost:
+        lines.append("**Out of the game on Ian's word**, so nothing gives them:")
+        lines.append("")
+        for r in lost:
+            lines.append(f"- **{r['name']}**: {r['gone']}")
         lines.append("")
     lines.append("**The starters** are wild, not gifted, and out of the gate tier. Scorbunny "
                  "is Route 204 north's home line, the reason to delay that capture (Ian's "

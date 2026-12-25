@@ -10,7 +10,6 @@
     ScriptEntry SnowpointCityGym_Entry3
     ScriptEntry SnowpointCityGym_Entry4
     ScriptEntry SnowpointCityGym_Entry5
-    ScriptEntry SnowpointCityGym_Entry6
     ScriptEntryEnd
 
 SnowpointCityGym_Entry0:
@@ -21,11 +20,6 @@ SnowpointCityGym_Entry1:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    CheckFlag FLAG_UNK_0x0958
-    GoToIf 1, SnowpointCityGym_01A4
-    GetLeagueVictories 32780
-    CompareVarToValue VAR_0x800C, 1
-    GoToIf 4, SnowpointCityGym_01AF
     CheckBadgeAcquired 6, VAR_0x800C
     CompareVarToValue VAR_0x800C, 1
     GoToIf 1, SnowpointCityGym_01DE
@@ -101,38 +95,8 @@ SnowpointCityGym_Entry5:
     CompareVarToValue VAR_0x800C, 0
     GoToIf 1, SnowpointCityGym_02C1
     GoTo SnowpointCityGym_027A
-SnowpointCityGym_Entry6:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message 18
-    ShowYesNoMenu VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, SnowpointCityGym_02F3
-    GoTo SnowpointCityGym_027A
 SnowpointCityGym_019E:
     SetFlag FLAG_HIDE_SNOWPOINT_CITY_CANDICE
-    End
-SnowpointCityGym_01A4:
-    Message 12
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-SnowpointCityGym_01AF:
-    Message 10
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    StartTrainerBattle 853, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, SnowpointCityGym_01F4
-    Message 11
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    SetFlag FLAG_UNK_0x0958
     End
 SnowpointCityGym_01DE:
     CheckFlag FLAG_RECEIVED_CANDICE_TM72
@@ -222,15 +186,5 @@ SnowpointCityGym_02C1:
     Warp 167, 11, 28, 1
     FadeScreen 6, 1, 1, 0
     WaitFadeScreen
-    ReleaseAll
-    End
-SnowpointCityGym_02F3:
-    CloseMessage
-    PlayCry SPECIES_HAPPINY, 0
-    WaitCry
-    HealParty
-    Message 19
-    WaitButton
-    CloseMessage
     ReleaseAll
     End

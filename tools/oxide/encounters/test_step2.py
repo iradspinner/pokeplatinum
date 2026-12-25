@@ -108,8 +108,10 @@ def main():
                     and by["Mesprit"]["status"] == "pool", by["Mesprit"]["status"]))
     proposed = [r["name"] for r in rows if r["status"] == "proposed"]
     pool = [r["name"] for r in rows if r["status"] == "pool"]
-    results.append(("every new legendary is in the pool or, for the two box legendaries, proposed",
-                    all(r["status"] in ("pool", "proposed") for r in rows
+    results.append(("every new legendary is in the pool or, for the two box legendaries, proposed; "
+                    "Latias and Latios went with Twinleaf's menu (Ian, 2026-12-25)",
+                    sorted(r["name"] for r in rows if r["status"] == "gone") == ["Latias", "Latios"]
+                    and all(r["status"] in ("pool", "proposed", "gone") for r in rows
                         if r["tier"] == "gate" and not r["non_wild"])
                     and sorted(proposed) == ["Xerneas", "Yveltal"]
                     and "Nihilego" in pool and "Guzzlord" in pool

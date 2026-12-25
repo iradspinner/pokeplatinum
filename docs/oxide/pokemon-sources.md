@@ -47,7 +47,7 @@ replace a slot:
 | 6, 7 | `daily_encounters` (Trophy Garden) or the Great Marsh daily | National Dex, or a running Safari Game |
 | 8, 9 | `ruby`..`leafgreen` | National Dex and that GBA cartridge in the slot |
 
-167 rows across 31 locations, generated 2026-12-24.
+167 rows across 31 locations, generated 2026-12-25.
 
 ## Rows by method
 
@@ -109,7 +109,7 @@ replace a slot:
 
 | Species | Method | Level | Conditions | Origin | On pick-list | Source |
 |---|---|---|---|---|---|---|
-| Shaymin | static battle | 30 | needs Oak's Letter and the Seabreak Path; in vanilla the Letter was a Mystery Gift item, here the Sandgem lab hands it over with the National Dex | vanilla | yes | `scripts_flower_paradise.s` |
+| Shaymin | static battle | 30 | needs Oak's Letter and the Seabreak Path; in vanilla the Letter was a Mystery Gift item, and here nothing gives it, so this is unreachable (Ian, 2026-12-25) | vanilla | yes | `scripts_flower_paradise.s` |
 
 ### Fullmoon Island
 
@@ -121,7 +121,7 @@ replace a slot:
 
 | Species | Method | Level | Conditions | Origin | On pick-list | Source |
 |---|---|---|---|---|---|---|
-| Arceus | static battle | 80 | needs the Azure Flute at the Spear Pillar; in vanilla the Flute was never distributed, here the Sandgem lab hands it over with the National Dex | vanilla | yes | `scripts_hall_of_origin.s` |
+| Arceus | static battle | 80 | needs the Azure Flute at the Spear Pillar; in vanilla the Flute was never distributed, and here nothing gives it, so this is unreachable (Ian, 2026-12-25) | vanilla | yes | `scripts_hall_of_origin.s` |
 
 ### Hearthome City
 
@@ -293,7 +293,7 @@ replace a slot:
 
 | Species | Method | Level | Conditions | Origin | On pick-list | Source |
 |---|---|---|---|---|---|---|
-| Darkrai | static battle | 50 | needs the Member Card for the Canalave sailor; in vanilla the Card was a Mystery Gift item, here the Sandgem lab hands it over with the National Dex | vanilla | yes | `scripts_newmoon_island_forest.s` |
+| Darkrai | static battle | 50 | needs the Member Card for the Canalave sailor; in vanilla the Card was a Mystery Gift item, and here nothing gives it, so this is unreachable (Ian, 2026-12-25) | vanilla | yes | `scripts_newmoon_island_forest.s` |
 
 ### Old Chateau
 

@@ -1444,6 +1444,8 @@ REBUILT_TRADES = {
 }
 
 TEXT_BANKS_SKIPPED = {
+    74: "the Oreburgh trade takes any Pokemon for a Vullaby, and its lines now say so "
+        "(Ian, 2026-12-25)",
     412: "species names decode identically; the bank differs only in bytes the decoder does not read",
     706: "Pokedex entries decode identically, same as species names",
     617: "trainer battle messages are keyed by TRMSG_* type per trainer, not by a flat bank index; "

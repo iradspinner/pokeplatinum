@@ -435,7 +435,8 @@ def empty_thirds(pool):
 def held_back(root):
     """{species: why} for the legendaries Ian keeps out of reach on purpose,
     from the availability plan's pool block: the pool's reserve, and the
-    third of any place the pool marks empty (Valor Cavern since 2026-09-27);
+    third of any place the pool marks empty (Valor Cavern since 2026-09-27),
+    and the plan's `gone` lines, whose only source he took out of the game;
     and {species: text} for the post-League proposals, which are sourced on
     paper while their scripts wait. R12 reports these as warnings with the
     reason, so an error is a line nobody has decided about."""
@@ -457,6 +458,9 @@ def held_back(root):
                 continue
             why = f"in the pool third of {place}, which holds no legendary until {until}"
         for sp in species:
+            held.setdefault(sp, why)
+    for sp, why in (plan.get("gone") or {}).items():
+        if not sp.startswith("_"):
             held.setdefault(sp, why)
     proposals = {sp: text for sp, text in (plan.get("proposals") or {}).items()
                  if not sp.startswith("_")}
