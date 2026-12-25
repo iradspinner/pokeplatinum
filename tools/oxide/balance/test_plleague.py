@@ -198,6 +198,10 @@ def the_climb(st, six):
         setattr(league, name, f)
     check("a practice that failed outright does not count against a six that did well on another",
           "best 0.000" in said[0] and "0.50 0.50 0.50 0.50 0.50" in said[1], str(said))
+    good = {tuple(t): [0.2 + 0.6 * ("a" in t)] * 5 for t in (("a", "b"), ("a", "c"), ("b", "c"), ("c", "d"), ("a", "d"))}
+    guess = league.member_worths(good)
+    check("a member that did well in other sixes is expected to again", guess(("a", "e")) > guess(("b", "e")) and
+          abs(guess(("a", "b")) - np.log(0.8) * 5) < 2, f"{guess(('a', 'e')):.2f} {guess(('b', 'e')):.2f}")
     check("no practice is the same one twice", len({p[:2] for p in played}) == len(played))
     check("what the leader's members learn is kept", best.fights[-1].moves[0] == taught and moves[six.team[0]] == taught, str(said))
 
