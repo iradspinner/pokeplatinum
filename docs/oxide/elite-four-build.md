@@ -6,7 +6,7 @@ Ian designs these five teams himself, one after another (from 2026-12-24). They 
 |---|---|
 | Aaron | locked in by Ian on 2026-12-24 ("lock it in as shown"), built on `claude/project-thread-mks9wx`, not landed |
 | Bertha | locked in by Ian on 2026-12-24, 4:54 pm, built on `claude/project-thread-mks9wx`, not landed |
-| Flint | his room's harsh sun is built on `claude/project-thread-mks9wx`; the team is in work with Ian |
+| Flint | locked in by Ian on 2026-12-25, 12:22 pm, built on `claude/project-thread-mks9wx`, not landed |
 | Lucian, Cynthia | waiting on Ian's designs |
 
 ## How the five are judged
@@ -77,6 +77,25 @@ The simulator does not know the Eject Button, so the search played Flygon as if 
 
 ## Flint
 
-The team is not decided. His room is: every battle in it starts in harsh sun that never runs out, as Bertha's start in a sandstorm (Ian, 2026-12-25: "let's go with the default Sun in the room because that just makes sense"). No Pokemon has to spend its ability on the sun. The room keeps its falling ash, since no map weather means harsh sun; the battle alone is told otherwise, in `src/field_battle_data_transfer.c`. The simulator reads the room from that code (`splits.battle_sun_maps`).
+A single battle in his room's permanent sun. The tags are Basic, Evaluate Attack and Expert; the old team's Weather tag is gone, since the room sets the sun.
 
-Played from a made save on 2026-12-25: the ash falls, Flint's battle opens with "The sunlight turned harsh!", and the Drought on his present Torkoal then has nothing to do.
+| Pokemon | Level | Item | Ability | Nature | Moves |
+|---|---|---|---|---|---|
+| Talonflame | 72 | Sharp Beak | Gale Wings | Jolly | Brave Bird, Flare Blitz, U-turn, Will-O-Wisp |
+| Heat Rotom | 72 | Sitrus Berry | Levitate | Modest | Overheat, Thunderbolt, Volt Switch, Will-O-Wisp |
+| Ninetales | 73 | Wise Glasses | Magic Guard | Timid | Flamethrower, Dazzling Gleam, Solar Beam, Calm Mind |
+| Steelix | 73 | Leftovers | Solid Rock | Impish | Earthquake, Stone Edge, Gyro Ball, Curse |
+| Blacephalon | 72 | Expert Belt | Beast Boost | Hasty | Mind Blown, Shadow Ball, Psychic, Calm Mind |
+| Charizard | 74 | Lum Berry | Blaze | Adamant | Dragon Dance, Dragon Claw, Fire Punch, Earthquake |
+
+**What Ian decided.** He picked the crux first, Steelix, and the six is built back from it. Over two boxes, 23 Pokemon can come in on Steelix and win. Thirteen of them are Grass types, none is a Fire type, and the rest of the team burns them down. The six is his own draft with Heat Rotom in place of Altaria. Steelix is the only member with no Fire type. He set Blacephalon to level 72, because Mind Blown off 151 Special Attack "is pretty disgusting", and Charizard is the ace at 74. Ninetales was checked against four others in its slot and was the hardest of them; its Solar Beam stops the Garganacl that beats Talonflame, Rotom and Charizard.
+
+**The room.** Every battle in it starts in harsh sun that never runs out, as Bertha's start in a sandstorm (Ian, 2026-12-25: "let's go with the default Sun in the room because that just makes sense"). No Pokemon has to spend its ability on the sun. The room keeps its falling ash, since no map weather means harsh sun; the battle alone is told otherwise, in `src/field_battle_data_transfer.c`. The simulator reads the room from that code (`splits.battle_sun_maps`).
+
+| Check | Result |
+|---|---|
+| The room, from a made save | The ash falls, and the battle opens with "The sunlight turned harsh!" |
+| 42 fights in the real engine, in the sun, the player's moves at random | Every member came in and every move came out. Solar Beam never needed its charging turn, and the sun never faded. Mind Blown takes 90 of Blacephalon's HP each time and can knock it out |
+| The search, playing to lose nobody, boxes 1 and 2 | Nobody down in 83 and 88 fights of 100 |
+
+That number says nothing about the wear Flint puts on the fights after him.
