@@ -23,6 +23,12 @@ than this, this still applies.
 - Do not assume Ian is the expert on a question he asked. Answer it.
 - Annotate code in plain English: what it does and why, not what the syntax is.
 
+- Name the side in anything about the trainer AI, its rules or its odds: "the
+  player's Pokemon", "the trainer's Pokemon" (the one the AI is choosing a move
+  for) and "a Pokemon on the trainer's bench". Never "you", "the user" or "a
+  teammate". "Ally" is for double battles only, and means the other Pokemon on
+  the same side of the field (Ian, 2026-12-25).
+
 ## Patterns that mark text as machine-written; do not use them
 
 - Filler: "it's worth noting", "it is important to note", "notably",
