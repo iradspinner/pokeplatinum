@@ -231,7 +231,11 @@ for _who in ("ARTICUNO", "CRESSELIA", "PHEROMOSA"):
     scene(f"Acuity Cavern holds {_who.title()}", ("volkner", "acuity_cavern", 14, 12, "up"), "&UXIE", says=[f"{_who} disappeared deep into its cavern..."],
           undo=[("VAR_LEGENDARY_POOL_ACUITY_SPECIES", "SPECIES_" + _who)])
 scene("Verity Cavern is empty while the roamers are off", ("volkner", "verity_cavern", 12, 15, "up"), "", absent=["MESPRIT"])
-scene("Mindy's trade", ("candice", "snowpoint_city_west_house", 4, 7, "up"), "&MINDY", says=["SUICUNE"], party=["SPECIES_SNOVER"] * 2)
+scene("Mindy's trade", ("candice", "snowpoint_city_west_house", 4, 7, "up"), "&MINDY &MINDY", says=["SUICUNE", "Is SUICUNE seeing lots of new places"], never=["Give it back"], party=["SPECIES_SNOVER"] * 2)
+scene("Oreburgh's trade", ("gardenia", "oreburgh_city_north_house_1f", 11, 8, "up"), "&SCHOOL_KID_F &SCHOOL_KID_F", says=["for my VULLABY?", "Be nice to my VULLABY!"],
+      never=["MACHOP", "DITTO"], party=["SPECIES_BIDOOF"] * 2)
+scene("Eterna's trade", ("fantina", "eterna_city_condominiums_1f", 5, 6, "up"), "&NINJA_BOY &NINJA_BOY", says=["for my POPPLIO?", "balloons out of water", "Is that POPPLIO I traded you"],
+      never=["BUIZEL", "CHATOT"], party=["SPECIES_BIDOOF"] * 2)
 scene("the Meister's trade", ("volkner", "route_226_house", 4, 7, "up"), "&MEISTER &MEISTER", says=["MELOETTA"], party=["SPECIES_FINNEON"] * 2)
 # What the base ROM added and Ian took out (2026-12-25). Each person's tile is free to walk onto.
 for _map, _x, _z in (("twinleaf_town", 117, 870), ("twinleaf_town", 106, 880), ("route_201", 118, 848), ("route_201", 119, 848),
@@ -462,7 +466,7 @@ scene("the Oreburgh Gate man's TM", ("roark@oreburgh_gate_1f", "oreburgh_gate_1f
 scene("the Oreburgh Gate man sees the Coal Badge", ("gardenia", "oreburgh_gate_1f", 7, 22, "up"), "&HIKER", says=["City\u2019s Gym Badge!", "smash small boulders"])
 scene("Cynthia's two Brick Breaks in Eterna", ("gardenia@eterna_city_gym", "eterna_city", 303, 522, "right"), "right play", says=["Brick Break"], gets={"ITEM_TM31": 2},
       undo=[("VAR_ETERNA_CITY_STATE", 1)])
-scene("Fantina's two Strengths", ("fantina@hearthome_city_gym_leader_room", "hearthome_city_gym_leader_room", 4, 12, "up"), "&FANTINA", says=["Strength"],
+scene("Fantina's two Strengths", ("fantina@hearthome_city_gym_leader_room", "hearthome_city_gym_leader_room", 4, 12, "up"), "&FANTINA", says=["Strength", "level cap is now set to 39"], never=["move tutors"],
       beats=["TRAINER_LEADER_FANTINA"], gets={"ITEM_HM04": 2})
 scene("the Route 204 teacher's Lum Berry", ("fantina", "route_204_north", 191, 678, "up"), "&ACE_TRAINER_F &ACE_TRAINER_F", gets={"ITEM_LUM_BERRY": 1},
       undo=["FLAG_RECEIVED_ROUTE_204_NORTH_TM78"])
