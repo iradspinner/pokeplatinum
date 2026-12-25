@@ -53,7 +53,7 @@ LAST = len(SLUGS) - 1
 RUNS, UNLUCKY = 300, 100             # whole runs a reading plays
 RACE = dict(top=24, first=((3, 16), (8, 12)), new=((3, 12), (8, 8)), breed=24, generations=5,
             last=((32, 12),), keep=12, step=3)         # each "fight" of the race is all five
-CLIMB = dict(generations=12, breed=100, look=5, new=10, keep=6, tries=3, tune=(3, 7))
+CLIMB = dict(generations=24, breed=400, new=10, keep=6, tries=3, tune=(5, 11, 17))
 KEEP = 0.6                           # what of the odds a member lost leaves, before they are read
 LOSS = 0.06                          # the most the search makes of a lost fight, for the damage done
 SCREENED = 28                        # catches the sixes on paper are drawn from, the best against each enemy added
@@ -484,35 +484,52 @@ def _trial_job(args):
     return float(np.mean([chance(i, r, by_count()) for r in rows])), fell
 
 
-def member_worths(doors, pull=1.0):
-    """What the practised sixes say each member is worth: a function from a six
-    to its log odds of the whole League, each door's odds put down to its six
-    members alone (ridge regression, `pull` towards the average)."""
+def member_worths(doors, rng, pull=3.0):
+    """What the practised sixes say each member is worth: a function that
+    draws one opinion of it, and returns how that opinion rates a six (its log
+    odds of the whole League). A six's odds are put down to its members alone
+    (ridge regression, `pull` towards the average). Each draw is one opinion
+    the results leave open (Thompson sampling), so a member seen once or never
+    is tried now and then, and one seen often is taken at its record."""
     members = {k: j for j, k in enumerate(sorted({k for team in doors for k in team}))}
     has = np.zeros((len(doors), len(members)))
     for row, team in zip(has, doors):
         row[[members[k] for k in team]] = 1
     logs = np.log(np.maximum(np.array(list(doors.values())), 0.02)).sum(1)
-    has_mean, mean = has.mean(0), logs.mean()
-    worth = np.linalg.solve((has - has_mean).T @ (has - has_mean) + pull * np.eye(len(members)), (has - has_mean).T @ (logs - mean))
-    usual = mean - has_mean @ worth
-    return lambda team: float(usual + sum(worth[members[k]] for k in team if k in members))
+    apart, mean = has - has.mean(0), logs.mean()
+    sure = np.linalg.inv(apart.T @ apart + pull * np.eye(len(members)))
+    worth = sure @ (apart.T @ (logs - mean))
+    spread = max(0.5, float(np.sqrt(np.sum((logs - mean - apart @ worth) ** 2) / max(len(doors) - 1, 1))))
+    root = np.linalg.cholesky(sure) * spread
+
+    def opinion(open_minded=True):
+        drawn = worth + root @ rng.normal(size=len(worth)) if open_minded else worth
+        usual, unseen = mean - has.mean(0) @ drawn, {}
+
+        def of(k):
+            if k in members:
+                return drawn[members[k]]
+            return unseen.setdefault(k, rng.normal(0, spread / pull ** 0.5) if open_minded else 0.0)
+        return lambda team: float(usual + sum(of(k) for k in team))
+    return opinion
 
 
 def climb(pool, sixes, slots, moves, known, seed, log, how=CLIMB, kept=None):
     """The sixes that do best once they have practised, best first. Each new
     one is a good one with a member changed: mostly the member that falls most,
     and mostly for a catch from the trainer's own six (`known`) or one that
-    does well on paper, against the trainer the six does worst against. Only
-    the likeliest are practised: half are the ones an unpractised player does
-    best with, half the ones whose members have done best in other sixes.
+    does well on paper, against the trainer the six does worst against. Which
+    of them practise goes by how their members have done in other sixes. (What
+    an unpractised player makes of a six said nothing about it: over 120 sixes
+    on box 1 its ranking had a correlation of 0.00 with the odds after
+    practice, where the members' record had 0.44.)
 
     One practice can fail outright (Cynthia once won 0 and 94 percent with one
     six), so the leaders practise again each time, up to `tries`, and a door
     counts at its best. After the generations in `tune` the leader's moves are
     tuned, and what its members learn, the sixes after it use. `kept` is
     given a record of every six that practised."""
-    st, keys, rng = _JOB["fights"][0][0], slots.keys, random.Random(seed)
+    st, keys, rng, dice = _JOB["fights"][0][0], slots.keys, random.Random(seed), np.random.default_rng(seed)
     ends = np.cumsum([0] + [len(bk) for _st, bk, _f in _JOB["fights"]])
     margins = np.clip(slots.upper(), -3, 3)
     against = [[slots.slot_of[k] for k in had] * 2 + [slots.slots[j] for j in np.argsort(-margins[:, a:b].sum(1))[:12]]
@@ -553,10 +570,8 @@ def climb(pool, sixes, slots, moves, known, seed, log, how=CLIMB, kept=None):
     trial(sixes)
     note("practised race")
     for g in range(how["generations"]):
-        parents, new = leaders(), {}
-        for _ in range(400):
-            if len(new) >= how["breed"]:
-                break
+        parents, new = leaders(), []
+        for _ in range(how["breed"]):
             team = parents[min(int(rng.expovariate(0.7)), len(parents) - 1)]
             out = rng.choices(team, [1 + 4 * fell[team][st["pokemon"][k]["species"]] / PROOF / tried[team] for k in team])[0]
             worst = rng.choices(range(len(SLUGS)), [1.02 - w for w in doors[team]])[0]
@@ -565,18 +580,17 @@ def climb(pool, sixes, slots, moves, known, seed, log, how=CLIMB, kept=None):
             if into in rest or into == slots.slot_of[out]:
                 continue
             six = slots.team(rest + [into])
-            if order(six) not in doors and not plteam.overspent(st, [slots.cost[k] for k in six]):
-                new[order(six)] = make(order(six), moves)
-        looked = pool.map(_race_job, [(six, range(41_000, 41_000 + how["look"]), {}) for six in new.values()], chunksize=1)
-        look, guess = {t: float(np.mean([r[0] for r in rows])) for t, (rows, *_x) in zip(new, looked)}, member_worths(doors)
-        by_look, by_guess = (sorted(new, key=f, reverse=True) for f in (look.get, guess))
-        picked = list(dict.fromkeys(t for pair in zip(by_look, by_guess) for t in pair))[:how["new"]]
-        before = {t: guess(t) for t in picked}
-        trial([new[t] for t in picked])
+            if order(six) not in doors and order(six) not in new and not plteam.overspent(st, [slots.cost[k] for k in six]):
+                new.append(order(six))
+        opinion, picked = member_worths(doors, dice), []
+        for _ in range(min(how["new"], len(new))):
+            picked.append(max((t for t in new if t not in picked), key=opinion()))
+        guess = opinion(open_minded=False)
+        guessed = {t: guess(t) for t in picked}
+        trial([make(t, moves) for t in picked])
         if kept is not None:
-            kept.extend({"climb": g + 1, "team": [plteam.member_name(st["pokemon"][k]) for k in t], "look": round(look[t], 4),
-                         "guess": round(before[t], 3), "ranks": [by_look.index(t), by_guess.index(t)],
-                         "odds": [round(w, 3) for w in doors[t]]} for t in picked)
+            kept.extend({"climb": g + 1, "team": [plteam.member_name(st["pokemon"][k]) for k in t],
+                         "guess": round(guessed[t], 3), "odds": [round(w, 3) for w in doors[t]]} for t in picked)
         trial([all_of[t] for t in leaders() if tried[t] < how["tries"]])
         if g in how["tune"]:
             taught(leaders()[0])

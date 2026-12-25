@@ -190,7 +190,7 @@ def the_climb(st, six):
     spends, league.plteam.spends = league.plteam.spends, lambda st, k: collections.Counter()
     league._trial_job, league.tune = trial, tune
     said = []
-    how = dict(generations=2, breed=0, look=1, new=1, keep=1, tries=2, tune=(1,))
+    how = dict(generations=2, breed=0, new=1, keep=1, tries=2, tune=(1,))
     pool = types.SimpleNamespace(map=lambda f, jobs, chunksize=1: [f(j) for j in jobs])
     best = league.climb(pool, [six], slots, moves, [{}] * 5, 1, said.append, how)[0]
     league.plteam.spends = spends
@@ -199,9 +199,11 @@ def the_climb(st, six):
     check("a practice that failed outright does not count against a six that did well on another",
           "best 0.000" in said[0] and "0.50 0.50 0.50 0.50 0.50" in said[1], str(said))
     good = {tuple(t): [0.2 + 0.6 * ("a" in t)] * 5 for t in (("a", "b"), ("a", "c"), ("b", "c"), ("c", "d"), ("a", "d"))}
-    guess = league.member_worths(good)
-    check("a member that did well in other sixes is expected to again", guess(("a", "e")) > guess(("b", "e")) and
-          abs(guess(("a", "b")) - np.log(0.8) * 5) < 2, f"{guess(('a', 'e')):.2f} {guess(('b', 'e')):.2f}")
+    opinion = league.member_worths(good, np.random.default_rng(1))
+    guess, draws = opinion(open_minded=False), [opinion() for _ in range(200)]
+    check("a member that did well in other sixes is expected to again", guess(("a", "e")) > guess(("b", "e")),
+          f"{guess(('a', 'e')):.2f} {guess(('b', 'e')):.2f}")
+    check("but one never seen is given a chance now and then", 0 < sum(d(("b", "e")) > d(("a", "b")) for d in draws) < 100)
     check("no practice is the same one twice", len({p[:2] for p in played}) == len(played))
     check("what the leader's members learn is kept", best.fights[-1].moves[0] == taught and moves[six.team[0]] == taught, str(said))
 
