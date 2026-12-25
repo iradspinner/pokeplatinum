@@ -385,8 +385,8 @@ for _ability, (_save, _lead, _wanted) in DRAWN.items():
 
 
 for _with in (True, False):
-    @check(f"Suction Cups {'in front' if _with else 'away'}", ("fantina", "route_203", 220, 749, "right"), bag={"ITEM_OLD_ROD": 1}, register="ITEM_OLD_ROD",
-           party=[("SPECIES_OCTILLERY", None, "ABILITY_SUCTION_CUPS", 0)] * _with + ["SPECIES_SNORLAX"])
+    @check(f"Sticky Hold {'in front' if _with else 'away'}", ("fantina", "route_203", 220, 749, "right"), bag={"ITEM_OLD_ROD": 1}, register="ITEM_OLD_ROD",
+           party=[("SPECIES_MUK", None, "ABILITY_STICKY_HOLD", 0)] * _with + ["SPECIES_SNORLAX"])
     def bites(game, there=_with):
         met = wild.fish(game, 16)
         seen = sum(m is not None for m in met)

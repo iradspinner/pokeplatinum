@@ -486,6 +486,7 @@ for _pick, _trainer, _team in (("PIPLUP", "TURTWIG", ("GRENINJA", "TURTONATOR"))
           "right*2 play right*3", starter="SPECIES_" + _pick, says=["sent out STARAPTOR"] + [f"sent out {m}" for m in _team])
 scene("Eterna City to Route 205 and back", ("fantina@eterna_city", "eterna_city", 291, 533, "left"), "left*10 wait !west right*10 wait !east", ends="eterna_city", at=(291, 533), beats=[])
 scene("Route 212 South to Pastoria and back", ("wake@pastoria_city", "route_212_south", 572, 848, "right"), "right*10 wait !east left*10 wait !west", ends="route_212_south", at=(572, 848), beats=[])
+scene("the King's Rock hidden in Pastoria", ("wake@pastoria_city", "pastoria_city", 582, 857, "right"), "talk", gets={"ITEM_KINGS_ROCK": 1})
 
 
 def three_fell(made, level, trainer):

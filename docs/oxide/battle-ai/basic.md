@@ -386,7 +386,7 @@ Every script bug below is present in vanilla Platinum, at the line given on `mai
 | Seed Sower (269) | Cloud Nine | Arboliva | nothing in Basic |
 | Purifying Salt (272) | Color Change | Nacli line | nothing in Basic |
 | Toxic Debris (295) | Inner Focus | Glimmet, Glimmora | nothing in Basic |
-| Sharpness (292) | Trace | Kleavor | nothing in Basic |
+| Sharpness (292) | Trace | Kleavor, Lurantis | nothing in Basic |
 
 Worse collisions are waiting in the id table for species that do not carry them yet: Protosynthesis (281) becomes Wonder Guard, Quark Drive (282) Levitate, As One (266, 267) Volt Absorb and Water Absorb, Wind Rider (274) Flash Fire, Sword of Ruin (285) Clear Body, Earth Eater (297) Water Veil, Transistor (262) Damp, Curious Medicine (261) Sturdy, Quick Draw (259) Speed Boost. A Protosynthesis target, once revealed, would draw -12 on every attack that is not super effective. The fix was to widen `battlerAbilities` to u16, which moves every later field of `AIContext`; that struct lives in the battle context, not the save. Done on 2026-09-22 (`ai_context.h` line 28, marked "Oxide:").
 
