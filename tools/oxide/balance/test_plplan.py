@@ -5,8 +5,11 @@ exact outcomes against the turn sampled at real odds.
     PYTHONPATH=. python3 -m tools.oxide.balance.test_plplan
 """
 import collections
+import os
 import random
 import sys
+import threading
+import time
 
 from . import fightai
 from . import fightsim as fs
@@ -422,6 +425,25 @@ def keys_hold_held_states():
           all(all(v) for v in out.values()), str(out))
 
 
+def _who(i):
+    time.sleep(0.01)
+    return i, os.getpid()
+
+
+def workers_replaced():
+    """A long run's workers are replaced, and only while nothing else runs: a
+    League reading of 2026-12-25 froze after a worker was forked beside the
+    pool's own threads."""
+    beside = []
+    os.register_at_fork(before=lambda: beside.append(threading.active_count()))
+    with plplan.fork_pool(2, jobs=3) as pool:
+        rounds = [pool.map(_who, range(n), chunksize=1) for n in (4, 4, 13)]
+    workers = {pid for r in rounds for _i, pid in r}
+    check("every job is done once and in order", [[i for i, _p in r] for r in rounds] == [list(range(n)) for n in (4, 4, 13)])
+    check("the workers are replaced after their share of jobs", len(workers) >= 8, str(len(workers)))
+    check("no worker is forked while another thread runs", set(beside) == {1}, str(sorted(set(beside))))
+
+
 def main():
     print("the planner's pieces")
     pick_odds_rules()
@@ -439,6 +461,7 @@ def main():
     keys_hold_held_states()
     copycat_water_sport_picked()
     sports_idle_by_type()
+    workers_replaced()
     print(f"\n{sum(RESULTS)}/{len(RESULTS)} passed")
     return 0 if all(RESULTS) else 1
 

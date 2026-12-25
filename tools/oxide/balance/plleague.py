@@ -939,7 +939,7 @@ def read(run, seed, procs=None, log=print, out_dir=None, how=None, runs=()):
         f"{len(before)} sixes from earlier runs; "
         f"fights are played in {'C' if quick else 'Python'}")
     t = time.time()
-    with plplan.fork_pool(procs or plplan.pool_size(), jobs=6) as pool:
+    with plplan.fork_pool(procs or plplan.pool_size(), jobs=25) as pool:
         raced = pick.race(st, tops, slots, moves, pool, seed, log, how.get("race", RACE), _race_job, lambda team: make(team, moves))
         took["race"] = time.time() - t
         t = time.time()
@@ -1055,7 +1055,7 @@ def again(was, run, seed, procs=None, log=print):
     player = [dict(pick.load_player(os.path.join(there, f"player-{slug}.npz")), setup=f) for slug, f in zip(SLUGS, six.fights)]
     onward, looks = old["onward"], plfast.READING["looks"]
     n, hard = len(old["runs"]["real"]), len(old["runs"]["unlucky"])
-    with plplan.fork_pool(procs or plplan.pool_size(), jobs=6) as pool:
+    with plplan.fork_pool(procs or plplan.pool_size(), jobs=25) as pool:
         def rows():
             return (all_runs(pool, six, range(3_000_000, 3_000_000 + n), onward, player, looks),
                     all_runs(pool, six, range(4_000_000, 4_000_000 + hard), onward, player, looks, "unlucky"))

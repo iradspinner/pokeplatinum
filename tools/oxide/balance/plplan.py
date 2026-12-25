@@ -1431,11 +1431,47 @@ def fork_pool(procs, jobs=None):
     """A pool of forked workers. The prepared fight is frozen first, so the
     collector never touches its objects in a worker and they stay shared.
     Using them still copies them bit by bit, so a long run has its workers
-    replaced after so many `jobs`."""
+    replaced after about so many `jobs` each (Workers)."""
+    if jobs:
+        return Workers(procs, jobs)
     import gc
     gc.collect()
     gc.freeze()
-    return mp.get_context("fork").Pool(procs, maxtasksperchild=jobs)
+    return mp.get_context("fork").Pool(procs)
+
+
+class Workers:
+    """A pool whose workers are all replaced at once, while none of them works.
+    multiprocessing's own way (maxtasksperchild) forks each new worker from a
+    thread while other threads run, and a lock one of them holds at that moment
+    is never released in the new worker. A League reading stopped like that on
+    2026-12-25, six minutes in, and sat idle for an hour and a half."""
+
+    def __init__(self, procs, jobs):
+        self.procs, self.most, self.had, self.pool = procs, procs * jobs, 0, None
+
+    def map(self, job, todo, chunksize=1):
+        todo, out, lot = list(todo), [], self.most * chunksize
+        for at in range(0, len(todo), lot):
+            now = todo[at:at + lot]
+            if self.pool is None or self.had and self.had + len(now) / chunksize > self.most:
+                self.stop()
+                self.pool = fork_pool(self.procs)
+            self.had += len(now) / chunksize
+            out += self.pool.map(job, now, chunksize)
+        return out
+
+    def stop(self):
+        if self.pool is not None:
+            self.pool.terminate()
+            self.pool.join()
+        self.pool, self.had = None, 0
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *_exc):
+        self.stop()
 
 
 _JOB = {}
