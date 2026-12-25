@@ -336,19 +336,18 @@
             "y": 0
         },
         {
-            "id": "LOCALID_OBJECT_31",
-            "clone_id": 31,
-            "graphics_id": "OBJ_EVENT_GFX_MAID",
+            "id": "LOCALID_OBJECT_30",
+            "graphics_id": "OBJ_EVENT_GFX_DUMMY_075",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "0",
-            "script": 34,
+            "hidden_flag": "FLAG_HIDE_TELEPORT_ABRA",
+            "script": 33,
             "initial_dir": 1,
             "data": [  ],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 686,
-            "z": 612,
+            "x": 715,
+            "z": 611,
             "y": 0
         },
         {
@@ -499,21 +498,6 @@
             "movement_range_z": 0,
             "x": 695,
             "z": 613,
-            "y": 0
-        },
-        {
-            "id": "LOCALID_OBJECT_30",
-            "graphics_id": "OBJ_EVENT_GFX_DUMMY_075",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_HIDE_TELEPORT_ABRA",
-            "script": 33,
-            "initial_dir": 1,
-            "data": [  ],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 715,
-            "z": 611,
             "y": 0
         }
     ],

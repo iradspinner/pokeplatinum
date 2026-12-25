@@ -112,11 +112,7 @@
     },
     {
       "id": "HearthomeCityGymLeaderRoom_Text_12",
-      "en_US": [
-        "{COLOR 2}The level cap is now set to 39.{COLOR 0}\r",
-        "You now have access to more\n",
-        "move tutors, check your Pocket PC!\r"
-      ]
+      "en_US": "{COLOR 2}The level cap is now set to 39.{COLOR 0}\r"
     },
     {
       "id": "HearthomeCityGymLeaderRoom_Text_13",

@@ -37,8 +37,6 @@ PokemonLeagueChampionRoom_Entry1:
     CallIf 1, PokemonLeagueChampionRoom_0128
     Message 2
     CloseMessage
-    CheckFlag FLAG_GAME_COMPLETED
-    CallIf 1, PokemonLeagueChampionRoom_0136
     ApplyMovement 0, PokemonLeagueChampionRoom_Movement_0150
     WaitMovement
     ApplyMovement LOCALID_PLAYER, PokemonLeagueChampionRoom_Movement_015C
@@ -82,12 +80,6 @@ PokemonLeagueChampionRoom_011A:
     Return
 PokemonLeagueChampionRoom_0128:
     CreateJournalEvent 12, 870, 0, 0, 0
-    Return
-PokemonLeagueChampionRoom_0136:
-    SetVarFromValue VAR_OBJ_GFX_ID_6, 100
-    SetFlag FLAG_UNK_0x0A66
-    Message 4
-    CloseMessage
     Return
     .balign 4, 0
 

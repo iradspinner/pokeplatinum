@@ -8,7 +8,6 @@
     ScriptEntry Empty_Entry1
     ScriptEntry Empty_Entry2
     ScriptEntry Empty_Entry3
-    ScriptEntry Empty_Entry4
     ScriptEntryEnd
 
 Empty_Entry0:
@@ -36,25 +35,6 @@ Empty_Entry1:
     GoToIf 1, Empty_0212
     GoTo Empty_0244
 Empty_Entry2:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    CheckFlag FLAG_UNK_0x0A66
-    GoToIf 0, Empty_024A
-    CheckFlag FLAG_UNK_0x0955
-    GoToIf 1, Empty_024A
-    Message 111
-    WaitButton
-    CloseMessage
-    StartTrainerBattle 58, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, Empty_0255
-    SetFlag FLAG_UNK_0x0955
-    Message 111
-    WaitButton
-    CloseMessage
-    ReleaseAll
     End
 Empty_Entry3:
     PlaySE SE_CONFIRM_sseq_3
@@ -77,27 +57,6 @@ Empty_Entry3:
     CompareVarToValue VAR_0x8008, 2
     GoToIf 1, Empty_0212
     GoTo Empty_0244
-Empty_Entry4:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    CheckFlag FLAG_UNK_0x0A66
-    GoToIf 0, Empty_029A
-    CheckFlag FLAG_UNK_0x0954
-    GoToIf 1, Empty_02A5
-    Message 115
-    WaitButton
-    CloseMessage
-    StartTrainerBattle 59, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, Empty_0255
-    SetFlag FLAG_UNK_0x0954
-    Message 116
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
 Empty_018D:
     Message 107
     SetFlag FLAG_UNK_0x0A6A
@@ -147,16 +106,6 @@ Empty_0244:
     CloseMessage
     ReleaseAll
     End
-Empty_024A:
-    Message 111
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-Empty_0255:
-    BlackOutFromBattle
-    ReleaseAll
-    End
 Empty_025B:
     Message 107
     SetFlag FLAG_UNK_0x0A69
@@ -172,17 +121,5 @@ Empty_0268:
     Warp 211, 12, 36, 1
     FadeScreen 6, 1, 1, 0
     WaitFadeScreen
-    ReleaseAll
-    End
-Empty_029A:
-    Message 113
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-Empty_02A5:
-    Message 114
-    WaitButton
-    CloseMessage
     ReleaseAll
     End

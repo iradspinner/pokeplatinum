@@ -508,6 +508,29 @@ for _stem, _why in (("scripts_wayward_cave_1f", "Mira asks first, brings out Tea
     _why += " (Ian, 2026-12-25)"
     DIVERGED[_stem] = DIVERGED[_stem] + "; then " + _why if _stem in DIVERGED else _why
 
+# What the base ROM added for after the League is gone, since the game ends at
+# the Hall of Fame, and so are its training maids, its healing Happinies and
+# the candy clown (Ian, 2026-12-25).
+for _stems, _why in (
+    (("oreburgh_city", "eterna_city", "hearthome_city", "veilstone_city", "pastoria_city",
+                 "canalave_city", "snowpoint_city", "sunyshore_city", "pokemon_league", "pokemon_day_care"),
+                "the maid who trained the party is gone"),
+    (("oreburgh_city_gym", "eterna_city_gym", "hearthome_city_gym_leader_room", "veilstone_city_gym",
+                 "pastoria_city_gym", "canalave_city_gym", "snowpoint_city_gym", "sunyshore_city_gym_room_3"),
+                "the healing Happiny is gone, and the leader no longer offers a rematch"),
+    (("twinleaf_town",), "the esper's fifteen legendary battles and the Rare Candy clown are gone"),
+    (("route_201",), "the deliveryman and his briefcase of starters are gone"),
+    (("empty", "resort_area", "stark_mountain_room_1", "turnback_cave_giratina_room"), "the superboss is gone"),
+    (("battleground",), "nobody offers a battle any more"),
+    (("hearthome_city_pokemon_fan_club",), "the clown whose gift went before is gone"),
+    (("pokemon_league_champion_room",), "the line about superbosses and resets is gone"),
+    (("sandgem_town_pokemon_research_lab",), "Prof. Oak no longer gives the items that open Arceus, Darkrai and Shaymin"),
+):
+    for _stem in _stems:
+        _stem = f"scripts_{_stem}"
+        _said = f"{_why} (Ian, 2026-12-25)"
+        DIVERGED[_stem] = f"{DIVERGED[_stem]}; then {_said}" if _stem in DIVERGED else _said
+
 
 def prefix_for(stem):
     return "".join(part.capitalize() for part in stem.split("_"))

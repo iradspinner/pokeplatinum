@@ -10,7 +10,6 @@
     ScriptEntry HearthomeCityGymLeaderRoom_Entry3
     ScriptEntry HearthomeCityGymLeaderRoom_Entry4
     ScriptEntry HearthomeCityGymLeaderRoom_Entry5
-    ScriptEntry HearthomeCityGymLeaderRoom_Entry6
     ScriptEntryEnd
 
 HearthomeCityGymLeaderRoom_Entry0:
@@ -67,15 +66,6 @@ HearthomeCityGymLeaderRoom_Entry5:
     CheckFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
     GoToIf 1, HearthomeCityGymLeaderRoom_0142
     End
-HearthomeCityGymLeaderRoom_Entry6:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message 13
-    ShowYesNoMenu VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, HearthomeCityGymLeaderRoom_0253
-    GoTo HearthomeCityGymLeaderRoom_024D
 HearthomeCityGymLeaderRoom_0102:
     ApplyMovement 0, HearthomeCityGymLeaderRoom_Movement_026A
     WaitMovement
@@ -99,11 +89,6 @@ HearthomeCityGymLeaderRoom_0142:
     ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
     End
 HearthomeCityGymLeaderRoom_0154:
-    CheckFlag FLAG_UNK_0x095C
-    GoToIf 1, HearthomeCityGymLeaderRoom_020D
-    GetLeagueVictories 32780
-    CompareVarToValue VAR_0x800C, 1
-    GoToIf 4, HearthomeCityGymLeaderRoom_0218
     CheckBadgeAcquired 4, VAR_0x800C
     CompareVarToValue VAR_0x800C, 1
     GoToIf 1, HearthomeCityGymLeaderRoom_Entry3
@@ -138,45 +123,8 @@ HearthomeCityGymLeaderRoom_0154:
     ClearFlag FLAG_HIDE_HEARTHOME_CITY_ROUTE_209_GATE_RIVAL
     Message 3
     GoTo HearthomeCityGymLeaderRoom_Entry1
-HearthomeCityGymLeaderRoom_020D:
-    Message 11
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-HearthomeCityGymLeaderRoom_0218:
-    Message 9
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    StartTrainerBattle 860, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, HearthomeCityGymLeaderRoom_0247
-    Message 10
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    SetFlag FLAG_UNK_0x095C
-    End
-HearthomeCityGymLeaderRoom_0247:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-HearthomeCityGymLeaderRoom_024D:
-    CloseMessage
-    ReleaseAll
-    End
-HearthomeCityGymLeaderRoom_0253:
-    CloseMessage
-    PlayCry SPECIES_HAPPINY, 0
-    WaitCry
-    HealParty
-    Message 14
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
+    .balign 4, 0
+
 HearthomeCityGymLeaderRoom_Movement_026A:
     FaceWest 4
     FaceNorth 4

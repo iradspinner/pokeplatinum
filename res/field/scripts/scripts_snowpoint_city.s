@@ -169,21 +169,6 @@ SnowpointCity_Entry12:
     GoToIf 1, SnowpointCity_0504
     GoTo SnowpointCity_0536
 SnowpointCity_Entry13:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message 29
-    ShowYesNoMenu VAR_0x800C
-    CompareVarToValue VAR_0x800C, 1
-    GoToIf 1, SnowpointCity_053C
-    GetPartyCount VAR_0x8001
-    CountPartyMonsBelowLevelThreshold VAR_0x8002, 55
-    SubVar VAR_0x8001, VAR_0x8002
-    CompareVarToValue VAR_0x8001, 0
-    GoToIf 2, SnowpointCity_0547
-    Message 30
-    CloseMessage
-    Call SnowpointCity_0552
     End
 SnowpointCity_Entry14:
     PlaySE SE_CONFIRM_sseq_3
@@ -371,24 +356,6 @@ SnowpointCity_0536:
     CloseMessage
     ReleaseAll
     End
-SnowpointCity_053C:
-    Message 31
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-SnowpointCity_0547:
-    Message 33
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-SnowpointCity_0552:
-    StartTrainerBattle 214, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, SnowpointCity_0625
-    GoTo SnowpointCity_062B
 SnowpointCity_056F:
     Message 0
     CloseMessage
@@ -440,16 +407,6 @@ SnowpointCity_060B:
     ApplyMovement LOCALID_PLAYER, SnowpointCity_Movement_06FE
     WaitMovement
     Return
-SnowpointCity_0625:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-SnowpointCity_062B:
-    Message 32
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
 SnowpointCity_0636:
     WaitTime 30, VAR_0x800C
     ClearFlag FLAG_HIDE_SNOWPOINT_CITY_CANDICE

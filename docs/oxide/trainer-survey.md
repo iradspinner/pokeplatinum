@@ -36,8 +36,8 @@ Deoxys, Rayquaza) and Steven (Skarmory, Claydol, Aggron, Cradily, Armaldo,
 Metagross). The scripts start them by number at the Resort Area, Stark
 Mountain, Turnback Cave and Mt. Coronet. The base ROM's PC reset that let
 them be fought again is gone from every PC (Ian's Pocket PC rulings,
-4e6209dab). Stark Mountain's last room has lost its
-legendary; Steven, in its first room, stays.
+4e6209dab). All five are gone from the maps (Ian, 2026-12-25), since the game
+ends at the Hall of Fame. Their teams stay in the data, where nothing starts them.
 
 ## 149 rematch teams nobody can reach
 
@@ -62,7 +62,7 @@ the newer species in on purpose (Ian, 2026-09-27).
   to 75) and the Elite Four's and Cynthia's rematches (83 to 90) are post-game.
 - The Maids called "Experiencia" (slots 208 to 222) are the base ROM's
   experience and Day Care training battles: Blissey teams from level 12 to
-  100, and level 1 teams.
+  100, and level 1 teams. Nobody offers them any more (Ian, 2026-12-25).
 - The 12 "unused" early teams (levels 3 to 7) are Platinum's own leftovers.
 
 ## What the placed teams show (2026-09-27)

@@ -21,8 +21,6 @@
     ScriptEntry Route201_Entry13
     ScriptEntry Route201_Entry14
     ScriptEntry Route201_Entry15
-    ScriptEntry Route201_Entry16
-    ScriptEntry Route201_Entry17
     ScriptEntryEnd
 
 Route201_Entry0:
@@ -222,32 +220,6 @@ Route201_Entry15:
     CompareVarToValue VAR_0x8004, 113
     GoToIf 1, Route201_064B
     End
-Route201_Entry16:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    GetLeagueVictories 32780
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, Route201_065B
-    Message 68
-    WaitButton
-    ClearFlag FLAG_UNK_0x0A9A
-    CloseMessage
-    End
-Route201_Entry17:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    GetLeagueVictories 32780
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, Route201_066A
-    CheckFlag FLAG_UNK_0x0A9A
-    GoToIf 1, Route201_066A
-    GetPartyCount VAR_0x800C
-    CompareVarToValue VAR_0x800C, 6
-    GoToIf 1, Route201_0675
-    Message 66
-    CloseMessage
-    GoTo Route201_0680
 Route201_03BB:
     SetVarFromValue OBJ_GFX_VARS_START, 97
     End
@@ -414,45 +386,6 @@ Route201_064B:
     ApplyMovement 2, Route201_Movement_0D86
     WaitMovement
     GoTo Route201_0857
-Route201_065B:
-    Message 63
-    SetFlag FLAG_UNK_0x0A9A
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-Route201_066A:
-    Message 67
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-Route201_0675:
-    Message 64
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-Route201_0680:
-    FadeScreen 6, 1, 0, 0
-    WaitFadeScreen
-    StartChooseStarterScene
-    SaveChosenStarter
-    ReturnToField
-    FadeScreen 6, 1, 1, 0
-    WaitFadeScreen
-    GetPlayerStarterSpecies SCRIPT_LOCAL_VARS_START
-    GivePokemon 32768, 5, 0, VAR_0x800C
-    @ Oxide: the post-game briefcase's starter takes the same met location as
-    @ the first. It joins the end of the party, which had a free slot.
-    GetPartyCount VAR_0x8004
-    SubVar VAR_0x8004, 1
-    SetPartyMonMetLocation VAR_0x8004, LocationNames_Text_RowansBriefcase
-    Message 69
-    CloseMessage
-    WaitButton
-    ReleaseAll
-    End
 Route201_06B7:
     BufferRivalName 0
     Message 2
@@ -813,6 +746,8 @@ Route201_0C19:
     WaitFadeScreen
     ReleaseAll
     End
+    .balign 4, 0
+
 Route201_Movement_0C6E:
     WalkOnSpotFastSouth 1
     EmoteExclamationMark 1

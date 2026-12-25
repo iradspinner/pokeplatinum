@@ -356,21 +356,6 @@ EternaCity_Entry27:
     ReleaseAll
     End
 EternaCity_Entry28:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message 43
-    ShowYesNoMenu VAR_0x800C
-    CompareVarToValue VAR_0x800C, 1
-    GoToIf 1, EternaCity_08FF
-    GetPartyCount VAR_0x8001
-    CountPartyMonsBelowLevelThreshold VAR_0x8002, 25
-    SubVar VAR_0x8001, VAR_0x8002
-    CompareVarToValue VAR_0x8001, 0
-    GoToIf 2, EternaCity_090A
-    Message 44
-    CloseMessage
-    Call EternaCity_0915
     End
 EternaCity_Entry29:
     PlaySE SE_CONFIRM_sseq_3
@@ -604,24 +589,6 @@ EternaCity_089A:
     CompareVarToValue VAR_0x800C, 3
     GoToIf 1, EternaCity_0C6E
     End
-EternaCity_08FF:
-    Message 45
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-EternaCity_090A:
-    Message 47
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-EternaCity_0915:
-    StartTrainerBattle 209, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, EternaCity_0C86
-    GoTo EternaCity_0C8C
 EternaCity_0932:
     Message 48
     SetFlag FLAG_UNK_0x0A86
@@ -825,16 +792,6 @@ EternaCity_0C6E:
     ApplyMovement LOCALID_PLAYER, EternaCity_Movement_111A
     WaitMovement
     GoTo EternaCity_0E08
-EternaCity_0C86:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-EternaCity_0C8C:
-    Message 46
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
 EternaCity_0C97:
     ApplyMovement 12, EternaCity_Movement_112A
     WaitMovement
@@ -987,6 +944,8 @@ EternaCity_0E68:
     SetVarFromValue VAR_ETERNA_CITY_STATE, 1
     ReleaseAll
     End
+    .balign 4, 0
+
 EternaCity_Movement_0F0A:
     WalkOnSpotNormalWest 1
     EndMovement
