@@ -30,6 +30,7 @@ ENDGAMES = 120       # made-up positions for each number of enemies left
 ROUNDS = 10
 FIGHTS = 48          # practice fights a round
 WANDER = 0.12        # how often practice plays an option other than its best
+LEAD_LOOKS = 24      # looks to pick a practice fight's lead, where it may change
 EXTRA = 4            # outcomes drawn to judge a choice's luck
 FIT = 24000          # graph positions a lesson uses at most
 ENDINGS = 8000       # fight positions kept for lessons, newest first
@@ -192,13 +193,19 @@ class Trained:
         return plfast.new_search(start or s.start, features or s.features, self.value, s.hints, seed=1)
 
 
-def practise(st, team, boss_keys, flags, lead, seed=0, rounds=ROUNDS, fights=FIGHTS, endgames=ENDGAMES, log=None):
-    """A Trained player for this six, moves, items and lead."""
+def practise(st, team, boss_keys, flags, lead, seed=0, rounds=ROUNDS, fights=FIGHTS, endgames=ENDGAMES, log=None,
+             start=None, starts=None, worth=None):
+    """A Trained player for this six, moves, items and lead. A fight with
+    others behind it (plleague) hands in its opening, `starts`, which gives
+    each practice fight the openings it may start from, one for each lead,
+    and `worth`, the search's own idea of what an ending is worth."""
     t0 = time.process_time()
     plplan.reset()
-    start = plfast.opening(st, team, boss_keys, flags, lead)
+    start = start or plfast.opening(st, team, boss_keys, flags, lead)
     rng = random.Random(seed)
     s = plfast.new_search(start, plfast.Features(st, team, boss_keys), seed=seed + 1, keep=True, extra=EXTRA)
+    for name, v in (worth or {}).items():
+        setattr(s, name, v)
     lessons = Lessons(s, seed)
     for foes in range(1, len(start.b.mons) + 1):
         for _ in range(endgames):
@@ -209,11 +216,15 @@ def practise(st, team, boss_keys, flags, lead, seed=0, rounds=ROUNDS, fights=FIG
     for r in range(rounds):
         won = 0
         for _ in range(fights):
-            w, rows, worth = lesson(s, start, 10 ** 6 + seed * 10 ** 5 + played)
+            here = start
+            if starts:
+                here = starts(rng)
+                here = here[plfast.best_lead(s, here, LEAD_LOOKS)]
+            w, rows, ends = lesson(s, here, 10 ** 6 + seed * 10 ** 5 + played)
             played += 1
             won += w
             lessons.rows += rows
-            lessons.worth += worth
+            lessons.worth += ends
             s.pack()
         err = lessons.teach(6, RATE[0] * (RATE[1] / RATE[0]) ** (r / max(1, rounds - 1)))
         out.rounds.append(won / fights)

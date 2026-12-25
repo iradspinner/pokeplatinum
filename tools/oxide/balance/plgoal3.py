@@ -255,7 +255,7 @@ def place(slug):
         if z not in zo:
             continue
         known = True
-        if own and lo <= zo[z] <= hi:
+        if own and lo <= int(zo[z]) <= hi:    # a zone with no catch of its own sits just after the one before
             at.append(zo[z])
             continue
         same = [o for o, n in own if n.startswith(z)]
@@ -527,14 +527,15 @@ def takes(path_of, items, gender, fixed):
     return out
 
 
-def with_spares(st, keys, boss_keys, recs):
+def with_spares(st, keys, boss_keys, recs, mine=None):
     """The box with a second version of each member whose picks need a TM too
     few to go round: the same Pokemon without the TMs in dispute. So the
     team search can give a single TM to one member and still field the
-    others. The picks are the screen's own (plteam.pick_moves), worked out
+    others. `mine` is what each move does to each enemy, worked out here
+    unless handed in (plleague's covers five fights). The picks are the screen's own (plteam.pick_moves), worked out
     again without each TM found in dispute until none is."""
     have = st["copies"]
-    mine, _theirs, _speed = plteam.matchups(st, keys, boss_keys)
+    mine = mine or plteam.matchups(st, keys, boss_keys)[0]
     tm = {k: r["by_machine"] for k, r in zip(keys, recs)}
     out = set()             # the TMs in dispute
 

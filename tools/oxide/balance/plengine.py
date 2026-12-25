@@ -122,7 +122,7 @@ class Search:
         raise AttributeError(name)
 
     def __setattr__(self, name, v):
-        if name in ("value", "extra") and self.__dict__.get("e"):
+        if name in ("value", "extra", "lost", "hurt", "onward", "explore", "fresh") and self.__dict__.get("e"):
             self._set(name, v)
         else:
             self.__dict__[name] = v

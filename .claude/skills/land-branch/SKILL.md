@@ -33,7 +33,10 @@ asks.
 3. Several small branches can land as one. Cut a landing branch from
    `origin/oxide`, merge each in, push it, and land it once, for one gate
    instead of several.
-4. Check that nothing else is using the main checkout, since the gate reads it
+4. After a night on which the whole game was read, its numbers wait on a branch
+   `claude/reading-<commit>` (`plwatch`). Merge the newest one that `oxide`
+   lacks into the branch being landed.
+5. Check that nothing else is using the main checkout, since the gate reads it
    and nobody should edit there while it runs: `git status` is clean, and
    `ps -C bash -o pid,args | grep merge-branch` shows no other landing.
 
@@ -78,7 +81,12 @@ because the gate reads that tree; work in a worktree.
    that command). The page's files update on a reload, but the Python
    process does not, and a new page against an old server fails.
 3. Report the new head and the pass count in the thread.
-4. Update the tracker's first page, and move a finished block to the
+4. The script then reads every boss again on what landed, with the sixes of
+   the last reading (Ian, 2026-12-24). Wait on the pid it prints, one to five
+   minutes, and report `~/oxide-trials/goal3/quick.log`: the bosses that got
+   harder or easier with their numbers, or that none moved. A landing that
+   cannot change a fight reads nothing, and the log says so.
+5. Update the tracker's first page, and move a finished block to the
    archive.
 
 ## Shortcuts

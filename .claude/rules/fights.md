@@ -160,6 +160,16 @@ running or changing the scorer.
 - A gauntlet section is read with one six. HP and status are restored between
   its fights and PP is not, a fainted member stays out, and a faint weighs
   double.
+- **The League is scored as one thing** (Ian, 2026-12-24): the odds of beating
+  the Elite Four and Cynthia with the same six, never one of the five alone.
+  Between the fights the player may heal, restore PP from the run's limited
+  Ethers and Elixirs, spend a TM to write over a move, change who leads and
+  change held items. Nothing comes out of the PC, and a fainted Pokemon stays
+  fainted. A Pokemon may walk in already poisoned or burned on purpose, for Guts
+  and the like, and a six for the League is looked for with that in mind. One
+  member's reading may well look easy, since an early death is a near-certain
+  loss later: never hold it against a fight like Cyrus 3. Leppa Berries wait for
+  the later look at berries.
 - When Ian corrects a fact a tool gets wrong, fix the tool, with a test that
   fails first, and log it in the findings log.
 - The scorer's good play must arise from search over the real simulator, never

@@ -260,9 +260,9 @@ def damage_of(b, att, dfn, mv, crit, top, roll=None, share=None):
         mult *= 0.5
     if att.ability == "Guts" and att.status:
         mult *= 1.5
-    if att.ability == "Flash Fire" and mv.type == "Fire" and not att.flash_fire:
+    if att.ability == "Flash Fire" and not att.flash_fire and fs.strikes_as_fire(b, att, mv):
         mult *= 2 / 3        # the calculator's row has Flash Fire always lit (fightsim's Battle.damage)
-    elif att.gas_stash == "Flash Fire" and att.flash_fire and mv.type == "Fire":
+    elif att.gas_stash == "Flash Fire" and att.flash_fire and fs.strikes_as_fire(b, att, mv):
         mult *= 1.5          # lit, it burns on under the gas (BATTLEMON_FLASH_FIRE); the twin's row lacks it
     if att.side == "p" and fs.booster_fifth(b, att, mv):
         # The player's own booster, its rows item-free (fightsim.booster_fifth,
@@ -641,7 +641,7 @@ def multi_hit(b, att, mv, dfn, first, hits, trainer):
     if rolls[-1] <= 0:
         if dfn.ability in fs.ZEROING and fs.effectiveness(b.st["chart"], mv.type, dfn.types) > 0:
             fs.reveal(dfn)
-            if dfn.ability == "Flash Fire" and mv.type == "Fire":
+            if dfn.ability == "Flash Fire" and fs.strikes_as_fire(b, att, mv):
                 dfn.flash_fire = True
             fs.absorb(b, att, dfn, mv)
         return None
@@ -942,7 +942,7 @@ def attack(b, att, mv, dfn, first):
             return
         if dfn.ability in fs.ZEROING and fs.effectiveness(b.st["chart"], mv.type, dfn.types) > 0:
             fs.reveal(dfn)           # an absorbing ability, Levitate or Wonder Guard took it
-            if dfn.ability == "Flash Fire" and mv.type == "Fire":
+            if dfn.ability == "Flash Fire" and fs.strikes_as_fire(b, att, mv):
                 dfn.flash_fire = True
             fs.absorb(b, att, dfn, mv)   # and a heal or a stage for the ones that give one
         return

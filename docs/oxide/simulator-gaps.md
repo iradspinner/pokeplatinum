@@ -167,7 +167,7 @@ Batches 14b and 15 found these gaps outside the list and left them for Ian, who 
 | Flame Burst's splash (left for the first reading of a double battle, Ian, 2026-10-21) | Oxide's AFTER_MOVE_HIT_STATE_FLAME_BURST takes a sixteenth of the target's partner's maximum HP | not in the simulator |
 | Both sides' Quick Claws under Trick Room (found by batch 16, for Ian; no fight reaches it today) | when both claws fire, BattleSystem_CompareBattlerSpeed puts the faster first, reading Trick Room only in its last branch | perfectline._turn sorts by the Speeds it negated under Trick Room, so the slower goes first |
 | Recycle and a trainer's item twin (found by batch 16, for Ian; no fight reaches it today) | Recycle gives back the item its user last used up | fightsim.recycle puts the item back without mark_unheld, so a trainer whose rows had moved to its item twin, which holds nothing, keeps reading the twin |
-| Flash Fire and the type a move hits with (found by batch 16, for Ian; no fight reaches it today) | the absorb check reads the type the battle set for the move (battleCtx->moveType), so a move the battle makes Fire lights it | the simulator lights and boosts Flash Fire only on a move whose own type is Fire |
+| Flash Fire and the type a move hits with (fixed 2026-12-24, as Flint came to be read; found by batch 16) | the absorb check reads the type the battle set for the move (battleCtx->moveType), so a move the battle makes Fire lights it | the simulator lights and boosts Flash Fire only on a move whose own type is Fire |
 
 ## Moves, by effect
 

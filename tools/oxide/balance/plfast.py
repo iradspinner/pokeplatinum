@@ -38,15 +38,20 @@ import numpy as np
 
 from . import fightai, fightsim as fs, perfectline as pl, plplan, plteam
 
-LOOKS = 16           # looks ahead for each decision; 80 played no better
+LOOKS = 16           # looks ahead for each decision, in practice and the race
 FAINT = 0.025        # what a faint costs in a won fight
 PROGRESS = 0.15      # the most a lost fight is worth, for the damage done
 STALLED = 0.1        # a fight still going at the turn cap
 DISCOUNT = 0.996     # a turn later is worth a little less, so it does not dawdle
 EXPLORE = 0.06       # the extra an option gets for being tried less often
+FRESH = 0.5          # an option tried n times draws from up to n ** FRESH outcomes
 CAUTION = 0.05       # what a thinly tried option gives up when one is chosen
 TURN_CAP = 150
 DEPTH_CAP = 80
+# A trained player's reading, by play on every boss (2026-12-24): it knows the
+# fight, so it gains from looking further, from a new outcome at each look and
+# from less trying for its own sake. Practice under these learns worse.
+READING = {"looks": 160, "explore": 0.035, "fresh": 1.0}
 CROWDED = 25000      # positions kept before a reading's graph starts afresh
 PLAYER = os.path.join(os.path.dirname(os.path.abspath(__file__)), "plfast_player.npz")
 
@@ -65,6 +70,12 @@ def in_c(fn):
         there = getattr(search, "run", None)
         return there(fn, args, kw) if there else fn(search, *args, **kw)
     return run
+
+
+def for_reading(search):
+    """This search set to look as a reading does (READING)."""
+    search.explore, search.fresh = READING["explore"], READING["fresh"]
+    return search
 
 
 def new_search(start, features, value=None, hints=None, seed=0, keep=False, extra=0, kind=None):
@@ -482,11 +493,18 @@ class Search:
         self.nodes, self.turns, self.looks = {}, 0, 0
         self.packer = Packer(start) if keep else None
         self.loose = []          # kept positions not packed since they were made or last used
+        # A fight with others behind it (plleague): what a loss is worth at
+        # the least, what the damage done adds, and what winning is worth by
+        # who is left standing, a bit for each member. None: the last fight.
+        self.lost, self.hurt, self.onward = 0.0, PROGRESS, None
+        self.explore, self.fresh = EXPLORE, FRESH
 
     def result(self, b):
         """What a finished fight is worth."""
         if not b.p.alive():
-            return PROGRESS * (1 - plplan.foe_left(b))
+            return self.lost + self.hurt * (1 - plplan.foe_left(b))
+        if self.onward is not None:
+            return self.onward[sum(1 << i for i, m in enumerate(b.p.mons) if m.hp > 0)]
         return 1.0 - FAINT * sum(1 for m in b.p.mons if m.hp <= 0)
 
     def judge(self, x, b):
@@ -633,10 +651,11 @@ class Search:
         if k == 1:
             return 0
         lg = math.log(nd.n + 2)
-        fresh, best, at = EXPLORE * math.sqrt(lg), -9.0, 0
+        explore = self.explore
+        fresh, best, at = explore * math.sqrt(lg), -9.0, 0
         for i in nd.order[:min(k, self.OPEN + int(self.OPEN_MORE * math.sqrt(nd.n)))]:
             n = nd.tried[i]
-            v = nd.q[i] + EXPLORE * math.sqrt(lg / n) + nd.prior[i] / (n + 1) if n else nd.v + nd.prior[i] + fresh
+            v = nd.q[i] + explore * math.sqrt(lg / n) + nd.prior[i] / (n + 1) if n else nd.v + nd.prior[i] + fresh
             if v > best:
                 best, at = v, i
         return at
@@ -651,7 +670,7 @@ class Search:
             i = self.pick(nd)
             outs = nd.out[i]
             path.append((nd, i))
-            if len(outs) < (nd.tried[i] + 1) ** 0.5:
+            if len(outs) < (nd.tried[i] + 1) ** self.fresh:
                 child, new = self.draw(nd, i)
                 outs.append(child)
                 if new:
@@ -718,7 +737,7 @@ def play(search, start, seed, looks=LOOKS, luck="real", wander=0.0):
     """One fight on its own dice, the search choosing: {"won", "deaths",
     "turns", "worth", "faints" [(fainted, enemy out)], "visited" [(node,
     option)], "at" [(turn, luck so far)], "luck", "line" [(turn, Pokemon,
-    choice)]}. `luck` is the world's ("real" or "unlucky"), the search always
+    choice)], "left" [each member's (HP, status, item, PP)]}. `luck` is the world's ("real" or "unlucky"), the search always
     reckoning at real odds. `wander` is how often practice plays some other
     option than its best, so that it learns about those too.
 
@@ -785,8 +804,9 @@ def play(search, start, seed, looks=LOOKS, luck="real", wander=0.0):
         settle(False)
     won = b.p.alive() and not b.b.alive()
     return {"won": bool(won), "deaths": sum(1 for m in b.p.mons if m.hp <= 0), "turns": b.turn,
-            "worth": search.result(b) if won or not b.p.alive() else STALLED, "faints": faints,
-            "visited": visited, "at": at, "luck": luck_, "line": line}
+            "worth": search.result(b) if won or not b.p.alive() else search.lost + search.hurt * STALLED / PROGRESS,
+            "faints": faints, "visited": visited, "at": at, "luck": luck_, "line": line,
+            "left": [(m.hp, m.status, m.item, dict(m.pp)) for m in b.p.mons]}
 
 
 @in_c
@@ -795,10 +815,9 @@ def read_one(search, start, seed, looks=LOOKS, luck="real"):
     return {k: v for k, v in play(search, start, seed, looks, luck).items() if k != "visited"}
 
 
-@in_c
-def race_fight(search, starts, seed, looks):
-    """(worth, won, faints, lead) of one fight led by whoever looks best from
-    these openings, one for each lead, after `looks` looks spread over them."""
+def _lead(search, starts, looks):
+    """Which of these openings, one for each lead, looks best after `looks`
+    looks spread over them."""
     roots = [search.get(plplan.clone(b), False)[0] for b in starts]
     tried = [1] * len(roots)
     for _ in range(looks):
@@ -806,7 +825,19 @@ def race_fight(search, starts, seed, looks):
         i = max(range(len(roots)), key=lambda i: roots[i].v + EXPLORE * math.sqrt(lg / tried[i]))
         search.sim(roots[i])
         tried[i] += 1
-    lead = max(range(len(roots)), key=lambda i: roots[i].v - CAUTION / math.sqrt(tried[i]))
+    return max(range(len(roots)), key=lambda i: roots[i].v - CAUTION / math.sqrt(tried[i]))
+
+
+@in_c
+def best_lead(search, starts, looks):
+    """_lead, for a caller that plays the fight itself."""
+    return _lead(search, starts, looks)
+
+
+@in_c
+def race_fight(search, starts, seed, looks):
+    """(worth, won, faints, lead) of one fight led by whoever looks best."""
+    lead = _lead(search, starts, looks)
     r = play(search, starts[lead], seed)
     return r["worth"], r["won"], r["deaths"], lead
 

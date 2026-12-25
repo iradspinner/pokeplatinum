@@ -1,0 +1,227 @@
+"""The League read as one fight (plleague), on Mars five times over with the
+hand six: what is carried from door to door, and what an ending is worth.
+
+    PYTHONPATH=. python3 -m tools.oxide.balance.test_plleague
+"""
+import json
+import os
+import random
+import sys
+import tempfile
+
+from . import fightsim as fs, plengine, plfast, plfastpick as pick, plgoal3 as goal, plleague as league, test_plfast
+
+RESULTS = []
+
+
+def check(name, ok, detail=""):
+    RESULTS.append(bool(ok))
+    print(f"  {'ok  ' if ok else 'FAIL'}  {name:78} {detail}", flush=True)
+
+
+def five():
+    """The hand six as a Six, with Mars at every door."""
+    st, team, boss_keys, flags = test_plfast.fight()
+    st = dict(st, copies={"ITEM_TM01": 1}, item_stock={"boosters": {}, "Leftovers": 1, "Sitrus Berry": 2, "Macho Brace": 0})
+    league._JOB.update(fights=[(st, boss_keys, flags)] * 5, refills={"ITEM_ELIXIR": 1, "ITEM_MAX_ETHER": 1})
+    setup = pick.Setup(team, tuple(tuple(st["moves"][k]) for k in team), (None,) * 6, 0)
+    return st, league.Six(team, (setup,) * 5, (None,) * 6, 0)
+
+
+def left(st, six, **odd):
+    """How a fight ended for each member: whole and unhurt but for `odd`."""
+    out = []
+    for i, k in enumerate(six.team):
+        hp, status, item, pp = odd.get(f"m{i}", (10, None, None, {}))
+        out.append((hp, status, item, dict({m: fs.move(m).pp for m in six.fights[0].moves[i]}, **pp)))
+    return out
+
+
+def the_doors(st, six):
+    first = six.fights[0].moves[0]
+    worn = {m: 1 for m in first}
+    six = six._replace(status=("psn", "brn", None, None, None, None))
+    end = left(st, six, m0=(3, "psn", None, worn), m1=(9, None, None, {}), m2=(0, None, None, {}), m3=(5, "par", None, {}))
+    c = league.between(league.fresh(six), end, six.fights[0], 4)
+    check("a fainted member stays fainted, the others stand", c["up"] == [True, True, False, True, True, True])
+    check("a poison carried in on purpose is kept, one that was cured is gone, a new one is healed",
+          c["status"] == ["psn"] + [None] * 5, str(c["status"]))
+    check("one Elixir fills all four worn moves and leaves the stock", c["used"] == 1 and c["refills"]["ITEM_ELIXIR"] == 0
+          and all(c["pp"][0][m] >= min(fs.move(m).pp, 11) for m in first), str(c["refills"]))
+    dry = dict(league.fresh(six), refills={})
+    worn_out = league.between(dry, end, six.fights[0], 4)
+    check("with none left, worn moves stay worn", all(worn_out["pp"][0][m] == 1 for m in first) and worn_out["used"] == 0)
+    s, bases = league.seated(1, six)
+    doors = league.door(bases, six.fights[1], worn_out, s)
+    b = doors[0][1]
+    check("the fallen cannot lead", [lead for lead, _b in doors] == [0, 1, 3, 4, 5])
+    check("the living walk in whole, the fallen down", [m.hp for m in b.p.mons] == [m.maxhp if i != 2 else 0 for i, m in enumerate(b.p.mons)])
+    check("statuses and worn PP walk in with them", b.p.mons[0].status == "psn" and b.p.mons[3].status is None
+          and all(b.p.mons[0].pp[m] == 1 for m in first))
+    check("the opening itself is left as it was", all(m.hp == m.maxhp and m.status is None for m in bases[0].p.mons))
+    holds = six._replace(fights=tuple(f._replace(held=("Sitrus Berry", "Sitrus Berry") + (None,) * 4) for f in six.fights))
+    s, bases = league.seated(0, holds)
+    ate = left(st, holds, m1=(9, None, "Sitrus Berry", {}))
+    c = league.between(league.fresh(holds), ate, holds.fights[0], 4)
+    items = [m.item for m in league.door(bases, holds.fights[1], c, s)[0][1].p.mons]
+    check("a Sitrus Berry eaten is one fewer for the fights after", c["eaten"] == 1 and items[:2].count("Sitrus Berry") == 1,
+          str(items[:2]))
+
+
+def the_worth(st, six):
+    onward = [[0.0] + [0.05 * league.SIZE[m] for m in range(1, 64)] for _ in range(4)]
+    w = league.worths(0, onward)
+    check("a loss is worth less than any win, however few are left", w["lost"] + w["hurt"] < min(w["onward"][1:]))
+    check("small odds are stretched until all six standing are worth 1", w["onward"][63] == 1
+          and abs((w["onward"][7] - league.LOSS) / (1 - league.LOSS) - 0.5) < 1e-9)
+    steep = [[0.0] + [0.1 ** (6 - league.SIZE[m]) for m in range(1, 64)] for _ in range(4)]
+    bent = league.worths(0, steep)["onward"]
+    check("where a member lost costs nine tenths, the player is told KEEP, and the order stays",
+          abs((bent[31] - league.LOSS) / (1 - league.LOSS) - league.KEEP) < 1e-9 and bent[63] > bent[31] > bent[15] > bent[7])
+    s, bases = league.seated(0, six)
+    b = league.door(bases, six.fights[0], league.arriving(six, 0b000111), s)[0][1]
+    for m in b.b.mons:
+        m.hp = 0
+    was, plfast.ENGINE = plfast.ENGINE, None                        # only the Python search can be asked these
+    plain, search = plfast.Search(b, None), plfast.Search(b, None)
+    for name, v in w.items():
+        setattr(search, name, v)
+    check("a win is worth what its survivors make of the rest", search.result(b) == w["onward"][0b000111])
+    check("with nothing behind it, a win is 1 less the faints", plain.result(b) == 1 - 3 * plfast.FAINT)
+    _s, _b, shared = league.table(0, six, league.SHARED, onward)
+    check("the unpractised player meets each fight as a single one, as its network was taught",
+          shared.onward is None and shared.hurt == plfast.PROGRESS)
+    plfast.ENGINE = was
+    end = {"won": True, "left": left(st, six, m1=(0, None, None, {}), m4=(0, None, None, {}))}
+    check("the odds carried back are the survivors' own, a loss's are none, and beating Cynthia is all of it",
+          league.chance(0, end, onward) == onward[0][0b101101] and league.chance(0, dict(end, won=False), onward) == 0
+          and league.chance(league.LAST, end, onward) == 1)
+    got = {m: (0.9 * 4 if league.SIZE[m] > 4 else 0.4 * 4, 4) for m in league.MASKS}
+    got[63] = (0.0, 4)                                              # an unlucky few fights with all six standing
+    t = league.smoothed(got)
+    check("one member more is never worth less", all(t[m] >= t[m & ~(1 << i)] - 1e-6 for m in league.MASKS for i in range(6)
+                                                     if m >> i & 1 and m != 1 << i), f"{t[1]:.2f} to {t[63]:.2f}")
+    rng = random.Random(1)
+    down = [[6 - league.SIZE[league.standing(i, rng)] for _ in range(200)] for i in range(5)]
+    check("practice meets Aaron with all six, and later doors with fewer", max(down[0]) == 0
+          and all(sum(a) < sum(b) for a, b in zip(down, down[1:])) and max(map(max, down)) == 3,
+          " ".join(f"{sum(d) / 200:.1f}" for d in down))
+    return onward
+
+
+def the_runs(st, six, onward):
+    rows = league.runs(six, range(6), onward)
+    n = league.numbers(rows)
+    ups = [[f["up"] for f in r["fights"]] for r in rows]
+    check("nobody comes back between fights", all(b & ~a == 0 for u in ups for a, b in zip(u, u[1:])))
+    check("a run ends where it is lost, or after the fifth", all(all(f["won"] for f in r["fights"][:-1]) and (
+        r["won"] == (len(r["fights"]) == 5 and r["fights"][-1]["won"])) for r in rows))
+    check("faints add up over the run", all(r["deaths"] == sum(len(f["faints"]) for f in r["fights"]) for r in rows),
+          f"{n['won']:.0%} of runs won, {n['faints']:.2f} faints a run")
+    check("the same dice give the same runs", [r["worth"] for r in league.runs(six, range(6), onward)] == [r["worth"] for r in rows])
+    if plfast.ENGINE:
+        plengine.stop()
+        slow = league.runs(six, range(2), onward)
+        plengine.start()
+        quick = league.runs(six, range(2), onward)
+        key = lambda q: [(q["won"], q["deaths"], [(f["up"], f["lead"], f["turns"]) for f in q["fights"]])]
+        check("the runs in C are the Python's", list(map(key, slow)) == list(map(key, quick)))
+
+
+def the_six(st, six):
+    k = six.team[0]
+    st = dict(st, pokemon=dict(st["pokemon"], **{k: dict(st["pokemon"][k], by_machine={six.fights[0].moves[0][0]: "ITEM_TM01"},
+                                                         evolved_with=[])}))
+    st["pokemon"].update({q: dict(st["pokemon"][q], by_machine={}, evolved_with=[]) for q in six.team[1:]})
+    was, league._JOB["fights"] = league._JOB["fights"], [(st, *league._JOB["fights"][0][1:])] * 5
+    check("a TM used in all five fights is one TM", not league.too_many(six))
+    st["pokemon"][six.team[1]]["by_machine"] = {six.fights[0].moves[1][0]: "ITEM_TM01"}
+    check("two members cannot share it", league.too_many(six))
+    late = league._with(six, 0, ("Tackle",) * 4, 3)
+    check("a move written over at the fourth door is there before it", [f.moves[0] == six.fights[0].moves[0] for f in late.fights]
+          == [True] * 3 + [False] * 2)
+    league._JOB["fights"] = was
+    info = {"a": {"types": ["Steel"]}, "b": {"types": ["Fighting"]}}
+    mons = {"a": {"ability": "Guts"}, "b": {"ability": "Guts"}}
+    fake = {"info": info, "pokemon": mons}
+    check("a Guts Pokemon walks in burned, a Steel type cannot be poisoned",
+          league.first_status(fake, "b") == "brn" and not league.can_have(fake, "a", "psn"))
+
+
+def the_answers():
+    """The six each trainer's own reading picked, found again in the League's box."""
+    recs = [{"area": "Route 201", "caught": "SPECIES_STARLY", "moves": ["Fly", "Roost", "Brave Bird", "U-turn"]},
+            {"area": "Route 201", "caught": "SPECIES_STARLY", "hold": {"SPECIES_STARAVIA": 40}, "moves": ["Fly", "Roost", "Brave Bird"]},
+            {"area": "Route 202", "caught": "SPECIES_SHINX", "moves": ["Crunch"]}]
+    use = lambda r: {"area": r["area"], "caught": r["caught"], "hold": r.get("hold") or {}, "take": {}}
+    was = goal.box_dir
+    with tempfile.TemporaryDirectory() as d:
+        goal.box_dir = lambda run, slug, seed: os.path.join(d, slug)
+        os.makedirs(os.path.join(d, "flint"))
+        with open(os.path.join(d, "flint", "result.json"), "w") as fh:
+            json.dump({"chosen": [use(recs[1]), use(recs[2])], "setup": {"moves": [["Fly", "Roost"], ["Bite"]]}}, fh)
+        got = league.proven("run", 1, {"keys": ["p0", "p1", "p2"], "recs": recs})
+        goal.box_dir = was
+    check("a trainer's own six is found by its catches, and only with moves it still knows",
+          got == [{}, {}, {"p1": ("Fly", "Roost")}, {}, {}], str(got))
+
+
+def the_climb(st, six):
+    """The search for the six, with made-up results in place of play."""
+    import collections
+    import types
+    import numpy as np
+    keys, moves = list(six.team), {k: tuple(st["moves"][k][:4]) for k in six.team}
+    slots = types.SimpleNamespace(keys=keys, slots=keys, slot_of={k: k for k in keys}, cost={}, st={"moves": {}, "pokemon": st["pokemon"]},
+                                  upper=lambda: np.zeros((len(keys), sum(len(bk) for _s, bk, _f in league._JOB["fights"]))),
+                                  team=lambda picked: tuple(picked))
+    played, taught = [], ("Tackle", "Growl", "Leer", "Ember")
+
+    def trial(job):
+        i, tried, seed = job
+        played.append((i, seed, tried.fights[-1].moves[0]))
+        lucky = seed % 100 != 0 or i != 4                      # the first practice against Cynthia fails outright
+        return (0.0 if not lucky else 0.9 if tried.fights[-1].moves[0] == taught else 0.5), collections.Counter()
+
+    def tune(_pool, was, _seed, _log, rounds=0):
+        return league._with(was, 0, taught, 0), []
+
+    had = {name: getattr(league, name) for name in ("_trial_job", "tune")}
+    spends, league.plteam.spends = league.plteam.spends, lambda st, k: collections.Counter()
+    league._trial_job, league.tune = trial, tune
+    said = []
+    how = dict(generations=2, breed=0, new=1, keep=1, tries=2, tune=(1,))
+    pool = types.SimpleNamespace(map=lambda f, jobs, chunksize=1: [f(j) for j in jobs])
+    best = league.climb(pool, [six], slots, moves, [{}] * 5, 1, said.append, how)[0]
+    league.plteam.spends = spends
+    for name, f in had.items():
+        setattr(league, name, f)
+    check("a practice that failed outright does not count against a six that did well on another",
+          "best 0.000" in said[0] and "0.50 0.50 0.50 0.50 0.50" in said[1], str(said))
+    good = {tuple(t): [0.2 + 0.6 * ("a" in t)] * 5 for t in (("a", "b"), ("a", "c"), ("b", "c"), ("c", "d"), ("a", "d"))}
+    opinion = league.member_worths(good, np.random.default_rng(1))
+    guess, draws = opinion(open_minded=False), [opinion() for _ in range(200)]
+    check("a member that did well in other sixes is expected to again", guess(("a", "e")) > guess(("b", "e")),
+          f"{guess(('a', 'e')):.2f} {guess(('b', 'e')):.2f}")
+    check("but one never seen is given a chance now and then", 0 < sum(d(("b", "e")) > d(("a", "b")) for d in draws) < 100)
+    check("no practice is the same one twice", len({p[:2] for p in played}) == len(played))
+    check("what the leader's members learn is kept", best.fights[-1].moves[0] == taught and moves[six.team[0]] == taught, str(said))
+
+
+def main():
+    quick = plengine.start()
+    st, six = five()
+    if quick:
+        plengine.prepare(st)
+    the_doors(st, six)
+    onward = the_worth(st, six)
+    the_runs(st, six, onward)
+    the_six(st, six)
+    the_answers()
+    the_climb(st, six)
+    print(f"{sum(RESULTS)} of {len(RESULTS)} checks passed")
+    return 0 if all(RESULTS) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

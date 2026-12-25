@@ -15,15 +15,18 @@ odds. The player uses no items in battle. Held items come from what the run
 can have by then: a type booster for a member's main attack, then Leftovers
 or a Sitrus Berry while copies last.
 
-**The player.** Since 2026-12-24 a boss is read by the fast search (Ian: "switch
-over and land it", after ten bosses read both ways: 96.9% won against the old
-search's 95.3 on average, the same two hardest, in a small part of the time).
-At each decision its player looks 16 times ahead, one or more turns deep, and
+**The player.** Since 2026-12-24 a boss is read by the fast search (Ian:
+"switch over and land it", after ten bosses read both ways: 96.9% won against
+the old search's 95.3 on average, the same two hardest, in a small part of the
+time). At each decision its player looks 16 times ahead while it picks and
+practises, and 160 times for the number itself, one or more turns deep each. It
 asks a small network how good each position is instead of playing it to the
-end. It remembers every position it has met, so later fights on the same six
-start from what earlier ones found. A win is worth most, less a little for each
-faint, and a loss next to nothing. Nothing tells it to stall, bait or pivot;
-those plays come out of the look-ahead on their own.
+end. On the 132 boss readings of 2026-12-24, looking 160 times cut the lost
+fights from 1.1% to 0.4%, and 400 cut no more. It remembers every position it
+has met, so later fights on the same six start from what earlier ones found. A
+win is worth most, less a little for each faint, and a loss next to nothing.
+Nothing tells it to stall, bait or pivot; those plays come out of the look-
+ahead on their own.
 
 One network, taught on fifteen other bosses, can play any six at once, and it
 sorts the candidates. Before a number is written, the player practises the
@@ -88,6 +91,31 @@ first and faints second; the clean rate is reported, not ranked on. One
 fight in 25 moves a rate by four points, so differences of a few points
 between readings are noise.
 
+**The League.** The Elite Four and Cynthia are one fight with one six (Ian,
+2026-12-24), which `plleague.py` reads. Between two doors the living are healed
+whole and the fallen stay down. PP comes back only from the run's 18 Ethers and
+Elixirs. Held items and the lead may change, and a single-use TM may be written
+over a move, which is then gone. A member may walk in already poisoned or burned,
+which the picker tries for Guts, Poison Heal and the like and for anyone with
+Facade. Berries are left as they are until they are looked at.
+
+Winning a door is worth the odds of finishing with whoever is left standing, so
+the player spends a Pokemon on Aaron only where that costs Cynthia little. Those
+odds are found backwards: Cynthia is practised first, sometimes with members
+already down, then Lucian against what his survivors are worth to her, and so on
+to the first door. The six is picked by players that have practised all five
+fights with it, starting from the sixes each trainer's own reading picked and
+changing a member at a time: which change to try next goes by how each member has
+done in the sixes tried so far. A box plays 300 whole runs at real odds and 100
+very unlucky ones, and besides the runs won it says how many of the five a run
+beats on average (`doors`), the better number while few runs are won.
+
+It is still on trial: on 2026-12-24 three versions of its picker read the same box
+at 0, 0 and 14 percent of runs won, so the picker decided the number. Until the
+three boxes hold still, the timed readings leave it out (`LEAGUE` in
+`plwatch.py`), and the five are read one at a time with the other bosses, which
+shows a change to one of them but not how hard the League is.
+
 **What the numbers look like.** Readings on the simulator of 2026-10-03,
 real odds, with the six the scorer chose (before the Roark and Gardenia
 redesigns, every simulator fix since and the new search, so they show the kind
@@ -118,6 +146,13 @@ written, because a player trained on the old fight makes any change look
 harder than it is. The table gives each boss before and after, and says
 whether the move is more than chance. It keeps the six, so it names any that
 lost a member, a move or an item, which want a new pick.
+
+Both kinds follow the landings by themselves (Ian, 2026-12-24; `plwatch.py`). Once
+a landing that can change a fight is pushed, `merge-branch.sh` starts the quick
+one, and the landing's report says which bosses moved. The night after, at half
+past two by the PC's clock, a timer reads the whole game again with new sixes and
+leaves the numbers on a branch for the next landing. A landing that cannot
+reach a fight sets off neither.
 
 It plays in C. Each run writes the simulator, the trainer AI and the search as
 C from the scorer's own Python (`tools/oxide/balance/simc`), compiles them the
