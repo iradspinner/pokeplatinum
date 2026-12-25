@@ -10,9 +10,11 @@ Route217WestHouse_Hiker:
     LockAll
     FacePlayer
     GoToIfSet FLAG_RECEIVED_ROUTE_217_WEST_HOUSE_ICICLE_PLATE, Route217WestHouse_IFoundIciclePlate
-    CheckItem ITEM_HM08, 1, VAR_RESULT
-    GoToIfEq VAR_RESULT, TRUE, Route217WestHouse_TryGiveIciclePlate
-    Message Route217WestHouse_Text_IDroppedHM
+    // Oxide (Ian, 2026-12-25): he lost his Heavy-Duty Boots, not Rock Climb, which a store
+    // sells now. They lie in the ball that held it, so its flag says they were found, even
+    // when a Pokemon is wearing them.
+    GoToIfSet FLAG_OBTAINED_ROUTE_217_HM08, Route217WestHouse_TryGiveIciclePlate
+    Message Route217WestHouse_Text_ILostMyBoots
     WaitButton
     CloseMessage
     ReleaseAll
@@ -26,7 +28,7 @@ Route217WestHouse_IFoundIciclePlate:
     End
 
 Route217WestHouse_TryGiveIciclePlate:
-    Message Route217WestHouse_Text_YouFoundHM
+    Message Route217WestHouse_Text_YouFoundMyBoots
     SetVar VAR_0x8004, ITEM_ICICLE_PLATE
     SetVar VAR_0x8005, 1
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Route217WestHouse_BagIsFull

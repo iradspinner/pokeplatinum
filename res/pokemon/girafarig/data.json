@@ -119,7 +119,8 @@
             "MOVE_WISH",
             "MOVE_MAGIC_COAT",
             "MOVE_DOUBLE_KICK",
-            "MOVE_MIRROR_COAT"
+            "MOVE_MIRROR_COAT",
+            "MOVE_HYPER_VOICE"
         ]
     },
     "evolutions": [  ],

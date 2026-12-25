@@ -83,7 +83,8 @@
             "MOVE_FURY_CUTTER",
             "MOVE_MUD_SHOT",
             "MOVE_SANDSTORM",
-            "MOVE_ANCIENT_POWER"
+            "MOVE_ANCIENT_POWER",
+            "MOVE_BOOMBURST"
         ]
     },
     "evolutions": [

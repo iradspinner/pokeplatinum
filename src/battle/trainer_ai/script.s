@@ -468,6 +468,8 @@ Basic_ScoreMoveEffectByEffect:
     // Oxide, change (Ian, 2026-09-27): Oblivious now stops Taunt. Vanilla fix (Ian,
     // 2026-12-24): so does a Taunt still running.
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_TAUNT, Basic_CheckTaunt
+    // Oxide (Ian, 2026-12-24): Venom Drench needs a poisoned target.
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_VENOM_DRENCH, Basic_CheckVenomDrench
     // Oxide, vanilla fix (Ian, 2026-12-25): Basic never checked Wish or Teeter Dance.
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_HEAL_IN_3_TURNS, Basic_CheckWish
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_CONFUSE_ALL, Basic_CheckCannotConfuse
@@ -550,6 +552,12 @@ Basic_CheckTaunt:
     IfLoadedEqualTo ABILITY_OBLIVIOUS, ScoreMinus10
 
 Basic_CheckTaunt_End:
+    PopOrEnd 
+
+Basic_CheckVenomDrench:
+    // Oxide (Ian, 2026-12-24). Venom Drench fails unless the target is poisoned, and the AI
+    // scored it as Growl without looking. Score -10 then.
+    IfNotStatus AI_BATTLER_DEFENDER, MON_CONDITION_POISON | MON_CONDITION_TOXIC, ScoreMinus10
     PopOrEnd 
 
 Basic_CheckUnwrittenStatusMove:

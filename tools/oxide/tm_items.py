@@ -21,9 +21,10 @@ What apply writes, in res/items/data/ and the two places that count TMs:
   palette for the move's type. A description that will not fit is reported,
   and the record keeps its old one until someone writes one that does.
 - A record for every TM past TM92 (ITEM_TM93 on), made from TM92's, and their
-  ids in generated/items.txt, just before MAX_ITEMS, so no other item's id
-  moves; and NUM_EXTRA_TMS and FIRST_EXTRA_TM_IDX in
-  include/constants/items.h. Everything that counts TMs follows those two
+  ids in generated/items.txt, where the first of them already stands or else
+  just before MAX_ITEMS, so no other item's id moves (an item added later, the
+  Heavy-Duty Boots first, comes after them); and NUM_EXTRA_TMS and
+  FIRST_EXTRA_TM_IDX in include/constants/items.h. Everything that counts TMs follows those two
   lines: the TM-to-move table (generated in item order by itemproc), the
   species learnset masks, the Bag's TM pocket. A list that shrinks takes the
   extra ids and records back out.
@@ -263,11 +264,14 @@ def apply(tree, entries):
             data["preventToss"] = False
         tree.write(rel, dump_record(data, text))
 
-    # The ids of the TMs past TM92, just before MAX_ITEMS so no other id moves.
+    # The ids of the TMs past TM92 stay where the first of them stands, or go
+    # just before MAX_ITEMS when there are none yet. Items added since come after
+    # them, and move only if the list grows or shrinks.
     names = tree.read(ITEMS_TXT).split("\n")
+    first = f"ITEM_TM{LAST_BASE_TM + 1}"
+    at = names.index(first if first in names else "MAX_ITEMS")
     names = [n for n in names if not re.fullmatch(r"ITEM_TM(\d+)", n.strip())
              or int(n.strip()[len("ITEM_TM"):]) <= LAST_BASE_TM]
-    at = names.index("MAX_ITEMS")
     names[at:at] = [f"ITEM_TM{n}" for n in range(LAST_BASE_TM + 1, LAST_BASE_TM + extra + 1)]
     tree.write(ITEMS_TXT, "\n".join(names))
     n = LAST_BASE_TM + extra + 1

@@ -341,6 +341,7 @@ item_icon_pngs = files(
     'naive_mint.png',
     'serious_mint.png',
     'ice_stone.png',
+    'heavy_duty_boots.png',
 )
 
 item_icon_pals = files(
@@ -742,6 +743,7 @@ item_icon_pals = files(
     'naive_mint.pal',
     'serious_mint.pal',
     'ice_stone.pal',
+    'heavy_duty_boots.pal',
 )
 
 item_icon_anim_jsons = files('generic_anim.json')

@@ -3099,6 +3099,28 @@ def check_magic_guard(results):
                     f"recoil and crash: HP; binding and Leech Seed: HP, bind count, the foe's HP from 50)"))
 
 
+def check_heavy_duty_boots(results):
+    """Heavy-Duty Boots (approved 2026-12-24) keep Stealth Rock, Spikes, Toxic
+    Spikes and Sticky Web off their holder (subscript_hazards_check), but a
+    grounded Poison type in them still soaks up the Toxic Spikes, a Flying one
+    does not, and with Klutz they do nothing."""
+    def entry(item, types=("Normal",), ability=None):
+        b = field({"p0": (("Normal",), ["Tackle"]), "p1": (types, ["Tackle"]), "b0.0": (("Normal",), ["Tackle"])}, {})
+        b.p.mons[1].item, b.p.mons[1].ability = item, ability
+        b.p.hazards = {"rocks": 1, "spikes": 1, "tspikes": 1}
+        b.p.web = 1
+        fs.switch_in(b, b.p, 1)
+        new = b.p.cur()
+        return new.hp, new.status, new.stages["spe"], b.p.hazards["tspikes"]
+    boots = "Heavy-Duty Boots"
+    got = {"without": entry(None), "with": entry(boots), "Poison type": entry(boots, ("Poison",)),
+           "Poison and Flying": entry(boots, ("Poison", "Flying")), "Klutz": entry(boots, ability="Klutz")}
+    want = {"without": (76, "psn", -1, 1), "with": (100, None, 0, 1), "Poison type": (100, None, 0, 0),
+            "Poison and Flying": (100, None, 0, 1), "Klutz": (76, "psn", -1, 1)}
+    results.append(("Heavy-Duty Boots keep every entry hazard off, bar Klutz", got == want,
+                    f"{got} (HP, status, Speed stages, Toxic Spikes layers left)"))
+
+
 def check_liquid_ooze(results):
     """Liquid Ooze (approved 2026-10-14; subscript_drain_half_damage_dealt
     and subscript_leech_seed_effect): what a drain would give its user, a
@@ -8061,6 +8083,46 @@ def check_last_respects(results):
 
 
 @b13
+def check_rage_fist(results):
+    """Rage Fist (approved by Ian on 2026-12-25, with Lucian's Annihilape;
+    Battler_AddRageFistHit): 50 power and 50 more for each hit its user has
+    taken from an attack, up to 350, each strike of a multi-hit move counted
+    and a hit on its Substitute not. Both battles count it, the trainer's AI
+    reads the same power, and the best play's saved positions tell two
+    counts apart."""
+    from . import perfectline as pl
+    fist = fs.move("Rage Fist")
+
+    def fight(theirs):
+        b, p, foe = battle([theirs], ["Rage Fist"], {("p", theirs): [1] * 16, ("b", "Rage Fist"): [20] * 16}, hp=500)
+        b.dice, b.rng = pl.RunDice(random.Random(1), True), random.Random(1)
+        return b, p, foe
+    out = {}
+    for case, engine in (("measured battle", fs), ("best play", pl)):
+        b, p, foe = fight("Tackle")
+        got = [b.damage(foe, p, fist, roll=0)]
+        before = pl.mon_key(foe)
+        for _ in range(8):
+            foe.hp = foe.maxhp
+            engine.attack(b, p, fs.move("Tackle"), foe, True)
+            got.append(b.damage(foe, p, fist, roll=0))
+        out[case] = (got, b.damage(foe, p, fist, ai_view=True), pl.mon_key(foe) != before)
+        b, p, foe = fight("Double Kick")
+        engine.attack(b, p, fs.move("Double Kick"), foe, True)
+        out[case + ", Double Kick"] = b.damage(foe, p, fist, roll=0)
+        b, p, foe = fight("Tackle")
+        foe.sub = 50
+        engine.attack(b, p, fs.move("Tackle"), foe, True)
+        out[case + ", Substitute"] = b.damage(foe, p, fist, roll=0)
+    want = {}
+    for case in ("measured battle", "best play"):
+        want[case] = ([20, 40, 60, 80, 100, 120, 140, 140, 140], 140, True)
+        want[case + ", Double Kick"] = 60
+        want[case + ", Substitute"] = 20
+    results.append(("Rage Fist gains 50 power for each hit its user has taken, to 350", out == want, str(out)))
+
+
+@b13
 def check_heal_bell(results):
     """Heal Bell and Aromatherapy (Ian's addition of 2026-10-20; effect
     script 102, subscript_heal_bell): Heal Bell cures its user's party but
@@ -9664,7 +9726,7 @@ def main():
                   check_crash_on_miss, check_bind, check_steal_item, check_swap_items,
                   check_pluck, check_chatter, check_stockpile, check_lower_sp_atk_hit, check_rollout, check_wake_up_slap, check_throat_chop, check_minimize_stomp, check_charge, check_lucky_chant, check_psych_up, check_lock_on, check_foresight, check_trainer_magnitude, check_trainer_return, check_smack_down, check_gravity, check_mimic, check_mirror_move, check_copycat, check_fling,
                   check_natural_gift, check_imprison, check_baton_pass,
-                  check_magic_guard, check_liquid_ooze,
+                  check_magic_guard, check_heavy_duty_boots, check_liquid_ooze,
                   check_drop_answers, check_technician_power, check_stored_power,
                   check_hard_press, check_electro_ball, check_sacred_sword, check_foul_play_stages, check_mold_breaker,
                   check_oblivious_taunt, check_cursed_body, check_justified_rattled,

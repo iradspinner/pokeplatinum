@@ -121,7 +121,8 @@
             "MOVE_ICY_WIND"
         ],
         "egg_moves": [
-            "MOVE_BANEFUL_BUNKER"
+            "MOVE_BANEFUL_BUNKER",
+            "MOVE_SCORCHING_SANDS"
         ]
     },
     "evolutions": [

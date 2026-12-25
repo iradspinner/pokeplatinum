@@ -401,14 +401,15 @@ def check_tm_sources(results):
 
 
 def check_weather(results):
-    """The weather the base ROM set on three gyms and two Elite Four rooms,
-    as a battle sees it: sand at Roark's, rain at Wake's, hail at Candice's
-    and Bertha's sand. Flint's ashfall starts no battle weather."""
+    """The weather three gyms and two Elite Four rooms give a battle: sand at
+    Roark's, rain at Wake's, hail at Candice's and Bertha's sand, set by the
+    base ROM on the maps, and harsh sun at Flint's, set by the code while
+    ash falls in the room (Ian, 2026-12-25)."""
     from . import splits
     by_key = {f["key"]: f for f in data.fights()["fights"]}
     got = {k: splits.trainer_weather(by_key[k]["tr_ids"][0])
            for k in ("roark", "wake", "candice", "bertha", "flint")}
-    want = {"roark": ["Sand"], "wake": ["Rain"], "candice": ["Hail"], "bertha": ["Sand"], "flint": []}
+    want = {"roark": ["Sand"], "wake": ["Rain"], "candice": ["Hail"], "bertha": ["Sand"], "flint": ["Sun"]}
     results.append(("boss fights start in the weather their maps set", got == want, str(got)))
 
 

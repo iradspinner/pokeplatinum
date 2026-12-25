@@ -951,6 +951,8 @@ def _basic_effect(b, u, t, mv):
         if t.taunt:
             return -10
         return -10 if not mold(u, t) and ability_of(b, u, t) == "Oblivious" else 0
+    if e == "VENOM_DRENCH":                                         # Basic_CheckVenomDrench
+        return 0 if t.status in ("psn", "tox") else -10
     return 0
 
 
