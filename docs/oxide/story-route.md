@@ -38,7 +38,7 @@ Base-ROM differences that no doc accounts for:
 - Two Strength boulders on Route 215, at (647,596) and (647,599), close the corridor's edges beside Ace Trainers Dennis and Maya, which is what makes that pair mandatory.
 - Two boulders at Lake Verity, at (46,45) and (53,45), beside grunts 3 and 4. Water and the grunts hem them in, so Strength cannot move them, but `required.py` drops every boulder once Strength is held and reads the pair avoidable.
 - Lucas or Dawn on Route 207 hands over a Lucky Egg after their battle, where vanilla gave the Vs. Seeker.
-- A Happiny beside every gym leader heals the party, and each leader's rematch waits on the League.
+- A Happiny beside every gym leader healed the party, and each leader offered a rematch after the League. Both are gone (Ian, 2026-12-25).
 - The first battles against Riley (Iron Island), Mira (Wayward Cave), Buck (Route 227) and Marley (Victory Road) appear only in the script index. Cheryl's is counted in Gardenia's split.
 
 Ian's questions:
@@ -93,15 +93,15 @@ Base-ROM differences on or beside the route:
 
 | Map | Difference | Accounted for |
 |---|---|---|
-| Route 201 | the starter briefcase and a delivery man | `pokemon-gifts.md` (the starter, "changed") |
+| Route 201 | the starter briefcase; the delivery man and his second briefcase are gone (Ian, 2026-12-25) | `pokemon-gifts.md` (the starter, "changed") |
 | Route 202 | Lucas or Dawn's battle | the boss docs |
-| Twinleaf Town | an esper offering 15 legendary battles, after the Hall of Fame | `pokemon-sources.md` (left out by Ian) |
-| Twinleaf Town | a clown who hands over 990 Rare Candies | only the script index; the Pocket PC's 999 fill does the same |
+| Twinleaf Town | an esper offering 15 legendary battles, after the Hall of Fame; gone (Ian, 2026-12-25) | `pokemon-sources.md` (left out by Ian) |
+| Twinleaf Town | a clown who hands over 990 Rare Candies; gone (Ian, 2026-12-25) | only the script index; the Pocket PC's 999 fill does the same |
 | Twinleaf, Sandgem, Jubilife, Oreburgh | a teleporting Abra each | `pocket-pc.md`, ruling 6 (hidden) |
 | Sandgem Town | the Vs. Seeker given, now the Pocket PC | `pocket-pc.md` |
-| Sandgem lab | Oak's Letter, the Member Card and the Azure Flute with the National Dex | `pokemon-sources.md` |
-| Jubilife, Oreburgh | an Experiencia maid each (training battles) | `trainer-survey.md` |
-| Oreburgh Gym | a healing Happiny; Roark's rematch after the League | the rematch in `pocket-pc.md`; the Happiny nowhere |
+| Sandgem lab | Oak gives nothing: the base ROM handed over Oak's Letter, the Member Card and the Azure Flute; gone (Ian, 2026-12-25) | `pokemon-sources.md` |
+| Oreburgh | an Experiencia maid (training battles), one of nine; all gone (Ian, 2026-12-25) | `trainer-survey.md` |
+| Oreburgh Gym | a healing Happiny; Roark's rematch after the League; both gone (Ian, 2026-12-25) | the rematch in `pocket-pc.md`; the Happiny nowhere |
 | Jubilife, Oreburgh, Sandgem houses | clown gifts | `pokemon-gifts.md` |
 | Oreburgh Mine B2F | seven new balls, three of them fossils | the script index |
 | 11 maps | item balls re-stocked | the TM and item passes worked from these |
@@ -263,7 +263,7 @@ Base-ROM differences: B2F gained ten balls, and the HQ's other balls were re-sto
 
 The Battle Zone's way to Stark Mountain comes first and is mandatory (Ian, 2026-12-22). It needs Surf and Rock Climb on Route 226 and the bike on Route 227. `required.py` reads its trainers: Rodolfo and Dwayne (Route 225), Graham (Route 226) and Griffin (Route 227), fixed in place that day, and Buck, whose script stands on Route 227's only way through. Geneva (Route 226) also stands across the way but holds TM86 and turns, so she stays optional. Inside Stark Mountain, Buck follows from the second room's entrance and nobody climbs with a partner behind them (vanilla's rule too), so the way is a boulder pushed up a corridor, then Drake and Jarrett as one double, then a second boulder (played 2026-12-24). The other 14 trainers can be walked round. With the climb's 8 (its grunts by the tunnel, the four officers and Tyche and Hermes), the split holds 14, one more by the south climb. Routes 228 to 230 and the Resort Area stay optional and uncounted. Mt. Coronet has no ordinary trainers to fix. Candidates would be new placements on the climb or making the two climbs carry the same count (question 5).
 
-Base-ROM differences: the 3F grunts were moved, and section 8 is drawn on them (`gauntlets.md`). Officer Argo was added on 6F (the tracker). The superbosses on Mt. Coronet's two outside ledges, at the Resort Area and in Stark Mountain wait on the champion's flag (`trainer-survey.md`). Buck's battle on Route 227 is new (only the script index). Route 228's Rock Peak Ruins hold Regirock with no Hall of Fame check, behind the same Wailord and Relicanth warp script. Stark Mountain room 2 gained five balls.
+Base-ROM differences: the 3F grunts were moved, and section 8 is drawn on them (`gauntlets.md`). Officer Argo was added on 6F (the tracker). The superbosses on Mt. Coronet's two outside ledges, at the Resort Area and in Stark Mountain waited on the champion's flag, and are gone (Ian, 2026-12-25). Buck's battle on Route 227 is new (only the script index). Route 228's Rock Peak Ruins hold Regirock with no Hall of Fame check, behind the same Wailord and Relicanth warp script. Stark Mountain room 2 gained five balls.
 
 ## Volkner's split (cap 68)
 
@@ -289,11 +289,11 @@ Base-ROM differences: a maid and an Abra in Sunyshore, and an Abra pair with a H
 
 Victory Road's 2F and B1F hold eight fights, and its back rooms 14 more trainers, all optional. So the split holds 6. The candidates: Route 223's swimmers fixed in place, or side-room trainers moved onto 1F within the sections' limit of five.
 
-Base-ROM differences: the League gained an Abra pair and a maid. Victory Road's balls were re-stocked, and Marley's battle in the back rooms is new (post-game).
+Base-ROM differences: the League gained an Abra pair and a maid. Victory Road's balls were re-stocked, and Marley's battle in the back rooms is new. It can be reached before Cynthia, since the Collector who blocks the way leaves once Barry is beaten.
 
 ## The League (cap 78)
 
-The Elite Four and Cynthia, with no ordinary trainers. The champion's room sets the flag that opens the base ROM's superbosses.
+The Elite Four and Cynthia, with no ordinary trainers. The champion's room set the flag that opened the base ROM's superbosses, which are gone (Ian, 2026-12-25): the game ends at the Hall of Fame.
 
 ## The gauntlets against the route
 

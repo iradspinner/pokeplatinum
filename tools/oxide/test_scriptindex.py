@@ -6,13 +6,11 @@ reading the scripts by hand (docs/oxide/trainer-survey.md, the fossil ruling
 of 2026-09-26), so if the tool stops seeing one of them, its reading has
 broken somewhere:
 
-- the five level 100 superbosses, which the machine-generated scripts start
-  by trainer number: May at the Resort Area, Steven at Stark Mountain, Cyrus
-  at Turnback Cave, and Red and Gold outside Mt. Coronet;
+- the base ROM's five superbosses (Red, Gold, May, Steven and Cyrus) and its
+  Maids' training battles are fought nowhere, since Ian took them out
+  (2026-12-25);
 - Barry's partner team at Spear Pillar, which the script picks through a
   variable by the player's starter;
-- the Maids' training battles (the base ROM's "Experiencia" teams), started by
-  number in eight towns, the League and the Day Care;
 - the Root, Armor and Skull Fossil balls in Oreburgh Mine B2F, one-time finds
   that Oxide added;
 - the Black Belt on Route 210, a copy on the South's map of the North's man,
@@ -36,26 +34,8 @@ sys.path.insert(0, os.path.join(ROOT, ".claude", "hooks"))
 
 import scriptindex as si  # noqa: E402
 
-SUPERBOSSES = {
-    "TRAINER_DUMMY_060": ("MAP_HEADER_RESORT_AREA", "May"),
-    "TRAINER_DUMMY_061": ("MAP_HEADER_STARK_MOUNTAIN_ROOM_1", "Steven"),
-    "TRAINER_DUMMY_005": ("MAP_HEADER_TURNBACK_CAVE_GIRATINA_ROOM", "Cyrus"),
-    "TRAINER_DUMMY_058": ("MAP_HEADER_MT_CORONET_OUTSIDE_SOUTH", "Red"),
-    "TRAINER_DUMMY_059": ("MAP_HEADER_MT_CORONET_OUTSIDE_NORTH", "Gold"),
-}
-
-MAIDS = {
-    "TRAINER_DUMMY_208": "MAP_HEADER_OREBURGH_CITY",
-    "TRAINER_DUMMY_209": "MAP_HEADER_ETERNA_CITY",
-    "TRAINER_DUMMY_210": "MAP_HEADER_HEARTHOME_CITY",
-    "TRAINER_DUMMY_211": "MAP_HEADER_VEILSTONE_CITY",
-    "TRAINER_DUMMY_212": "MAP_HEADER_PASTORIA_CITY",
-    "TRAINER_DUMMY_213": "MAP_HEADER_CANALAVE_CITY",
-    "TRAINER_DUMMY_214": "MAP_HEADER_SNOWPOINT_CITY",
-    "TRAINER_DUMMY_215": "MAP_HEADER_SUNYSHORE_CITY",
-    "TRAINER_DUMMY_216": "MAP_HEADER_POKEMON_LEAGUE",
-}
-MAIDS.update({f"TRAINER_DUMMY_{n}": "MAP_HEADER_POKEMON_DAY_CARE" for n in range(217, 223)})
+# Red, Gold, May, Steven, Cyrus, and the Maids of the towns, the League and the Day Care.
+GONE = [f"TRAINER_DUMMY_{n:03}" for n in (58, 59, 60, 61, 5, *range(208, 223))]
 
 FOSSILS = ["ITEM_ARMOR_FOSSIL", "ITEM_SKULL_FOSSIL", "ITEM_ROOT_FOSSIL"]
 
@@ -130,15 +110,9 @@ Test_Done:
     if not history:
         print("NOTE shallow clone: the base ROM and Oxide attributions are not checked")
 
-    for trainer, (header, name) in SUPERBOSSES.items():
-        hits = [(mode, e) for n, mode, e in trainer_battles(maps.get(header, {"entries": {}})) if n == trainer]
-        check(f"{name}, the level 100 superboss {trainer}, is fought at {header} by number",
-              hits and all(mode == "number" for mode, _ in hits) and result["trainers"].get(trainer, "").startswith(f"{name}, level 100"),
-              hits or result["trainers"].get(trainer))
-        check(f"{trainer} is added, from the base ROM",
-              hits and all(e.get("origin") == "added" and (e.get("source") == "base ROM" or not history)
-                           for _, e in hits),
-              [(e.get("origin"), e.get("source")) for _, e in hits])
+    fought = {n: m["header"] for m in result["maps"] for n, _, _ in trainer_battles(m)}
+    check("no superboss and no training maid is fought anywhere (Ian, 2026-12-25)",
+          not set(GONE) & set(fought), {n: fought[n] for n in GONE if n in fought})
 
     pillar = [e for e in maps["MAP_HEADER_SPEAR_PILLAR"]["entries"].get("trainers", []) if e["how"] == "StartTagBattle"]
     partner = pillar[0]["slots"][0] if pillar else {}
@@ -154,12 +128,6 @@ Test_Done:
           and "GetPlayerStarterSpecies" in picks.get("TRAINER_RIVAL_SPEAR_PILLAR_CHIMCHAR", ""), picks)
     check("the Spear Pillar tag battle is vanilla (main picks the same three teams)",
           pillar and pillar[0].get("origin") == "vanilla", pillar and pillar[0].get("origin"))
-
-    for trainer, header in MAIDS.items():
-        hits = [(mode, e) for n, mode, e in trainer_battles(maps[header]) if n == trainer]
-        check(f"the Maid's training battle {trainer} is at {header}, by number",
-              hits and all(mode == "number" for mode, _ in hits)
-              and result["trainers"].get(trainer, "").startswith("Experiencia"), hits)
 
     mine = maps["MAP_HEADER_OREBURGH_MINE_B2F"]["entries"].get("item_balls", [])
     for item in FOSSILS:

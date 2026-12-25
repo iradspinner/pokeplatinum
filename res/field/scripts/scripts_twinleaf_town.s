@@ -14,8 +14,6 @@
     ScriptEntry TwinleafTown_Entry7
     ScriptEntry TwinleafTown_Entry8
     ScriptEntry TwinleafTown_Entry9
-    ScriptEntry TwinleafTown_Entry10
-    ScriptEntry TwinleafTown_Entry11
     ScriptEntryEnd
 
 TwinleafTown_Entry0:
@@ -159,38 +157,6 @@ TwinleafTown_Entry9:
     CompareVarToValue VAR_0x800C, 0
     GoToIf 1, TwinleafTown_040F
     GoTo TwinleafTown_0441
-TwinleafTown_Entry10:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    CheckGameCompleted VARS_START
-    CompareVarToValue VARS_START, 1
-    GoToIf 1, TwinleafTown_0447
-    Message 18
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-TwinleafTown_Entry11:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message 37
-    ShowYesNoMenu VAR_0x800C
-    CompareVarToValue VAR_0x800C, 1
-    GoToIf 1, TwinleafTown_098A
-    CompareVarToValue VAR_0x800C, 0
-    SetVarFromValue VAR_0x8004, 50
-    SetVarFromValue VAR_0x8005, 990
-    CanFitItem 32772, 32773, VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, TwinleafTown_0995
-    CallCommonScript 2016
-    Message 39
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
 TwinleafTown_02DF:
     SetVarFromValue VAR_DUMMY_0x40F4, 2
     Return
@@ -300,57 +266,6 @@ TwinleafTown_0441:
     CloseMessage
     ReleaseAll
     End
-TwinleafTown_0447:
-    Message 19
-    InitLocalTextListMenu 1, 1, 0, VAR_0x800C, 1
-    AddListMenuEntry 21, 0, 255
-    AddListMenuEntry 22, 1, 255
-    AddListMenuEntry 23, 2, 255
-    AddListMenuEntry 24, 3, 255
-    AddListMenuEntry 25, 4, 255
-    AddListMenuEntry 26, 5, 255
-    AddListMenuEntry 27, 6, 255
-    AddListMenuEntry 28, 7, 255
-    AddListMenuEntry 29, 8, 255
-    AddListMenuEntry 30, 9, 255
-    AddListMenuEntry 31, 10, 255
-    AddListMenuEntry 32, 11, 255
-    AddListMenuEntry 33, 12, 255
-    AddListMenuEntry 34, 13, 255
-    AddListMenuEntry 35, 14, 255
-    ShowListMenu
-    SetVarFromVar VAR_0x8008, VAR_0x800C
-    CompareVarToValue VAR_0x8008, 0
-    GoToIf 1, TwinleafTown_0607
-    CompareVarToValue VAR_0x8008, 1
-    GoToIf 1, TwinleafTown_0639
-    CompareVarToValue VAR_0x8008, 2
-    GoToIf 1, TwinleafTown_066B
-    CompareVarToValue VAR_0x8008, 3
-    GoToIf 1, TwinleafTown_069D
-    CompareVarToValue VAR_0x8008, 4
-    GoToIf 1, TwinleafTown_06CF
-    CompareVarToValue VAR_0x8008, 5
-    GoToIf 1, TwinleafTown_0701
-    CompareVarToValue VAR_0x8008, 6
-    GoToIf 1, TwinleafTown_0733
-    CompareVarToValue VAR_0x8008, 7
-    GoToIf 1, TwinleafTown_0765
-    CompareVarToValue VAR_0x8008, 8
-    GoToIf 1, TwinleafTown_0797
-    CompareVarToValue VAR_0x8008, 9
-    GoToIf 1, TwinleafTown_07C9
-    CompareVarToValue VAR_0x8008, 10
-    GoToIf 1, TwinleafTown_07FB
-    CompareVarToValue VAR_0x8008, 11
-    GoToIf 1, TwinleafTown_082D
-    CompareVarToValue VAR_0x8008, 12
-    GoToIf 1, TwinleafTown_085F
-    CompareVarToValue VAR_0x8008, 13
-    GoToIf 1, TwinleafTown_0891
-    CompareVarToValue VAR_0x8008, 14
-    GoToIf 1, TwinleafTown_08C3
-    GoTo TwinleafTown_08F5
 TwinleafTown_059B:
     BufferPlayerName 0
     BufferRivalName 1
@@ -371,222 +286,6 @@ TwinleafTown_059B:
     CompareVarToValue VAR_0x8004, 114
     GoToIf 1, TwinleafTown_0960
     GoTo TwinleafTown_0970
-TwinleafTown_0607:
-    PlayCry SPECIES_MEWTWO, 0
-    WaitCry
-    Message 36
-    WaitButton
-    CloseMessage
-    SetFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    StartLegendaryBattle SPECIES_MEWTWO, 70
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, TwinleafTown_0980
-    ReleaseAll
-    End
-TwinleafTown_0639:
-    PlayCry SPECIES_MEW, 0
-    WaitCry
-    Message 36
-    WaitButton
-    CloseMessage
-    SetFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    StartLegendaryBattle SPECIES_MEW, 70
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, TwinleafTown_0980
-    ReleaseAll
-    End
-TwinleafTown_066B:
-    PlayCry SPECIES_RAIKOU, 0
-    WaitCry
-    Message 36
-    WaitButton
-    CloseMessage
-    SetFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    StartLegendaryBattle SPECIES_RAIKOU, 70
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, TwinleafTown_0980
-    ReleaseAll
-    End
-TwinleafTown_069D:
-    PlayCry SPECIES_ENTEI, 0
-    WaitCry
-    Message 36
-    WaitButton
-    CloseMessage
-    SetFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    StartLegendaryBattle SPECIES_ENTEI, 70
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, TwinleafTown_0980
-    ReleaseAll
-    End
-TwinleafTown_06CF:
-    PlayCry SPECIES_SUICUNE, 0
-    WaitCry
-    Message 36
-    WaitButton
-    CloseMessage
-    SetFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    StartLegendaryBattle SPECIES_SUICUNE, 70
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, TwinleafTown_0980
-    ReleaseAll
-    End
-TwinleafTown_0701:
-    PlayCry SPECIES_LUGIA, 0
-    WaitCry
-    Message 36
-    WaitButton
-    CloseMessage
-    SetFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    StartLegendaryBattle SPECIES_LUGIA, 70
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, TwinleafTown_0980
-    ReleaseAll
-    End
-TwinleafTown_0733:
-    PlayCry SPECIES_HO_OH, 0
-    WaitCry
-    Message 36
-    WaitButton
-    CloseMessage
-    SetFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    StartLegendaryBattle SPECIES_HO_OH, 70
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, TwinleafTown_0980
-    ReleaseAll
-    End
-TwinleafTown_0765:
-    PlayCry SPECIES_CELEBI, 0
-    WaitCry
-    Message 36
-    WaitButton
-    CloseMessage
-    SetFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    StartLegendaryBattle SPECIES_CELEBI, 70
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, TwinleafTown_0980
-    ReleaseAll
-    End
-TwinleafTown_0797:
-    PlayCry SPECIES_LATIAS, 0
-    WaitCry
-    Message 36
-    WaitButton
-    CloseMessage
-    SetFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    StartLegendaryBattle SPECIES_LATIAS, 70
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, TwinleafTown_0980
-    ReleaseAll
-    End
-TwinleafTown_07C9:
-    PlayCry SPECIES_LATIOS, 0
-    WaitCry
-    Message 36
-    WaitButton
-    CloseMessage
-    SetFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    StartLegendaryBattle SPECIES_LATIOS, 70
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, TwinleafTown_0980
-    ReleaseAll
-    End
-TwinleafTown_07FB:
-    PlayCry SPECIES_KYOGRE, 0
-    WaitCry
-    Message 36
-    WaitButton
-    CloseMessage
-    SetFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    StartLegendaryBattle SPECIES_KYOGRE, 70
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, TwinleafTown_0980
-    ReleaseAll
-    End
-TwinleafTown_082D:
-    PlayCry SPECIES_GROUDON, 0
-    WaitCry
-    Message 36
-    WaitButton
-    CloseMessage
-    SetFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    StartLegendaryBattle SPECIES_GROUDON, 70
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, TwinleafTown_0980
-    ReleaseAll
-    End
-TwinleafTown_085F:
-    PlayCry SPECIES_RAYQUAZA, 0
-    WaitCry
-    Message 36
-    WaitButton
-    CloseMessage
-    SetFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    StartLegendaryBattle SPECIES_RAYQUAZA, 70
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, TwinleafTown_0980
-    ReleaseAll
-    End
-TwinleafTown_0891:
-    PlayCry SPECIES_JIRACHI, 0
-    WaitCry
-    Message 36
-    WaitButton
-    CloseMessage
-    SetFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    StartLegendaryBattle SPECIES_JIRACHI, 70
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, TwinleafTown_0980
-    ReleaseAll
-    End
-TwinleafTown_08C3:
-    PlayCry SPECIES_DEOXYS, 0
-    WaitCry
-    Message 36
-    WaitButton
-    CloseMessage
-    SetFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    StartLegendaryBattle SPECIES_DEOXYS, 70
-    ClearFlag FLAG_MAP_LOCAL_REMOVE_OBJECT
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, TwinleafTown_0980
-    ReleaseAll
-    End
-TwinleafTown_08F5:
-    Message 20
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
 TwinleafTown_0900:
     ApplyMovement 3, TwinleafTown_Movement_0B80
     WaitMovement
@@ -619,22 +318,7 @@ TwinleafTown_0970:
     ApplyMovement 3, TwinleafTown_Movement_0BD8
     WaitMovement
     GoTo TwinleafTown_0986
-TwinleafTown_0980:
-    BlackOutFromBattle
-    ReleaseAll
-    End
 TwinleafTown_0986:
-    ReleaseAll
-    End
-TwinleafTown_098A:
-    Message 38
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-TwinleafTown_0995:
-    CallCommonScript 2017
-    CloseMessage
     ReleaseAll
     End
     .balign 4, 0

@@ -13,7 +13,6 @@
     ScriptEntry PastoriaCityGym_Entry6
     ScriptEntry PastoriaCityGym_Entry7
     ScriptEntry PastoriaCityGym_Entry8
-    ScriptEntry PastoriaCityGym_Entry9
     ScriptEntryEnd
 
 PastoriaCityGym_Entry0:
@@ -44,11 +43,6 @@ PastoriaCityGym_Entry4:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    CheckFlag FLAG_UNK_0x095A
-    GoToIf 1, PastoriaCityGym_01FF
-    GetLeagueVictories 32780
-    CompareVarToValue VAR_0x800C, 1
-    GoToIf 4, PastoriaCityGym_020A
     CheckBadgeAcquired 3, VAR_0x800C
     CompareVarToValue VAR_0x800C, 1
     GoToIf 1, PastoriaCityGym_0239
@@ -126,36 +120,6 @@ PastoriaCityGym_Entry8:
     CompareVarToValue VAR_0x800C, 0
     GoToIf 1, PastoriaCityGym_031C
     GoTo PastoriaCityGym_02D5
-PastoriaCityGym_Entry9:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message 18
-    ShowYesNoMenu VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, PastoriaCityGym_034E
-    GoTo PastoriaCityGym_02D5
-PastoriaCityGym_01FF:
-    Message 12
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-PastoriaCityGym_020A:
-    Message 10
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    StartTrainerBattle 859, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, PastoriaCityGym_024F
-    Message 11
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    SetFlag FLAG_UNK_0x095A
-    End
 PastoriaCityGym_0239:
     CheckFlag FLAG_RECEIVED_WAKE_TM55
     GoToIf 0, PastoriaCityGym_0255
@@ -246,15 +210,3 @@ PastoriaCityGym_031C:
     WaitFadeScreen
     ReleaseAll
     End
-PastoriaCityGym_034E:
-    CloseMessage
-    PlayCry SPECIES_HAPPINY, 0
-    WaitCry
-    HealParty
-    Message 19
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-    .byte 0
-

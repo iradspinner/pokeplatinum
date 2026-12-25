@@ -28,7 +28,6 @@
     ScriptEntry PastoriaCity_Entry21
     ScriptEntry PastoriaCity_Entry22
     ScriptEntry PastoriaCity_Entry23
-    ScriptEntry PastoriaCity_Entry24
     ScriptEntryEnd
 
 PastoriaCity_Entry0:
@@ -392,23 +391,6 @@ PastoriaCity_Entry23:
     CompareVarToValue VAR_0x8008, 2
     GoToIf 1, PastoriaCity_09BB
     GoTo PastoriaCity_09ED
-PastoriaCity_Entry24:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message 50
-    ShowYesNoMenu VAR_0x800C
-    CompareVarToValue VAR_0x800C, 1
-    GoToIf 1, PastoriaCity_09F3
-    GetPartyCount VAR_0x8001
-    CountPartyMonsBelowLevelThreshold VAR_0x8002, 43
-    SubVar VAR_0x8001, VAR_0x8002
-    CompareVarToValue VAR_0x8001, 0
-    GoToIf 2, PastoriaCity_09FE
-    Message 51
-    CloseMessage
-    Call PastoriaCity_0A09
-    End
 PastoriaCity_0642:
     SetObjectEventPos 26, 611, 810
     SetObjectEventDir 26, 0
@@ -656,24 +638,6 @@ PastoriaCity_09ED:
     CloseMessage
     ReleaseAll
     End
-PastoriaCity_09F3:
-    Message 52
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-PastoriaCity_09FE:
-    Message 54
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-PastoriaCity_0A09:
-    StartTrainerBattle 212, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, PastoriaCity_0AEE
-    GoTo PastoriaCity_0AF4
 PastoriaCity_0A26:
     SetVarFromValue VAR_0x8007, 2
     ApplyMovement 21, PastoriaCity_Movement_0CEA
@@ -723,16 +687,6 @@ PastoriaCity_0AE2:
     ApplyMovement 26, PastoriaCity_Movement_0D3A
     WaitMovement
     Return
-PastoriaCity_0AEE:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-PastoriaCity_0AF4:
-    Message 53
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
 PastoriaCity_0AFF:
     PlaySE SEQ_SE_DP_KAIDAN2_sseq
     RemoveObject 21
@@ -745,6 +699,8 @@ PastoriaCity_0B0F:
     ReleaseAll
     End
     .byte 0
+
+    .balign 4, 0
 
 PastoriaCity_Movement_0B1A:
     WalkFastSouth 9

@@ -20,7 +20,6 @@
     ScriptEntry ResortArea_Entry13
     ScriptEntry ResortArea_Entry14
     ScriptEntry ResortArea_Entry15
-    ScriptEntry ResortArea_Entry16
     ScriptEntryEnd
 
 ResortArea_Entry0:
@@ -277,27 +276,6 @@ ResortArea_Entry15:
     CompareVarToValue VAR_0x8008, 2
     GoToIf 1, ResortArea_0635
     GoTo ResortArea_0667
-ResortArea_Entry16:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    CheckFlag FLAG_UNK_0x0A66
-    GoToIf 0, ResortArea_066D
-    CheckFlag FLAG_UNK_0x0953
-    GoToIf 1, ResortArea_0678
-    Message 35
-    WaitButton
-    CloseMessage
-    StartTrainerBattle 60, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, ResortArea_0683
-    SetFlag FLAG_UNK_0x0953
-    Message 34
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
 ResortArea_04C3:
     Message 2
     Return
@@ -425,22 +403,6 @@ ResortArea_0667:
     CloseMessage
     ReleaseAll
     End
-ResortArea_066D:
-    Message 33
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-ResortArea_0678:
-    Message 36
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-ResortArea_0683:
-    BlackOutFromBattle
-    ReleaseAll
-    End
 ResortArea_0689:
     ApplyMovement 13, ResortArea_Movement_0752
     ApplyMovement LOCALID_PLAYER, ResortArea_Movement_075E
@@ -461,6 +423,8 @@ ResortArea_06BD:
     ReleaseAll
     End
     .byte 0
+
+    .balign 4, 0
 
 ResortArea_Movement_06C6:
     WalkOnSpotNormalNorth 1

@@ -71,28 +71,6 @@ TurnbackCaveGiratinaRoom_Entry5:
     GoToIf 1, TurnbackCaveGiratinaRoom_01D7
     GoTo TurnbackCaveGiratinaRoom_020D
 TurnbackCaveGiratinaRoom_Entry6:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    CheckFlag FLAG_GAME_COMPLETED
-    GoToIf 0, TurnbackCaveGiratinaRoom_0213
-    CheckFlag FLAG_UNK_0x0956
-    GoToIf 1, TurnbackCaveGiratinaRoom_0213
-    Message 5
-    ShowYesNoMenu VAR_0x800C
-    CompareVarToValue VAR_0x800C, 1
-    GoToIf 1, TurnbackCaveGiratinaRoom_021E
-    Message 6
-    CloseMessage
-    StartTrainerBattle 5, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, TurnbackCaveGiratinaRoom_0227
-    SetFlag FLAG_UNK_0x0956
-    Message 8
-    WaitButton
-    CloseMessage
-    ReleaseAll
     End
 TurnbackCaveGiratinaRoom_Entry7:
     PlaySE SE_CONFIRM_sseq_3
@@ -153,19 +131,6 @@ TurnbackCaveGiratinaRoom_020D:
     CloseMessage
     ReleaseAll
     End
-TurnbackCaveGiratinaRoom_0213:
-    Message 9
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-TurnbackCaveGiratinaRoom_021E:
-    Message 7
-    GoTo TurnbackCaveGiratinaRoom_0256
-TurnbackCaveGiratinaRoom_0227:
-    BlackOutFromBattle
-    ReleaseAll
-    End
 TurnbackCaveGiratinaRoom_022D:
     SetVarFromValue VAR_0x8005, 1
     CanFitItem 32772, 32773, VAR_0x800C
@@ -174,11 +139,6 @@ TurnbackCaveGiratinaRoom_022D:
     CallCommonScript 2016
     CloseMessage
     RemoveObject 1
-    ReleaseAll
-    End
-TurnbackCaveGiratinaRoom_0256:
-    WaitButton
-    CloseMessage
     ReleaseAll
     End
 TurnbackCaveGiratinaRoom_025E:

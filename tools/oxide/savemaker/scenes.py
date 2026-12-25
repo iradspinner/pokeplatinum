@@ -233,9 +233,19 @@ for _who in ("ARTICUNO", "CRESSELIA", "PHEROMOSA"):
 scene("Verity Cavern is empty while the roamers are off", ("volkner", "verity_cavern", 12, 15, "up"), "", absent=["MESPRIT"])
 scene("Mindy's trade", ("candice", "snowpoint_city_west_house", 4, 7, "up"), "&MINDY", says=["SUICUNE"], party=["SPECIES_SNOVER"] * 2)
 scene("the Meister's trade", ("volkner", "route_226_house", 4, 7, "up"), "&MEISTER &MEISTER", says=["MELOETTA"], party=["SPECIES_FINNEON"] * 2)
-for _who, _n in (("Buck", "BUCK"), ("Barry", "OBJECT_7"), ("Cheryl", "TRAINER_2"), ("Riley", "TRAINER_3"), ("Marley", "TRAINER_4"), ("Mira", "OBJECT_6")):
-    scene(f"the Battleground's gift from {_who}", ("hall of fame", "battleground", 7, 10, "up"), f"&{_n}",
-          gets={"ITEM_SITRUS_BERRY": 0 if _who == "Barry" else 5})        # Barry only battles
+# What the base ROM added and Ian took out (2026-12-25). Each person's tile is free to walk onto.
+for _map, _x, _z in (("twinleaf_town", 117, 870), ("twinleaf_town", 106, 880), ("route_201", 118, 848), ("route_201", 119, 848),
+                     ("oreburgh_city", 285, 757), ("eterna_city", 315, 563), ("hearthome_city", 501, 698), ("veilstone_city", 686, 612),
+                     ("pastoria_city", 587, 828), ("canalave_city", 41, 732), ("snowpoint_city", 369, 223), ("sunyshore_city", 843, 748),
+                     ("pokemon_league", 851, 561), ("mt_coronet_outside_south", 45, 13),
+                     ("resort_area", 821, 454), ("stark_mountain_room_1", 32, 25), ("turnback_cave_giratina_room", 13, 15),
+                     ("battleground", 6, 8), ("hearthome_city_pokemon_fan_club", 8, 4)):
+    scene(f"nobody at {_x},{_z} in {_map}", ("hall of fame", _map, _x, _z + 1, "up"), "up", at=(_x, _z))
+scene("nobody at 9,12 in mt_coronet_outside_north", ("hall of fame", "mt_coronet_outside_north", 10, 12, "left"), "left", at=(9, 12))
+for _who, _map, _x, _z in (("ROARK", "oreburgh_city_gym", 6, 3), ("GARDENIA", "eterna_city_gym", 12, 3), ("FANTINA", "hearthome_city_gym_leader_room", 5, 10),
+                           ("MAYLENE", "veilstone_city_gym", 13, 4), ("CRASHER_WAKE", "pastoria_city_gym", 14, 4), ("BYRON", "canalave_city_gym", 17, 3),
+                           ("CANDICE", "snowpoint_city_gym", 12, 3), ("VOLKNER", "sunyshore_city_gym_room_3", 12, 3)):
+    scene(f"no rematch and no Happiny beside {_who.replace('_', ' ').title()}", ("hall of fame", _map, _x, _z + 1, "up"), f"up &{_who}", beats=[])
 scene("the Battleground is shut before the League", ("volkner", "survival_area", 652, 339, "up"), "up*2 play", ends="survival_area")
 
 # -- field moves by badge, with nobody in the party who knows them ------------
