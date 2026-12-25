@@ -48,7 +48,7 @@ Fire Fang closes every Grass answer to Steelix, and Ian's test for it was whethe
 | Charizard | Lum Berry | Dragon Fang | 8, 7 |
 | Delphox | Life Orb at 74 | TwistedSpoon at 75 | 2, 1.5 |
 
-Drapion keeps the Life Orb, Steelix the Leftovers (any other item opened 10 to 11 answers to it) and Annihilape the Lum Berry. Life Orb on Delphox at 75 would have left it 0.5 answers.
+Ian took four of the five as they were, and gave Charizard the Salac Berry instead of the Dragon Fang (2026-12-25), so that it speeds up at a quarter of its HP. Drapion keeps the Life Orb, Steelix the Leftovers (any other item opened 10 to 11 answers to it) and Annihilape the Lum Berry. Life Orb on Delphox at 75 would have left it 0.5 answers.
 
 The four teams were then fought 72 times in the real engine, straight from the ROM, the player's moves at random. No fault showed. Two of Bertha's fights stopped at the kit's level-up prompt, the known limit of the kit.
 
@@ -125,7 +125,7 @@ A single battle in his room's permanent sun. The tags are Basic, Evaluate Attack
 | Ninetales | 73 | Charcoal | Magic Guard | Naive | Flamethrower, Dazzling Gleam, Solar Beam, Calm Mind |
 | Steelix | 73 | Leftovers | Solid Rock | Bashful | Earthquake, Gyro Ball, Fire Fang, Curse |
 | Blacephalon | 72 | Expert Belt | Beast Boost | Hasty | Mind Blown, Shadow Ball, Psychic, Calm Mind |
-| Charizard | 74 | Dragon Fang | Blaze | Naughty | Dragon Dance, Dragon Claw, Fire Punch, Earthquake |
+| Charizard | 74 | Salac Berry | Blaze | Naughty | Dragon Dance, Dragon Claw, Fire Punch, Earthquake |
 
 **What Ian decided.** He picked the crux first, Steelix, and the six is built back from it. Over two boxes, 23 Pokemon can come in on Steelix and win. Thirteen of them are Grass types, none is a Fire type, and the rest of the team burns them down. The six is his own draft with Heat Rotom in place of Altaria. Steelix is the only member with no Fire type. He set Blacephalon to level 72, because Mind Blown off 151 Special Attack "is pretty disgusting", and Charizard is the ace at 74. Ninetales was checked against four others in its slot and was the hardest of them; its Solar Beam stops the Garganacl that beats Talonflame, Rotom and Charizard.
 

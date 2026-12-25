@@ -98,7 +98,7 @@
             "species": "SPECIES_CHARIZARD",
             "form": 0,
             "level": 74,
-            "item": "ITEM_DRAGON_FANG",
+            "item": "ITEM_SALAC_BERRY",
             "moves": [
                 "MOVE_DRAGON_DANCE",
                 "MOVE_DRAGON_CLAW",
