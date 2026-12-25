@@ -14,7 +14,7 @@ import tempfile
 
 import numpy as np
 
-from . import fightsim as fs, plgoal3 as g, plteam as pt, pool
+from . import fightsim as fs, plfastpick as pick, plgoal3 as g, plteam as pt, pool
 
 
 def old_score_sixes(M, size=6, depth=0.3, hole=2.0):
@@ -47,7 +47,7 @@ def real_box_checks(by):
     catch = lambda sp, area="A": g.Catch(sp, None, None, area)
     ends = lambda recs: sorted(r["species"] for r in recs)
     one = lambda sp, f, lvl, hist=None: g.box([catch(sp)], f, lvl, 1, hist)["records"]
-    plain = lambda recs: [r for r in recs if not r["held"]]
+    plain = lambda recs: [r for r in recs if not r["held"] and not r["swapped"]]
 
     # A held item and a stone, each only once the run can have it.
     lop = {f["slug"]: plain(one("SPECIES_BUNEARY", f, lvl)) for f, lvl in ((fan, 33), (hq, 60))}
@@ -82,7 +82,7 @@ def real_box_checks(by):
 
     # Two catches that want one Fist Plate: a six takes it once.
     pair = g.box([catch("SPECIES_BUNEARY", "A"), catch("SPECIES_BUNEARY", "B")], hq, 60, 1)["records"]
-    pair = [r for r in pair if not r["held"]]
+    pair = plain(pair)
     st = {"pokemon": {f"p{i}": r for i, r in enumerate(pair)}, "copies": {"ITEM_FIST_PLATE": 1},
           "moves": {f"p{i}": ["Dizzy Punch"] for i in range(len(pair))}}
     ks = list(st["pokemon"])
@@ -496,6 +496,81 @@ def trade_checks(by):
            (used(small, "mars_1", 19), used(lum, "cyrus_3", 65), used(own, "cyrus_3", 65), used(mel, "cyrus_3", 65))]
     out.append(("a seed's earlier fight binds the trade: an unevolved Finneon leaves it open, either side used settles it",
                 got == [(True, True, True), (False, True, True), (False, True, True), (True, False, False)], str(got)))
+    return out
+
+
+def ability_checks(by):
+    """A catch's regular ability is rolled, and an Ability Capsule swaps it
+    (Ian's yes, 2026-12-25). Until then every Pokemon in a box had its first."""
+    out, blob = [], fs.calc.blob()["poks"]
+    box = lambda slug, seed, lvl, hist=None, **how: g.box(g.cut(g.roll(by[slug]["split"], seed), by[slug]), by[slug], lvl, seed, hist, **how)["records"]
+    late = {s: box("aaron", s, 72, holds=False) for s in g.SEEDS}
+    two = [r for recs in late.values() for r in recs if r["other"]]
+    second = sum(r["ability"] == blob[r["species"]]["abilities"]["1"] for r in two)
+    out.append(("a catch with two regular abilities has either about as often", 0.4 < second / len(two) < 0.6,
+                f"the second in {second} of {len(two)}"))
+    odd = [r["species"] for recs in late.values() for r in recs
+           if r["ability"] not in [blob[r["species"]]["abilities"].get(n) for n in "01"]
+           or (r["ability"] in fs.NO_WEATHER_ABILITY and r["other"])]
+    out.append(("never a hidden one", not odd, str(odd)))
+    was = fs.calc.blob
+    fs.calc.blob = lambda: {"poks": {"Stormy": {"abilities": {"0": "Levitate", "1": "Drizzle", "H": "Static"}}}}
+    got = [g.regular("Stormy", n) for n in (0, 1)]
+    fs.calc.blob = was
+    out.append(("nor one that sets weather, rolled or by a Capsule", got == [("Levitate", None)] * 2, str(got)))
+
+    early = {r["catch"]: r["slot"] for r in box("roark", 1, 15, holds=False)}
+    now = {r["catch"]: r["slot"] for r in late[1]}
+    out.append(("it is rolled once a run: the same slot at Roark and at Aaron, evolved or not",
+                all(now[c] == n for c, n in early.items()) and len(set(early.values())) == 2, f"{len(early)} catches"))
+    g.ROLLED = False
+    try:
+        plain = box("aaron", 1, 72)
+    finally:
+        g.ROLLED = True
+    whole = box("aaron", 1, 72)
+    bare = lambda recs: [{k: v for k, v in r.items() if k not in ("ability", "other", "slot")} for r in recs]
+    out.append(("switched off, the box is the one from before: the first abilities, no Capsule, the rest the same",
+                all(r["ability"] == blob[r["species"]]["abilities"]["0"] for r in plain)
+                and bare(plain) == bare([r for r in whole if not r["swapped"]]), f"{len(plain)} and {len(whole)} members"))
+
+    swaps = lambda recs: [r for r in recs if r["swapped"]]
+    before, wake = box("maylene", 1, 38), box("wake", 1, 42)
+    out.append(("no Capsule before Wake's split, and from then each member also comes with its other ability",
+                not swaps(before) and len(swaps(wake)) == sum(bool(r["other"]) and not r["swapped"] for r in wake) > 10
+                and all(r["ability"] != r["other"] for r in swaps(wake)), f"{len(swaps(before))} and {len(swaps(wake))}"))
+    over = {}
+    for slug, recs in (("wake", wake), ("aaron", whole)):
+        first = {r["catch"]: r for r in reversed(swaps(recs)) if not r["evolved_with"] and len(r["spends"]) == 1}
+        st = {"pokemon": dict(enumerate(first.values())), "moves": {n: [] for n in range(len(first))}}
+        st["copies"] = {it: g.copies(by[slug]["split"]).get(it, 1) for r in first.values() for it in r["spends"]}
+        over[slug] = [pt.overspent(st, [pt.spends(st, n) for n in range(k)]) for k in (1, 2, 3, 4)]
+    out.append(("a six swaps no more than the run has: one at Wake, three at the League",
+                over == {"wake": [0, 1, 2, 3], "aaron": [0, 0, 0, 1]}, str(over)))
+    st, keys, _bk, _fl = g.fight_state(g.met(by["wake"], "SPECIES_TURTWIG")[0], wake[:3] + swaps(wake)[:3], fs.player_items("Wake"),
+                                       g.met(by["wake"], "SPECIES_TURTWIG")[1], "wake", "Wake")
+    out.append(("the fight counts the Capsules the run has", st["copies"][g.CAPSULE] == 1, str(st["copies"][g.CAPSULE])))
+
+    s = swaps(wake)[0]
+    own = next(r for r in wake if r["catch"] == s["catch"] and not r["swapped"] and r["hold"] == s["hold"])
+    then = {}
+    for r in (s, own):
+        hist = {r["area"]: [use_of(r, by["wake"], 42)]}
+        then[r["ability"]] = [(x["ability"], x["swapped"], g.CAPSULE in x["spends"]) for x in box("candice", 1, 53, hist)
+                              if x["catch"] == s["catch"] and not x["held"] and x["take"] == s["take"]]
+    out.append(("a swap lasts for the seed's later fights and still counts, and a member used as it was may be swapped yet",
+                then == {s["ability"]: [(s["ability"], True, True)], own["ability"]: [(own["ability"], False, False), (s["ability"], True, True)]},
+                str(then)))
+
+    # Turning an ability round is weighed by play, like the items.
+    pair = {"a": own, "b": s, "c": wake[1]}
+    st = {"pokemon": pair, "moves": {k: r["moves"] for k, r in pair.items()}, "copies": {g.CAPSULE: 1}}
+    six = pick.Setup(("a", "c"), (tuple(own["moves"][:4]), tuple(wake[1]["moves"][:4])), (None, None), 0)
+    back = six._replace(team=("b", "c"))
+    none = dict(st, copies={g.CAPSULE: 0})
+    out.append(("the tuning tries a member with its other ability while a Capsule is left, and without it",
+                pick._ability_changes(st, six) == [back] and pick._ability_changes(st, back) == [six]
+                and pick._ability_changes(none, six) == [], ""))
     return out
 
 
@@ -1004,6 +1079,7 @@ def main():
     results += planned_checks()
     results += held_back_checks(by)
     results += trade_checks(by)
+    results += ability_checks(by)
     results += playoff_checks()
     results += hold_move_checks()
     results += playoff_fix_checks()

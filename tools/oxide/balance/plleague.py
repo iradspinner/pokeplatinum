@@ -176,11 +176,15 @@ def screen(fights, keys):
 
 def use(r):
     """What tells this member from any other of its box, in a box rolled again."""
-    return {"area": r["area"], "caught": r["caught"], "hold": r.get("hold") or {}, "take": r.get("take") or {}}
+    return {"area": r["area"], "caught": r["caught"], "hold": r.get("hold") or {}, "take": r.get("take") or {},
+            "swapped": bool(r.get("swapped"))}
 
 
 def is_use(r, u):
-    return use(r) == {k: u[k] for k in ("area", "caught", "hold", "take")}
+    """Whether this member is that use of its catch. Runs from before the
+    Ability Capsules (2026-12-25) do not say whether its ability was swapped,
+    and none was."""
+    return use(r) == {"swapped": False, **{k: u[k] for k in use(r) if k in u}}
 
 
 def proven(run, seed, x):
@@ -248,13 +252,14 @@ def make(team, moves):
 
 
 def too_many(six):
-    """Whether this six needs more copies of a TM or a stone than the run
-    has. A TM is spent once however many of the fights its move is used in."""
+    """Whether this six needs more copies of a TM, a stone or an Ability
+    Capsule than the run has. A TM is spent once however many of the fights
+    its move is used in."""
     st = _JOB["fights"][0][0]
     costs = []
     for i, k in enumerate(six.team):
         r = st["pokemon"][k]
-        cost = collections.Counter(r.get("evolved_with") or ())
+        cost = collections.Counter([*(r.get("evolved_with") or ()), *(r.get("spends") or ())])
         cost.update(r["by_machine"][m] for m in {m for s in six.fights for m in s.moves[i]} if m in (r.get("by_machine") or {}))
         costs.append(cost)
     return plteam.overspent(st, costs) > 0
@@ -545,6 +550,14 @@ def member_worths(doors, rng, pull=3.0):
     return opinion
 
 
+def with_abilities_of(st, six, team, slot_of):
+    """This six, each member that is also in `team` with the ability it has
+    there: its own, or the one an Ability Capsule gave it."""
+    swapped = lambda k: bool(st["pokemon"][k].get("swapped"))
+    there = {slot_of[k]: swapped(k) for k in team}
+    return tuple(k if there.get(slot_of[k], swapped(k)) == swapped(k) else plteam.twin(st, k) or k for k in six)
+
+
 def climb(pool, sixes, slots, moves, known, seed, log, how=CLIMB, kept=None):
     """The sixes that do best once they have practised, best first. Each new
     one is a good one with a member changed: mostly the member that falls most,
@@ -570,6 +583,7 @@ def climb(pool, sixes, slots, moves, known, seed, log, how=CLIMB, kept=None):
     every = {}                                       # and what each practice of it came to, door by door
     odds_of = lambda team: float(np.prod(np.maximum(doors[team], 0.005)))
     leaders = lambda: sorted(doors, key=odds_of, reverse=True)[:how["keep"]]
+    over = lambda team: plteam.overspent(st, [slots.cost[k] for k in team])
 
     def trial(new, times=1):
         jobs = [(order(six.team), (i, six, 100 * seed + tried[order(six.team)] + n)) for six in new for n in range(times)
@@ -613,7 +627,11 @@ def climb(pool, sixes, slots, moves, known, seed, log, how=CLIMB, kept=None):
             if into in rest or into == slots.slot_of[out]:
                 continue
             six = slots.team(rest + [into])
-            if order(six) not in doors and order(six) not in new and not plteam.overspent(st, [slots.cost[k] for k in six]):
+            # What an ability does in play the paper hardly sees, so the
+            # members that stay keep the one they play with.
+            same = with_abilities_of(st, six, team, slots.slot_of)
+            six = six if over(same) else same
+            if order(six) not in doors and order(six) not in new and not over(six):
                 new.append(order(six))
         opinion, picked = member_worths(doors, dice), []
         for _ in range(min(how["new"], len(new))):
@@ -753,6 +771,23 @@ def item_changes(six, i):
     return [six._replace(fights=six.fights[:i] + (c,) + six.fights[i + 1:]) for c in pick._item_changes(s, six.fights[i])]
 
 
+def ability_changes(six):
+    """Each member with its other regular ability, where the run has an
+    Ability Capsule left for it. One that gains from a status by it walks in
+    with that status, and one that no longer does walks in healthy."""
+    st, out = _JOB["fights"][0][0], []
+    for j, k in enumerate(six.team):
+        t = plteam.twin(st, k)
+        if t:
+            team = six.team[:j] + (t,) + six.team[j + 1:]
+            keeps = six.status[j] if "Facade" in six.fights[0].moves[j] else None
+            new = six._replace(team=team, fights=tuple(s._replace(team=team) for s in six.fights),
+                               status=six.status[:j] + (first_status(st, t) or keeps,) + six.status[j + 1:])
+            if not too_many(new):
+                out.append(new)
+    return out
+
+
 def status_changes(six):
     """Walking in poisoned, burned or healthy, for each member that could gain
     from it: by its ability, or by knowing Facade."""
@@ -780,8 +815,9 @@ def best_change(pool, now, options, dice):
 
 
 def tune(pool, six, seed, log, rounds=ROUNDS):
-    """(the six with its moves, items, TMs and statuses chosen by play, what
-    changed), by the race's reckoning: every fight met with all six."""
+    """(the six with its moves, items, TMs, abilities and statuses chosen by
+    play, what changed), by the race's reckoning: every fight met with all
+    six."""
     st = _JOB["fights"][0][0]
     name = lambda j: plteam.member_name(st["pokemon"][six.team[j]])
     changes = []
@@ -805,6 +841,10 @@ def tune(pool, six, seed, log, rounds=ROUNDS):
             note(f"{name(j)} takes {', '.join(new.fights[-1].moves[j])}"
                  + (f" from {SLUGS[since].title()} on, by TM" if since else ""), gain, err)
             six = both
+        for gain, err, new in best_change(pool, six, ability_changes(six), dice + 700_000)[:1]:
+            j = next(j for j, (a, b) in enumerate(zip(new.team, six.team)) if a != b)
+            six = new
+            note(f"{name(j)} has {st['pokemon'][six.team[j]]['ability']}", gain, err)
         for gain, err, new in best_change(pool, six, status_changes(six), dice + 300_000)[:1]:
             j = next(j for j, (a, b) in enumerate(zip(new.status, six.status)) if a != b)
             note(f"{name(j)} walks in {({'psn': 'poisoned', 'brn': 'burned'}).get(new.status[j], 'healthy')}", gain, err)

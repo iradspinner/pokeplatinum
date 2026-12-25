@@ -41,14 +41,15 @@ AGAIN = "fast again"         # a result's "how"
 def six_now(records, chosen, setup, stock):
     """(records of the same six in the box as it is now, the uses they come
     from, its Setup among them, what it lost): each member by its catch and
-    what was done with it. A member that is gone leaves the six short, a move
+    what was done with it, an Ability Capsule among it. A member that is gone leaves the six short, a move
     it can no longer know leaves it with the rest, and an item the run no
     longer has leaves it with none."""
     recs, used, moves, held, lost, lead = [], [], [], [], [], 0
     for i, (u, four, item) in enumerate(zip(chosen, setup.moves, setup.held)):
         who = u["label"].replace(" (spare TMs)", "")
         r = next((r for r in records if r["area"] == u["area"] and r["caught"] == u["caught"]
-                  and (r.get("hold") or {}) == u["hold"] and (r.get("take") or {}) == u["take"]), None)
+                  and (r.get("hold") or {}) == u["hold"] and (r.get("take") or {}) == u["take"]
+                  and bool(r.get("swapped")) == bool(u.get("swapped"))), None)
         if r is None:
             lost.append(who)
             continue

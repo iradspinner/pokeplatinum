@@ -79,7 +79,17 @@ the fight's split, and its moves include the TMs, HMs and tutors in reach
 luck (Ian, 2026-12-24): a Metal Coat, a Moon Stone or a Dragon Scale is
 Byron's. Most TMs exist once, so a six never uses more copies than there are: a
 member that would need a TM another has taken plays a version without it. Each
-fight is read as though the run had saved its stones and TMs for it. The rules are
+fight is read as though the run had saved its stones and TMs for it.
+
+Since 2026-12-25 each catch has one of its two regular abilities at random,
+rolled once a run and kept as it evolves, as in the game (Ian). A six may swap
+the ability of one Pokemon from Wake's split, two from Galactic HQ and three from
+Barry 6 on, which is as many Ability Capsules as the run has by then. The tuning
+tries each member with its other ability in play, since what most abilities are
+worth does not show in a damage table. The one Ability Patch is not counted, so
+a hidden ability is never in a box. Numbers from before that day are on boxes
+where every Pokemon had its first ability; `OXIDE_FIRST_ABILITIES=1` in front of
+a command reads on those. The rules are
 in the standing rulings, and the machinery in `plgoal3.py` and `plteam.py`.
 
 **The reading.** A fight is read on 100 simulated fights: 75 at real odds and
@@ -117,8 +127,10 @@ members already down make it harder to learn. With 48, the same six won from 2 t
 The baseline for the new Elite Four teams is league-try7 (2026-12-25, on the
 teams of 00eecfa3a): 39, 74 and 68 percent of runs won on boxes 1 to 3, 60 on
 average, about 80 minutes a box on Ian's PC. The readings of 2026-12-24 (18 and
-20 percent) used 48 and are too low. Read the new teams on the same boxes: put
-`OXIDE_NO_TRADES=1` in front once the trades for Meloetta and Suicune are in.
+20 percent) used 48 and are too low. Its boxes are the old ones, with first
+abilities and no trades. To set the new teams beside it, read them with
+`OXIDE_FIRST_ABILITIES=1 OXIDE_NO_TRADES=1` in front, or read the old teams again
+on today's boxes.
 Start each reading from the sixes of the ones before (`--start RUN,RUN`), since
 one search does not always find a box's best. Until it is shown to hold still,
 the timed readings leave the League out (`LEAGUE` in `plwatch.py`), and the five

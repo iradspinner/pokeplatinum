@@ -252,6 +252,38 @@ def the_changes(st, six):
     check("a member's new set keeps the moves it knew in their places", got == [(*known[:3], m) for m in new[:4]], str(got))
 
 
+def the_abilities(st, six):
+    """An Ability Capsule turns a member's ability round for all five fights
+    (Ian's yes, 2026-12-25)."""
+    k, copies = six.team[0], st["copies"]
+    use = {"area": "Route 1", "caught": "SPECIES_1", "hold": {}, "take": {}}
+    old, new = dict(use, swapped=False), dict(use, swapped=True)
+    check("a run from before the Capsules used no swapped member", league.is_use(use, use) and not league.is_use(new, use)
+          and league.is_use(new, new) and not league.is_use(old, new))
+    was, info = dict(st["pokemon"]), dict(st["info"])
+    st["info"]["twin"] = info[k]
+    st["pokemon"][k] = dict(was[k], catch="Route 1", caught="SPECIES_1", swapped=False)
+    st["pokemon"]["twin"] = dict(was[k], catch="Route 1", caught="SPECIES_1", swapped=True, ability="Guts", spends=["ITEM_ABILITY_CAPSULE"])
+    st["copies"] = dict(copies, ITEM_ABILITY_CAPSULE=1)
+    got = league.ability_changes(six)
+    team = ("twin", *six.team[1:])
+    check("the tuning tries the other ability in every fight, and walks in burned where that helps",
+          len(got) == 1 and got[0].team == team and all(f.team == team for f in got[0].fights)
+          and [f.moves for f in got[0].fights] == [f.moves for f in six.fights]
+          and got[0].status == ((None if "Fire" in st["info"][k]["types"] else "brn"), *[None] * 5), str(got)[:120])
+    check("and turns it back, healthy", league.ability_changes(got[0]) == [six])
+    st["copies"] = dict(copies, ITEM_ABILITY_CAPSULE=0)
+    check("not without a Capsule", league.ability_changes(six) == [] and league.too_many(got[0]))
+    slot_of = {**{q: q for q in six.team}, "twin": k}
+    check("a six bred from another keeps the ability each member plays with there",
+          league.with_abilities_of(st, six.team, team, slot_of) == team and league.with_abilities_of(st, team, six.team, slot_of) == six.team
+          and league.with_abilities_of(st, team, six.team[1:], slot_of) == team)
+    st["pokemon"].clear()
+    st["pokemon"].update(was)
+    del st["info"]["twin"]
+    st["copies"] = copies
+
+
 def the_practice(st, six):
     """Eight practices of 48 fights a round won Cynthia's fight 32 to 68
     percent of the time with members down; of 144, all won 62 to 68, and a six
@@ -284,6 +316,7 @@ def main():
     the_answers()
     the_earlier(st, six)
     the_changes(st, six)
+    the_abilities(st, six)
     the_practice(st, six)
     the_climb(st, six)
     print(f"{sum(RESULTS)} of {len(RESULTS)} checks passed")

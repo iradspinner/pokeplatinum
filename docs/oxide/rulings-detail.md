@@ -47,7 +47,11 @@ or a Snover at Snowpoint, is offered Meloetta or Suicune beside the
 Pokemon it costs and the place's own catch, a six takes one side, and the
 seed's earlier fights bind it as they do a hold. It adds no roll, so every
 other catch is as it was; `OXIDE_NO_TRADES=1` builds the boxes without
-it, to set a reading beside one from before that day. Ties between equal AI picks break at random. Every fight is
+it, to set a reading beside one from before that day. Each catch has one of
+its two regular abilities, rolled once a run as the game rolls it, and a six
+may swap as many as the run has Ability Capsules by then (Ian, 2026-12-25,
+on a card: "Roll it, and allow Ability Capsules"); until that day each had its
+first, and `OXIDE_FIRST_ABILITIES=1` reads on those boxes. Ties between equal AI picks break at random. Every fight is
 simulated at the game's real odds, with no luck budget (Ian, 2026-10-02):
 the three numbers are then
 true frequencies with bad luck inside them, and the planner's caution
