@@ -960,7 +960,7 @@
         "cast": [
           "SPECIES_LOTAD",
           "SPECIES_GOLDEEN",
-          "SPECIES_TANGELA",
+          "SPECIES_STUNKY",
           "SPECIES_CARNIVINE",
           "SPECIES_CROAGUNK"
         ],
@@ -1118,7 +1118,7 @@
           "SPECIES_GOLDEEN",
           "SPECIES_BARBOACH",
           "SPECIES_WOOPER",
-          "SPECIES_TANGELA",
+          "SPECIES_SKORUPI",
           "SPECIES_FROAKIE"
         ],
         "levels": [
@@ -3625,7 +3625,7 @@
         "cast": [
           "SPECIES_CORPHISH",
           "SPECIES_BUIZEL",
-          "SPECIES_TANGELA",
+          "SPECIES_YANMA",
           "SPECIES_CARNIVINE",
           "SPECIES_LICKITUNG"
         ],
@@ -3763,7 +3763,7 @@
         "cast": [
           "SPECIES_CARVANHA",
           "SPECIES_LOTAD",
-          "SPECIES_TANGELA",
+          "SPECIES_SKIPLOOM",
           "SPECIES_DWEBBLE",
           "SPECIES_CARNIVINE"
         ],
@@ -4784,7 +4784,7 @@
         "cast": [
           "SPECIES_HORSEA",
           "SPECIES_CHERUBI",
-          "SPECIES_TANGELA",
+          "SPECIES_STUNKY",
           "SPECIES_SNUBBULL",
           "SPECIES_POLIWAG"
         ],
@@ -5254,7 +5254,7 @@
           "SPECIES_CORPHISH",
           "SPECIES_GIRAFARIG",
           "SPECIES_LICKITUNG",
-          "SPECIES_TANGELA"
+          "SPECIES_YANMA"
         ],
         "levels": [
           [
@@ -11601,7 +11601,7 @@
           "SPECIES_BARBOACH",
           "SPECIES_CORPHISH",
           "SPECIES_LICKITUNG",
-          "SPECIES_TANGELA",
+          "SPECIES_CROAGUNK",
           "SPECIES_MUNCHLAX"
         ],
         "levels": [

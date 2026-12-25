@@ -52,6 +52,9 @@ All stay under Ian's bar of even odds for the strongest lines.
 - The visitors allowed in each kind of water are the `visitors` in
   `encounters/water-biomes.json`; lint's R19 reads them, and R23 lets them hold
   up to 40% of a table.
+- A visitor must know an attack at the lowest level its slot gives. Tangela has
+  none before level 19, so it is in no rod slot below that. The check is
+  `test_learnrewrite`, which runs only on the PC.
 - Sunyshore's beach has a cave floor's tile behaviour, because sand never rolls
   for a wild Pokemon. `SetBackgroundAndTerrain` turns it back into sand for the
   battle. No battle backdrop shows a beach, so it has a route's.
