@@ -11042,7 +11042,9 @@ SURE_HOW = ("starter", "gift", "egg gift", "static battle", "in-game trade")
 @functools.lru_cache(maxsize=None)
 def sure_catches():
     """{species constant: (split, how)} for the sure Pokemon, each in the
-    first split it is had in."""
+    first split it is had in: its place's, or for one that opens after its
+    place does the split the encounter design gives it, as with the Old
+    Chateau's Rotom, which waits for Maylene's badge (Ian, 2026-12-25)."""
     locs = pool._location_splits()
     groups = collections.defaultdict(list)
     with open(pool.SOURCES, encoding="utf-8") as f:
@@ -11050,6 +11052,7 @@ def sure_catches():
             if row["method"] in SURE_HOW:
                 groups[(row["location"], row["map_or_file"], row["method"])].append(row)
     rolled = pool.catches()
+    later = {(sp, "static battle"): s for sp, s, _lv, kind in reversed(pool._tool_sources()) if kind == "static"}
     out = {}
     for (loc, _file, how), rows in groups.items():
         split = locs.get(loc)
@@ -11062,9 +11065,9 @@ def sure_catches():
         for r in rows:
             sp = r["species"]
             # Only what the pool counts by the split's cap (a level-70 static is not).
-            if any(h == how and s == split for s, _lv, h in rolled.get(sp, [])):
-                if sp not in out or pool.split_index(split) < pool.split_index(out[sp][0]):
-                    out[sp] = (split, how)
+            had = split if any(h == how and s == split for s, _lv, h in rolled.get(sp, [])) else later.get((sp, how))
+            if had and (sp not in out or pool.split_index(had) < pool.split_index(out[sp][0])):
+                out[sp] = (had, how)
     return out
 
 

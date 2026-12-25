@@ -6889,7 +6889,7 @@ def check_sure(results):
     # The Veilstone Elekid left this set when its gift was removed (Ian,
     # 2026-11-02): the game no longer has it, so it is in no list at all.
     not_sure = {"SPECIES_RIOLU", "SPECIES_GLAMEOW", "SPECIES_SUICUNE"}
-    ok = want <= set(sure) and not (not_sure & set(sure))
+    ok = want <= set(sure) and not (not_sure & set(sure)) and sure["SPECIES_ROTOM"][0] == "Wake"   # with Maylene's badge
     results.append(("the sure Pokemon are the ones every run has", ok,
                     f"{len(sure)} sure; missing {sorted(want - set(sure))}; wrongly in "
                     f"{sorted(not_sure & set(sure))}"))
