@@ -13,7 +13,6 @@
     ScriptEntry VeilstoneCityGym_Entry6
     ScriptEntry VeilstoneCityGym_Entry7
     ScriptEntry VeilstoneCityGym_Entry8
-    ScriptEntry VeilstoneCityGym_Entry9
     ScriptEntryEnd
 
 VeilstoneCityGym_Entry0:
@@ -23,11 +22,6 @@ VeilstoneCityGym_Entry1:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    CheckFlag FLAG_UNK_0x095B
-    GoToIf 1, VeilstoneCityGym_01DC
-    GetLeagueVictories 32780
-    CompareVarToValue VAR_0x800C, 1
-    GoToIf 4, VeilstoneCityGym_01E7
     CheckBadgeAcquired 2, VAR_0x800C
     CompareVarToValue VAR_0x800C, 1
     GoToIf 1, VeilstoneCityGym_0216
@@ -128,36 +122,6 @@ VeilstoneCityGym_Entry8:
     CompareVarToValue VAR_0x800C, 0
     GoToIf 1, VeilstoneCityGym_02FC
     GoTo VeilstoneCityGym_02B5
-VeilstoneCityGym_Entry9:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message 21
-    ShowYesNoMenu VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, VeilstoneCityGym_032E
-    GoTo VeilstoneCityGym_02B5
-VeilstoneCityGym_01DC:
-    Message 15
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-VeilstoneCityGym_01E7:
-    Message 13
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    StartTrainerBattle 854, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, VeilstoneCityGym_022F
-    Message 14
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    SetFlag FLAG_UNK_0x095B
-    End
 VeilstoneCityGym_0216:
     CheckFlag FLAG_RECEIVED_MAYLENE_TM60
     GoToIf 0, VeilstoneCityGym_0235
@@ -249,15 +213,3 @@ VeilstoneCityGym_02FC:
     WaitFadeScreen
     ReleaseAll
     End
-VeilstoneCityGym_032E:
-    CloseMessage
-    PlayCry SPECIES_HAPPINY, 0
-    WaitCry
-    HealParty
-    Message 22
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-    .byte 0
-

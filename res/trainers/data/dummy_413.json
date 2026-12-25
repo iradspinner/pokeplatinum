@@ -3,32 +3,86 @@
     "class": "TRAINER_CLASS_GALACTIC_GRUNT_MALE",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_RATTATA",
+            "species": "SPECIES_JOLTIK",
             "form": 0,
-            "level": 5,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 28,
+            "item": "ITEM_MAGNET",
+            "moves": [
+                "MOVE_ELECTROWEB",
+                "MOVE_THUNDERBOLT",
+                "MOVE_ENERGY_BALL",
+                "MOVE_STRUGGLE_BUG"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_TIMID",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_MANTYKE",
+            "form": 0,
+            "level": 28,
+            "item": "ITEM_WACAN_BERRY",
+            "moves": [
+                "MOVE_ICY_WIND",
+                "MOVE_HYDRO_PUMP",
+                "MOVE_HURRICANE",
+                "MOVE_HELPING_HAND"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_BOLD",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_SPOINK",
+            "form": 0,
+            "level": 29,
+            "item": "ITEM_WISE_GLASSES",
+            "moves": [
+                "MOVE_PSYCHIC",
+                "MOVE_SHADOW_BALL",
+                "MOVE_ICY_WIND",
+                "MOVE_THUNDER_WAVE"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
         }
     ],
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 23
+            "en_US": [
+                "Halt! Nobody gets out until our\n",
+                "officers say so!\r"
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 25
+            "en_US": [
+                "They’re really going to be mad\n",
+                "at me now...\n"
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 48
+            "en_US": [
+                "Every Pokémon we bring back is\n",
+                "one more for the boss’s plan.\r",
+                "He won’t tell us what the plan is."
+            ]
         }
     ]
 }

@@ -9,7 +9,6 @@
     ScriptEntry PokemonLeague_Entry2
     ScriptEntry PokemonLeague_Entry3
     ScriptEntry PokemonLeague_Entry4
-    ScriptEntry PokemonLeague_Entry5
     ScriptEntryEnd
 
 PokemonLeague_Entry0:
@@ -80,23 +79,6 @@ PokemonLeague_Entry4:
     CompareVarToValue VAR_0x8008, 1
     GoToIf 1, PokemonLeague_0216
     GoTo PokemonLeague_0248
-PokemonLeague_Entry5:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message 10
-    ShowYesNoMenu VAR_0x800C
-    CompareVarToValue VAR_0x800C, 1
-    GoToIf 1, PokemonLeague_0297
-    GetPartyCount VAR_0x8001
-    CountPartyMonsBelowLevelThreshold VAR_0x8002, 77
-    SubVar VAR_0x8001, VAR_0x8002
-    CompareVarToValue VAR_0x8001, 0
-    GoToIf 2, PokemonLeague_02A2
-    Message 11
-    CloseMessage
-    Call PokemonLeague_02AD
-    End
 PokemonLeague_0187:
     Message 3
     SetFlag FLAG_UNK_0x0A78
@@ -167,34 +149,6 @@ PokemonLeague_0265:
     Warp 399, 878, 560, 3
     FadeScreen 6, 1, 1, 0
     WaitFadeScreen
-    ReleaseAll
-    End
-PokemonLeague_0297:
-    Message 12
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-PokemonLeague_02A2:
-    Message 14
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-PokemonLeague_02AD:
-    StartTrainerBattle 216, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, PokemonLeague_02CA
-    GoTo PokemonLeague_02D0
-PokemonLeague_02CA:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-PokemonLeague_02D0:
-    Message 13
-    WaitButton
-    CloseMessage
     ReleaseAll
     End
     .balign 4, 0

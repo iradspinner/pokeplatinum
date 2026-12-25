@@ -256,6 +256,12 @@ REMOVED_BY_BASE |= {"rich_boy_liam"}
 # docs/oxide/restaurant.md).
 REMOVED_BY_BASE |= {"artist_ismael", "beauty_harley", "school_kid_esteban", "pokefan_meredith",
                     "cameraman_darryl", "reporter_valerie", "pi_kendrick", "beauty_gabriella"}
+# The Battleground's copies of the five Frontier Brains left with its battles,
+# which only opened after the Hall of Fame (Ian, 2026-12-25). The Brains Ian
+# placed elsewhere as optional bosses are other trainers, and still checked.
+REMOVED_BY_BASE |= {"arcade_star_dahlia_dummy", "castle_valet_darach_dummy",
+                    "factory_head_thorton_dummy", "hall_matron_argenta_dummy",
+                    "tower_tycoon_palmer_dummy"}
 
 
 def check_split_map(results):

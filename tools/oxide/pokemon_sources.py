@@ -697,17 +697,17 @@ BATTLE_NOTES = {
     "scripts_distortion_world_giratina_room": "the story battle in the "
         "Distortion World; Origin Forme; once",
     "scripts_flower_paradise": "needs Oak's Letter and the Seabreak Path; in "
-        "vanilla the Letter was a Mystery Gift item, here the Sandgem lab "
-        "hands it over with the National Dex",
+        "vanilla the Letter was a Mystery Gift item, and here nothing "
+        "gives it, so this is unreachable (Ian, 2026-12-25)",
     "scripts_hall_of_origin": "needs the Azure Flute at the Spear Pillar; in "
-        "vanilla the Flute was never distributed, here the Sandgem lab hands "
-        "it over with the National Dex",
+        "vanilla the Flute was never distributed, and here nothing "
+        "gives it, so this is unreachable (Ian, 2026-12-25)",
     "scripts_iceberg_ruins": "the Snowpoint Temple Regi puzzle, post-game",
     "scripts_iron_ruins": "the Iron Island Regi puzzle, post-game",
     "scripts_rock_peak_ruins": "the Route 228 Regi puzzle, post-game",
     "scripts_newmoon_island_forest": "needs the Member Card for the Canalave "
-        "sailor; in vanilla the Card was a Mystery Gift item, here the "
-        "Sandgem lab hands it over with the National Dex",
+        "sailor; in vanilla the Card was a Mystery Gift item, and here "
+        "nothing gives it, so this is unreachable (Ian, 2026-12-25)",
     "scripts_route_209": "put an Odd Keystone in the Hallowed Tower, talk to "
         "32 Underground players, then check the tower; once",
     "scripts_snowpoint_temple_b5f": "at the bottom of Snowpoint Temple with "
@@ -718,10 +718,6 @@ BATTLE_NOTES = {
         "once",
     "scripts_turnback_cave_giratina_room": "Turnback Cave, after the "
         "Distortion World; Altered Forme",
-    "scripts_twinleaf_town": "the esper NPC in Twinleaf Town offers all "
-        "fifteen from a list menu once the Hall of Fame is entered "
-        "(CheckGameCompleted); no flag is set afterwards, so each of them is "
-        "repeatable without limit",
 }
 
 ROAMER_NOTES = {

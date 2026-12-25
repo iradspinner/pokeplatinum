@@ -50,9 +50,6 @@ picture("Sinistea", ("fantina", "route_209_lost_tower_4f", 8, 8, "left"), "wait*
 for _gym, _after, _x, _z in (("canalave", "byron", 16, 26), ("pastoria", "wake", 12, 41), ("snowpoint", "candice", 11, 28), ("veilstone", "maylene", 10, 30), ("sunyshore", "stark", 7, 14)):
     picture(f"Abra in {_gym}", (_after, _gym + "_city_gym" + ("_room_1" if _x == 7 else ""), _x, _z, "up"), f"!beside {'right' if _x == 16 else 'left'} up a wait*2 !asks")
 picture("no Abra in Sandgem", ("gardenia", "sandgem_town", 177, 846, "up"), "!town")
-for _who, _save in (("May", ("resort_area", 821, 455, "up")), ("Steven", ("stark_mountain_room_1", 31, 25, "right")),
-                    ("OBJECT_8", ("mt_coronet_outside_north", 10, 12, "left")), ("OBJECT_9", ("mt_coronet_outside_south", 45, 12, "down"))):
-    picture(f"the visitor {_who}", ("hall of fame", *_save), "!map a wait*2 !says a wait a wait " + " ".join(f"!{n} wait" for n in range(9)), level=70, undo=[("FLAG_UNK_0x0A66", 1)])   # as Champion
 for _map, _x, _z in (("floaroma_town_middle_house", 4, 7), ("eterna_city_condominiums_2f", 8, 5), ("jubilife_city_condominiums_1f", 4, 7), ("route_217_west_house", 4, 7)):
     picture(f"gift house {_map}", ("candice", _map, _x, _z, "up"), "!house")
 

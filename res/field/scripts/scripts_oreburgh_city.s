@@ -253,21 +253,6 @@ OreburghCity_Entry21:
     ReleaseAll
     End
 OreburghCity_Entry22:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message 31
-    ShowYesNoMenu VAR_0x800C
-    CompareVarToValue VAR_0x800C, 1
-    GoToIf 1, OreburghCity_04E8
-    GetPartyCount VAR_0x8001
-    CountPartyMonsBelowLevelThreshold VAR_0x8002, 15
-    SubVar VAR_0x8001, VAR_0x8002
-    CompareVarToValue VAR_0x8001, 0
-    GoToIf 2, OreburghCity_04F3
-    Message 33
-    CloseMessage
-    Call OreburghCity_04FE
     End
 OreburghCity_Entry23:
     PlaySE SE_CONFIRM_sseq_3
@@ -376,24 +361,6 @@ OreburghCity_04DD:
     CloseMessage
     ReleaseAll
     End
-OreburghCity_04E8:
-    Message 32
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-OreburghCity_04F3:
-    Message 35
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-OreburghCity_04FE:
-    StartTrainerBattle 208, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, OreburghCity_068E
-    GoTo OreburghCity_0694
 OreburghCity_051B:
     Message 36
     SetFlag FLAG_UNK_0x0A88
@@ -484,16 +451,6 @@ OreburghCity_0627:
     CompareVarToValue VAR_0x8005, 750
     GoToIf 1, OreburghCity_072F
     GoTo OreburghCity_0747
-OreburghCity_068E:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-OreburghCity_0694:
-    Message 34
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
 OreburghCity_069F:
     ApplyMovement LOCALID_PLAYER, OreburghCity_Movement_07F2
     ApplyMovement 4, OreburghCity_Movement_0806
@@ -549,6 +506,8 @@ OreburghCity_0774:
     SetVarFromValue VAR_OREBURGH_CITY_STATE, 3
     ReleaseAll
     End
+    .balign 4, 0
+
 OreburghCity_Movement_078A:
     WalkOnSpotNormalSouth 1
     EndMovement

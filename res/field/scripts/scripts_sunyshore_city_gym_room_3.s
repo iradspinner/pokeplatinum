@@ -9,7 +9,6 @@
     ScriptEntry SunyshoreCityGymRoom3_Entry2
     ScriptEntry SunyshoreCityGymRoom3_Entry3
     ScriptEntry SunyshoreCityGymRoom3_Entry4
-    ScriptEntry SunyshoreCityGymRoom3_Entry5
     ScriptEntryEnd
 
 SunyshoreCityGymRoom3_Entry0:
@@ -26,11 +25,6 @@ SunyshoreCityGymRoom3_Entry3:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    CheckFlag FLAG_UNK_0x0957
-    GoToIf 1, SunyshoreCityGymRoom3_012F
-    GetLeagueVictories 32780
-    CompareVarToValue VAR_0x800C, 1
-    GoToIf 4, SunyshoreCityGymRoom3_013A
     CheckBadgeAcquired 7, VAR_0x800C
     CompareVarToValue VAR_0x800C, 1
     GoToIf 1, SunyshoreCityGymRoom3_0169
@@ -75,41 +69,8 @@ SunyshoreCityGymRoom3_Entry4:
     CompareVarToValue VAR_0x800C, 0
     GoToIf 1, SunyshoreCityGymRoom3_01ED
     GoTo SunyshoreCityGymRoom3_01D8
-SunyshoreCityGymRoom3_Entry5:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message 12
-    ShowYesNoMenu VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, SunyshoreCityGymRoom3_021F
-    GoTo SunyshoreCityGymRoom3_01D8
-@ Volkner's gym battle is a double against him alone (Ian, 2026-12-24). The
-@ game makes it one when both foe slots name the same trainer, and he turns
-@ away a player with fewer than two Pokemon able to fight, as the twins do.
 SunyshoreCityGymRoom3_NeedTwoPokemon:
     Message 14
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-SunyshoreCityGymRoom3_012F:
-    Message 8
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-SunyshoreCityGymRoom3_013A:
-    Message 6
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    StartTrainerBattle 855, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, SunyshoreCityGymRoom3_017F
-    Message 7
-    SetFlag FLAG_UNK_0x0957
     WaitButton
     CloseMessage
     ReleaseAll
@@ -169,15 +130,5 @@ SunyshoreCityGymRoom3_01ED:
     Warp 154, 8, 14, 1
     FadeScreen 6, 1, 1, 0
     WaitFadeScreen
-    ReleaseAll
-    End
-SunyshoreCityGymRoom3_021F:
-    CloseMessage
-    PlayCry SPECIES_HAPPINY, 0
-    WaitCry
-    HealParty
-    Message 13
-    WaitButton
-    CloseMessage
     ReleaseAll
     End

@@ -1444,6 +1444,8 @@ REBUILT_TRADES = {
 }
 
 TEXT_BANKS_SKIPPED = {
+    74: "the Oreburgh trade takes any Pokemon for a Vullaby, and its lines now say so "
+        "(Ian, 2026-12-25)",
     412: "species names decode identically; the bank differs only in bytes the decoder does not read",
     706: "Pokedex entries decode identically, same as species names",
     617: "trainer battle messages are keyed by TRMSG_* type per trainer, not by a flat bank index; "
@@ -1599,6 +1601,15 @@ for _i, _why in ((147, "Dahlia's lines for her one Mint"),
 for _i, _why in ((521, "Palmer's lines"),
                  (184, "Barry says where his father is")):
     _why += " (Ian, 2026-12-22)"
+    TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
+                              if _i in TEXT_BANKS_SKIPPED else _why)
+# Mira's rescue in Wayward Cave (Ian, 2026-12-25): she warns of Team Galactic
+# and asks before she comes along, Route 207's scientist pays with one stone,
+# and Boreas and Laverna remember the player on Iron Island.
+for _i, _why in ((272, "Mira warns of Team Galactic on the way out"),
+                 (277, "Boreas and Laverna remember a player who led Mira out"),
+                 (477, "the scientist offers a choice of one evolution stone for Mira")):
+    _why += " (Ian, 2026-12-25)"
     TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
                               if _i in TEXT_BANKS_SKIPPED else _why)
 

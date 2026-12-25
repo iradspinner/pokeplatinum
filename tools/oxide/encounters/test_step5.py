@@ -149,9 +149,10 @@ def check_audit(results):
                     "disappearing",
                     expected <= set(s["by_key"]),
                     ", ".join(sorted(expected - set(s["by_key"])))))
-    results.append(("the scripts are reported and left alone: they still name off-list "
-                    "species (decision 8)",
-                    s["script_references"] > 0 and s["script_off_list"] > 0,
+    # The last off-list species in a script went with Twinleaf's legendary menu
+    # (Ian, 2026-12-25).
+    results.append(("the scripts are read, and none names an off-list species any more",
+                    s["script_references"] > 0 and s["script_off_list"] == 0,
                     f"{s['script_off_list']} of {s['script_references']} off-list"))
     rc, text = run_cli("audit", "--summary", "--fail-on-leak")
     results.append(("`audit --summary --fail-on-leak` now passes",

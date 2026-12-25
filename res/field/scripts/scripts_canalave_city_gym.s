@@ -35,11 +35,6 @@ CanalaveCityGym_Entry1:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    CheckFlag FLAG_UNK_0x0959
-    GoToIf 1, CanalaveCityGym_01B3
-    GetLeagueVictories 32780
-    CompareVarToValue VAR_0x800C, 1
-    GoToIf 4, CanalaveCityGym_01BE
     CheckBadgeAcquired 5, VAR_0x800C
     CompareVarToValue VAR_0x800C, 1
     GoToIf 1, CanalaveCityGym_01ED
@@ -123,34 +118,6 @@ CanalaveCityGym_Entry5:
     GoToIf 1, CanalaveCityGym_02D3
     GoTo CanalaveCityGym_028C
 CanalaveCityGym_Entry6:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message 18
-    ShowYesNoMenu VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, CanalaveCityGym_0305
-    GoTo CanalaveCityGym_028C
-CanalaveCityGym_01B3:
-    Message 12
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-CanalaveCityGym_01BE:
-    Message 10
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    StartTrainerBattle 856, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, CanalaveCityGym_0206
-    Message 11
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    SetFlag FLAG_UNK_0x0959
     End
 CanalaveCityGym_01ED:
     CheckFlag FLAG_RECEIVED_BYRON_TM91
@@ -243,21 +210,6 @@ CanalaveCityGym_02D3:
     WaitFadeScreen
     ReleaseAll
     End
-CanalaveCityGym_0305:
-    CloseMessage
-    PlayCry SPECIES_HAPPINY, 0
-    WaitCry
-    HealParty
-    Message 19
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-@ Stepping north off the entrance row before Iron Island is done: the Gym
-@ Guide calls out, points the player to the island, and the player steps back
-@ south. The trigger spans the whole row the entrance opens onto, wall to
-@ wall on the gym's ground floor, so no step north gets past it.
 CanalaveCityGym_GymGuideStopsPlayer:
     LockAll
     ApplyMovement 1, CanalaveCityGym_Movement_GymGuideNotice

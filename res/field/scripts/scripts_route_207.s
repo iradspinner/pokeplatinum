@@ -84,6 +84,9 @@ Route207_Entry7:
     GoToIf 1, Route207_01D2
     CheckFlag FLAG_TRAVELED_WITH_MIRA
     GoToIf 1, Route207_01DD
+    @ Mira leaves the cave once Fantina is beaten (Ian, 2026-12-25).
+    CheckBadgeAcquired BADGE_ID_RELIC, VAR_0x800C
+    GoToIfEq VAR_0x800C, TRUE, Route207_MiraGotOut
     Message 14
     WaitButton
     CloseMessage
@@ -141,10 +144,95 @@ Route207_01D2:
     End
 Route207_01DD:
     Message 15
+    @ One evolution stone, any of the eleven, once (Ian, 2026-12-25).
+Route207_ChooseStone:
+    Message 25
+    InitLocalTextListMenu 1, 1, 0, VAR_0x800C, 1
+    AddListMenuEntry 29, 0, 255
+    AddListMenuEntry 30, 1, 255
+    AddListMenuEntry 31, 2, 255
+    AddListMenuEntry 32, 3, 255
+    AddListMenuEntry 33, 4, 255
+    AddListMenuEntry 34, 5, 255
+    AddListMenuEntry 35, 6, 255
+    AddListMenuEntry 36, 7, 255
+    AddListMenuEntry 37, 8, 255
+    AddListMenuEntry 38, 9, 255
+    AddListMenuEntry 39, 10, 255
+    AddListMenuEntry 40, 11, 255
+    ShowListMenu
+    GoToIfEq VAR_0x800C, 0, Route207_PickFireStone
+    GoToIfEq VAR_0x800C, 1, Route207_PickWaterStone
+    GoToIfEq VAR_0x800C, 2, Route207_PickThunderstone
+    GoToIfEq VAR_0x800C, 3, Route207_PickLeafStone
+    GoToIfEq VAR_0x800C, 4, Route207_PickMoonStone
+    GoToIfEq VAR_0x800C, 5, Route207_PickSunStone
+    GoToIfEq VAR_0x800C, 6, Route207_PickShinyStone
+    GoToIfEq VAR_0x800C, 7, Route207_PickDuskStone
+    GoToIfEq VAR_0x800C, 8, Route207_PickDawnStone
+    GoToIfEq VAR_0x800C, 9, Route207_PickIceStone
+    GoToIfEq VAR_0x800C, 10, Route207_PickOvalStone
+    Message 27
     WaitButton
     CloseMessage
+    ReleaseAll
+    End
+Route207_ConfirmStone:
+    BufferItemName 0, VAR_0x8004
+    Message 26
+    ShowYesNoMenu VAR_0x800C
+    GoToIfEq VAR_0x800C, MENU_NO, Route207_ChooseStone
+    SetVarFromValue VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_0x800C, Route207_NoRoomForStone
+    CloseMessage
+    CallCommonScript 2044
     SetFlag FLAG_UNK_0x0A8C
     GoTo Route207_01D2
+Route207_NoRoomForStone:
+    Message 28
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+Route207_PickFireStone:
+    SetVarFromValue VAR_0x8004, ITEM_FIRE_STONE
+    GoTo Route207_ConfirmStone
+Route207_PickWaterStone:
+    SetVarFromValue VAR_0x8004, ITEM_WATER_STONE
+    GoTo Route207_ConfirmStone
+Route207_PickThunderstone:
+    SetVarFromValue VAR_0x8004, ITEM_THUNDERSTONE
+    GoTo Route207_ConfirmStone
+Route207_PickLeafStone:
+    SetVarFromValue VAR_0x8004, ITEM_LEAF_STONE
+    GoTo Route207_ConfirmStone
+Route207_PickMoonStone:
+    SetVarFromValue VAR_0x8004, ITEM_MOON_STONE
+    GoTo Route207_ConfirmStone
+Route207_PickSunStone:
+    SetVarFromValue VAR_0x8004, ITEM_SUN_STONE
+    GoTo Route207_ConfirmStone
+Route207_PickShinyStone:
+    SetVarFromValue VAR_0x8004, ITEM_SHINY_STONE
+    GoTo Route207_ConfirmStone
+Route207_PickDuskStone:
+    SetVarFromValue VAR_0x8004, ITEM_DUSK_STONE
+    GoTo Route207_ConfirmStone
+Route207_PickDawnStone:
+    SetVarFromValue VAR_0x8004, ITEM_DAWN_STONE
+    GoTo Route207_ConfirmStone
+Route207_PickIceStone:
+    SetVarFromValue VAR_0x8004, ITEM_ICE_STONE
+    GoTo Route207_ConfirmStone
+Route207_PickOvalStone:
+    SetVarFromValue VAR_0x8004, ITEM_OVAL_STONE
+    GoTo Route207_ConfirmStone
+Route207_MiraGotOut:
+    Message 24
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 Route207_027E:
     Message 19
     CloseMessage

@@ -32,7 +32,7 @@ def make(after, header, x, z, face="down", starter="SPECIES_TURTWIG", gender=0, 
     place it was met); without a level they stand at the cap
     in force. "strong" is a party that wins any battle on the road. `undo`
     names trainers, badges and flags the road went through and the check wants
-    back, or (var or flag, value). `quick` turns the battles' animations off and
+    back, or (var, flag or trainer, value). `quick` turns the battles' animations off and
     gives PP to spare. `bag` ({item: count}) replaces the bag; `register` puts an
     item on Y. `edit` is called with the Save, the level and the trainer before
     it is written."""
@@ -40,6 +40,8 @@ def make(after, header, x, z, face="down", starter="SPECIES_TURTWIG", gender=0, 
     for back in undo:
         if isinstance(back, tuple) and back[0].startswith("FLAG_"):
             (world.flags.add if back[1] else world.flags.discard)(world.values[back[0]])
+        elif isinstance(back, tuple) and back[0].startswith("TRAINER_"):
+            (world.flags.add if back[1] else world.flags.discard)(world.trainer_flag(trainer_ids().index(back[0])))
         elif isinstance(back, tuple):
             world.vars[world.values[back[0]]] = world.values.get(back[1], back[1])
         elif back.startswith("BADGE_"):

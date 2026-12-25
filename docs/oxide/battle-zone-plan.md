@@ -43,7 +43,8 @@ way (`story-route.md`, Galactic's split); the rest of the zone stays optional.
    The League stays 78.
 2. **Heatran becomes a random legendary encounter**, as Uxie and Azelf are:
    Stark Mountain's last room joins the legendary pool's statics.
-3. **The Battleground rematches are skipped for now**, to come back to.
+3. **The Battleground rematches are gone** (Ian, 2026-12-25): its door opens only
+   after the League, where the game is over. They were skipped for now before that.
 
 ## What gated it in the base ROM, before `main-scripts`
 

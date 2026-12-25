@@ -583,6 +583,26 @@ def grave_tomb(game):
     return hear(game, ["Biscuit the STARAPTOR, level 60."], "First met: Route 201.")
 
 
+# Mira asks before she comes along (Ian, 2026-12-25), and nobody else is in the cave until then.
+@check("Mira waits for a player who says no", ("fantina@hearthome_city", "wayward_cave_1f", 72, 15, "up"), undo=[("FLAG_UNK_0x0A74", 1)])
+def mira_waits(game):
+    road = Road(game, "WAYWARD_CAVE_1F", "Fantina")
+    mira, first = (next(i for i, o in enumerate(road.events["object_events"]) if o["id"] == "LOCALID_" + who)
+                   for who in ("MIRA", "GRUNT_WAY_OUT_1"))
+    for _ in range(8):              # she wanders
+        x, z, _ = game.objects()[mira]
+        beside = {(x, z + 1): "up", (x, z - 1): "down", (x + 1, z): "left", (x - 1, z): "right"}
+        if game.where()[1:] in beside or road.travel(beside, limit=40):
+            game.step(beside.get(game.where()[1:], "up"))
+            game.press("a", after=40)
+            if not game.free():
+                break
+    game.talk(key="b")
+    return ask(game, "I counted eight", "hide here and wait") + [
+        ("no battle", not game.fought), ("nobody walks behind", not game.followers()),
+        ("Team Galactic is not there", first not in game.objects()), ("you can walk on", game.free())]
+
+
 # Volkner's gym battle is a double against him alone (Ian, 2026-12-24), and
 # he turns away a player with fewer than two Pokemon able to fight.
 VOLKNER_ROOM = ("volkner@sunyshore_city_gym_room_3", "sunyshore_city_gym_room_3", 11, 4, "up")

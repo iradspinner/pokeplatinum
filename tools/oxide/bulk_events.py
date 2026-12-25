@@ -399,6 +399,36 @@ for _m in ("route_202", "route_203", "oreburgh_mine_b1f", "oreburgh_mine_b2f", "
     DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; then " + _why
                                 if f"events_{_m}" in DIVERGED else _why)
 
+# Mira's rescue (Ian, 2026-12-25; docs/oxide/mira-rescue.md). The first of the
+# eight stands in the place of the Revive's old neighbour and the last rock
+# goes back to its own number, 25, so every object is named by its place.
+DIVERGED["events_wayward_cave_1f"] += (
+    "; then Team Galactic's four pairs on the way out with Mira (Ian, 2026-12-25)")
+
+# What the base ROM added for after the League is gone, since the game ends at
+# the Hall of Fame, and so are its training maids, its healing Happinies and
+# the candy clown (Ian, 2026-12-25). Where someone stood in the middle of a
+# map's list the last object fills the place, and keeps its old number in
+# clone_id if a script names it.
+for _maps, _why in (
+    (("oreburgh_city", "eterna_city", "hearthome_city", "veilstone_city", "pastoria_city",
+                 "canalave_city", "snowpoint_city", "sunyshore_city", "pokemon_league"),
+                "the maid who trained the party is gone"),
+    (("oreburgh_city_gym", "eterna_city_gym", "hearthome_city_gym_leader_room", "veilstone_city_gym",
+                 "pastoria_city_gym", "canalave_city_gym", "snowpoint_city_gym", "sunyshore_city_gym_room_3"),
+                "the healing Happiny is gone"),
+    (("twinleaf_town",), "the esper's fifteen legendary battles and the Rare Candy clown are gone"),
+    (("route_201",), "the deliveryman and his briefcase of starters are gone"),
+    (("mt_coronet_outside_north", "mt_coronet_outside_south", "resort_area",
+                 "stark_mountain_room_1", "turnback_cave_giratina_room"), "the superboss is gone"),
+    (("battleground",), "nobody offers a battle any more"),
+    (("hearthome_city_pokemon_fan_club",), "the clown whose gift went before is gone"),
+):
+    for _m in _maps:
+        _said = f"{_why} (Ian, 2026-12-25)"
+        DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; then " + _said
+                                    if f"events_{_m}" in DIVERGED else _said)
+
 
 def render(record, existing, index):
     """One object event as the repo spells it, keeping the existing id."""

@@ -24,7 +24,6 @@
     ScriptEntry SunyshoreCity_Entry17
     ScriptEntry SunyshoreCity_Entry18
     ScriptEntry SunyshoreCity_Entry19
-    ScriptEntry SunyshoreCity_Entry20
     ScriptEntryEnd
 
 SunyshoreCity_Entry0:
@@ -237,23 +236,6 @@ SunyshoreCity_Entry19:
     CompareVarToValue VAR_0x8008, 3
     GoToIf 1, SunyshoreCity_05C2
     GoTo SunyshoreCity_05F4
-SunyshoreCity_Entry20:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message 34
-    ShowYesNoMenu VAR_0x800C
-    CompareVarToValue VAR_0x800C, 1
-    GoToIf 1, SunyshoreCity_0920
-    GetPartyCount VAR_0x8001
-    CountPartyMonsBelowLevelThreshold VAR_0x8002, 61
-    SubVar VAR_0x8001, VAR_0x8002
-    CompareVarToValue VAR_0x8001, 0
-    GoToIf 2, SunyshoreCity_0959
-    Message 35
-    CloseMessage
-    Call SunyshoreCity_092B
-    End
 SunyshoreCity_03A9:
     ApplyMovement 18, SunyshoreCity_Movement_0970
     WaitMovement
@@ -602,34 +584,8 @@ SunyshoreCity_0918:
     RemoveObject 18
     ReleaseAll
     End
-SunyshoreCity_0920:
-    Message 36
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-SunyshoreCity_092B:
-    StartTrainerBattle 215, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, SunyshoreCity_0948
-    GoTo SunyshoreCity_094E
-SunyshoreCity_0948:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-SunyshoreCity_094E:
-    Message 37
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-SunyshoreCity_0959:
-    Message 38
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
+    .balign 4, 0
+
 SunyshoreCity_Movement_0964:
     WalkOnSpotNormalSouth 1
     EmoteExclamationMark 1

@@ -501,6 +501,14 @@ and `FLAG_UNUSED_0x0541` to `FLAG_UNUSED_0x0549` are set as each is taught
 Oxide, read or wrote them. They keep their pret names, so the reward placer
 counts them as taken. An older save meets all nine moves untaught.
 
+## Mira's rescue takes a spare flag and eight free slots (2026-12-25)
+
+Nothing moves. `FLAG_HIDE_WAYWARD_CAVE_1F_GALACTIC` is flag 0x0A92, which no
+script, vanilla or Oxide, read or wrote. The eight on the way out take the free
+trainer slots 198, 199, 200, 411, 413, 424, 429 and 511. The scientist's stone
+uses `FLAG_UNK_0x0A8C`, which has marked his thanks since the base ROM, so a
+save whose player had his thanks already gets no stone.
+
 ## The never-used Pokemon's trainers take free slots (2026-12-24)
 
 Nothing moves. Nineteen new trainers use free trainer slots, whose defeated
