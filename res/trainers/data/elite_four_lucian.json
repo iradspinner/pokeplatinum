@@ -27,20 +27,20 @@
             "gender": "male"
         },
         {
-            "species": "SPECIES_DELPHOX",
+            "species": "SPECIES_ANNIHILAPE",
             "form": 0,
             "level": 74,
-            "item": "ITEM_LIFE_ORB",
+            "item": "ITEM_LUM_BERRY",
             "moves": [
-                "MOVE_FLAMETHROWER",
-                "MOVE_PSYSHOCK",
-                "MOVE_FOCUS_BLAST",
-                "MOVE_WILL_O_WISP"
+                "MOVE_RAGE_FIST",
+                "MOVE_DRAIN_PUNCH",
+                "MOVE_ZEN_HEADBUTT",
+                "MOVE_BULK_UP"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_TIMID",
+            "nature": "NATURE_ADAMANT",
             "ball_seal": 0,
-            "ability": 1,
+            "ability": 3,
             "gender": "male"
         },
         {
@@ -95,20 +95,20 @@
             "gender": "female"
         },
         {
-            "species": "SPECIES_ANNIHILAPE",
+            "species": "SPECIES_DELPHOX",
             "form": 0,
             "level": 75,
-            "item": "ITEM_LUM_BERRY",
+            "item": "ITEM_TWISTEDSPOON",
             "moves": [
-                "MOVE_RAGE_FIST",
-                "MOVE_DRAIN_PUNCH",
-                "MOVE_ZEN_HEADBUTT",
-                "MOVE_BULK_UP"
+                "MOVE_FLAMETHROWER",
+                "MOVE_PSYSHOCK",
+                "MOVE_FOCUS_BLAST",
+                "MOVE_WILL_O_WISP"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_ADAMANT",
+            "nature": "NATURE_TIMID",
             "ball_seal": 0,
-            "ability": 3,
+            "ability": 1,
             "gender": "male"
         }
     ],

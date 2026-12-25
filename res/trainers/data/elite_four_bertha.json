@@ -30,7 +30,7 @@
             "species": "SPECIES_CLODSIRE",
             "form": 0,
             "level": 71,
-            "item": "ITEM_LEFTOVERS",
+            "item": "ITEM_ROCKY_HELMET",
             "moves": [
                 "MOVE_TOXIC_SPIKES",
                 "MOVE_BULLDOZE",

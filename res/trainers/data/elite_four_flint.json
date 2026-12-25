@@ -47,7 +47,7 @@
             "species": "SPECIES_NINETALES",
             "form": 0,
             "level": 73,
-            "item": "ITEM_WISE_GLASSES",
+            "item": "ITEM_CHARCOAL",
             "moves": [
                 "MOVE_FLAMETHROWER",
                 "MOVE_DAZZLING_GLEAM",
@@ -98,7 +98,7 @@
             "species": "SPECIES_CHARIZARD",
             "form": 0,
             "level": 74,
-            "item": "ITEM_LUM_BERRY",
+            "item": "ITEM_DRAGON_FANG",
             "moves": [
                 "MOVE_DRAGON_DANCE",
                 "MOVE_DRAGON_CLAW",

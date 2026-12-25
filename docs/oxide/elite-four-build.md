@@ -22,7 +22,7 @@ Until all five teams exist, each is read alone, by how often a six comes through
 
 ## Two rules over the four teams
 
-Ian gave both on 2026-12-25. **An off-type Pokemon carries a move of its boss's type**, and **the ace stands in the sixth slot** (it need not be the crux, and the others need not be in level order). All four aces stand last. None of the seven off-type Pokemon met the first rule, so each lost one move for one of the boss's type. The swaps below are in the data. Steelix's is Ian's pick (2026-12-25); he has raised nothing against the other six, and the natures wait until he has looked at Aaron's and Bertha's cruxes. The two number columns count the catches, of 81 in a box, that can switch in and win at least three fights in four with luck played out, before and after.
+Ian gave both on 2026-12-25. **An off-type Pokemon carries a move of its boss's type**, and **the ace stands in the sixth slot**. The ace is the member's iconic Pokemon, which need not be the crux: Drapion, Rhyperior, Charizard and Delphox. It stands alone at the cap, and everyone else is at least one level lower, a couple lower where the balance asks for it. It need not come out last. None of the seven off-type Pokemon met the first rule, so each lost one move for one of the boss's type. The swaps below are in the data. Steelix's is Ian's pick (2026-12-25). The two number columns count the catches, of 81 in a box, that can switch in and win at least three fights in four with luck played out, before and after.
 
 | Pokemon | Gains | Loses | Box 1 | Box 2 |
 |---|---|---|---|---|
@@ -38,7 +38,21 @@ Fire Fang closes every Grass answer to Steelix, and Ian's test for it was whethe
 
 **Every one of the 24 has a nature of its own** (Ian's idea, the same day, with Cynthia apart). Five natures change nothing, so at least four Pokemon hold one of those; here it is five. The fit counts, for each Pokemon and all 25 natures, which matchups change in hits to a knockout or in who moves first, against everything in two boxes, and picks the 24 that change the least. Of 7,776 one on ones, 47 change their winner, 43 of them to the player. Ten Pokemon keep the nature Ian first gave them. Gentle is left over. The count uses average damage and leaves out setup moves.
 
-The readings in the boss sections below were taken before these swaps and natures.
+**Every one of the 24 holds an item of its own**, too (Ian asked the same day whether it could be done). Five items changed. The numbers are the catches of 81 that can come in and win, averaged over the two boxes; lower is harder.
+
+| Pokemon | Was | Now | Before, after |
+|---|---|---|---|
+| Araquanid | Leftovers | Mystic Water | 23.5, 22.5 |
+| Clodsire | Leftovers | Rocky Helmet | 60, 50.5 |
+| Ninetales | Wise Glasses | Charcoal | 2.5, 3 |
+| Charizard | Lum Berry | Dragon Fang | 8, 7 |
+| Delphox | Life Orb at 74 | TwistedSpoon at 75 | 2, 1.5 |
+
+Drapion keeps the Life Orb, Steelix the Leftovers (any other item opened 10 to 11 answers to it) and Annihilape the Lum Berry. Life Orb on Delphox at 75 would have left it 0.5 answers.
+
+The four teams were then fought 72 times in the real engine, straight from the ROM, the player's moves at random. No fault showed. Two of Bertha's fights stopped at the kit's level-up prompt, the known limit of the kit.
+
+The readings in the boss sections below were taken before these swaps, natures and items.
 
 ## Aaron
 
@@ -46,14 +60,16 @@ A single battle, cap 72. The tags are Basic, Evaluate Attack, Expert and Baton P
 
 | Pokemon | Level | Item | Ability | Nature | Moves |
 |---|---|---|---|---|---|
-| Araquanid | 71 | Leftovers | Water Bubble | Brave | Sticky Web, Liquidation, Reflect, Leech Life |
+| Araquanid | 71 | Mystic Water | Water Bubble | Brave | Sticky Web, Liquidation, Reflect, Leech Life |
 | Vespiquen | 70 | Heavy-Duty Boots | Tinted Lens | Bold | Attack Order, Defend Order, Heal Order, Toxic |
 | Glimmora | 70 | Wise Glasses | Toxic Debris | Modest | Power Gem, Sludge Wave, Earth Power, Signal Beam |
 | Buzzwole | 70 | Big Root | Beast Boost | Quiet | Drain Punch, Leech Life, Power-Up Punch, Payback |
 | Scizor | 71 | Occa Berry | Technician | Lonely | Bullet Punch, X-Scissor, U-turn, Superpower |
-| Drapion | 72 | Life Orb | Hyper Cutter | Quirky | X-Scissor, Crunch, Earthquake, Swords Dance |
+| Drapion | 72 | Life Orb | Hyper Cutter | Quirky | X-Scissor, Crunch, Poison Jab, Swords Dance |
 
 **What Ian decided.** The player may lay Stealth Rock, but it should not wreck the fight, and Vespiquen lost half her HP to it on every entry. He chose a new item, the Heavy-Duty Boots, over Magic Guard, leading with her, or a Pokemon that spins the rocks away. Attack Order is her only attack on purpose, beside Tinted Lens. Glimmora took Yanmega's old place as the special attacker, from ten off-type ideas. He held Chandelure back so that Flint can have it. He was shown Ice Punch for Buzzwole's Payback, which reads harder, and kept Payback.
+
+**The crux is Drapion** (looked for on 2026-12-25, as with Flint and Lucian). About 6.5 catches of 81 could come in on it and win. Togekiss was one of them, and every run can own one, and it beat three more of the six besides. Ian took Poison Jab in Earthquake's place, which leaves about 5, all of them Ground types.
 
 **Moves off their species' lists**, now on the line's egg list as his standing ruling says: Earth Power (Glimmet), Leech Life (Buzzwole), Swords Dance (Skorupi).
 
@@ -76,13 +92,15 @@ A single battle in her room's permanent sandstorm. The tags are Basic, Evaluate 
 | Pokemon | Level | Item | Ability | Nature | Moves |
 |---|---|---|---|---|---|
 | Flygon | 71 | Eject Button | Levitate | Relaxed | First Impression, U-turn, Boomburst, Earth Power |
-| Clodsire | 71 | Leftovers | Unaware | Sassy | Toxic Spikes, Bulldoze, Yawn, Recover |
+| Clodsire | 71 | Rocky Helmet | Unaware | Sassy | Toxic Spikes, Bulldoze, Yawn, Recover |
 | Toxapex | 72 | Black Sludge | Regenerator | Hardy | Venom Drench, Recover, Baneful Bunker, Scorching Sands |
 | Sandslash | 72 | Soft Sand | Sand Rush | Jolly | Swords Dance, Earthquake, Knock Off, Rock Slide |
 | Gliscor | 72 | Toxic Orb | Poison Heal | Impish | Earthquake, Toxic, U-turn, Ice Fang |
 | Rhyperior | 73 | Hard Stone | Solid Rock | Docile | Earthquake, Stone Edge, Poison Jab, Ice Punch |
 
 **What Ian decided.** He wanted "an extremely tanky stall team" and drew the first six himself, with Kleavor and Nihilego. That left two Ground types, which he had not meant, so Sandslash and Rhyperior took their places. Flygon and Toxapex are her two off-type Pokemon. On the sheet he was shown he changed four things: Flygon keeps Levitate (not a new hidden Sand Stream), Toxapex has Venom Drench for Haze, Gliscor U-turn for Protect, and Rhyperior Poison Jab for Megahorn.
+
+**The cruxes are Rhyperior and Sandslash**, at about 7 and 6.5 catches of 81. They guard each other: Rhyperior asks for a Water type and Sandslash for a Grass type. The team held up from that side, so nothing was changed for it.
 
 **Why Clodsire has Unaware.** With Water Absorb, his first six lost to a single Torterra with Shell Smash. Without Haze on Toxapex, Unaware is the only thing on the team that stops a set-up sweeper.
 
@@ -104,10 +122,10 @@ A single battle in his room's permanent sun. The tags are Basic, Evaluate Attack
 |---|---|---|---|---|---|
 | Talonflame | 72 | Sharp Beak | Gale Wings | Careful | Brave Bird, Flare Blitz, U-turn, Will-O-Wisp |
 | Heat Rotom | 72 | Sitrus Berry | Levitate | Serious | Overheat, Thunderbolt, Volt Switch, Will-O-Wisp |
-| Ninetales | 73 | Wise Glasses | Magic Guard | Naive | Flamethrower, Dazzling Gleam, Solar Beam, Calm Mind |
+| Ninetales | 73 | Charcoal | Magic Guard | Naive | Flamethrower, Dazzling Gleam, Solar Beam, Calm Mind |
 | Steelix | 73 | Leftovers | Solid Rock | Bashful | Earthquake, Gyro Ball, Fire Fang, Curse |
 | Blacephalon | 72 | Expert Belt | Beast Boost | Hasty | Mind Blown, Shadow Ball, Psychic, Calm Mind |
-| Charizard | 74 | Lum Berry | Blaze | Naughty | Dragon Dance, Dragon Claw, Fire Punch, Earthquake |
+| Charizard | 74 | Dragon Fang | Blaze | Naughty | Dragon Dance, Dragon Claw, Fire Punch, Earthquake |
 
 **What Ian decided.** He picked the crux first, Steelix, and the six is built back from it. Over two boxes, 23 Pokemon can come in on Steelix and win. Thirteen of them are Grass types, none is a Fire type, and the rest of the team burns them down. The six is his own draft with Heat Rotom in place of Altaria. Steelix is the only member with no Fire type. He set Blacephalon to level 72, because Mind Blown off 151 Special Attack "is pretty disgusting", and Charizard is the ace at 74. Ninetales was checked against four others in its slot and was the hardest of them; its Solar Beam stops the Garganacl that beats Talonflame, Rotom and Charizard.
 
@@ -129,11 +147,11 @@ A single battle. The tags are Basic, Evaluate Attack and Expert; the old team's 
 | Pokemon | Level | Item | Ability | Nature | Moves |
 |---|---|---|---|---|---|
 | Orbeetle | 72 | Light Clay | Frisk | Lax | Reflect, Light Screen, Body Press, U-turn |
-| Delphox | 74 | Life Orb | Blaze | Timid | Flamethrower, Psyshock, Focus Blast, Will-O-Wisp |
+| Annihilape | 74 | Lum Berry | Defiant | Adamant | Rage Fist, Drain Punch, Zen Headbutt, Bulk Up |
 | Magnezone | 74 | Magnet | Levitate | Mild | Thunderbolt, Flash Cannon, Psychic, Volt Switch |
 | Girafarig | 74 | Silk Scarf | Sap Sipper | Rash | Hyper Voice, Psychic, Energy Ball, Shadow Ball |
 | Latias | 73 | Haban Berry | Levitate | Calm | Mist Ball, Thunderbolt, Ice Beam, Thunder Wave |
-| Annihilape | 75 | Lum Berry | Defiant | Adamant | Rage Fist, Drain Punch, Zen Headbutt, Bulk Up |
+| Delphox | 75 | TwistedSpoon | Blaze | Timid | Flamethrower, Psyshock, Focus Blast, Will-O-Wisp |
 
 **What Ian decided.** He put Annihilape in first, and the six is built back from it and Delphox, the pair he picked from four on a card. In a box of 81 about 13 Pokemon can come in on a fresh Annihilape and win, and almost none once it has been hit twice, because Rage Fist grows with every hit it takes. Florges, Leafeon and Milotic answer it fresh, and Delphox beats all three. Orbeetle, the lead, came from his own question. He ruled out Bronzong (too many trainers have it) and Uxie (Saturn's). Lucian is judged by how many Pokemon the player has left for Cynthia, so a planned sacrifice is fine here, as it is not at Aaron.
 
