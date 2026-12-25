@@ -587,6 +587,8 @@ def _basic_effect(b, u, t, mv):
             if script_type(b, u, mv) == "Grass" and ability_of(b, u, t) == "Sap Sipper":
                 return -10
 
+    if e == "STATUS_SLEEP_NEXT_TURN" and t.yawn:                   # Basic_CheckYawn (2026-12-25)
+        return -10
     if e in ("STATUS_SLEEP", "STATUS_SLEEP_NEXT_TURN"):            # Basic_CheckCannotSleep
         if t.status or guard or ability_of(b, u, t) in ("Insomnia", "Vital Spirit"):
             return -10
@@ -699,7 +701,9 @@ def _basic_effect(b, u, t, mv):
         return 0
     if e == "CRIT_UP_2":                                            # Basic_CheckAlreadyPumpedUp
         return -10 if u.crit_stage else 0
-    if e in ("STATUS_CONFUSE", "ATK_UP_2_STATUS_CONFUSION", "SP_ATK_UP_CAUSE_CONFUSION"):
+    if e == "HEAL_IN_3_TURNS":                                      # Basic_CheckWish (2026-12-25)
+        return -10 if own.wish else 0
+    if e in ("STATUS_CONFUSE", "CONFUSE_ALL", "ATK_UP_2_STATUS_CONFUSION", "SP_ATK_UP_CAUSE_CONFUSION"):
         if t.confused:                                              # Basic_CheckCannotConfuse
             return -5
         return -10 if ability_of(b, u, t) == "Own Tempo" or guard else 0
@@ -812,7 +816,10 @@ def _basic_effect(b, u, t, mv):
     if e == "MAKE_SHARED_MOVES_UNUSEABLE":                          # Basic_CheckCanImprison
         # MOVE_EFFECT_IMPRISON on the user, or MOVE_EFFECT_IMPRISONED on the
         # target, which any Imprison tried on it sets (fightsim.imprison).
-        return -10 if getattr(u, "imprisoning", False) or getattr(t, "imprisoned", False) else 0
+        if getattr(u, "imprisoning", False) or getattr(t, "imprisoned", False):
+            return -10
+        # IfNoFoeSharesMove (2026-12-25), the engine's own test.
+        return 0 if fs.foe_shares_move(b, u) else -10
     if e == "HEAL_STATUS":                                          # Basic_CheckCanRefreshStatus
         return 0 if u.status in ("brn", "psn", "tox", "par") else -10
     if e == "HALVE_ELECTRIC_DAMAGE":                                # Mud Sport

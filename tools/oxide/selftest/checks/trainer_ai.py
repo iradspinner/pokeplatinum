@@ -192,3 +192,33 @@ def own_partner_hit(t):
     # A foe's Electric hit still brings the counter in.
     n = sum(t.fight(user("ampharos", "static", "thunderbolt", level=40), [foe("quick attack", species="raichu", ability="static", level=60), ground], [1, 1], trainer=True, ai_foe=True, ai=USUAL, seed=s).said("sent out DONPHAN", 2) for s in range(1, 9))
     t.ok(2 <= n <= 7, f"a foe's Thunderbolt brings Donphan in, {n} of 8")
+
+
+def wasted(t, foes, move, player=None, turns=8, seeds=3, fails=("But it failed!",), script=(1,)):
+    """(times a trainer used the move, times the next line said it failed)."""
+    used = failed = 0
+    for s in range(1, seeds + 1):
+        r = t.fight(player or wall("pound", level=60), foes, (list(script) * turns)[:turns], trainer=True, ai_foe=True, ai=USUAL, seed=s)
+        lines = r.messages
+        for i, line in enumerate(lines):
+            if line.endswith(f"used {move}!") and line.startswith("The foe"):
+                used += 1
+                failed += any(f in x for x in lines[i + 1:i + 2] for f in fails)
+    return used, failed
+
+
+@check("waste", "The AI no longer repeats a move that cannot work (Ian, 2026-12-25)")
+def waste(t):
+    # Each fails on the ROM before that day's change. The second move ties with the first, so
+    # a trainer that did not look would fail with it about half the time.
+    for move, foes, fails in (
+            ("Wish", foe("wish", "air cutter", species="togekiss", ability="serene grace"), ("But it failed!",)),
+            ("Teeter Dance", foe("teeter dance", "psybeam", species="spinda", ability="own tempo"), ("is already confused",)),
+            ("Yawn", foe("yawn", "water gun", species="slowbro", ability="oblivious"), ("But it failed!",))):
+        used, failed = wasted(t, foes, move, fails=fails)
+        t.ok(used >= 3 and failed == 0, f"{move}: {failed} of {used} failed")
+    klefki = foe("imprison", "splash", species="klefki", ability="prankster")
+    used, failed = wasted(t, klefki, "Imprison")
+    t.ok(used == 0, f"Imprison used {used} times on a Pokemon that shares no move")
+    used, failed = wasted(t, klefki, "Imprison", player=wall("pound", "splash", level=60))
+    t.ok(used >= 3 and failed == 0, f"and {used} times on one that does, {failed} failed")

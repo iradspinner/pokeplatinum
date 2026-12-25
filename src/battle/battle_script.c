@@ -7211,56 +7211,22 @@ static BOOL BtlCmd_CalcHPFalloffPower(BattleSystem *battleSys, BattleContext *ba
  */
 static BOOL BtlCmd_TryImprison(BattleSystem *battleSys, BattleContext *battleCtx)
 {
-    // must declare C89-style to match
-    int jumpOnFail;
-    int attackingSide;
-    int i, j;
-    int battler, maxBattlers;
-    int defender1, defender2;
-
     BattleScript_Iter(battleCtx, 1);
-    jumpOnFail = BattleScript_Read(battleCtx);
+    int jumpOnFail = BattleScript_Read(battleCtx);
 
-    defender1 = BattleSystem_GetEnemyInSlot(battleSys, battleCtx->attacker, ENEMY_IN_SLOT_RIGHT);
-    defender2 = BattleSystem_GetEnemyInSlot(battleSys, battleCtx->attacker, ENEMY_IN_SLOT_LEFT);
+    int defender1 = BattleSystem_GetEnemyInSlot(battleSys, battleCtx->attacker, ENEMY_IN_SLOT_RIGHT);
+    int defender2 = BattleSystem_GetEnemyInSlot(battleSys, battleCtx->attacker, ENEMY_IN_SLOT_LEFT);
 
     battleCtx->battleMons[defender1].moveEffectsMask |= MOVE_EFFECT_IMPRISONED;
     battleCtx->battleMons[defender2].moveEffectsMask |= MOVE_EFFECT_IMPRISONED;
 
-    if (ATTACKING_MON.moveEffectsMask & MOVE_EFFECT_IMPRISON) {
+    // Oxide: the test for a shared move is in battle_lib.c, so that the
+    // trainer AI makes the same one (Ian, 2026-12-25).
+    if ((ATTACKING_MON.moveEffectsMask & MOVE_EFFECT_IMPRISON)
+        || BattleSystem_FoeSharesMove(battleSys, battleCtx, battleCtx->attacker) == FALSE) {
         BattleScript_Iter(battleCtx, jumpOnFail);
     } else {
-        attackingSide = BattleSystem_GetBattlerSide(battleSys, battleCtx->attacker);
-        maxBattlers = BattleSystem_GetMaxBattlers(battleSys);
-
-        // Check that the Imprisoning mon knows at least 1 move that the active defenders know
-        for (battler = 0; battler < maxBattlers; battler++) {
-            if (attackingSide != BattleSystem_GetBattlerSide(battleSys, battler)) {
-                for (i = 0; i < LEARNED_MOVES_MAX; i++) {
-                    for (j = 0; j < LEARNED_MOVES_MAX; j++) {
-                        if (ATTACKING_MON.moves[i] == battleCtx->battleMons[battler].moves[j]
-                            && ATTACKING_MON.moves[i]
-                            && battleCtx->battleMons[battler].moves[j]) {
-                            break;
-                        }
-                    }
-
-                    if (j != LEARNED_MOVES_MAX) {
-                        break;
-                    }
-                }
-
-                if (j != LEARNED_MOVES_MAX) {
-                    break;
-                }
-            }
-        }
-
-        if (battler == maxBattlers) {
-            BattleScript_Iter(battleCtx, jumpOnFail);
-        } else {
-            ATTACKING_MON.moveEffectsMask |= MOVE_EFFECT_IMPRISON;
-        }
+        ATTACKING_MON.moveEffectsMask |= MOVE_EFFECT_IMPRISON;
     }
 
     return FALSE;

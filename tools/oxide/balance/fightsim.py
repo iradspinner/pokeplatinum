@@ -5400,6 +5400,13 @@ def disabled_out(mon, mv):
     return (mon.disabled is not None and mv.name == mon.disabled) or mv.name in mon.sealed
 
 
+def foe_shares_move(b, att):
+    """Whether a foe on the field knows one of this Pokemon's moves
+    (BattleSystem_FoeSharesMove), without which Imprison fails."""
+    mine = {m.name for m in att.moves}
+    return any(m.name in mine for f in (b.b if att.side == "p" else b.p).on_field() for m in f.moves)
+
+
 def imprison(b, att):
     """Imprison (effect script 192, BtlCmd_TryImprison): the foes on the
     field are marked as tried (imprisoned) whatever happens; the move then
@@ -5412,7 +5419,7 @@ def imprison(b, att):
     for f in foes:
         f.imprisoned = True
     mine = frozenset(m.name for m in att.moves)
-    if att.imprisoning or not any(m.name in mine for f in foes for m in f.moves):
+    if att.imprisoning or not foe_shares_move(b, att):
         return
     att.imprisoning = True
     for f in foes:
