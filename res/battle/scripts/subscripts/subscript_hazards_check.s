@@ -12,6 +12,7 @@ _000:
     CompareMonDataToValue OPCODE_FLAG_SET, BTLSCR_SWITCHED_MON, BATTLEMON_MOVE_EFFECTS_MASK, MOVE_EFFECT_MAGNET_RISE, _085
 
 _037:
+    CheckItemHoldEffect CHECK_HAVE, BTLSCR_SWITCHED_MON, HOLD_EFFECT_IGNORE_HAZARDS, _boots_on_the_ground
     CheckToxicSpikes BTLSCR_SWITCHED_MON, _065
     CompareVarToValue OPCODE_EQU, BTLVAR_CALC_TEMP, 0x00000002, _063
     CompareVarToValue OPCODE_EQU, BTLVAR_CALC_TEMP, 0x00000001, _059
@@ -39,6 +40,9 @@ _065:
     WaitButtonABTime 30
 
 _085:
+    // Oxide: Heavy-Duty Boots keep out every hazard. The check stands here for a
+    // holder off the ground, and again at the web for one with Magic Guard.
+    CheckItemHoldEffect CHECK_HAVE, BTLSCR_SWITCHED_MON, HOLD_EFFECT_IGNORE_HAZARDS, _end
     CheckStealthRock BTLSCR_SWITCHED_MON, _105
     UpdateVarFromVar OPCODE_SET, BTLVAR_MSG_BATTLER_TEMP, BTLVAR_SWITCHED_MON
     UpdateVar OPCODE_FLAG_ON, BTLVAR_BATTLE_CTX_STATUS, SYSCTL_SKIP_SPRITE_BLINK
@@ -50,6 +54,7 @@ _085:
 
 _105:
     // Oxide: Sticky Web, which Magic Guard does not stop, so it comes last.
+    CheckItemHoldEffect CHECK_HAVE, BTLSCR_SWITCHED_MON, HOLD_EFFECT_IGNORE_HAZARDS, _end
     CheckStickyWeb BTLSCR_SWITCHED_MON, _end
     // {0} was caught in a sticky web!
     PrintMessage BattleStrings_Text_PokemonWasCaughtInAStickyWeb_Ally, TAG_NICKNAME, BTLSCR_SWITCHED_MON
@@ -74,6 +79,19 @@ _sticky_web_message:
     PlayBattleAnimation BTLSCR_SWITCHED_MON, BATTLE_ANIMATION_STAT_BOOST
     Wait
     PrintBufferedMessage
+    Wait
+    WaitButtonABTime 30
+
+_boots_on_the_ground:
+    // Oxide: as in the later games, a grounded Poison type still soaks up the
+    // Toxic Spikes under its boots. Nothing else on the field touches a holder.
+    CompareMonDataToValue OPCODE_EQU, BTLSCR_SWITCHED_MON, BATTLEMON_TYPE_1, TYPE_POISON, _boots_soak_up_spikes
+    CompareMonDataToValue OPCODE_NEQ, BTLSCR_SWITCHED_MON, BATTLEMON_TYPE_2, TYPE_POISON, _end
+
+_boots_soak_up_spikes:
+    CheckToxicSpikes BTLSCR_SWITCHED_MON, _end
+    // The poison spikes disappeared from around your team’s feet!
+    PrintMessage BattleStrings_Text_ThePoisonSpikesDisappearedFromAroundYourTeamsFeet, TAG_NONE_SIDE_CONSCIOUS, BTLSCR_SWITCHED_MON
     Wait
     WaitButtonABTime 30
 

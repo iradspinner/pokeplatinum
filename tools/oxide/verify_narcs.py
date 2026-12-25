@@ -892,7 +892,8 @@ APPENDED = {
                                                "(element 3's 159 and Meloetta)"),
     "poketool/pokegra/height.narc": (640, "four for each of the 160 new species "
                                          "(element 3's 159 and Meloetta)"),
-    "itemtool/itemdata/item_icon.narc": (94, "a sprite and a palette for each of element 7's 46 new items and the Ice Stone"),
+    "itemtool/itemdata/item_icon.narc": (96, "a sprite and a palette for each of element 7's 46 new items, the Ice Stone and "
+                                              "the Heavy-Duty Boots"),
     "poketool/pokegra/pl_otherpoke.narc": (8, "back, front, normal and shiny palettes of Arceus's "
                                               "Fairy form (element 7's Pixie Plate), then the "
                                               "same four of Meloetta's Pirouette"),

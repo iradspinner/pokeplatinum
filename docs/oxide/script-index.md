@@ -17,8 +17,8 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 | Trainer battles | 579 | 492 | 18 | 69 | 0 | 29 |
 | Items given | 198 | 101 | 4 | 93 | 0 | 35 |
 | Item balls | 234 | 123 | 61 | 50 | 0 | 206 |
-| Hidden items | 112 | 104 | 0 | 7 | 1 | 158 |
-| Flags | 3187 | 2807 | 166 | 214 | 0 | 262 |
+| Hidden items | 112 | 104 | 0 | 8 | 0 | 158 |
+| Flags | 3188 | 2807 | 166 | 215 | 0 | 262 |
 | Variables | 1105 | 1051 | 20 | 34 | 0 | 63 |
 
 Events or init scripts that name a script number past the end of their map's script file; if one runs, the engine reads its script's address from beyond the file's table:
@@ -34,7 +34,7 @@ What the tool could not read, counted rather than guessed:
 | numbers no table holds | 0 | 0 |
 | variables set elsewhere | 29 | 8 |
 
-Scripts nothing reaches (no event, header, other script or `SCRIPT_ID()` in `src/` starts them): 247 numbered scripts and 68 stretches of code, listed in each section. The Villa's furniture and the Distortion World are started by the engine by number and are marked so; a few other map scripts are too (the Union Room's script 5), which the tool does not see. The shared files indexed by trainer, item or hidden item are not checked this way.
+Scripts nothing reaches (no event, header, other script or `SCRIPT_ID()` in `src/` starts them): 247 numbered scripts and 69 stretches of code, listed in each section. The Villa's furniture and the Distortion World are started by the engine by number and are marked so; a few other map scripts are too (the Union Room's script 5), which the tool does not see. The shared files indexed by trainer, item or hidden item are not checked this way.
 
 ### Maps by split
 
@@ -2818,7 +2818,7 @@ Item balls:
 
 Hidden items:
 
-- ITEM_KINGS_ROCK x1, one time, flag FLAG_OBTAINED_HIDDEN_CELESTIC_TOWN_KINGS_ROCK. Added, origin unclear. `events_pastoria_city.json:4`
+- ITEM_KINGS_ROCK x1, one time, flag FLAG_OBTAINED_HIDDEN_CELESTIC_TOWN_KINGS_ROCK. Added by Oxide (d824d597b). `events_pastoria_city.json:4`
 
 Flags:
 
@@ -4073,7 +4073,7 @@ Trainer battles:
 
 Item balls:
 
-- ITEM_LUM_BERRY x1, one time, flag FLAG_OBTAINED_ROUTE_217_HM08. Added from the base ROM (9cf282b53). Replaces vanilla's ITEM_HM08 x1, one time, flag FLAG_OBTAINED_ROUTE_217_HM08. `events_route_217.json:180`
+- ITEM_HEAVY_DUTY_BOOTS x1, one time, flag FLAG_OBTAINED_ROUTE_217_HM08. Added from the base ROM (9cf282b53). Replaces vanilla's ITEM_HM08 x1, one time, flag FLAG_OBTAINED_ROUTE_217_HM08. `events_route_217.json:180`
 - ITEM_ICY_ROCK x1, one time, flag FLAG_OBTAINED_ROUTE_217_IRON. Added by Oxide (be5a05bed). Replaces vanilla's ITEM_IRON x1, one time, flag FLAG_OBTAINED_ROUTE_217_IRON. `events_route_217.json:195`
 - ITEM_SITRUS_BERRY x1, one time, flag FLAG_OBTAINED_ROUTE_217_TM07. Added from the base ROM (9cf282b53). Replaces vanilla's ITEM_TM07 x1, one time, flag FLAG_OBTAINED_ROUTE_217_TM07. `events_route_217.json:210`
 - ITEM_BLUE_SHARD x1, one time, flag FLAG_OBTAINED_ROUTE_217_BLUE_SHARD. Vanilla. `events_route_217.json:270`
@@ -4111,12 +4111,14 @@ Flags:
 
 Items given:
 
-- ITEM_ICICLE_PLATE x1. Vanilla. `scripts_route_217_west_house.s:33`
+- ITEM_ICICLE_PLATE x1. Unreached. Vanilla. `scripts_route_217_west_house.s:35`
 
 Flags:
 
-- Set: FLAG_RECEIVED_ROUTE_217_WEST_HOUSE_ICICLE_PLATE.
-- Checked: FLAG_RECEIVED_ROUTE_217_WEST_HOUSE_ICICLE_PLATE.
+- Set: FLAG_RECEIVED_ROUTE_217_WEST_HOUSE_ICICLE_PLATE (unreached).
+- Checked: FLAG_RECEIVED_ROUTE_217_WEST_HOUSE_ICICLE_PLATE, FLAG_OBTAINED_ROUTE_217_HM08 (added, Oxide) (unreached).
+
+Scripts nothing reaches: code at `Route217WestHouse_TryGiveIciclePlate` (line 30).
 
 ### Acuity Lakefront
 

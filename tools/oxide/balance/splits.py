@@ -448,7 +448,8 @@ def gifts():
 # The overworld weathers a battle starts in (battle_lib.c, the field
 # weather switch-in check). Everything else a map header can hold (ashfall,
 # the cave darkness values 27 to 30) starts no battle weather. Harsh sun and
-# Trick Room exist too, but only scripts set them, never a map header.
+# Trick Room exist too, but no map header holds them: the code sets the sun
+# for Flint's room alone (battle_sun_maps).
 BATTLE_WEATHER = {
     "OVERWORLD_WEATHER_RAINING": "Rain", "OVERWORLD_WEATHER_HEAVY_RAIN": "Rain",
     "OVERWORLD_WEATHER_THUNDERSTORM": "Rain", "OVERWORLD_WEATHER_SNOWING": "Hail",
@@ -502,11 +503,24 @@ def yearly_weather():
     return out
 
 
+@functools.lru_cache(maxsize=None)
+def battle_sun_maps():
+    """The maps whose battles the code starts in harsh sun whatever weather
+    the map shows (field_battle_data_transfer.c): Flint's room, where ash
+    falls on the field (Ian, 2026-12-25). Read from the code, so a change
+    to it is seen."""
+    code = _read("src", "field_battle_data_transfer.c")
+    return frozenset(re.findall(
+        r"if \(mapHeaderID == MAP_HEADER_(\w+)\) \{\s*dto->fieldWeather = OVERWORLD_WEATHER_HARSH_SUN;", code))
+
+
 def battle_weather(header):
     """The weather a battle on this map starts in, or None. A day-of-year
     map takes the weather of nearly every day (yearly_weather); until
     2026-11-03 those read as clear, and Route 216, Acuity Lakefront and
     Route 212 South were scored without their hail and rain."""
+    if header in battle_sun_maps():
+        return "Sun"
     weather = headers()[header].get("weather")
     if weather in yearly_weather():
         return yearly_weather()[weather]

@@ -740,6 +740,8 @@ class Mon:
     last_resort_count = 0
     ate_berry = False
     belch = False
+    rager = False
+    rage_hits = 0
     # Likewise for the trainer's AI, which reads these for every move it
     # scores (fightai.ability_of, check_ability, invalid).
     suppressed = False
@@ -770,6 +772,8 @@ class Mon:
         # whether it has eaten a Berry this battle.
         self.last_resort = any(m.effect == "FAIL_IF_NOT_USED_ALL_OTHER_MOVES" for m in self.moves)
         self.belch = any(m.const == "MOVE_BELCH" for m in self.moves)
+        self.rager = any(m.const == "MOVE_RAGE_FIST" for m in self.moves)
+        self.rage_hits = 0
         if any(m.effect == "COPY_MOVE" for m in self.moves):
             self.mirror_user = True      # its record of the moves aimed at it counts (mirror)
         # A Berry it ate this battle (berryEatenMask, kept by party slot, so
@@ -2883,6 +2887,8 @@ def land_hits(b, att, dfn, mv, first, hits, hit_damage, crits, chance, pick):
         if crits[i]:
             anger_point(dfn)             # the hit's first answer (MULTI_HIT_CRITICAL)
         dfn.hit_this_turn = (mv.cat, dealt)
+        if dfn.rager and dealt > 0 and dfn.rage_hits < 6:
+            dfn.rage_hits += 1
         if dfn.bide:
             bide_store(dfn, dealt)       # a Bide user stores what it took
         if dealt <= 0:
@@ -4562,6 +4568,8 @@ def attack(b, att, mv, dfn, first):
         if mv.effect in TAKES_FIRST and dealt > 0:
             take_first(b, att, dfn, mv, lambda kind, n: b.rng.randrange(n))     # Knock Off's and Bug Bite's (take_first)
         dfn.hit_this_turn = (mv.cat, dealt)
+        if dfn.rager and dealt > 0 and dfn.rage_hits < 6:
+            dfn.rage_hits += 1
         if dfn.bide:
             bide_store(dfn, dealt)       # a Bide user stores what it took
         if dfn.status == "frz" and mv.type == "Fire":
@@ -7057,7 +7065,7 @@ STATE_POWER_EFFECTS = frozenset({"INCREASE_POWER_WITH_LESS_HP", "DECREASE_POWER_
                                  "POWER_BASED_ON_LOW_SPEED", "HIGHER_POWER_WHEN_LOW_PP",
                                  "INCREASE_POWER_WITH_MORE_HP", "INCREASE_POWER_WITH_MORE_STAT_UP"})
 STATE_POWER_MOVES = frozenset({"MOVE_PAYBACK", "MOVE_STORED_POWER", "MOVE_POWER_TRIP", "MOVE_ELECTRO_BALL",
-                               "MOVE_HARD_PRESS", "MOVE_LAST_RESPECTS"})
+                               "MOVE_HARD_PRESS", "MOVE_LAST_RESPECTS", "MOVE_RAGE_FIST"})
 
 
 def state_mult(b, att, dfn, mv):
@@ -7169,6 +7177,8 @@ def state_mult(b, att, dfn, mv):
             # (TrainerAI_ComputedMovePower). Until 2026-10-20 it hit at 50
             # whatever had fainted (Ian approved the fix on 2026-10-20).
             m *= power_ratio(att, 50, 50 + 50 * fainted_party(b, att))
+        elif c == "MOVE_RAGE_FIST":
+            m *= power_ratio(att, 50, 50 + 50 * att.rage_hits)
     if (att.rare or dfn.rare) and (att.lightened or dfn.lightened) and mv.effect in WEIGHT_EFFECTS:
         # An Autotomize on either side: the power at the weights now, over
         # the rows' at the species' own (weight_move_power).
@@ -9261,8 +9271,12 @@ def switch_in(b, side, index, slot=0, lead=False, passed=None):
     # which still catches it), so it takes no hazard damage and no poison, and a Poison type
     # holding it does not soak up the Toxic Spikes either. Until 2026-10-14
     # every hazard reached it (Ian approved the fix).
+    # Heavy-Duty Boots keep all four off their holder unless it has Klutz,
+    # but a grounded Poison type in them still soaks up the Toxic Spikes (Ian
+    # approved this on 2026-12-24).
     guarded = new.ability == "Magic Guard"
-    if side.hazards["rocks"] and not guarded:
+    booted = new.item == "Heavy-Duty Boots" and new.ability != "Klutz"
+    if side.hazards["rocks"] and not guarded and not booted:
         # An Arceus with Multitype meets the rocks as the type its Plate gives
         # it, or as Normal without one (Battler_MonType), where rock_eff has
         # its record's types (a player's record holds no item).
@@ -9272,14 +9286,14 @@ def switch_in(b, side, index, slot=0, lead=False, passed=None):
     # Gravity holds a Flying or Levitate newcomer down for the Spikes
     # (subscript_hazards_check).
     grounded = ("Flying" not in new.types and new.ability != "Levitate" or bool(b.gravity)) and not guarded
-    if grounded and side.hazards["spikes"]:
+    if grounded and side.hazards["spikes"] and not booted:
         hurt(b, new, new.maxhp * {1: 1, 2: 1.5, 3: 2}[side.hazards["spikes"]] // 8)
     if grounded and side.hazards["tspikes"]:
         if "Poison" in new.types:
             side.hazards["tspikes"] = 0
-        else:
+        elif not booted:
             give_status(b, new, "psn" if side.hazards["tspikes"] == 1 else "tox")
-    if side.web and new.alive() and web_grounded(b, new):
+    if side.web and new.alive() and not booted and web_grounded(b, new):
         web_catch(new)               # Sticky Web last, past Magic Guard (subscript_hazards_check)
     if b.st.get("soul_heart"):
         soul_heart(b)                # a newcomer the hazards knocked out (soul_heart)

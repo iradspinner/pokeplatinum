@@ -5181,7 +5181,7 @@
      {"at": ["scripts_pastoria_city:591"], "commit": "81d02e28e", "daily": false, "flag": 2690, "name": "FLAG_UNK_0x0A82", "op": "set", "origin": "added", "reached": true, "source": "base ROM"}
     ],
     "hidden_items": [
-     {"count": 1, "daily": false, "event": "bg_events", "file": "events_pastoria_city", "flag": 1003, "flag_name": "FLAG_OBTAINED_HIDDEN_CELESTIC_TOWN_KINGS_ROCK", "item": "ITEM_KINGS_ROCK", "item_id": 221, "line": 4, "origin": "added", "reached": true, "source": "unclear"}
+     {"commit": "d824d597b", "count": 1, "daily": false, "event": "bg_events", "file": "events_pastoria_city", "flag": 1003, "flag_name": "FLAG_OBTAINED_HIDDEN_CELESTIC_TOWN_KINGS_ROCK", "item": "ITEM_KINGS_ROCK", "item_id": 221, "line": 4, "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "item_balls": [
      {"count": 1, "daily": false, "event": "object_events", "file": "events_pastoria_city", "flag": 1088, "flag_name": "FLAG_OBTAINED_PASTORIA_CITY_MYSTIC_WATER", "item": "ITEM_MYSTIC_WATER", "item_id": 243, "line": 124, "origin": "vanilla", "reached": true}
@@ -13814,7 +13814,7 @@
      {"at": ["scripts_route_217:45"], "daily": false, "flag": 664, "name": "FLAG_HIDE_VEILSTONE_CITY_GYM_MAYLENE", "op": "set", "origin": "vanilla", "reached": true}
     ],
     "item_balls": [
-     {"commit": "9cf282b53", "count": 1, "daily": false, "event": "object_events", "file": "events_route_217", "flag": 1175, "flag_name": "FLAG_OBTAINED_ROUTE_217_HM08", "item": "ITEM_LUM_BERRY", "item_id": 157, "line": 180, "origin": "added", "reached": true, "replaces": "ITEM_HM08 x1, one time, flag FLAG_OBTAINED_ROUTE_217_HM08", "source": "base ROM"},
+     {"commit": "9cf282b53", "count": 1, "daily": false, "event": "object_events", "file": "events_route_217", "flag": 1175, "flag_name": "FLAG_OBTAINED_ROUTE_217_HM08", "item": "ITEM_HEAVY_DUTY_BOOTS", "item_id": 495, "line": 180, "origin": "added", "reached": true, "replaces": "ITEM_HM08 x1, one time, flag FLAG_OBTAINED_ROUTE_217_HM08", "source": "base ROM"},
      {"commit": "be5a05bed", "count": 1, "daily": false, "event": "object_events", "file": "events_route_217", "flag": 1176, "flag_name": "FLAG_OBTAINED_ROUTE_217_IRON", "item": "ITEM_ICY_ROCK", "item_id": 282, "line": 195, "origin": "added", "reached": true, "replaces": "ITEM_IRON x1, one time, flag FLAG_OBTAINED_ROUTE_217_IRON", "source": "Oxide"},
      {"commit": "9cf282b53", "count": 1, "daily": false, "event": "object_events", "file": "events_route_217", "flag": 1174, "flag_name": "FLAG_OBTAINED_ROUTE_217_TM07", "item": "ITEM_SITRUS_BERRY", "item_id": 158, "line": 210, "origin": "added", "reached": true, "replaces": "ITEM_TM07 x1, one time, flag FLAG_OBTAINED_ROUTE_217_TM07", "source": "base ROM"},
      {"count": 1, "daily": false, "event": "object_events", "file": "events_route_217", "flag": 1307, "flag_name": "FLAG_OBTAINED_ROUTE_217_BLUE_SHARD", "item": "ITEM_BLUE_SHARD", "item_id": 73, "line": 270, "origin": "vanilla", "reached": true}
@@ -13876,10 +13876,11 @@
    "entries": {
     "flags": [
      {"at": ["scripts_route_217_west_house:12"], "daily": false, "flag": 222, "name": "FLAG_RECEIVED_ROUTE_217_WEST_HOUSE_ICICLE_PLATE", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_217_west_house:34"], "daily": false, "flag": 222, "name": "FLAG_RECEIVED_ROUTE_217_WEST_HOUSE_ICICLE_PLATE", "op": "set", "origin": "vanilla", "reached": true}
+     {"at": ["scripts_route_217_west_house:16"], "commit": "37d54a7bd", "daily": false, "flag": 1175, "name": "FLAG_OBTAINED_ROUTE_217_HM08", "op": "check", "origin": "added", "reached": false, "source": "Oxide"},
+     {"at": ["scripts_route_217_west_house:36"], "daily": false, "flag": 222, "name": "FLAG_RECEIVED_ROUTE_217_WEST_HOUSE_ICICLE_PLATE", "op": "set", "origin": "vanilla", "reached": false}
     ],
     "items": [
-     {"command": "Common_GiveItemQuantity", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_217_west_house", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_ICICLE_PLATE", "value": 302, "when": ""}], "line": 33, "mode": "variable", "origin": "vanilla", "reached": true}
+     {"command": "Common_GiveItemQuantity", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_217_west_house", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_ICICLE_PLATE", "value": 302, "when": ""}], "line": 35, "mode": "variable", "origin": "vanilla", "reached": false}
     ]
    },
    "events": "events_route_217_west_house",
@@ -13893,7 +13894,13 @@
    "split_basis": "its location name",
    "title": "Route 217 West House",
    "undecoded": {},
-   "unreached": []
+   "unreached": [
+    {
+     "label": "Route217WestHouse_TryGiveIciclePlate",
+     "line": 30,
+     "number": null
+    }
+   ]
   },
   {
    "entries": {
@@ -19681,17 +19688,16 @@
    "vanilla": 1
   },
   "flags": {
-   "Oxide": 214,
+   "Oxide": 215,
    "base ROM": 166,
    "gone": 262,
-   "total": 3187,
+   "total": 3188,
    "vanilla": 2807
   },
   "hidden_items": {
-   "Oxide": 7,
+   "Oxide": 8,
    "gone": 158,
    "total": 112,
-   "unclear": 1,
    "vanilla": 104
   },
   "item_balls": {

@@ -94,7 +94,8 @@
             "MOVE_WHIRLWIND",
             "MOVE_AGILITY",
             "MOVE_PURSUIT",
-            "MOVE_NIGHT_SLASH"
+            "MOVE_NIGHT_SLASH",
+            "MOVE_SWORDS_DANCE"
         ]
     },
     "evolutions": [

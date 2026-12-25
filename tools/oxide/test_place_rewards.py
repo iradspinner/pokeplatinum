@@ -347,6 +347,15 @@ def main():
     # and no hidden item's script reaches one.
     check_spare_pool()
 
+    # 8: the real table, over the tree as it stands, writes nothing: the last
+    # run is still in the tree, every hook's place is still found (Charon's
+    # digits sat between two of them on 2026-12-24), and a second run adds no
+    # second entry for a ball that shares one.
+    proc = subprocess.run([sys.executable, os.path.join(HERE, "place_rewards.py"), "apply", "--dry-run"],
+                          cwd=ROOT, capture_output=True, text=True)
+    expect(proc.returncode == 0 and "would write 0 files" in proc.stdout,
+           f"the real table is not what the tree holds: {proc.stdout.strip()[-300:]}{proc.stderr.strip()[-300:]}")
+
     # With a built tree: every row read back out of its ROM.
     if a.built_tree:
         for table_path in (FIXTURE, SHOPS):

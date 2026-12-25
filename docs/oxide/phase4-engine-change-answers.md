@@ -37,7 +37,7 @@ In:
   port.
 
 Out: Gen 7-8 held items (Protective Pads, Adrenaline Orb, Throat Spray, Eject
-Pack, Heavy-Duty Boots, Blunder Policy, Room Service, Utility Umbrella); Exp.
+Pack, Heavy-Duty Boots (in since 2026-12-24, when Ian asked for them for Aaron), Blunder Policy, Room Service, Utility Umbrella); Exp.
 Candies (redundant with chained Rare Candies); new evolution items (Ice Stone,
 Linking Cord, apples, pots, Galarica items, etc.; the pick-list's stand-in
 methods stay as they are); extra Poke Balls (HGSS Apricorn balls, Dream Ball,

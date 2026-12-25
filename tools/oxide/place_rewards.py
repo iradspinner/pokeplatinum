@@ -918,6 +918,21 @@ def norm(token):
     return {"VAR_0x8004": "32772", "VAR_0x8005": "32773", "VAR_0x8001": "32769"}.get(token, token)
 
 
+# What Charon's digits put between a won battle and the hook's place: the call,
+# and in a double the lines that point VAR_0x8004 at each trainer and back.
+CHARON = ["Call", "Battles_CharonsCode"]
+CHARON_AROUND = (CHARON, ["SetVarFromVar", "32772", "32773"], ["GetApproachingTrainerID", "0", "VAR_0x800C"],
+                 ["SetVarFromVar", "32772", "VAR_0x800C"])
+
+
+def before_charon(words, i):
+    """The line a ReleaseAll at i follows, reading past Charon's lines."""
+    j = i - 1
+    while j >= 0 and words[j] in CHARON_AROUND:
+        j -= 1
+    return j if CHARON in words[j + 1:i] else i - 1
+
+
 def hook_battles(lines):
     """Insert the hooks: after each won battle's SetTrainerFlag, and after the
     beaten trainer's post-battle line. Returns the lines and the counts."""
@@ -930,15 +945,16 @@ def hook_battles(lines):
     words = [[norm(w) for w in l.replace(",", " ").split()] for l in lines]
     for i, line in enumerate(lines):
         if words[i] == ["ReleaseAll"] and i > 0:
-            prev = words[i - 1]
+            at = before_charon(words, i)
+            prev = words[at]
             if prev == ["SetTrainerFlag", "32772"]:
                 out += single
                 counts["single"] += 1
             elif prev == ["SetTrainerFlag", "32773"]:
                 out += double
                 counts["double"] += 1
-            elif prev == ["CloseMessage"] and i > 2 and words[i - 2] == ["WaitButton"] \
-                    and words[i - 3][:1] == ["PrintTrainerDialogue"] and words[i - 3][2:] == ["32769"]:
+            elif prev == ["CloseMessage"] and at > 1 and words[at - 1] == ["WaitButton"] \
+                    and words[at - 2][:1] == ["PrintTrainerDialogue"] and words[at - 2][2:] == ["32769"]:
                 out += single
                 counts["retry"] += 1
         out.append(line)
@@ -1164,6 +1180,8 @@ def place_ball(tree, p, ev, visible, refs, spare):
     held, _count = visible.get(n)
     if p.replaces and held not in (p.replaces, p.reward):
         raise TableError(f"the ball holds {held}, not {p.replaces}")
+    if visible.get(n) == (p.reward, p.copies):
+        return []                    # done by an earlier run, or by the ball it shares an entry with
     if len(refs[n]) == 1:
         visible.set(n, p.reward, p.copies)
         return []
@@ -1439,7 +1457,12 @@ class RomReader:
                     j += 1
         if not calls:
             return {}, []  # no reward routine; any trainer row is then found 0 times
-        chain = calls.most_common(1)[0][0]
+        # Charon's digits are called after a win too: the reward routine is the
+        # one that opens by comparing the trainer and leaving.
+        chain = next((t for t, _n in calls.most_common() if cmds[at[t]].cmd.macro == "CompareVarToValue"
+                      and self.vals(cmds[at[t]])[0] == VAR_8004), None)
+        if chain is None:
+            return {}, ["nothing called after a won battle is the reward routine"]
         for i, dc in enumerate(cmds):
             if dc.cmd.macro == "SetTrainerFlag":
                 j, found = i + 1, False
@@ -1448,10 +1471,13 @@ class RomReader:
                     j += 1
                 if not found:
                     problems.append(f"the win at {dc.offset:#x} does not call the reward routine")
-        retry = any(dc.cmd.macro == "Call" and dc.targets[0] == chain and i >= 3
-                    and cmds[i - 1].cmd.macro == "CloseMessage" and cmds[i - 2].cmd.macro == "WaitButton"
-                    and cmds[i - 3].cmd.macro == "PrintTrainerDialogue"
-                    for i, dc in enumerate(cmds))
+        said = ["PrintTrainerDialogue", "WaitButton", "CloseMessage"]
+
+        def after_dialogue(i):
+            while i and cmds[i - 1].cmd.macro == "Call":     # Charon's digits come first
+                i -= 1
+            return [c.cmd.macro for c in cmds[max(0, i - 3):i]] == said
+        retry = any(dc.cmd.macro == "Call" and dc.targets[0] == chain and after_dialogue(i) for i, dc in enumerate(cmds))
         if not retry:
             problems.append("talking to a beaten trainer does not call the reward routine")
         out = {}
