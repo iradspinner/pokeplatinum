@@ -1141,6 +1141,7 @@ Moved by the project check of that day (the thread "Keep the project clean and f
 ## Finished on 2026-12-25
 
 - [x] **The game in play order, worked out when asked** (Ian, 2026-12-25, "Build it on demand, then land it"), built on `claude/project-thread-bqxrto`. `python3 -m tools.oxide.encounters.gameorder` has three commands: `who` (which trainers use a Pokemon, a move, an ability or an item, and where), `have` (what the player can have by the end of a split or a place) and `list` (the mandatory fights in order, then every place with its trainers, items, Pokemon and script events). It saves no file and adds no gate check, since a saved list would need a new render at every landing. The Alpha tab now calls mandatory what the Live page does, and shows 18 trainers it had missed.
+- [x] **The Meloetta and Suicune trades in the boxes** (Ian, 2026-12-25, "Battle tab and the scorer", which is also his yes to land): built on `claude/project-thread-98e3ay`, landed and live in his OxiDex the same day. Readings from Candice's split on do not compare with older ones, except those run with `OXIDE_NO_TRADES=1` (`rulings-detail.md`).
 
 ## Finished on 2026-12-24
 
