@@ -1236,6 +1236,8 @@ def status_move(b, att, mv, dfn, first):
         if e == "TAKE_HEART":
             fs.take_heart(att)           # the two stages, then its status cured (fightsim.take_heart)
         else:
+            if e == "TIDY_UP":
+                fs.tidy_up(b)            # hazards and Substitutes go first (fightsim.tidy_up)
             fs.change_stages(att, fs.SELF_STAGES[e])
         if e == "DEF_UP_DOUBLE_ROLLOUT_POWER":
             att.curled = True

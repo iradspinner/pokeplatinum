@@ -241,6 +241,7 @@ SELF_STAGES = {
     "SP_ATK_SP_DEF_SPEED_UP": {"spa": 1, "spd": 1, "spe": 1},
     "ATK_SP_ATK_SPEED_UP_2_DEF_SP_DEF_DOWN": {"atk": 2, "spa": 2, "spe": 2, "def": -1, "spd": -1},
     "ATK_DEF_ACC_UP": {"atk": 1, "def": 1, "acc": 1}, "SPEED_UP_2_ATK_UP": {"spe": 2, "atk": 1},
+    "TIDY_UP": {"atk": 1, "spe": 1},     # after the field is cleared (tidy_up)
     "ATK_SP_ATK_UP": {"atk": 1, "spa": 1}, "ATK_ACC_UP": {"atk": 1, "acc": 1}, "DEF_UP_3": {"def": 3},
     "ATK_DEF_SPEED_UP": {"atk": 1, "def": 1, "spe": 1}, "TAKE_HEART": {"spa": 1, "spd": 1},
     "SHELL_SMASH": {"atk": 2, "spa": 2, "spe": 2, "def": -1, "spd": -1},
@@ -8611,6 +8612,8 @@ def status_move(b, att, mv, dfn, first):
         if e == "TAKE_HEART":
             take_heart(att)              # the two stages, then its status cured (take_heart)
         else:
+            if e == "TIDY_UP":
+                tidy_up(b)               # hazards and Substitutes go first (tidy_up)
             change_stages(att, SELF_STAGES[e])
         if e == "DEF_UP_DOUBLE_ROLLOUT_POWER":
             att.curled = True
@@ -9058,6 +9061,20 @@ def defog(b, att, dfn, mv):
             s.web = 0
     if b.fog:
         b.fog = False                # FIELD_CONDITION_DEEP_FOG cleared
+
+
+def tidy_up(b):
+    """Tidy Up's first half (effect script 370, subscript_tidy_up,
+    BtlCmd_TryTidyUp; Ian, 2026-12-25): both sides lose Spikes, Toxic
+    Spikes, Stealth Rock and Sticky Web, and every Pokemon on the field its
+    Substitute, before the user's Attack and Speed rise (SELF_STAGES)."""
+    for s in (b.p, b.b):
+        s.hazards = dict.fromkeys(s.hazards, 0)
+        if s.web:
+            s.web = 0
+    for m in (b.p.on_field() + b.b.on_field()):
+        if m.sub:
+            m.sub = 0
 
 
 def lay_web(b, att):

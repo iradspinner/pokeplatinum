@@ -330,6 +330,7 @@ static BOOL BtlCmd_TryTeatime(BattleSystem *battleSys, BattleContext *battleCtx)
 static BOOL BtlCmd_TrySkyDrop(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_CheckSafeguard(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_TryUpperHand(BattleSystem *battleSys, BattleContext *battleCtx);
+static BOOL BtlCmd_TryTidyUp(BattleSystem *battleSys, BattleContext *battleCtx);
 
 static BOOL BattleScript_PickDraggedOutMon(BattleSystem *battleSys, BattleContext *battleCtx, BOOL checkLevel);
 static void BattleScript_RecordBerryEaten(BattleSystem *battleSys, BattleContext *battleCtx, int battler, int item);
@@ -10949,6 +10950,71 @@ static BOOL BtlCmd_TryTeatime(BattleSystem *battleSys, BattleContext *battleCtx)
 
     battleCtx->teatimeNext = 0;
     BattleScript_Iter(battleCtx, jumpNone);
+
+    return FALSE;
+}
+
+/**
+ * @brief Oxide: Tidy Up, which clears the entry hazards from both sides and
+ * every Substitute on the field.
+ *
+ * Inputs:
+ * 1. The mode: TIDY_UP_CHECK only asks whether there is anything to clear,
+ *    TIDY_UP_HAZARDS clears both sides' hazards, and TIDY_UP_SUBSTITUTE takes
+ *    away one Substitute, so the script calls it until none is left.
+ * 2. The distance to jump if there is nothing to clear in that mode.
+ *
+ * Side effects of TIDY_UP_SUBSTITUTE:
+ * - battleCtx->msgBattlerTemp is set to the battler whose Substitute went.
+ *
+ * @param battleSys
+ * @param battleCtx
+ * @return FALSE
+ */
+static BOOL BtlCmd_TryTidyUp(BattleSystem *battleSys, BattleContext *battleCtx)
+{
+    BattleScript_Iter(battleCtx, 1);
+    int mode = BattleScript_Read(battleCtx);
+    int jumpNone = BattleScript_Read(battleCtx);
+
+    u32 hazards = SIDE_CONDITION_SPIKES | SIDE_CONDITION_TOXIC_SPIKES
+        | SIDE_CONDITION_STEALTH_ROCK | SIDE_CONDITION_STICKY_WEB;
+    BOOL found = FALSE;
+
+    if (mode != TIDY_UP_SUBSTITUTE) {
+        for (int side = 0; side < 2; side++) {
+            if (battleCtx->sideConditionsMask[side] & hazards) {
+                found = TRUE;
+            }
+
+            if (mode == TIDY_UP_HAZARDS) {
+                battleCtx->sideConditionsMask[side] &= ~hazards;
+                battleCtx->sideConditions[side].spikesLayers = 0;
+                battleCtx->sideConditions[side].toxicSpikesLayers = 0;
+            }
+        }
+    }
+
+    if (mode != TIDY_UP_HAZARDS) {
+        int maxBattlers = BattleSystem_GetMaxBattlers(battleSys);
+
+        for (int i = 0; i < maxBattlers && found == FALSE; i++) {
+            if (battleCtx->battleMons[i].curHP
+                && (battleCtx->battleMons[i].statusVolatile & VOLATILE_CONDITION_SUBSTITUTE)) {
+                found = TRUE;
+
+                if (mode == TIDY_UP_SUBSTITUTE) {
+                    battleCtx->battleMons[i].statusVolatile &= ~VOLATILE_CONDITION_SUBSTITUTE;
+                    battleCtx->battleMons[i].moveEffectsData.substituteHP = 0;
+                    battleCtx->msgBattlerTemp = i;
+                }
+            }
+        }
+    }
+
+    if (found == FALSE) {
+        BattleScript_Iter(battleCtx, jumpNone);
+    }
 
     return FALSE;
 }

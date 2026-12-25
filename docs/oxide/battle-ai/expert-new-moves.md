@@ -80,6 +80,7 @@ Each of these is left with none, though a Platinum routine is near, because that
 - Shell Smash: Dragon Dance's, routed by element 6.
 - Shelter: Barrier's, by its own Platinum effect.
 - Shift Gear: Dragon Dance's, routed by element 6.
+- Tidy Up: Dragon Dance's, in Basic and Expert, since 2026-12-25 when its effect was written. The trainer AI gives nothing for the hazards or Substitutes it would clear, and no trainer knows it.
 - Shore Up: Recover's (by its move id at the top of Synthesis's routine, since the engine heals it as Recover, or more in a sandstorm).
 - Sky Drop: Fly's, a turn in the air. Note: the routine's +2 for a Power Herb does not apply, since Oxide's Sky Drop has no Power Herb path.
 - Smack Down: Gravity's, which tests whether the target is airborne, the case where grounding it matters.

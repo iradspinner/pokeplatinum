@@ -410,6 +410,7 @@ Basic_ScoreMoveEffectByEffect:
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SP_ATK_SP_DEF_SPEED_UP, Basic_CheckQuiverDance
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_ATK_DEF_ACC_UP, Basic_CheckCoil
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SPEED_UP_2_ATK_UP, Basic_CheckShiftGear
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_TIDY_UP, Basic_CheckDragonDance
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_ATK_SP_ATK_SPEED_UP_2_DEF_SP_DEF_DOWN, Basic_CheckShellSmash
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_ATK_SP_ATK_UP, Basic_CheckWorkUp
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_ATK_SP_ATK_SPEED_UP_2_LOSE_HALF_MAX_HP, Basic_CheckFilletAway
@@ -460,7 +461,6 @@ Basic_ScoreMoveEffectByEffect:
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SET_ABILITY_TO_SIMPLE, ScoreMinus10
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SHED_TAIL, ScoreMinus10
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_STUFF_CHEEKS, ScoreMinus10
-    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_TIDY_UP, ScoreMinus10
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_TOXIC_THREAD, ScoreMinus10
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_WEATHER_SNOW, ScoreMinus10
     // Oxide, vanilla fix (Ian, 2026-09-27): Basic never checked Rest.
@@ -2279,6 +2279,7 @@ Expert_Main:
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_AUTOTOMIZE, Expert_StatusSpeedUp
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SP_ATK_SP_DEF_SPEED_UP, Expert_DragonDance
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_SPEED_UP_2_ATK_UP, Expert_DragonDance
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_TIDY_UP, Expert_DragonDance
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_ATK_SP_ATK_SPEED_UP_2_DEF_SP_DEF_DOWN, Expert_DragonDance
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_ATK_SP_ATK_SPEED_UP_2_LOSE_HALF_MAX_HP, Expert_DragonDance
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_CHARGE_TURN_ATK_SP_ATK_SPEED_UP_2, Expert_DragonDance
@@ -9114,6 +9115,7 @@ CheckHP_DiscourageAtMediumHP:
     TableEntry BATTLE_EFFECT_VENOM_DRENCH
     TableEntry BATTLE_EFFECT_SP_ATK_SP_DEF_SPEED_UP
     TableEntry BATTLE_EFFECT_SPEED_UP_2_ATK_UP
+    TableEntry BATTLE_EFFECT_TIDY_UP
     TableEntry BATTLE_EFFECT_ATK_SP_ATK_SPEED_UP_2_DEF_SP_DEF_DOWN
     TableEntry BATTLE_EFFECT_CHARGE_TURN_ATK_SP_ATK_SPEED_UP_2
     TableEntry BATTLE_EFFECT_RAISE_ALL_STATS_LOSE_THIRD_MAX_HP
@@ -9195,6 +9197,7 @@ CheckHP_DiscourageAtLowHP:
     TableEntry BATTLE_EFFECT_VENOM_DRENCH
     TableEntry BATTLE_EFFECT_SP_ATK_SP_DEF_SPEED_UP
     TableEntry BATTLE_EFFECT_SPEED_UP_2_ATK_UP
+    TableEntry BATTLE_EFFECT_TIDY_UP
     TableEntry BATTLE_EFFECT_ATK_SP_ATK_SPEED_UP_2_DEF_SP_DEF_DOWN
     TableEntry BATTLE_EFFECT_CHARGE_TURN_ATK_SP_ATK_SPEED_UP_2
     TableEntry BATTLE_EFFECT_RAISE_ALL_STATS_LOSE_THIRD_MAX_HP
@@ -9268,6 +9271,7 @@ CheckHP_Target_DiscourageAtMediumHP:
     TableEntry BATTLE_EFFECT_VENOM_DRENCH
     TableEntry BATTLE_EFFECT_SP_ATK_SP_DEF_SPEED_UP
     TableEntry BATTLE_EFFECT_SPEED_UP_2_ATK_UP
+    TableEntry BATTLE_EFFECT_TIDY_UP
     TableEntry BATTLE_EFFECT_ATK_SP_ATK_SPEED_UP_2_DEF_SP_DEF_DOWN
     TableEntry BATTLE_EFFECT_CHARGE_TURN_ATK_SP_ATK_SPEED_UP_2
     TableEntry BATTLE_EFFECT_RAISE_ALL_STATS_LOSE_THIRD_MAX_HP
@@ -9358,6 +9362,7 @@ CheckHP_Target_DiscourageAtLowHP:
     TableEntry BATTLE_EFFECT_VENOM_DRENCH
     TableEntry BATTLE_EFFECT_SP_ATK_SP_DEF_SPEED_UP
     TableEntry BATTLE_EFFECT_SPEED_UP_2_ATK_UP
+    TableEntry BATTLE_EFFECT_TIDY_UP
     TableEntry BATTLE_EFFECT_ATK_SP_ATK_SPEED_UP_2_DEF_SP_DEF_DOWN
     TableEntry BATTLE_EFFECT_CHARGE_TURN_ATK_SP_ATK_SPEED_UP_2
     TableEntry BATTLE_EFFECT_RAISE_ALL_STATS_LOSE_THIRD_MAX_HP

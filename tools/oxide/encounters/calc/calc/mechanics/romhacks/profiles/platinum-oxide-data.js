@@ -11,6 +11,18 @@ exports.platinumOxideData = {
   "Surging Strikes",
   "Wicked Blow"
  ],
+ "biting": [
+  "Bite",
+  "Crunch",
+  "Fire Fang",
+  "Fishious Rend",
+  "Hyper Fang",
+  "Ice Fang",
+  "Jaw Lock",
+  "Poison Fang",
+  "Psychic Fangs",
+  "Thunder Fang"
+ ],
  "bullet": [
   "Acid Spray",
   "Aura Sphere",
@@ -472,6 +484,15 @@ exports.platinumOxideData = {
   "Zen Headbutt",
   "Zing Zap",
   "Zippy Zap"
+ ],
+ "launcher": [
+  "Aura Sphere",
+  "Dark Pulse",
+  "Dragon Pulse",
+  "Octazooka",
+  "Origin Pulse",
+  "Terrain Pulse",
+  "Water Pulse"
  ],
  "pixilateKeepsType": [
   "Hidden Power",
