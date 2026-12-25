@@ -531,6 +531,14 @@ for _stems, _why in (
         _said = f"{_why} (Ian, 2026-12-25)"
         DIVERGED[_stem] = f"{DIVERGED[_stem]}; then {_said}" if _stem in DIVERGED else _said
 
+# Rotom waits for Maylene's badge and the night (Ian, 2026-12-25), and a
+# delivery man in Veilstone's store tells of the TV it is in.
+for _stem, _why in (("scripts_old_chateau_back_middle_west_room",
+                     "Rotom, at level 35, wakes at night once the player has the Cobble Badge"),
+                    ("scripts_veilstone_store_4f", "the delivery man who tells of the Old Chateau's TV")):
+    _why += " (Ian, 2026-12-25)"
+    DIVERGED[_stem] = DIVERGED[_stem] + "; then " + _why if _stem in DIVERGED else _why
+
 
 def prefix_for(stem):
     return "".join(part.capitalize() for part in stem.split("_"))

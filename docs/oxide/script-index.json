@@ -10421,21 +10421,25 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_old_chateau_back_middle_west_room:13"], "daily": false, "flag": 329, "name": "FLAG_CAUGHT_OLD_CHATEAU_ROTOM", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_old_chateau_back_middle_west_room:15"], "daily": true, "flag": 2736, "name": "FLAG_DAILY_BATTLED_OLD_CHATEAU_ROTOM", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_old_chateau_back_middle_west_room:11"], "daily": false, "flag": 329, "name": "FLAG_CAUGHT_OLD_CHATEAU_ROTOM", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_old_chateau_back_middle_west_room:12"], "daily": true, "flag": 2736, "name": "FLAG_DAILY_BATTLED_OLD_CHATEAU_ROTOM", "op": "check", "origin": "vanilla", "reached": true},
      {"at": ["events_old_chateau_back_middle_west_room:26"], "daily": false, "flag": 1261, "name": "FLAG_OBTAINED_OLD_CHATEAU_BACK_WEST_ROOM_DREAD_PLATE", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["scripts_old_chateau_back_middle_west_room:34"], "daily": false, "flag": 329, "name": "FLAG_CAUGHT_OLD_CHATEAU_ROTOM", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_old_chateau_back_middle_west_room:26"], "daily": true, "flag": 2736, "name": "FLAG_DAILY_BATTLED_OLD_CHATEAU_ROTOM", "op": "set", "origin": "vanilla", "reached": true}
+     {"at": ["scripts_old_chateau_back_middle_west_room:28"], "daily": true, "flag": 2736, "name": "FLAG_DAILY_BATTLED_OLD_CHATEAU_ROTOM", "op": "set", "origin": "vanilla", "reached": true}
     ],
     "item_balls": [
      {"count": 1, "daily": false, "event": "object_events", "file": "events_old_chateau_back_middle_west_room", "flag": 1261, "flag_name": "FLAG_OBTAINED_OLD_CHATEAU_BACK_WEST_ROOM_DREAD_PLATE", "item": "ITEM_DREAD_PLATE", "item_id": 312, "line": 27, "origin": "vanilla", "reached": true}
     ],
     "statics": [
-     {"command": "StartWildBattle", "file": "scripts_old_chateau_back_middle_west_room", "how": "StartWildBattle", "level": [{"name": "20", "value": 20, "when": ""}], "line": 27, "mode": "name", "origin": "vanilla", "reached": true, "species": [{"name": "SPECIES_ROTOM", "value": 479, "when": ""}]}
+     {"command": "StartWildBattle", "commit": "61f98ce89", "file": "scripts_old_chateau_back_middle_west_room", "how": "StartWildBattle", "level": [{"name": "35", "value": 35, "when": ""}], "line": 29, "mode": "name", "origin": "added", "reached": true, "replaces": "StartWildBattle: SPECIES_ROTOM at level 20, by name", "source": "Oxide", "species": [{"name": "SPECIES_ROTOM", "value": 479, "when": ""}]}
     ]
    },
    "events": "events_old_chateau_back_middle_west_room",
-   "gone_from_vanilla": {},
+   "gone_from_vanilla": {
+    "statics": [
+     {"command": "StartWildBattle", "file": "scripts_old_chateau_back_middle_west_room", "how": "StartWildBattle", "level": [{"name": "20", "value": 20, "when": ""}], "line": 24, "mode": "name", "reached": true, "species": [{"name": "SPECIES_ROTOM", "value": 479, "when": ""}]}
+    ]
+   },
    "header": "MAP_HEADER_OLD_CHATEAU_BACK_MIDDLE_WEST_ROOM",
    "init": "scripts_init_old_chateau_back_middle_west_room",
    "location": "Old Chateau",
@@ -19722,10 +19726,10 @@
    "vanilla": 3
   },
   "statics": {
-   "Oxide": 1,
-   "gone": 2,
+   "Oxide": 2,
+   "gone": 3,
    "total": 16,
-   "vanilla": 15
+   "vanilla": 14
   },
   "trades": {
    "gone": 0,

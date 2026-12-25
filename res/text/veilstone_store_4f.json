@@ -80,6 +80,28 @@
         "4F: Poké Dolls & Goods\r",
         "5F: Rooftop Plaza"
       ]
+    },
+    {
+      "id": "VeilstoneStore4F_Text_DeliveredATVToTheOldChateau",
+      "en_US": [
+        "I deliver for the store. Sofas, beds,\n",
+        "cupboards, I carry the lot!\r",
+        "My oddest job was a TV set for the\n",
+        "Old Chateau, out in Eterna Forest.\r",
+        "I knocked and knocked, but nobody\n",
+        "came to the door."
+      ]
+    },
+    {
+      "id": "VeilstoneStore4F_Text_TheTVTurnsItselfOnAtNight",
+      "en_US": [
+        "I once took a TV set to the Old\n",
+        "Chateau, out in Eterna Forest.\r",
+        "Well, folks now say it switches\n",
+        "itself on in the middle of the night!\r",
+        "Nobody has lived there for years...\n",
+        "So who’s watching it?"
+      ]
     }
   ]
 }
