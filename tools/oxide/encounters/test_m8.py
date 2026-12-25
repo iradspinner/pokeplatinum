@@ -135,6 +135,20 @@ def check_chart(results):
                     and pokedex.effectiveness(chart, "GROUND", ["FIRE"]) == 2.0
                     and pokedex.effectiveness(chart, "ELECTRIC", ["GROUND"]) == 0.0,
                     ""))
+    # The top bar's reference chart (Ian, 2026-12-25): the same table, whole,
+    # in the order a chart is printed in, on the main page and on Live.
+    table = server.type_table()
+    ui = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ui")
+    pages = [open(os.path.join(ui, f), encoding="utf-8").read() for f in ("index.html", "live.html")]
+    results.append(("the top bar's type chart is the engine's table, and both pages carry its button",
+                    table["types"] == list(server.TYPE_ORDER)
+                    and sum(len(v) for v in table["chart"].values()) == len(chart)
+                    and table["chart"]["FAIRY"].get("DRAGON") == 2.0
+                    and table["chart"]["DRAGON"].get("FAIRY") == 0.0
+                    and "STEEL" not in table["chart"]["GHOST"]
+                    and os.path.exists(os.path.join(ui, "typechart.js"))
+                    and all('src="typechart.js"' in p and 'id="typesbtn"' in p for p in pages),
+                    f"{table['types']}"))
 
 
 def check_moves_and_sprites(results):

@@ -7,6 +7,7 @@
 <title>OxiDex Live</title>
 <link rel="stylesheet" href="theme.css">
 <script src="theme.js"></script>
+<script src="typechart.js" defer></script>
 <!-- The run companion (companion.py): the running game's team, the next
      mandatory fight, the place's items and encounters, and the run's box,
      knock-outs and battles. It asks /api/live once a second and redraws only
@@ -168,6 +169,7 @@ details.more > summary { cursor: pointer; }
   <div id="bar" style="display:contents"></div>
   <div class="right">
     <span id="state" class="state" role="status">Starting</span>
+    <button id="typesbtn" title="The type chart, over whatever is on screen (Esc closes it)">Types</button>
     <a href="/">The OxiDex</a>
     <div class="seg" role="group" aria-label="Colour scheme"><button data-theme-set="dark">Dark</button><button
       data-theme-set="dim">Dim</button><button data-theme-set="light">Light</button><button

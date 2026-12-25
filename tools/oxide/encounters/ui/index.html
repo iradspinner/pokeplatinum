@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="theme.css">
 <!-- Blocking on purpose: it pins a chosen scheme before the first paint. -->
 <script src="theme.js"></script>
+<script src="typechart.js" defer></script>
 <style>
 /* A cold instrument, not a dashboard. Every colour comes from theme.css, where
    each hue has one meaning: teal is probability mass, pink is place, gold is
@@ -1227,6 +1228,8 @@ table.btpool .how { color: var(--dim); font-size: 13px; }
     <button data-view="sim" hidden>Box sim</button>
     <button data-view="alpha" title="Every zone in walking order, with what to check there in the alpha run">Alpha</button>
   </nav>
+  <!-- The type chart, over whatever tab is open (typechart.js; Ian, 2026-12-25). -->
+  <button id="typesbtn" title="The type chart, over whatever is on screen (Esc closes it)">Types</button>
   <a id="golive" href="/live.html" title="The run companion: the running game's team, the next fight, this place's items">Live</a>
   <button id="commit-edits" hidden disabled><span id="edits-label">Commit<span class="wide-only"> my edits</span></span>
     <b id="edits-n" class="num">0</b></button>

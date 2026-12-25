@@ -771,6 +771,25 @@ def _move_name(move):
     return move if move.startswith("MOVE_") else "MOVE_" + move
 
 
+# The order a type chart is usually printed in, which is the one a player
+# knows by sight. A type the engine has and this lacks goes on the end.
+TYPE_ORDER = ("NORMAL", "FIRE", "WATER", "ELECTRIC", "GRASS", "ICE", "FIGHTING", "POISON",
+              "GROUND", "FLYING", "PSYCHIC", "BUG", "ROCK", "GHOST", "DRAGON", "DARK",
+              "STEEL", "FAIRY")
+
+
+def type_table():
+    """The whole type chart, for the top bar's reference panel (Ian,
+    2026-12-25): the types in the usual printed order, and for each attacking
+    type what it does to each defending one where that is not 1x. Read from
+    the engine's own table, so it is this fork's chart whatever that becomes."""
+    chart = pokedex.type_chart(model.repo_root())
+    seen = {t for pair in chart for t in pair}
+    types = [t for t in TYPE_ORDER if t in seen] + sorted(seen - set(TYPE_ORDER))
+    return {"types": types,
+            "chart": {a: {d: chart[(a, d)] for d in types if (a, d) in chart} for a in types}}
+
+
 def move_list():
     """Every move in the tree, one row each, with what changed from vanilla and
     how many species learn it."""
@@ -1196,6 +1215,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 return self._send(out)
             if parts[1] == "moves":
                 return self._send(move_list())
+            if parts[1] == "types":
+                return self._send(type_table())
             if parts[1] == "calc-data":
                 out = calc_export.build()
                 # A borrowed box (the Battle tab's "Open in Calc") whose fight
