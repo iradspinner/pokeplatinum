@@ -8,9 +8,12 @@ import os
 import sys
 import tempfile
 
-from . import plfastpick as pick, plgoal3 as goal, plplan, plreread as rr
+from . import plfast, plfastpick as pick, plgoal3 as goal, plplan, plreread as rr
 
-pick.REAL, pick.UNLUCKY, pick.PROVED = 12, 4, 12     # a short reading: what is tested is that it is the same one
+# A short reading that looks no further than practice does: what is tested is
+# that it is the same one.
+pick.REAL, pick.UNLUCKY, pick.PROVED = 12, 4, 12
+plfast.READING = dict(plfast.READING, looks=plfast.LOOKS)
 RESULTS = []
 AT = ("was", "roark", 1)
 
