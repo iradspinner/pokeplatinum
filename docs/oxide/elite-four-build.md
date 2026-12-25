@@ -22,7 +22,7 @@ Until all five teams exist, each is read alone, by how often a six comes through
 
 ## Two rules over the four teams
 
-Ian gave both on 2026-12-25. **An off-type Pokemon carries a move of its boss's type**, and **the ace stands in the sixth slot** (it need not be the crux, and the others need not be in level order). All four aces stand last. None of the seven off-type Pokemon met the first rule, so each lost one move for one of the boss's type. The swaps below are in the data as Claude's suggestion and wait for Ian's answer. The two number columns count the catches, of 81 in a box, that can switch in and win at least three fights in four with luck played out, before and after.
+Ian gave both on 2026-12-25. **An off-type Pokemon carries a move of its boss's type**, and **the ace stands in the sixth slot** (it need not be the crux, and the others need not be in level order). All four aces stand last. None of the seven off-type Pokemon met the first rule, so each lost one move for one of the boss's type. The swaps below are in the data. Steelix's is Ian's pick (2026-12-25); he has raised nothing against the other six, and the natures wait until he has looked at Aaron's and Bertha's cruxes. The two number columns count the catches, of 81 in a box, that can switch in and win at least three fights in four with luck played out, before and after.
 
 | Pokemon | Gains | Loses | Box 1 | Box 2 |
 |---|---|---|---|---|
@@ -30,11 +30,11 @@ Ian gave both on 2026-12-25. **An off-type Pokemon carries a move of its boss's 
 | Drapion | X-Scissor | Cross Poison | 5, 6 | 4, 5 |
 | Flygon | Earth Power | Dragon Tail | 31, 25 | 29, 23 |
 | Toxapex | Scorching Sands (new egg move, Mareanie) | Liquidation | 36, 39 | 37, 39 |
-| Steelix | Will-O-Wisp | Gyro Ball | 10, 14 | 15, 17 |
+| Steelix | Fire Fang | Stone Edge | 10, 9 | 15, 12 |
 | Annihilape | Zen Headbutt (new egg move, Mankey) | Thunder Punch | 2, 5 | 3, 4 |
 | Magnezone | Psychic | Tri Attack | 13, 12 | 12, 13 |
 
-Steelix does not take Fire Fang, which it learns: in his sun it burns the Grass types the team is built to lure in. Of nine Grass answers over the two boxes, one at most is left with it. Without Gyro Ball, a Flying type that outlasts Stone Edge's 5 PP leaves Steelix with nothing that hurts it but a burn.
+Fire Fang closes every Grass answer to Steelix, and Ian's test for it was whether a Fire type can be made to face Steelix in particular. It can. The AI sends in whoever scores best against the Pokemon on the field, and every Fire type in the boxes but Talonflame brings in Steelix first, whichever of Flint's Pokemon still stand. Flareon (every run has an Eevee), Rapidash, Houndoom and Salazzle then beat it about nine times in ten. Forty-five such cases over the four fights came out the same in the real engine. All 20 Pokemon behind the four leads can be called in by something; Charizard only by Snorlax.
 
 **Every one of the 24 has a nature of its own** (Ian's idea, the same day, with Cynthia apart). Five natures change nothing, so at least four Pokemon hold one of those; here it is five. The fit counts, for each Pokemon and all 25 natures, which matchups change in hits to a knockout or in who moves first, against everything in two boxes, and picks the 24 that change the least. Of 7,776 one on ones, 47 change their winner, 43 of them to the player. Ten Pokemon keep the nature Ian first gave them. Gentle is left over. The count uses average damage and leaves out setup moves.
 
@@ -105,7 +105,7 @@ A single battle in his room's permanent sun. The tags are Basic, Evaluate Attack
 | Talonflame | 72 | Sharp Beak | Gale Wings | Careful | Brave Bird, Flare Blitz, U-turn, Will-O-Wisp |
 | Heat Rotom | 72 | Sitrus Berry | Levitate | Serious | Overheat, Thunderbolt, Volt Switch, Will-O-Wisp |
 | Ninetales | 73 | Wise Glasses | Magic Guard | Naive | Flamethrower, Dazzling Gleam, Solar Beam, Calm Mind |
-| Steelix | 73 | Leftovers | Solid Rock | Bashful | Earthquake, Stone Edge, Will-O-Wisp, Curse |
+| Steelix | 73 | Leftovers | Solid Rock | Bashful | Earthquake, Gyro Ball, Fire Fang, Curse |
 | Blacephalon | 72 | Expert Belt | Beast Boost | Hasty | Mind Blown, Shadow Ball, Psychic, Calm Mind |
 | Charizard | 74 | Lum Berry | Blaze | Naughty | Dragon Dance, Dragon Claw, Fire Punch, Earthquake |
 
@@ -117,7 +117,8 @@ A single battle in his room's permanent sun. The tags are Basic, Evaluate Attack
 |---|---|
 | The room, from a made save | The ash falls, and the battle opens with "The sunlight turned harsh!" |
 | 42 fights in the real engine, in the sun, the player's moves at random | Every member came in and every move came out. Solar Beam never needed its charging turn, and the sun never faded. Mind Blown takes 90 of Blacephalon's HP each time and can knock it out |
-| The search, playing to lose nobody, boxes 1 and 2 | Nobody down in 83 and 88 fights of 100 |
+| 24 more straight from the ROM, once Fire Fang took Stone Edge's place | No fault, and Steelix used all four moves |
+| The search, playing to lose nobody, boxes 1 and 2, with the set before Fire Fang | Nobody down in 83 and 88 fights of 100 |
 
 That number says nothing about the wear Flint puts on the fights after him.
 
