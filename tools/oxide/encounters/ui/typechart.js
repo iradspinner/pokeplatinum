@@ -4,9 +4,11 @@
 // itself comes from /api/types, which reads the engine's own table.
 (() => {
   const CSS = `
-#typesbtn { font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; color: var(--ink);
-  background: var(--sunken); border: 1px solid var(--rule); border-radius: 6px; padding: 3px 10px; }
-#typesbtn:hover, #typesbtn[aria-expanded="true"] { border-color: var(--mass); color: var(--mass); }
+/* The button reads as a link, like Live beside it, and stays lit while the chart is open. */
+#typesbtn { font: inherit; cursor: pointer; color: var(--place-ink); background: none; border: 0; padding: 0;
+  text-decoration: underline; text-decoration-color: var(--faint); text-underline-offset: 2px; }
+#typesbtn:hover { text-decoration-color: currentColor; }
+#typesbtn[aria-expanded="true"] { color: var(--mass); text-decoration-color: currentColor; }
 #typechart { position: fixed; z-index: 60; right: 12px; background: var(--panel); color: var(--ink);
   border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 10px 40px var(--shadow);
   padding: 12px 14px 12px; max-width: calc(100vw - 24px); max-height: calc(100vh - 56px);

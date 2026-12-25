@@ -43,11 +43,12 @@ header .title .ox { color: var(--place-ink); }
    pushed right. The table metrics that had a second row went on 2026-12-22
    (Ian); the command line still prints them. */
 header > nav#views { margin-right: auto; }
-header > nav, header > .title, header > button, header > .themeseg, #golive { flex: none; }
-#golive { color: var(--place-ink); }
-@media (max-width: 1500px) {
+header > nav, header > .title, header > button, header > .themeseg, #golive, #goai { flex: none; }
+#golive, #goai { color: var(--place-ink); }
+@media (max-width: 1640px) {
   /* "Commit my edits" reads "Commit" and its count, so the first row still
-     holds the theme switch when the button shows (on Ian's server, always). */
+     holds the theme switch when the button shows (on Ian's server, always).
+     The width rose from 1500 with the Types and AI links (2026-12-25). */
   header .wide-only { display: none; }
 }
 main { display: grid; grid-template-columns: 460px minmax(520px, 1fr) 400px;
@@ -1230,6 +1231,9 @@ table.btpool .how { color: var(--dim); font-size: 13px; }
   </nav>
   <!-- The type chart, over whatever tab is open (typechart.js; Ian, 2026-12-25). -->
   <button id="typesbtn" title="The type chart, over whatever is on screen (Esc closes it)">Types</button>
+  <!-- The trainer AI lookup, the page ai_lookup.py writes, served at /ai/. In
+       a tab of its own, since that page has no way back here. -->
+  <a id="goai" href="/ai/" target="_blank" rel="noopener" title="How the trainer AI scores each move, what each flag does and when it switches. Opens in its own tab">AI</a>
   <a id="golive" href="/live.html" title="The run companion: the running game's team, the next fight, this place's items">Live</a>
   <button id="commit-edits" hidden disabled><span id="edits-label">Commit<span class="wide-only"> my edits</span></span>
     <b id="edits-n" class="num">0</b></button>

@@ -7,6 +7,7 @@ feeds the vendored damage calculator Oxide's own numbers.
 Read-only. The point of the milestone is that the dex cannot drift from the
 game, so these checks pin real values out of the tree rather than fixtures.
 """
+import json
 import os
 import re
 import sys
@@ -149,6 +150,16 @@ def check_chart(results):
                     and os.path.exists(os.path.join(ui, "typechart.js"))
                     and all('src="typechart.js"' in p and 'id="typesbtn"' in p for p in pages),
                     f"{table['types']}"))
+    # The top bar also links the trainer AI lookup, which the server serves
+    # as the page ai_lookup.py writes (Ian asked where it was, 2026-12-25).
+    body, kind = server.AI_LOOKUP.file("index.html")
+    data, _ = server.AI_LOOKUP.file("data.json")
+    results.append(("the top bar links the trainer AI lookup, served as its own tool writes it",
+                    'id="goai" href="/ai/"' in pages[0]
+                    and kind.startswith("text/html") and b"trainer AI" in (body or b"")
+                    and data and json.loads(data)
+                    and server.AI_LOOKUP.file("other")[0] is None,
+                    f"{kind}: {str(body)[:200] if body is None else len(body)}"))
 
 
 def check_moves_and_sprites(results):

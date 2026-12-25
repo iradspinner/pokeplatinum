@@ -904,6 +904,67 @@ def move_detail(move):
     return out
 
 
+class AILookup:
+    """The trainer AI lookup (tools/oxide/ai_lookup.py), served at /ai/ so the
+    top bar can link to it (Ian, 2026-12-25). The page is the one that tool
+    writes, made by running the tool itself, so nothing of it is copied here
+    and it always describes the tree this server reads. It takes about ten
+    seconds to write, so it is made once when the server starts and again
+    only when a file it is written from has changed."""
+
+    # What the page is written from, besides every move's data.
+    SOURCES = ("tools/oxide/ai_lookup.py", "tools/oxide/ai_lookup_page.html",
+               "src/battle/trainer_ai/script.s", "src/battle/trainer_ai/trainer_ai.c",
+               "docs/oxide/battle-ai/how-the-ai-plays.md")
+    FILES = {"index.html": "text/html; charset=utf-8", "data.json": "application/json"}
+
+    def __init__(self):
+        self.lock = threading.Lock()
+        self.folder = None
+        self.stamp = None
+        self.error = None
+
+    def _stamp(self, root):
+        out = []
+        for rel in self.SOURCES:
+            st = os.stat(os.path.join(root, rel))
+            out.append((rel, st.st_mtime_ns, st.st_size))
+        with os.scandir(os.path.join(root, "res", "moves")) as moves:
+            newest = max((os.stat(os.path.join(e.path, "data.json")).st_mtime_ns
+                          for e in moves if e.is_dir()
+                          and os.path.exists(os.path.join(e.path, "data.json"))), default=0)
+        return tuple(out) + (newest,)
+
+    def file(self, name):
+        """(bytes, content type) of one of the page's two files, or
+        (None, why) when the tool could not write the page."""
+        if name not in self.FILES:
+            return None, "no such file"
+        root = model.repo_root()
+        with self.lock:
+            try:
+                stamp = self._stamp(root)
+            except OSError as e:
+                return None, f"The AI lookup's files are missing: {e}"
+            if stamp != self.stamp:
+                folder = self.folder or tempfile.mkdtemp(prefix="oxidex-ai-")
+                run = subprocess.run([sys.executable, os.path.join(root, "tools", "oxide", "ai_lookup.py"),
+                                      "page", folder], cwd=root, capture_output=True, text=True)
+                self.folder, self.stamp = folder, stamp
+                self.error = None if run.returncode == 0 else (
+                    "tools/oxide/ai_lookup.py could not write its page:\n" + (run.stderr or run.stdout)[-2000:])
+            if self.error:
+                return None, self.error
+            with open(os.path.join(self.folder, name), "rb") as f:
+                return f.read(), self.FILES[name]
+
+    def warm(self):
+        self.file("index.html")
+
+
+AI_LOOKUP = AILookup()
+
+
 class LineTester:
     """The Battle tab's worker (linetester.py), started on the first request
     and kept running: the simulator keeps state in its modules, and the
@@ -1087,6 +1148,24 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         # the links the doc-links skill gives Ian.
         if parts and parts[0] == "doc":
             return self._doc(url, ref)
+        # The trainer AI lookup's own page and its data (AILookup).
+        if parts and parts[0] == "ai":
+            if len(parts) == 1 and not url.path.endswith("/"):
+                self.send_response(302)
+                self.send_header("Location", "/ai/")
+                self.end_headers()
+                return
+            body, kind_ = AI_LOOKUP.file(parts[1] if len(parts) > 1 else "index.html")
+            if body is None:
+                body, kind_, code = kind_.encode(), "text/plain; charset=utf-8", 404 if kind_ == "no such file" else 500
+            else:
+                code = 200
+            self.send_response(code)
+            self.send_header("Content-Type", kind_)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         if not parts or parts[0] != "api":
             return super().do_GET()
         # /api alone, or /api/area, /api/move or /api/sprite without the name
@@ -1506,6 +1585,7 @@ def main(argv=None):
     threading.Thread(target=trainers.warm, daemon=True).start()
     # The Tables tab's items walk the whole map, about half a minute.
     threading.Thread(target=areaitems.warm, daemon=True).start()
+    threading.Thread(target=AI_LOOKUP.warm, daemon=True).start()
     # The Sync bridge watches the save file set in ~/.config/oxidex/settings.json.
     savewatch.WATCHER.start()
     # The run companion reads the running game once a second.
