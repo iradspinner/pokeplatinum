@@ -105,7 +105,7 @@ Items the old status homes and plans held that this tracker lacked or held only 
 - [ ] **The fast search reads every boss** (Ian, 2026-12-24: "switch over and land it"; landed that day at a5c600ee7; `how-a-fight-is-read.md` says how it works; pages: [ten bosses both ways](https://claude.ai/artifact/JpMJRc5Pa2CW6ooD9sCvCq), [looking further](https://claude.ai/artifact/X7oeBf2X3c5Evc9NYtA9KQ)). Left:
   - [ ] The whole reading with 160 looks in the difficulty store. The one in it now, of a5c600ee7, looked 16 ahead; the first night's reading replaces it.
   - [ ] The readings that follow the landings (Ian, 2026-12-24, on a card: "Quick check per patch, full overnight"; `plwatch.py`): built; switched on at his PC with `plwatch adopt` and `plwatch install` once landed.
-  - [ ] The League as one fight (Ian, 2026-12-24; `plleague.py`): it runs, but its picker does not play the long run well enough to trust. When a box's reading holds up, set `LEAGUE` in `plwatch.py`, so the timed readings take it in.
+  - [ ] The League as one fight (Ian, 2026-12-24; `plleague.py`): it runs, but how good a six its picker finds still moves the number (box 1 read 0, 0 and 14 percent on three versions). When the three boxes hold still, set `LEAGUE` in `plwatch.py`, so the timed readings take it in.
 
 **Tidying**
 - [ ] The 30-box PC dial's thumbnail cache flush, a vanilla oddity reported and never fixed: check once in QA.

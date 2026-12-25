@@ -104,12 +104,15 @@ the player spends a Pokemon on Aaron only where that costs Cynthia little. Those
 odds are found backwards: Cynthia is practised first, sometimes with members
 already down, then Lucian against what his survivors are worth to her, and so on
 to the first door. The six is picked by players that have practised all five
-fights with it, starting from the sixes each trainer's own reading picked. A box
-plays 300 whole runs at real odds and 100 very unlucky ones.
+fights with it, starting from the sixes each trainer's own reading picked and
+changing a member at a time: which change to try next goes by how each member has
+done in the sixes tried so far. A box plays 300 whole runs at real odds and 100
+very unlucky ones, and besides the runs won it says how many of the five a run
+beats on average (`doors`), the better number while few runs are won.
 
-It is not trusted yet: on 2026-12-24 its first reading of a box won 0 of 300 runs,
-losing nearly three members to Aaron, whom the six picked for him alone beats for
-half a one. Until it is, the timed readings leave it out (`LEAGUE` in
+It is still on trial: on 2026-12-24 three versions of its picker read the same box
+at 0, 0 and 14 percent of runs won, so the picker decided the number. Until the
+three boxes hold still, the timed readings leave it out (`LEAGUE` in
 `plwatch.py`), and the five are read one at a time with the other bosses, which
 shows a change to one of them but not how hard the League is.
 
