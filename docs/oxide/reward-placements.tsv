@@ -124,7 +124,7 @@ ITEM_DEEPSEASCALE	1	trainer	Byron	MAP_HEADER_ROUTE_213			TRAINER_SWIMMER_MARY		e
 ITEM_TM42	2	ball	Candice	MAP_HEADER_LAKE_ACUITY		ITEM_TM14			Facade, utility; a TM place today (ITEM_TM14)
 ITEM_TM94	2	ball	Candice	MAP_HEADER_MT_CORONET_1F_NORTH_ROOM_1		ITEM_TM69			Psybeam, utility; a TM place today (ITEM_TM69)
 ITEM_TM20	2	ball	Candice	MAP_HEADER_OREBURGH_GATE_B1F		ITEM_TM01			Safeguard, utility; a TM place today (ITEM_TM01)
-ITEM_LUM_BERRY	1	ball	Candice	MAP_HEADER_ROUTE_217		ITEM_HM08			a TM place the spread leaves to another item
+ITEM_HEAVY_DUTY_BOOTS	1	ball	Candice	MAP_HEADER_ROUTE_217	LOCALID_ITEM_HM08	ITEM_LUM_BERRY			held item, very strong in the right fight; the boots the hiker in Route 217's west cabin lost in the blizzard, where Rock Climb lay in vanilla (Ian, 2026-12-25)
 ITEM_SITRUS_BERRY	1	ball	Candice	MAP_HEADER_ROUTE_217		ITEM_TM07			a TM place the spread leaves to another item
 ITEM_LUM_BERRY	1	gift	Candice	MAP_HEADER_SNOWPOINT_CITY_GYM		ITEM_TM72			a TM place the spread leaves to another item
 ITEM_HM08	1	mart	Candice	MAP_HEADER_VEILSTONE_STORE_3F	MART_SPECIALTIES_ID_VEILSTONE_3F_DOWN	ITEM_TM52		6	Rock Climb, strong; bought once, from 6 badges, giving 1
@@ -168,6 +168,7 @@ ITEM_FLAME_ORB	1	trainer	Volkner	MAP_HEADER_ROUTE_222			TRAINER_RICH_BOY_TREY		h
 ITEM_PIXIE_PLATE	1	trainer	Volkner	MAP_HEADER_ROUTE_222			TRAINER_BEAUTY_NICOLA		held item; reading 2.3
 ITEM_TM48	1	trainer	Volkner	MAP_HEADER_ROUTE_222			TRAINER_TUBER_HOLLY		Iron Defense, strong; an optional trainer late in the game; reading 2.3
 ITEM_TM15	1	ball	Barry	MAP_HEADER_ROUTE_223		ITEM_TM18			Hyper Beam, strong since the rework (180, no recharge, half as recoil): one copy
+ITEM_ABILITY_CAPSULE	1	ball	Barry	MAP_HEADER_VICTORY_ROAD_2F		ITEM_MAX_ELIXIR			the game's third Ability Capsule, in Victory Road 2F's east dead end past Ace Trainer Sydney and the Double Team Al and Kay, all optional (Ian, 2026-10-31 and 2026-12-22); the Max Elixir's ball today, which trades places with TM18's (docs/oxide/league-build.md)
 ITEM_TM65	2	ball	Barry	MAP_HEADER_VICTORY_ROAD_1F		ITEM_TM41			Shadow Claw, utility; a TM place today (ITEM_TM41)
 ITEM_TM18	2	ball	Barry	MAP_HEADER_VICTORY_ROAD_2F		ITEM_TM71			Scary Face, utility; a TM place today (ITEM_TM71)
 ITEM_TM68	1	ball	Barry	MAP_HEADER_VICTORY_ROAD_2F		ITEM_TM79			Giga Impact, strong since the rework (180, no recharge, half as recoil): one copy, in Barry's split, the first its power allows; a TM place today (ITEM_TM79)

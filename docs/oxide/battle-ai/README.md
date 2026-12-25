@@ -368,6 +368,10 @@ Ian, on the Volkner drafts: "you can never put taunt on an enemy Pokemon because
 
 In doubles the AI judged whether to switch by the last move that hit its Pokemon, whoever used it, and then brought in a teammate that resisted that move and could hurt its user. When the user was its own partner (Discharge, Earthquake, Surf), it pulled out a Pokemon that was in no danger, to bring in a counter to its own side. `AI_HasPartyMemberWithSuperEffectiveMove` now answers no to a hit from its own side: a VANILLA FIX (Ian: "Fix it"), switching bug 11, held by the kit's check `ownhit`. The switch to an absorber is a separate rule and unchanged. The simulator's copy of the rule still reads a partner's hit; that matters only in a double battle, which no reading reads yet, so it waits with the other doubles gaps in the tracker's Scheduled list.
 
+## Venom Drench into a target that is not poisoned, 2026-12-24
+
+Ian, on a card, while building Bertha: "Yes, fix the AI". Venom Drench fails unless its target is poisoned or badly poisoned, and the AI scored it as Growl and never looked: ten of ten failed against healthy targets. `Basic_CheckVenomDrench` now scores it -10 there. The move is Oxide's own, so this is no vanilla fix. Bertha's Toxapex and two early Galactic Grunts know it. `fightai._basic_effect` mirrors the rule, and the self-playing kit's check `drench` holds it.
+
 ## The parts
 
 | File | Covers |

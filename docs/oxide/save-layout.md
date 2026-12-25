@@ -267,7 +267,7 @@ Element 7's items broke that for three pockets, so they grew:
 
 | Pocket | Kinds of item | Was | Is |
 |---|---|---|---|
-| Items | 186 (the Ice Stone, 2026-09-28, took one of the two spare) | 165 | 187 |
+| Items | 187 (the Ice Stone, 2026-09-28, and the Heavy-Duty Boots, 2026-12-24, took the two spare, so the next item needs a bigger pocket and a fresh start) | 165 | 187 |
 | Medicine | 61 | 40 | 63 |
 | Berries | 65 | 64 | 65 |
 

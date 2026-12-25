@@ -115,7 +115,8 @@
         ],
         "by_tutor": [],
         "egg_moves": [
-            "MOVE_SELFDESTRUCT"
+            "MOVE_SELFDESTRUCT",
+            "MOVE_EARTH_POWER"
         ]
     },
     "evolutions": [

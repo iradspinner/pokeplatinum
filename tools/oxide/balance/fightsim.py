@@ -9228,8 +9228,12 @@ def switch_in(b, side, index, slot=0, lead=False, passed=None):
     # which still catches it), so it takes no hazard damage and no poison, and a Poison type
     # holding it does not soak up the Toxic Spikes either. Until 2026-10-14
     # every hazard reached it (Ian approved the fix).
+    # Heavy-Duty Boots keep all four off their holder unless it has Klutz,
+    # but a grounded Poison type in them still soaks up the Toxic Spikes (Ian
+    # approved this on 2026-12-24).
     guarded = new.ability == "Magic Guard"
-    if side.hazards["rocks"] and not guarded:
+    booted = new.item == "Heavy-Duty Boots" and new.ability != "Klutz"
+    if side.hazards["rocks"] and not guarded and not booted:
         # An Arceus with Multitype meets the rocks as the type its Plate gives
         # it, or as Normal without one (Battler_MonType), where rock_eff has
         # its record's types (a player's record holds no item).
@@ -9239,14 +9243,14 @@ def switch_in(b, side, index, slot=0, lead=False, passed=None):
     # Gravity holds a Flying or Levitate newcomer down for the Spikes
     # (subscript_hazards_check).
     grounded = ("Flying" not in new.types and new.ability != "Levitate" or bool(b.gravity)) and not guarded
-    if grounded and side.hazards["spikes"]:
+    if grounded and side.hazards["spikes"] and not booted:
         hurt(b, new, new.maxhp * {1: 1, 2: 1.5, 3: 2}[side.hazards["spikes"]] // 8)
     if grounded and side.hazards["tspikes"]:
         if "Poison" in new.types:
             side.hazards["tspikes"] = 0
-        else:
+        elif not booted:
             give_status(b, new, "psn" if side.hazards["tspikes"] == 1 else "tox")
-    if side.web and new.alive() and web_grounded(b, new):
+    if side.web and new.alive() and not booted and web_grounded(b, new):
         web_catch(new)               # Sticky Web last, past Magic Guard (subscript_hazards_check)
     if b.st.get("soul_heart"):
         soul_heart(b)                # a newcomer the hazards knocked out (soul_heart)

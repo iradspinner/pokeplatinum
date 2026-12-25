@@ -3089,6 +3089,28 @@ def check_magic_guard(results):
                     f"recoil and crash: HP; binding and Leech Seed: HP, bind count, the foe's HP from 50)"))
 
 
+def check_heavy_duty_boots(results):
+    """Heavy-Duty Boots (approved 2026-12-24) keep Stealth Rock, Spikes, Toxic
+    Spikes and Sticky Web off their holder (subscript_hazards_check), but a
+    grounded Poison type in them still soaks up the Toxic Spikes, a Flying one
+    does not, and with Klutz they do nothing."""
+    def entry(item, types=("Normal",), ability=None):
+        b = field({"p0": (("Normal",), ["Tackle"]), "p1": (types, ["Tackle"]), "b0.0": (("Normal",), ["Tackle"])}, {})
+        b.p.mons[1].item, b.p.mons[1].ability = item, ability
+        b.p.hazards = {"rocks": 1, "spikes": 1, "tspikes": 1}
+        b.p.web = 1
+        fs.switch_in(b, b.p, 1)
+        new = b.p.cur()
+        return new.hp, new.status, new.stages["spe"], b.p.hazards["tspikes"]
+    boots = "Heavy-Duty Boots"
+    got = {"without": entry(None), "with": entry(boots), "Poison type": entry(boots, ("Poison",)),
+           "Poison and Flying": entry(boots, ("Poison", "Flying")), "Klutz": entry(boots, ability="Klutz")}
+    want = {"without": (76, "psn", -1, 1), "with": (100, None, 0, 1), "Poison type": (100, None, 0, 0),
+            "Poison and Flying": (100, None, 0, 1), "Klutz": (76, "psn", -1, 1)}
+    results.append(("Heavy-Duty Boots keep every entry hazard off, bar Klutz", got == want,
+                    f"{got} (HP, status, Speed stages, Toxic Spikes layers left)"))
+
+
 def check_liquid_ooze(results):
     """Liquid Ooze (approved 2026-10-14; subscript_drain_half_damage_dealt
     and subscript_leech_seed_effect): what a drain would give its user, a
@@ -9677,7 +9699,7 @@ def main():
                   check_crash_on_miss, check_bind, check_steal_item, check_swap_items,
                   check_pluck, check_chatter, check_stockpile, check_lower_sp_atk_hit, check_rollout, check_wake_up_slap, check_throat_chop, check_minimize_stomp, check_charge, check_lucky_chant, check_psych_up, check_lock_on, check_foresight, check_trainer_magnitude, check_trainer_return, check_smack_down, check_gravity, check_mimic, check_mirror_move, check_copycat, check_fling,
                   check_natural_gift, check_imprison, check_baton_pass,
-                  check_magic_guard, check_liquid_ooze,
+                  check_magic_guard, check_heavy_duty_boots, check_liquid_ooze,
                   check_drop_answers, check_technician_power, check_stored_power,
                   check_hard_press, check_electro_ball, check_sacred_sword, check_foul_play_stages, check_mold_breaker,
                   check_oblivious_taunt, check_cursed_body, check_justified_rattled,

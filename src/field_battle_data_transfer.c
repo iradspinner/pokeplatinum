@@ -265,6 +265,15 @@ void FieldBattleDTO_InitFromGameState(FieldBattleDTO *dto, const FieldSystem *fi
     dto->visitedContestHall = PokemonSummaryScreen_ShowContestData(saveData);
     dto->metBebe = SystemFlag_CheckMetBebe(SaveData_GetVarsFlags(saveData));
     dto->fieldWeather = FieldOverworldState_GetWeather(fieldOverworldState);
+
+    // Oxide: battles in Flint's room start in harsh sun that never runs out,
+    // as Bertha's start in a sandstorm (Ian, 2026-12-25). No map weather
+    // means harsh sun, so the room keeps its falling ash on the field and
+    // only the battle is told otherwise.
+    if (mapHeaderID == MAP_HEADER_POKEMON_LEAGUE_FLINT_ROOM) {
+        dto->fieldWeather = OVERWORLD_WEATHER_HARSH_SUN;
+    }
+
     dto->bagCursor = bagCursor;
     dto->subscreenCursorOn = subscreenCursorOn;
     dto->poketch = SaveData_GetPoketch(saveData);
