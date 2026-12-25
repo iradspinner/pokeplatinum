@@ -13,7 +13,7 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 | Pokemon given | 10 | 3 | 2 | 5 | 0 | 1 |
 | Eggs given | 3 | 1 | 0 | 2 | 0 | 1 |
 | Trades | 5 | 4 | 0 | 1 | 0 | 0 |
-| Static and legendary battles | 16 | 14 | 0 | 1 | 1 | 3 |
+| Static and legendary battles | 16 | 14 | 0 | 2 | 0 | 3 |
 | Trainer battles | 579 | 492 | 18 | 69 | 0 | 29 |
 | Items given | 198 | 101 | 4 | 93 | 0 | 35 |
 | Item balls | 234 | 123 | 61 | 50 | 0 | 206 |
@@ -1526,7 +1526,7 @@ Flags:
 
 Static and legendary battles:
 
-- StartWildBattle: SPECIES_ROTOM at level 35, by name. Added, origin unclear. Replaces vanilla's StartWildBattle: SPECIES_ROTOM at level 20, by name. `scripts_old_chateau_back_middle_west_room.s:29`
+- StartWildBattle: SPECIES_ROTOM at level 35, by name. Added by Oxide (61f98ce89). Replaces vanilla's StartWildBattle: SPECIES_ROTOM at level 20, by name. `scripts_old_chateau_back_middle_west_room.s:29`
 
 Item balls:
 

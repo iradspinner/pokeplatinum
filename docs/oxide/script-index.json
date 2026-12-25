@@ -10436,7 +10436,7 @@
      {"count": 1, "daily": false, "event": "object_events", "file": "events_old_chateau_back_middle_west_room", "flag": 1261, "flag_name": "FLAG_OBTAINED_OLD_CHATEAU_BACK_WEST_ROOM_DREAD_PLATE", "item": "ITEM_DREAD_PLATE", "item_id": 312, "line": 27, "origin": "vanilla", "reached": true}
     ],
     "statics": [
-     {"command": "StartWildBattle", "file": "scripts_old_chateau_back_middle_west_room", "how": "StartWildBattle", "level": [{"name": "35", "value": 35, "when": ""}], "line": 29, "mode": "name", "origin": "added", "reached": true, "replaces": "StartWildBattle: SPECIES_ROTOM at level 20, by name", "source": "unclear", "species": [{"name": "SPECIES_ROTOM", "value": 479, "when": ""}]}
+     {"command": "StartWildBattle", "commit": "61f98ce89", "file": "scripts_old_chateau_back_middle_west_room", "how": "StartWildBattle", "level": [{"name": "35", "value": 35, "when": ""}], "line": 29, "mode": "name", "origin": "added", "reached": true, "replaces": "StartWildBattle: SPECIES_ROTOM at level 20, by name", "source": "Oxide", "species": [{"name": "SPECIES_ROTOM", "value": 479, "when": ""}]}
     ]
    },
    "events": "events_old_chateau_back_middle_west_room",
@@ -19731,10 +19731,9 @@
    "vanilla": 3
   },
   "statics": {
-   "Oxide": 1,
+   "Oxide": 2,
    "gone": 3,
    "total": 16,
-   "unclear": 1,
    "vanilla": 14
   },
   "trades": {

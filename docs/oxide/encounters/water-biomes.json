@@ -25,7 +25,7 @@
     "lake": {
       "name": "lake",
       "palette": ["Psyduck", "Goldeen", "Surskit", "Lotad", "Marill", "Slowpoke", "Poliwag"],
-      "visitors": ["Castform", "Chingling", "Cleffa", "Delibird", "Dratini", "Drifloon", "Duskull", "Galarian Mr Mime", "Girafarig", "Hoothoot", "Koffing", "Misdreavus", "Murkrow", "Sinistea", "Smoochum", "Stunky", "Swinub"]
+      "visitors": ["Castform", "Chingling", "Cleffa", "Delibird", "Dratini", "Drifloon", "Duskull", "Galarian Mr Mime", "Girafarig", "Hoothoot", "Koffing", "Misdreavus", "Murkrow", "Sinistea", "Smoochum", "Snover", "Stunky", "Swinub"]
     },
     "marsh": {
       "name": "marsh",

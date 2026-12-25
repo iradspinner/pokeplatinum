@@ -1469,7 +1469,7 @@
         "cast": [
           "SPECIES_BARBOACH",
           "SPECIES_FEEBAS",
-          "SPECIES_SWINUB",
+          "SPECIES_SNOVER",
           "SPECIES_DELIBIRD",
           "SPECIES_LAPRAS"
         ],
@@ -1502,7 +1502,7 @@
           "SPECIES_CRAWDAUNT",
           "SPECIES_GALARIAN_MR_MIME",
           "SPECIES_JYNX",
-          "SPECIES_MAMOSWINE"
+          "SPECIES_ABOMASNOW"
         ],
         "levels": [
           [

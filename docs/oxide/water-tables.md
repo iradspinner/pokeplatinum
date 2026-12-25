@@ -34,13 +34,18 @@ this draft from its page (<https://claude.ai/artifact/LqVHgqtJFhTHbvaAsNGggQ>).
 | Player | Before | After |
 |---|---:|---:|
 | Never steers | 17.8 | 12.4 |
-| Steers half the time | 21.4 | 15.5 |
+| Steers half the time | 21.4 | 15.4 |
 | Always steers | 23.6 | 17.2 |
 
 The box is as strong as before. What bosses rest on held: Barboach by Roark 20%
-of runs (22 before), Bibarel 32% (32), Gastrodon by Candice's split 47% (49), Feebas 91%
+of runs (22 before), Bibarel 32% (32), Gastrodon by Candice's split 45% (49), Feebas 91%
 (97). Froakie fell from 82% of runs to 15%. A half-steering player has a
 Dratini line in 3% of runs and one who always steers in 12%.
+
+With best play, over 200 runs, three strong lines come more often now that the
+water competes less for their places: Metagross in 30% of boxes (none before,
+from Iron Island's grass), Tyranitar in 28% (18) and Mamoswine in 40% (34).
+All stay under Ian's bar of even odds for the strongest lines.
 
 ## To know before changing a water
 
