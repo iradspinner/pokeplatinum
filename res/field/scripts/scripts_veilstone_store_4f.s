@@ -10,6 +10,7 @@
     ScriptEntry VeilstoneStore4F_TopDecorVendor
     ScriptEntry VeilstoneStore4F_BottomDecorVendor
     ScriptEntry VeilstoneStore4F_Directory
+    ScriptEntry VeilstoneStore4F_DeliveryMan
     ScriptEntryEnd
 
 VeilstoneStore4F_Attendant:
@@ -85,6 +86,27 @@ VeilstoneStore4F_Pokefan:
 
 VeilstoneStore4F_SchoolBoy:
     NPCMessage VeilstoneStore4F_Text_NeedAnotherCopyOfGame
+    End
+
+@ Oxide: he delivered the Old Chateau's TV, and tells the player when Rotom
+@ has woken in it, which is after Maylene (Ian, 2026-12-25).
+VeilstoneStore4F_DeliveryMan:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    CheckBadgeAcquired BADGE_ID_COBBLE, VAR_RESULT
+    GoToIfEq VAR_RESULT, TRUE, VeilstoneStore4F_DeliveryManTVTurnsItselfOn
+    Message VeilstoneStore4F_Text_DeliveredATVToTheOldChateau
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+VeilstoneStore4F_DeliveryManTVTurnsItselfOn:
+    Message VeilstoneStore4F_Text_TheTVTurnsItselfOnAtNight
+    WaitButton
+    CloseMessage
+    ReleaseAll
     End
 
 VeilstoneStore4F_TopDecorVendor:

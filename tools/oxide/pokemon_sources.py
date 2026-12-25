@@ -690,6 +690,7 @@ BATTLE_NOTES = {
     "scripts_acuity_cavern": "after the Galactic plot at Lake Acuity; once, "
         "unless the post-game Legendary Reset is used",
     "scripts_old_chateau_back_middle_west_room": "the TV in the Old Chateau, "
+        "after Maylene's Cobble Badge, at night (20:00 to 04:00), "
         "once per day (FLAG_DAILY_BATTLED_OLD_CHATEAU_ROTOM)",
     "scripts_valley_windworks_outside": "the balloon by the Windworks, Friday "
         "only, once per week",
