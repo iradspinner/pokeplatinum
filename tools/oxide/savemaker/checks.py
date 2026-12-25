@@ -10,6 +10,7 @@ import json
 import os
 import re
 import sys
+import time
 import traceback
 
 from tools.oxide.encounters import battlelog, calc_trainers, savefile
@@ -623,8 +624,33 @@ def volkner_double(game):
         game, "LANTURN and VIKAVOLT!", "the Beacon Badge from Volkner.") + [("you can walk on", game.free())]
 
 
+# Rotom's TV by the clock, which the emulator takes from this process's own.
+CLOCK = {}
+for _hour, _stop, _wakes in ((23, "fantina", False), (12, "maylene", False), (19, "maylene", False),
+                             (20, "maylene", True), (2, "maylene", True)):
+    _name = f"Rotom's TV at {_hour}:00 after {_stop.title()}"
+    CLOCK[_name] = _hour
+
+    @check(_name, (_stop, "old_chateau_back_middle_west_room", 11, 4, "up"))
+    def tv(game, wakes=_wakes):
+        game.press("a", after=40)
+        game.talk(key="b")          # B says no to thumping it
+        said = " ".join(game.heard)
+        return [("the TV holds a Pokemon", ("Want to thump the TV?" in said) == wakes),
+                ("the TV only stares", ("malevolent feel" in said) != wakes)]
+
+
+def set_clock(hour):
+    """Shifts this process's time zone, so the emulator's clock starts in `hour`."""
+    ahead = (hour - time.gmtime().tm_hour + 12) % 24 - 12
+    os.environ["TZ"] = f"XXX{-ahead:+d}"
+    time.tzset()
+
+
 def play(name, sheets):
     body, save, more = CHECKS[name]
+    if name in CLOCK:
+        set_clock(CLOCK[name])
     try:
         with Game(make(*save, **more)[0]) as game:
             game.boot()

@@ -429,6 +429,8 @@ for _maps, _why in (
         DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; then " + _said
                                     if f"events_{_m}" in DIVERGED else _said)
 
+DIVERGED["events_veilstone_store_4f"] = "the delivery man who tells of Rotom's TV (Ian, 2026-12-25)"
+
 
 def render(record, existing, index):
     """One object event as the repo spells it, keeping the existing id."""
