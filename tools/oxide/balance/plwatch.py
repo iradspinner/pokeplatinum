@@ -162,7 +162,7 @@ def night(last, tip):
     # stops, the bosses are still stored.
     league = 1
     if LEAGUE:
-        league, _out = reading("tools.oxide.balance.plleague", "--run", run, "--procs", "12")
+        league, _out = reading("tools.oxide.balance.plleague", "--run", run, "--start", last["run"], "--procs", "12")
     text = side_by_side(each_boss(last["run"]), each_boss(run),
                         f"The bosses on {tip[:9]}, against {last['commit'][:9]} ({datetime.date.today().isoformat()})")
     code, _out = reading("tools.oxide.balance.plgoal3", "--run", run, "--store", "--commit", tip[:9])

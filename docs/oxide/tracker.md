@@ -105,7 +105,7 @@ Items the old status homes and plans held that this tracker lacked or held only 
 - [ ] **The fast search reads every boss** (Ian, 2026-12-24: "switch over and land it"; landed that day at a5c600ee7; `how-a-fight-is-read.md` says how it works; pages: [ten bosses both ways](https://claude.ai/artifact/JpMJRc5Pa2CW6ooD9sCvCq), [looking further](https://claude.ai/artifact/X7oeBf2X3c5Evc9NYtA9KQ)). Left:
   - [ ] The whole reading with 160 looks in the difficulty store. The one in it now, of a5c600ee7, looked 16 ahead; the first night's reading replaces it.
   - [ ] The readings that follow the landings (Ian, 2026-12-24, on a card: "Quick check per patch, full overnight"; `plwatch.py`): on at his PC since 00eecfa3a, 2:30 am and after each landing. Each night's branch, `claude/reading-<commit>`, goes in with the next landing. Tick this once a first night has gone through.
-  - [ ] The League as one fight (Ian, 2026-12-24; `plleague.py`): it runs, but how good a six its picker finds still moves the number (box 1 read 0, 0 and 14 percent on three versions). When the three boxes hold still, set `LEAGUE` in `plwatch.py`, so the timed readings take it in.
+  - [ ] The League as one fight (Ian, 2026-12-24; `plleague.py`): [today's teams win 18 and 20 percent of runs](https://claude.ai/artifact/NZf2J5t3Xx5JChv6C12CCg), but one box moves by up to 21 points between readings. Read it again with `--start` from the runs before; when the three boxes hold still, set `LEAGUE` in `plwatch.py`, so the timed readings take it in. Read it once more when all five of Ian's new teams are in.
 
 **Tidying**
 - [ ] The 30-box PC dial's thumbnail cache flush, a vanilla oddity reported and never fixed: check once in QA.

@@ -110,11 +110,14 @@ done in the sixes tried so far. A box plays 300 whole runs at real odds and 100
 very unlucky ones, and besides the runs won it says how many of the five a run
 beats on average (`doors`), the better number while few runs are won.
 
-It is still on trial: on 2026-12-24 three versions of its picker read the same box
-at 0, 0 and 14 percent of runs won, so the picker decided the number. Until the
-three boxes hold still, the timed readings leave it out (`LEAGUE` in
-`plwatch.py`), and the five are read one at a time with the other bosses, which
-shows a change to one of them but not how hard the League is.
+It is still on trial. Two readings of 2026-12-24, before the new Elite Four
+teams, averaged 18 and 20 percent of runs won, but single boxes moved by up to 21
+points between them, because each search settled on another six. So go by the
+average, call it a floor, and start each reading from the sixes of the ones
+before (`--start RUN,RUN`). Until the boxes hold still, the timed readings leave
+the League out (`LEAGUE` in `plwatch.py`), and the five are read one at a time
+with the other bosses, which shows a change to one of them but not how hard the
+League is.
 
 **What the numbers look like.** Readings on the simulator of 2026-10-03,
 real odds, with the six the scorer chose (before the Roark and Gardenia

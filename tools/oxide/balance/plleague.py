@@ -1,10 +1,12 @@
 """The League read as one fight: one six through the Elite Four and Cynthia.
 
     PYTHONPATH=. python3 -m tools.oxide.balance.plleague --run NAME
-        [--was RUN] [--boxes 1,2,3] [--procs 22] [--store --commit COMMIT]
+        [--was RUN] [--start RUN,RUN] [--boxes 1,2,3] [--procs 12]
+        [--store --commit COMMIT]
 
 With --was, the sixes and players of an earlier run meet the League as the
-game stands now (again), as plreread does for the bosses.
+game stands now (again), as plreread does for the bosses. With --start, a new
+search starts from what earlier runs picked (earlier).
 
 Ian's rule (2026-12-24): how hard the League is, is how hard it is to beat all
 five with the same six. What a player may do between the fights is what the
@@ -193,6 +195,32 @@ def proven(run, seed, x):
                 if same:
                     found[same[0]] = tuple(four)
         out.append(found)
+    return out
+
+
+def earlier(runs, seed, x):
+    """[Six]: what these runs picked on this box, just as it played, where the
+    box still has every member with every move and the run every TM. One
+    search does not always find a box's best six (box 2 read 33 percent, then
+    14 without it), so a new one starts from what the ones before it found."""
+    out = []
+    for run in runs:
+        at = os.path.join(goal.box_dir(run, "league", seed), "result.json")
+        if not os.path.exists(at):
+            continue
+        with open(at, encoding="utf-8") as fh:
+            old = json.load(fh)
+        moves, held = list(old["moves"].values()), list(old["items"].values())
+        found = [next((k for k, m in zip(x["keys"], x["recs"]) if is_use(m, u) and set(sum(fours, [])) <= set(m["moves"])), None)
+                 for u, fours in zip(old["chosen"], moves)]
+        if None in found or len(set(found)) < len(found):
+            continue
+        order = sorted(range(len(found)), key=lambda j: x["keys"].index(found[j]))
+        team = tuple(found[j] for j in order)
+        six = Six(team, tuple(pick.Setup(team, tuple(tuple(moves[j][i]) for j in order), tuple(held[j][i] for j in order), 0)
+                              for i in range(len(SLUGS))), tuple(old["statuses"][j] for j in order), 0)
+        if six not in out and not too_many(six):
+            out.append(six)
     return out
 
 
@@ -867,8 +895,10 @@ def numbers(rows):
     return out
 
 
-def read(run, seed, procs=None, log=print, out_dir=None, how=None):
-    """The League on one box: its result.json."""
+def read(run, seed, procs=None, log=print, out_dir=None, how=None, runs=()):
+    """The League on one box: its result.json. The sixes that earlier `runs`
+    picked on it are climbed from, and play the whole League beside the new
+    ones."""
     from . import plengine
     how = how or {}
     out_dir = out_dir or goal.box_dir(run, "league", seed)
@@ -893,11 +923,17 @@ def read(run, seed, procs=None, log=print, out_dir=None, how=None):
     if quick:
         for st, _bk, _f in fights:
             plengine.prepare(st)
+    before = earlier(runs, seed, x)
+    for old in before:
+        moves.update({k: old.fights[-1].moves[j] for j, k in enumerate(old.team)})
+    slots.st["moves"].update(moves)
+    slots.cost.update({k: plteam.spends(slots.st, k) for old in before for k in old.team})
     st = fights[0][0]
     name = lambda k: plteam.member_name(st["pokemon"][k])
     took["box"] = time.time() - t0
     log(f"  the League, box {seed}: {len(keys)} members, screened in {took['box']:.0f} s; "
         f"{sum(x['refills'].values())} Ethers and Elixirs; {sum(map(bool, known))} of the five have a six of their own; "
+        f"{len(before)} sixes from earlier runs; "
         f"fights are played in {'C' if quick else 'Python'}")
     t = time.time()
     with plplan.fork_pool(procs or plplan.pool_size(), jobs=25) as pool:
@@ -906,6 +942,7 @@ def read(run, seed, procs=None, log=print, out_dir=None, how=None):
         t = time.time()
         own = [make(tuple(sorted(had, key=keys.index)), moves) for had in known if len(had) == 6]
         raced += [six for six in dict.fromkeys(own) if six.team not in {r.team for r in raced} and not too_many(six)]
+        raced += [six for six in before if six.team not in {r.team for r in raced}]
         kept = []
         raced = climb(pool, raced, slots, moves, known, seed, log, how.get("climb", CLIMB), kept)
         took["climb"] = time.time() - t
@@ -915,6 +952,8 @@ def read(run, seed, procs=None, log=print, out_dir=None, how=None):
             six, changes = tune(pool, six, n + 10 * seed, log)
             sixes.append(six)
             notes.append(changes)
+        new = [six for six in before if six not in sixes]
+        sixes, notes = sixes + new, notes + [[] for _ in new]
         took["tuning"] = time.time() - t
         t = time.time()
         players, onwards = practise(pool, sixes, log, how.get("practices", PRACTICES), how.get("odds", ODDS))
@@ -1058,6 +1097,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--run", required=True)
     p.add_argument("--was", help="an earlier run, whose sixes and players meet the League as it is now")
+    p.add_argument("--start", default="", help="earlier runs whose sixes to start from, comma-separated")
     p.add_argument("--boxes", default=",".join(map(str, goal.SEEDS)), help="box seeds, comma-separated")
     p.add_argument("--procs", type=int)
     p.add_argument("--store", action="store_true", help="put a finished run in the difficulty store")
@@ -1074,7 +1114,7 @@ def main(argv=None):
                 print(f"  the change {'reached' if got['reached'] else 'did not reach'} the League on box {seed}: "
                       f"{got['before']['real']['won']:.0%} of runs before, {got['real']['won']:.0%} now", flush=True)
         else:
-            read(a.run, seed, a.procs)
+            read(a.run, seed, a.procs, runs=[r for r in a.start.split(",") if r])
     return 0
 
 

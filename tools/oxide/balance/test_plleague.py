@@ -166,6 +166,31 @@ def the_answers():
           got == [{}, {}, {"p1": ("Fly", "Roost")}, {}, {}], str(got))
 
 
+def the_earlier(st, six):
+    """An earlier run's six, found again in the box as it played."""
+    use = lambda j: {"area": f"Route {j}", "caught": f"SPECIES_{j}", "hold": {}, "take": {}}
+    recs = [dict(use(j), moves=sorted({m for f in six.fights for m in f.moves[j]})) for j in range(6)]
+    names = [f"m{j}" for j in range(6)]
+    back = list(reversed(range(6)))                              # the run may have had the box in another order
+    old = {"chosen": [use(j) for j in back], "statuses": ["psn" if j == 2 else None for j in back],
+           "moves": {names[j]: [list(f.moves[j]) for f in six.fights] for j in back},
+           "items": {names[j]: [f.held[j] for f in six.fights] for j in back}}
+    was = goal.box_dir
+    with tempfile.TemporaryDirectory() as d:
+        goal.box_dir = lambda run, slug, seed: os.path.join(d, run)
+        os.makedirs(os.path.join(d, "had"))
+        with open(os.path.join(d, "had", "result.json"), "w") as fh:
+            json.dump(old, fh)
+        x = {"keys": list(six.team), "recs": recs}
+        got = league.earlier(["none", "had", "had"], 1, x)
+        gone = league.earlier(["had"], 1, dict(x, recs=[dict(recs[0], moves=recs[0]["moves"][1:])] + recs[1:]))
+        goal.box_dir = was
+    check("an earlier run's six comes back as it played, once", len(got) == 1 and got[0].team == six.team
+          and [f.moves for f in got[0].fights] == [f.moves for f in six.fights]
+          and [f.held for f in got[0].fights] == [f.held for f in six.fights] and got[0].status[2] == "psn", str(got)[:200])
+    check("and not if a member no longer learns a move it used", gone == [])
+
+
 def the_climb(st, six):
     """The search for the six, with made-up results in place of play."""
     import collections
@@ -219,6 +244,7 @@ def main():
     the_runs(st, six, onward)
     the_six(st, six)
     the_answers()
+    the_earlier(st, six)
     the_climb(st, six)
     print(f"{sum(RESULTS)} of {len(RESULTS)} checks passed")
     return 0 if all(RESULTS) else 1
