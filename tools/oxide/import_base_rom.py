@@ -664,6 +664,15 @@ for _stem in ("galactic_grunt_valley_windworks_3", "commander_mars_valley_windwo
               "galactic_grunt_team_galactic_eterna_building_3f",
               "commander_jupiter_team_galactic_eterna_building"):
     TRAINERS_DIVERGED.setdefault(_stem, {}).update({"party": _GALACTIC, "ai_flags": _GALACTIC})
+# The League's five teams are Ian's own (2026-12-24 and 2026-12-25;
+# docs/oxide/elite-four-build.md), in place of the comb's. Neither Bertha nor
+# Flint carries the weather flag the base ROM gave them.
+_LEAGUE = "Ian's own League teams (2026-12-25; docs/oxide/elite-four-build.md)"
+for _stem in ("elite_four_aaron", "elite_four_bertha", "elite_four_flint",
+              "elite_four_lucian", "champion_cynthia"):
+    TRAINERS_DIVERGED.setdefault(_stem, {})["party"] = _LEAGUE
+for _stem in ("elite_four_bertha", "elite_four_flint"):
+    TRAINERS_DIVERGED[_stem]["ai_flags"] = _LEAGUE
 # Trainers edited in the encounter tool's team builder (encounter build plan
 # item 28) are listed in trainers_diverged.json beside this file, which the
 # builder writes on every save, so a save never edits this code. The same
