@@ -6848,7 +6848,8 @@ static BOOL BtlCmd_TryHelpingHand(BattleSystem *battleSys, BattleContext *battle
  * @brief Check if the attacker and defender can swap their items.
  *
  * This command will fail if any of the following are true:
- * - The attacker is an AI trainer outside of the Battle Frontier
+ * - The attacker is a wild Pokemon (Oxide: a trainer's Pokemon may swap, and
+ * the player's items go back after the battle)
  * - Either the attacker or defender have had their held items disabled by
  * Knock Off
  * - Neither the attacker nor defender are holding an item
@@ -6874,7 +6875,10 @@ static BOOL BtlCmd_TrySwapItems(BattleSystem *battleSys, BattleContext *battleCt
     int attacking = BattleSystem_GetBattlerSide(battleSys, battleCtx->attacker);
     int defending = BattleSystem_GetBattlerSide(battleSys, battleCtx->defender);
 
-    if (BattleSystem_GetBattlerSide(battleSys, battleCtx->attacker) && (battleType & BATTLE_TYPE_FRONTIER_LINK) == FALSE) {
+    if (BattleSystem_GetBattlerSide(battleSys, battleCtx->attacker)
+        && (battleType & (BATTLE_TYPE_FRONTIER_LINK | BATTLE_TYPE_TRAINER)) == FALSE) {
+        // Oxide: only a wild Pokemon's swap fails outright. Platinum failed a
+        // trainer's too, yet its AI kept choosing the move (Ian, 2026-12-25).
         BattleScript_Iter(battleCtx, jumpOnFail);
     } else if (BattleSystem_IsTrainersItem(battleSys, battleCtx->attacker, battleCtx->defender)) {
         // Oxide: the player cannot swap items with a trainer.
@@ -6888,6 +6892,8 @@ static BOOL BtlCmd_TrySwapItems(BattleSystem *battleSys, BattleContext *battleCt
         BattleScript_Iter(battleCtx, jumpOnFail);
     } else if (Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battleCtx->defender, ABILITY_STICKY_HOLD) == TRUE) {
         BattleScript_Iter(battleCtx, jumpStickyHold);
+    } else if (attacking && (battleType & BATTLE_TYPE_FRONTIER_LINK) == FALSE) {
+        battleSys->trainerSwappedItems = TRUE;
     }
 
     return FALSE;
@@ -8314,6 +8320,9 @@ static BOOL BtlCmd_GenerateEndOfBattleItem(BattleSystem *battleSys, BattleContex
     Pokemon *mon;
 
     BattleScript_Iter(battleCtx, 1);
+
+    // Oxide: before Pickup looks for an empty hand
+    BattleSystem_ReturnSwappedItems(battleSys);
 
     for (i = 0; i < BattleSystem_GetPartyCount(battleSys, BATTLER_US); i++) {
         mon = BattleSystem_GetPartyPokemon(battleSys, BATTLER_US, i);

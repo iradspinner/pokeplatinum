@@ -5980,8 +5980,27 @@ def steal_item(att, dfn):
 
 
 def swap_items(att, dfn, mv):
-    """Trick and Switcheroo (effect script 177, BtlCmd_TrySwapItems) fail in
-    a trainer battle from either side, for steal_item's reasons."""
+    """Trick and Switcheroo (effect script 177, BtlCmd_TrySwapItems) in a
+    trainer battle, the only kind simulated: the player's fails, for
+    steal_item's reasons, and a trainer's swaps the two items for the rest
+    of the battle (Ian, 2026-12-25; until then it failed as well). It fails
+    on a Substitute, with Multitype or a Griseous Orb on either side, when
+    neither holds an item, or when either had its own knocked off, and a
+    Sticky Hold target keeps its item unless Mold Breaker gets past it. A
+    Quick Claw or Custap Berry that went off this turn, which stops it in
+    the engine, is not followed, and an item the player's Pokemon is given
+    works only where the battle applies items itself."""
+    if att.side == "p":
+        return
+    if att.item_off is not None or dfn.item_off is not None:
+        return raw_item_op((att, dfn), lambda: swap_items(att, dfn, mv))
+    if (sub_blocks(att, dfn, mv) or att.knocked_off or dfn.knocked_off or not (att.item or dfn.item)
+            or "Multitype" in (raw_ability(att), raw_ability(dfn)) or "Griseous Orb" in (att.item, dfn.item)):
+        return
+    if dfn.ability == "Sticky Hold" and not mold(att, dfn):
+        reveal(dfn)
+        return
+    att.item, dfn.item = dfn.item, att.item
 
 
 def pluck(b, att, dfn, pick):
@@ -11598,7 +11617,7 @@ def prepare(split, parties, weather=None, trick_room=False, cap=None, partners=(
                         pairs.append([d, t, got, w])
     # A trainer's held item that the fight can take away (the player's or a
     # partner's Knock Off, Thief, Covet, Trick or Switcheroo, Pickpocket or
-    # Magician, or the Pokemon's own Fling) and that its rows read (row_item): a twin with
+    # Magician, or the Pokemon's own Fling or Trick) and that its rows read (row_item): a twin with
     # no item ("<key>#ni"), rowed both ways in every weather against every
     # foe, which the battle reads once the item is gone (mark_unheld).
     item_twin = {}
@@ -11607,7 +11626,7 @@ def prepare(split, parties, weather=None, trick_room=False, cap=None, partners=(
     for k in bkeys:
         if not row_item(pokemon[k].get("item")):
             continue
-        if not takers and not any(move(m).effect == "FLING" for m in moves[k]):
+        if not takers and not any(move(m).effect in ("FLING", "SWITCH_HELD_ITEMS") for m in moves[k]):
             continue
         t = f"{k}#ni"
         pokemon[t] = dict(pokemon[k], item=None)

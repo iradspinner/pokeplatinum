@@ -471,12 +471,36 @@ Basic_ScoreMoveEffectByEffect:
     // Oxide, vanilla fix (Ian, 2026-12-25): Basic never checked Wish or Teeter Dance.
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_HEAL_IN_3_TURNS, Basic_CheckWish
     IfCurrentMoveEffectEqualTo BATTLE_EFFECT_CONFUSE_ALL, Basic_CheckCannotConfuse
+    // Oxide (Ian, 2026-12-25): Burn Up and Double Shock fail once their type is spent.
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_REMOVE_USER_FIRE_TYPE_HIT, Basic_CheckBurnUp
+    IfCurrentMoveEffectEqualTo BATTLE_EFFECT_REMOVE_USER_ELECTRIC_TYPE_HIT, Basic_CheckDoubleShock
     PopOrEnd 
 
 Basic_CheckWish:
     // Oxide, vanilla fix (Ian, 2026-12-25). Wish fails while the attacker's last one is still
     // on its way, so score -10.
     IfWishIsPending ScoreMinus10
+    PopOrEnd 
+
+Basic_CheckBurnUp:
+    // Oxide (Ian, 2026-12-25). Burn Up fails for an attacker that is not a Fire type, which
+    // it is not after a first Burn Up, so score -10.
+    LoadTypeFrom LOAD_ATTACKER_TYPE_1
+    IfLoadedEqualTo TYPE_FIRE, Basic_CheckBurnUp_End
+    LoadTypeFrom LOAD_ATTACKER_TYPE_2
+    IfLoadedNotEqualTo TYPE_FIRE, ScoreMinus10
+
+Basic_CheckBurnUp_End:
+    PopOrEnd 
+
+Basic_CheckDoubleShock:
+    // Oxide (Ian, 2026-12-25). The same for Double Shock and an Electric type.
+    LoadTypeFrom LOAD_ATTACKER_TYPE_1
+    IfLoadedEqualTo TYPE_ELECTRIC, Basic_CheckDoubleShock_End
+    LoadTypeFrom LOAD_ATTACKER_TYPE_2
+    IfLoadedNotEqualTo TYPE_ELECTRIC, ScoreMinus10
+
+Basic_CheckDoubleShock_End:
     PopOrEnd 
 
 Basic_CheckRest:

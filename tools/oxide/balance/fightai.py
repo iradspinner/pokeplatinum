@@ -703,6 +703,8 @@ def _basic_effect(b, u, t, mv):
         return -10 if u.crit_stage else 0
     if e == "HEAL_IN_3_TURNS":                                      # Basic_CheckWish (2026-12-25)
         return -10 if own.wish else 0
+    if e in fs.LOSES_TYPE:                                          # Basic_CheckBurnUp, Basic_CheckDoubleShock (2026-12-25)
+        return -10 if fs.loses_type_fails(u, mv) else 0
     if e in ("STATUS_CONFUSE", "CONFUSE_ALL", "ATK_UP_2_STATUS_CONFUSION", "SP_ATK_UP_CAUSE_CONFUSION"):
         if t.confused:                                              # Basic_CheckCannotConfuse
             return -5

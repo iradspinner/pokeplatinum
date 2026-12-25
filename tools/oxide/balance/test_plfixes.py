@@ -3361,9 +3361,9 @@ def steal_item_checks():
 
 def swap_items_checks():
     """Trick in the readings' battle on the calculator's real rows
-    (approved 2026-10-14): neither a trainer's Rotom's Trick nor the
-    player's Alakazam's swaps the Leftovers and the Charcoal they hold
-    (Ian, 2026-12-22)."""
+    (approved 2026-10-14): a trainer's Rotom's Trick swaps the Leftovers and
+    the Charcoal they hold (Ian, 2026-12-25), and the player's Alakazam's
+    then swaps nothing back (Ian, 2026-12-22)."""
     from .test_fightai import battle
     b = battle([("Rotom", 40, "Levitate", ["Trick", "Thunderbolt"], "Leftovers")],
                [("Alakazam", 40, "Synchronize", ["Trick", "Psychic"], "Charcoal")])
@@ -3374,7 +3374,7 @@ def swap_items_checks():
     after_trainer = (zam.item, rot.item)
     pl.use_move(b, zam, fs.move("Trick"), rot, False)
     got = (after_trainer, (zam.item, rot.item))
-    return [("the readings' Trick swaps nothing in a trainer battle", got == (("Charcoal", "Leftovers"),) * 2,
+    return [("the readings' Trick swaps for a trainer alone", got == (("Leftovers", "Charcoal"),) * 2,
              f"(items after the Rotom's Trick, after the Alakazam's) {got}")]
 
 

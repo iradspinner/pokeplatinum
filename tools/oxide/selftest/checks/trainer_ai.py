@@ -214,7 +214,8 @@ def waste(t):
     for move, foes, fails in (
             ("Wish", foe("wish", "air cutter", species="togekiss", ability="serene grace"), ("But it failed!",)),
             ("Teeter Dance", foe("teeter dance", "psybeam", species="spinda", ability="own tempo"), ("is already confused",)),
-            ("Yawn", foe("yawn", "water gun", species="slowbro", ability="oblivious"), ("But it failed!",))):
+            ("Yawn", foe("yawn", "water gun", species="slowbro", ability="oblivious"), ("But it failed!",)),
+            ("Burn Up", foe("burn up", "ember", species="arcanine", ability="intimidate", level=40), ("But it failed!",))):
         used, failed = wasted(t, foes, move, fails=fails)
         t.ok(used >= 3 and failed == 0, f"{move}: {failed} of {used} failed")
     klefki = foe("imprison", "splash", species="klefki", ability="prankster")
@@ -222,3 +223,26 @@ def waste(t):
     t.ok(used == 0, f"Imprison used {used} times on a Pokemon that shares no move")
     used, failed = wasted(t, klefki, "Imprison", player=wall("pound", "splash", level=60))
     t.ok(used >= 3 and failed == 0, f"and {used} times on one that does, {failed} failed")
+
+
+@check("trick", "A trainer's Trick swaps items, and the player's comes back after the battle (Ian, 2026-12-25)")
+def trainers_trick(t):
+    from engine import ITEMS
+    own = ITEMS["ITEM_LEFTOVERS"]
+    kecleon = foe("trick", "shadow sneak", species="kecleon", ability="color change", level=40, item="flame orb")
+    strong = user("milotic", "marvel scale", "splash", "surf", level=80, item="leftovers")
+    r = t.fight(strong, kecleon, [1, 2, 2, 2], trainer=True, ai_foe=True, ai=USUAL)
+    t.ok(r.count("used Trick") == 1 and r.count("MILOTIC obtained one Flame Orb"), "Kecleon hands over its Flame Orb, once")
+    t.ok(r.count("MILOTIC got a burn") == 1, "which burns Milotic")
+    held = [p["item"] for p in r.final_party if p["battler"] == 0]
+    t.ok(held[:1] == [own], "and after a win Milotic holds its Leftovers again")
+    # A loss closes the battle without Pickup's step, where the win gives the item back.
+    sweeper = foe("trick", "earthquake", species="claydol", ability="levitate", level=100, item="iron ball")
+    r = t.fight(user("magikarp", "swift swim", "splash", level=100, item="leftovers"), sweeper, [1] * 6, trainer=True, ai_foe=True, ai=USUAL)
+    held = [p["item"] for p in r.final_party if p["battler"] == 0]
+    t.ok(r.count("MAGIKARP obtained one Iron Ball") == 1 and held[:1] == [own], "after a loss too")
+    # The player still cannot take a trainer's item (Ian, 2026-12-22), nor a wild Pokemon the player's.
+    r = t.fight(user("alakazam", "synchronize", "trick", item="iron ball"), wall(item="leftovers"), [1], trainer=True)
+    t.ok(r.count("But it failed!") == 1, "the player's Trick on a trainer still fails")
+    r = t.fight(user("milotic", "marvel scale", "splash", item="leftovers"), foe("trick", species="kecleon", ability="color change", item="flame orb"), [1])
+    t.ok(r.count("But it failed!") == 1, "and so does a wild Pokemon's")
