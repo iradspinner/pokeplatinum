@@ -215,6 +215,8 @@ static void AICmd_IfMoveCanBeReflected(BattleSystem *battleSys, BattleContext *b
 static void AICmd_IfMoldBreakerIgnores(BattleSystem *battleSys, BattleContext *battleCtx);
 static void AICmd_IfBattlerKnowsPriorityMove(BattleSystem *battleSys, BattleContext *battleCtx);
 static void AICmd_IfHoldEffectActive(BattleSystem *battleSys, BattleContext *battleCtx);
+static void AICmd_IfWishIsPending(BattleSystem *battleSys, BattleContext *battleCtx);
+static void AICmd_IfNoFoeSharesMove(BattleSystem *battleSys, BattleContext *battleCtx);
 
 static u8 TrainerAI_MainSingles(BattleSystem *battleSys, BattleContext *battleCtx);
 static u8 TrainerAI_MainDoubles(BattleSystem *battleSys, BattleContext *battleCtx);
@@ -3010,6 +3012,30 @@ static void AICmd_IfHoldEffectActive(BattleSystem *battleSys, BattleContext *bat
     u8 battler = AIScript_Battler(battleCtx, inBattler);
 
     if (Battler_HeldItemEffect(battleCtx, battler) == expected) {
+        AIScript_Iter(battleCtx, jump);
+    }
+}
+
+// Oxide: jump if the attacker's last Wish has not come true yet. The engine
+// (BtlCmd_TryWish) makes a second one fail until then (Ian, 2026-12-25).
+static void AICmd_IfWishIsPending(BattleSystem *battleSys, BattleContext *battleCtx)
+{
+    AIScript_Iter(battleCtx, 1);
+    int jump = AIScript_Read(battleCtx);
+
+    if (battleCtx->fieldConditions.wishTurns[AI_CONTEXT.attacker]) {
+        AIScript_Iter(battleCtx, jump);
+    }
+}
+
+// Oxide: jump if the attacker's Imprison would find no move to seal, by the
+// engine's own test (Ian, 2026-12-25).
+static void AICmd_IfNoFoeSharesMove(BattleSystem *battleSys, BattleContext *battleCtx)
+{
+    AIScript_Iter(battleCtx, 1);
+    int jump = AIScript_Read(battleCtx);
+
+    if (BattleSystem_FoeSharesMove(battleSys, battleCtx, AI_CONTEXT.attacker) == FALSE) {
         AIScript_Iter(battleCtx, jump);
     }
 }

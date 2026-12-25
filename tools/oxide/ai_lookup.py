@@ -612,6 +612,15 @@ class Phrases:
             return f"{who} {'holds' if yes else 'does not hold'} {HOLD[a[1]]}"
         if name == "IfTargetIsTaunted":
             return f"{target} is {no}taunted"
+        if name == "IfWishIsPending":
+            return f"{'a' if yes else 'no'} Wish by {MINE} is {'still ' if yes else ''}on its way"
+        if name == "IfNoFoeSharesMove":
+            if self.mode == "singles":
+                foe = YOURS
+            else:
+                foe = f"{'neither' if yes else 'one'} of the player's Pokemon on the field"
+            none = yes and self.mode == "singles"
+            return f"{foe} knows {'none' if none else 'any' if yes else 'at least one'} of the moves of {MINE}"
         if name == "IfBattlerUnderEffect":
             return f"{who} is {no}" + {"CHECK_DISABLE": "under Disable", "CHECK_ENCORE": "under Encore",
                 "CHECK_SALT_CURE": "salted by Salt Cure"}[a[1]]

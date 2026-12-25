@@ -39,7 +39,7 @@ STATUS = {"SLEEP": ("MON_CONDITION_SLEEP", "MON_CONDITION_ANY"),
     "BURN": ("MON_CONDITION_BURN", "MON_CONDITION_ANY", "MON_CONDITION_FACADE_BOOST")}
 # True of nobody on the first turn of a battle of two lone Pokemon.
 NEVER = ("IfVolatileStatus", "IfMoveEffect", "IfSideCondition", "IfFieldConditionsMask", "IfHoldEffectActive",
-    "IfTargetIsTaunted", "IfBattlerUnderEffect", "IfPartyMemberStatus", "IfPartyMemberDealsMoreDamage",
+    "IfTargetIsTaunted", "IfWishIsPending", "IfBattlerUnderEffect", "IfPartyMemberStatus", "IfPartyMemberDealsMoreDamage",
     "IfAnyPartyMemberIsWounded", "IfAnyPartyMemberUsedPP", "IfCanUseLastResort", "IfActivatedFlashFire",
     "IfMoldBreakerIgnores", "raised", "darkprank", "IfBattlerKnowsPriorityMove")
 

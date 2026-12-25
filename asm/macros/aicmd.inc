@@ -693,6 +693,20 @@
     .long (\jump-.) / 4 - 1
     .endm
 
+    // Oxide: jump if the attacker's own Wish is still on its way, so that another
+    // would fail (Ian, 2026-12-25).
+    .macro IfWishIsPending jump:req
+    .long AICMD_IFWISHISPENDING
+    .long (\jump-.) / 4 - 1
+    .endm
+
+    // Oxide: jump if no foe on the field knows a move the attacker knows, so that
+    // Imprison would fail (Ian, 2026-12-25).
+    .macro IfNoFoeSharesMove jump:req
+    .long AICMD_IFNOFOESHARESMOVE
+    .long (\jump-.) / 4 - 1
+    .endm
+
     .equ TABLE_END, 0xFFFFFFFF
 
     .macro TableEntry entry:req

@@ -54,7 +54,7 @@ Each handler below is named with its full line range. The labels inside those ra
 
 | Handler, lines | Reached from | Check | Change |
 |---|---|---|---|
-| `Basic_CheckCannotSleep`, 288 to 295 | 134 (Sing, Spore, Hypnosis and the rest), 239 (Yawn) | Target already has any major status | -10 |
+| `Basic_CheckCannotSleep`, 288 to 295 | 134 (Sing, Spore, Hypnosis and the rest), 239 (Yawn) | Target already has any major status (Oxide, vanilla fix, 2026-12-25: Yawn first asks if it is drowsy) | -10 |
 | | | Target's side has Safeguard | -10 |
 | | | Target has Insomnia or Vital Spirit (guess rule) | -10 |
 | `Basic_CheckCannotPoison`, 519 to 547 | 155 (Toxic), 179 (PoisonPowder, Poison Gas) | Target is Steel or Poison type | -10 |
@@ -186,7 +186,7 @@ The single-stat handlers do not check Mold Breaker, so a Mold Breaker attacker i
 | `Basic_CheckCamouflage`, 1021 to 1024 | 252 (Camouflage) | Attacker has used Camouflage already | -10 |
 | `Basic_CheckCannotSubstitute`, 633 to 637 | 181 (Substitute) | Attacker already behind a Substitute | -8 |
 | | | Attacker at 25% HP or less | -10 |
-| `Basic_CheckCanImprison`, 917 to 921 | 242 (Imprison) | Attacker has already used Imprison, or target is already imprisoned | -10 |
+| `Basic_CheckCanImprison`, 917 to 921 | 242 (Imprison) | Attacker has already used Imprison, or target is already imprisoned (Oxide, vanilla fix, 2026-12-25: or no foe on the field knows one of its moves) | -10 |
 | `Basic_CheckFutureSight`, 823 to 827 | 220 (Future Sight, Doom Desire) | A Future Sight is already pending on either side | -12 |
 | `Basic_CheckHelpingHand`, 892 to 896 | 234 (Helping Hand) | Not a double battle | -10 |
 | `Basic_CheckFirstTurnInBattle`, 829 to 833 | 224 (Fake Out) | Not the attacker's first turn out | -10 |
@@ -410,7 +410,7 @@ Basic recognises moves by battle effect (lines 134 to 285), by move id (the OHKO
 
 **Oxide moves that hit bug B6.** Oxide put three new moves on effects that skipped every immunity check, Dragon Energy (Eruption's effect, Dragon type), Thunderclap (Sucker Punch's, Electric) and Light of Ruin (Head Smash's, Fairy), plus Solar Blade on Solar Beam's; and Heavy Slam, Heat Crash and Final Gambit, at power 1 on new effects, skipped them too. B6's fix (2026-09-22) sends every one of them through the entry checks, so Dragon Energy into a Fairy, Thunderclap into a Ground type or a Volt Absorb or Motor Drive target, and Final Gambit into a Ghost are refused.
 
-**Changed moves.** Knock Off is 70 power in Oxide (20 in vanilla) but still takes -10 whenever the target holds nothing, which now throws away a strong attack. Snore is 80 power and still takes -8 unless the user is asleep, which is correct since it fails otherwise. Sweet Kiss, Charm and Moonlight became Fairy; none of their handlers looks at the move's type, so nothing changes.
+**Changed moves.** Knock Off is 70 power in Oxide (20 in vanilla) but still takes -10 whenever the target holds nothing, which now throws away a strong attack. That is an intentional gap (Ian, 2026-12-25): a player may leave the item off to turn a matchup round, so it is never to be "fixed". Snore is 80 power and still takes -8 unless the user is asleep, which is correct since it fails otherwise. Sweet Kiss, Charm and Moonlight became Fairy; none of their handlers looks at the move's type, so nothing changes.
 
 **Fairy, type 18.** Types are compared as whole numbers and 18 fits, so nothing breaks. Fairy's one immunity (to Dragon) is seen by the real type chart at lines 68, 575 and the other effectiveness checks, because Oxide added it to the chart before the Foresight marker. Nothing in Basic checks for Fairy by name, and nothing needs to yet. Two gaps sit next to this: `TrainerAI_MoveType` (`trainer_ai.c` line 3127) has no Fairy case for Judgment, so a future Pixie Plate would read as Normal, and new type-changing moves (Multi-Attack, Techno Blast, Revelation Dance, Terrain Pulse, Weather Ball's newer relatives) are judged by their listed type everywhere.
 
