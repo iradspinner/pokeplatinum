@@ -99,6 +99,7 @@ Items the old status homes and plans held that this tracker lacked or held only 
 - [ ] The Alpha tab's check 7: Ian looks at the page on today's data (its layout notes landed at 212e3675ea).
 
 **The scorer**
+- [ ] **The Meloetta and Suicune trades in the boxes** (Ian, 2026-12-25, "Battle tab and the scorer", which is also his yes to land): built on `claude/project-thread-98e3ay`, to land and go live in his OxiDex. Readings from Candice's split on do not compare with older ones, except those run with `OXIDE_NO_TRADES=1` (`rulings-detail.md`).
 - [ ] Youngsters Darius and Jonathon (Roark's split) were read without the gym's sand; they are read only if Ian names them (the Scheduled list).
 - [ ] **Five moves whose effects are not written yet** (batch 9b, 2026-10-15): when each is built, Tar Shot comes down to 5 PP under the ruling of 2026-10-02, and No Retreat, Stuff Cheeks, Gear Up and Magnetic Flux take Snatch's flag (the Scheduled list); Take Heart still targets an ally, where the later games make it its user's alone.
 - [ ] The Z-moves (53) and Max moves (19) came in by accident: no player or trainer has one today, and they are neither simulated nor fixed (Ian, 2026-10-14). Remove them from the game data at some point; the test kit's Mew carries Alolan Guardian for its effect test.

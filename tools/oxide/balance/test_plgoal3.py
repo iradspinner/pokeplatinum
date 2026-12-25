@@ -442,6 +442,63 @@ def held_back_checks(by):
              "; ".join(found[:4]) or "seeds 1 to 3, and the planned box at Maylene and Wake")]
 
 
+def trade_checks(by):
+    """The trades that cost a Pokemon (Ian, 2026-12-25, who missed Meloetta
+    against Cynthia): offered where the run holds what the trader asks for,
+    adding no roll, and never one side of a trade beside the other, in a six
+    or across a seed's fights."""
+    out, name = [], lambda c: c.species[len("SPECIES_"):].title()
+    given = {s: [(name(c), name(c.gives), c.gives.area) for c in g.run_of(s) if c.gives] for s in g.SEEDS}
+    want = {1: [("Suicune", "Snover", "Mt. Coronet North")], 2: [("Meloetta", "Finneon", "Route 218")],
+            3: [("Meloetta", "Finneon", "Canalave City")]}
+    out.append(("box 1 is offered Suicune for its Snover, boxes 2 and 3 Meloetta for their Finneon", given == want, str(given)))
+
+    whole = g.roll("League", 2)
+    g.pboxes.TRADES = False
+    try:
+        plain = g.roll("League", 2)
+    finally:
+        g.pboxes.TRADES = True
+    out.append(("with the trades off the box is the one from before, the rest of it untouched",
+                plain == tuple(c for c in whole if not c.gives) and len(whole) == len(plain) + 1, f"{len(plain)} catches"))
+
+    f = by["cynthia"]
+    caught = [c for c in whole if c.area in ("Route 218", "Route 226", "Route 201")]
+    make = lambda hist=None: g.box(caught, f, 78, 2, hist)["records"]
+    recs = make()
+    mel = next(r for r in recs if r["species"] == "Meloetta")
+    first = {area: next(r for r in recs if r["area"] == area and r is not mel) for area in ("Route 218", "Route 226")}
+    out.append(("Meloetta comes at the Finneon's level with Relic Song, and shares the place's catch",
+                mel["caught_level"] == first["Route 218"]["caught_level"] and mel["moves"][0] == "Relic Song"
+                and mel["catch"] == first["Route 226"]["catch"] and mel["gives"] == {"species": "Finneon", "area": "Route 218"},
+                f"level {mel['caught_level']}, {mel['moves'][:4]}"))
+
+    # Whatever the margins say, a six takes one side.
+    keys = [f"p{i}" for i in range(len(recs))]
+    st = {"pokemon": dict(zip(keys, recs)), "moves": {k: r["moves"] for k, r in zip(keys, recs)},
+          "copies": {it: 99 for r in recs for it in [*r["evolved_with"], *r["by_machine"].values()]}}
+    st["copies"].update({it: 1 for r in recs for it in r["spends"]})
+    M = np.array([[3.0, 3.0] if r is mel else [2.0, 1.0] for r in recs])
+    six = [st["pokemon"][k] for k in pt.Slots(st, keys, M).team(keys)]
+    alone = [k for k in keys if st["pokemon"][k]["area"] != "Route 218"]
+    without = [st["pokemon"][k] for k in pt.Slots(st, alone, M[[keys.index(k) for k in alone]]).team(alone)]
+    both = [pt.spends(st, keys[recs.index(r)]) for r in (mel, first["Route 218"])]
+    out.append(("no six holds Meloetta and the Finneon, or its place's own catch",
+                mel not in six and mel in without and len(without) == 2 and pt.overspent(st, both) == 1,
+                f"{[r['species'] for r in six]}, and without the Finneon {[r['species'] for r in without]}"))
+
+    used = lambda r, slug, lvl: {r["area"]: [use_of(r, by[slug], lvl)]}
+    early = g.box(caught[:2], by["mars_1"], 19, 2)["records"]
+    small = next(r for r in early if r["species"] == "Finneon")
+    has = lambda hist: {r["species"] for r in make(hist)}
+    lum, own = first["Route 218"], first["Route 226"]
+    got = [("Meloetta" in has(h), lum["species"] in has(h), own["species"] in has(h)) for h in
+           (used(small, "mars_1", 19), used(lum, "cyrus_3", 65), used(own, "cyrus_3", 65), used(mel, "cyrus_3", 65))]
+    out.append(("a seed's earlier fight binds the trade: an unevolved Finneon leaves it open, either side used settles it",
+                got == [(True, True, True), (False, True, True), (False, True, True), (True, False, False)], str(got)))
+    return out
+
+
 def planned_checks():
     """The planned-box sample (Ian, 2026-10-15): the option adds the planning
     player's box to the four sample fights only, read in play order like a
@@ -918,8 +975,9 @@ def main():
         seen = {}
         for f in rows:
             for c in g.cut(g.roll(f["split"], s), f):
-                if seen.setdefault(c.area, c.species) != c.species:
-                    clash.append(f"seed {s} {c.area}: {seen[c.area]} and {c.species} ({f['slug']})")
+                at = (c.area, bool(c.gives))      # a trade is offered beside its place's own catch
+                if seen.setdefault(at, c.species) != c.species:
+                    clash.append(f"seed {s} {c.area}: {seen[at]} and {c.species} ({f['slug']})")
     results.append(("a seed's catches agree across all its fights", not clash, "; ".join(clash[:3]) or
                     f"{len(rows)} fights on seeds {', '.join(map(str, g.SEEDS))}"))
     gard = {c.area: c.species for c in g.cut(g.roll("Gardenia", 1), by["gardenia"])}
@@ -945,6 +1003,7 @@ def main():
     results += web_checks()
     results += planned_checks()
     results += held_back_checks(by)
+    results += trade_checks(by)
     results += playoff_checks()
     results += hold_move_checks()
     results += playoff_fix_checks()

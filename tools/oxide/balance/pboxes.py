@@ -7,11 +7,14 @@ clause and the stage a catch reaches by the cap; it plays those areas for
 the best box. Ian's step 1 wants a random box, so this draws one: at each
 area a random option among those open by the split, a species rolled by
 that option's own odds under the dupes clause, a random starter, no
-repel manipulation and no trade that costs a Pokemon.
+repel manipulation and no trade that costs a Pokemon. The boss readings'
+and the Battle tab's boxes (plgoal3.run_of) do offer those trades, beside
+the Pokemon they cost (Ian, 2026-12-25; TRADES).
 
     PYTHONPATH=~/pokeplatinum python3 boxes.py Roark 3      # three boxes
 """
 import functools
+import os
 import random
 import sys
 
@@ -29,6 +32,17 @@ def context(split):
 # house's level 25 Elekid, held out from 2026-10-21 while Ian decided that
 # gift's future, and he removed the gift from the game.
 HELD_BACK = frozenset()
+
+# Whether a box offers the trades that ask for a named Pokemon (Meloetta for
+# a Finneon, Suicune for a Snover; Ian, 2026-12-25). OXIDE_NO_TRADES=1 builds
+# the boxes of before, to set a reading beside one from before that day.
+TRADES = not os.environ.get("OXIDE_NO_TRADES")
+
+
+@functools.lru_cache(maxsize=None)
+def taught_by_trade():
+    """{(capture area, species): the move its script gives it on arrival}."""
+    return {(s["capture_area"], sp): s["teaches"] for s in sim.scripted.load() if s.get("teaches") for sp in s["pool"]}
 
 
 def roll(area, option, box, rng, drawn=()):
