@@ -47,7 +47,11 @@ or a Snover at Snowpoint, is offered Meloetta or Suicune beside the
 Pokemon it costs and the place's own catch, a six takes one side, and the
 seed's earlier fights bind it as they do a hold. It adds no roll, so every
 other catch is as it was; `OXIDE_NO_TRADES=1` builds the boxes without
-it, to set a reading beside one from before that day. Ties between equal AI picks break at random. Every fight is
+it, to set a reading beside one from before that day. Each catch has one of
+its two regular abilities, rolled once a run as the game rolls it, and a six
+may swap as many as the run has Ability Capsules by then (Ian, 2026-12-25,
+on a card: "Roll it, and allow Ability Capsules"); until that day each had its
+first, and `OXIDE_FIRST_ABILITIES=1` reads on those boxes. Ties between equal AI picks break at random. Every fight is
 simulated at the game's real odds, with no luck budget (Ian, 2026-10-02):
 the three numbers are then
 true frequencies with bad luck inside them, and the planner's caution
@@ -256,7 +260,7 @@ The rules are in `.claude/rules/moves-and-learnsets.md`; this is where they come
 | 2026-12-23 | "the player can't set weather, but there are battles in the rain regardless so swift swim still does something as an ability" | Ian's words |
 | 2026-12-23 | "hidden abilities were specifically kept for NPC only abilities like Pelipper Drizzle, Zapdos Drizzle, Torkoal Drought, various other things like that" | Ian's words |
 | 2026-12-24 | Glaceon's Ice Scales, sent to testing in the buff review: "Let's go ahead and add it, but that could be very strong. Let's add it though." It takes Snow Cloak's place in the regular slots, as the review proposed | Ian's words, on a voice call |
-| 2026-12-25 | The unused abilities brought in, each approved by name: Seaking's Lightning Rod and Grapploct's Technician move from the hidden slot to a regular one; Punk Rock for Chatot, Strong Jaw for Huntail and Sharpness for Lurantis are new second abilities; Octillery's Mega Launcher takes the place of Suction Cups and counts Octazooka as a cannon; Lumineon's Storm Drain is hidden, for trainers only, so that no Swift Swim Pokemon is lost ("they're very valuable if you do have some") | Ian's words, typed and by voice |
+| 2026-12-25 | The unused abilities brought in, each approved by name: Seaking's Lightning Rod and Grapploct's Technician, hidden until then, are now a regular ability too (the hidden slot keeps them, because six trainers' Pokemon take that slot by number); Punk Rock for Chatot, Strong Jaw for Huntail and Sharpness for Lurantis are new second abilities; Octillery's Mega Launcher takes the place of Suction Cups and counts Octazooka as a cannon; Lumineon's Storm Drain is hidden, for trainers only, so that no Swift Swim Pokemon is lost ("they're very valuable if you do have some") | Ian's words, typed and by voice |
 
 Two later lines replace earlier ones. The script flag of 2026-09-20 is not used for any encounter, because the hidden slot is for trainers (2026-12-23). And a weather ability in a regular slot counts as useful, where the buff review's reviewer had called some of them junk (2026-12-23).
 

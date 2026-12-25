@@ -79,7 +79,17 @@ the fight's split, and its moves include the TMs, HMs and tutors in reach
 luck (Ian, 2026-12-24): a Metal Coat, a Moon Stone or a Dragon Scale is
 Byron's. Most TMs exist once, so a six never uses more copies than there are: a
 member that would need a TM another has taken plays a version without it. Each
-fight is read as though the run had saved its stones and TMs for it. The rules are
+fight is read as though the run had saved its stones and TMs for it.
+
+Since 2026-12-25 each catch has one of its two regular abilities at random,
+rolled once a run and kept as it evolves, as in the game (Ian). A six may swap
+the ability of one Pokemon from Wake's split, two from Galactic HQ and three from
+Barry 6 on, which is as many Ability Capsules as the run has by then. The tuning
+tries each member with its other ability in play, since what most abilities are
+worth does not show in a damage table. The one Ability Patch is not counted, so
+a hidden ability is never in a box. Numbers from before that day are on boxes
+where every Pokemon had its first ability; `OXIDE_FIRST_ABILITIES=1` in front of
+a command reads on those. The rules are
 in the standing rulings, and the machinery in `plgoal3.py` and `plteam.py`.
 
 **The reading.** A fight is read on 100 simulated fights: 75 at real odds and
@@ -110,11 +120,22 @@ done in the sixes tried so far. A box plays 300 whole runs at real odds and 100
 very unlucky ones, and besides the runs won it says how many of the five a run
 beats on average (`doors`), the better number while few runs are won.
 
-It is still on trial: on 2026-12-24 three versions of its picker read the same box
-at 0, 0 and 14 percent of runs won, so the picker decided the number. Until the
-three boxes hold still, the timed readings leave it out (`LEAGUE` in
-`plwatch.py`), and the five are read one at a time with the other bosses, which
-shows a change to one of them but not how hard the League is.
+A door is practised with 144 fights a round, three times a single boss's 48: the
+members already down make it harder to learn. With 48, the same six won from 2 to
+24 percent of runs by the luck of its practice; with 144 it won 45 to 47.
+
+The baseline for the new Elite Four teams is league-try7 (2026-12-25, on the
+teams of 00eecfa3a): 39, 74 and 68 percent of runs won on boxes 1 to 3, 60 on
+average, about 80 minutes a box on Ian's PC. The readings of 2026-12-24 (18 and
+20 percent) used 48 and are too low. Its boxes are the old ones, with first
+abilities and no trades. To set the new teams beside it, read them with
+`OXIDE_FIRST_ABILITIES=1 OXIDE_NO_TRADES=1` in front, or read the old teams again
+on today's boxes.
+Start each reading from the sixes of the ones before (`--start RUN,RUN`), since
+one search does not always find a box's best. Until it is shown to hold still,
+the timed readings leave the League out (`LEAGUE` in `plwatch.py`), and the five
+are read one at a time with the other bosses, which shows a change to one of
+them but not how hard the League is.
 
 **What the numbers look like.** Readings on the simulator of 2026-10-03,
 real odds, with the six the scorer chose (before the Roark and Gardenia
@@ -152,7 +173,8 @@ a landing that can change a fight is pushed, `merge-branch.sh` starts the quick
 one, and the landing's report says which bosses moved. The night after, at half
 past two by the PC's clock, a timer reads the whole game again with new sixes and
 leaves the numbers on a branch for the next landing. A landing that cannot
-reach a fight sets off neither.
+reach a fight sets off neither, and a reading that prints nothing for 90 minutes
+is taken for stuck and stopped.
 
 It plays in C. Each run writes the simulator, the trainer AI and the search as
 C from the scorer's own Python (`tools/oxide/balance/simc`), compiles them the

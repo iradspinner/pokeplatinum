@@ -315,7 +315,8 @@ def member_name(rec):
     """The name the team search logs a member by: its species, or for a line
     that carries a hold, or stands in for another version of its catch, its
     label, so that a catch's versions are told apart."""
-    return (rec.get("label") or rec["species"]) if rec.get("hold") or rec.get("spare") else rec["species"]
+    told = rec.get("hold") or rec.get("spare") or rec.get("swapped")
+    return (rec.get("label") or rec["species"]) if told else rec["species"]
 
 
 # ---- what a six uses up (Ian, 2026-12-22) --------------------------------------------------------
@@ -326,12 +327,13 @@ def member_name(rec):
 # has only by one ("by_machine"), and the team search never fields a six that
 # needs more copies than there are. A Pokemon that can be traded away is
 # counted the same way (Ian, 2026-12-25): it and what it is traded for each
-# "spend" the one catch, so no six holds both.
+# "spend" the one catch, so no six holds both. A member whose ability an
+# Ability Capsule swapped spends that Capsule.
 
 def spends(st, k):
     """Counter of the items member k takes: its evolutions', the TMs of its
     four moves once the screen has picked them, and the catch a trade hands
-    over (a record's "spends")."""
+    over or the Ability Capsule it was given (a record's "spends")."""
     r = st["pokemon"][k]
     out = collections.Counter(r.get("evolved_with") or ())
     out.update(r.get("spends") or ())
@@ -339,6 +341,17 @@ def spends(st, k):
     if len(moves) <= 4:
         out.update(tm[m] for m in moves if m in tm)
     return out
+
+
+def twin(st, k):
+    """This member with its other regular ability, by an Ability Capsule or
+    without the one it had: the box's other version of it, or None."""
+    r = st["pokemon"][k]
+    if not r.get("catch"):
+        return None
+    what = lambda x: (x.get("catch"), x.get("caught"), x.get("hold") or {}, x.get("take") or {}, bool(x.get("spare")))
+    return next((t for t, x in st["pokemon"].items()
+                 if what(x) == what(r) and bool(x.get("swapped")) != bool(r.get("swapped"))), None)
 
 
 def overspent(st, costs):

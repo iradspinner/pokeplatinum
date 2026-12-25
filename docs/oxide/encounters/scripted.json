@@ -77,9 +77,10 @@
       "label": "Old Chateau, the TV",
       "kind": "static",
       "capture_area": "Old Chateau",
-      "split": "Fantina",
+      "split": "Wake",
       "from": {"file": "scripts_old_chateau_back_middle_west_room.s"},
-      "pick": "random"
+      "pick": "random",
+      "note": "The TV wakes at night once the player has Maylene's Cobble Badge (Ian, 2026-12-25). The house is one capture, so a ghost caught there earlier spends it."
     },
     {
       "id": "mining_museum_fossil",

@@ -12,13 +12,13 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 |---|---:|---:|---:|---:|---:|---:|
 | Pokemon given | 10 | 3 | 2 | 5 | 0 | 1 |
 | Eggs given | 3 | 1 | 0 | 2 | 0 | 1 |
-| Trades | 4 | 4 | 0 | 0 | 0 | 0 |
-| Static and legendary battles | 16 | 15 | 0 | 1 | 0 | 2 |
+| Trades | 5 | 4 | 0 | 1 | 0 | 0 |
+| Static and legendary battles | 16 | 14 | 0 | 1 | 1 | 3 |
 | Trainer battles | 579 | 492 | 18 | 69 | 0 | 29 |
 | Items given | 198 | 101 | 4 | 93 | 0 | 35 |
 | Item balls | 234 | 123 | 61 | 50 | 0 | 206 |
 | Hidden items | 112 | 104 | 0 | 8 | 0 | 158 |
-| Flags | 3188 | 2807 | 166 | 215 | 0 | 262 |
+| Flags | 3190 | 2807 | 166 | 217 | 0 | 262 |
 | Variables | 1105 | 1051 | 20 | 34 | 0 | 63 |
 
 Events or init scripts that name a script number past the end of their map's script file; if one runs, the engine reads its script's address from beyond the file's table:
@@ -1526,7 +1526,7 @@ Flags:
 
 Static and legendary battles:
 
-- StartWildBattle: SPECIES_ROTOM at level 20, by name. Vanilla. `scripts_old_chateau_back_middle_west_room.s:27`
+- StartWildBattle: SPECIES_ROTOM at level 35, by name. Added, origin unclear. Replaces vanilla's StartWildBattle: SPECIES_ROTOM at level 20, by name. `scripts_old_chateau_back_middle_west_room.s:29`
 
 Item balls:
 
@@ -1537,6 +1537,8 @@ Flags:
 - Set: FLAG_CAUGHT_OLD_CHATEAU_ROTOM, FLAG_DAILY_BATTLED_OLD_CHATEAU_ROTOM (daily).
 - Checked: FLAG_CAUGHT_OLD_CHATEAU_ROTOM, FLAG_DAILY_BATTLED_OLD_CHATEAU_ROTOM (daily).
 - Hide an object: FLAG_OBTAINED_OLD_CHATEAU_BACK_WEST_ROOM_DREAD_PLATE.
+
+Gone from vanilla: StartWildBattle: SPECIES_ROTOM at level 20, by name.
 
 ### Old Chateau Back Middle East Room
 
@@ -3525,11 +3527,15 @@ Flags:
 
 `MAP_HEADER_CANALAVE_CITY`: scripts `scripts_canalave_city`, events `events_canalave_city`, init scripts `scripts_init_canalave_city`. Location name Canalave City. In Byron's split, placed by its encounter table.
 
+Trades:
+
+- NPC_TRADE_MURMUR_CHATOT: gives SPECIES_CHATOT holding ITEM_CHESTO_BERRY for SPECIES_TENTACOOL. Added by Oxide (73a6c004f). `scripts_canalave_city.s:701`
+
 Trainer battles:
 
-- StartTrainerBattle: against TRAINER_RIVAL_CANALAVE_CITY_TURTWIG (Barry, level 50, 6 Pokemon), by number. Vanilla. `scripts_canalave_city.s:644`
-- StartTrainerBattle: against TRAINER_RIVAL_CANALAVE_CITY_CHIMCHAR (Barry, level 50, 6 Pokemon), by number. Vanilla. `scripts_canalave_city.s:647`
-- StartTrainerBattle: against TRAINER_RIVAL_CANALAVE_CITY_PIPLUP (Barry, level 50, 6 Pokemon), by number. Vanilla. `scripts_canalave_city.s:650`
+- StartTrainerBattle: against TRAINER_RIVAL_CANALAVE_CITY_TURTWIG (Barry, level 50, 6 Pokemon), by number. Vanilla. `scripts_canalave_city.s:647`
+- StartTrainerBattle: against TRAINER_RIVAL_CANALAVE_CITY_CHIMCHAR (Barry, level 50, 6 Pokemon), by number. Vanilla. `scripts_canalave_city.s:650`
+- StartTrainerBattle: against TRAINER_RIVAL_CANALAVE_CITY_PIPLUP (Barry, level 50, 6 Pokemon), by number. Vanilla. `scripts_canalave_city.s:653`
 
 Item balls:
 
@@ -3537,9 +3543,9 @@ Item balls:
 
 Flags:
 
-- Set: FLAG_HIDE_CANALAVE_CITY_RIVAL_BRIDGE, FLAG_HIDE_CANALAVE_CITY_PROF_ROWAN, FLAG_HIDE_CANALAVE_CITY_COUNTERPART, FLAG_HIDE_CELESTIC_TOWN_CYNTHIA, FLAG_UNK_0x0A80 (added, base ROM).
+- Set: FLAG_HIDE_CANALAVE_CITY_RIVAL_BRIDGE, FLAG_HIDE_CANALAVE_CITY_PROF_ROWAN, FLAG_HIDE_CANALAVE_CITY_COUNTERPART, FLAG_HIDE_CELESTIC_TOWN_CYNTHIA, FLAG_UNK_0x0A80 (added, base ROM), FLAG_TRADED_FOR_MURMUR_CHATOT (added, Oxide).
 - Cleared: FLAG_HIDE_LAKE_VERITY_LOW_WATER_PROF_ROWAN, FLAG_HIDE_LAKE_VERITY_LOW_WATER_COUNTERPART, FLAG_HIDE_CANALAVE_CITY_RIVAL_BRIDGE, FLAG_HIDE_CANALAVE_CITY_SAILOR, FLAG_HIDE_NEWMOON_ISLAND_FOREST_DARKRAI, FLAG_HIDE_LAKE_ACUITY_LOW_WATER_RIVAL.
-- Checked: FLAG_LAKE_VALOR_EXPLODED, FLAG_WOKE_UP_CANALAVE_CITY_SAILOR_ELDRITCH_HOUSE_LITTLE_BOY, FLAG_TALKED_TO_CANALAVE_CITY_SAILOR_ELDRITCH_HOUSE_LITTLE_BOY, FLAG_TRAVELED_TO_NEWMOON_ISLAND, FLAG_CAUGHT_DARKRAI, FLAG_DEFEATED_TRAINER_DUMMY_009 (added, Oxide), FLAG_GAME_COMPLETED, FLAG_UNK_0x0A80 (added, base ROM).
+- Checked: FLAG_LAKE_VALOR_EXPLODED, FLAG_WOKE_UP_CANALAVE_CITY_SAILOR_ELDRITCH_HOUSE_LITTLE_BOY, FLAG_TALKED_TO_CANALAVE_CITY_SAILOR_ELDRITCH_HOUSE_LITTLE_BOY, FLAG_TRAVELED_TO_NEWMOON_ISLAND, FLAG_CAUGHT_DARKRAI, FLAG_DEFEATED_TRAINER_DUMMY_009 (added, Oxide), FLAG_GAME_COMPLETED, FLAG_UNK_0x0A80 (added, base ROM), FLAG_TRADED_FOR_MURMUR_CHATOT (added, Oxide).
 - Hide an object: FLAG_HIDE_CANALAVE_CITY_RIVAL_BRIDGE, FLAG_HIDE_CANALAVE_CITY_PROF_ROWAN, FLAG_HIDE_CANALAVE_CITY_SAILOR, FLAG_HIDE_CANALAVE_CITY_COUNTERPART, FLAG_HIDE_CANALAVE_CITY_RIVAL_LIBRARY, FLAG_OBTAINED_CANALAVE_CITY_TM89, FLAG_HIDE_TELEPORT_ABRA (added, Oxide).
 
 Variables:

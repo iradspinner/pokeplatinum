@@ -433,6 +433,8 @@ for _maps, _why in (
 # his talking Chatot for a Tentacool (Ian, 2026-12-25).
 DIVERGED["events_canalave_city"] += "; then the quay sailor and his Chatot (Ian, 2026-12-25)"
 
+DIVERGED["events_veilstone_store_4f"] = "the delivery man who tells of Rotom's TV (Ian, 2026-12-25)"
+
 
 def render(record, existing, index):
     """One object event as the repo spells it, keeping the existing id."""

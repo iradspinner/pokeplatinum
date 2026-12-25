@@ -32,6 +32,10 @@ Ian's standing rulings, as they hold today.
   for the dupes clause.
 - Each Regi spends the catch of the area its ruin's door is in: Regice Mt.
   Coronet B1F, Registeel Iron Island, Regirock Route 228 (Ian, 2026-12-22).
+- **Rotom waits for Maylene** (Ian, 2026-12-25): the Old Chateau's TV wakes with
+  the Cobble Badge, at night only, at level 35, and a delivery man in
+  Veilstone's store tells of it. Its forms stay behind the Secret Key in
+  Galactic HQ, since Frost and Wash are too strong for Wake and Byron.
 - A line guaranteed by a gift, a trade or an egg stays out of the wild tables.
 - **Water tables hold visitors** (Ian, 2026-12-25): the 4% and 1% slots, and
   about a fifth of the rest, are lines that are not Water Pokemon and suit the

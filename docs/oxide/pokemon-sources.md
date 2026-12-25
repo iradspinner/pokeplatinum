@@ -305,7 +305,7 @@ replace a slot:
 
 | Species | Method | Level | Conditions | Origin | On pick-list | Source |
 |---|---|---|---|---|---|---|
-| Rotom | static battle | 20 | the TV in the Old Chateau, once per day (FLAG_DAILY_BATTLED_OLD_CHATEAU_ROTOM) | vanilla | yes | `scripts_old_chateau_back_middle_west_room.s` |
+| Rotom | static battle | 35 | the TV in the Old Chateau, after Maylene's Cobble Badge, at night (20:00 to 04:00), once per day (FLAG_DAILY_BATTLED_OLD_CHATEAU_ROTOM) | **base-ROM** | yes | `scripts_old_chateau_back_middle_west_room.s` |
 
 ### Oreburgh City
 

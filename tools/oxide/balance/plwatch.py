@@ -26,8 +26,10 @@ import datetime
 import fcntl
 import json
 import os
+import signal
 import subprocess
 import sys
+import threading
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
@@ -37,6 +39,7 @@ READER = "tools/oxide/balance/plreread.py"                  # what gate_scope is
 TABLE = "docs/oxide/last-reading.md"
 STORE = "tools/oxide/balance/difficulty.json"
 AT = "02:30"                                                # the timer's hour, by the PC's clock
+QUIET = 90 * 60                                             # seconds without a line after which a reading is taken for stuck
 MOVED = 0.10                                                # a change in the share won worth a line, new sixes and all
 LEAGUE = False       # whether the League is read as one fight too: once its picker plays it well enough to trust (tracker)
 
@@ -100,13 +103,32 @@ def tree(commit):
 def reading(*args):
     """One of the readers in that worktree, under the cap: its output, shown
     as it comes."""
-    p = subprocess.Popen(["bash", os.path.join(ROOT, "tools/oxide/capped"), sys.executable, "-m", *args], cwd=TREE,
-                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-    out = []
+    return shown(["bash", os.path.join(ROOT, "tools/oxide/capped"), sys.executable, "-u", "-m", *args], TREE)
+
+
+def shown(command, at, quiet=None):
+    """(exit code, output) of a command, its output shown as it comes. One
+    that prints nothing for `quiet` seconds is stopped with all it started,
+    so a stuck reading never holds up the nights after it."""
+    quiet = quiet or QUIET
+    p = subprocess.Popen(command, cwd=at, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
+    out, heard, done = [], [time.time()], threading.Event()
+
+    def listen():
+        while not done.wait(min(30, quiet / 4)):
+            if time.time() - heard[0] > quiet:
+                print(f"no line for {quiet / 60:.0f} minutes, so it is stopped: {' '.join(command[-6:])}", flush=True)
+                os.killpg(p.pid, signal.SIGKILL)
+                return
+    watch = threading.Thread(target=listen, daemon=True)
+    watch.start()
     for line in p.stdout:
+        heard[0] = time.time()
         print(line, end="", flush=True)
         out.append(line)
-    return p.wait(), "".join(out)
+    code = p.wait()
+    done.set()
+    return code, "".join(out)
 
 
 def each_boss(run, runs=None):
@@ -162,7 +184,7 @@ def night(last, tip):
     # stops, the bosses are still stored.
     league = 1
     if LEAGUE:
-        league, _out = reading("tools.oxide.balance.plleague", "--run", run, "--procs", "12")
+        league, _out = reading("tools.oxide.balance.plleague", "--run", run, "--start", last["run"], "--procs", "12")
     text = side_by_side(each_boss(last["run"]), each_boss(run),
                         f"The bosses on {tip[:9]}, against {last['commit'][:9]} ({datetime.date.today().isoformat()})")
     code, _out = reading("tools.oxide.balance.plgoal3", "--run", run, "--store", "--commit", tip[:9])

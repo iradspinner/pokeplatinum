@@ -319,6 +319,11 @@ for _name, _save, _do, _who in (
 scene("the Ability Capsule on HQ's 3F", ("saturn 2@galactic_hq_4f", "galactic_hq_3f", 27, 21, "up"), "up talk up*3 &ITEM_ABILITY_CAPSULE",
       gets={"ITEM_ABILITY_CAPSULE": 1}, bag={"ITEM_GALACTIC_KEY": 1})
 
+# -- Rotom waits for Maylene and the night (Ian, 2026-12-25) -----------------
+scene("the delivery man before Maylene", ("maylene@veilstone_city", "veilstone_store_4f", 11, 12, "up"), "talk",
+      says=["oddest job was a TV set"], never=["switches itself on"])
+scene("the delivery man after Maylene", ("maylene", "veilstone_store_4f", 11, 12, "up"), "talk", says=["switches itself on"])
+
 # The menus. A bag's one item stands first in its pocket, and the Pocket PC is on Y.
 TOWN = ("roark", "oreburgh_city", 300, 752, "up")
 BAG, POCKET_PC = "x wait down*2 a wait*2 ", dict(bag={"ITEM_VS_SEEKER": 1, "ITEM_RARE_CANDY": 3}, register="ITEM_VS_SEEKER")

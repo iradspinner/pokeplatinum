@@ -166,6 +166,31 @@ def the_answers():
           got == [{}, {}, {"p1": ("Fly", "Roost")}, {}, {}], str(got))
 
 
+def the_earlier(st, six):
+    """An earlier run's six, found again in the box as it played."""
+    use = lambda j: {"area": f"Route {j}", "caught": f"SPECIES_{j}", "hold": {}, "take": {}}
+    recs = [dict(use(j), moves=sorted({m for f in six.fights for m in f.moves[j]})) for j in range(6)]
+    names = [f"m{j}" for j in range(6)]
+    back = list(reversed(range(6)))                              # the run may have had the box in another order
+    old = {"chosen": [use(j) for j in back], "statuses": ["psn" if j == 2 else None for j in back],
+           "moves": {names[j]: [list(f.moves[j]) for f in six.fights] for j in back},
+           "items": {names[j]: [f.held[j] for f in six.fights] for j in back}}
+    was = goal.box_dir
+    with tempfile.TemporaryDirectory() as d:
+        goal.box_dir = lambda run, slug, seed: os.path.join(d, run)
+        os.makedirs(os.path.join(d, "had"))
+        with open(os.path.join(d, "had", "result.json"), "w") as fh:
+            json.dump(old, fh)
+        x = {"keys": list(six.team), "recs": recs}
+        got = league.earlier(["none", "had", "had"], 1, x)
+        gone = league.earlier(["had"], 1, dict(x, recs=[dict(recs[0], moves=recs[0]["moves"][1:])] + recs[1:]))
+        goal.box_dir = was
+    check("an earlier run's six comes back as it played, once", len(got) == 1 and got[0].team == six.team
+          and [f.moves for f in got[0].fights] == [f.moves for f in six.fights]
+          and [f.held for f in got[0].fights] == [f.held for f in six.fights] and got[0].status[2] == "psn", str(got)[:200])
+    check("and not if a member no longer learns a move it used", gone == [])
+
+
 def the_climb(st, six):
     """The search for the six, with made-up results in place of play."""
     import collections
@@ -180,8 +205,9 @@ def the_climb(st, six):
     def trial(job):
         i, tried, seed = job
         played.append((i, seed, tried.fights[-1].moves[0]))
-        lucky = seed % 100 != 0 or i != 4                      # the first practice against Cynthia fails outright
-        return (0.0 if not lucky else 0.9 if tried.fights[-1].moves[0] == taught else 0.5), collections.Counter()
+        if seed % 100 == 0 and i in (0, 4):                    # the first practice is lucky with Aaron, and fails
+            return (0.8 if i == 0 else 0.0), collections.Counter()               # outright against Cynthia
+        return (0.9 if tried.fights[-1].moves[0] == taught else 0.5), collections.Counter()
 
     def tune(_pool, was, _seed, _log, rounds=0):
         return league._with(was, 0, taught, 0), []
@@ -190,14 +216,14 @@ def the_climb(st, six):
     spends, league.plteam.spends = league.plteam.spends, lambda st, k: collections.Counter()
     league._trial_job, league.tune = trial, tune
     said = []
-    how = dict(generations=2, breed=0, new=1, keep=1, tries=2, tune=(1,))
+    how = dict(generations=3, breed=0, new=1, keep=1, tries=3, tune=(2,))
     pool = types.SimpleNamespace(map=lambda f, jobs, chunksize=1: [f(j) for j in jobs])
     best = league.climb(pool, [six], slots, moves, [{}] * 5, 1, said.append, how)[0]
     league.plteam.spends = spends
     for name, f in had.items():
         setattr(league, name, f)
-    check("a practice that failed outright does not count against a six that did well on another",
-          "best 0.000" in said[0] and "0.50 0.50 0.50 0.50 0.50" in said[1], str(said))
+    check("a practice that failed outright does not count against a six that did well on two others",
+          "0.80 0.50 0.50 0.50 0.00" in said[0] and "0.65 0.50 0.50 0.50 0.50" in said[2], str(said))
     good = {tuple(t): [0.2 + 0.6 * ("a" in t)] * 5 for t in (("a", "b"), ("a", "c"), ("b", "c"), ("c", "d"), ("a", "d"))}
     opinion = league.member_worths(good, np.random.default_rng(1))
     guess, draws = opinion(open_minded=False), [opinion() for _ in range(200)]
@@ -206,6 +232,76 @@ def the_climb(st, six):
     check("but one never seen is given a chance now and then", 0 < sum(d(("b", "e")) > d(("a", "b")) for d in draws) < 100)
     check("no practice is the same one twice", len({p[:2] for p in played}) == len(played))
     check("what the leader's members learn is kept", best.fights[-1].moves[0] == taught and moves[six.team[0]] == taught, str(said))
+
+
+def the_changes(st, six):
+    """The changes of moves come out in one order, however a set happens to
+    keep its members in this run: two small readings alike in all but that
+    chose different moves for Corviknight."""
+    import types
+    k, known = six.team[0], six.fights[0].moves[0]
+    new = ("Ember", "Leer", "Growl", "Tackle", "Pound", "Absorb")
+    gains = [{q: {} for q in six.team} for _ in range(5)]
+    for g in gains:
+        g[k] = {frozenset(known[:3] + (m,)): 0.5 - 0.01 * n for n, m in enumerate(new[:4])}
+    pool = types.SimpleNamespace(map=lambda f, jobs, chunksize=1: gains)
+    was = league.too_many
+    league.too_many = lambda six: False
+    got = [s.fights[0].moves[0] for s in league.move_changes(pool, six, 1)]
+    league.too_many = was
+    check("a member's new set keeps the moves it knew in their places", got == [(*known[:3], m) for m in new[:4]], str(got))
+
+
+def the_abilities(st, six):
+    """An Ability Capsule turns a member's ability round for all five fights
+    (Ian's yes, 2026-12-25)."""
+    k, copies = six.team[0], st["copies"]
+    use = {"area": "Route 1", "caught": "SPECIES_1", "hold": {}, "take": {}}
+    old, new = dict(use, swapped=False), dict(use, swapped=True)
+    check("a run from before the Capsules used no swapped member", league.is_use(use, use) and not league.is_use(new, use)
+          and league.is_use(new, new) and not league.is_use(old, new))
+    was, info = dict(st["pokemon"]), dict(st["info"])
+    st["info"]["twin"] = info[k]
+    st["pokemon"][k] = dict(was[k], catch="Route 1", caught="SPECIES_1", swapped=False)
+    st["pokemon"]["twin"] = dict(was[k], catch="Route 1", caught="SPECIES_1", swapped=True, ability="Guts", spends=["ITEM_ABILITY_CAPSULE"])
+    st["copies"] = dict(copies, ITEM_ABILITY_CAPSULE=1)
+    got = league.ability_changes(six)
+    team = ("twin", *six.team[1:])
+    check("the tuning tries the other ability in every fight, and walks in burned where that helps",
+          len(got) == 1 and got[0].team == team and all(f.team == team for f in got[0].fights)
+          and [f.moves for f in got[0].fights] == [f.moves for f in six.fights]
+          and got[0].status == ((None if "Fire" in st["info"][k]["types"] else "brn"), *[None] * 5), str(got)[:120])
+    check("and turns it back, healthy", league.ability_changes(got[0]) == [six])
+    st["copies"] = dict(copies, ITEM_ABILITY_CAPSULE=0)
+    check("not without a Capsule", league.ability_changes(six) == [] and league.too_many(got[0]))
+    slot_of = {**{q: q for q in six.team}, "twin": k}
+    check("a six bred from another keeps the ability each member plays with there",
+          league.with_abilities_of(st, six.team, team, slot_of) == team and league.with_abilities_of(st, team, six.team, slot_of) == six.team
+          and league.with_abilities_of(st, team, six.team[1:], slot_of) == team)
+    st["pokemon"].clear()
+    st["pokemon"].update(was)
+    del st["info"]["twin"]
+    st["copies"] = copies
+
+
+def the_practice(st, six):
+    """Eight practices of 48 fights a round won Cynthia's fight 32 to 68
+    percent of the time with members down; of 144, all won 62 to 68, and a six
+    read at 32 percent of runs won 50."""
+    asked, real = [], league.plfastlearn.practise
+
+    def practise(*_a, **how):
+        asked.append(how)
+        raise StopIteration
+
+    league.plfastlearn.practise = practise
+    try:
+        league._practised(4, six, None, 1, lambda rng: 63)
+    except StopIteration:
+        pass
+    league.plfastlearn.practise = real
+    check("a door is practised three times as long as a boss met alone",
+          asked[0].get("fights") == 3 * league.plfastlearn.FIGHTS, str(asked[0].get("fights")))
 
 
 def main():
@@ -218,6 +314,10 @@ def main():
     the_runs(st, six, onward)
     the_six(st, six)
     the_answers()
+    the_earlier(st, six)
+    the_changes(st, six)
+    the_abilities(st, six)
+    the_practice(st, six)
     the_climb(st, six)
     print(f"{sum(RESULTS)} of {len(RESULTS)} checks passed")
     return 0 if all(RESULTS) else 1
