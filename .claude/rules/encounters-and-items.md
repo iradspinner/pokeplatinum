@@ -41,7 +41,9 @@ Ian's standing rulings, as they hold today.
   offensive items the player gets are the type-boosting ones, such as Charcoal
   and Mystic Water.
 - **Trainers cannot be stolen from.** Thief, Covet, Magician, Pickpocket, Trick
-  and Switcheroo take items only from wild Pokemon.
+  and Switcheroo take items only from wild Pokemon. A trainer's own Trick and
+  Switcheroo do work, and the player's Pokemon gets its item back after the
+  battle (Ian, 2026-12-25).
 - **Evolution stones are deliberately scarce.** Two lines competing for one
   stone is intended, because it makes the player choose. Do not add a stone to
   settle a contest; the balance track's stone census sets the counts.

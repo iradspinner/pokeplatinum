@@ -60,6 +60,9 @@ running or changing the scorer.
   (`docs/oxide/battle-ai/flags-guide.md`): Check HP against Explosion and
   Self-Destruct, Weather against a lead's weather move, Harassment against a
   status-heavy team, Risky against high-critical-hit moves.
+- The AI's mark against Knock Off into a Pokemon that holds nothing is an
+  intentional gap (Ian, 2026-12-25): a player may bring no item on purpose to
+  turn a matchup round. Never fix it.
 - Any boss may carry two or three legendaries, Ultra Beasts and mythicals
   counted with them. Each is weighed by its base stat total and role like any
   other member.

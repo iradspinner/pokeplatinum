@@ -1124,7 +1124,7 @@ def reading_box(slug, seed):
            "foes": [f"{m['species']} {m['level']}" for m in trainer["party"]],
            "members": [{"label": r["label"], "species": r["species"], "constant": r["constant"],
                         "level": r["level"], "ability": r["ability"], "pool": list(r["moves"]),
-                        "area": r.get("area")} for r in recs],
+                        "area": r.get("area"), "gives": r.get("gives")} for r in recs],
            "records": recs, "stock": stock, "items": stock_items(stock),
            "reading": latest_reading(slug, seed, labels)}
     _BOXES[k] = out
@@ -1306,6 +1306,9 @@ def full_box(slug, seed):
             how = {}
             for mv in [mv for lv, mv in plteam.mon_data(path[0][0])["learnset"]["by_level"] if 0 < lv <= caught][-4:]:
                 how.setdefault(mv, "at capture")
+            if old["arrives"]:
+                const = {n: mv for mv, n in names.items()}
+                how = {const[n]: "in the trade" for n in old["arrives"]}
             later = []
             for i, (sp, frm, _item) in enumerate(path):
                 for lv, mv in plteam.mon_data(sp)["learnset"]["by_level"]:
@@ -1332,12 +1335,12 @@ def full_box(slug, seed):
                 final, cap, "Hardy", (blob.get(name) or {}).get("abilities", {}).get("0"), 15, list(how),
                 label=name if seen[name] == 1 else f"{name} ({old['area']})", gender=old["gender"], line=old["line"],
                 caught=old["caught"], caught_level=old["caught_level"], area=old["area"], catch=old["catch"],
-                how_moves=how, own=own, evolved_with=[it for _s, _l, it in path if it],
+                gives=old["gives"], how_moves=how, own=own, evolved_with=[it for _s, _l, it in path if it],
                 held=any(len(p) > len(path) and p[:len(path)] == path for p in paths)))
     out = dict(box, records=recs, reading=None, blind=True, items=dict(box["items"]),
                members=[{"label": r["label"], "species": r["species"], "constant": r["constant"], "level": r["level"],
                          "ability": r["ability"], "pool": r["moves"], "area": r["area"], "gender": r["gender"],
-                         "how": r["how_moves"], "own": r["own"], "held": r["held"],
+                         "how": r["how_moves"], "own": r["own"], "held": r["held"], "gives": r["gives"],
                          "evolved_with": [f"{calc_trainers._item_name(it)} ({n_left(have, it)})"
                                           for it in r["evolved_with"]]} for r in recs])
     _FULL[k] = out
@@ -2720,6 +2723,11 @@ def setup_from_reading(req):
     for area, who in catches.items():
         if len(who) > 1:
             raise Refused(f"{' and '.join(who)} are the same catch, from {area}: take one")
+    for r in recs:
+        cost = r.get("gives")
+        if cost and catches.get(cost["area"]):
+            raise Refused(f"{r['label']} is traded for the {cost['species']} from {cost['area']}, so it and "
+                          f"{catches[cost['area']][0]} are not both to be had: take one")
     items = req.get("items")
     held = None if items is None else [items.get(label) or None for label in six]
     return {"source": "reading", "fight": box["fight"], "variant": box["variant"], "branch": req.get("branch") or None,

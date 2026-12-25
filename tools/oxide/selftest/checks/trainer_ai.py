@@ -205,3 +205,57 @@ def own_partner_hit(t):
     # A foe's Electric hit still brings the counter in.
     n = sum(t.fight(user("ampharos", "static", "thunderbolt", level=40), [foe("quick attack", species="raichu", ability="static", level=60), ground], [1, 1], trainer=True, ai_foe=True, ai=USUAL, seed=s).said("sent out DONPHAN", 2) for s in range(1, 9))
     t.ok(2 <= n <= 7, f"a foe's Thunderbolt brings Donphan in, {n} of 8")
+
+
+def wasted(t, foes, move, player=None, turns=8, seeds=3, fails=("But it failed!",), script=(1,)):
+    """(times a trainer used the move, times the next line said it failed)."""
+    used = failed = 0
+    for s in range(1, seeds + 1):
+        r = t.fight(player or wall("pound", level=60), foes, (list(script) * turns)[:turns], trainer=True, ai_foe=True, ai=USUAL, seed=s)
+        lines = r.messages
+        for i, line in enumerate(lines):
+            if line.endswith(f"used {move}!") and line.startswith("The foe"):
+                used += 1
+                failed += any(f in x for x in lines[i + 1:i + 2] for f in fails)
+    return used, failed
+
+
+@check("waste", "The AI no longer repeats a move that cannot work (Ian, 2026-12-25)")
+def waste(t):
+    # Each fails on the ROM before that day's change. The second move ties with the first, so
+    # a trainer that did not look would fail with it about half the time.
+    for move, foes, fails in (
+            ("Wish", foe("wish", "air cutter", species="togekiss", ability="serene grace"), ("But it failed!",)),
+            ("Teeter Dance", foe("teeter dance", "psybeam", species="spinda", ability="own tempo"), ("is already confused",)),
+            ("Yawn", foe("yawn", "water gun", species="slowbro", ability="oblivious"), ("But it failed!",)),
+            ("Burn Up", foe("burn up", "ember", species="arcanine", ability="intimidate", level=40), ("But it failed!",))):
+        used, failed = wasted(t, foes, move, fails=fails)
+        t.ok(used >= 3 and failed == 0, f"{move}: {failed} of {used} failed")
+    klefki = foe("imprison", "splash", species="klefki", ability="prankster")
+    used, failed = wasted(t, klefki, "Imprison")
+    t.ok(used == 0, f"Imprison used {used} times on a Pokemon that shares no move")
+    used, failed = wasted(t, klefki, "Imprison", player=wall("pound", "splash", level=60))
+    t.ok(used >= 3 and failed == 0, f"and {used} times on one that does, {failed} failed")
+
+
+@check("trick", "A trainer's Trick swaps items, and the player's comes back after the battle (Ian, 2026-12-25)")
+def trainers_trick(t):
+    from engine import ITEMS
+    own = ITEMS["ITEM_LEFTOVERS"]
+    kecleon = foe("trick", "shadow sneak", species="kecleon", ability="color change", level=40, item="flame orb")
+    strong = user("milotic", "marvel scale", "splash", "surf", level=80, item="leftovers")
+    r = t.fight(strong, kecleon, [1, 2, 2, 2], trainer=True, ai_foe=True, ai=USUAL)
+    t.ok(r.count("used Trick") == 1 and r.count("MILOTIC obtained one Flame Orb"), "Kecleon hands over its Flame Orb, once")
+    t.ok(r.count("MILOTIC got a burn") == 1, "which burns Milotic")
+    held = [p["item"] for p in r.final_party if p["battler"] == 0]
+    t.ok(held[:1] == [own], "and after a win Milotic holds its Leftovers again")
+    # A loss closes the battle without Pickup's step, where the win gives the item back.
+    sweeper = foe("trick", "earthquake", species="claydol", ability="levitate", level=100, item="iron ball")
+    r = t.fight(user("magikarp", "swift swim", "splash", level=100, item="leftovers"), sweeper, [1] * 6, trainer=True, ai_foe=True, ai=USUAL)
+    held = [p["item"] for p in r.final_party if p["battler"] == 0]
+    t.ok(r.count("MAGIKARP obtained one Iron Ball") == 1 and held[:1] == [own], "after a loss too")
+    # The player still cannot take a trainer's item (Ian, 2026-12-22), nor a wild Pokemon the player's.
+    r = t.fight(user("alakazam", "synchronize", "trick", item="iron ball"), wall(item="leftovers"), [1], trainer=True)
+    t.ok(r.count("But it failed!") == 1, "the player's Trick on a trainer still fails")
+    r = t.fight(user("milotic", "marvel scale", "splash", item="leftovers"), foe("trick", species="kecleon", ability="color change", item="flame orb"), [1])
+    t.ok(r.count("But it failed!") == 1, "and so does a wild Pokemon's")
