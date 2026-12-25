@@ -2,6 +2,7 @@
 @ Byte-exact but machine-shaped: labels are offsets and operands are mostly
 @ numbers. Rewrite in the repo's idiom when this map gets proper attention.
 #include "macros/scrcmd.inc"
+#include "res/field/events/events_wayward_cave_1f.h"
 
 
     ScriptEntry WaywardCave1f_Entry0
@@ -12,6 +13,9 @@
 
 WaywardCave1f_Entry0:
     SetFlag FLAG_FIRST_ARRIVAL_WAYWARD_CAVE
+    @ Oxide: Team Galactic's eight stand on the way out only while Mira is
+    @ being led there (Ian, 2026-12-25), so every arrival hides them.
+    SetFlag FLAG_HIDE_WAYWARD_CAVE_1F_GALACTIC
     CheckFlag FLAG_TRAVELED_WITH_MIRA
     GoToIf 0, WaywardCave1f_00B1
     End
@@ -29,6 +33,10 @@ WaywardCave1f_Entry1:
     CallIf 0, WaywardCave1f_00DF
     CheckFlag FLAG_TALKED_TO_WAYWARD_CAVE_1F_MIRA
     CallIf 1, WaywardCave1f_00E4
+    @ She says who is in the way, and the player chooses when to start.
+    Message 12
+    ShowYesNoMenu VAR_0x800C
+    GoToIfEq VAR_0x800C, MENU_NO, WaywardCave1f_NotYet
     BufferPlayerName 0
     PlayFanfare SEQ_GONIN_sseq
     Message 1
@@ -41,6 +49,22 @@ WaywardCave1f_Entry1:
     SetVarFromValue VAR_PARTNER_TRAINER_ID, 612
     SetHasPartner
     SetMovementType 4, 48
+    HealParty
+    ClearFlag FLAG_HIDE_WAYWARD_CAVE_1F_GALACTIC
+    AddObject LOCALID_GRUNT_WAY_OUT_1
+    AddObject LOCALID_GRUNT_WAY_OUT_2
+    AddObject LOCALID_GRUNT_WAY_OUT_3
+    AddObject LOCALID_GRUNT_WAY_OUT_4
+    AddObject LOCALID_GRUNT_WAY_OUT_5
+    AddObject LOCALID_GRUNT_WAY_OUT_6
+    AddObject LOCALID_BOREAS
+    AddObject LOCALID_LAVERNA
+    ReleaseAll
+    End
+WaywardCave1f_NotYet:
+    Message 13
+    WaitButton
+    CloseMessage
     ReleaseAll
     End
 WaywardCave1f_Entry2:
@@ -55,6 +79,12 @@ WaywardCave1f_Entry3:
     GoTo WaywardCave1f_0101
 WaywardCave1f_00B1:
     SetVarFromValue VAR_WAYWARD_CAVE_1F_FOLLOWER_MIRA_STATE, 0
+    @ Mira is gone once Fantina is beaten.
+    CheckBadgeAcquired BADGE_ID_RELIC, VAR_MAP_LOCAL_0x00
+    GoToIfEq VAR_MAP_LOCAL_0x00, TRUE, WaywardCave1f_HideMira
+    End
+WaywardCave1f_HideMira:
+    SetFlag FLAG_HIDE_WAYWARD_CAVE_1F_MIRA
     End
 WaywardCave1f_00B9:
     CompareVarToValue VAR_FOLLOWER_MIRA_TIMES_TALKED, 2
@@ -137,6 +167,7 @@ WaywardCave1f_01CA:
     BlackOutFromBattle
     ReleaseAll
     End
+    .balign 4, 0
 WaywardCave1f_Movement_01D0:
     WalkOnSpotNormalEast 1
     EndMovement

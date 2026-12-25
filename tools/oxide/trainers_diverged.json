@@ -666,6 +666,27 @@
     "ai_flags": "the never-used Pokemon on required trainers (Ian, 2026-12-24, docs/oxide/unused-pokemon.md)",
     "party": "the never-used Pokemon on required trainers (Ian, 2026-12-24, docs/oxide/unused-pokemon.md)"
   },
+  "dummy_198": {
+    "name": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "class": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "messages": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "ai_flags": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "party": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)"
+  },
+  "dummy_199": {
+    "name": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "class": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "messages": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "ai_flags": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "party": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)"
+  },
+  "dummy_200": {
+    "name": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "class": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "messages": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "ai_flags": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "party": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)"
+  },
   "dummy_238": {
     "name": "the never-used Pokemon on required trainers (Ian, 2026-12-24, docs/oxide/unused-pokemon.md)",
     "class": "the never-used Pokemon on required trainers (Ian, 2026-12-24, docs/oxide/unused-pokemon.md)",
@@ -743,6 +764,34 @@
     "ai_flags": "the never-used Pokemon on required trainers (Ian, 2026-12-24, docs/oxide/unused-pokemon.md)",
     "party": "the never-used Pokemon on required trainers (Ian, 2026-12-24, docs/oxide/unused-pokemon.md)"
   },
+  "dummy_411": {
+    "name": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "class": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "messages": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "ai_flags": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "party": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)"
+  },
+  "dummy_413": {
+    "name": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "class": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "messages": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "ai_flags": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "party": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)"
+  },
+  "dummy_424": {
+    "name": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "class": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "messages": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "ai_flags": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "party": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)"
+  },
+  "dummy_429": {
+    "name": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "class": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "messages": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "ai_flags": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "party": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)"
+  },
   "dummy_449": {
     "name": "the never-used Pokemon on required trainers (Ian, 2026-12-24, docs/oxide/unused-pokemon.md)",
     "class": "the never-used Pokemon on required trainers (Ian, 2026-12-24, docs/oxide/unused-pokemon.md)",
@@ -791,6 +840,13 @@
     "messages": "the never-used Pokemon on required trainers (Ian, 2026-12-24, docs/oxide/unused-pokemon.md)",
     "ai_flags": "the never-used Pokemon on required trainers (Ian, 2026-12-24, docs/oxide/unused-pokemon.md)",
     "party": "the never-used Pokemon on required trainers (Ian, 2026-12-24, docs/oxide/unused-pokemon.md)"
+  },
+  "dummy_511": {
+    "name": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "class": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "messages": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "ai_flags": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)",
+    "party": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)"
   },
   "dummy_779": {
     "party": "edited in the OxiDex team builder, 2026-11-01"
@@ -1265,6 +1321,9 @@
   },
   "marley_victory_road": {
     "party": "edited in the OxiDex team builder, 2026-12-23"
+  },
+  "mira_wayward_cave": {
+    "party": "Mira's rescue in Wayward Cave (Ian, 2026-12-25)"
   },
   "ninja_boy_brennan": {
     "party": "edited in the OxiDex team builder, 2026-10-31",

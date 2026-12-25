@@ -157,11 +157,18 @@ IronIslandB2FLeftRoom_CoordEvent_Grunts:
     CloseMessage
     ApplyMovement LOCALID_BOREAS, IronIslandB2FLeftRoom_Movement_GruntMWestWalkOnSpotEast
     WaitMovement
-    Message IronIslandB2FLeftRoom_Text_WellTakeAllPokemon
+    @ The pair remember a player who led Mira out of Wayward Cave past them.
+    CheckTrainerFlag TRAINER_DUMMY_199
+    CallIf 1, IronIslandB2FLeftRoom_BoreasRemembers
+    CheckTrainerFlag TRAINER_DUMMY_199
+    CallIf 0, IronIslandB2FLeftRoom_BoreasFirstMeeting
     CloseMessage
     ApplyMovement LOCALID_LAVERNA, IronIslandB2FLeftRoom_Movement_GruntMEastWalkOnSpotEast
     WaitMovement
-    Message IronIslandB2FLeftRoom_Text_WereAbductingPokemon
+    CheckTrainerFlag TRAINER_DUMMY_199
+    CallIf 1, IronIslandB2FLeftRoom_LavernaRemembers
+    CheckTrainerFlag TRAINER_DUMMY_199
+    CallIf 0, IronIslandB2FLeftRoom_LavernaFirstMeeting
     CloseMessage
     ApplyMovement LOCALID_RILEY, IronIslandB2FLeftRoom_Movement_RileyWalkOnSpotWest
     WaitMovement
@@ -175,7 +182,10 @@ IronIslandB2FLeftRoom_CoordEvent_Grunts:
     GoToIfEq VAR_RESULT, FALSE, IronIslandB2FLeftRoom_BlackOut
     ApplyMovement LOCALID_BOREAS, IronIslandB2FLeftRoom_Movement_GruntMEastWalkOnSpotSouth
     WaitMovement
-    Message IronIslandB2FLeftRoom_Text_LetsBeatItPartner
+    CheckTrainerFlag TRAINER_DUMMY_199
+    CallIf 1, IronIslandB2FLeftRoom_BoreasBeatenTwice
+    CheckTrainerFlag TRAINER_DUMMY_199
+    CallIf 0, IronIslandB2FLeftRoom_BoreasBeatenOnce
     CloseMessage
     ApplyMovement LOCALID_LAVERNA, IronIslandB2FLeftRoom_Movement_GruntMEastWalkOnSpotNorth
     WaitMovement
@@ -194,6 +204,30 @@ IronIslandB2FLeftRoom_CoordEvent_Grunts:
     ScrCmd_2B6 LOCALID_RILEY, 1
     ReleaseAll
     End
+
+IronIslandB2FLeftRoom_BoreasRemembers:
+    Message IronIslandB2FLeftRoom_Text_YouFromTheCave
+    Return
+
+IronIslandB2FLeftRoom_BoreasFirstMeeting:
+    Message IronIslandB2FLeftRoom_Text_WellTakeAllPokemon
+    Return
+
+IronIslandB2FLeftRoom_LavernaRemembers:
+    Message IronIslandB2FLeftRoom_Text_IStillDreamAboutIt
+    Return
+
+IronIslandB2FLeftRoom_LavernaFirstMeeting:
+    Message IronIslandB2FLeftRoom_Text_WereAbductingPokemon
+    Return
+
+IronIslandB2FLeftRoom_BoreasBeatenTwice:
+    Message IronIslandB2FLeftRoom_Text_ThatsTwiceNow
+    Return
+
+IronIslandB2FLeftRoom_BoreasBeatenOnce:
+    Message IronIslandB2FLeftRoom_Text_LetsBeatItPartner
+    Return
 
 IronIslandB2FLeftRoom_PlayerRileyWalkToGruntsZ40:
     ApplyMovement LOCALID_RILEY, IronIslandB2FLeftRoom_Movement_RileyWalkToGruntMSouth

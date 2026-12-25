@@ -58,11 +58,12 @@ def dig_shares():
 
 
 # A gift the split map places by its map but the script gates on a story
-# flag, with the split the flag is first set in. Route 207's woman gives all
-# nine stones at once, once the player has travelled with Mira through
-# Wayward Cave (FLAG_TRAVELED_WITH_MIRA), which the bike opens in Fantina's
-# split.
-GIFT_GATES = {"ROUTE_207": ("Fantina", "all nine at once, after travelling with Mira")}
+# flag, with the split the flag is first set in. Route 207's scientist gives
+# one stone of the player's choice for leading Mira out of Wayward Cave (Ian,
+# 2026-12-25), which the bike opens in Fantina's split and her badge ends. The
+# census leaves that stone out: it reads gifts by the item each one names, and
+# would count all eleven where the player gets one.
+GIFT_GATES = {"ROUTE_207": ("Fantina", "one of the player's choice, for leading Mira out")}
 
 
 def underground_split():

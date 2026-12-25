@@ -1,34 +1,107 @@
 {
-    "name": "Mickey",
-    "class": "TRAINER_CLASS_SCIENTIST",
+    "name": "Officer Boreas",
+    "class": "TRAINER_CLASS_GALACTIC_GRUNT_MALE",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_RATTATA",
+            "species": "SPECIES_VULLABY",
             "form": 0,
-            "level": 5,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 28,
+            "item": "ITEM_EVIOLITE",
+            "moves": [
+                "MOVE_TAILWIND",
+                "MOVE_FOUL_PLAY",
+                "MOVE_SNARL",
+                "MOVE_U_TURN"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_IMPISH",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_PIDGEOTTO",
+            "form": 0,
+            "level": 28,
+            "item": "ITEM_SHARP_BEAK",
+            "moves": [
+                "MOVE_AIR_SLASH",
+                "MOVE_HEAT_WAVE",
+                "MOVE_U_TURN",
+                "MOVE_FEATHER_DANCE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_QUIET",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_FLETCHINDER",
+            "form": 0,
+            "level": 28,
+            "item": "ITEM_CHARTI_BERRY",
+            "moves": [
+                "MOVE_FLAMETHROWER",
+                "MOVE_AERIAL_ACE",
+                "MOVE_STEEL_WING",
+                "MOVE_WILL_O_WISP"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_HASTY",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_YANMA",
+            "form": 0,
+            "level": 29,
+            "item": "ITEM_WISE_GLASSES",
+            "moves": [
+                "MOVE_AIR_CUTTER",
+                "MOVE_SIGNAL_BEAM",
+                "MOVE_PSYCHIC",
+                "MOVE_GIGA_DRAIN"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
         }
     ],
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 33
+            "en_US": [
+                "Boreas: Well, well! A kid and a\n",
+                "runaway, right by the way out!\r",
+                "You’re not going anywhere!\n",
+                "Isn’t that right, Laverna?\r"
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 11
+            "en_US": [
+                "Knocked out of the sky,\n",
+                "and we weren’t even outside!\n"
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 31
+            "en_US": [
+                "Boreas: Go on, take her home.\r",
+                "But we never forget a face,\n",
+                "do we, Laverna?"
+            ]
         }
     ]
 }
