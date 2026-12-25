@@ -98,6 +98,7 @@ class Fight:
         self.boss = list(boss_keys)
         self.weathers = sorted({w for w, _a, _d in st["rows"]}, key=str)
         self.moves = {k: [fs.move(n) for n in st["moves"][k]][:MOVES] for k in self.team + self.boss}
+        held = fs.team_items(st, self.team)
         self.dmg = {}         # weather: {(attacker, defender): share of the defender's HP}
         self.speed = {}
         for w in self.weathers:
@@ -112,8 +113,7 @@ class Fight:
                                 best = max(best, _expected(row["moves"].get(mv.name), mv, st["info"].get(a)))
                     d[(a, t)] = best / st["info"][t]["hp"]
             self.dmg[w] = d
-            self.speed[w] = {k: st["speed"].get((w, k)) or st["speed"].get((None, k)) or 1
-                             for k in self.team + self.boss}
+            self.speed[w] = {k: fs.start_speed(st, k, w, held.get(k)) for k in self.team + self.boss}
 
     def table(self, weather):
         w = weather if weather in self.dmg else None
@@ -220,8 +220,6 @@ def features(b, fight):
 ACTIVE_ME = slice(FIELD_FLOATS, FIELD_FLOATS + MON_FLOATS)
 ACTIVE_FOE = slice(FIELD_FLOATS + 6 * MON_FLOATS, FIELD_FLOATS + 7 * MON_FLOATS)
 PAIRS = slice(FIELD_FLOATS + SLOTS * MON_FLOATS, FLOATS)
-COMPACT_FLOATS = FIELD_FLOATS + 2 * MON_FLOATS + PAIR_FLOATS
-COMPACT_IDS = 2 * MON_IDS
 
 
 def compact_of(x, ids):

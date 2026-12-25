@@ -2093,11 +2093,13 @@ def check_crash_on_miss(results):
     damage the hit would have done (40 here, so 20), at most half the
     target's maximum HP (a 60 HP target caps a 150 hit's crash at 30); on an
     accuracy miss, into a Protect and into a target in the air alike; a
-    Magic Guard user loses nothing, and so does one whose hit could do
-    nothing (a Ghost type, whose row reads 0)."""
+    Magic Guard user loses nothing. A type immune to the move (a Ghost,
+    whose row reads 0) costs the whole half of its maximum HP instead, in
+    the open as into a Protect (approved 2026-12-24, crash_loss)."""
     def kick(dice, dmg=40, foe_max=None, protect=False, fly=False, ability=None, ghost=False):
         b, p, foe = battle(["Jump Kick"], ["Tackle"], {("p", "Jump Kick"): [0 if ghost else dmg] * 16},
                            b_types=("Ghost",) if ghost else ("Normal",))
+        b.st["chart"]["Fighting"] = {"Ghost": 0.0}       # the small test chart has no Fighting
         b.rng = FixedDice(dice)
         p.ability = ability
         if foe_max is not None:
@@ -2108,9 +2110,12 @@ def check_crash_on_miss(results):
         return p.maxhp - p.hp, foe.maxhp - foe.hp
     got = {"a miss": kick(0.999), "a miss, capped": kick(0.999, dmg=150, foe_max=60), "into Protect": kick(0.5, protect=True),
            "into Fly": kick(0.5, fly=True), "Magic Guard, into Protect": kick(0.5, protect=True, ability="Magic Guard"),
-           "into a Ghost": kick(0.5, ghost=True), "a hit": kick(0.5)}
+           "into a Ghost": kick(0.5, foe_max=61, ghost=True),
+           "into a Ghost's Protect": kick(0.5, foe_max=61, protect=True, ghost=True),
+           "Magic Guard, into a Ghost": kick(0.5, foe_max=61, ability="Magic Guard", ghost=True), "a hit": kick(0.5)}
     want = {"a miss": (20, 0), "a miss, capped": (30, 0), "into Protect": (20, 0), "into Fly": (20, 0),
-            "Magic Guard, into Protect": (0, 0), "into a Ghost": (0, 0), "a hit": (0, 40)}
+            "Magic Guard, into Protect": (0, 0), "into a Ghost": (30, 0), "into a Ghost's Protect": (30, 0),
+            "Magic Guard, into a Ghost": (0, 0), "a hit": (0, 40)}
     results.append(("a crash move that fails to hit costs half its hit, at most half the target's HP", got == want,
                     f"(user's HP lost, target's HP lost) {got}"))
 
@@ -9231,6 +9236,41 @@ B16 = []
 def b16(fn):
     B16.append(fn)
     return fn
+
+
+@b16
+def check_flash_fire_type(results):
+    """Flash Fire goes by the type the battle makes a move (approved with the
+    gaps list, fixed 2026-12-24 as Flint came to be read; battleCtx->moveType):
+    Weather Ball in sun lights its holder and is boosted once it is lit, by
+    half over the calculator's row less a third; in no weather it does
+    neither, and nor does a Normalize user's Ember."""
+    from . import perfectline as pl
+    want, got = {"sun": (True, 20, 30), "none": (False, 30, 30), "Normalize": (False, 30, 30)}, {}
+    for how in ("fightsim", "perfectline"):
+        for case in want:
+            name = "Ember" if case == "Normalize" else "Weather Ball"
+            make = battle if how == "fightsim" else b11_battle
+            b, p, foe = make([name], ["Tackle"], {("p", name): [0] * 16})
+            for k, row in list(b.st["rows"].items()):
+                b.st["rows"][("Sun", *k[1:])] = row
+            b.weather = "Sun" if case == "sun" else None
+            foe.ability = "Flash Fire"
+            p.ability = "Normalize" if case == "Normalize" else None
+            (fs if how == "fightsim" else pl).attack(b, p, fs.move(name), foe, True)
+            b.st["rows"][(b.weather, "p0", "b0.0")] = {"moves": {name: {"rolls": [30] * 16}}}
+            hits = []
+            for lit in (False, True):
+                p.flash_fire = lit
+                if case == "Normalize":
+                    p.ability, p.gas_stash = "Normalize", "Flash Fire"      # lit once, now under other rules
+                else:
+                    p.ability = "Flash Fire"
+                hits.append(round(b.damage(p, foe, fs.move(name), roll=0) if how == "fightsim" else
+                                  pl.damage_of(b, p, foe, fs.move(name), False, True)))
+            got[how, case] = (foe.flash_fire, *hits)
+    results.append(("Flash Fire goes by the type a move hits with", got == {(h, c): v for (h, c) in got for v in [want[c]]},
+                    str({f"{h} {c}": v for (h, c), v in got.items() if v != want[c]} or "as the engine")))
 
 
 @b16

@@ -19,20 +19,28 @@ needs no list kept by hand. A check's module reads:
     Docstrings, printed messages and argparse help are left out, since they
     mention docs for a person to open, not for the tool to read.
 
-Some changes run the whole gate: anything outside docs/, .claude/ and
-tools/oxide/ (the game's data and engine, the build), apart from Markdown at
-the top of the repo; the gate's own scripts; a deleted tool file; a tool file
-the build reads; and a data file (anything but Markdown) under docs/ or
-tools/oxide/ that no module names, since its reader is unknown. Markdown that
-no module names is prose, and needs only the checks that always run.
+A change to the game, which is anything outside docs/, .claude/ and
+tools/oxide/ (its data, its engine, the build) apart from Markdown at the top
+of the repo, runs every check but the scorer's own. Those test the scorer
+against itself and took half of the gate's time by 2026-12-24. They run when
+a file under tools/oxide/balance/ that they reach changes, and on a full run,
+such as the alpha ROM's (Ian, that day: "Trim both"). A document or another
+tool they read does not call them.
+
+Some changes run the whole gate: the gate's own scripts; a deleted tool file;
+a tool file the build reads; and a data file (anything but Markdown) under
+docs/ or tools/oxide/ that no module names, since its reader is unknown.
+Markdown that no module names is prose, and needs only the checks that always
+run.
 
     python3 tools/oxide/gate_scope.py REF [--to COMMIT] [--explain]
 
-prints "full <reason>", or "scoped <summary>" followed by every tools/oxide
-module the changes reach, one path per line; integrate.sh runs a check when
-its module is on that list. --to compares REF with COMMIT instead of HEAD
-(closures still come from the tree checked out), and --explain prints what
-each changed file reaches, for a person reading why a check ran.
+prints "full <reason>", or "game <reason>" or "scoped <summary>" followed by
+every tools/oxide module whose checks must run, one path per line;
+integrate.sh runs a check when its module is on that list. --to compares REF
+with COMMIT instead of HEAD (closures still come from the tree checked out),
+and --explain prints what each changed file reaches, for a person reading why
+a check ran.
 """
 import argparse
 import ast
@@ -52,6 +60,14 @@ GATE_SCRIPTS = {"tools/oxide/integrate.sh", "tools/oxide/merge-branch.sh",
 # items scan every doc for a dated deferral, and the doc viewer's test renders
 # every doc.
 ALWAYS = ("tools/oxide/deferred_check.py", "tools/oxide/encounters/test_docview.py")
+# The scorer's own checks: the fight simulator's, the AI mirror's and the
+# search's (test_pl*, so a new one needs no line here). The weather moves and
+# the difficulty store check the game's data, so they are not among them.
+SCORER = "tools/oxide/balance/"
+SCORER_OWN = re.compile(SCORER + r"test_(pl\w+|fightsim|fightai)\.py")
+# The AI mirror is compared with the game's own AI code, so a change there
+# runs its check after all.
+MIRRORED = {"tools/oxide/balance/test_fightai.py": "src/battle/trainer_ai/"}
 # Folder names too common to count as a module naming a file inside them,
 # and the top folders whose every file a module may list without reading one
 # in particular (the doc viewer serves docs/ and .claude/skills/, and its own
@@ -299,12 +315,13 @@ def readers(path):
 
 
 def classify(path, deleted):
-    """('full', why), ('prose', why) or ('reads', set of modules reached)."""
+    """('full', why), ('game', why), ('prose', why) or ('reads', set of
+    modules reached)."""
     if path in GATE_SCRIPTS:
         return "full", f"{path} is one of the gate's own scripts"
     top_md = "/" not in path and path.endswith(".md")
     if not (path.startswith(("docs/", ".claude/", TOOLS)) or top_md):
-        return "full", f"{path} changed (game data, the engine or the build)"
+        return "game", f"{path} changed (game data, the engine or the build)"
     if path.startswith(TOOLS) and path in deleted:
         return "full", f"{path} was deleted"
     if path in build_reads():
@@ -350,15 +367,26 @@ def main(argv=None):
         more = f" (and {len(full) - 1} more)" if len(full) > 1 else ""
         print(f"full {full[0]}{more}")
         return 0
-    reached = set()
-    for kind, what in verdicts.values():
+    reached, scorer = set(), set()
+    for p, (kind, what) in verdicts.items():
         if kind == "reads":
             reached |= what
-    # A module is needed when anything it reaches changed; the two checks
-    # that always run are needed whatever changed.
-    needed = sorted({m for m in tool_modules() if closure(m) & reached} | set(ALWAYS))
-    print(f"scoped {len(changed)} files changed since {args.ref}")
-    for m in needed:
+            if p.startswith(SCORER):
+                scorer |= what
+    # A module is needed when anything it reaches changed, or, for the
+    # scorer's own checks, any part of the scorer; the two checks that always
+    # run are needed whatever changed.
+    needed = {m for m in tool_modules()
+              if closure(m) & (scorer if SCORER_OWN.fullmatch(m) else reached)} | set(ALWAYS)
+    game = [(p, what) for p, (kind, what) in verdicts.items() if kind == "game"]
+    if game:
+        needed |= {m for m in tool_modules() if not SCORER_OWN.fullmatch(m)}
+        needed |= {m for m, src in MIRRORED.items() if any(p.startswith(src) for p, _ in game)}
+        more = f" (and {len(game) - 1} more)" if len(game) > 1 else ""
+        print(f"game {game[0][1]}{more}")
+    else:
+        print(f"scoped {len(changed)} files changed since {args.ref}")
+    for m in sorted(needed):
         print(m)
     return 0
 

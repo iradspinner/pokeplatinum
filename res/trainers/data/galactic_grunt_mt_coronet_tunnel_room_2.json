@@ -32,10 +32,10 @@
             "level": 57,
             "item": "ITEM_LUM_BERRY",
             "moves": [
-                "MOVE_WILL_O_WISP",
-                "MOVE_FOUL_PLAY",
-                "MOVE_KNOCK_OFF",
-                "MOVE_RECOVER"
+                "MOVE_CONFUSE_RAY",
+                "MOVE_FAKE_OUT",
+                "MOVE_SHADOW_CLAW",
+                "MOVE_MOONLIGHT"
             ],
             "iv_scale": 255,
             "nature": "NATURE_CAREFUL",

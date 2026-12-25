@@ -1,4 +1,4 @@
-# How the scorer reads a fight (2026-10-03)
+# How the scorer reads a fight (2026-12-24)
 
 This is the scoring track's plain account of what a reading is, for anyone
 who uses the numbers without the machinery: the Kaizo study, the balance
@@ -15,18 +15,26 @@ odds. The player uses no items in battle. Held items come from what the run
 can have by then: a type booster for a member's main attack, then Leftovers
 or a Sitrus Berry while copies last.
 
-**The player.** Each turn the scorer looks at every option it has (each
-move, each switch). For each, it plays the turn against every pick the
-trainer's AI could make, weighted by how likely the AI is to make it, and
-against the turn's dice. Then it plays each resulting position on to the
-end many times with a simple stand-in player (knock out what it can, switch
-once into a matchup it wins, otherwise attack with its strongest move), 64
-play-outs per option and trainer pick, and counts how those end. It chooses
-the option with the lowest chance of losing the fight, counting chances
-within five points as equal; among those, the fewest Pokemon fainting;
-among those, the best position. Nothing tells it to stall, bait or pivot;
-those plays come out of this look-ahead on their own, and the three-gym
-run's planning ideas are the test of whether they do.
+**The player.** Since 2026-12-24 a boss is read by the fast search (Ian:
+"switch over and land it", after ten bosses read both ways: 96.9% won against
+the old search's 95.3 on average, the same two hardest, in a small part of the
+time). At each decision its player looks 16 times ahead while it picks and
+practises, and 160 times for the number itself, one or more turns deep each. It
+asks a small network how good each position is instead of playing it to the
+end. On the 132 boss readings of 2026-12-24, looking 160 times cut the lost
+fights from 1.1% to 0.4%, and 400 cut no more. It remembers every position it
+has met, so later fights on the same six start from what earlier ones found. A
+win is worth most, less a little for each faint, and a loss next to nothing.
+Nothing tells it to stall, bait or pivot; those plays come out of the look-
+ahead on their own.
+
+One network, taught on fifteen other bosses, can play any six at once, and it
+sorts the candidates. Before a number is written, the player practises the
+best two sixes, about 500 fights at a time, eight times each, and each practice
+learns that fight's own network. One practice can come out twenty points better
+or worse than the next. So the best four are joined into one player, which
+judges a position by the average of their answers: it plays better than most of
+the four, and comes out nearly the same each time.
 
 **The six.** An ordinary trainer is read blind: each of its simulated fights
 draws its own six at random from the stronger half of a realistic box,
@@ -35,24 +43,41 @@ judged without the trainer in view, by how each member fares on paper
 against the split's other ordinary trainers with its own moves, so the
 player brings the Pokemon it relies on that split, not a six chosen for
 this fight. For a
-boss the scorer picks its own six and moves from the box. It first scores
-every possible six on paper (who knocks out whom, in how many hits, who
-moves first), choosing each member's four moves for this fight. A fast,
-rough learned judge then races the promising sixes against each other. The
-best three are read properly by the scorer above, and the best of those is
-improved: the enemies that made it lose Pokemon point to the box members
-that answer them, and sixes built with those are read too. The best six by
-wins, then faints, is the boss's six.
+boss the scorer picks its own six and moves from the box:
+
+- It first scores every possible six on paper: who knocks out whom, in how
+  many hits, who moves first, and who still wins after switching into the
+  enemy's best hit (Ian, 2026-12-23, after his own sixes were set beside the
+  scorer's). In a permanent Trick Room the slower side moves first.
+- The best twenty on paper race: they play a few fights each, the weak half
+  drops out, and the winners breed by swapping one member at a time.
+- Moves, held items and the lead are chosen by play. At positions the six
+  really reaches, each move a member could know is tried for a turn, and the
+  promising sets play whole fights against the set as it stands. A change stays
+  only if it wins more on dice that had no say in choosing it. No rule says to
+  heal or to lead with anything.
+- Each single-use TM the six spends gets a price: how much worse the fight goes
+  without it.
+
+**The planning count.** For each of a boss's Pokemon, it is the share of a
+box that can switch into its best hit and still beat it one on one,
+healing allowed. A few percent means the player has to plan the fight around
+that Pokemon. It plays no fight, so it is a guide to where the planning is, not
+to how often the fight is won. The boxes are ones the scorer rolls for itself,
+never the player's save. It is for rating bosses, so nothing a player opens
+shows it (Ian, 2026-12-24): `plplanning.py --rank` in `tools/oxide/balance/`
+lists the bosses, hardest to plan first.
 
 **The box.** Since 2026-10-15 each box is one run through the game, each
 capture area rolled once at the run's first visit. A boss's box also offers
 each pre-evolution held back wherever holding it reaches a move sooner than
 its evolution does, or one its evolution never gets, and a catch's versions
-share one place in a six. Since 2026-10-21 each finalist is also played with
-every held version of its members, keeping whichever wins more. Since
+share one place in a six. Since
 2026-12-22 a line also evolves by the stones and held items the run can have by
 the fight's split, and its moves include the TMs, HMs and tutors in reach
-(Ian). Most TMs exist once, so a six never uses more copies than there are: a
+(Ian). An item that only a wild Pokemon might hold does not count, since it is
+luck (Ian, 2026-12-24): a Metal Coat, a Moon Stone or a Dragon Scale is
+Byron's. Most TMs exist once, so a six never uses more copies than there are: a
 member that would need a TM another has taken plays a version without it. Each
 fight is read as though the run had saved its stones and TMs for it. The rules are
 in the standing rulings, and the machinery in `plgoal3.py` and `plteam.py`.
@@ -66,10 +91,35 @@ first and faints second; the clean rate is reported, not ranked on. One
 fight in 25 moves a rate by four points, so differences of a few points
 between readings are noise.
 
+**The League.** The Elite Four and Cynthia are one fight with one six (Ian,
+2026-12-24), which `plleague.py` reads. Between two doors the living are healed
+whole and the fallen stay down. PP comes back only from the run's 18 Ethers and
+Elixirs. Held items and the lead may change, and a single-use TM may be written
+over a move, which is then gone. A member may walk in already poisoned or burned,
+which the picker tries for Guts, Poison Heal and the like and for anyone with
+Facade. Berries are left as they are until they are looked at.
+
+Winning a door is worth the odds of finishing with whoever is left standing, so
+the player spends a Pokemon on Aaron only where that costs Cynthia little. Those
+odds are found backwards: Cynthia is practised first, sometimes with members
+already down, then Lucian against what his survivors are worth to her, and so on
+to the first door. The six is picked by players that have practised all five
+fights with it, starting from the sixes each trainer's own reading picked and
+changing a member at a time: which change to try next goes by how each member has
+done in the sixes tried so far. A box plays 300 whole runs at real odds and 100
+very unlucky ones, and besides the runs won it says how many of the five a run
+beats on average (`doors`), the better number while few runs are won.
+
+It is still on trial: on 2026-12-24 three versions of its picker read the same box
+at 0, 0 and 14 percent of runs won, so the picker decided the number. Until the
+three boxes hold still, the timed readings leave it out (`LEAGUE` in
+`plwatch.py`), and the five are read one at a time with the other bosses, which
+shows a change to one of them but not how hard the League is.
+
 **What the numbers look like.** Readings on the simulator of 2026-10-03,
 real odds, with the six the scorer chose (before the Roark and Gardenia
-redesigns and every simulator fix since, so they show the scale of the
-numbers, not today's fights):
+redesigns, every simulator fix since and the new search, so they show the kind
+of numbers, not today's fights):
 
 | Fight | Won | Faints |
 |---|---|---|
@@ -85,8 +135,46 @@ Kaizo's own bosses of the same splits, read on the same boxes, are won 0 to
 81% of the time (Barry 2 0%, Roark 81%, Gardenia 24%, Jupiter 80%,
 Fantina 40%).
 
+**Reading again after a change.** The trained player is saved with its six, so
+after a change to the game the same six is read again in seconds, by the same
+player on the same dice. `plreread` does that for the whole game: `--was` names
+the run to set against, `--run` the new one. It builds each box as the game now stands, finds the same
+six in it and has the same player play the same dice. A boss whose 100 fights
+all come out as they did was not reached by the change, and keeps its number.
+A boss with even one fight different practises again before its number is
+written, because a player trained on the old fight makes any change look
+harder than it is. The table gives each boss before and after, and says
+whether the move is more than chance. It keeps the six, so it names any that
+lost a member, a move or an item, which want a new pick.
+
+Both kinds follow the landings by themselves (Ian, 2026-12-24; `plwatch.py`). Once
+a landing that can change a fight is pushed, `merge-branch.sh` starts the quick
+one, and the landing's report says which bosses moved. The night after, at half
+past two by the PC's clock, a timer reads the whole game again with new sixes and
+leaves the numbers on a branch for the next landing. A landing that cannot
+reach a fight sets off neither.
+
+It plays in C. Each run writes the simulator, the trainer AI and the search as
+C from the scorer's own Python (`tools/oxide/balance/simc`), compiles them the
+first time they come out different, in about a minute, and plays every fight
+there. The Python stays the one source: a change to the engine or the AI is
+made in `fightsim.py` or `fightai.py` as ever, and the next run picks it up.
+`test_plengine` plays random sides, with abilities, items and moves from the
+whole game, turn by turn in both and compares the whole state and the dice. If
+a change uses something of Python's the writer does not know, the run stops
+and names the line; `--python` plays it in Python meanwhile, about fifteen
+times slower, as does a machine without `gcc`.
+
+Practice learns slightly differently on different processors, so both halves of
+a before-and-after comparison run on the same machine.
+
+**The old search** stays behind `plgoal3 --old`, to compare with. Its player
+weighed each option by playing the rest of the fight out 64 times with a
+simple stand-in, for one to five minutes of a core a fight, so a boss took one
+to two hours a box. Its numbers are on another scale: a run holds one search's
+readings only, and the difficulty store takes none of the old one's. An
+ordinary trainer's blind reading still uses that player.
+
 **What it does not yet model.** Double and tag battles, which no reading
 reads until a doubles planner is built. Every other gap `simulator-gaps.md`
-listed is fixed, or left as it is by Ian's choice. The learned judge misreads
-hard fights badly, so it only shortlists; every number above comes from the
-full scorer.
+listed is fixed, or left as it is by Ian's choice.

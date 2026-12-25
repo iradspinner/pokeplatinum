@@ -10,6 +10,21 @@
     "double_battle": false,
     "party": [
         {
+            "species": "SPECIES_BELDUM",
+            "form": 0,
+            "level": 19,
+            "item": "ITEM_METAL_COAT",
+            "moves": [
+                "MOVE_TAKE_DOWN",
+                "MOVE_IRON_DEFENSE"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_BRAVE",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
             "species": "SPECIES_MIME_JR",
             "form": 0,
             "level": 21,
@@ -41,23 +56,6 @@
             "nature": "NATURE_CALM",
             "ball_seal": 0,
             "ability": 1,
-            "gender": null
-        },
-        {
-            "species": "SPECIES_BRONZOR",
-            "form": 0,
-            "level": 22,
-            "item": "ITEM_OCCA_BERRY",
-            "moves": [
-                "MOVE_CONFUSION",
-                "MOVE_HYPNOSIS",
-                "MOVE_ROCK_TOMB",
-                "MOVE_CONFUSE_RAY"
-            ],
-            "iv_scale": 200,
-            "nature": "NATURE_SASSY",
-            "ball_seal": 0,
-            "ability": 2,
             "gender": null
         }
     ],

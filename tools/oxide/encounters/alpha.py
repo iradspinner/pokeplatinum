@@ -277,7 +277,6 @@ def item_label(root, item, tm_moves=None, moves=None):
 
 # ---- the in-game checklist ------------------------------------------------
 
-_ITEM = re.compile(r"^- \[( |x)\] (.*?)(?=^- \[|^#|\Z)", re.M | re.S)
 _TITLE = re.compile(r"\*\*(.+?)\*\*")
 
 

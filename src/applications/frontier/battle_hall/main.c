@@ -1083,13 +1083,13 @@ static void SetStringTemplateNumber(BattleHallApp *app, u32 idx, s32 num)
 
 static void PrintPokemonsName(BattleHallApp *app, Window *window, u32 x, u32 y, u8 textColor, u8 shadowColor, u8 bgColor, u8 fontID)
 {
-    u16 name[11];
+    u16 name[SPECIES_NAME_LEN + 1];
 
     Pokemon *mon = Party_GetPokemonBySlotIndex(app->party, 0);
     Pokemon_GetValue(mon, MON_DATA_SPECIES_NAME, name);
     Window_FillTilemap(window, bgColor);
 
-    String *strBuf = String_Init(11, HEAP_ID_BATTLE_HALL_APP);
+    String *strBuf = String_Init(SPECIES_NAME_LEN + 1, HEAP_ID_BATTLE_HALL_APP);
     String_CopyChars(strBuf, name);
     Text_AddPrinterWithParamsAndColor(window, fontID, strBuf, x, y, TEXT_SPEED_INSTANT, TEXT_COLOR(textColor, shadowColor, bgColor), NULL);
     String_Free(strBuf);

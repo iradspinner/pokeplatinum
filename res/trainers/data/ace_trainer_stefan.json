@@ -12,13 +12,13 @@
         {
             "species": "SPECIES_TYRANITAR",
             "form": 0,
-            "level": 62,
+            "level": 60,
             "item": "ITEM_CHOPLE_BERRY",
             "moves": [
-                "MOVE_STONE_EDGE",
+                "MOVE_ROCK_SLIDE",
                 "MOVE_CRUNCH",
-                "MOVE_EARTHQUAKE",
-                "MOVE_ICE_PUNCH"
+                "MOVE_IRON_HEAD",
+                "MOVE_SCREECH"
             ],
             "iv_scale": 255,
             "nature": "NATURE_ADAMANT",
@@ -29,13 +29,13 @@
         {
             "species": "SPECIES_TORTERRA",
             "form": 0,
-            "level": 62,
+            "level": 60,
             "item": "ITEM_MIRACLE_SEED",
             "moves": [
-                "MOVE_WOOD_HAMMER",
-                "MOVE_EARTHQUAKE",
-                "MOVE_STONE_EDGE",
-                "MOVE_CRUNCH"
+                "MOVE_DRUM_BEATING",
+                "MOVE_ROCK_SLIDE",
+                "MOVE_BODY_SLAM",
+                "MOVE_LEECH_SEED"
             ],
             "iv_scale": 255,
             "nature": "NATURE_ADAMANT",
@@ -46,13 +46,13 @@
         {
             "species": "SPECIES_XATU",
             "form": 0,
-            "level": 62,
+            "level": 60,
             "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_PSYCHIC",
-                "MOVE_DRILL_PECK",
+                "MOVE_ESPER_WING",
                 "MOVE_HEAT_WAVE",
-                "MOVE_ROOST"
+                "MOVE_REFLECT",
+                "MOVE_CONFUSE_RAY"
             ],
             "iv_scale": 255,
             "nature": "NATURE_TIMID",
@@ -63,13 +63,13 @@
         {
             "species": "SPECIES_GARCHOMP",
             "form": 0,
-            "level": 63,
+            "level": 61,
             "item": "ITEM_YACHE_BERRY",
             "moves": [
-                "MOVE_EARTHQUAKE",
                 "MOVE_DRAGON_CLAW",
+                "MOVE_STOMPING_TANTRUM",
                 "MOVE_FIRE_FANG",
-                "MOVE_STONE_EDGE"
+                "MOVE_BODY_SLAM"
             ],
             "iv_scale": 255,
             "nature": "NATURE_JOLLY",

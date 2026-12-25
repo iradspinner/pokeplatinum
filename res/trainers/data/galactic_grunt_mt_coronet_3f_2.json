@@ -16,10 +16,10 @@
             "level": 57,
             "item": "ITEM_MYSTIC_WATER",
             "moves": [
-                "MOVE_TOXIC_SPIKES",
+                "MOVE_PIN_MISSILE",
                 "MOVE_WATERFALL",
-                "MOVE_POISON_JAB",
-                "MOVE_DESTINY_BOND"
+                "MOVE_PAYBACK",
+                "MOVE_SUPERSONIC"
             ],
             "iv_scale": 255,
             "nature": "NATURE_NAUGHTY",

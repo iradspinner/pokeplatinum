@@ -47,10 +47,10 @@
             "level": 39,
             "item": "ITEM_MENTAL_HERB",
             "moves": [
-                "MOVE_FOUL_PLAY",
-                "MOVE_THUNDER_WAVE",
-                "MOVE_TAUNT",
-                "MOVE_SNARL"
+                "MOVE_FAKE_OUT",
+                "MOVE_ASSURANCE",
+                "MOVE_TORMENT",
+                "MOVE_SHADOW_CLAW"
             ],
             "iv_scale": 218,
             "nature": "NATURE_NAIVE",

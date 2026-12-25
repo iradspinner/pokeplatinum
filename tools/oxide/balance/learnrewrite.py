@@ -146,17 +146,21 @@ IAN_EGG_MOVES = {
                        ("MOVE_BODY_PRESS", "Ian, 2026-10-29: Fantina's Runerigus"),
                        ("MOVE_PAIN_SPLIT", "the egg-list rule (Ian, 2026-10-29): Officer Argo 1's "
                                            "Cofagrigus at 41, a draft")],
+    "SPECIES_EMOLGA": [("MOVE_FOLLOW_ME", "Ian, 2026-12-24: Volkner's Emolga, in Encore's place, beside its Red Card")],
     # Krystal's Heat Rotom shares plain Rotom's lists, so its moves are read here too.
     "SPECIES_ROTOM": [("MOVE_PAIN_SPLIT", "Ian, 2026-10-29: Fantina's Rotom"),
                       ("MOVE_OVERHEAT", "Ian, 2026-10-31: Krystal's Heat Rotom"),
-                      ("MOVE_SUNNY_DAY", "Ian, 2026-10-31: Krystal's Heat Rotom")],
+                      ("MOVE_SUNNY_DAY", "Ian, 2026-10-31: Krystal's Heat Rotom"),
+                      ("MOVE_LEAF_STORM", "Ian, 2026-12-24: Volkner's Mow Rotom, with a White Herb")],
     "SPECIES_ROWLET": [("MOVE_SPIRIT_SHACKLE", "Ian, 2026-10-29: Fantina's Decidueye, which learns it "
                                                "only at 40"),
                        ("MOVE_PURSUIT", "Ian, 2026-10-29: Fantina's Decidueye")],
     "SPECIES_MISDREAVUS": [("MOVE_NASTY_PLOT", "Ian, 2026-10-29: Fantina's Mismagius")],
     # Barry's pool (Ian, 2026-10-29, on barry-pool.md): Volcarona has no Quiver
     # Dance on any Oxide list, so it goes on Larvesta's, the trainers' palette.
-    "SPECIES_LARVESTA": [("MOVE_QUIVER_DANCE", "Ian, 2026-10-29: Barry's Volcarona, from Spear Pillar on")],
+    "SPECIES_LARVESTA": [("MOVE_QUIVER_DANCE", "Ian, 2026-10-29: Barry's Volcarona, from Spear Pillar on"),
+                         ("MOVE_FIERY_DANCE", "the egg-list rule (Ian, 2026-10-29): Charon's "
+                                              "Volcarona, at 62")],
     # Maylene's six (Ian, 2026-10-29: a move a team of his carries that no
     # list gives at its level goes on the egg list, without asking; level-up
     # lists never move for it). Close Combat is Heracross's level 37 move,
@@ -165,7 +169,9 @@ IAN_EGG_MOVES = {
     "SPECIES_PAWMI": [("MOVE_SUCKER_PUNCH", "Ian, 2026-10-29: Maylene's Pawmot"),
                       ("MOVE_VOLT_SWITCH", "Ian, 2026-10-29: Maylene's Pawmot")],
     "SPECIES_HERACROSS": [("MOVE_CLOSE_COMBAT", "Ian, 2026-10-29: Maylene's Heracross at 36"),
-                          ("MOVE_BUG_BITE", "Ian, 2026-10-29: Maylene's Heracross")],
+                          ("MOVE_BUG_BITE", "Ian, 2026-10-29: Maylene's Heracross"),
+                          ("MOVE_THROAT_CHOP", "the egg-list rule (Ian, 2026-10-29): Maylene's Heracross "
+                                               "since 2026-12-24")],
     "SPECIES_JANGMO_O": [("MOVE_DRAGON_DANCE", "Ian, 2026-10-29: Maylene's Hakamo-o"),
                          ("MOVE_FOCUS_PUNCH", "Ian, 2026-10-29: Maylene's Hakamo-o")],
     "SPECIES_CACNEA": [("MOVE_FLING", "Ian, 2026-10-29: Maylene's Cacturne"),
@@ -458,6 +464,14 @@ IAN_EGG_MOVES = {
                                                  "Tapu Fini"),
                           ("MOVE_LEECH_SEED", "the egg-list rule (Ian, 2026-10-29): Cyrus 3's "
                                               "Tapu Fini, kept by Ian on 2026-12-22")],
+    "SPECIES_VULPIX": [("MOVE_DAZZLING_GLEAM", "the egg-list rule (Ian, 2026-10-29): Charon's "
+                                               "Ninetales")],
+    "SPECIES_CLOBBOPUS": [("MOVE_LIQUIDATION", "the egg-list rule (Ian, 2026-10-29): Charon's "
+                                               "Grapploct")],
+    "SPECIES_REGIROCK": [("MOVE_BODY_PRESS", "the egg-list rule (Ian, 2026-10-29): Charon's "
+                                             "Regirock")],
+    "SPECIES_GALARIAN_MOLTRES": [("MOVE_HEAT_WAVE", "the egg-list rule (Ian, 2026-10-29): Charon's "
+                                                    "Galarian Moltres")],
 }
 # Damage that needs a condition the user rarely has, or comes out random:
 # never added (learnstudy's conditional moves, and Natural Gift, which Ian

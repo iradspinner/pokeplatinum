@@ -2,6 +2,10 @@
 
 Ian built Maylene's six (Veilstone Gym, Maylene's split, cap 39) in the OxiDex on 2026-10-29 and asked for two things only: anything that invalidates the fight, and the weakest crux with the top replacement picks for it. His natures are his choice and are not argued here. The six is on branch `overseer-maylene` (0d358a4505) for study only; nothing here lands.
 
+## Heracross since 2026-12-24
+
+Ian beat her blind with no faint and called the fight "about right, maybe a tad on the easy side". Heracross is meant to be very hard to bait with a Flying attacker ready, and to nearly knock out anything else in one hit. Its Bug Bite became Throat Chop, his pick over Earthquake and Throat Chop for both Aerial Ace and Bug Bite. Ghosts no longer wall it: Polteageist takes about 125% once the Flame Orb is lit, where Aerial Ace did 48%. Breloom, Leafeon and the player's own Heracross still draw it in early through Aerial Ace. Medicham and Lucario are as they were.
+
 ## Ian's answers (2026-10-29)
 
 Hakamo-o keeps his set (question 1), so Toxicroak and the Bulk Up set are not taken. Cacturne takes its hidden ability, Water Absorb (question 4). Every move his six carries that no list gives at its level goes on the egg list of its line's first stage, and he ruled that this is done from now on without asking him, never by moving a level-up entry, since that would change what the player gets (question 2). So Pawmi's list takes Sucker Punch and Volt Switch, Heracross's Close Combat and Bug Bite (Close Combat stays its level 37 move for the player, which answers question 3), Jangmo-o's Dragon Dance and Focus Punch, and Cacnea's Fling, which is legal as a TM cut in the TM pass but which the OxiDex's list reads as off-list. Question 5 falls away with Toxicroak.

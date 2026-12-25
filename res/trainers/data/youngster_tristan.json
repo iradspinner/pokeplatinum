@@ -25,6 +25,21 @@
             "gender": null
         },
         {
+            "species": "SPECIES_PIDGEY",
+            "form": 0,
+            "level": 6,
+            "item": "ITEM_CHERI_BERRY",
+            "moves": [
+                "MOVE_TACKLE",
+                "MOVE_SAND_ATTACK"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_GENTLE",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
+        },
+        {
             "species": "SPECIES_PIKIPEK",
             "form": 0,
             "level": 7,

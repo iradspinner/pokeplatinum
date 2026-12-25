@@ -90,6 +90,36 @@
             "x": 15,
             "z": 17,
             "y": 0
+        },
+        {
+            "id": "LOCALID_DRAGON_TAMER_KIERAN",
+            "graphics_id": "OBJ_EVENT_GFX_ACE_TRAINER_M",
+            "movement_type": "MOVEMENT_TYPE_LOOK_WEST",
+            "trainer_type": "TRAINER_TYPE_NORMAL",
+            "hidden_flag": "0",
+            "script": "TRAINER_DUMMY_254",
+            "initial_dir": 2,
+            "data": [ 2 ],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 6,
+            "z": 11,
+            "y": 0
+        },
+        {
+            "id": "LOCALID_HIKER_BERTRAM",
+            "graphics_id": "OBJ_EVENT_GFX_HIKER",
+            "movement_type": "MOVEMENT_TYPE_LOOK_NORTH",
+            "trainer_type": "TRAINER_TYPE_NORMAL",
+            "hidden_flag": "0",
+            "script": "TRAINER_DUMMY_255",
+            "initial_dir": 0,
+            "data": [ 1 ],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 9,
+            "z": 24,
+            "y": 0
         }
     ],
     "warp_events": [

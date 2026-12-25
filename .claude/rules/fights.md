@@ -84,7 +84,8 @@ running or changing the scorer.
 ## Counting and placing fights
 
 - A split carries 10 to 15 mandatory fights that are not bosses, mini-bosses
-  included and gym trainers left out (Byron's long split about 20). A majority
+  included and gym trainers left out (Byron's long split about 20, and Gardenia's
+  16 with Ian's yes of 2026-12-24, `docs/oxide/unused-pokemon.md`). A majority
   of the game's trainers should be mandatory.
 - Two trainers fought together in one double count as one fight. A trainer who
   turns, spins or walks counts as optional and may be harder than normal. Lake
@@ -131,11 +132,14 @@ running or changing the scorer.
   matchup screen, and the probe that the trainer AI uses each move. Ian's
   judgement decides. These checks underrate status and stall teams in long
   fights, so give those a margin, or a spot check when a box looks thin.
-- The scorer reads a fight only when Ian names it, or when it looks clearly
-  off or trivial (under about one faint a fight). No full reading is planned. A
-  boss reading takes two and a half to four hours. Its chief use is as a backup
-  when a fight feels too hard in his testing, to show a line he is missing, and
-  after a fight to show what the line could have been.
+- The fast search of 2026-12-24 reads a boss in about a minute on his PC, and
+  the whole game in about an hour. So each landing that can change a fight gets a
+  quick re-read of every boss with the same sixes, and the night after one the
+  whole game is read with new ones (Ian, 2026-12-24). Any other fight is read
+  only when he names it, or when it looks clearly off or trivial (under about one
+  faint a fight). A reading is also a backup when a fight feels too hard in his
+  testing, to show a line he is missing, and after a fight to show what the line
+  could have been.
 - The scorer's job is to order every fight by difficulty, and close enough is
   good enough while the order is broadly right. A fight is judged on win rate,
   average faints and clean rate together, win rate first. Its one difficulty
@@ -156,6 +160,16 @@ running or changing the scorer.
 - A gauntlet section is read with one six. HP and status are restored between
   its fights and PP is not, a fainted member stays out, and a faint weighs
   double.
+- **The League is scored as one thing** (Ian, 2026-12-24): the odds of beating
+  the Elite Four and Cynthia with the same six, never one of the five alone.
+  Between the fights the player may heal, restore PP from the run's limited
+  Ethers and Elixirs, spend a TM to write over a move, change who leads and
+  change held items. Nothing comes out of the PC, and a fainted Pokemon stays
+  fainted. A Pokemon may walk in already poisoned or burned on purpose, for Guts
+  and the like, and a six for the League is looked for with that in mind. One
+  member's reading may well look easy, since an early death is a near-certain
+  loss later: never hold it against a fight like Cyrus 3. Leppa Berries wait for
+  the later look at berries.
 - When Ian corrects a fact a tool gets wrong, fix the tool, with a test that
   fails first, and log it in the findings log.
 - The scorer's good play must arise from search over the real simulator, never

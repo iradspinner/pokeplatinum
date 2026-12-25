@@ -15,10 +15,10 @@
             "level": 39,
             "item": "ITEM_SHARP_BEAK",
             "moves": [
-                "MOVE_SCALD",
-                "MOVE_AIR_CUTTER",
-                "MOVE_U_TURN",
-                "MOVE_ROOST"
+                "MOVE_BRINE",
+                "MOVE_AIR_SLASH",
+                "MOVE_STOCKPILE",
+                "MOVE_SWALLOW"
             ],
             "iv_scale": 253,
             "nature": "NATURE_BASHFUL",
@@ -26,20 +26,20 @@
             "ability": 3
         },
         {
-            "species": "SPECIES_GOLDUCK",
+            "species": "SPECIES_STARYU",
             "form": 0,
             "level": 39,
             "item": "ITEM_MYSTIC_WATER",
             "moves": [
-                "MOVE_HYDRO_PUMP",
-                "MOVE_ICE_BEAM",
-                "MOVE_PSYCHIC",
-                "MOVE_CALM_MIND"
+                "MOVE_SURF",
+                "MOVE_THUNDERBOLT",
+                "MOVE_CONFUSE_RAY",
+                "MOVE_RECOVER"
             ],
             "iv_scale": 253,
-            "nature": "NATURE_RASH",
+            "nature": "NATURE_TIMID",
             "ball_seal": 0,
-            "ability": 2
+            "ability": 3
         },
         {
             "species": "SPECIES_FLOATZEL",
@@ -63,10 +63,10 @@
             "level": 40,
             "item": "ITEM_SITRUS_BERRY",
             "moves": [
-                "MOVE_AQUA_JET",
+                "MOVE_AQUA_TAIL",
                 "MOVE_PLAY_ROUGH",
-                "MOVE_WATERFALL",
-                "MOVE_KNOCK_OFF"
+                "MOVE_BOUNCE",
+                "MOVE_ENCORE"
             ],
             "iv_scale": 253,
             "nature": "NATURE_BRAVE",

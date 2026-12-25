@@ -61,20 +61,19 @@
             "gender": null
         },
         {
-            "species": "SPECIES_RHYHORN",
+            "species": "SPECIES_NUMEL",
             "form": 0,
             "level": 13,
             "item": "ITEM_QUICK_CLAW",
             "moves": [
-                "MOVE_HORN_ATTACK",
-                "MOVE_ROCK_BLAST",
-                "MOVE_SCARY_FACE",
-                "MOVE_TAIL_WHIP"
+                "MOVE_MAGNITUDE",
+                "MOVE_EMBER",
+                "MOVE_YAWN"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_BRAVE",
+            "nature": "NATURE_QUIET",
             "ball_seal": 0,
-            "ability": 2,
+            "ability": 1,
             "gender": null
         },
         {

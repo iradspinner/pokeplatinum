@@ -5,7 +5,9 @@
 
 #include "constants/species.h"
 
+#include "charcode_util.h"
 #include "inlines.h"
+#include "message.h"
 #include "party.h"
 #include "pokemon.h"
 #include "string_gf.h"
@@ -39,7 +41,7 @@ void HallOfFame_AddEntry(HallOfFame *hallOfFame, const Party *party, const RTCDa
 
     hallOfFameEntry = &hallOfFame->entries[hallOfFame->nextEntryIndex];
     currentPartyCount = Party_GetCurrentCount(party);
-    string = String_Init(MON_NAME_LEN + 1, HEAP_ID_SYSTEM);
+    string = String_Init(SPECIES_NAME_LEN + 1, HEAP_ID_SYSTEM);
 
     MI_CpuClear16(hallOfFameEntry->pokemon, sizeof(HallOfFamePokemon) * MAX_PARTY_SIZE);
 
@@ -60,7 +62,7 @@ void HallOfFame_AddEntry(HallOfFame *hallOfFame, const Party *party, const RTCDa
 
             if (string) {
                 Pokemon_GetValue(mon, MON_DATA_NICKNAME_STRING, string);
-                String_ToChars(string, hallOfFameEntry->pokemon[pokemonIndex].nickname, MON_NAME_LEN + 1);
+                String_ToCharsCut(string, hallOfFameEntry->pokemon[pokemonIndex].nickname, MON_NAME_LEN + 1);
 
                 Pokemon_GetValue(mon, MON_DATA_OT_NAME_STRING, string);
                 String_ToChars(string, hallOfFameEntry->pokemon[pokemonIndex].OTName, TRAINER_NAME_LEN + 1);
@@ -133,6 +135,7 @@ u32 HallOfFame_GetEntryPokemonCount(const HallOfFame *hallOfFame, int entryIndex
 void HallOfFame_GetEntryPokemonData(const HallOfFame *hallOfFame, int entryIndex, int pokemonIndex, PCHallOfFamePokemon *pcHallOfFameMon)
 {
     const HallOfFamePokemon *hallOfFameMon;
+    charcode_t name[SPECIES_NAME_LEN + 1];
     int i;
 
     GF_ASSERT(hallOfFame != NULL);
@@ -148,7 +151,17 @@ void HallOfFame_GetEntryPokemonData(const HallOfFame *hallOfFame, int entryIndex
     pcHallOfFameMon->OTID = hallOfFameMon->OTID;
     pcHallOfFameMon->form = hallOfFameMon->form;
 
-    String_CopyChars(pcHallOfFameMon->nickname, hallOfFameMon->nickname);
+    // Platinum Oxide: the entry stores MON_NAME_LEN characters, so a longer
+    // species name was cut to fit and is read from the text again.
+    MessageLoader_GetSpeciesNameCut(hallOfFameMon->species, HEAP_ID_SYSTEM, name);
+
+    if (CharCode_Compare(name, hallOfFameMon->nickname) == 0) {
+        MessageLoader_GetSpeciesName(hallOfFameMon->species, HEAP_ID_SYSTEM, name);
+        String_CopyChars(pcHallOfFameMon->nickname, name);
+    } else {
+        String_CopyChars(pcHallOfFameMon->nickname, hallOfFameMon->nickname);
+    }
+
     String_CopyChars(pcHallOfFameMon->OTName, hallOfFameMon->OTName);
 
     for (i = 0; i < LEARNED_MOVES_MAX; i++) {

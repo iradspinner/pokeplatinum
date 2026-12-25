@@ -62,33 +62,47 @@ def move_pp(move):
         return json.load(f)["pp"]
 
 
-def pokemon(species, level, trainer, slot=0, moves=None, item=None, nickname=None, fallen=False):
-    """One healthy party Pokemon: 20 in every IV, a neutral nature, the last
-    four moves its species learns by its level. `fallen` gives it the nuzlocke
-    mark; the first BOX_RECORD bytes are the same Pokemon in a box."""
+@functools.lru_cache(maxsize=1)
+def places():
+    """{place name: its number in the nuzlocke rules}, as a catch there would be marked."""
+    with open("include/constants/nuzlocke_places.h", encoding="utf-8") as f:
+        return {name.replace("_", " ").title(): int(n) for name, n in re.findall(r"PLACE_(\w+) = (\d+)", f.read())}
+
+
+def pokemon(species, level, trainer, slot=0, moves=None, item=None, ability=None, pp=None, hp=None, status=0, met=None,
+            nickname=None, fallen=False, pv=None, egg=False):
+    """One party Pokemon, healthy unless given `hp` and `status`: 20 in every
+    IV, a neutral nature, the last four moves its species learns by its level.
+    `met` is a location's number, and counts as that place's catch. `fallen`
+    gives it the nuzlocke mark; the first BOX_RECORD bytes are the same Pokemon
+    in a box. `pv` is its personality; an `egg` hatches after 256 steps or so."""
     t, data = savefile._tables(), species_data(species)
-    pv = 0x01020300 + slot * 0x101          # an odd and even mix, so not shiny
-    pv -= pv % 25                           # Hardy
+    if pv is None:
+        pv = 0x01020300 + slot * 0x101      # an odd and even mix, so not shiny
+        pv -= pv % 25                       # Hardy
     if moves is None:
         learnt = [m for at, m in data["learnset"]["by_level"] if at <= level]
         moves = list(dict.fromkeys(reversed(learnt)))[:4]
     ids = [t["moves"].index(m) for m in moves] + [0] * (4 - len(moves))
-    pp = [move_pp(m) for m in moves] + [0] * (4 - len(moves))
+    pp = [pp or move_pp(m) for m in moves] + [0] * (4 - len(moves))
     abilities = [a for a in data["abilities"][:2] if a != "ABILITY_NONE"]
-    ability = t["abilities"].index(abilities[pv & 1] if len(abilities) > 1 else abilities[0])
+    ability = t["abilities"].index(ability or (abilities[pv & 1] if len(abilities) > 1 else abilities[0]))
+    hidden = data["abilities"][2:3] == [t["abilities"][ability]]
     ratio = data["gender_ratio"]
     female = {"GENDER_RATIO_FEMALE_ONLY": 254, "GENDER_RATIO_FEMALE_50": 127, "GENDER_RATIO_FEMALE_25": 63,
               "GENDER_RATIO_FEMALE_75": 191, "GENDER_RATIO_FEMALE_12_5": 31}.get(ratio, 0)
     gender = 2 if ratio == "GENDER_RATIO_NO_GENDER" else int((pv & 0xFF) < female)
     exp = t["exp"][data["exp_rate"].replace("EXP_RATE_", "").lower()][level]
-    ivs = sum(20 << (5 * i) for i in range(6)) | (nickname is not None) << 31
+    ivs = sum(20 << (5 * i) for i in range(6)) | (nickname is not None) << 31 | egg << 30
     held = t["items"].index(item) if item else 0
-    a = struct.pack("<HHII", t["species"].index(species), held, trainer["id"], exp) + bytes([120, 0, 0, ENGLISH]) + bytes(12)
+    a = struct.pack("<HHII", t["species"].index(species), held, trainer["id"], exp) + bytes([0 if egg else 120, hidden, 0, ENGLISH]) + bytes(12)
     a += struct.pack("<I", fallen << FALLEN_BIT)
     b = (struct.pack("<4H4B4BI", *ids, *pp, 0, 0, 0, 0, ivs) + bytes(4) + bytes([gender << 1, 0])
-         + struct.pack("<HHH", ability, 0, trainer["met"]))
-    c = text(nickname or t["tidy"](species, "SPECIES_").upper()[:10], 11) + bytes([0, PLATINUM]) + bytes(8)
-    d = (text(trainer["name"], 8) + bytes([0, 0, 0, 26, 1, 1]) + struct.pack("<HH", 0, trainer["met"])
+         + struct.pack("<HHH", ability, 0, met or trainer["met"]))
+    place = places().get(t["places"][met], 0) if met else 0
+    met = met or trainer["met"]
+    c = text(nickname or data["pokedex_data"]["en"]["name"], 11) + bytes([place, PLATINUM]) + bytes(8)
+    d = (text(trainer["name"], 8) + bytes([0, 0, 0, 26, 1, 1]) + struct.pack("<HH", 0, met)
          + bytes([0, BALL_POKE, 5 | trainer["gender"] << 7, 0, 0, 0]))
     order, blocks = savefile.BLOCK_POSITIONS[((pv & 0x3E000) >> 13) % 24], [None] * 4
     for block, p in zip((a, b, c, d), order):
@@ -98,11 +112,16 @@ def pokemon(species, level, trainer, slot=0, moves=None, item=None, nickname=Non
     checksum = sum(struct.unpack("<64H", plain)) & 0xFFFF
     base = data["base_stats"]
     stat = lambda k: (2 * base[k] + 20) * level // 100 + 5
-    hp = 1 if species == "SPECIES_SHEDINJA" else (2 * base["hp"] + 20) * level // 100 + level + 10
-    party = struct.pack("<IBBHHHHHHH", 0, level, 0, hp, hp, stat("attack"), stat("defense"), stat("speed"),
+    most = 1 if species == "SPECIES_SHEDINJA" else (2 * base["hp"] + 20) * level // 100 + level + 10
+    party = struct.pack("<IBBHHHHHHH", status, level, 0, most if hp is None else hp, most, stat("attack"), stat("defense"), stat("speed"),
                         stat("special_attack"), stat("special_defense"))
     party += bytes(savefile.PARTY_RECORD - savefile.BOX_RECORD - len(party))
     return struct.pack("<IHH", pv, 0, checksum) + savefile._decode(plain, checksum) + savefile._decode(party, pv)
+
+
+OPTIONS = 2 | 0 << 4 | 1 << 6         # fast text, stereo, Set
+if os.environ.get("OXIDE_SMOOTH"):
+    OPTIONS |= 2 << 8                 # UNLOCK FPS on SMOOTH, to play any check with it
 
 
 class Save:
@@ -127,7 +146,7 @@ class Save:
         self.word(SYSTEM, "SystemData.gameTime.canary", 1)
         for part, value in (("year", 26), ("month", 1), ("day", 1)):
             self.word(SYSTEM, "SystemData.gameTime.date." + part, value)
-        self.word(PLAYER, "PlayerSave.options", 2 | 0 << 4 | 1 << 6, "<H")      # fast text, stereo, Set
+        self.word(PLAYER, "PlayerSave.options", OPTIONS, "<H")
         self.put(PLAYER, "PlayerSave.info.language", bytes([ENGLISH]))
         self.word(PARTY, 0, 6)
         for i in range(6):
@@ -176,6 +195,8 @@ class Save:
             slot = at.get(pocket, 0)
             self.put(BAG, self.at[pocket] + 4 * slot, struct.pack("<HH", item, min(items[item], 999)))
             at[pocket] = slot + 1
+            if name == "ITEM_BICYCLE":
+                self.word(BAG, "Bag.registeredItem", item)
 
     def story(self, world, name, gender, trainer_id, money):
         """What the replay of the story left behind."""

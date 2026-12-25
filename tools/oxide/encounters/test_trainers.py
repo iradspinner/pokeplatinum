@@ -14,6 +14,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import threading
 
 from . import calc_trainers
@@ -34,26 +35,39 @@ def get(port, path):
 def check_difficulty(results, root):
     """The difficulty number (Ian, 2026-10-07): average faints plus 40 times
     the losing rate, the scoring track's formula on its store's readings
-    (balance/pldifficulty.py). A reading counts for the trainer whose team it
-    read, the Oxide team's reading before the study's, so Gardenia shows her
-    own team's 6.85, not the study rewrite's; Youngster Michael, read only on
-    the study's team, shows that one, marked; Barry 2's reading is the
-    Piplup player's version's alone; and a trainer never read has none. The
-    numbers are docs/oxide/fight-difficulty-ranking.md's."""
-    rows = {r["stem"]: r for r in trainers.summary(root)}
-    d = lambda stem: (rows[stem].get("difficulty") or {})
-    ok = (d("leader_gardenia").get("difficulty") == 6.85 and d("leader_gardenia")["team"] == "oxide"
-          and d("youngster_michael").get("difficulty") == 2.09 and d("youngster_michael")["team"] == "study"
-          and d("leader_roark").get("difficulty") == 8.24
-          and d("rival_route_203_piplup").get("difficulty") == 0.0 and d("rival_route_203_piplup")["stale"]
-          and rows["rival_route_203_turtwig"].get("difficulty") is None
-          and rows["leader_byron"].get("difficulty") is None
-          and all(v["unlucky"] is not None for v in trainers.stored_difficulty(root).values()))
+    (balance/pldifficulty.py). Checked on a small store made up here, because
+    the real one changes with every reading of the bosses. A reading counts
+    for the trainer whose team it read, the Oxide team's before the study's,
+    whichever comes first in the store; one read only on the study's team
+    shows that one, marked; one version of Barry is not another; a stale
+    reading says so; and a trainer never read has none."""
+    def reading(trainer, team, won, faints, stale=None):
+        numbers = {"won": won, "clean": 0.5, "faints": faints, "fights": 100}
+        return {"label": trainer, "team": team, "source": "made up", "trainer": f"TRAINER_{trainer}", **numbers,
+                "unlucky": dict(numbers, faints=faints + 1), "date": "2026-12-24", "stale": stale}
+    store = {"about": "", "formula": "", "sections": {}, "fights": {
+        "TRAINER_LEADER_GARDENIA": [reading("LEADER_GARDENIA", "study", 0.5, 3.0), reading("LEADER_GARDENIA", "oxide", 0.9, 2.85)],
+        "TRAINER_YOUNGSTER_MICHAEL": [reading("YOUNGSTER_MICHAEL", "study", 0.98, 1.29)],
+        "rival_route_203": [reading("RIVAL_ROUTE_203_PIPLUP", "oxide", 1.0, 0.0, "its team changed")]}}
+    before = os.environ.get("OXIDE_DIFFICULTY_FILE")
+    with tempfile.TemporaryDirectory() as tmp:
+        os.environ["OXIDE_DIFFICULTY_FILE"] = os.path.join(tmp, "difficulty.json")
+        with open(os.environ["OXIDE_DIFFICULTY_FILE"], "w", encoding="utf-8") as f:
+            json.dump(store, f)
+        rows = {r["stem"]: r.get("difficulty") for r in trainers.summary(root)}
+    del os.environ["OXIDE_DIFFICULTY_FILE"]
+    if before is not None:
+        os.environ["OXIDE_DIFFICULTY_FILE"] = before
+    shown = {stem: (d["difficulty"], d["unlucky"], d["team"], bool(d["stale"])) for stem, d in rows.items() if d}
     results.append(("the difficulty is faints plus 40 times the losing rate on the trainer's own "
                     "reading, the study's when it has no other",
-                    ok, f"Gardenia {d('leader_gardenia').get('difficulty')}, Michael "
-                    f"{d('youngster_michael').get('difficulty')}, Roark {d('leader_roark').get('difficulty')}, "
-                    f"{len(trainers.stored_difficulty(root))} trainers read"))
+                    shown == {"leader_gardenia": (6.85, 7.85, "oxide", False), "youngster_michael": (2.09, 3.09, "study", False),
+                              "rival_route_203_piplup": (0.0, 1.0, "oxide", True)}, str(shown)))
+    real = trainers.stored_difficulty(root)
+    results.append(("every reading in the real store has its very unlucky half",
+                    bool(real) and all(v["unlucky"] is not None for v in real.values()), f"{len(real)} trainers read"))
+
+
 def check_read(results, root):
     rows = trainers.summary(root)
     files = [f for f in os.listdir(os.path.join(root, *trainers.DATA)) if f.endswith(".json")]
@@ -73,10 +87,13 @@ def check_read(results, root):
                     and all(r["version"].startswith("if you chose") for r in versioned)
                     and by["leader_roark"].get("version") is None,
                     f"{len(versioned)} rows"))
-    # Cyrus 3's two hidden teams are told apart by name (Ian, 2026-12-22).
-    results.append(("Cyrus 3's two rows name their hidden team",
+    # Cyrus 3's two hidden teams are told apart by name (Ian, 2026-12-22), and
+    # Charon's two halves by their digits (Ian, 2026-12-24).
+    results.append(("Cyrus 3's and Charon's rows name their hidden team",
                     hidden == {"galactic_boss_cyrus_distortion_world": "hidden team: Blades",
-                               "galactic_boss_cyrus_distortion_world_minds": "hidden team: Minds"}, str(hidden)))
+                               "galactic_boss_cyrus_distortion_world_minds": "hidden team: Minds",
+                               "scientist_charon_stark_mountain": "hidden team: 015464",
+                               "scientist_charon_stark_mountain_second": "hidden team: 329873"}, str(hidden)))
     # Every row carries its difficulty slot (the scorer's reading, or None),
     # and no row carries the retired first scoring system's old fight scale.
     results.append(("each row carries the difficulty slot and no old fight-scale score",
@@ -525,7 +542,6 @@ def check_pairs(results, root):
     import tempfile
     entries = trainers.pair_entries()
     rows = trainers.pair_rows(root)
-    by_label = {r["label"]: r for r in rows}
     files = set(trainers.stems(root))
     unmatched = sorted({st for p in entries for st in p["stems"] if st not in files})
     results.append(("every pair the finder names has a row, so the tab and the scores agree "

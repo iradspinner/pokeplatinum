@@ -45,15 +45,15 @@
             "gender": null
         },
         {
-            "species": "SPECIES_LIEPARD",
+            "species": "SPECIES_SNEASEL",
             "form": 0,
             "level": 23,
-            "item": "ITEM_MENTAL_HERB",
+            "item": "ITEM_NEVERMELTICE",
             "moves": [
-                "MOVE_THUNDER_WAVE",
-                "MOVE_FAKE_OUT",
-                "MOVE_FOUL_PLAY",
-                "MOVE_SNARL"
+                "MOVE_ICE_SHARD",
+                "MOVE_FAINT_ATTACK",
+                "MOVE_BRICK_BREAK",
+                "MOVE_SCREECH"
             ],
             "iv_scale": 200,
             "nature": "NATURE_HASTY",

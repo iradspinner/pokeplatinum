@@ -10,21 +10,21 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_NOCTOWL",
+            "species": "SPECIES_PIDGEOTTO",
             "form": 0,
             "level": 34,
-            "item": "ITEM_WIDE_LENS",
+            "item": "ITEM_SHARP_BEAK",
             "moves": [
-                "MOVE_HYPNOSIS",
-                "MOVE_AIR_SLASH",
-                "MOVE_PSYCHIC_NOISE",
-                "MOVE_ROOST"
+                "MOVE_AERIAL_ACE",
+                "MOVE_U_TURN",
+                "MOVE_STEEL_WING",
+                "MOVE_FEATHER_DANCE"
             ],
             "iv_scale": 220,
-            "nature": "NATURE_QUIRKY",
+            "nature": "NATURE_HASTY",
             "ball_seal": 0,
             "ability": 2,
-            "gender": "male"
+            "gender": null
         },
         {
             "species": "SPECIES_ARBOLIVA",

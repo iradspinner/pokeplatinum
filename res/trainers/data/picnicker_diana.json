@@ -41,6 +41,37 @@
             "gender": null
         },
         {
+            "species": "SPECIES_NIDORAN_F",
+            "form": 0,
+            "level": 12,
+            "item": "ITEM_PECHA_BERRY",
+            "moves": [
+                "MOVE_DOUBLE_KICK",
+                "MOVE_CLEAR_SMOG",
+                "MOVE_SCRATCH"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_CAREFUL",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_SNIVY",
+            "form": 0,
+            "level": 12,
+            "item": "ITEM_RAWST_BERRY",
+            "moves": [
+                "MOVE_MAGICAL_LEAF",
+                "MOVE_TACKLE"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_TIMID",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
             "species": "SPECIES_GLAMEOW",
             "form": 0,
             "level": 13,

@@ -168,7 +168,6 @@ def _screen_job(job):
         cut = [keys[i] for i in order[CUT:]]
         keys = [keys[i] for i in sorted(order[:CUT])]
     sixes, _scores, _M, moves = plteam.screen(st, keys, boss_keys, top=20)
-    lines = {f"p{i}": r["line"] for i, r in enumerate(recs)}
     top5 = {k for s in sixes[:TOP] for k in s}
     top20 = {k for s in sixes for k in s}
     members = []

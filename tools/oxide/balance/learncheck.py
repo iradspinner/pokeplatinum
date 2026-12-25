@@ -2086,53 +2086,53 @@ def rules_report(out=sys.stdout, worst=12):
         c7 = check7(v)
         fails = sorted((r for r in c7.values() if r["verdict"] == "fail"),
                        key=lambda r: (si(r["split"]), len(r["moves"]) - len(r["filler"]), r["family"]))
-        p(f"Check 7: " + _names(f"{_sp(r['family'])} ({r['split']}, {len(r['moves'])} moves, "
+        p("Check 7: " + _names(f"{_sp(r['family'])} ({r['split']}, {len(r['moves'])} moves, "
                                 f"{len(r['filler'])} filler)" for r in fails[:worst * 3]) + ".")
         c8 = check8(v)
         fails = sorted((r for r in c8.values() if r["verdict"] == "fail"),
                        key=lambda r: (-len(r["short"]), r["species"]))
-        p(f"\nCheck 8: " + _names(f"{_sp(r['species'])} ({', '.join(b + ': ' + str(len(r['bands'][b])) for b in r['short'])})"
+        p("\nCheck 8: " + _names(f"{_sp(r['species'])} ({', '.join(b + ': ' + str(len(r['bands'][b])) for b in r['short'])})"
                                  for r in fails[:worst * 3]) + ".")
         c9 = check9(v)
         fails = sorted((r for r in c9.values() if r["verdict"] == "fail"),
                        key=lambda r: (-(99 if r["gap"] is None else r["gap"]), r["family"]))
-        p(f"\nCheck 9: " + _names(
+        p("\nCheck 9: " + _names(
             f"{_sp(r['family'])} ({'none by 78' if r['first'] is None else move_name(r['first'][2]) + ' at ' + str(r['first'][1])})"
             for r in fails[:worst * 3]) + ".")
         c10 = check10(v)
         fails = sorted((r for r in c10.values() if r["verdict"] == "fail"),
                        key=lambda r: (len(r["types"]), r["species"]))
-        p(f"\nCheck 10: " + _names(
+        p("\nCheck 10: " + _names(
             f"{_sp(r['species'])} ({len(r['types'])}; Kaizo {len(r['kaizo'])})" for r in fails[:worst * 3]) + ".")
-        p(f"\nCheck 11: " + _names(f"{_sp(sp)}'s {move_name(mv)} {lv} (after {move_name(n)})"
+        p("\nCheck 11: " + _names(f"{_sp(sp)}'s {move_name(mv)} {lv} (after {move_name(n)})"
                                   for sp, lv, mv, n in check11(v)[:worst * 3]) + ".")
         c12 = check12(v)
         fails = sorted((r for r in c12.values() if r["verdict"] == "fail"), key=lambda r: r["species"])
-        p(f"\nCheck 12: " + _names(f"{_sp(r['species'])} ({len(r['early'])} early, {len(r['total'])} in all)"
+        p("\nCheck 12: " + _names(f"{_sp(r['species'])} ({len(r['early'])} early, {len(r['total'])} in all)"
                                   for r in fails[:worst * 3]) + ".")
-        p(f"\nCheck 13: " + _names(
+        p("\nCheck 13: " + _names(
             f"{_sp(pre)} to {_sp(t)}: {move_name(m)} {a}" + (f" and {b}" if b else "") + f" ({kind})"
             for kind, pre, t, m, a, b in check13(v)[:worst * 3]) + ".")
         c14 = check14(v)
         fails = sorted((r for r in c14.values() if r["verdict"] == "fail"), key=lambda r: (si(r["split"]), r["species"]))
-        p(f"\nCheck 14: " + _names(f"{_sp(r['species'])} ({', '.join(t.title() for t in r['missing'])})"
+        p("\nCheck 14: " + _names(f"{_sp(r['species'])} ({', '.join(t.title() for t in r['missing'])})"
                                   for r in fails[:worst * 3]) + ".")
-        p(f"\nCheck 15: " + (_names(_sp(s) for s in check15(v)) or "none") + ".")
+        p("\nCheck 15: " + (_names(_sp(s) for s in check15(v)) or "none") + ".")
         lv16 = [(sp, w, m) for sp, w, m, _r in check16(v) if w.startswith("level")]
-        p(f"\nCheck 16, level-up entries: " + (_names(f"{_sp(sp)} {move_name(m)} ({w})" for sp, w, m in lv16[:worst * 3]) or "none") + ".")
-        p(f"\nCheck 17: " + (_names(f"{_sp(sp)}'s {move_name(m)} {lv} (had from {lo})"
+        p("\nCheck 16, level-up entries: " + (_names(f"{_sp(sp)} {move_name(m)} ({w})" for sp, w, m in lv16[:worst * 3]) or "none") + ".")
+        p("\nCheck 17: " + (_names(f"{_sp(sp)}'s {move_name(m)} {lv} (had from {lo})"
                                     for sp, lv, m, lo in check17(v)[:worst * 3]) or "none") + ".")
-        p(f"\nCheck 18: " + (_names(f"{_sp(sp)}'s {move_name(m)} {lv}" for sp, lv, m, _k in check18(v)[:worst * 3]) or "none") + ".")
-        p(f"\nCheck 19: " + (_names(f"{_sp(sp)}'s {move_name(m)} {lv} ({a}%)"
+        p("\nCheck 18: " + (_names(f"{_sp(sp)}'s {move_name(m)} {lv}" for sp, lv, m, _k in check18(v)[:worst * 3]) or "none") + ".")
+        p("\nCheck 19: " + (_names(f"{_sp(sp)}'s {move_name(m)} {lv} ({a}%)"
                                     for sp, lv, m, a in check19(v)[:worst * 3]) or "none") + ".")
-        p(f"\nCheck 20: " + "; ".join(f"{_sp(pre)} to {_sp(t)} by {move_name(m)}: {how} ({verdict})"
+        p("\nCheck 20: " + "; ".join(f"{_sp(pre)} to {_sp(t)} by {move_name(m)}: {how} ({verdict})"
                                      for pre, m, t, how, verdict in check20(v)) + ".")
         c21 = check21(v)
-        p(f"\nCheck 21: " + (_names(_sp(s) for s, ms in sorted(c21.items()) if not ms) or "none") + ".")
+        p("\nCheck 21: " + (_names(_sp(s) for s, ms in sorted(c21.items()) if not ms) or "none") + ".")
         c22 = check22(v)
-        p(f"\nCheck 22: " + "; ".join(f"{k} {len(rows)}" for k, rows in c22.items()) + ".")
-        p(f"\nCheck 23: " + (_names(_sp(f) for f, ms in check23(v).items() if not ms) or "none") + ".")
-        p(f"\nCheck 24: " + (_names(
+        p("\nCheck 22: " + "; ".join(f"{k} {len(rows)}" for k, rows in c22.items()) + ".")
+        p("\nCheck 23: " + (_names(_sp(f) for f, ms in check23(v).items() if not ms) or "none") + ".")
+        p("\nCheck 24: " + (_names(
             f"{_sp(st)} in {split}'s split ({', '.join(_sp(t) + ' ' + str(w) for t, w in sorted(ws.items()))})"
             for st, split, ws, verdict in check24(v) if verdict == "fail") or "none") + ".")
     tm16 = [(sp, w, m) for sp, w, m, _r in check16(A) if not w.startswith("level")]
@@ -2340,7 +2340,7 @@ def report(out=sys.stdout):
         if v == "v3":
             p(f"\nv3's TM pass draft ({v3_tm_set_size()} in its set) carries: "
               + (", ".join(move_name(mv) for _s, mv in tms[v]) if tms[v] else "none of them") + ".")
-    p(f"\nThe tree's TM list carries: " + (", ".join(f"{label} {move_name(mv)}" for label, mv in tms[A])
+    p("\nThe tree's TM list carries: " + (", ".join(f"{label} {move_name(mv)}" for label, mv in tms[A])
                                            or "none of them") + ".")
 
 

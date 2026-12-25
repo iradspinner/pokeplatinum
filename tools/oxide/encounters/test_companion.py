@@ -125,10 +125,10 @@ def main():
     check("a new run starts at Barry 1, one team, for the starter chosen",
           v["next"]["key"] == "barry_1" and [t["stem"] for t in v["next"]["teams"]] == ["rival_route_201_turtwig"])
     v = g.show(save(variables={"VAR_FOLLOWER_RIVAL_STATE": 2, "VAR_ROUTE_202_STATE": 1}))
-    check("a script's win moves it on", v["next"]["label"] == "Youngster Tristan")
+    check("a script's win moves it on", v["next"]["label"] == "Bug Catcher Joey")
     v = g.show(save(variables={"VAR_FOLLOWER_RIVAL_STATE": 2, "VAR_ROUTE_202_STATE": 1},
-                    flags=beaten("TRAINER_YOUNGSTER_TRISTAN")))
-    check("a trainer's own flag moves it on", v["next"]["label"] == "Lass Natalie")
+                    flags=beaten("TRAINER_DUMMY_238")))
+    check("a trainer's own flag moves it on", v["next"]["label"] == "Youngster Tristan")
     v = g.show(save(split=1, badges=1))
     check("a badge passes every fight before it, the unseen ones named",
           v["next"]["key"] == "phobos_deimos_1" and "Lass Natalie" in v["passed"])
@@ -145,6 +145,13 @@ def main():
     again = C._in_fight(fight([minds], [], "SPECIES_DUSKNOIR"), {})
     check("the page keeps his team secret until Palkia is out, then shows it to the end",
           seen == [[False, True], [False, True], [True], [True]] and len(again["teams"]) == 2 and again["hidden"])
+    C._in_fight(None, {})
+    # Charon's six are drawn from two teams place by place (Ian, 2026-12-24),
+    # so one Pokemon out never rules the other team out.
+    charon = C.fight_view(next(f for f in fights if f["key"] == "charon"), {})
+    out = C._in_fight(fight([ids["TRAINER_SCIENTIST_CHARON_STARK_MOUNTAIN"]], [], "SPECIES_NIHILEGO"), {})
+    check("Charon shows both halves before the battle and all through it, as one battle against six",
+          charon["mixed"] and charon["size"] == 6 and len(charon["teams"]) == len(out["teams"]) == 2 and out["mixed"])
     C._in_fight(None, {})
     table = dict((f["key"], s) for f, s in C.standing(C.Save(save(
         split=8, badges=0x7F, flags=beaten("TRAINER_GALACTIC_GRUNT_MT_CORONET_TUNNEL_ROOM_1")))))
@@ -232,11 +239,13 @@ def main():
     g = Game()
     g.c._items = {"rows": {r["id"]: r for r in rows if r}}
     view = lambda v: {i["id"]: i for i in v["place"]["items"]}
-    v = view(g.show(save(split=1, badges=1)))
+    # School Kid Nani (321) stands on the road itself, so she is beaten before
+    # the way to the item opens at all. The ones left are off the road.
+    v = view(g.show(save(split=1, badges=1, flags=beaten("TRAINER_DUMMY_321"))))
     here = v[f"flag:{flags[north]}"]
     check("a trainer in the way of an item is named", here["beat_one"] == ["Aroma Lady Taylor", "Twins Liv & Liz"]
           or set(here["beat_one"]) == {"Aroma Lady Taylor", "Twins Liv & Liz"})
-    v = view(g.show(save(split=1, badges=1, flags=beaten("TRAINER_AROMA_LADY_TAYLOR"))))
+    v = view(g.show(save(split=1, badges=1, flags=beaten("TRAINER_DUMMY_321", "TRAINER_AROMA_LADY_TAYLOR"))))
     check("and once one is beaten it is within reach", v[f"flag:{flags[north]}"]["ready"])
     v = view(g.show(save(split=1, badges=1, flags=[flags[north]])))
     check("a picked-up item is taken", v[f"flag:{flags[north]}"]["had"])

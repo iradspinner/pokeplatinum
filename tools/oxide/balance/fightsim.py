@@ -1222,11 +1222,14 @@ class Battle:
     def speed(self, mon):
         """Speed as BattleSystem_CompareBattlerSpeed works it, in whole
         numbers: the calculator's figure (weather abilities and items in
-        it) at the Speed stage (sStatStageBoosts, truncated), then Quick
-        Feet's 1.5 with a status or else paralysis's quarter, then Tailwind."""
+        it) at the Speed stage (sStatStageBoosts, truncated), a Speed-halving
+        item, then Quick Feet's 1.5 with a status or else paralysis's
+        quarter, then Tailwind."""
         s = self.row_speed(mon)
         st = mon.stages["spe"]
         s = s * (10 + 5 * st) // 10 if st >= 0 else s * 10 // (10 - 5 * st)
+        if mon.side == "p" and (mon.item or mon.item_off) in SPEED_HALVING and mon.key[0] != "q":
+            s //= 2              # not in the player's rows, which are made with no item
         if mon.ability == "Quick Feet" and mon.status:
             s = s * 15 // 10
         elif mon.status == "par":
@@ -1313,9 +1316,9 @@ class Battle:
             mult *= 0.5
         if att.ability == "Guts" and att.status:
             mult *= 1.5
-        if att.ability == "Flash Fire" and mv.type == "Fire" and not att.flash_fire:
+        if att.ability == "Flash Fire" and not att.flash_fire and strikes_as_fire(self, att, mv):
             mult *= 2 / 3        # the calculator's row has Flash Fire always lit
-        elif att.gas_stash == "Flash Fire" and att.flash_fire and mv.type == "Fire":
+        elif att.gas_stash == "Flash Fire" and att.flash_fire and strikes_as_fire(self, att, mv):
             mult *= 1.5          # lit, it burns on under the gas (BATTLEMON_FLASH_FIRE); the twin's row lacks it
         if att.side == "p" and booster_fifth(self, att, mv):
             # The player's rows are item-free; a booster adds its fifth here.
@@ -2169,6 +2172,14 @@ def move_type_used(ability, mv, ivs, item, weather):
     if ability == "Liquid Voice" and mv.const in fightai.SOUND_MOVES:
         return "Water"
     return mv.type
+
+
+def strikes_as_fire(b, att, mv):
+    """Whether a move is Fire as the battle makes it, which is what lights
+    Flash Fire and what a lit one boosts (battleCtx->moveType): Weather Ball in
+    sun is, a Normalize user's Ember is not. Until 2026-12-24 the move's own
+    type was asked (Ian approved the fix)."""
+    return move_type_used(att.ability, mv, att.ivs, att.item or att.recycle, weather_now(b)) == "Fire"
 
 
 def form_twins(ff, pairs, hits_of, spread, whole_field, gas_twin):
@@ -4504,9 +4515,12 @@ def attack(b, att, mv, dfn, first):
             dmg = int(dmg * doubled_power(att, mv))
     if dmg <= 0:
         rollout_break(att, mv)       # an immunity stops the run (subscript_missed)
+        if crash_immune(b, att, dfn, mv):
+            _crash(b, att, dfn, mv)  # High Jump Kick into a Ghost (crash_loss)
+            return
         if dfn.ability in ZEROING and effectiveness(b.st["chart"], mv.type, dfn.types) > 0:
             reveal(dfn)              # an absorbing ability, Levitate or Wonder Guard took it
-            if dfn.ability == "Flash Fire" and mv.type == "Fire":
+            if dfn.ability == "Flash Fire" and strikes_as_fire(b, att, mv):
                 dfn.flash_fire = True
             absorb(b, att, dfn, mv)  # and a heal or a stage for the ones that give one
         return
@@ -4556,16 +4570,34 @@ def attack(b, att, mv, dfn, first):
     _after_attack(b, att, mv, dfn, first, dealt)
 
 
-def crash_loss(att, dfn, damage):
+def crash_immune(b, att, dfn, mv):
+    """Whether a crash move meets a type immune to it: the chart gives 0 and
+    so does the row, which a Scrappy user's does not. A Wonder Guard holder's
+    row reads 0 too, but the game crashes that one by the hit's damage."""
+    if mv.effect not in CRASH:
+        return False
+    rolls = b.rolls(att, dfn, mv)
+    return bool(rolls) and rolls[-1] <= 0 and effectiveness(b.st["chart"], mv.type, chart_types(dfn, mv)) == 0
+
+
+def crash_loss(att, dfn, damage, immune=False):
     """The HP a Jump Kick, High Jump Kick or Supercell Slam that failed to
     hit costs its user (subscript_crash_on_miss, called from every path of
     subscript_missed): half the damage its hit would have done to the
     target, type chart and same-type bonus in, which the effect script
-    worked out before the checks (so nothing against a type that is immune),
-    at most half the target's maximum HP; nothing for a Magic Guard holder.
+    worked out before the checks, at most half the target's maximum HP;
+    nothing for a Magic Guard holder. Against a type immune to the move
+    (crash_immune) that damage is 0 and the user loses the whole half of the
+    target's maximum HP: BtlCmd_CompareVarToVar compares without a sign, so
+    0 fails the script's test for a loss within the cap and the cap is taken.
+    Until 2026-12-24 an immune type cost nothing here (Ian approved the fix).
     Until 2026-10-15 a miss cost half the user's own maximum HP, and a
     Protect or a target in the air cost nothing (Ian approved the fix)."""
-    if att.ability == "Magic Guard" or not damage:
+    if att.ability == "Magic Guard":
+        return 0
+    if immune:
+        return engine_divide(dfn.maxhp, 2)
+    if not damage:
         return 0
     return min(engine_divide(damage, 2), engine_divide(dfn.maxhp, 2))
 
@@ -4586,6 +4618,9 @@ def _crash(b, att, dfn, mv):
     """fightsim's own battle: a crash move that failed to hit, its damage
     rolled with a critical hit at its odds (crash_loss)."""
     if mv.effect not in CRASH or att.ability == "Magic Guard":
+        return
+    if crash_immune(b, att, dfn, mv):
+        hurt(b, att, crash_loss(att, dfn, 0, immune=True))
         return
     crit = b.rng.random() < crit_rate(b, att, dfn, mv)
     hurt(b, att, crash_loss(att, dfn, b.damage(att, dfn, mv, crit=crit) or 0))
@@ -4948,7 +4983,7 @@ def _attack_hits(b, att, mv, dfn, first, hits):
     if rolls[-1] <= 0:
         if dfn.ability in ZEROING and effectiveness(b.st["chart"], mv.type, dfn.types) > 0:
             reveal(dfn)
-            if dfn.ability == "Flash Fire" and mv.type == "Fire":
+            if dfn.ability == "Flash Fire" and strikes_as_fire(b, att, mv):
                 dfn.flash_fire = True
             absorb(b, att, dfn, mv)
         return None
@@ -9505,8 +9540,11 @@ def _end_of_turn_mon(b, side, m):
     if m.aqua_ring and not heal_blocked(m):
         heal(m, m.maxhp // 16)
     # Speed Boost (BattleSystem_TriggerTurnEndAbility): +1 Speed at each
-    # turn's end but the one it came in on.
-    if m.ability == "Speed Boost" and m.turns_in > 0:
+    # turn's end but that of the turn it switched in during, whose turns_in
+    # is still -1 here (switch_in). A lead and a knockout's replacement start
+    # at 0 and are boosted on their first turn. Until 2026-12-24 every one
+    # came a turn late (Ian saw it in a blind trial and approved the fix).
+    if m.ability == "Speed Boost" and m.turns_in >= 0:
         change_stages(m, {"spe": 1})
     elif m.ability == "Moody":
         moody(b, m)
@@ -10630,6 +10668,16 @@ def player_moves(rec, can_names, tiers, types):
 # 2026-10-20).
 BOOSTER_TYPE = {it: t for t, items in TYPE_BOOSTERS.items() for it in items}
 
+# The items that halve their holder's Speed whatever else is going on
+# (sSpeedHalvingItemEffects in src/battle/battle_lib.c, which no Klutz,
+# Embargo or Magic Room turns off). A trainer's Speeds come from the
+# calculator with the item in them, and the player's are made with none, so
+# Battle.speed halves the player's. Until 2026-12-24 the scorer neither handed
+# one out nor counted it, and in Saturn 2's Trick Room that cost one of Ian's
+# sixes 35 wins in 60 (Ian approved the fix on 2026-12-24).
+SPEED_HALVING = frozenset({"Iron Ball", "Macho Brace", "Power Weight", "Power Bracer", "Power Belt", "Power Lens",
+                           "Power Band", "Power Anklet"})
+
 # The abilities and moves whose type the battle sets as the move is used
 # (move_type_used), so a booster's fifth goes by that type and not by the
 # move's own; any other move keeps its own type, which is read at no cost.
@@ -10745,8 +10793,8 @@ def plate_form(rec, poks):
 
 @functools.lru_cache(maxsize=None)
 def player_items(split):
-    """{"boosters": {type: item}, "Leftovers": copies, "Sitrus Berry": copies}
-    by the split's end: field items, gifts and the items a trainer gives
+    """{"boosters": {type: item}, "Leftovers": copies, "Sitrus Berry": copies,
+    "Macho Brace": copies} by the split's end: field items, gifts and the items a trainer gives
     straight after the win (step 10's rewards) once each, mart items
     without limit."""
     from ..encounters import calc_trainers
@@ -10773,7 +10821,49 @@ def player_items(split):
         if have:
             boosters[t] = have[0]
     count = lambda i: 99 if i in marts else finds.get(i, 0)
-    return {"boosters": boosters, "Leftovers": count("Leftovers"), "Sitrus Berry": count("Sitrus Berry")}
+    return {"boosters": boosters, "Leftovers": count("Leftovers"), "Sitrus Berry": count("Sitrus Berry"),
+            "Macho Brace": count("Macho Brace")}
+
+
+def start_speed(st, key, weather=None, item=None):
+    """A Pokemon's Speed as a fight starts, in this weather, with the item the
+    player hands it counted (Battle.speed's figure at no stages)."""
+    n = st["speed"].get((weather, key)) or st["speed"].get((None, key)) or 1
+    return max(1, n // 2) if item in SPEED_HALVING else n
+
+
+def brace_for(st, team):
+    """Who holds the Macho Brace in a permanent Trick Room, where the slower
+    Pokemon moves first: the member it takes ahead of the most of the
+    trainer's Pokemon, the strongest on a tie, or None if it takes no one
+    ahead of any."""
+    foes = {k for keys in st.get("bosses") or () for k in keys}
+    w = st.get("base_weather")
+    them = [start_speed(st, e, w) for e in foes]
+
+    def gain(k):
+        full, half = start_speed(st, k, w), start_speed(st, k, w, "Macho Brace")
+        return sum(half < n <= full for n in them)
+    best = max(team, key=lambda k: (gain(k), sum(st["info"][k]["stats"].values())), default=None)
+    return best if best is not None and gain(best) else None
+
+
+def boosters_for(stock, members):
+    """{type: item} of the type boosters a run has for these members. Where
+    the stock counts its copies ("copies", {item: count}), one a member of
+    the team evolved holding is gone (the game takes it), and that type's
+    next item stands in for it, if the run has one."""
+    boosters = dict(stock["boosters"])
+    if stock.get("copies"):
+        from ..encounters import calc_trainers
+        used = [calc_trainers._item_name(it) for m in members for it in m.get("evolved_with") or ()]
+        left = collections.Counter(stock["copies"])
+        left.subtract(used)
+        for t, it in stock["boosters"].items():
+            if it in used and left[it] <= 0:
+                boosters.pop(t)
+                boosters.update({t: i for i in reversed(TYPE_BOOSTERS[t]) if left[i] > 0})
+    return boosters
 
 
 def assign_items(st, team):
@@ -10781,24 +10871,20 @@ def assign_items(st, team):
     attack when that type's booster is in reach and not yet given, else
     Leftovers, else a Sitrus Berry, while copies last; strongest first. A
     state may name its own stock (st["item_stock"], in player_items' form),
-    as a real run's items (plstep3). Where the stock counts its booster
-    copies ("copies", {item: count}), one a member of the team evolved
-    holding is gone (the game takes it), so it is not handed out as well."""
+    as a real run's items (plstep3). In a permanent Trick Room the Macho
+    Brace goes out first, once the run has it (brace_for). An item a member
+    evolved holding is not handed out as well (boosters_for)."""
     stock = st.get("item_stock") or player_items(st["split"])
-    boosters = dict(stock["boosters"])
-    if stock.get("copies"):
-        from ..encounters import calc_trainers
-        left = collections.Counter(stock["copies"])
-        used = {calc_trainers._item_name(it) for k in team for it in st["pokemon"][k].get("evolved_with") or ()}
-        left.subtract(calc_trainers._item_name(it) for k in team for it in st["pokemon"][k].get("evolved_with") or ())
-        for t, it in stock["boosters"].items():
-            if it in used and left[it] <= 0:
-                boosters.pop(t)
-                boosters.update({t: i for i in reversed(TYPE_BOOSTERS[t]) if left[i] > 0})
+    boosters = boosters_for(stock, [st["pokemon"][k] for k in team] if stock.get("copies") else [])
     left = {"Leftovers": stock["Leftovers"], "Sitrus Berry": stock["Sitrus Berry"]}
     out = {}
+    slow = brace_for(st, team) if st.get("trick_room") and stock.get("Macho Brace") else None
+    if slow is not None:
+        out[slow] = "Macho Brace"
     order = sorted(team, key=lambda k: -sum(st["info"][k]["stats"].values()))
     for k in order:
+        if k in out:
+            continue
         types = [t.title() for t in st["info"][k].get("types") or []]
         # Its same-type attacks, best first: the first whose booster is free.
         stab = sorted((m for m in st["moves"][k] if move(m).damaging() and move(m).type in types),
@@ -10815,6 +10901,12 @@ def assign_items(st, team):
         else:
             out[k] = None
     return out
+
+
+def team_items(st, team):
+    """What each of the player's team holds: the state's own items (a
+    hand-played line's, plstep3), or else the scorer's rule."""
+    return st["held"] if "held" in st else assign_items(st, team) if "split" in st else {}
 
 
 def _power(name, rec, blob):

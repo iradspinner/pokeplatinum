@@ -260,9 +260,9 @@ def damage_of(b, att, dfn, mv, crit, top, roll=None, share=None):
         mult *= 0.5
     if att.ability == "Guts" and att.status:
         mult *= 1.5
-    if att.ability == "Flash Fire" and mv.type == "Fire" and not att.flash_fire:
+    if att.ability == "Flash Fire" and not att.flash_fire and fs.strikes_as_fire(b, att, mv):
         mult *= 2 / 3        # the calculator's row has Flash Fire always lit (fightsim's Battle.damage)
-    elif att.gas_stash == "Flash Fire" and att.flash_fire and mv.type == "Fire":
+    elif att.gas_stash == "Flash Fire" and att.flash_fire and fs.strikes_as_fire(b, att, mv):
         mult *= 1.5          # lit, it burns on under the gas (BATTLEMON_FLASH_FIRE); the twin's row lacks it
     if att.side == "p" and fs.booster_fifth(b, att, mv):
         # The player's own booster, its rows item-free (fightsim.booster_fifth,
@@ -641,7 +641,7 @@ def multi_hit(b, att, mv, dfn, first, hits, trainer):
     if rolls[-1] <= 0:
         if dfn.ability in fs.ZEROING and fs.effectiveness(b.st["chart"], mv.type, dfn.types) > 0:
             fs.reveal(dfn)
-            if dfn.ability == "Flash Fire" and mv.type == "Fire":
+            if dfn.ability == "Flash Fire" and fs.strikes_as_fire(b, att, mv):
                 dfn.flash_fire = True
             fs.absorb(b, att, dfn, mv)
         return None
@@ -705,12 +705,16 @@ def crash(b, att, dfn, mv):
     """A Jump Kick, High Jump Kick or Supercell Slam that failed to hit, on
     an accuracy miss, a Protect or a target in the air: its user loses half
     the damage the hit would have done, at most half the target's maximum
-    HP (fightsim.crash_loss). The hit's critical hit and damage roll come
+    HP, and that whole half against a type immune to the move, which needs
+    no dice (fightsim.crash_loss). The hit's critical hit and damage roll come
     from the battle's dice the other way about from a hit's: a crit or a
     high roll is bad luck for the player when its own Pokemon crashes, and
     good luck when the trainer's does."""
     if mv.effect not in fs.CRASH or att.ability == "Magic Guard":
         return                   # Jump Kick's kind and Axe Kick (fightsim.CRASH)
+    if fs.crash_immune(b, att, dfn, mv):
+        fs.hurt(b, att, fs.crash_loss(att, dfn, 0, immune=True))
+        return
     mine = player(att)
     rate = fs.crit_rate(b, att, dfn, mv)
     crit = rate > 0 and (b.dice.bad("crit", rate) if mine else b.dice.good(rate, "crit"))
@@ -933,9 +937,12 @@ def attack(b, att, mv, dfn, first):
             dmg = int(dmg * fs.doubled_power(att, mv))
     if dmg <= 0:
         fs.rollout_break(att, mv)    # an immunity ends a Rollout run (fightsim.rollout_break)
+        if fs.crash_immune(b, att, dfn, mv):
+            crash(b, att, dfn, mv)   # High Jump Kick into a Ghost (fightsim.crash_loss)
+            return
         if dfn.ability in fs.ZEROING and fs.effectiveness(b.st["chart"], mv.type, dfn.types) > 0:
             fs.reveal(dfn)           # an absorbing ability, Levitate or Wonder Guard took it
-            if dfn.ability == "Flash Fire" and mv.type == "Fire":
+            if dfn.ability == "Flash Fire" and fs.strikes_as_fire(b, att, mv):
                 dfn.flash_fire = True
             fs.absorb(b, att, dfn, mv)   # and a heal or a stage for the ones that give one
         return
@@ -2269,9 +2276,7 @@ class Search:
 
 def make_battle(st, team, boss_keys, flags, lead):
     pm = [fs.Mon(k, st["pokemon"][k], st["info"][k], st["moves"][k], "p") for k in team]
-    # Held items by the scorer's own rule, unless the state names them (a
-    # hand-played line's items, plstep3).
-    held = st["held"] if "held" in st else fs.assign_items(st, team) if "split" in st else {}
+    held = fs.team_items(st, team)
     for m in pm:
         fs.hold(st, m, held.get(m.key))      # a Plate types its Judgment (fightsim.hold)
     bm = [fs.Mon(k, st["pokemon"][k], st["info"][k], st["moves"][k], "b") for k in boss_keys]

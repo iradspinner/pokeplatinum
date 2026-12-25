@@ -2,6 +2,7 @@
 @ Byte-exact but machine-shaped: labels are offsets and operands are mostly
 @ numbers. Rewrite in the repo's idiom when this map gets proper attention.
 #include "macros/scrcmd.inc"
+#include "res/text/bank/common_strings.h"
 
 
     ScriptEntry Battles_Entry0
@@ -1019,6 +1020,7 @@ Battles_0FC1:
     GetApproachingTrainerID 0, VAR_0x800C
     SetVarFromVar VAR_0x8004, VAR_0x800C
     SetTrainerFlag 32772
+    Call Battles_CharonsCode
     @ place_rewards.py: hook begin
     Call Battles_TrainerRewards
     @ place_rewards.py: hook end
@@ -1051,6 +1053,11 @@ Battles_101C:
     GetApproachingTrainerID 1, VAR_0x800C
     SetVarFromVar VAR_0x8005, VAR_0x800C
     SetTrainerFlag 32773
+    Call Battles_CharonsCode
+    SetVarFromVar VAR_0x8004, VAR_0x8005
+    Call Battles_CharonsCode
+    GetApproachingTrainerID 0, VAR_0x800C
+    SetVarFromVar VAR_0x8004, VAR_0x800C
     @ place_rewards.py: hook begin
     Call Battles_TrainerRewards
     GetApproachingTrainerID 1, VAR_0x800C
@@ -1090,6 +1097,11 @@ Battles_10A1:
     GetApproachingTrainerID 1, VAR_0x800C
     SetVarFromVar VAR_0x8005, VAR_0x800C
     SetTrainerFlag 32773
+    Call Battles_CharonsCode
+    SetVarFromVar VAR_0x8004, VAR_0x8005
+    Call Battles_CharonsCode
+    GetApproachingTrainerID 0, VAR_0x800C
+    SetVarFromVar VAR_0x8004, VAR_0x800C
     @ place_rewards.py: hook begin
     Call Battles_TrainerRewards
     GetApproachingTrainerID 1, VAR_0x800C
@@ -1125,6 +1137,7 @@ Battles_118A:
     PrintTrainerDialogue 32772, 32769
     WaitButton
     CloseMessage
+    Call Battles_CharonsCode
     @ place_rewards.py: hook begin
     Call Battles_TrainerRewards
     @ place_rewards.py: hook end
@@ -1138,6 +1151,7 @@ Battles_11A2:
     CompareVarToValue VAR_0x800C, 0
     GoToIf 1, Battles_11DA
     SetTrainerFlag 32772
+    Call Battles_CharonsCode
     @ place_rewards.py: hook begin
     Call Battles_TrainerRewards
     @ place_rewards.py: hook end
@@ -1183,6 +1197,33 @@ Battles_1232:
 Battles_Movement_1252:
     RevealTrainer 1
     EndMovement
+
+@ Oxide: six optional Ace Trainers of the Battle Zone each hold one digit of the
+@ number that names Charon's hidden six (Ian, 2026-12-24;
+@ docs/oxide/charon-build.md). The slip is read out after the win, with the
+@ trainer in VAR_0x8004, and again each time the beaten trainer is talked to.
+Battles_CharonsCode:
+    SetVar VAR_0x8006, 1
+    GoToIfEq VAR_0x8004, TRAINER_ACE_TRAINER_DEANNA, Battles_CharonsCodeSlip
+    SetVar VAR_0x8006, 2
+    GoToIfEq VAR_0x8004, TRAINER_ACE_TRAINER_QUINN, Battles_CharonsCodeSlip
+    SetVar VAR_0x8006, 3
+    GoToIfEq VAR_0x8004, TRAINER_ACE_TRAINER_SAUL, Battles_CharonsCodeSlip
+    SetVar VAR_0x8006, 4
+    GoToIfEq VAR_0x8004, TRAINER_ACE_TRAINER_MIKAYLA, Battles_CharonsCodeSlip
+    SetVar VAR_0x8006, 5
+    GoToIfEq VAR_0x8004, TRAINER_ACE_TRAINER_JOSE, Battles_CharonsCodeSlip
+    SetVar VAR_0x8006, 6
+    GoToIfEq VAR_0x8004, TRAINER_ACE_TRAINER_SANDRA, Battles_CharonsCodeSlip
+    Return
+
+Battles_CharonsCodeSlip:
+    GetCharonDigit VAR_0x8006, VAR_RESULT
+    BufferNumber 0, VAR_0x8006
+    BufferNumber 1, VAR_RESULT
+    Message CommonStrings_Text_CharonsCode
+    CloseMessage
+    Return
 
 @ place_rewards.py: trainer rewards (begin)
 @ Written by tools/oxide/place_rewards.py from docs/oxide/reward-placements.tsv;
@@ -1230,9 +1271,12 @@ Battles_TrainerRewards:
     GoToIfEq VAR_0x8004, TRAINER_SKIER_LEXIE, Battles_TrainerReward_SkierLexie
     GoToIfEq VAR_0x8004, TRAINER_SWIMMER_ADRIAN, Battles_TrainerReward_SwimmerAdrian
     GoToIfEq VAR_0x8004, TRAINER_SWIMMER_CRYSTAL, Battles_TrainerReward_SwimmerCrystal
+    GoToIfEq VAR_0x8004, TRAINER_SWIMMER_EVAN, Battles_TrainerReward_SwimmerEvan
     GoToIfEq VAR_0x8004, TRAINER_SWIMMER_JESSICA, Battles_TrainerReward_SwimmerJessica
     GoToIfEq VAR_0x8004, TRAINER_SWIMMER_MALLORY, Battles_TrainerReward_SwimmerMallory
+    GoToIfEq VAR_0x8004, TRAINER_SWIMMER_MARY, Battles_TrainerReward_SwimmerMary
     GoToIfEq VAR_0x8004, TRAINER_SWIMMER_SAM, Battles_TrainerReward_SwimmerSam
+    GoToIfEq VAR_0x8004, TRAINER_SWIMMER_SHELTIN, Battles_TrainerReward_SwimmerSheltin
     GoToIfEq VAR_0x8004, TRAINER_TUBER_HOLLY, Battles_TrainerReward_TuberHolly
     GoToIfEq VAR_0x8004, TRAINER_TUBER_MARIEL, Battles_TrainerReward_TuberMariel
     GoToIfEq VAR_0x8004, TRAINER_TUBER_TRENTON, Battles_TrainerReward_TuberTrenton
@@ -1696,6 +1740,17 @@ Battles_TrainerReward_SwimmerCrystal:
     CloseMessage
     Return
 
+@ TRAINER_SWIMMER_EVAN: ITEM_DRAGON_SCALE x1, under FLAG_UNUSED_0x03D7
+Battles_TrainerReward_SwimmerEvan:
+    GoToIfSet FLAG_UNUSED_0x03D7, Battles_TrainerRewardsDone
+    SetVar VAR_0x8004, ITEM_DRAGON_SCALE
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
+    Common_GiveItemQuantity
+    SetFlag FLAG_UNUSED_0x03D7
+    CloseMessage
+    Return
+
 @ TRAINER_SWIMMER_JESSICA: ITEM_MIRROR_HERB x1, under FLAG_UNUSED_0x02D2
 Battles_TrainerReward_SwimmerJessica:
     GoToIfSet FLAG_UNUSED_0x02D2, Battles_TrainerRewardsDone
@@ -1718,6 +1773,17 @@ Battles_TrainerReward_SwimmerMallory:
     CloseMessage
     Return
 
+@ TRAINER_SWIMMER_MARY: ITEM_DEEPSEASCALE x1, under FLAG_UNUSED_0x03D8
+Battles_TrainerReward_SwimmerMary:
+    GoToIfSet FLAG_UNUSED_0x03D8, Battles_TrainerRewardsDone
+    SetVar VAR_0x8004, ITEM_DEEPSEASCALE
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
+    Common_GiveItemQuantity
+    SetFlag FLAG_UNUSED_0x03D8
+    CloseMessage
+    Return
+
 @ TRAINER_SWIMMER_SAM: ITEM_HM07 x1, under FLAG_UNUSED_0x02D4
 Battles_TrainerReward_SwimmerSam:
     GoToIfSet FLAG_UNUSED_0x02D4, Battles_TrainerRewardsDone
@@ -1726,6 +1792,17 @@ Battles_TrainerReward_SwimmerSam:
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
     Common_GiveItemQuantity
     SetFlag FLAG_UNUSED_0x02D4
+    CloseMessage
+    Return
+
+@ TRAINER_SWIMMER_SHELTIN: ITEM_DEEPSEATOOTH x1, under FLAG_UNUSED_0x03D9
+Battles_TrainerReward_SwimmerSheltin:
+    GoToIfSet FLAG_UNUSED_0x03D9, Battles_TrainerRewardsDone
+    SetVar VAR_0x8004, ITEM_DEEPSEATOOTH
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
+    Common_GiveItemQuantity
+    SetFlag FLAG_UNUSED_0x03D9
     CloseMessage
     Return
 

@@ -6,6 +6,7 @@
 #include "generated/genders.h"
 #include "generated/natures.h"
 #include "generated/trainer_message_types.h"
+#include "generated/trainers.h"
 
 #include "struct_defs/trainer.h"
 
@@ -21,9 +22,26 @@
 #include "pokemon.h"
 #include "savedata.h"
 #include "savedata_misc.h"
+#include "save_player.h"
 #include "string_gf.h"
+#include "trainer_info.h"
 
-static void TrainerData_BuildParty(FieldBattleDTO *dto, int battler, enum HeapID heapID);
+// Platinum Oxide: Charon's hidden number (Ian, 2026-12-24;
+// docs/oxide/charon-build.md). Each of his six places holds one of two Pokemon,
+// the first from TRAINER_SCIENTIST_CHARON_STARK_MOUNTAIN and the second from
+// the trainer after it, and each Pokemon stands for a digit. This table is the
+// digits, in the same order as the two trainers' parties.
+static const u8 sCharonDigits[MAX_PARTY_SIZE][2] = {
+    { 0, 3 }, // Nihilego, Ferrothorn
+    { 1, 2 }, // Galarian Articuno, Porygon2
+    { 5, 9 }, // Starmie, Ninetales
+    { 4, 8 }, // Machamp, Grapploct
+    { 6, 7 }, // Volcarona, Regirock
+    { 4, 3 }, // Metagross, Galarian Moltres
+};
+
+static int Charon_PlacePick(const SaveData *saveData, int place);
+static void TrainerData_BuildParty(FieldBattleDTO *dto, int battler, const SaveData *saveData, enum HeapID heapID);
 
 void Trainer_Encounter(FieldBattleDTO *dto, const SaveData *saveData, enum HeapID heapID)
 {
@@ -57,7 +75,7 @@ void Trainer_Encounter(FieldBattleDTO *dto, const SaveData *saveData, enum HeapI
             String_Free(trainerName);
         }
 
-        TrainerData_BuildParty(dto, i, heapID);
+        TrainerData_BuildParty(dto, i, saveData, heapID);
     }
 
     dto->battleType |= trdata.header.battleType;
@@ -273,13 +291,37 @@ static u32 TrainerMon_Personality(u16 ivScaleField, u16 level, u16 species, int 
 }
 
 /**
+ * @brief Which of its two Pokemon one of Charon's places holds in this save.
+ *
+ * It is one bit of the half of the player's ID that the game never shows,
+ * which is rolled once when the save is started, so a reset or a lost battle
+ * meets the same six and nothing new is stored. Bit 0 of that half is Cyrus's
+ * (ScrCmd_GetHiddenTeam), so Charon's places start at bit 1.
+ *
+ * @param place         The place in his party, from 0.
+ * @return 0 for the first Pokemon of the place, 1 for the second.
+ */
+static int Charon_PlacePick(const SaveData *saveData, int place)
+{
+    u32 id = TrainerInfo_ID(SaveData_GetTrainerInfo((SaveData *)saveData));
+
+    return (id >> (16 + 1 + place)) & 1;
+}
+
+int Trainer_CharonDigit(const SaveData *saveData, int place)
+{
+    return sCharonDigits[place][Charon_PlacePick(saveData, place)];
+}
+
+/**
  * @brief Build the party for a trainer as loaded in the FieldBattleDTO struct.
  *
  * @param dto  The parent FieldBattleDTO struct containing trainer data.
  * @param battler       Which battler's party is to be loaded.
+ * @param saveData      Save data, which decides Charon's hidden team.
  * @param heapID        Heap on which to perform any allocations.
  */
-static void TrainerData_BuildParty(FieldBattleDTO *dto, int battler, enum HeapID heapID)
+static void TrainerData_BuildParty(FieldBattleDTO *dto, int battler, const SaveData *saveData, enum HeapID heapID)
 {
     // must make declarations C89-style to match
     void *buf;
@@ -296,6 +338,23 @@ static void TrainerData_BuildParty(FieldBattleDTO *dto, int battler, enum HeapID
     mon = Pokemon_New(heapID);
 
     Trainer_LoadParty(dto->trainerIDs[battler], buf);
+
+    // Platinum Oxide: Charon's six are drawn from two parties, place by place.
+    // Both are full parties of six with moves and items.
+    if (dto->trainerIDs[battler] == TRAINER_SCIENTIST_CHARON_STARK_MOUNTAIN) {
+        TrainerMonWithMovesAndItem *picked = (TrainerMonWithMovesAndItem *)buf;
+        TrainerMonWithMovesAndItem *second = Heap_Alloc(heapID, sizeof(TrainerMonWithMovesAndItem) * MAX_PARTY_SIZE);
+
+        Trainer_LoadParty(TRAINER_SCIENTIST_CHARON_STARK_MOUNTAIN_SECOND, second);
+
+        for (i = 0; i < MAX_PARTY_SIZE; i++) {
+            if (Charon_PlacePick(saveData, i)) {
+                picked[i] = second[i];
+            }
+        }
+
+        Heap_Free(second);
+    }
 
     // determine which magic gender-specific modifier to use for the RNG function
     genderMod = TrainerClass_Gender(dto->trainer[battler].header.trainerType) == GENDER_FEMALE

@@ -31,10 +31,10 @@
             "level": 65,
             "item": "ITEM_BLACK_BELT",
             "moves": [
-                "MOVE_FAKE_OUT",
-                "MOVE_CLOSE_COMBAT",
-                "MOVE_BULLET_PUNCH",
-                "MOVE_KNOCK_OFF"
+                "MOVE_CROSS_CHOP",
+                "MOVE_IRON_HEAD",
+                "MOVE_BULLDOZE",
+                "MOVE_WHIRLWIND"
             ],
             "iv_scale": 255,
             "nature": "NATURE_ADAMANT",

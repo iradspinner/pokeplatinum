@@ -114,9 +114,11 @@ CROSSINGS = [
     ("Roark", "ROUTE_202", "SANDGEM_TOWN", "JUBILIFE_CITY"),
     ("Roark", "ROUTE_203", "JUBILIFE_CITY", "OREBURGH_GATE_1F"),
     ("Roark", "OREBURGH_GATE_1F", "ROUTE_203", "OREBURGH_CITY"),
+    ("Roark", "OREBURGH_MINE_B1F", "OREBURGH_CITY", "OREBURGH_MINE_B2F"),
     ("Roark", "OREBURGH_MINE_B2F", "OREBURGH_MINE_B1F", "@LOCALID_ROARK"),
     ("Roark", "OREBURGH_CITY_GYM", "OREBURGH_CITY", "@LOCALID_ROARK"),
     ("Gardenia", "ROUTE_204_SOUTH", "JUBILIFE_CITY", "RAVAGED_PATH|ROUTE_204_NORTH"),
+    ("Gardenia", "RAVAGED_PATH", "ROUTE_204_SOUTH", "ROUTE_204_NORTH"),
     ("Gardenia", "ROUTE_204_NORTH", "RAVAGED_PATH|ROUTE_204_SOUTH", "FLOAROMA_TOWN"),
     ("Gardenia", "ROUTE_205_SOUTH", "FLOAROMA_TOWN", "VALLEY_WINDWORKS_OUTSIDE"),
     ("Gardenia", "VALLEY_WINDWORKS_BUILDING", "VALLEY_WINDWORKS_OUTSIDE", "@LOCALID_MARS"),
@@ -130,6 +132,7 @@ CROSSINGS = [
      "TEAM_GALACTIC_ETERNA_BUILDING_4F"),
     ("Fantina", "ROUTE_206", "ETERNA_CITY|ROUTE_206_CYCLING_ROAD_NORTH_GATE", "ROUTE_207"),
     ("Fantina", "ROUTE_207", "ROUTE_206", "MT_CORONET_1F_SOUTH"),
+    ("Fantina", "MT_CORONET_1F_SOUTH", "ROUTE_207", "ROUTE_208"),
     ("Fantina", "ROUTE_208", "MT_CORONET_1F_SOUTH", "HEARTHOME_CITY|ROUTE_208_GATE_TO_HEARTHOME_CITY"),
     ("Maylene", "ROUTE_209", "HEARTHOME_CITY|ROUTE_209_GATE_TO_HEARTHOME_CITY", "SOLACEON_TOWN"),
     ("Maylene", "ROUTE_210_SOUTH", "SOLACEON_TOWN", "ROUTE_215"),
@@ -389,6 +392,12 @@ def trainer_ids():
     return {t["constant"]: tr_id for tr_id, t in data.oxide_trainers().items()}
 
 
+# Where somebody walks behind the player all the way, by the map's script. The
+# field moves refuse to climb or surf then ("scripts_field_moves"), so the way
+# is the one on foot.
+FOLLOWED = {"STARK_MOUNTAIN_ROOM_2"}
+
+
 def crossing(split, header, src, dst):
     """[(trainer object, verdict)] for one crossing. The verdict is
     'required' or 'avoidable' (a trainer on HONOUR_REQUIRED is required once
@@ -396,7 +405,7 @@ def crossing(split, header, src, dst):
     near it on this crossing (it belongs to a later one); or 'no path',
     when even with no trainer in the way the ends do not connect, which is
     a limit of the model worth reading."""
-    f = Field(header, split)
+    f = Field(header, split, abilities(split) - {"rock_climb", "surf"} if header in FOLLOWED else None)
     start, goal = f.ends(src), f.ends(dst)
     if not start or not goal:
         raise ValueError(f"{header}: no tiles for {src if not start else dst}")

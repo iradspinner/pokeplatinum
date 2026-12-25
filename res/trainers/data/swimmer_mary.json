@@ -42,22 +42,6 @@
             "ability": 1
         },
         {
-            "species": "SPECIES_LAPRAS",
-            "form": 0,
-            "level": 46,
-            "item": "ITEM_SITRUS_BERRY",
-            "moves": [
-                "MOVE_ICE_BEAM",
-                "MOVE_SURF",
-                "MOVE_THUNDERBOLT",
-                "MOVE_SING"
-            ],
-            "iv_scale": 221,
-            "nature": "NATURE_QUIET",
-            "ball_seal": 0,
-            "ability": 3
-        },
-        {
             "species": "SPECIES_PRIMARINA",
             "form": 0,
             "level": 46,

@@ -124,7 +124,8 @@
             "MOVE_HELPING_HAND"
         ],
         "egg_moves": [
-            "MOVE_MEMENTO"
+            "MOVE_MEMENTO",
+            "MOVE_HEAT_WAVE"
         ]
     },
     "evolutions": [],
@@ -147,57 +148,57 @@
         "trainer_pos_m": 8,
         "pokemon_pos_m": 22,
         "en": {
-            "name": "G-MOLTRES",
+            "name": "MOLTRES",
             "category": "Malevolent Pokémon",
             "entry_text": [
-                "The sinister flame it trails saps\n",
-                "the will of anyone caught in its\n",
-                "shadow."
+                "A Galarian form. Its sinister flame\n",
+                "saps the will of anyone caught in\n",
+                "its shadow."
             ]
         },
         "fr": {
-            "name": "G-MOLTRES",
+            "name": "MOLTRES",
             "category": "Malevolent Pokémon",
             "entry_text": [
-                "The sinister flame it trails saps\n",
-                "the will of anyone caught in its\n",
-                "shadow."
+                "A Galarian form. Its sinister flame\n",
+                "saps the will of anyone caught in\n",
+                "its shadow."
             ]
         },
         "de": {
-            "name": "G-MOLTRES",
+            "name": "MOLTRES",
             "category": "Malevolent Pokémon",
             "entry_text": [
-                "The sinister flame it trails saps\n",
-                "the will of anyone caught in its\n",
-                "shadow."
+                "A Galarian form. Its sinister flame\n",
+                "saps the will of anyone caught in\n",
+                "its shadow."
             ]
         },
         "it": {
-            "name": "G-MOLTRES",
+            "name": "MOLTRES",
             "category": "Malevolent Pokémon",
             "entry_text": [
-                "The sinister flame it trails saps\n",
-                "the will of anyone caught in its\n",
-                "shadow."
+                "A Galarian form. Its sinister flame\n",
+                "saps the will of anyone caught in\n",
+                "its shadow."
             ]
         },
         "es": {
-            "name": "G-MOLTRES",
+            "name": "MOLTRES",
             "category": "Malevolent Pokémon",
             "entry_text": [
-                "The sinister flame it trails saps\n",
-                "the will of anyone caught in its\n",
-                "shadow."
+                "A Galarian form. Its sinister flame\n",
+                "saps the will of anyone caught in\n",
+                "its shadow."
             ]
         },
         "jp": {
-            "name": "G-MOLTRES",
+            "name": "MOLTRES",
             "category": "Malevolent Pokémon",
             "entry_text": [
-                "The sinister flame it trails saps\n",
-                "the will of anyone caught in its\n",
-                "shadow."
+                "A Galarian form. Its sinister flame\n",
+                "saps the will of anyone caught in\n",
+                "its shadow."
             ]
         }
     },

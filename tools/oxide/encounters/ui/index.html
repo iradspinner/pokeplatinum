@@ -279,7 +279,6 @@ input.lv { width: 48px; font-family: var(--mono); font-variant-numeric: tabular-
 .finding { padding: 5px 0; border-bottom: 1px solid var(--rule); font-size: 15px; }
 .finding .rule { font-family: var(--mono); color: var(--warn); margin-right: 5px; }
 .finding.error .rule { color: var(--error); }
-.finding .asp { color: var(--faint); }
 
 
 
@@ -719,14 +718,14 @@ table.facts td { padding: 1px 0; }
 .met b { font-weight: 600; }
 .met .sub { color: var(--dim); font-size: 14.5px; }
 .met .share { font-family: var(--mono); color: var(--mass); }
-.mx { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 4px; }
-.mx span { font-size: 14px; }
 
 /* ---- the calculator view ----------------------------------------------- */
 /* One column, the frame filling it under the save bar. Still a grid, so
    main[hidden] hides it. */
 #calcmain { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr; }
 #calcmain > iframe { grid-row: 3; }
+#likemain { grid-template-columns: 1fr; }
+#likeframe { width: 100%; height: 100%; border: 0; display: block; background: var(--ground); }
 /* The Sync bridge's save bar (savewatch.py): the file the calculator's Sync
    reads, and what the OxiDex last read from it. */
 #savebar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px;
@@ -896,7 +895,6 @@ table.was td.old { color: var(--dim); text-decoration: line-through; }
 .tile .k { font-size: 13px; color: var(--dim); }
 .tile .v { font: 600 26px/1.25 var(--mono); }
 .tile .v.words { font: 700 17px/1.4 var(--sans); margin-top: 4px; }
-.flagchips { display: flex; flex-wrap: wrap; gap: 6px; }
 #movemid .card h3 { margin: 4px 0 0; font-size: 15px; color: var(--dim); }
 .learners { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
   gap: 2px 18px; }
@@ -1045,16 +1043,10 @@ table.was td.old { color: var(--dim); text-decoration: line-through; }
 .hpbar span { display: block; height: 100%; background: var(--mass); }
 .hpbar span.low { background: var(--act); }
 .hpbar span.crit { background: var(--error); }
-.btbench { display: flex; flex-wrap: wrap; gap: 4px; font-size: 14.5px; }
-.btbench span { padding: 0 6px; border: 1px solid var(--rule); border-radius: 3px; white-space: nowrap; }
-.btbench .down { color: var(--faint); text-decoration: line-through; }
 #btmain table.grid td, #btmain table.grid th { font-size: 15.5px; padding: 3px 8px; }
 #btmain table.grid td.p { font-family: var(--mono); color: var(--mass); font-weight: 600; text-align: right; }
 #btmain details summary { cursor: pointer; color: var(--dim); font-size: 15px; }
 .btrolls { font: 14px/1.5 var(--mono); color: var(--dim); }
-.btmenu { display: flex; flex-wrap: wrap; gap: 6px; }
-.btmenu button.on { background: var(--place-bg); border-color: var(--place-ink); color: var(--place-ink);
-  font-weight: 700; }
 .btcheck { display: grid; grid-template-columns: 1fr auto; gap: 2px 8px; padding: 4px 0;
   border-bottom: 1px solid var(--rule); font-size: 15.5px; align-items: center; }
 .btcheck select { max-width: 260px; font-size: 14.5px; }
@@ -1066,10 +1058,6 @@ table.was td.old { color: var(--dim); text-decoration: line-through; }
 .btout .pc { font-family: var(--mono); color: var(--mass); font-weight: 600; }
 .btout .ev { color: var(--dim); }
 .btout.on { background: var(--place-bg); }
-.btpick { flex-direction: row !important; align-items: center; gap: 6px !important; color: var(--ink) !important; }
-.btset { border-top: 1px solid var(--rule); padding-top: 6px; display: flex; flex-direction: column; gap: 3px; }
-.btset select { font-size: 14.5px; }
-.btset .mvs { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; }
 /* The turn list (Ian, 2026-12-23: the tree's text was gone past about 20
    turns). The line being played runs flat down the column, one turn a row,
    and a row may take two lines. Only a second way tried from the same
@@ -1228,6 +1216,7 @@ table.btpool .how { color: var(--dim); font-size: 13px; }
     <button data-view="dex">Dex</button>
     <button data-view="moves">Moves</button>
     <button data-view="trainers">Trainers</button>
+    <button data-view="likelihood" title="How likely a run is to have each Pokemon, and which come together">Likelihood</button>
     <button data-view="calc">Calc</button>
     <button data-view="battle" title="Play a line turn by turn against a trainer, on the readings' simulator and AI">Battle</button>
     <!-- The Box sim's tab is hidden, by Ian's word of 2026-12-23: its "worth"
@@ -1366,6 +1355,8 @@ table.btpool .how { color: var(--dim); font-size: 13px; }
      walking order, split by split, with its trainers, items, rewards, wild
      tables and in-game checks. The splits and zones on the left; the chosen
      split's zones in the middle. -->
+<!-- Which Pokemon a run ends up with (likelihood.py), a page of its own. -->
+<main id="likemain" hidden><iframe id="likeframe" title="Likelihood map"></iframe></main>
 <main id="alphamain" hidden>
   <section id="alphanav"></section>
   <section id="alphamid"><p class="sub">Loading the checklist…</p></section>
@@ -2286,7 +2277,7 @@ function parseHash() {
   if (view === "dex") return { view, species: key };
   if (view === "moves") return { view, move: key };
   if (view === "trainers") return { view, trainer: key };
-  if (view === "calc" || view === "sim" || view === "alpha") return { view };
+  if (view === "calc" || view === "sim" || view === "alpha" || view === "likelihood") return { view };
   if (view === "battle") return { view, line: key, node: kind };
   return null;
 }
@@ -2864,10 +2855,6 @@ try { TRSORT = localStorage.getItem("oxidex-trainer-order") === "score" ? "score
 let TRPANE = "trainer";
 // A move constant's type, for its colour.
 let TRTYPE = new Map();
-const moveStyle = c => {
-  const t = TRTYPE.get(c);
-  return t ? ` style="--t: var(--type-${t.toLowerCase()})"` : "";
-};
 // A move constant's numbers and description, for its hover text.
 let TRMOVE = new Map();
 const MOVEKIND = { PHYSICAL: "physical", SPECIAL: "special", STATUS: "status" };
@@ -3640,7 +3627,7 @@ function drawTrainerRight() {
 let BT = { line: null, node: 0, view: null, action: null, pins: {}, preview: null, outcomes: null,
            follow: null, needs: null, fights: null, box: null, slug: null, seed: "1", six: [], moves: {},
            items: {}, itemRule: true, branch: "", blind: false, lines: null, busy: false,
-           team: null, look: null, find: "", sort: "caught", check: null, choosing: false, boxError: null };
+           team: null, look: null, find: "", sort: "caught", held: false, check: null, choosing: false, boxError: null };
 
 const bt = (op, args) => api("/api/battle", { method: "POST", headers: { "Content-Type": "application/json" },
   body: JSON.stringify(Object.assign({ op }, args || {})) });
@@ -3840,6 +3827,8 @@ function drawSetupMid() {
     <input id="btfind" value="${esc(BT.find)}" placeholder="A name, type, ability, area or move" spellcheck="false">
     <span class="btseg">${[["caught", "Catch order"], ["name", "Name"]].concat(BTSTATS).map(([k, n]) =>
       `<button data-boxsort="${k}"${k === BT.sort ? ' class="on"' : ""}>${n}</button>`).join("")}</span>
+    ${box && box.members.some(m => m.held) ? `<label class="inline" title="Pokemon kept from evolving, such as a Sinistea waiting for another stone. Searching finds them either way.">
+      <input type="checkbox" id="btheld"${BT.held ? " checked" : ""}> Unevolved too</label>` : ""}
     <span class="sub" id="btcount"></span></div>
     <div class="bttiles" id="bttiles"></div>`;
   $("#btmid").innerHTML = h;
@@ -3867,14 +3856,18 @@ function drawBtTiles() {
     return;
   }
   const q = BT.find.trim().toLowerCase();
-  const found = box.members.map(m => [m, btFound(m, q)]).filter(x => x[1].hit);
+  // An earlier stage shows when asked for, when a search meets its name, or
+  // while it is in the six.
+  const shown = m => !m.held || BT.held || BT.six.includes(m.label) || (q && m.label.toLowerCase().includes(q));
+  const all = box.members.filter(shown);
+  const found = all.map(m => [m, btFound(m, q)]).filter(x => x[1].hit);
   const stat = BTSTATS.find(x => x[0] === BT.sort);
   if (BT.sort === "name") found.sort((x, y) => x[0].label.localeCompare(y[0].label));
   else if (stat) found.sort((x, y) => (y[0].stats || {})[stat[0]] - (x[0].stats || {})[stat[0]]);
-  $("#btcount").textContent = `${found.length === box.members.length ? "" : `${found.length} of `}${box.members.length}, level ${box.level}`;
+  $("#btcount").textContent = `${found.length === all.length ? "" : `${found.length} of `}${all.length}, level ${box.level}`;
   $("#bttiles").innerHTML = found.map(([m, why]) => {
     const inn = BT.six.includes(m.label), same = !inn && btSameCatch(m);
-    const line = why.why || (stat && m.stats ? `${stat[1]} ${m.stats[stat[0]]}` : m.area || "");
+    const line = why.why || (stat && m.stats ? `${stat[1]} ${m.stats[stat[0]]}` : `${m.held ? "Held back, " : ""}${m.area || ""}`);
     return `<div class="bttile${inn ? " in" : ""}${m.label === BT.look ? " look" : ""}${same ? " taken" : ""}" role="button" tabindex="0"
       data-look="${esc(m.label)}" title="${esc(`${m.ability || ""}, ${m.area || ""}`)}${same ? esc(`\nThe same catch as ${same}: adding it swaps the two`) : ""}">
       ${icon(m.constant)}<span class="txt"><span class="nm" style="display:block">${esc(m.label)}</span>${btTypes(m.types)}
@@ -4333,6 +4326,7 @@ $("#btmain").addEventListener("change", async ev => {
   const t = ev.target;
   if (t.id === "btfight") { btKeep(); BT.slug = t.value; BT.branch = ""; BT.find = ""; BTDRAFTS.slug = BT.slug; btLoadBox(); }
   else if (t.id === "btblind") { btKeep(); BT.blind = t.checked; btLoadBox(); }
+  else if (t.id === "btheld") { BT.held = t.checked; drawBtTiles(); }
   else if (t.id === "btitemrule") { BT.itemRule = t.checked; btChanged(); }
   else if (t.dataset.item) { BT.items[t.dataset.item] = t.value; btChanged(); }
   else if (t.id === "btbranch") { BT.branch = t.value.trim(); btKeep(); btLoadTeam(); }
@@ -4549,7 +4543,7 @@ async function setView(view) {
   VIEW = view;
   $("nav#views").querySelectorAll("button").forEach(b =>
     b.classList.toggle("on", b.dataset.view === view));
-  $("main:not(#dexmain):not(#movemain):not(#calcmain):not(#simmain):not(#trainmain):not(#alphamain):not(#btmain)").hidden = view !== "tables";
+  $("main:not(#dexmain):not(#movemain):not(#calcmain):not(#simmain):not(#trainmain):not(#alphamain):not(#btmain):not(#likemain)").hidden = view !== "tables";
   // The strip's figures are about the encounter tables and nothing else, so
   // the other tabs have its height back.
   $("#simmain").hidden = view !== "sim";
@@ -4562,6 +4556,14 @@ async function setView(view) {
   $("#dexmain").hidden = view !== "dex";
   $("#movemain").hidden = view !== "moves";
   $("#calcmain").hidden = view !== "calc";
+  $("#likemain").hidden = view !== "likelihood";
+  // Its page asks for the figures when it loads, and again each time the tab
+  // is shown, since a table may have been edited meanwhile.
+  if (view === "likelihood") {
+    const frame = $("#likeframe");
+    if (!frame.getAttribute("src")) frame.src = "likelihood.html";
+    else if (frame.contentWindow.likelihoodShown) frame.contentWindow.likelihoodShown();
+  }
   if (view === "calc") drawCalcBar();
   if (view === "calc" && CALCSHOWS === "own" && !$("#calcframe").getAttribute("src"))
     $("#calcframe").src = CALC_URL;

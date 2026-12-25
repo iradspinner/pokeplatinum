@@ -14,11 +14,11 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 | Eggs given | 3 | 1 | 0 | 2 | 0 | 1 |
 | Trades | 4 | 4 | 0 | 0 | 0 | 0 |
 | Static and legendary battles | 31 | 15 | 15 | 1 | 0 | 2 |
-| Trainer battles | 603 | 493 | 70 | 40 | 0 | 28 |
-| Items given | 220 | 101 | 24 | 95 | 0 | 35 |
+| Trainer battles | 623 | 492 | 70 | 61 | 0 | 29 |
+| Items given | 223 | 101 | 24 | 98 | 0 | 35 |
 | Item balls | 234 | 123 | 61 | 50 | 0 | 206 |
 | Hidden items | 112 | 105 | 0 | 7 | 0 | 157 |
-| Flags | 3221 | 2807 | 211 | 203 | 0 | 262 |
+| Flags | 3228 | 2807 | 211 | 210 | 0 | 262 |
 | Variables | 1109 | 1051 | 26 | 32 | 0 | 63 |
 
 Events or init scripts that name a script number past the end of their map's script file; if one runs, the engine reads its script's address from beyond the file's table:
@@ -34,7 +34,7 @@ What the tool could not read, counted rather than guessed:
 | numbers no table holds | 0 | 0 |
 | variables set elsewhere | 29 | 8 |
 
-Scripts nothing reaches (no event, header, other script or `SCRIPT_ID()` in `src/` starts them): 240 numbered scripts and 66 stretches of code, listed in each section. The Villa's furniture and the Distortion World are started by the engine by number and are marked so; a few other map scripts are too (the Union Room's script 5), which the tool does not see. The shared files indexed by trainer, item or hidden item are not checked this way.
+Scripts nothing reaches (no event, header, other script or `SCRIPT_ID()` in `src/` starts them): 240 numbered scripts and 68 stretches of code, listed in each section. The Villa's furniture and the Distortion World are started by the engine by number and are marked so; a few other map scripts are too (the Union Room's script 5), which the tool does not see. The shared files indexed by trainer, item or hidden item are not checked this way.
 
 ### Maps by split
 
@@ -392,9 +392,11 @@ Scripts nothing reaches: script 4 `SandgemTownPokemonResearchLab_Entry3` (line 6
 
 Trainer battles:
 
-- TRAINER_YOUNGSTER_TRISTAN (Tristan, level 7, 2 Pokemon), sees the player. Vanilla. `events_route_202.json:10`
-- TRAINER_LASS_NATALIE (Natalie, level 8, 2 Pokemon), sees the player. Vanilla. `events_route_202.json:25`
-- TRAINER_YOUNGSTER_LOGAN (Logan, level 8, 2 Pokemon), sees the player. Vanilla. `events_route_202.json:40`
+- TRAINER_YOUNGSTER_TRISTAN (Tristan, level 7, 3 Pokemon), sees the player. Vanilla. `events_route_202.json:10`
+- TRAINER_LASS_NATALIE (Natalie, level 8, 3 Pokemon), sees the player. Vanilla. `events_route_202.json:25`
+- TRAINER_YOUNGSTER_LOGAN (Logan, level 8, 3 Pokemon), sees the player. Vanilla. `events_route_202.json:40`
+- TRAINER_DUMMY_238 (Joey, level 6, 3 Pokemon), sees the player. Added by Oxide (8f24a0060). `events_route_202.json:130`
+- TRAINER_DUMMY_484 (Milo, level 8, 3 Pokemon), sees the player. Added by Oxide (8f24a0060). `events_route_202.json:145`
 - StartTrainerBattle: against TRAINER_DUMMY_787 (Dawn, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:300`
 - StartTrainerBattle: against TRAINER_DUMMY_788 (Dawn, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:303`
 - StartTrainerBattle: against TRAINER_DUMMY_789 (Dawn, level 9, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_202.s:306`
@@ -574,11 +576,14 @@ Could not read: 2 commands with no name.
 
 Trainer battles:
 
-- TRAINER_YOUNGSTER_SEBASTIAN (Sebastian, level 12, 3 Pokemon), sees the player. Vanilla. `events_route_203.json:10`
+- TRAINER_YOUNGSTER_SEBASTIAN (Sebastian, level 11, 4 Pokemon), sees the player. Vanilla. `events_route_203.json:10`
 - TRAINER_YOUNGSTER_MICHAEL (Michael, level 11, 3 Pokemon), sees the player. Vanilla. `events_route_203.json:27`
 - TRAINER_LASS_KAITLIN (Kaitlin, level 13, 3 Pokemon), sees the player. Vanilla. `events_route_203.json:44`
 - TRAINER_YOUNGSTER_DALLAS (Dallas, level 11, 3 Pokemon), sees the player. Vanilla. `events_route_203.json:61`
-- TRAINER_LASS_MADELINE (Madeline, level 12, 3 Pokemon), sees the player. Vanilla. `events_route_203.json:78`
+- TRAINER_LASS_MADELINE (Madeline, level 12, 4 Pokemon), sees the player. Vanilla. `events_route_203.json:78`
+- TRAINER_DUMMY_495 (Rory, level 10, 3 Pokemon), sees the player. Added by Oxide (8f24a0060). `events_route_203.json:237`
+- TRAINER_DUMMY_252 (Silas, level 9, 4 Pokemon), sees the player. Added by Oxide (8f24a0060). `events_route_203.json:252`
+- TRAINER_DUMMY_375 (Mabel, level 9, 5 Pokemon), sees the player. Added by Oxide (8f24a0060). `events_route_203.json:267`
 - StartTrainerBattle: against TRAINER_RIVAL_ROUTE_203_PIPLUP (Barry, level 11, 4 Pokemon), by name. Vanilla. `scripts_route_203.s:78`
 - StartTrainerBattle: against TRAINER_RIVAL_ROUTE_203_TURTWIG (Barry, level 11, 4 Pokemon), by name. Vanilla. `scripts_route_203.s:82`
 - StartTrainerBattle: against TRAINER_RIVAL_ROUTE_203_CHIMCHAR (Barry, level 11, 4 Pokemon), by name. Vanilla. `scripts_route_203.s:86`
@@ -775,8 +780,8 @@ Flags:
 
 Trainer battles:
 
-- TRAINER_PICNICKER_DIANA (Diana, level 13, 3 Pokemon), sees the player. Vanilla. `events_oreburgh_gate_1f.json:10`
-- TRAINER_CAMPER_CURTIS (Curtis, level 13, 3 Pokemon), sees the player. Vanilla. `events_oreburgh_gate_1f.json:27`
+- TRAINER_PICNICKER_DIANA (Diana, level 13, 5 Pokemon), sees the player. Vanilla. `events_oreburgh_gate_1f.json:10`
+- TRAINER_CAMPER_CURTIS (Curtis, level 13, 4 Pokemon), sees the player. Vanilla. `events_oreburgh_gate_1f.json:27`
 
 Items given:
 
@@ -845,6 +850,10 @@ Scripts nothing reaches: script 3 `Route207_Entry2` (line 38).
 
 `MAP_HEADER_OREBURGH_MINE_B1F`: scripts `scripts_oreburgh_mine_b1f`, events `events_oreburgh_mine_b1f`, init scripts `scripts_init_oreburgh_mine_b1f`. Location name Oreburgh Mine. In Roark's split, placed by its encounter table.
 
+Trainer battles:
+
+- TRAINER_DUMMY_485 (Odette, level 13, 3 Pokemon), sees the player. Added by Oxide (8f24a0060). `events_oreburgh_mine_b1f.json:55`
+
 Items given:
 
 - ITEM_FLAME_PLATE x1. Vanilla. `scripts_oreburgh_mine_b1f.s:43`
@@ -871,6 +880,7 @@ Trainer battles:
 
 - TRAINER_WORKER_COLIN (Colin, level 14, 4 Pokemon), sees the player. Vanilla. `events_oreburgh_mine_b2f.json:70`
 - TRAINER_WORKER_MASON (Mason, level 14, 5 Pokemon), sees the player. Vanilla. `events_oreburgh_mine_b2f.json:85`
+- TRAINER_DUMMY_502 (Gus, level 13, 3 Pokemon), sees the player. Added by Oxide (8f24a0060). `events_oreburgh_mine_b2f.json:220`
 
 Item balls:
 
@@ -896,7 +906,7 @@ Scripts nothing reaches: code at `OreburghMineB2F_Unused` (line 19), code at `Or
 Trainer battles:
 
 - TRAINER_LASS_SARAH (Sarah, level 17, 3 Pokemon), sees the player. Vanilla. `events_route_204_south.json:10`
-- TRAINER_LASS_SAMANTHA (Samantha, level 17, 4 Pokemon), sees the player. Vanilla. `events_route_204_south.json:27`
+- TRAINER_LASS_SAMANTHA (Samantha, level 17, 5 Pokemon), sees the player. Vanilla. `events_route_204_south.json:27`
 - TRAINER_YOUNGSTER_TYLER (Tyler, level 17, 4 Pokemon), sees the player. Vanilla. `events_route_204_south.json:44`
 
 Item balls:
@@ -912,6 +922,10 @@ Gone from vanilla: ITEM_HP_UP x1, one time, flag FLAG_OBTAINED_ROUTE_204_SOUTH_H
 ### Ravaged Path
 
 `MAP_HEADER_RAVAGED_PATH`: scripts `scripts_ravaged_path`, events `events_ravaged_path`, init scripts `scripts_init_ravaged_path`. Location name Ravaged Path. In Roark's split, placed by its encounter table.
+
+Trainer battles:
+
+- TRAINER_DUMMY_253 (Bram, level 15, 5 Pokemon), sees the player. Added by Oxide (8f24a0060). `events_ravaged_path.json:460`
 
 Item balls:
 
@@ -972,8 +986,9 @@ Trainer battles:
 
 - TRAINER_BUG_CATCHER_BRANDON (Brandon, level 17, 4 Pokemon), sees the player. Vanilla. `events_route_204_north.json:10`
 - TRAINER_AROMA_LADY_TAYLOR (Taylor, level 17, 4 Pokemon), sees the player. Vanilla. `events_route_204_north.json:27`
-- TRAINER_TWINS_LIV_AND_LIZ (Liv & Liz, level 17, 3 Pokemon), sees the player. Vanilla. `events_route_204_north.json:44`
-- TRAINER_TWINS_LIV_AND_LIZ (Liv & Liz, level 17, 3 Pokemon), sees the player, double battle. Vanilla. `events_route_204_north.json:62`
+- TRAINER_TWINS_LIV_AND_LIZ (Liv & Liz, level 17, 4 Pokemon), sees the player. Vanilla. `events_route_204_north.json:44`
+- TRAINER_TWINS_LIV_AND_LIZ (Liv & Liz, level 17, 4 Pokemon), sees the player, double battle. Vanilla. `events_route_204_north.json:62`
+- TRAINER_DUMMY_321 (Nani, level 15, 5 Pokemon), sees the player. Added by Oxide (8f24a0060). `events_route_204_north.json:187`
 
 Items given:
 
@@ -1079,7 +1094,8 @@ Trainer battles:
 - TRAINER_PICNICKER_KARINA (Karina, level 21, 3 Pokemon), sees the player. Vanilla. `events_route_205_south.json:307`
 - TRAINER_CAMPER_ZACKARY (Zackary, level 21, 3 Pokemon), sees the player. Vanilla. `events_route_205_south.json:324`
 - TRAINER_FISHERMAN_ANDREW (Andrew, level 20, 5 Pokemon), sees the player. Added by Oxide (74d0a38e9). `events_route_205_south.json:461`
-- TRAINER_FISHERMAN_JOSEPH (Joseph, level 18, 3 Pokemon), sees the player. Added by Oxide (74d0a38e9). `events_route_205_south.json:478`
+- TRAINER_FISHERMAN_JOSEPH (Joseph, level 18, 4 Pokemon), sees the player. Added by Oxide (74d0a38e9). `events_route_205_south.json:478`
+- TRAINER_DUMMY_239 (Fern, level 19, 4 Pokemon), sees the player. Added by Oxide (8f24a0060). `events_route_205_south.json:495`
 
 Flags:
 
@@ -1100,7 +1116,7 @@ Gone from vanilla: ITEM_HEAL_BALL x1, one time, flag FLAG_OBTAINED_ROUTE_205_SOU
 
 Trainer battles:
 
-- TRAINER_GALACTIC_GRUNT_VALLEY_WINDWORKS_2 (Grunt, level 18, 3 Pokemon), sees the player. Vanilla. `events_valley_windworks_building.json:72`
+- TRAINER_GALACTIC_GRUNT_VALLEY_WINDWORKS_2 (Grunt, level 18, 4 Pokemon), sees the player. Vanilla. `events_valley_windworks_building.json:72`
 - TRAINER_GALACTIC_GRUNT_VALLEY_WINDWORKS_3 (Officer Somnu, level 18, 4 Pokemon), sees the player. Vanilla. `events_valley_windworks_building.json:89`
 - StartTrainerBattle: against TRAINER_COMMANDER_MARS_VALLEY_WINDWORKS (Mars, level 20, 5 Pokemon), by name. Vanilla. `scripts_valley_windworks_building.s:86`
 
@@ -1121,7 +1137,7 @@ Variables:
 
 Trainer battles:
 
-- StartTrainerBattle: against TRAINER_GALACTIC_GRUNT_VALLEY_WINDWORKS_1 (Grunt, level 18, 3 Pokemon), by number. Vanilla. `scripts_valley_windworks_outside.s:44`
+- StartTrainerBattle: against TRAINER_GALACTIC_GRUNT_VALLEY_WINDWORKS_1 (Grunt, level 18, 4 Pokemon), by number. Vanilla. `scripts_valley_windworks_outside.s:44`
 
 Item balls:
 
@@ -1163,7 +1179,7 @@ Flags:
 
 - Hide an object: FLAG_UNK_0x0041.
 
-Gone from vanilla: TRAINER_FISHERMAN_ANDREW (Andrew, level 20, 5 Pokemon), sees the player; TRAINER_FISHERMAN_JOSEPH (Joseph, level 18, 3 Pokemon), sees the player; ITEM_GUARD_SPEC x1, one time, flag FLAG_OBTAINED_ROUTE_205_NORTH_GUARD_SPEC; ITEM_SUPER_POTION x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_205_NORTH_SUPER_POTION; flag FLAG_OBTAINED_ROUTE_205_NORTH_GUARD_SPEC (hides).
+Gone from vanilla: TRAINER_FISHERMAN_ANDREW (Andrew, level 20, 5 Pokemon), sees the player; TRAINER_FISHERMAN_JOSEPH (Joseph, level 18, 4 Pokemon), sees the player; ITEM_GUARD_SPEC x1, one time, flag FLAG_OBTAINED_ROUTE_205_NORTH_GUARD_SPEC; ITEM_SUPER_POTION x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_205_NORTH_SUPER_POTION; flag FLAG_OBTAINED_ROUTE_205_NORTH_GUARD_SPEC (hides).
 
 ### Eterna Forest
 
@@ -1178,7 +1194,7 @@ Trainer battles:
 - TRAINER_LASS_BRIANA (Briana, level 22, 3 Pokemon), sees the player. Vanilla. `events_eterna_forest.json:109`
 - TRAINER_BUG_CATCHER_DONALD (Donald, level 22, 3 Pokemon), sees the player. Vanilla. `events_eterna_forest.json:124`
 - TRAINER_PSYCHIC_ELIJAH (Elijah, level 22, 3 Pokemon), sees the player. Vanilla. `events_eterna_forest.json:232`
-- TRAINER_PSYCHIC_RACHAEL (Rachael, level 22, 3 Pokemon), sees the player. Vanilla. `events_eterna_forest.json:247`
+- TRAINER_PSYCHIC_RACHAEL (Rachael, level 21, 3 Pokemon), sees the player. Vanilla. `events_eterna_forest.json:247`
 - StartTrainerBattle: against TRAINER_CHERYL_ETERNA_FOREST (Cheryl, level 20, 2 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_eterna_forest.s:250`
 
 Items given:
@@ -1626,6 +1642,7 @@ Trainer battles:
 - TRAINER_CYCLIST_RYAN (Ryan, level 27, 3 Pokemon), sees the player. Vanilla. `events_route_206.json:121`
 - TRAINER_CYCLIST_RACHEL (Rachel, level 27, 3 Pokemon), sees the player. Vanilla. `events_route_206.json:138`
 - TRAINER_HIKER_THEODORE (Theodore, level 27, 3 Pokemon), sees the player. Vanilla. `events_route_206.json:363`
+- TRAINER_DUMMY_241 (Barney, level 27, 5 Pokemon), sees the player. Added by Oxide (8f24a0060). `events_route_206.json:395`
 
 Item balls:
 
@@ -2074,13 +2091,15 @@ Gone from vanilla: ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_WAYWARD_CAVE
 
 Trainer battles:
 
-- TRAINER_HIKER_ROBERT (Robert, level 30, 3 Pokemon), sees the player. Vanilla. `events_route_208.json:19`
+- TRAINER_HIKER_ROBERT (Robert, level 30, 4 Pokemon), sees the player. Vanilla. `events_route_208.json:19`
 - TRAINER_HIKER_ALEXANDER (Alexander, level 57, 4 Pokemon), sees the player. Vanilla. `events_route_208.json:36`
 - TRAINER_HIKER_JONATHAN (Jonathan, level 29, 4 Pokemon), sees the player. Vanilla. `events_route_208.json:53`
 - TRAINER_BLACK_BELT_KYLE (Kyle, level 29, 3 Pokemon), sees the player. Vanilla. `events_route_208.json:70`
 - TRAINER_FISHERMAN_CODY (Cody, level 46, 3 Pokemon), sees the player. Vanilla. `events_route_208.json:87`
 - TRAINER_AROMA_LADY_HANNAH (Hannah, level 30, 4 Pokemon), sees the player. Vanilla. `events_route_208.json:102`
 - TRAINER_ARTIST_WILLIAM (William, level 30, 3 Pokemon), sees the player. Vanilla. `events_route_208.json:119`
+- TRAINER_DUMMY_449 (Odette, level 29, 3 Pokemon), sees the player. Added by Oxide (8f24a0060). `events_route_208.json:388`
+- TRAINER_DUMMY_385 (Doris, level 30, 5 Pokemon), sees the player. Added by Oxide (8f24a0060). `events_route_208.json:403`
 
 Items given:
 
@@ -2160,6 +2179,11 @@ Could not read: 7 commands with no name.
 
 `MAP_HEADER_MT_CORONET_1F_SOUTH`: scripts `scripts_mt_coronet_1f_south`, events `events_mt_coronet_1f_south`, init scripts `scripts_init_mt_coronet_1f_south`. Location name Mt. Coronet. In Fantina's split, placed by its encounter table.
 
+Trainer battles:
+
+- TRAINER_DUMMY_254 (Kieran, level 28, 4 Pokemon), sees the player. Added by Oxide (8f24a0060). `events_mt_coronet_1f_south.json:100`
+- TRAINER_DUMMY_255 (Bertram, level 28, 5 Pokemon), sees the player. Added by Oxide (8f24a0060). `events_mt_coronet_1f_south.json:115`
+
 Item balls:
 
 - ITEM_DAWN_STONE x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_SOUTH_DAWN_STONE. Vanilla. `events_mt_coronet_1f_south.json:70`
@@ -2192,11 +2216,12 @@ Trainer battles:
 - TRAINER_COWGIRL_SHELLEY (Shelley, level 34, 3 Pokemon), sees the player. Vanilla. `events_route_209.json:73`
 - TRAINER_JOGGER_RICHARD (Richard, level 34, 3 Pokemon), sees the player. Vanilla. `events_route_209.json:88`
 - TRAINER_JOGGER_RAUL (Raul, level 34, 3 Pokemon), sees the player. Vanilla. `events_route_209.json:103`
-- TRAINER_POKE_KID_DANIELLE (Danielle, level 33, 3 Pokemon), sees the player. Vanilla. `events_route_209.json:118`
+- TRAINER_POKE_KID_DANIELLE (Danielle, level 33, 4 Pokemon), sees the player. Vanilla. `events_route_209.json:118`
 - TRAINER_TWINS_EMMA_AND_LIL (Emma & Lil, level 33, 6 Pokemon), sees the player. Vanilla. `events_route_209.json:133`
 - TRAINER_YOUNG_COUPLE_TY_AND_SUE (Ty & Sue, level 35, 4 Pokemon), sees the player, double battle. Vanilla. `events_route_209.json:148`
 - TRAINER_YOUNG_COUPLE_TY_AND_SUE (Ty & Sue, level 35, 4 Pokemon), sees the player. Vanilla. `events_route_209.json:164`
 - TRAINER_TWINS_EMMA_AND_LIL (Emma & Lil, level 33, 6 Pokemon), sees the player, double battle. Vanilla. `events_route_209.json:329`
+- TRAINER_DUMMY_467 (Milo, level 31, 3 Pokemon), sees the player. Added by Oxide (8f24a0060). `events_route_209.json:496`
 
 Items given:
 
@@ -2604,6 +2629,7 @@ Trainer battles:
 - TRAINER_ACE_TRAINER_DENNIS (Dennis, level 37, 3 Pokemon), sees the player. Vanilla. `events_route_215.json:85`
 - TRAINER_ACE_TRAINER_MAYA (Maya, level 37, 3 Pokemon), sees the player. Vanilla. `events_route_215.json:100`
 - TRAINER_JOGGER_CRAIG (Craig, level 37, 3 Pokemon), sees the player. Vanilla. `events_route_215.json:115`
+- TRAINER_DUMMY_468 (Bram, level 35, 3 Pokemon), sees the player. Added by Oxide (8f24a0060). `events_route_215.json:445`
 
 Items given:
 
@@ -2658,6 +2684,7 @@ Trainer battles:
 - TRAINER_PSYCHIC_MITCHELL (Mitchell, level 39, 4 Pokemon), sees the player. Vanilla. `events_route_214.json:124`
 - TRAINER_PSYCHIC_ABIGAIL (Abigail, level 39, 5 Pokemon), sees the player. Vanilla. `events_route_214.json:139`
 - TRAINER_DUMMY_795 (Krystal, level 42, 6 Pokemon), sees the player. Added by Oxide (be5a05bed). `events_route_214.json:274`
+- TRAINER_DUMMY_169 (Ambrose, level 39, 4 Pokemon), sees the player. Added by Oxide (8f24a0060). `events_route_214.json:471`
 
 Item balls:
 
@@ -2786,7 +2813,7 @@ Trainer battles:
 
 - TRAINER_SWIMMER_SHELTIN (Sheltin, level 46, 4 Pokemon), sees the player. Vanilla. `events_route_213.json:35`
 - TRAINER_SWIMMER_EVAN (Evan, level 46, 3 Pokemon), sees the player. Vanilla. `events_route_213.json:52`
-- TRAINER_SWIMMER_MARY (Mary, level 46, 4 Pokemon), sees the player. Vanilla. `events_route_213.json:69`
+- TRAINER_SWIMMER_MARY (Mary, level 46, 3 Pokemon), sees the player. Vanilla. `events_route_213.json:69`
 - TRAINER_SWIMMER_HALEY (Haley, level 46, 3 Pokemon), sees the player. Vanilla. `events_route_213.json:86`
 - TRAINER_TUBER_JARED (Jared, level 40, 4 Pokemon), sees the player. Vanilla. `events_route_213.json:104`
 - TRAINER_TUBER_CHELSEA (Chelsea, level 40, 4 Pokemon), sees the player. Vanilla. `events_route_213.json:121`
@@ -2794,6 +2821,7 @@ Trainer battles:
 - TRAINER_FISHERMAN_KENNETH (Kenneth, level 40, 3 Pokemon), sees the player. Vanilla. `events_route_213.json:155`
 - TRAINER_SAILOR_PAUL (Paul, level 47, 4 Pokemon), sees the player. Vanilla. `events_route_213.json:170`
 - TRAINER_FISHERMAN_TRAVIS (Travis, level 40, 4 Pokemon), sees the player. Added by Oxide (db3d896ed). `events_route_213.json:483`
+- TRAINER_DUMMY_402 (Kieran, level 40, 4 Pokemon), sees the player. Added by Oxide (8f24a0060). `events_route_213.json:575`
 
 Item balls:
 
@@ -3593,7 +3621,7 @@ Trainer battles:
 - TRAINER_WORKER_JACKSON (Jackson, level 52, 5 Pokemon), sees the player. Vanilla. `events_canalave_city_gym.json:57`
 - TRAINER_WORKER_GARY (Gary, level 50, 3 Pokemon), sees the player. Vanilla. `events_canalave_city_gym.json:72`
 - TRAINER_BLACK_BELT_RICKY (Ricky, level 50, 3 Pokemon), sees the player. Vanilla. `events_canalave_city_gym.json:102`
-- TRAINER_ACE_TRAINER_CESAR (Cesar, level 50, 5 Pokemon), sees the player. Vanilla. `events_canalave_city_gym.json:117`
+- TRAINER_ACE_TRAINER_CESAR (Cesar, level 50, 4 Pokemon), sees the player. Vanilla. `events_canalave_city_gym.json:117`
 - TRAINER_WORKER_GERARDO (Gerardo, level 51, 3 Pokemon), sees the player. Vanilla. `events_canalave_city_gym.json:132`
 - TRAINER_ACE_TRAINER_BREANNA (Breanna, level 51, 4 Pokemon), sees the player. Vanilla. `events_canalave_city_gym.json:147`
 - StartTrainerBattle: against TRAINER_LEADER_BYRON (Byron, level 53, 6 Pokemon), by number. Vanilla. `scripts_canalave_city_gym.s:49`
@@ -3867,7 +3895,7 @@ Trainer battles:
 - TRAINER_BATTLE_GIRL_TYLER (Tyler, level 50, 3 Pokemon), sees the player. Vanilla. `events_iron_island_b2f_left_room.json:131`
 - TRAINER_WORKER_BRENDON (Brendon, level 50, 3 Pokemon), sees the player. Vanilla. `events_iron_island_b2f_left_room.json:148`
 - TRAINER_WORKER_QUENTIN (Quentin, level 50, 3 Pokemon), sees the player. Vanilla. `events_iron_island_b2f_left_room.json:165`
-- TRAINER_ACE_TRAINER_JONAH (Jonah, level 51, 4 Pokemon), sees the player. Vanilla. `events_iron_island_b2f_left_room.json:182`
+- TRAINER_ACE_TRAINER_JONAH (Jonah, level 50, 4 Pokemon), sees the player. Vanilla. `events_iron_island_b2f_left_room.json:182`
 - TRAINER_ACE_TRAINER_BRENDA (Brenda, level 50, 4 Pokemon), sees the player. Vanilla. `events_iron_island_b2f_left_room.json:199`
 - StartTrainerBattle: against TRAINER_GALACTIC_GRUNT_IRON_ISLAND_1 (Officer Boreas, level 50, 4 Pokemon), by name; and TRAINER_GALACTIC_GRUNT_IRON_ISLAND_2 (Officer Laverna, level 51, 4 Pokemon), by name. Vanilla. `scripts_iron_island_b2f_left_room.s:172`
 
@@ -4091,7 +4119,7 @@ Trainer battles:
 - TRAINER_SKIER_MADISON (Madison, level 54, 3 Pokemon), sees the player. Vanilla. `events_route_217.json:61`
 - TRAINER_NINJA_BOY_MATTHEW (Matthew, level 54, 3 Pokemon), sees the player. Vanilla. `events_route_217.json:78`
 - TRAINER_NINJA_BOY_ETHAN (Ethan, level 54, 4 Pokemon), sees the player. Vanilla. `events_route_217.json:95`
-- TRAINER_BLACK_BELT_LUKE (Luke, level 55, 4 Pokemon), sees the player. Vanilla. `events_route_217.json:112`
+- TRAINER_BLACK_BELT_LUKE (Luke, level 53, 4 Pokemon), sees the player. Vanilla. `events_route_217.json:112`
 - TRAINER_ACE_TRAINER_DALTON (Dalton, level 54, 5 Pokemon), sees the player. Vanilla. `events_route_217.json:129`
 - TRAINER_ACE_TRAINER_OLIVIA (Olivia, level 54, 5 Pokemon), sees the player. Vanilla. `events_route_217.json:146`
 
@@ -4209,10 +4237,10 @@ Flags:
 
 Trainer battles:
 
-- TRAINER_ACE_TRAINER_ANTON (Anton, level 55, 5 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:57`
-- TRAINER_ACE_TRAINER_SAVANNAH (Savannah, level 55, 4 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:72`
-- TRAINER_ACE_TRAINER_ALICIA (Alicia, level 55, 3 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:87`
-- TRAINER_ACE_TRAINER_ISAIAH (Isaiah, level 55, 4 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:102`
+- TRAINER_ACE_TRAINER_ANTON (Anton, level 54, 4 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:57`
+- TRAINER_ACE_TRAINER_SAVANNAH (Savannah, level 53, 4 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:72`
+- TRAINER_ACE_TRAINER_ALICIA (Alicia, level 53, 3 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:87`
+- TRAINER_ACE_TRAINER_ISAIAH (Isaiah, level 53, 4 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:102`
 - TRAINER_ACE_TRAINER_BRENNA (Brenna, level 54, 3 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:117`
 - TRAINER_ACE_TRAINER_SERGIO (Sergio, level 54, 3 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:132`
 - StartTrainerBattle: against TRAINER_LEADER_CANDICE (Candice, level 56, 6 Pokemon), by number. Vanilla. `scripts_snowpoint_city_gym.s:35`
@@ -4364,7 +4392,7 @@ Gone from vanilla: ITEM_MAX_REVIVE x1, one time, flag FLAG_OBTAINED_MT_CORONET_2
 
 Trainer battles:
 
-- TRAINER_ACE_TRAINER_RODOLFO (Rodolfo, level 58, 6 Pokemon), sees the player. Vanilla. `events_route_225.json:262`
+- TRAINER_ACE_TRAINER_RODOLFO (Rodolfo, level 57, 5 Pokemon), sees the player. Vanilla. `events_route_225.json:262`
 - TRAINER_RANGER_ASHLEE (Ashlee, level 55, 3 Pokemon), sees the player. Vanilla. `events_route_225.json:280`
 - TRAINER_BIRD_KEEPER_AUDREY (Audrey, level 55, 3 Pokemon), sees the player. Vanilla. `events_route_225.json:297`
 - TRAINER_PSYCHIC_DAISY (Daisy, level 56, 2 Pokemon), sees the player. Vanilla. `events_route_225.json:314`
@@ -4508,12 +4536,16 @@ Gone from vanilla: ITEM_LIFE_ORB x1, one time, flag FLAG_OBTAINED_STARK_MOUNTAIN
 
 Static and legendary battles:
 
-- StartLegendaryBattle: SPECIES_HEATRAN at level 50, by name. Vanilla. `scripts_stark_mountain_room_3.s:45`
+- StartLegendaryBattle: SPECIES_HEATRAN at level 50, by name. Vanilla. `scripts_stark_mountain_room_3.s:46`
+
+Trainer battles:
+
+- StartTrainerBattle: against TRAINER_SCIENTIST_CHARON_STARK_MOUNTAIN (Charon, level 63, 6 Pokemon), by name. Added by Oxide (8fcb7b2d8). `scripts_stark_mountain_room_3.s:83`
 
 Flags:
 
 - Set: FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_ARRESTED_CHARON_STARK_MOUNTAIN, FLAG_BATTLED_STARK_MOUNTAIN_ROOM_3_HEATRAN, FLAG_CAUGHT_HEATRAN, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_BUCK, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_HEATRAN, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_LOOKER, FLAG_HIDE_MT_CORONET_2F_CAVE_PAINTING (added, Oxide), FLAG_UNLOCKED_VS_SEEKER_LVL_5.
-- Cleared: FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_HIDE_MT_CORONET_2F_CAVE_PAINTING_SHARDS (added, Oxide), FLAG_HIDE_BATTLEGROUND_BUCK, FLAG_HIDE_SURVIVAL_AREA_RIVAL, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_HEATRAN (unreached), FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_BUCK, FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_LOOKER, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_POLICEMEN, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_LOOKER, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_CROAGUNK.
+- Cleared: FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_HIDE_MT_CORONET_2F_CAVE_PAINTING_SHARDS (added, Oxide), FLAG_HIDE_BATTLEGROUND_BUCK, FLAG_HIDE_SURVIVAL_AREA_RIVAL, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_HEATRAN (unreached), FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_MAGMA_STONE (added, Oxide), FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_BUCK, FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_LOOKER, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_POLICEMEN, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_LOOKER, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_CROAGUNK.
 - Checked: FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_BATTLED_STARK_MOUNTAIN_ROOM_3_HEATRAN, FLAG_CAUGHT_HEATRAN (unreached), FLAG_TALKED_TO_BATTLEGROUND_BUCK (unreached).
 - Hide an object: FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_BUCK, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_TEAM_GALACTIC, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_HEATRAN, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_MAGMA_STONE, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_POLICEMEN, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_LOOKER, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_CROAGUNK, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_ROCK_SMASH_LOOKER.
 
@@ -4524,7 +4556,7 @@ Variables:
 
 Gone from vanilla: flag FLAG_HIDE_GAME_CORNER_LOOKER (clear); flag FLAG_HIDE_SURVIVAL_AREA_BUCK (clear).
 
-Scripts nothing reaches: script 3 `StarkMountainRoom3_Entry2` (line 24).
+Scripts nothing reaches: script 3 `StarkMountainRoom3_Entry2` (line 25).
 
 Could not read: 1 commands with no name.
 
@@ -4569,20 +4601,20 @@ Trainer battles:
 
 - TRAINER_VETERAN_HARLAN (Harlan, level 60, 3 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:209`
 - TRAINER_DRAGON_TAMER_KENNY (Kenny, level 60, 3 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:224`
-- TRAINER_ACE_TRAINER_KEENAN (Keenan, level 63, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:255`
-- TRAINER_ACE_TRAINER_KASSANDRA (Kassandra, level 63, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:270`
-- TRAINER_ACE_TRAINER_SKYLAR (Skylar, level 63, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:285`
-- TRAINER_ACE_TRAINER_NATASHA (Natasha, level 63, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:300`
+- TRAINER_ACE_TRAINER_KEENAN (Keenan, level 61, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:255`
+- TRAINER_ACE_TRAINER_KASSANDRA (Kassandra, level 61, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:270`
+- TRAINER_ACE_TRAINER_SKYLAR (Skylar, level 61, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:285`
+- TRAINER_ACE_TRAINER_NATASHA (Natasha, level 61, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:300`
 - TRAINER_PSYCHIC_CHELSEY (Chelsey, level 60, 3 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:315`
 - TRAINER_PSYCHIC_STERLING (Sterling, level 60, 3 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:330`
 - TRAINER_BIRD_KEEPER_KRYSTAL (Krystal, level 60, 3 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:345`
 - TRAINER_BLACK_BELT_RAY (Ray, level 60, 3 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:360`
-- TRAINER_ACE_TRAINER_STEFAN (Stefan, level 63, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:375`
-- TRAINER_ACE_TRAINER_JASMIN (Jasmin, level 63, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:390`
+- TRAINER_ACE_TRAINER_STEFAN (Stefan, level 61, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:375`
+- TRAINER_ACE_TRAINER_JASMIN (Jasmin, level 61, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:390`
 - TRAINER_DRAGON_TAMER_DRAKE (Drake, level 60, 3 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:405`
 - TRAINER_BLACK_BELT_JARRETT (Jarrett, level 60, 3 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:420`
-- TRAINER_ACE_TRAINER_ABEL (Abel, level 63, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:435`
-- TRAINER_ACE_TRAINER_MONIQUE (Monique, level 63, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:450`
+- TRAINER_ACE_TRAINER_ABEL (Abel, level 61, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:435`
+- TRAINER_ACE_TRAINER_MONIQUE (Monique, level 61, 4 Pokemon), sees the player. Vanilla. `events_stark_mountain_room_2.json:450`
 
 Item balls:
 
@@ -5344,16 +5376,16 @@ Scripts nothing reaches: script 4 `SunyshoreGymRoom2_Dummy4` (line 24).
 
 Trainer battles:
 
-- TRAINER_ACE_TRAINER_DESTINY (Destiny, level 65, 6 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:25`
+- TRAINER_ACE_TRAINER_DESTINY (Destiny, level 63, 4 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:25`
 - TRAINER_GUITARIST_PRESTON (Preston, level 66, 3 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:40`
 - TRAINER_GUITARIST_LONNIE (Lonnie, level 66, 3 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:55`
-- TRAINER_ACE_TRAINER_ZACHERY (Zachery, level 65, 6 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:70`
-- StartTrainerBattle: against TRAINER_LEADER_VOLKNER (Volkner, level 68, 6 Pokemon), by number. Vanilla. `scripts_sunyshore_city_gym_room_3.s:40`
-- StartTrainerBattle: against TRAINER_LEADER_VOLKNER_REMATCH (Volkner, level 89, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_sunyshore_city_gym_room_3.s:95`
+- TRAINER_ACE_TRAINER_ZACHERY (Zachery, level 64, 5 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:70`
+- StartTrainerBattle: against TRAINER_LEADER_VOLKNER (Volkner, level 68, 6 Pokemon), by number; and TRAINER_LEADER_VOLKNER (Volkner, level 68, 6 Pokemon), by number. Added by Oxide (87c6e5189). `scripts_sunyshore_city_gym_room_3.s:43`
+- StartTrainerBattle: against TRAINER_LEADER_VOLKNER_REMATCH (Volkner, level 89, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_sunyshore_city_gym_room_3.s:107`
 
 Items given:
 
-- ITEM_TM74 x2. Added by Oxide (2f5fc736c). `scripts_sunyshore_city_gym_room_3.s:124`
+- ITEM_TM74 x2. Added by Oxide (2f5fc736c). `scripts_sunyshore_city_gym_room_3.s:136`
 
 Flags:
 
@@ -5365,7 +5397,7 @@ Variables:
 - Set: VAR_MAP_LOCAL_0x00, VAR_OBJ_GFX_ID_6 (added, base ROM), VAR_SUNYSHORE_CITY_STATE.
 - Checked: VAR_MAP_LOCAL_0x00.
 
-Gone from vanilla: ITEM_TM57 x1.
+Gone from vanilla: StartTrainerBattle: against TRAINER_LEADER_VOLKNER (Volkner, level 68, 6 Pokemon), by name; ITEM_TM57 x1.
 
 ### Sunyshore City Mart
 
@@ -6885,8 +6917,8 @@ Scripts nothing reaches: script 1 `FightAreaPokecenterB1F_Dummy1` (line 7).
 
 Trainer battles:
 
-- StartTrainerBattle: against TRAINER_GALACTIC_GRUNT_FLOAROMA_MEADOW_1 (Grunt, level 18, 3 Pokemon), by name. Vanilla. `scripts_floaroma_meadow.s:22`
-- StartTrainerBattle: against TRAINER_GALACTIC_GRUNT_FLOAROMA_MEADOW_2 (Grunt, level 18, 3 Pokemon), by name. Vanilla. `scripts_floaroma_meadow.s:26`
+- StartTrainerBattle: against TRAINER_GALACTIC_GRUNT_FLOAROMA_MEADOW_1 (Grunt, level 18, 4 Pokemon), by name. Vanilla. `scripts_floaroma_meadow.s:22`
+- StartTrainerBattle: against TRAINER_GALACTIC_GRUNT_FLOAROMA_MEADOW_2 (Grunt, level 18, 4 Pokemon), by name. Vanilla. `scripts_floaroma_meadow.s:26`
 
 Items given:
 
@@ -7031,7 +7063,7 @@ Trainer battles:
 - TRAINER_GALACTIC_GRUNT_GALACTIC_HQ_2F_1 (Grunt, level 57, 3 Pokemon), sees the player. Vanilla. `events_galactic_hq_2f.json:91`
 - TRAINER_GALACTIC_GRUNT_GALACTIC_HQ_2F_2 (Grunt, level 57, 3 Pokemon), sees the player. Vanilla. `events_galactic_hq_2f.json:108`
 - TRAINER_GALACTIC_GRUNT_GALACTIC_HQ_2F_3 (Grunt, level 57, 3 Pokemon), sees the player. Vanilla. `events_galactic_hq_2f.json:125`
-- TRAINER_SCIENTIST_DARRIUS (Darrius, level 58, 5 Pokemon), sees the player. Vanilla. `events_galactic_hq_2f.json:142`
+- TRAINER_SCIENTIST_DARRIUS (Darrius, level 57, 4 Pokemon), sees the player. Vanilla. `events_galactic_hq_2f.json:142`
 
 Item balls:
 
@@ -7711,7 +7743,7 @@ Variables:
 
 Trainer battles:
 
-- TRAINER_GALACTIC_GRUNT_TEAM_GALACTIC_ETERNA_BUILDING_2F_2 (Grunt, level 24, 3 Pokemon), sees the player. Vanilla. `events_team_galactic_eterna_building_2f.json:49`
+- TRAINER_GALACTIC_GRUNT_TEAM_GALACTIC_ETERNA_BUILDING_2F_2 (Grunt, level 24, 4 Pokemon), sees the player. Vanilla. `events_team_galactic_eterna_building_2f.json:49`
 - TRAINER_GALACTIC_GRUNT_TEAM_GALACTIC_ETERNA_BUILDING_2F_1 (Grunt, level 24, 4 Pokemon), sees the player. Vanilla. `events_team_galactic_eterna_building_2f.json:64`
 
 Flags:
@@ -8183,71 +8215,74 @@ A shared script file: other scripts, events and the engine start it by number.
 
 Trainer battles:
 
-- StartTrainerBattle: against set by GetApproachingTrainerID, through a variable. Vanilla. `scripts_battles.s:1015`
-- StartTrainerBattle: against set by GetApproachingTrainerID, through a variable; and set by GetApproachingTrainerID, through a variable. Vanilla. `scripts_battles.s:1044`
-- StartTrainerBattle: against set by GetApproachingTrainerID, through a variable; and set by GetApproachingTrainerID, through a variable. Vanilla. `scripts_battles.s:1083`
-- StartTrainerBattle: against set by GetRematchTrainerID if VAR_RESULT (GetRematchTrainerID) != 0, set by GetTrainerID if defeated 32772 no; VAR_0x8001 (GetMovementType) != 54; VAR_0x8001 (GetMovementType) != 53, through a variable. Vanilla. `scripts_battles.s:1136`
+- StartTrainerBattle: against set by GetApproachingTrainerID, through a variable. Vanilla. `scripts_battles.s:1016`
+- StartTrainerBattle: against set by GetApproachingTrainerID, through a variable; and set by GetApproachingTrainerID, through a variable. Vanilla. `scripts_battles.s:1046`
+- StartTrainerBattle: against set by GetApproachingTrainerID, through a variable; and set by GetApproachingTrainerID, through a variable. Vanilla. `scripts_battles.s:1090`
+- StartTrainerBattle: against set by GetRematchTrainerID if VAR_RESULT (GetRematchTrainerID) != 0, set by GetTrainerID if defeated 32772 no; VAR_0x8001 (GetMovementType) != 54; VAR_0x8001 (GetMovementType) != 53, through a variable. Vanilla. `scripts_battles.s:1149`
 
 Items given:
 
-- ITEM_RING_TARGET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1252`
-- ITEM_TM92 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1263`
-- ITEM_TM21 x1. Added by Oxide (b77848cce). `scripts_battles.s:1279`
-- ITEM_TM70 x1. Added by Oxide (b77848cce). `scripts_battles.s:1282`
-- ITEM_ABILITY_PATCH x1. Added by Oxide (dc8db120e). `scripts_battles.s:1298`
-- ITEM_TM64 x1. Added by Oxide (dc8db120e). `scripts_battles.s:1301`
-- ITEM_TM87 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1312`
-- ITEM_TM27 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1323`
-- ITEM_AIR_BALLOON x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1334`
-- ITEM_PIXIE_PLATE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1345`
-- ITEM_CELL_BATTERY x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1356`
-- ITEM_TM86 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1367`
-- ITEM_ROCKY_HELMET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1378`
-- ITEM_SAFETY_GOGGLES x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1389`
-- ITEM_EVIOLITE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1400`
-- ITEM_ABSORB_BULB x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1411`
-- ITEM_FAIRY_FEATHER x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1422`
-- ITEM_TM62 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1433`
-- ITEM_TM34 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1444`
-- ITEM_BINDING_BAND x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1455`
-- ITEM_CLEAR_AMULET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1466`
-- ITEM_WIDE_LENS x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1477`
-- ITEM_COVERT_CLOAK x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1488`
-- ITEM_TM88 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1499`
-- ITEM_METRONOME x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1510`
-- ITEM_TM32 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1521`
-- ITEM_TM66 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1532`
-- ITEM_TM03 x1. Added by Oxide (b77848cce). `scripts_battles.s:1548`
-- ITEM_TM28 x1. Added by Oxide (b77848cce). `scripts_battles.s:1551`
-- ITEM_SILK_SCARF x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1562`
-- ITEM_TM40 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1573`
-- ITEM_TM10 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1584`
-- ITEM_TM72 x1. Added by Oxide (1ecd6aa1f). `scripts_battles.s:1595`
-- ITEM_TM57 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1606`
-- ITEM_LOADED_DICE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1617`
-- ITEM_TM60 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1628`
-- ITEM_FLAME_ORB x1. Added by Oxide (c4654599d). `scripts_battles.s:1639`
-- ITEM_TM22 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1650`
-- ITEM_WEAKNESS_POLICY x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1661`
-- ITEM_ABILITY_SHIELD x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1672`
-- ITEM_ZOOM_LENS x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1683`
-- ITEM_TM54 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1694`
-- ITEM_MIRROR_HERB x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1705`
-- ITEM_TM36 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1716`
-- ITEM_HM07 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1727`
-- ITEM_TM48 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1738`
-- ITEM_RED_CARD x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1749`
-- ITEM_EJECT_BUTTON x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1760`
-- ITEM_TOXIC_ORB x1. Added by Oxide (c4654599d). `scripts_battles.s:1771`
-- ITEM_PUNCHING_GLOVE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1782`
-- ITEM_FOCUS_BAND x1. Added by Oxide (e51370ca6). `scripts_battles.s:1793`
-- ITEM_BRIGHTPOWDER x1. Added by Oxide (e51370ca6). `scripts_battles.s:1804`
-- ITEM_ASSAULT_VEST x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1815`
+- ITEM_RING_TARGET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1296`
+- ITEM_TM92 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1307`
+- ITEM_TM21 x1. Added by Oxide (b77848cce). `scripts_battles.s:1323`
+- ITEM_TM70 x1. Added by Oxide (b77848cce). `scripts_battles.s:1326`
+- ITEM_ABILITY_PATCH x1. Added by Oxide (dc8db120e). `scripts_battles.s:1342`
+- ITEM_TM64 x1. Added by Oxide (dc8db120e). `scripts_battles.s:1345`
+- ITEM_TM87 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1356`
+- ITEM_TM27 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1367`
+- ITEM_AIR_BALLOON x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1378`
+- ITEM_PIXIE_PLATE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1389`
+- ITEM_CELL_BATTERY x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1400`
+- ITEM_TM86 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1411`
+- ITEM_ROCKY_HELMET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1422`
+- ITEM_SAFETY_GOGGLES x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1433`
+- ITEM_EVIOLITE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1444`
+- ITEM_ABSORB_BULB x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1455`
+- ITEM_FAIRY_FEATHER x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1466`
+- ITEM_TM62 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1477`
+- ITEM_TM34 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1488`
+- ITEM_BINDING_BAND x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1499`
+- ITEM_CLEAR_AMULET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1510`
+- ITEM_WIDE_LENS x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1521`
+- ITEM_COVERT_CLOAK x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1532`
+- ITEM_TM88 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1543`
+- ITEM_METRONOME x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1554`
+- ITEM_TM32 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1565`
+- ITEM_TM66 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1576`
+- ITEM_TM03 x1. Added by Oxide (b77848cce). `scripts_battles.s:1592`
+- ITEM_TM28 x1. Added by Oxide (b77848cce). `scripts_battles.s:1595`
+- ITEM_SILK_SCARF x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1606`
+- ITEM_TM40 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1617`
+- ITEM_TM10 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1628`
+- ITEM_TM72 x1. Added by Oxide (1ecd6aa1f). `scripts_battles.s:1639`
+- ITEM_TM57 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1650`
+- ITEM_LOADED_DICE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1661`
+- ITEM_TM60 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1672`
+- ITEM_FLAME_ORB x1. Added by Oxide (c4654599d). `scripts_battles.s:1683`
+- ITEM_TM22 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1694`
+- ITEM_WEAKNESS_POLICY x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1705`
+- ITEM_ABILITY_SHIELD x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1716`
+- ITEM_ZOOM_LENS x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1727`
+- ITEM_TM54 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1738`
+- ITEM_DRAGON_SCALE x1. Added by Oxide (31047b702). `scripts_battles.s:1749`
+- ITEM_MIRROR_HERB x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1760`
+- ITEM_TM36 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1771`
+- ITEM_DEEPSEASCALE x1. Added by Oxide (31047b702). `scripts_battles.s:1782`
+- ITEM_HM07 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1793`
+- ITEM_DEEPSEATOOTH x1. Added by Oxide (31047b702). `scripts_battles.s:1804`
+- ITEM_TM48 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1815`
+- ITEM_RED_CARD x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1826`
+- ITEM_EJECT_BUTTON x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1837`
+- ITEM_TOXIC_ORB x1. Added by Oxide (c4654599d). `scripts_battles.s:1848`
+- ITEM_PUNCHING_GLOVE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1859`
+- ITEM_FOCUS_BAND x1. Added by Oxide (e51370ca6). `scripts_battles.s:1870`
+- ITEM_BRIGHTPOWDER x1. Added by Oxide (e51370ca6). `scripts_battles.s:1881`
+- ITEM_ASSAULT_VEST x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1892`
 
 Flags:
 
-- Set: FLAG_UNUSED_0x006F (added, Oxide), FLAG_UNUSED_0x0094 (added, Oxide), FLAG_UNUSED_0x0095 (added, Oxide), FLAG_UNUSED_0x0096 (added, Oxide), FLAG_UNUSED_0x00A4 (added, Oxide), FLAG_UNUSED_0x00AE (added, Oxide), FLAG_UNUSED_0x00D4 (added, Oxide), FLAG_UNUSED_0x00EC (added, Oxide), FLAG_UNUSED_0x0101 (added, Oxide), FLAG_UNUSED_0x0114 (added, Oxide), FLAG_UNUSED_0x0122 (added, Oxide), FLAG_UNUSED_0x015F (added, Oxide), FLAG_UNUSED_0x0163 (added, Oxide), FLAG_UNUSED_0x0167 (added, Oxide), FLAG_UNUSED_0x0168 (added, Oxide), FLAG_UNUSED_0x0169 (added, Oxide), FLAG_UNUSED_0x016A (added, Oxide), FLAG_UNUSED_0x016B (added, Oxide), FLAG_UNUSED_0x016C (added, Oxide), FLAG_UNUSED_0x016D (added, Oxide), FLAG_UNUSED_0x016E (added, Oxide), FLAG_UNUSED_0x016F (added, Oxide), FLAG_UNUSED_0x0170 (added, Oxide), FLAG_UNUSED_0x0171 (added, Oxide), FLAG_UNUSED_0x0187 (added, Oxide), FLAG_UNUSED_0x0193 (added, Oxide), FLAG_UNUSED_0x01C4 (added, Oxide), FLAG_UNUSED_0x01C6 (added, Oxide), FLAG_UNUSED_0x01CE (added, Oxide), FLAG_UNUSED_0x01CF (added, Oxide), FLAG_UNUSED_0x01D0 (added, Oxide), FLAG_UNUSED_0x021F (added, Oxide), FLAG_UNUSED_0x023E (added, Oxide), FLAG_UNUSED_0x02CD (added, Oxide), FLAG_UNUSED_0x02CE (added, Oxide), FLAG_UNUSED_0x02CF (added, Oxide), FLAG_UNUSED_0x02D0 (added, Oxide), FLAG_UNUSED_0x02D1 (added, Oxide), FLAG_UNUSED_0x02D2 (added, Oxide), FLAG_UNUSED_0x02D3 (added, Oxide), FLAG_UNUSED_0x02D4 (added, Oxide), FLAG_UNUSED_0x02D5 (added, Oxide), FLAG_UNUSED_0x02D6 (added, Oxide), FLAG_UNUSED_0x02D7 (added, Oxide), FLAG_UNUSED_0x02D8 (added, Oxide), FLAG_UNUSED_0x02D9 (added, Oxide), FLAG_UNUSED_0x03D0 (added, Oxide), FLAG_UNUSED_0x03D1 (added, Oxide), FLAG_UNUSED_0x03D2 (added, Oxide), FLAG_UNUSED_0x03D3 (added, Oxide).
-- Checked: FLAG_UNUSED_0x006F (added, Oxide), FLAG_UNUSED_0x0094 (added, Oxide), FLAG_UNUSED_0x0095 (added, Oxide), FLAG_UNUSED_0x0096 (added, Oxide), FLAG_UNUSED_0x00A4 (added, Oxide), FLAG_UNUSED_0x00AE (added, Oxide), FLAG_UNUSED_0x00D4 (added, Oxide), FLAG_UNUSED_0x00EC (added, Oxide), FLAG_UNUSED_0x0101 (added, Oxide), FLAG_UNUSED_0x0114 (added, Oxide), FLAG_UNUSED_0x0122 (added, Oxide), FLAG_UNUSED_0x015F (added, Oxide), FLAG_UNUSED_0x0163 (added, Oxide), FLAG_UNUSED_0x0167 (added, Oxide), FLAG_UNUSED_0x0168 (added, Oxide), FLAG_UNUSED_0x0169 (added, Oxide), FLAG_UNUSED_0x016A (added, Oxide), FLAG_UNUSED_0x016B (added, Oxide), FLAG_UNUSED_0x016C (added, Oxide), FLAG_UNUSED_0x016D (added, Oxide), FLAG_UNUSED_0x016E (added, Oxide), FLAG_UNUSED_0x016F (added, Oxide), FLAG_UNUSED_0x0170 (added, Oxide), FLAG_UNUSED_0x0171 (added, Oxide), FLAG_UNUSED_0x0187 (added, Oxide), FLAG_UNUSED_0x0193 (added, Oxide), FLAG_UNUSED_0x01C4 (added, Oxide), FLAG_UNUSED_0x01C6 (added, Oxide), FLAG_UNUSED_0x01CE (added, Oxide), FLAG_UNUSED_0x01CF (added, Oxide), FLAG_UNUSED_0x01D0 (added, Oxide), FLAG_UNUSED_0x021F (added, Oxide), FLAG_UNUSED_0x023E (added, Oxide), FLAG_UNUSED_0x02CD (added, Oxide), FLAG_UNUSED_0x02CE (added, Oxide), FLAG_UNUSED_0x02CF (added, Oxide), FLAG_UNUSED_0x02D0 (added, Oxide), FLAG_UNUSED_0x02D1 (added, Oxide), FLAG_UNUSED_0x02D2 (added, Oxide), FLAG_UNUSED_0x02D3 (added, Oxide), FLAG_UNUSED_0x02D4 (added, Oxide), FLAG_UNUSED_0x02D5 (added, Oxide), FLAG_UNUSED_0x02D6 (added, Oxide), FLAG_UNUSED_0x02D7 (added, Oxide), FLAG_UNUSED_0x02D8 (added, Oxide), FLAG_UNUSED_0x02D9 (added, Oxide), FLAG_UNUSED_0x03D0 (added, Oxide), FLAG_UNUSED_0x03D1 (added, Oxide), FLAG_UNUSED_0x03D2 (added, Oxide), FLAG_UNUSED_0x03D3 (added, Oxide).
+- Set: FLAG_UNUSED_0x006F (added, Oxide), FLAG_UNUSED_0x0094 (added, Oxide), FLAG_UNUSED_0x0095 (added, Oxide), FLAG_UNUSED_0x0096 (added, Oxide), FLAG_UNUSED_0x00A4 (added, Oxide), FLAG_UNUSED_0x00AE (added, Oxide), FLAG_UNUSED_0x00D4 (added, Oxide), FLAG_UNUSED_0x00EC (added, Oxide), FLAG_UNUSED_0x0101 (added, Oxide), FLAG_UNUSED_0x0114 (added, Oxide), FLAG_UNUSED_0x0122 (added, Oxide), FLAG_UNUSED_0x015F (added, Oxide), FLAG_UNUSED_0x0163 (added, Oxide), FLAG_UNUSED_0x0167 (added, Oxide), FLAG_UNUSED_0x0168 (added, Oxide), FLAG_UNUSED_0x0169 (added, Oxide), FLAG_UNUSED_0x016A (added, Oxide), FLAG_UNUSED_0x016B (added, Oxide), FLAG_UNUSED_0x016C (added, Oxide), FLAG_UNUSED_0x016D (added, Oxide), FLAG_UNUSED_0x016E (added, Oxide), FLAG_UNUSED_0x016F (added, Oxide), FLAG_UNUSED_0x0170 (added, Oxide), FLAG_UNUSED_0x0171 (added, Oxide), FLAG_UNUSED_0x0187 (added, Oxide), FLAG_UNUSED_0x0193 (added, Oxide), FLAG_UNUSED_0x01C4 (added, Oxide), FLAG_UNUSED_0x01C6 (added, Oxide), FLAG_UNUSED_0x01CE (added, Oxide), FLAG_UNUSED_0x01CF (added, Oxide), FLAG_UNUSED_0x01D0 (added, Oxide), FLAG_UNUSED_0x021F (added, Oxide), FLAG_UNUSED_0x023E (added, Oxide), FLAG_UNUSED_0x02CD (added, Oxide), FLAG_UNUSED_0x02CE (added, Oxide), FLAG_UNUSED_0x02CF (added, Oxide), FLAG_UNUSED_0x02D0 (added, Oxide), FLAG_UNUSED_0x02D1 (added, Oxide), FLAG_UNUSED_0x02D2 (added, Oxide), FLAG_UNUSED_0x02D3 (added, Oxide), FLAG_UNUSED_0x02D4 (added, Oxide), FLAG_UNUSED_0x02D5 (added, Oxide), FLAG_UNUSED_0x02D6 (added, Oxide), FLAG_UNUSED_0x02D7 (added, Oxide), FLAG_UNUSED_0x02D8 (added, Oxide), FLAG_UNUSED_0x02D9 (added, Oxide), FLAG_UNUSED_0x03D0 (added, Oxide), FLAG_UNUSED_0x03D1 (added, Oxide), FLAG_UNUSED_0x03D2 (added, Oxide), FLAG_UNUSED_0x03D3 (added, Oxide), FLAG_UNUSED_0x03D7 (added, Oxide), FLAG_UNUSED_0x03D8 (added, Oxide), FLAG_UNUSED_0x03D9 (added, Oxide).
+- Checked: FLAG_UNUSED_0x006F (added, Oxide), FLAG_UNUSED_0x0094 (added, Oxide), FLAG_UNUSED_0x0095 (added, Oxide), FLAG_UNUSED_0x0096 (added, Oxide), FLAG_UNUSED_0x00A4 (added, Oxide), FLAG_UNUSED_0x00AE (added, Oxide), FLAG_UNUSED_0x00D4 (added, Oxide), FLAG_UNUSED_0x00EC (added, Oxide), FLAG_UNUSED_0x0101 (added, Oxide), FLAG_UNUSED_0x0114 (added, Oxide), FLAG_UNUSED_0x0122 (added, Oxide), FLAG_UNUSED_0x015F (added, Oxide), FLAG_UNUSED_0x0163 (added, Oxide), FLAG_UNUSED_0x0167 (added, Oxide), FLAG_UNUSED_0x0168 (added, Oxide), FLAG_UNUSED_0x0169 (added, Oxide), FLAG_UNUSED_0x016A (added, Oxide), FLAG_UNUSED_0x016B (added, Oxide), FLAG_UNUSED_0x016C (added, Oxide), FLAG_UNUSED_0x016D (added, Oxide), FLAG_UNUSED_0x016E (added, Oxide), FLAG_UNUSED_0x016F (added, Oxide), FLAG_UNUSED_0x0170 (added, Oxide), FLAG_UNUSED_0x0171 (added, Oxide), FLAG_UNUSED_0x0187 (added, Oxide), FLAG_UNUSED_0x0193 (added, Oxide), FLAG_UNUSED_0x01C4 (added, Oxide), FLAG_UNUSED_0x01C6 (added, Oxide), FLAG_UNUSED_0x01CE (added, Oxide), FLAG_UNUSED_0x01CF (added, Oxide), FLAG_UNUSED_0x01D0 (added, Oxide), FLAG_UNUSED_0x021F (added, Oxide), FLAG_UNUSED_0x023E (added, Oxide), FLAG_UNUSED_0x02CD (added, Oxide), FLAG_UNUSED_0x02CE (added, Oxide), FLAG_UNUSED_0x02CF (added, Oxide), FLAG_UNUSED_0x02D0 (added, Oxide), FLAG_UNUSED_0x02D1 (added, Oxide), FLAG_UNUSED_0x02D2 (added, Oxide), FLAG_UNUSED_0x02D3 (added, Oxide), FLAG_UNUSED_0x02D4 (added, Oxide), FLAG_UNUSED_0x02D5 (added, Oxide), FLAG_UNUSED_0x02D6 (added, Oxide), FLAG_UNUSED_0x02D7 (added, Oxide), FLAG_UNUSED_0x02D8 (added, Oxide), FLAG_UNUSED_0x02D9 (added, Oxide), FLAG_UNUSED_0x03D0 (added, Oxide), FLAG_UNUSED_0x03D1 (added, Oxide), FLAG_UNUSED_0x03D2 (added, Oxide), FLAG_UNUSED_0x03D3 (added, Oxide), FLAG_UNUSED_0x03D7 (added, Oxide), FLAG_UNUSED_0x03D8 (added, Oxide), FLAG_UNUSED_0x03D9 (added, Oxide).
 
 ### scripts_berry_tree_interaction
 
@@ -8480,18 +8515,20 @@ A shared script file: other scripts, events and the engine start it by number.
 
 Trainer battles:
 
-- StartTrainerBattle: against one of 24, TRAINER_INTERVIEWERS_ROXY_AND_OLI_UNUSED, TRAINER_GUITARIST_ARTURO_UNUSED, TRAINER_GUITARIST_ARTURO, TRAINER_GUITARIST_ARTURO_REMATCH_1, TRAINER_GUITARIST_ARTURO_REMATCH_2, TRAINER_INTERVIEWERS_ROXY_AND_OLI, TRAINER_INTERVIEWERS_ROXY_AND_OLI_REMATCH_1, TRAINER_INTERVIEWERS_ROXY_AND_OLI_REMATCH_2, TRAINER_POKE_KID_ARIEL_REMATCH_1, TRAINER_POKE_KID_ARIEL_REMATCH_2, TRAINER_REPORTER_KINSEY_REMATCH_1, TRAINER_REPORTER_KINSEY_REMATCH_2, TRAINER_CAMERAMAN_TEVIN_REMATCH_3, TRAINER_GUITARIST_ARTURO_REMATCH_3, TRAINER_INTERVIEWERS_ROXY_AND_OLI_REMATCH_3, TRAINER_CLOWN_LEE_REMATCH_3, TRAINER_POKE_KID_ARIEL_REMATCH_3, TRAINER_REPORTER_KINSEY_REMATCH_3, TRAINER_CAMERAMAN_TEVIN_REMATCH_4, TRAINER_GUITARIST_ARTURO_REMATCH_4, TRAINER_INTERVIEWERS_ROXY_AND_OLI_REMATCH_4, TRAINER_CLOWN_LEE_REMATCH_4, TRAINER_POKE_KID_ARIEL_REMATCH_4, TRAINER_REPORTER_KINSEY_REMATCH_4, chosen by VAR_MAP_LOCAL_0x01 and VAR_OBJ_GFX_ID_A and VAR_OBJ_GFX_ID_B, through a variable. Vanilla. `scripts_pokemon_center_daily_trainers.s:272`
+- StartTrainerBattle: against one of 24, TRAINER_INTERVIEWERS_ROXY_AND_OLI_UNUSED, TRAINER_GUITARIST_ARTURO_UNUSED, TRAINER_GUITARIST_ARTURO, TRAINER_GUITARIST_ARTURO_REMATCH_1, TRAINER_GUITARIST_ARTURO_REMATCH_2, TRAINER_INTERVIEWERS_ROXY_AND_OLI, TRAINER_INTERVIEWERS_ROXY_AND_OLI_REMATCH_1, TRAINER_INTERVIEWERS_ROXY_AND_OLI_REMATCH_2, TRAINER_POKE_KID_ARIEL_REMATCH_1, TRAINER_POKE_KID_ARIEL_REMATCH_2, TRAINER_REPORTER_KINSEY_REMATCH_1, TRAINER_REPORTER_KINSEY_REMATCH_2, TRAINER_CAMERAMAN_TEVIN_REMATCH_3, TRAINER_GUITARIST_ARTURO_REMATCH_3, TRAINER_INTERVIEWERS_ROXY_AND_OLI_REMATCH_3, TRAINER_CLOWN_LEE_REMATCH_3, TRAINER_POKE_KID_ARIEL_REMATCH_3, TRAINER_REPORTER_KINSEY_REMATCH_3, TRAINER_CAMERAMAN_TEVIN_REMATCH_4, TRAINER_GUITARIST_ARTURO_REMATCH_4, TRAINER_INTERVIEWERS_ROXY_AND_OLI_REMATCH_4, TRAINER_CLOWN_LEE_REMATCH_4, TRAINER_POKE_KID_ARIEL_REMATCH_4, TRAINER_REPORTER_KINSEY_REMATCH_4, chosen by VAR_MAP_LOCAL_0x01 and VAR_OBJ_GFX_ID_A and VAR_OBJ_GFX_ID_B, through a variable. Vanilla. `scripts_pokemon_center_daily_trainers.s:276`
 
 Flags:
 
 - Set: FLAG_HIDE_POKECENTER_DAILY_TRAINER_1, FLAG_HIDE_POKECENTER_DAILY_TRAINER_2, FLAG_DAILY_DEFEATED_IDOL_GRACE (daily), FLAG_DAILY_DEFEATED_REPORTER_KINSEY (daily), FLAG_DAILY_DEFEATED_CAMERAMAN_TEVIN (daily), FLAG_DAILY_DEFEATED_CLOWN_LEE (daily), FLAG_DAILY_DEFEATED_INTERVIEWERS_ROXY_AND_OLI (daily), FLAG_DAILY_DEFEATED_POKE_KID_ARIEL (daily), FLAG_DAILY_DEFEATED_GUITARIST_ARTURO (daily).
-- Cleared: FLAG_HIDE_POKECENTER_DAILY_TRAINER_1, FLAG_HIDE_POKECENTER_DAILY_TRAINER_2.
+- Cleared: FLAG_HIDE_POKECENTER_DAILY_TRAINER_1 (unreached), FLAG_HIDE_POKECENTER_DAILY_TRAINER_2 (unreached).
 - Checked: FLAG_UNLOCKED_VS_SEEKER_LVL_1, FLAG_UNLOCKED_VS_SEEKER_LVL_2, FLAG_UNLOCKED_VS_SEEKER_LVL_3, FLAG_UNLOCKED_VS_SEEKER_LVL_4, FLAG_UNLOCKED_VS_SEEKER_LVL_5, FLAG_DAILY_DEFEATED_IDOL_GRACE (daily), FLAG_DAILY_DEFEATED_REPORTER_KINSEY (daily), FLAG_DAILY_DEFEATED_CAMERAMAN_TEVIN (daily), FLAG_DAILY_DEFEATED_CLOWN_LEE (daily), FLAG_DAILY_DEFEATED_INTERVIEWERS_ROXY_AND_OLI (daily), FLAG_DAILY_DEFEATED_POKE_KID_ARIEL (daily), FLAG_DAILY_DEFEATED_GUITARIST_ARTURO (daily).
 
 Variables:
 
-- Set: VAR_MAP_LOCAL_0x00, VAR_MAP_LOCAL_0x01, VAR_OBJ_GFX_ID_A, VAR_OBJ_GFX_ID_B.
-- Checked: VAR_MAP_LOCAL_0x00, VAR_MAP_LOCAL_0x01, VAR_OBJ_GFX_ID_A, VAR_OBJ_GFX_ID_B.
+- Set: VAR_MAP_LOCAL_0x00 (unreached), VAR_MAP_LOCAL_0x01, VAR_OBJ_GFX_ID_A (unreached), VAR_OBJ_GFX_ID_B (unreached).
+- Checked: VAR_MAP_LOCAL_0x00 (unreached), VAR_MAP_LOCAL_0x01, VAR_OBJ_GFX_ID_A, VAR_OBJ_GFX_ID_B.
+
+Scripts nothing reaches: code at `PokemonCenterDailyTrainers_End` (line 39), code at `PokemonCenterDailyTrainers_SetNPCs` (line 42).
 
 ### scripts_record_chatot_cry
 

@@ -28,7 +28,8 @@
 # most landings never touch). tools/oxide/gate_scope.py works out which, from
 # the code: a check runs when the landing changes its module, a tool module
 # its imports reach, or a file one of those modules names. A change to the
-# game's data or engine, to the build or to the gate itself runs everything.
+# game's data or engine or to the build runs everything but the scorer's own
+# checks (Ian, 2026-12-24), and a change to the gate itself runs everything.
 # The build, the tracker's size, the scheduled items and the
 # doc viewer's test run on every landing. merge-branch.sh passes --since
 # origin/oxide; without --since, or with --full, every check runs, which is
@@ -427,10 +428,14 @@ if [ -n "$SINCE" ] && [ $FULL -eq 0 ]; then
     scope_out="$("$PY" tools/oxide/gate_scope.py "$SINCE" 2>&1)" || die "gate_scope.py failed: $scope_out"
     case "$scope_out" in
         full\ *) echo "scope: everything, because ${scope_out#full }" ;;
-        scoped\ *)
+        scoped\ *|game\ *)
             SCOPE_FILE="$(mktemp "${TMPDIR:-/tmp}/gate-scope.XXXX")"
             printf '%s\n' "$scope_out" | tail -n +2 > "$SCOPE_FILE"
-            echo "scope: $(printf '%s\n' "$scope_out" | head -n 1 | cut -d' ' -f2-), so only the checks they reach run"
+            scope_line="$(printf '%s\n' "$scope_out" | head -n 1 | cut -d' ' -f2-)"
+            case "$scope_out" in
+                game\ *) echo "scope: everything but the scorer's own checks it does not reach, because $scope_line" ;;
+                *) echo "scope: $scope_line, so only the checks they reach run" ;;
+            esac
             ;;
         *) die "gate_scope.py said something unexpected: $scope_out" ;;
     esac
@@ -569,13 +574,15 @@ fi
 # first scoring system and its suites (B2's metrics, B4's level curve, B6's
 # audit, the stored-score fingerprints) were retired on 2026-10-13.
 # test_plplan, the planner's exact odds and turns (about 30 seconds), came
-# back on 2026-10-13 once it found Roark's Lileep by species. test_plfixes,
+# back on 2026-10-13 once it found Roark's Lileep by species. test_pltune is
+# the switch-in screen, the planning count and the tuning (Ian, 2026-12-23),
+# about 20 seconds. test_plfixes,
 # the mechanics the Roark fight showed missing (on four processes), reads its
 # Roark from a saved copy of the team before his redesign and one box from
 # ~/oxide-trials/three-gym-run, so it runs only where that folder is;
 # test_plgoal3 reads ~/oxide-trials too and stays out.
 if "$PY" -c "import numpy" 2>/dev/null; then
-    for t in test_difficulty test_weather_moves test_fightsim test_fightai test_plfeat test_plplan; do
+    for t in test_difficulty test_weather_moves test_fightsim test_fightai test_plfeat test_plplan test_pltune test_plfast test_plleague test_plreread test_plwatch test_plengine; do
         CHECK_EXPECT="passed" check "scorer $t" "$PY" -m "tools.oxide.balance.$t"
     done
     if [ -d "$HOME/oxide-trials/three-gym-run" ]; then
@@ -585,7 +592,7 @@ if "$PY" -c "import numpy" 2>/dev/null; then
     fi
 else
     CHECK_EXPECT="passed" check "scorer test_difficulty" "$PY" -m tools.oxide.balance.test_difficulty
-    numpy_suites=(test_weather_moves test_fightsim test_fightai test_plfeat test_plplan test_plfixes)
+    numpy_suites=(test_weather_moves test_fightsim test_fightai test_plfeat test_plplan test_pltune test_plfast test_plleague test_plreread test_plengine test_plfixes)
     if needed_any $(printf 'tools/oxide/balance/%s.py ' "${numpy_suites[@]}"); then
         warn "scorer tests skipped, numpy missing: ${numpy_suites[*]}"
     fi

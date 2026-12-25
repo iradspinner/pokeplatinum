@@ -53,7 +53,6 @@ from ..balance import plplan
 from ..balance import plscore
 from ..balance import plteam
 from ..balance import pool as bpool
-from ..balance import splits as bsplits
 from . import calc_trainers
 from . import pokedex
 
@@ -1002,23 +1001,6 @@ def fight_label(key):
         return key
 
 
-# The items that halve their holder's Speed (sSpeedHalvingItemEffects in
-# src/battle/battle_lib.c).
-SPEED_HALVING = frozenset({"Iron Ball", "Macho Brace", "Power Weight", "Power Bracer", "Power Belt", "Power Lens",
-                           "Power Band", "Power Anklet"})
-
-
-def weigh_down(st):
-    """Halve the Speed of each party Pokemon holding a Speed-halving item,
-    as the game does. A trainer's Speeds come from the calculator with the
-    item in them, but the party's are made before it is handed its items,
-    so a Macho Brace did nothing in Saturn 2's Trick Room (found on
-    2026-12-22). The twins of a Pokemon ("<key>#...") slow with it."""
-    slow = {k for k, it in (st.get("held") or {}).items() if it in SPEED_HALVING}
-    st["speed"] = {(weather, key): max(1, n // 2) if key.split("#")[0] in slow else n
-                   for (weather, key), n in st["speed"].items()}
-
-
 def build(setup):
     """The battle a setup describes: (st, team keys, boss keys, flags, root
     battle, the fight's split)."""
@@ -1040,7 +1022,6 @@ def build(setup):
             st["moves"][k] = list(mv)[:4]
     if setup.get("held") is not None:
         st["held"] = {k: it or None for k, it in zip(team, setup["held"])}
-        weigh_down(st)
     lead = setup.get("lead") or 0
     b = plplan.make_battle(st, team, boss_keys, flags, lead)
     b.dice = b.rng = None
@@ -1155,10 +1136,11 @@ copies = plgoal3.copies
 
 def every_path(rec, split, cap, places, coin):
     """Every way this catch can have evolved by the fight: [[(species, the
-    level it can first be that stage, the item it takes or None)]], each path
-    as far as it goes. plteam.chain's rules, and with them what it leaves out:
-    stones and held items the player can have by the split, and every branch
-    rather than the coin's pick."""
+    level it can first be that stage, the item it takes or None)]], the
+    longest paths first. plteam.chain's rules, and with them what it leaves
+    out: stones and held items the player can have by the split, every branch
+    rather than the coin's pick, and each stage held back, since a player may
+    keep a Sinistea for the Leaf Stone it needs later (Ian, 2026-12-24)."""
     def onward(sp, lvl):
         d = plteam.mon_data(sp)
         for e in d.get("evolutions") or []:
@@ -1184,8 +1166,7 @@ def every_path(rec, split, cap, places, coin):
         nxt = {n[0]: n for n in onward(path[-1][0], path[-1][1])}      # a day and a night row are one way
         for n in nxt.values():
             walk(path + [n])
-        if not nxt:
-            out.append(path)
+        out.append(path)
     walk([(rec["caught"], min(rec["caught_level"], cap), None)])
     return out
 
@@ -1306,8 +1287,8 @@ def full_box(slug, seed):
     moves): evolutions by stone or held item, the TMs, HMs and tutors in
     reach by the split, and each stage's level-up moves for as long as the
     player cares to hold it back. A catch that can become two Pokemon is
-    listed as each, and a party takes one of them. `how` says where each move
-    comes from."""
+    listed as each, and so is each earlier stage, marked `held`; a party takes
+    one of them. `how` says where each move comes from."""
     k = (slug, int(seed))
     if k in _FULL:
         return _FULL[k]
@@ -1319,7 +1300,8 @@ def full_box(slug, seed):
     recs, seen = [], collections.Counter()
     for old in box["records"]:
         coin = random.Random(f"evolution / goal 3 / box {box['seed']} / {old['area']}").randrange(1 << 16)
-        for path in every_path(old, split, cap, places, coin):
+        paths = every_path(old, split, cap, places, coin)
+        for path in paths:
             caught = path[0][1]
             how = {}
             for mv in [mv for lv, mv in plteam.mon_data(path[0][0])["learnset"]["by_level"] if 0 < lv <= caught][-4:]:
@@ -1350,31 +1332,22 @@ def full_box(slug, seed):
                 final, cap, "Hardy", (blob.get(name) or {}).get("abilities", {}).get("0"), 15, list(how),
                 label=name if seen[name] == 1 else f"{name} ({old['area']})", gender=old["gender"], line=old["line"],
                 caught=old["caught"], caught_level=old["caught_level"], area=old["area"], catch=old["catch"],
-                how_moves=how, own=own, evolved_with=[it for _s, _l, it in path if it]))
-    out = dict(box, records=recs, reading=None, blind=True, items=dict(box["items"], **weights(split)),
+                how_moves=how, own=own, evolved_with=[it for _s, _l, it in path if it],
+                held=any(len(p) > len(path) and p[:len(path)] == path for p in paths)))
+    out = dict(box, records=recs, reading=None, blind=True, items=dict(box["items"]),
                members=[{"label": r["label"], "species": r["species"], "constant": r["constant"], "level": r["level"],
                          "ability": r["ability"], "pool": r["moves"], "area": r["area"], "gender": r["gender"],
-                         "how": r["how_moves"], "own": r["own"],
+                         "how": r["how_moves"], "own": r["own"], "held": r["held"],
                          "evolved_with": [f"{calc_trainers._item_name(it)} ({n_left(have, it)})"
                                           for it in r["evolved_with"]]} for r in recs])
     _FULL[k] = out
     return out
 
 
-def weights(split):
-    """{item: copies} of the Speed-halving items a blind party can hold: the
-    Macho Brace, once its giver in Pastoria is in reach. The census also
-    counts the Day Care's six Power items, but no one on that map runs the
-    script that gives them."""
-    have = copies(split)["ITEM_MACHO_BRACE"]
-    return {"Macho Brace": have} if have else {}
-
-
 def n_left(have, item):
-    """How many the player can have, in words: none counted means only wild
-    Pokemon hold it, so as many as are caught."""
+    """How many the player can have, in words: a mart's stock has no end."""
     n = have.get(item, 0)
-    return "any number" if n == 0 or n >= 99 else f"{n} by now"
+    return "any number" if n >= 99 else f"{n} by now"
 
 
 def unspent(stock, split, spent):
@@ -1418,9 +1391,9 @@ def party_warnings(recs, moves, split, held=None):
 
 def stock_items(stock):
     """{item: copies} the player holds by the split, from player_items: a
-    booster each, and the Leftovers and Sitrus Berries counted."""
+    booster each, and the Leftovers, Sitrus Berries and Macho Brace counted."""
     out = {it: 1 for it in stock["boosters"].values()}
-    for it in ("Leftovers", "Sitrus Berry"):
+    for it in ("Leftovers", "Sitrus Berry", "Macho Brace"):
         if stock.get(it):
             out[it] = stock[it]
     return out
@@ -1540,8 +1513,6 @@ def rule_warnings(setup, b, split, fight_level):
     out = []
     reading = setup.get("source") in ("reading", "records")
     stock = stock_items(fs.player_items(split))
-    if setup.get("blind"):
-        stock.update(weights(split))
     used = collections.Counter()
     for i, (rec, m) in enumerate(zip(setup["records"], b.p.mons)):
         name = rec.get("label") or m.species
@@ -2273,8 +2244,8 @@ class Line:
 
     def transcript(self):
         out = [f"{self.setup.get('label') or fight_label(self.setup['fight'])}: line {self.name}",
-               f"Party: " + ", ".join(f"{m.species} {m.level}" for m in self.nodes[0].b.p.mons),
-               f"Against: " + ", ".join(f"{m.species} {m.level}" for m in self.nodes[0].b.b.mons), ""]
+               "Party: " + ", ".join(f"{m.species} {m.level}" for m in self.nodes[0].b.p.mons),
+               "Against: " + ", ".join(f"{m.species} {m.level}" for m in self.nodes[0].b.b.mons), ""]
 
         def walk(nid, depth):
             n = self.nodes[nid]

@@ -118,6 +118,9 @@ ITEM_RED_CARD	1	trainer	Byron	MAP_HEADER_ROUTE_219			TRAINER_TUBER_MARIEL		held 
 ITEM_MIRROR_HERB	1	trainer	Byron	MAP_HEADER_ROUTE_220			TRAINER_SWIMMER_JESSICA		held item; reading 2.7
 ITEM_ZOOM_LENS	1	trainer	Byron	MAP_HEADER_ROUTE_220			TRAINER_SWIMMER_ADRIAN		held item; reading 2.7
 ITEM_CLEAR_AMULET	1	trainer	Byron	MAP_HEADER_ROUTE_221			TRAINER_FISHERMAN_CORY		held item; reading 2.7
+ITEM_DRAGON_SCALE	1	trainer	Byron	MAP_HEADER_ROUTE_213			TRAINER_SWIMMER_EVAN		evolution item, off wild Pokemon (Ian, 2026-12-24), for Seadra; his ace is a Kingdra
+ITEM_DEEPSEATOOTH	1	trainer	Byron	MAP_HEADER_ROUTE_213			TRAINER_SWIMMER_SHELTIN		evolution item, off wild Pokemon (Ian, 2026-12-24), for Clamperl to Huntail; his ace is a Sharpedo
+ITEM_DEEPSEASCALE	1	trainer	Byron	MAP_HEADER_ROUTE_213			TRAINER_SWIMMER_MARY		evolution item, off wild Pokemon (Ian, 2026-12-24), for Clamperl to Gorebyss; her team is the sea's beauties
 ITEM_TM42	2	ball	Candice	MAP_HEADER_LAKE_ACUITY		ITEM_TM14			Facade, utility; a TM place today (ITEM_TM14)
 ITEM_TM94	2	ball	Candice	MAP_HEADER_MT_CORONET_1F_NORTH_ROOM_1		ITEM_TM69			Psybeam, utility; a TM place today (ITEM_TM69)
 ITEM_TM20	2	ball	Candice	MAP_HEADER_OREBURGH_GATE_B1F		ITEM_TM01			Safeguard, utility; a TM place today (ITEM_TM01)

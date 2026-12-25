@@ -66,6 +66,7 @@ pokeplatinum_c = files(
     'system.c',
     'bg_window.c',
     'easy3d.c',
+    'field_smooth.c',
     'sys_task_manager.c',
     'gfx_box_test.c',
     'charcode.c',

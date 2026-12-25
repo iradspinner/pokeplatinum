@@ -9,6 +9,8 @@ void Easy3D_LoadModelFromResource(NNSG3dResMdl **outModel, NNSG3dResFileHeader *
 void Easy3D_InitRenderObjFromPath(const u8 heapID, const char *path, NNSG3dRenderObj *obj, NNSG3dResMdl **outModel, NNSG3dResFileHeader **outResource);
 void Easy3D_InitRenderObjFromResource(NNSG3dRenderObj *renderObj, NNSG3dResMdl **model, NNSG3dResFileHeader **resource);
 BOOL Easy3D_IsTextureUploadedToVRAM(NNSG3dResTex *texture);
+void Easy3D_SkipOutOfView(BOOL skip);
+BOOL Easy3D_MayBeInView(const NNSG3dResMdl *model, const VecFx32 *pos, const VecFx32 *scale);
 void Easy3D_DrawRenderObj(NNSG3dRenderObj *renderObj, const VecFx32 *pos, const MtxFx33 *rot, const VecFx32 *scale);
 void Easy3D_DrawRenderObjSimple(NNSG3dRenderObj *renderObj, const VecFx32 *pos, const MtxFx33 *rot, const VecFx32 *scale);
 void Easy3D_Init(const u8 heapID);

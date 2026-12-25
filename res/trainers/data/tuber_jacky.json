@@ -47,10 +47,10 @@
             "level": 41,
             "item": "ITEM_MYSTIC_WATER",
             "moves": [
-                "MOVE_WATERFALL",
-                "MOVE_ICE_FANG",
-                "MOVE_CRUNCH",
-                "MOVE_BULK_UP"
+                "MOVE_AQUA_CUTTER",
+                "MOVE_LOW_SWEEP",
+                "MOVE_PURSUIT",
+                "MOVE_AGILITY"
             ],
             "iv_scale": 243,
             "nature": "NATURE_NAIVE",

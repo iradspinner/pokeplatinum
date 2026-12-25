@@ -90,27 +90,32 @@ Element 7's held items are never given to the player's six (Ian,
 2026-10-07: no held-item try for this reading), so late bosses read
 slightly hard.
 
-The readings: a boss by the team search on each box (plteam.search), then
-its winner's standard reading (75 fights at real odds and 25 very unlucky,
-by the play-out planner at budget 64), the boxes pooled. One pair of
-networks serves each boss (Ian's yes, 2026-10-07): its first box labels
-and trains them, and its other boxes reuse them, skipping both; the race
-they steer is a shortlist, and the play-out check and the loop decide on
-each box. An Ace Trainer is read blind (plstudy.blind), its 75 and 25
-fights shared among the boxes. Each boss's reading also reports how its
-six uses Sticky Web and, where it carries the move, whether the wins lean
-on it (web_report; Ian, 2026-10-15). Each box's result goes to
+The readings: a boss's six, its moves, items and lead by the fast search on
+each box (plfastpick.search), then 75 fights at real odds and 25 very
+unlucky by the player that practised on that six, the boxes pooled. An Ace
+Trainer is read blind (plstudy.blind, by the play-out planner), its 75 and
+25 fights shared among the boxes. Each box's result goes to
 ~/oxide-trials/goal3/<run>/ as it finishes, so a run stopped midway
-resumes where it stopped. Jobs run fight by fight in play order, each
-fight's boxes side by side once its first box is done (its networks), so
-a run stopped early has read the early game on every box.
+resumes where it stopped. Jobs run fight by fight in play order, so a run
+stopped early has read the early game on every box. After a change to the
+game, plreread reads a run's sixes again in a fraction of the time.
+
+The old search (--old): until 2026-12-24 a boss was read by the team search
+(plteam.search) and the play-out planner at budget 64, one to two hours a
+box. Ian saw ten bosses read both ways that day and switched over. It is
+kept to compare with: its numbers are on their own scale, so a run holds
+one search's readings only and the difficulty store takes none of the old
+one's. One pair of networks serves each boss there (Ian's yes, 2026-10-07):
+its first box labels and trains them, and its other boxes wait for them. It
+also reports how a six uses Sticky Web (web_report; Ian, 2026-10-15), and
+reads a box whose six uses a held-back version again without any.
 """
 import argparse
-import collections
 import collections
 import datetime
 import functools
 import json
+import multiprocessing
 import os
 import random
 import subprocess
@@ -119,7 +124,7 @@ import time
 
 from . import plthreads  # noqa: F401  (one numpy thread per process, before anything loads numpy)
 from ..encounters import alpha, calc_trainers as encounter_items, model as encounter_model, pokedex
-from . import data, fightsim as fs, pboxes, pldifficulty, plniche, plscore, plstudy, plteam, pool, splits
+from . import calc, data, fightsim as fs, pboxes, pldifficulty, plniche, plscore, plstudy, plteam, pool, splits
 
 # The reading runs from an extracted copy of a commit, which is not a git
 # checkout. The encounter tool finds its tree by asking git, which fails
@@ -250,7 +255,7 @@ def place(slug):
         if z not in zo:
             continue
         known = True
-        if own and lo <= zo[z] <= hi:
+        if own and lo <= int(zo[z]) <= hi:    # a zone with no catch of its own sits just after the one before
             at.append(zo[z])
             continue
         same = [o for o, n in own if n.startswith(z)]
@@ -522,14 +527,15 @@ def takes(path_of, items, gender, fixed):
     return out
 
 
-def with_spares(st, keys, boss_keys, recs):
+def with_spares(st, keys, boss_keys, recs, mine=None):
     """The box with a second version of each member whose picks need a TM too
     few to go round: the same Pokemon without the TMs in dispute. So the
     team search can give a single TM to one member and still field the
-    others. The picks are the screen's own (plteam.pick_moves), worked out
+    others. `mine` is what each move does to each enemy, worked out here
+    unless handed in (plleague's covers five fights). The picks are the screen's own (plteam.pick_moves), worked out
     again without each TM found in dispute until none is."""
     have = st["copies"]
-    mine, _theirs, _speed = plteam.matchups(st, keys, boss_keys)
+    mine = mine or plteam.matchups(st, keys, boss_keys)[0]
     tm = {k: r["by_machine"] for k, r in zip(keys, recs)}
     out = set()             # the TMs in dispute
 
@@ -733,6 +739,13 @@ def first_box_model(run, slug, seed):
         return json.load(fh).get("model")
 
 
+def with_copies(stock, split):
+    """The run's items, the copies it has of each type booster counted in
+    (fightsim.boosters_for)."""
+    named = {encounter_items._item_name(it): n for it, n in copies(split).items()}
+    return dict(stock, copies={i: named[i] for i in {i for v in fs.TYPE_BOOSTERS.values() for i in v} & set(named)})
+
+
 def fight_state(key, recs, stock, v, slug, split=None):
     """(st, keys, boss_keys, flags): the fight against this box, every member
     with its whole move pool, and the run's items by then. With `split`, the
@@ -743,8 +756,7 @@ def fight_state(key, recs, stock, v, slug, split=None):
     st = prep["st"]
     st["item_stock"] = dict(stock)
     if split:
-        named = {encounter_items._item_name(it): n for it, n in copies(split).items()}
-        st["item_stock"]["copies"] = {i: named[i] for i in {i for v in fs.TYPE_BOOSTERS.values() for i in v} & set(named)}
+        st["item_stock"] = with_copies(stock, split)
         # None counted means only wild Pokemon hold it: one for each catch.
         st["copies"] = {it: copies(split).get(it) or 99 for r in recs
                         for it in [*r["evolved_with"], *r["by_machine"].values()]}
@@ -752,10 +764,13 @@ def fight_state(key, recs, stock, v, slug, split=None):
     return st, [f"p{i}" for i in range(len(recs))], boss_keys, flags
 
 
-def setup(run, slug, seed):
+def setup(run, slug, seed, spares=True):
     """Everything one fight on one box reads before its search: the fight,
     the seed's run by it, the team it meets, its level, the box (with this
-    seed's history: box's rules A and B) and the run's items."""
+    seed's history: box's rules A and B) and the run's items. Without
+    `spares`, the box lacks the second versions a team search picks from
+    (with_spares), and the damage rows they are weighed by are not worked
+    out."""
     f = next(x for x in fights() if x["slug"] == slug)
     whole = roll(f["split"], seed)
     caught = cut(whole, f)
@@ -766,17 +781,21 @@ def setup(run, slug, seed):
     # holds (it still sees each line as the seed's holds left it).
     built = box(caught, f, lvl, seed, hist, holds=f["kind"] != ACE)
     stock = fs.player_items(f["split"])
-    if f["kind"] != ACE:
+    if f["kind"] != ACE and spares:
         st, keys, boss_keys, _flags = fight_state(key, built["records"], stock, v, slug, f["split"])
         built["records"] = with_spares(st, keys, boss_keys, built["records"])
     return dict(f=f, whole=whole, caught=caught, key=key, v=v, trainer=trainer, lvl=lvl, hist_from=hist_from,
                 built=built, stock=stock)
 
 
-def read_box(run, slug, seed, procs):
+def read_box(run, slug, seed, procs, old=False, alone=False, in_c=True):
     """One fight on one box: the team search and its winner's reading for a
     boss, the blind reading for an Ace Trainer; its result.json, whose
-    "chosen" (the boss's six, uses) the seed's later fights are built from."""
+    "chosen" (the boss's six, uses) the seed's later fights are built from.
+    The fast search (plfastpick) picks a boss's six and reads it, in C if
+    `in_c`; with `old`, the team search and the play-out planner do. With
+    `alone`, the box is built as if no earlier fight had been read, so that
+    two runs read the same box."""
     out_dir = box_dir(run, slug, seed)
     path = os.path.join(out_dir, "result.json")
     if os.path.exists(path):
@@ -784,10 +803,13 @@ def read_box(run, slug, seed, procs):
             return json.load(fh)
     os.makedirs(out_dir, exist_ok=True)
     t0 = time.time()
-    s = setup(run, slug, seed)
+    if not old:
+        calc.remember()
+    s = setup("none" if alone else run, slug, seed)
     f, whole, key, v, trainer, lvl, stock = s["f"], s["whole"], s["key"], s["v"], s["trainer"], s["lvl"], s["stock"]
     split, recs = f["split"], s["built"]["records"]
     st, keys, boss_keys, flags = fight_state(key, recs, stock, v, slug, split)
+    calc.remember(False)
     result = {"fight": f["name"], "slug": slug, "kind": f["kind"], "split": split, "seed": seed, "run": run,
               "starter": whole[0].species, "trainer": trainer["constant"], "key": key, "level": lvl,
               "place": place(slug), "box": [f"{r['label']} ({r['area']})" for r in recs],
@@ -800,6 +822,15 @@ def read_box(run, slug, seed, procs):
             st, keys, boss_keys, flags, real=BLIND[0], unlucky=BLIND[1], procs=procs, seed=11 + 100 * seed,
             cap=lvl, split=split, leave_out=[trainer["tr_id"]])
         result.update(how="blind", real=real, unlucky=unlucky, faints_to=faints_to, fainted=fainted, chosen=[])
+    elif not old:
+        from . import plfastpick
+        got = plfastpick.search(st, keys, boss_keys, flags, procs=procs, out_dir=out_dir, seed=seed if seed != PLANNED else 0,
+                                in_c=in_c)
+        win, rows = got["winner_keys"], got.pop("rows")
+        got.pop("minutes")
+        result.update(got, how=FAST, faints_to=plteam.losing_enemies(rows), fainted=plstudy.fainted(rows),
+                      chosen=uses(st, win, f, lvl),
+                      held_used=[st["pokemon"][k]["label"] for k in win if st["pokemon"][k]["held"]])
     else:
         model = first_box_model(run, slug, seed)
         summary = plteam.search(f"g3-{run}-{slug}-b{seed}", key, recs, stock, os.path.join(out_dir, "search"),
@@ -808,12 +839,16 @@ def read_box(run, slug, seed, procs):
         win = summary["winner_keys"]
         tallies = []
         real, unlucky, rows = plteam.full_reading(st, boss_keys, flags, win, {}, procs=procs, tallies=tallies)
-        result.update(how="search", winner=summary["winner"],
+        result.update(how=OLD, winner=summary["winner"],
                       moves={st["pokemon"][k]["species"]: st["moves"][k] for k in win},
                       items={st["pokemon"][k]["species"]: it for k, it in fs.assign_items(st, win).items() if it},
                       real=real, unlucky=unlucky, faints_to=plteam.losing_enemies(rows),
                       fainted=plstudy.fainted(rows), chosen=uses(st, win, f, lvl),
                       held_used=[st["pokemon"][k]["label"] for k in win if st["pokemon"][k]["held"]])
+        # The planning count, and what the tuning tried and kept (Ian,
+        # 2026-12-23).
+        result.update({f: summary[f] for f in ("planning", "tuning", "playouts_before_tuning", "lead")
+                       if f in summary})
         result["sticky_web"] = web_report(st, boss_keys, flags, win, tallies, recs, real, procs)
         # The play-off's record, and the held versions it put in a finalist
         # (Ian's option 1, 2026-10-21).
@@ -839,6 +874,11 @@ def read_box(run, slug, seed, procs):
           + f"; {result['minutes']} minutes", flush=True)
     return result
 
+
+# How a result.json names a boss's reading: by the fast search, or by the old
+# one, whose numbers are on another scale and stay out of the store (Ian,
+# 2026-12-24).
+FAST, OLD = "fast search", "search"
 
 WEB = "Sticky Web"
 
@@ -923,7 +963,8 @@ def waits_on(job, todo):
     """The jobs of `todo` this one must wait for: every earlier boss of its
     seed in play order, whose chosen six its box is built from (box's rules
     A and B; an Ace Trainer chooses none), and for a boss's later box its
-    first box, whose networks it reuses (first_box_model)."""
+    first box, whose networks the old search reuses (first_box_model;
+    run_all leaves that one out otherwise)."""
     slug, s = job
     rank = {x: i for i, x in enumerate(play_order())}
     kind = {f["slug"]: f["kind"] for f in fights()}
@@ -933,28 +974,62 @@ def waits_on(job, todo):
     return out
 
 
-def run_all(run, todo, parallel, procs):
+def ready(todo, how):
+    """What every boss of a run reads, read once here before its jobs
+    are forked: the game's data, each box's catches and the engine in C. A
+    job of its own process spent longer on these than on the fight."""
+    from . import plengine
+    if "--python" not in how and plengine.start():
+        plengine.prepare({"moves": {}})
+    for seed in dict.fromkeys(s for _slug, s in todo):
+        setup("none", play_order()[0], seed, spares=False)
+
+
+def forked(run, slug, seed, procs, how, log):
+    """A reading in a process forked from this one, its output in its
+    log."""
+    def job():
+        for fd in (1, 2):
+            os.dup2(log.fileno(), fd)
+        read_box(run, slug, seed, procs, False, "--alone" in how, "--python" not in how)
+    proc = multiprocessing.get_context("fork").Process(target=job)
+    proc.start()
+    return proc
+
+
+def run_all(run, todo, parallel, procs, how=()):
     """The jobs not yet done, `parallel` at a time, each in its own process
-    (a team search forks its own workers, which a pool's workers may not),
-    so one job's network training on the GPU overlaps another's play-outs.
-    A seed's fights read in play order: a job starts once every job it
-    waits on is done (waits_on), so the seeds run side by side, a boss's
-    later boxes a step behind its first. A job left waiting on one that
-    failed cannot be read and is left for the next run; a failed first box
-    only costs its later boxes their reuse of its networks."""
+    (a search forks its own workers, which a pool's workers may not). A
+    seed's fights read in play order: a job starts once every job it waits
+    on is done (waits_on), so the seeds run side by side. A job left waiting
+    on one that failed cannot be read and is left for the next run. In an old
+    run a boss's later boxes also wait for its first, whose failure only
+    costs them its networks. `how` is passed on to each job (--old, --alone,
+    --python, --tune)."""
+    old = "--old" in how
+    if any(r["kind"] != ACE and (r["how"] == OLD) != old for rs in results(run).values() for r in rs):
+        raise SystemExit(f"run {run} holds readings by the {'fast' if old else 'old'} search, on another scale: "
+                         "give this one its own name")
+
     def done(job):
         return os.path.exists(os.path.join(box_dir(run, *job), "result.json"))
 
     pending = [j for j in todo if not done(j)]
     print(f"goal 3, run {run}: {len(todo) - len(pending)} of {len(todo)} boxes done; {len(pending)} to go",
           flush=True)
+    if pending and not old:
+        ready(pending, how)
     running, failed = [], set()
     while pending or running:
         for job in list(pending):
             if len(running) >= parallel:
                 break
-            deps = waits_on(job, todo)
             first = (job[0], SEEDS[0])
+            deps = waits_on(job, todo)
+            if "--alone" in how:             # only for the networks a boss's first box trained
+                deps = [d for d in deps if d == first]
+            if not old:                      # which the fast search does not use
+                deps = [d for d in deps if d[1] == job[1]]
             if any(d in failed and d != first for d in deps):
                 pending.remove(job)
                 failed.add(job)
@@ -966,30 +1041,34 @@ def run_all(run, todo, parallel, procs):
             slug, s = job
             os.makedirs(box_dir(run, slug, s), exist_ok=True)
             log = open(os.path.join(box_dir(run, slug, s), "log.txt"), "a")
+            if not old:
+                running.append((slug, s, forked(run, slug, s, procs, how, log), log))
+                continue
             cmd = [sys.executable, "-m", "tools.oxide.balance.plgoal3", "--run", run, "--one", slug, str(s),
-                   "--procs", str(procs)]
+                   "--procs", str(procs), *how]
             running.append((slug, s, subprocess.Popen(cmd, cwd=data.ROOT, stdout=log, stderr=subprocess.STDOUT,
                                                       env=dict(os.environ, PYTHONPATH=".")), log))
         if not running:
             if pending:
                 print(f"stopped: {len(pending)} boxes wait on boxes outside this run", flush=True)
             break
-        time.sleep(5)
+        time.sleep(5 if old else 1)
         for item in list(running):
             slug, s, proc, log = item
-            if proc.poll() is None:
+            code = proc.poll() if isinstance(proc, subprocess.Popen) else proc.exitcode
+            if code is None:
                 continue
             running.remove(item)
             log.close()
             path = os.path.join(box_dir(run, slug, s), "result.json")
-            if proc.returncode == 0 and os.path.exists(path):
+            if code == 0 and os.path.exists(path):
                 with open(path) as fh:
                     r = json.load(fh)
                 print(f"done {slug} box {s}: real {r['real']['won']:.0%} won, {r['real']['faints']:.2f} faints; "
                       f"{r['minutes']} minutes", flush=True)
             else:
                 failed.add((slug, s))
-                print(f"FAILED {slug} box {s} (exit {proc.returncode}); its log.txt says why", flush=True)
+                print(f"FAILED {slug} box {s} (exit {code}); its log.txt says why", flush=True)
 
 
 # ---- pooling, the store and the summary ---------------------------------------------------------------------
@@ -1053,12 +1132,15 @@ def store(run, commit, path=pldifficulty.PATH):
     today = datetime.date.today().isoformat()
     by_slug = {f["slug"]: f for f in fights()}
     n = 0
+    if any(r["how"] == OLD for rs in results(run).values() for r in rs):
+        raise SystemExit("the old search's readings are not on the store's scale, so none is stored")
     for slug, rs in results(run).items():
         f = by_slug[slug]
         for trainer in dict.fromkeys(r["trainer"] for r in rs):
             mine = [r for r in rs if r["trainer"] == trainer]
             real = pool_side([r["real"] for r in mine])
-            how = "the team search's winner on each" if f["kind"] != ACE else "blind on each"
+            how = ("blind on each" if f["kind"] == ACE else "the fast search's six on each"
+                   if all(r["how"] == FAST for r in mine) else "an earlier reading's six on each")
             label = f["name"] if len(mine) == len(rs) else f"{f['name']}, the team {trainer} fields"
             pldifficulty.put(store_key(f, trainer), dict(
                 real, label=label, team="oxide", trainer=trainer, date=today, stale=None,
@@ -1113,7 +1195,9 @@ def web_lines(rs):
 
 def web_total(res):
     """The summary's line on Sticky Web over the whole run."""
-    rs = [r for v in res.values() for r in v if r.get("how") == "search"]
+    rs = [r for v in res.values() for r in v if r.get("how") == OLD]
+    if not rs:                                       # the fast search does not watch for it
+        return []
     carry = [r for r in rs if (r.get("sticky_web") or {}).get("carried_by")]
     lean = [r for r in carry if r["sticky_web"]["leans"]]
     return ["", f"Sticky Web: carried by the winners of {len(carry)} of {len(rs)} boss boxes read; their wins "
@@ -1231,6 +1315,8 @@ def main(argv=None):
     p.add_argument("--boxes", default=",".join(map(str, SEEDS)), help="box seeds, comma-separated")
     p.add_argument("--parallel", type=int, default=2)
     p.add_argument("--procs", type=int, default=14, help="workers for each job")
+    p.add_argument("--tune", action="store_true",
+                   help="with --old, tune the best two sixes' moves and leads by playing them (pltune; hours more a boss)")
     p.add_argument("--planned", action="store_true",
                    help="also read the planned-box sample: the planning player's box on " + ", ".join(PLANNED_FIGHTS))
     p.add_argument("--one", nargs=2, metavar=("SLUG", "SEED"),
@@ -1241,10 +1327,19 @@ def main(argv=None):
     p.add_argument("--screen", action="store_true", help="with --box, also run the matchup screen on it")
     p.add_argument("--list", action="store_true", help="print the fights in play order with their levels and places")
     p.add_argument("--store", action="store_true", help="pool the run's readings into the difficulty store")
+    p.add_argument("--old", action="store_true",
+                   help="read with the search from before 2026-12-24, one to two hours a box, to compare with")
+    p.add_argument("--python", action="store_true",
+                   help="play in Python, some fifteen times slower: for when the C cannot be written")
+    p.add_argument("--alone", action="store_true",
+                   help="build each box as if no earlier fight had been read, so two runs read the same box")
     p.add_argument("--commit", help="the commit read, for the store's source (default: the run's name)")
     a = p.parse_args(argv)
+    if a.tune and not a.old:
+        p.error("--tune goes with --old: the fast search tunes every six it reads")
+    plteam.TUNE = a.tune
     if a.one:
-        read_box(a.run, a.one[0], seed_of(a.one[1]), a.procs)
+        read_box(a.run, a.one[0], seed_of(a.one[1]), a.procs, a.old, a.alone, not a.python)
     elif a.box:
         dry(a.run, a.box[0], seed_of(a.box[1]), a.screen)
     elif a.list:
@@ -1260,7 +1355,7 @@ def main(argv=None):
     else:
         seeds = tuple(int(s) for s in a.boxes.split(","))
         todo = jobs(set(a.only.split(",")) if a.only else None, tuple(a.kinds.split(",")), seeds, a.planned)
-        run_all(a.run, todo, a.parallel, a.procs)
+        run_all(a.run, todo, a.parallel, a.procs, ["--" + x for x in ("old", "alone", "python", "tune") if getattr(a, x)])
 
 
 if __name__ == "__main__":

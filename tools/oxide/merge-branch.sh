@@ -22,6 +22,8 @@
 #      follow.
 #   4. Push `oxide`. GitHub's free build of the public
 #      repo then prints the ROM's SHA-1, which should match the copy.
+#   5. Start the quick re-read of every boss (plwatch quick), if the landing
+#      can change a fight.
 # From 2026-09-23 to 2026-09-29 the build ran on GitHub, because the old CPU
 # could not build. The new CPU builds the same ROM byte for byte, and GitHub
 # Actions in the private repos are off for good (Ian, 2026-10-01).
@@ -110,3 +112,12 @@ if [ $PUSH -eq 0 ]; then
 fi
 git push -q origin oxide || die "could not push oxide"
 say "pushed oxide at $(git rev-parse --short=9 HEAD)"
+
+# The bosses on what just landed, before against after, in the background
+# (Ian, 2026-12-24). It works in a worktree of its own, reads nothing when the
+# landing cannot change a fight, and never holds a landing up.
+RUNS="$HOME/oxide-trials/goal3"
+if [ -f "$RUNS/readings.json" ]; then
+    nohup python3 -m tools.oxide.balance.plwatch quick >"$RUNS/quick.log" 2>&1 9>&- &
+    say "reading the bosses again (pid $!); the table comes in $RUNS/quick.log"
+fi

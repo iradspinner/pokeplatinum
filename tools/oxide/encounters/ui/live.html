@@ -271,7 +271,7 @@ function fightPart(v) {
       const out = f === b && foes.find(x => x.name === m.name && x.level === m.level);
       return mon(m, out ? "out" : "", out ? out.hp : null);
     }).join("")}</div>`).join("");
-  const which = f.hidden ? "one of these teams, hidden until it shows itself" : "";
+  const which = f.mixed ? "each place holds one of these two, and its digit says which" : f.hidden ? "one of these teams, hidden until it shows itself" : "";
   const about = f === b ? [`Turn ${b.turn ?? "?"}`, which].filter(Boolean).join(" · ") : [f.place, `${plural(f.size, "Pokémon").replace("Pokémons", "Pokémon")}, up to level ${f.ace}`,
     f.double ? "a double battle" : "", which].filter(Boolean).join(" · ");
   // A boss just fought and not yet rated is one click from its row below.

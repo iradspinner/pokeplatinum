@@ -1,0 +1,138 @@
+{
+    "name": "Charon",
+    "class": "TRAINER_CLASS_SCIENTIST",
+    "items": [],
+    "ai_flags": [
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
+    ],
+    "double_battle": false,
+    "party": [
+        {
+            "species": "SPECIES_FERROTHORN",
+            "form": 0,
+            "level": 61,
+            "item": "ITEM_ROCKY_HELMET",
+            "moves": [
+                "MOVE_STEALTH_ROCK",
+                "MOVE_GYRO_BALL",
+                "MOVE_SEED_BOMB",
+                "MOVE_THUNDER_WAVE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_RELAXED",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": "male"
+        },
+        {
+            "species": "SPECIES_PORYGON2",
+            "form": 0,
+            "level": 61,
+            "item": "ITEM_EVIOLITE",
+            "moves": [
+                "MOVE_TRI_ATTACK",
+                "MOVE_ICE_BEAM",
+                "MOVE_THUNDER_WAVE",
+                "MOVE_RECOVER"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_SASSY",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_NINETALES",
+            "form": 0,
+            "level": 61,
+            "item": "ITEM_LIFE_ORB",
+            "moves": [
+                "MOVE_FIRE_BLAST",
+                "MOVE_DAZZLING_GLEAM",
+                "MOVE_ENERGY_BALL",
+                "MOVE_NASTY_PLOT"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_RASH",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": "female"
+        },
+        {
+            "species": "SPECIES_GRAPPLOCT",
+            "form": 0,
+            "level": 62,
+            "item": "ITEM_BLACK_BELT",
+            "moves": [
+                "MOVE_CLOSE_COMBAT",
+                "MOVE_ICE_PUNCH",
+                "MOVE_SUCKER_PUNCH",
+                "MOVE_LIQUIDATION"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_BRAVE",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": "male"
+        },
+        {
+            "species": "SPECIES_REGIROCK",
+            "form": 0,
+            "level": 62,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_CURSE",
+                "MOVE_STONE_EDGE",
+                "MOVE_EARTHQUAKE",
+                "MOVE_BODY_PRESS"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_IMPISH",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_GALARIAN_MOLTRES",
+            "form": 0,
+            "level": 63,
+            "item": "ITEM_BLACKGLASSES",
+            "moves": [
+                "MOVE_NASTY_PLOT",
+                "MOVE_FIERY_WRATH",
+                "MOVE_AIR_SLASH",
+                "MOVE_HEAT_WAVE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_MILD",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        }
+    ],
+    "messages": [
+        {
+            "type": "TRMSG_LAST_BATTLER",
+            "en_US": [
+                "The last number of my code!\n",
+                "You never worked this one out!\n"
+            ]
+        },
+        {
+            "type": "TRMSG_LAST_BATTLER_HALF_HP",
+            "en_US": [
+                "This doesn’t add up!\n",
+                "My sums are never wrong!\n"
+            ]
+        },
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "Six numbers, and you had an answer\n",
+                "for every one of them?!\n"
+            ]
+        }
+    ]
+}

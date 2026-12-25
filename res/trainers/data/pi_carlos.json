@@ -10,20 +10,20 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_SEAKING",
+            "species": "SPECIES_ELECTABUZZ",
             "form": 0,
             "level": 38,
-            "item": "ITEM_RAZOR_FANG",
+            "item": "ITEM_MAGNET",
             "moves": [
-                "MOVE_WATERFALL",
-                "MOVE_POISON_JAB",
-                "MOVE_KNOCK_OFF",
-                "MOVE_BOUNCE"
+                "MOVE_DISCHARGE",
+                "MOVE_SIGNAL_BEAM",
+                "MOVE_LOW_KICK",
+                "MOVE_LIGHT_SCREEN"
             ],
             "iv_scale": 241,
-            "nature": "NATURE_LONELY",
+            "nature": "NATURE_MILD",
             "ball_seal": 0,
-            "ability": 3
+            "ability": 1
         },
         {
             "species": "SPECIES_ABSOL",

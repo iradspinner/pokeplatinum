@@ -639,7 +639,7 @@ void sub_02095380(const UnkStruct_ov6_02248BE8 *param0, Pokemon *mon, enum HeapI
     String *monNickname = MessageLoader_GetNewString(contestOpponentNames, param0->unk_16);
     String *monOTName = MessageLoader_GetNewString(contestOpponentNames, param0->unk_18);
 
-    Pokemon_SetValue(mon, MON_DATA_NICKNAME_STRING, monNickname);
+    Pokemon_SetValue(mon, MON_DATA_NICKNAME_STRING_AND_FLAG, monNickname); // Platinum Oxide: without the flag it would go by its species' name
     Pokemon_SetValue(mon, MON_DATA_OT_NAME_STRING, monOTName);
 
     String_Free(monNickname);

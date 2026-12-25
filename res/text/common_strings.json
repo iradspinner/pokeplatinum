@@ -1634,8 +1634,13 @@
       "garbage": 0
     },
     {
-      "id": "CommonStrings_Text_255",
-      "garbage": 0
+      "id": "CommonStrings_Text_CharonsCode",
+      "en_US": [
+        "A slip of paper from Team Galactic’s\n",
+        "Charon was handed over. It reads:\r",
+        "“My code, number {STRVAR_1 50, 0, 0} of 6: {STRVAR_1 50, 1, 0}.\n",
+        "It opens place {STRVAR_1 50, 0, 0} in my team.”\r"
+      ]
     },
     {
       "id": "CommonStrings_Text_PocketPC_RareCandyFilled",

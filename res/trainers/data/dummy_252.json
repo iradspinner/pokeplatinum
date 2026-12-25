@@ -1,21 +1,99 @@
 {
-    "name": "Mickey",
-    "class": "TRAINER_CLASS_CAMPER",
+    "name": "Silas",
+    "class": "TRAINER_CLASS_BUG_CATCHER",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_SETUP_FIRST_TURN"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_RATTATA",
+            "species": "SPECIES_METAPOD",
             "form": 0,
-            "level": 5,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 9,
+            "item": "ITEM_ORAN_BERRY",
+            "moves": [
+                "MOVE_BUG_BITE",
+                "MOVE_HARDEN"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_IMPISH",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_KAKUNA",
+            "form": 0,
+            "level": 9,
+            "item": "ITEM_CHERI_BERRY",
+            "moves": [
+                "MOVE_POISON_STING",
+                "MOVE_HARDEN"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_CAREFUL",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_SILCOON",
+            "form": 0,
+            "level": 9,
+            "item": "ITEM_PERSIM_BERRY",
+            "moves": [
+                "MOVE_STUN_SPORE",
+                "MOVE_BUG_BITE",
+                "MOVE_HARDEN"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_RELAXED",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_CASCOON",
+            "form": 0,
+            "level": 9,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_PIN_MISSILE",
+                "MOVE_TACKLE",
+                "MOVE_IRON_DEFENSE"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_BRAVE",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
         }
     ],
-    "messages": []
+    "messages": [
+        {
+            "type": "TRMSG_PRE_BATTLE",
+            "en_US": [
+                "Shh. They are about to hatch. Any\n",
+                "day now.\r"
+            ]
+        },
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "They hatched! No, that was a\n",
+                "crack..."
+            ]
+        },
+        {
+            "type": "TRMSG_POST_BATTLE",
+            "en_US": [
+                "One more level. I can hear them\n",
+                "moving in there."
+            ]
+        }
+    ]
 }

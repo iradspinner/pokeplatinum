@@ -37,7 +37,7 @@
                 "MOVE_CLOSE_COMBAT",
                 "MOVE_FACADE",
                 "MOVE_AERIAL_ACE",
-                "MOVE_BUG_BITE"
+                "MOVE_THROAT_CHOP"
             ],
             "iv_scale": 255,
             "nature": "NATURE_HASTY",

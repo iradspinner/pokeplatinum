@@ -78,12 +78,9 @@ def _read(root, rel, ref=None):
                 return json.load(f)
         except (FileNotFoundError, ValueError):
             return None
-    out = subprocess.run(["git", "-C", root, "show", f"{ref}:{rel}"],
-                         capture_output=True, text=True)
-    if out.returncode != 0:
-        return None
+    text = model.ref_text(root, rel, ref)
     try:
-        return json.loads(out.stdout)
+        return None if text is None else json.loads(text)
     except ValueError:
         return None
 
@@ -119,9 +116,9 @@ def _load(root, species, ref, stamp):
         "species": species,
         "folder": folder_of(species),
         # The twelve alternate-form records carried "-----" for a name, and
-        # since 2026-09-28 a short in-game one (A-NINETALS). Derive the
-        # OxiDex's from the folder either way: Alolan Ninetales is a species
-        # Ian put in tables on purpose, not a placeholder.
+        # in game a regional one goes by its species' plain name (NINETALES).
+        # Derive the OxiDex's from the folder either way: Alolan Ninetales is
+        # a species Ian put in tables on purpose, not a placeholder.
         "name": _name_of(en.get("name"), folder_of(species), species),
         "mega_of": _mega_of(root, species),
         "stats": {k: stats.get(k, 0) for k in STAT_KEYS},
@@ -157,7 +154,7 @@ def _load(root, species, ref, stamp):
 @functools.lru_cache(maxsize=1)
 def _form_species():
     """The twelve form species tools/oxide/form_names.py names in game
-    ("A-NINETALS", fitted to the 10-character slot). Read from its FORM_NAMES
+    (the Alolan one is plain NINETALES there). Read from its FORM_NAMES
     literal, since that script imports jsonstyle as a top-level module and
     cannot be imported from this package."""
     import ast
@@ -175,7 +172,7 @@ def _form_species():
 
 def _name_of(name, folder, species=None):
     """The OxiDex's name for a species. A form species keeps the name its
-    folder gives (Alolan Ninetales), not its short in-game one (A-NINETALS),
+    folder gives (Alolan Ninetales), not its plain in-game one (NINETALES),
     and so does any record still carrying the dashes Hardlove left there."""
     name = (name or "").strip()
     if species in _form_species() or not name or set(name) <= {"-"}:

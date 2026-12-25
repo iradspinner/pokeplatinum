@@ -985,8 +985,6 @@ def rules_report(out=sys.stdout):
 
     flagged = oxide_dead_weight()
     by_move = collections.Counter(m for _s, _l, m, _sp, _w in flagged)
-    reasons = collections.Counter(w.split(",")[0].split(" ")[0] if w[0].isalpha() else "acc"
-                                  for *_x, w in flagged)
     print(f"\nOxide's lists now: {len(flagged)} entries called dead weight, "
           f"{len(by_move)} moves", file=out)
     print("  " + ", ".join(f"{m} {c}" for m, c in by_move.most_common(40)), file=out)

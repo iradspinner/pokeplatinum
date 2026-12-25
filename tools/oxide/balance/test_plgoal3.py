@@ -326,7 +326,7 @@ def stubbed_read(run, slug, seed, screen_held, win_held=True):
                                                                        lambda *_a, **_k: {"carried_by": []})
         try:
             with contextlib.redirect_stdout(io.StringIO()):
-                r = g.read_box(run, slug, seed, 1)
+                r = g.read_box(run, slug, seed, 1, old=True)
         finally:
             g.OUT, g.plteam.search, g.plteam.full_reading, g.web_report = keep
     return r, calls
@@ -857,8 +857,8 @@ def main():
         lvl, cap = g.level(f, t), pool.caps()[f["split"]]
         if g.closes(f):
             want = fs.fight_cap(f["split"], f["story"])
-        elif f["slug"] in ("mars_3", "jupiter_2", "dummy_834") or f["slug"].startswith("galactic_grunt_mt_coronet"):
-            # No cap of their own (Ian, 2026-12-22).
+        elif f["slug"] in ("mars_3", "jupiter_2", "dummy_834", "charon") or f["slug"].startswith("galactic_grunt_mt_coronet"):
+            # No cap of their own (Ian, 2026-12-22; Charon since 2026-12-24).
             want = cap
         elif f["kind"] != g.ACE:
             want = min(g.ace([t]), cap)
@@ -867,7 +867,7 @@ def main():
         if (want is not None and lvl != want) or lvl > cap:
             bad.append(f"{f['slug']} {lvl} (want {want}, cap {cap})")
     results.append(("closing fights at the cap, the Elite Four at their aces, other bosses at their ace, "
-                    "Mars 3, Jupiter 2 and Mt. Coronet's officers at the cap",
+                    "Mars 3, Jupiter 2, Mt. Coronet's officers and Charon at the cap",
                     not bad, "; ".join(bad[:5]) or f"{len(rows)} fights"))
     e4 = {k: g.level(by[k], g.met(by[k], "SPECIES_TURTWIG")[2]) for k in ("aaron", "lucian", "cynthia")}
     results.append(("the Elite Four's levels are their aces", e4 == {"aaron": 72, "lucian": 75, "cynthia": 78},
@@ -886,6 +886,10 @@ def main():
     results.append(("a fight in a revisited zone takes its split's start or own area of that name",
                     p["mars_2"] == g.START and p["saturn_2"] == g.START and p["mars_1"] not in (None, g.START)
                     and p["galactic_grunt_mt_coronet_6f"] >= min(o for o, _n in g.own_areas("Galactic")), str(p)))
+
+    size = {k: len(g.cut(g.roll(by[k]["split"], 1), by[k])) for k in ("dahlia", "maylene", "argenta", "byron")}
+    results.append(("a fight just past its split's last catches has them all (Dahlia, Argenta)",
+                    size["dahlia"] == size["maylene"] and size["argenta"] == size["byron"], str(size)))
 
     # The boxes.
     starters = [g.roll("Gardenia", s)[0].species for s in g.SEEDS]
