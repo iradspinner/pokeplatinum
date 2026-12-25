@@ -176,6 +176,19 @@ def taunt(t):
     t.ok(all(a == 100 and b == 90 for a, b in scores_), f"scores {scores_[0][0]}, then {scores_[0][1]} once taunted")
 
 
+@check("drench", "The AI aims Venom Drench only at a poisoned Pokemon")
+def venom_drench(t):
+    toxapex = foe("venom drench", "liquidation", species="toxapex", ability="regenerator", level=60)
+    for name, status, want in (("healthy", 0, 90), ("burned", 16, 90), ("poisoned", 8, 100), ("badly poisoned", 128, 100)):
+        rows = [t.fight(wall("pound", level=100, status=status), toxapex, [1], trainer=True, ai_foe=True, ai=BASIC, seed=s).ai_scores(1)[0] for s in (1, 2)]
+        t.ok(rows == [want, want], f"{name} target, Venom Drench scores {rows[0]}")
+    used = 0
+    for s in range(1, 5):
+        r = t.fight(wall("pound", level=100), toxapex, [1] * 8, trainer=True, ai_foe=True, ai=USUAL, seed=s)
+        used += r.count("used Venom Drench")
+    t.ok(used == 0, f"used {used} times in 4 fights against a healthy target")
+
+
 @check("ownhit", "The AI never brings in a counter to its own partner's move (VANILLA FIX)")
 def own_partner_hit(t):
     # Raichu moves first, then its partner's Discharge hits it. The benched Ground type is immune

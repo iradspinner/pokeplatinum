@@ -69,7 +69,7 @@ A single battle in her room's permanent sandstorm. The tags are Basic, Evaluate 
 | Check | Result |
 |---|---|
 | 21 fights in the real engine, in the sandstorm, the player's moves at random | Every member came in. The Eject Button went off 8 times and a teammate came in each time. One fight stopped at the kit's level-up prompt, a known limit of the kit. Poison Jab was the only move that never came out |
-| Toxapex alone, 36 fights of 10 turns | Against a healthy target Venom Drench was used 10 times and failed 10 times; against a poisoned one, 6 times, and worked every time. The AI scores it like Growl and never looks at the target's status |
+| Toxapex alone, 36 fights of 10 turns | Against a healthy target Venom Drench was used 10 times and failed 10 times; against a poisoned one, 6 times, and worked every time. Ian had the AI fixed the same day: it now scores -10 into a target that is not poisoned (kit check `drench`) |
 | The new scorer's search, playing to lose nobody, boxes 1 and 2 | Nobody down in 59 and 97 fights of 100, in 26 and 22 turns. The sheet before his four changes read 49 and 80; her old team, 50 and 69 |
 
 The simulator does not know the Eject Button, so the search played Flygon as if it held nothing.
