@@ -234,6 +234,26 @@ def the_climb(st, six):
     check("what the leader's members learn is kept", best.fights[-1].moves[0] == taught and moves[six.team[0]] == taught, str(said))
 
 
+def the_practice(st, six):
+    """Eight practices of 48 fights a round won Cynthia's fight 32 to 68
+    percent of the time with members down; of 144, all won 62 to 68, and a six
+    read at 32 percent of runs won 50."""
+    asked, real = [], league.plfastlearn.practise
+
+    def practise(*_a, **how):
+        asked.append(how)
+        raise StopIteration
+
+    league.plfastlearn.practise = practise
+    try:
+        league._practised(4, six, None, 1, lambda rng: 63)
+    except StopIteration:
+        pass
+    league.plfastlearn.practise = real
+    check("a door is practised three times as long as a boss met alone",
+          asked[0].get("fights") == 3 * league.plfastlearn.FIGHTS, str(asked[0].get("fights")))
+
+
 def main():
     quick = plengine.start()
     st, six = five()
@@ -245,6 +265,7 @@ def main():
     the_six(st, six)
     the_answers()
     the_earlier(st, six)
+    the_practice(st, six)
     the_climb(st, six)
     print(f"{sum(RESULTS)} of {len(RESULTS)} checks passed")
     return 0 if all(RESULTS) else 1
