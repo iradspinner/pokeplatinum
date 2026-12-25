@@ -208,6 +208,8 @@ Poison Fang takes Kaizo's 90 power and 40% chance to badly poison (Ian,
 2026-10-06).
 Pursuit at 60 power, still doubled into a foe that is switching out
 (Ian, 2026-11-01).
+Skull Bash strikes in one turn at 95 power and raises Defense by one (Ian,
+2026-12-25).
 
 ## Level-up lists
 
@@ -231,6 +233,12 @@ moves to or after it; and Eevee's evolutions are the exception to the
 stone rule's late, sparse lists, each learning a full moveset from 20, the
 level Bebe's Eevee is held at.
 
+The duds went on 2026-12-25 (Ian, "All 18"): Spit Up and Swallow left the
+seven lists that spent levels on them, and Embargo, Magic Room, Role Play,
+Refresh, Rolling Kick and Trump Card each lost a slot to a move the line
+wanted. `move-verdicts.md` has the table. TM21 teaches Aura Sphere, since
+Frustration did nothing beside Return.
+
 ## Abilities
 
 The rules are in `.claude/rules/moves-and-learnsets.md`; this is where they come from, collected on 2026-12-23 because the repo had never stated the main one. Ian confirmed the rules the same day. The session logs that held the long discussions are gone from his PC: his typed prompts survive for 2026-09-15 to 2026-10-31, his answers to question dialogs do not. So "Ian's words" below are quoted from a message of his, and "recorded" is what a session wrote down as his answer at the time.
@@ -248,6 +256,7 @@ The rules are in `.claude/rules/moves-and-learnsets.md`; this is where they come
 | 2026-12-23 | "the player can't set weather, but there are battles in the rain regardless so swift swim still does something as an ability" | Ian's words |
 | 2026-12-23 | "hidden abilities were specifically kept for NPC only abilities like Pelipper Drizzle, Zapdos Drizzle, Torkoal Drought, various other things like that" | Ian's words |
 | 2026-12-24 | Glaceon's Ice Scales, sent to testing in the buff review: "Let's go ahead and add it, but that could be very strong. Let's add it though." It takes Snow Cloak's place in the regular slots, as the review proposed | Ian's words, on a voice call |
+| 2026-12-25 | The unused abilities brought in, each approved by name: Seaking's Lightning Rod and Grapploct's Technician move from the hidden slot to a regular one; Punk Rock for Chatot, Strong Jaw for Huntail and Sharpness for Lurantis are new second abilities; Octillery's Mega Launcher takes the place of Suction Cups and counts Octazooka as a cannon; Lumineon's Storm Drain is hidden, for trainers only, so that no Swift Swim Pokemon is lost ("they're very valuable if you do have some") | Ian's words, typed and by voice |
 
 Two later lines replace earlier ones. The script flag of 2026-09-20 is not used for any encounter, because the hidden slot is for trainers (2026-12-23). And a weather ability in a regular slot counts as useful, where the buff review's reviewer had called some of them junk (2026-12-23).
 

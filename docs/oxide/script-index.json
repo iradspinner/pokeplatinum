@@ -5164,13 +5164,13 @@
      {"at": ["scripts_pastoria_city:250", "scripts_pastoria_city:292"], "daily": false, "flag": 507, "name": "FLAG_HIDE_PASTORIA_CITY_CRASHER_WAKE", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_pastoria_city:498", "scripts_pastoria_city:531"], "daily": false, "flag": 524, "name": "FLAG_HIDE_PASTORIA_CITY_GRUNT_M", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["scripts_pastoria_city:574"], "daily": false, "flag": 669, "name": "FLAG_HIDE_PASTORIA_CITY_CROAGUNK", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["events_pastoria_city:309", "events_pastoria_city:340"], "daily": false, "flag": 371, "name": "FLAG_HIDE_TWINLEAF_TOWN_PLAYER_HOUSE_2F_RIVAL", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_pastoria_city:401"], "daily": false, "flag": 425, "name": "FLAG_HIDE_PASTORIA_CITY_RIVAL", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_pastoria_city:416"], "daily": false, "flag": 507, "name": "FLAG_HIDE_PASTORIA_CITY_CRASHER_WAKE", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_pastoria_city:325"], "daily": false, "flag": 524, "name": "FLAG_HIDE_PASTORIA_CITY_GRUNT_M", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_pastoria_city:431"], "daily": false, "flag": 669, "name": "FLAG_HIDE_PASTORIA_CITY_CROAGUNK", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_pastoria_city:114"], "daily": false, "flag": 1088, "name": "FLAG_OBTAINED_PASTORIA_CITY_MYSTIC_WATER", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_pastoria_city:446"], "commit": "894256fe2", "daily": false, "flag": 2668, "name": "FLAG_HIDE_TELEPORT_ABRA", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["events_pastoria_city:318", "events_pastoria_city:349"], "daily": false, "flag": 371, "name": "FLAG_HIDE_TWINLEAF_TOWN_PLAYER_HOUSE_2F_RIVAL", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_pastoria_city:410"], "daily": false, "flag": 425, "name": "FLAG_HIDE_PASTORIA_CITY_RIVAL", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_pastoria_city:425"], "daily": false, "flag": 507, "name": "FLAG_HIDE_PASTORIA_CITY_CRASHER_WAKE", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_pastoria_city:334"], "daily": false, "flag": 524, "name": "FLAG_HIDE_PASTORIA_CITY_GRUNT_M", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_pastoria_city:440"], "daily": false, "flag": 669, "name": "FLAG_HIDE_PASTORIA_CITY_CROAGUNK", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_pastoria_city:123"], "daily": false, "flag": 1088, "name": "FLAG_OBTAINED_PASTORIA_CITY_MYSTIC_WATER", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_pastoria_city:455"], "commit": "894256fe2", "daily": false, "flag": 2668, "name": "FLAG_HIDE_TELEPORT_ABRA", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["scripts_pastoria_city:563"], "daily": false, "flag": 258, "name": "FLAG_PASTORIA_CITY_GRUNT_M_MOVED_EAST", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_pastoria_city:693"], "daily": false, "flag": 259, "name": "FLAG_TALKED_TO_PASTORIA_CITY_GRUNT_M", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_pastoria_city:142"], "daily": false, "flag": 296, "name": "FLAG_RECEIVED_PASTORIA_CITY_ACCESSORY_STARTER_MASK", "op": "set", "origin": "vanilla", "reached": true},
@@ -5180,8 +5180,11 @@
      {"at": ["scripts_pastoria_city:261"], "daily": false, "flag": 527, "name": "FLAG_HIDE_PASTORIA_CITY_GYM_CRASHER_WAKE", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_pastoria_city:591"], "commit": "81d02e28e", "daily": false, "flag": 2690, "name": "FLAG_UNK_0x0A82", "op": "set", "origin": "added", "reached": true, "source": "base ROM"}
     ],
+    "hidden_items": [
+     {"count": 1, "daily": false, "event": "bg_events", "file": "events_pastoria_city", "flag": 1003, "flag_name": "FLAG_OBTAINED_HIDDEN_CELESTIC_TOWN_KINGS_ROCK", "item": "ITEM_KINGS_ROCK", "item_id": 221, "line": 4, "origin": "added", "reached": true, "source": "unclear"}
+    ],
     "item_balls": [
-     {"count": 1, "daily": false, "event": "object_events", "file": "events_pastoria_city", "flag": 1088, "flag_name": "FLAG_OBTAINED_PASTORIA_CITY_MYSTIC_WATER", "item": "ITEM_MYSTIC_WATER", "item_id": 243, "line": 115, "origin": "vanilla", "reached": true}
+     {"count": 1, "daily": false, "event": "object_events", "file": "events_pastoria_city", "flag": 1088, "flag_name": "FLAG_OBTAINED_PASTORIA_CITY_MYSTIC_WATER", "item": "ITEM_MYSTIC_WATER", "item_id": 243, "line": 124, "origin": "vanilla", "reached": true}
     ],
     "trainers": [
      {"command": "StartTrainerBattle", "file": "scripts_pastoria_city", "how": "StartTrainerBattle", "line": 472, "origin": "vanilla", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_RIVAL_PASTORIA_CITY_TURTWIG", "value": 474, "when": ""}]}]},
@@ -5189,8 +5192,8 @@
      {"command": "StartTrainerBattle", "file": "scripts_pastoria_city", "how": "StartTrainerBattle", "line": 478, "origin": "vanilla", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_RIVAL_PASTORIA_CITY_PIPLUP", "value": 473, "when": ""}]}]}
     ],
     "vars": [
-     {"at": ["events_pastoria_city:541", "events_pastoria_city:551", "events_pastoria_city:561", "scripts_init_pastoria_city:9", "scripts_pastoria_city:36", "scripts_pastoria_city:38", "scripts_pastoria_city:40", "scripts_pastoria_city:196", "scripts_pastoria_city:198"], "name": "VAR_PASTORIA_CITY_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16508},
-     {"at": ["events_pastoria_city:571"], "name": "VAR_PASTORIA_CITY_CROAGUNK_SCENE_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16583},
+     {"at": ["events_pastoria_city:550", "events_pastoria_city:560", "events_pastoria_city:570", "scripts_init_pastoria_city:9", "scripts_pastoria_city:36", "scripts_pastoria_city:38", "scripts_pastoria_city:40", "scripts_pastoria_city:196", "scripts_pastoria_city:198"], "name": "VAR_PASTORIA_CITY_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16508},
+     {"at": ["events_pastoria_city:580"], "name": "VAR_PASTORIA_CITY_CROAGUNK_SCENE_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16583},
      {"at": ["scripts_pastoria_city:297", "scripts_pastoria_city:562", "scripts_pastoria_city:679"], "name": "VAR_PASTORIA_CITY_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16508},
      {"at": ["scripts_pastoria_city:34", "scripts_pastoria_city:366"], "name": "VAR_PASTORIA_CITY_CROAGUNK_SCENE_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16583}
     ]
@@ -5485,7 +5488,7 @@
      {"at": ["events_veilstone_city:448"], "daily": false, "flag": 650, "name": "FLAG_HIDE_VEILSTONE_CITY_LOOKER", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_veilstone_city:328"], "daily": false, "flag": 1123, "name": "FLAG_OBTAINED_VEILSTONE_CITY_FULL_INCENSE", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_veilstone_city:463"], "daily": false, "flag": 1286, "name": "FLAG_OBTAINED_VEILSTONE_CITY_STAR_PIECE", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_veilstone_city:343"], "commit": "41c0f3f30", "daily": false, "flag": 2668, "name": "FLAG_HIDE_TELEPORT_ABRA", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["events_veilstone_city:343"], "commit": "ab3640826", "daily": false, "flag": 2668, "name": "FLAG_HIDE_TELEPORT_ABRA", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["scripts_veilstone_city:700"], "daily": false, "flag": 155, "name": "FLAG_AGREED_WITH_LOOKER_TO_ENTER_HIDEOUT", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_veilstone_city:111"], "daily": false, "flag": 204, "name": "FLAG_RECEIVED_VEILSTONE_CITY_TM63", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_veilstone_city:183"], "daily": false, "flag": 341, "name": "FLAG_VEILSTONE_CITY_GRUNT_DROPPED_STORAGE_KEY", "op": "set", "origin": "vanilla", "reached": true},
@@ -15466,36 +15469,37 @@
      {"at": ["scripts_celestic_town:142"], "commit": "81d02e28e", "daily": false, "flag": 2694, "name": "FLAG_UNK_0x0A86", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
      {"at": ["scripts_celestic_town:140"], "commit": "81d02e28e", "daily": false, "flag": 2696, "name": "FLAG_UNK_0x0A88", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
      {"at": ["scripts_celestic_town:331"], "daily": false, "flag": 428, "name": "FLAG_HIDE_CELESTIC_TOWN_ELDER", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["events_celestic_town:156"], "daily": false, "flag": 363, "name": "FLAG_UNUSED_0x016B", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_celestic_town:172"], "daily": false, "flag": 366, "name": "FLAG_UNUSED_0x016E", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_celestic_town:111"], "daily": false, "flag": 428, "name": "FLAG_HIDE_CELESTIC_TOWN_ELDER", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_celestic_town:96"], "daily": false, "flag": 431, "name": "FLAG_HIDE_CELESTIC_TOWN_GRUNT_M", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_celestic_town:126"], "daily": false, "flag": 445, "name": "FLAG_HIDE_CELESTIC_TOWN_CYNTHIA", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_celestic_town:233"], "daily": false, "flag": 1334, "name": "FLAG_OBTAINED_CELESTIC_TOWN_DRAGON_FANG", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_celestic_town:248"], "commit": "894256fe2", "daily": false, "flag": 2668, "name": "FLAG_HIDE_TELEPORT_ABRA", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["events_celestic_town:148"], "daily": false, "flag": 363, "name": "FLAG_UNUSED_0x016B", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_celestic_town:164"], "daily": false, "flag": 366, "name": "FLAG_UNUSED_0x016E", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_celestic_town:103"], "daily": false, "flag": 428, "name": "FLAG_HIDE_CELESTIC_TOWN_ELDER", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_celestic_town:88"], "daily": false, "flag": 431, "name": "FLAG_HIDE_CELESTIC_TOWN_GRUNT_M", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_celestic_town:118"], "daily": false, "flag": 445, "name": "FLAG_HIDE_CELESTIC_TOWN_CYNTHIA", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_celestic_town:225"], "daily": false, "flag": 1334, "name": "FLAG_OBTAINED_CELESTIC_TOWN_DRAGON_FANG", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_celestic_town:240"], "commit": "894256fe2", "daily": false, "flag": 2668, "name": "FLAG_HIDE_TELEPORT_ABRA", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["scripts_celestic_town:343"], "daily": false, "flag": 166, "name": "FLAG_DELIVERED_OLD_CHARM", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_celestic_town:66"], "daily": false, "flag": 665, "name": "FLAG_HIDE_ROUTE_218_BLOCKADE", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_celestic_town:23"], "daily": false, "flag": 2432, "name": "FLAG_UNLOCKED_VS_SEEKER_LVL_2", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_celestic_town:204"], "commit": "81d02e28e", "daily": false, "flag": 2689, "name": "FLAG_UNK_0x0A81", "op": "set", "origin": "added", "reached": true, "source": "base ROM"}
     ],
-    "hidden_items": [
-     {"count": 1, "daily": false, "event": "bg_events", "file": "events_celestic_town", "flag": 1003, "flag_name": "FLAG_OBTAINED_HIDDEN_CELESTIC_TOWN_KINGS_ROCK", "item": "ITEM_KINGS_ROCK", "item_id": 221, "line": 52, "origin": "vanilla", "reached": true}
-    ],
     "item_balls": [
-     {"count": 1, "daily": false, "event": "object_events", "file": "events_celestic_town", "flag": 1334, "flag_name": "FLAG_OBTAINED_CELESTIC_TOWN_DRAGON_FANG", "item": "ITEM_DRAGON_FANG", "item_id": 250, "line": 234, "origin": "vanilla", "reached": true}
+     {"count": 1, "daily": false, "event": "object_events", "file": "events_celestic_town", "flag": 1334, "flag_name": "FLAG_OBTAINED_CELESTIC_TOWN_DRAGON_FANG", "item": "ITEM_DRAGON_FANG", "item_id": 250, "line": 226, "origin": "vanilla", "reached": true}
     ],
     "trainers": [
      {"command": "StartTrainerBattle", "file": "scripts_celestic_town", "how": "StartTrainerBattle", "line": 182, "origin": "vanilla", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_GALACTIC_GRUNT_CELESTIC_TOWN", "value": 416, "when": ""}]}]}
     ],
     "vars": [
      {"at": ["scripts_init_celestic_town:9"], "name": "VAR_CELESTIC_TOWN_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16500},
-     {"at": ["events_celestic_town:307"], "name": "VAR_CELESTIC_TOWN_ELDER_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16625},
+     {"at": ["events_celestic_town:299"], "name": "VAR_CELESTIC_TOWN_ELDER_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16625},
      {"at": ["scripts_celestic_town:65"], "name": "VAR_CELESTIC_TOWN_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16500},
      {"at": ["scripts_celestic_town:174"], "name": "VAR_CELESTIC_TOWN_ELDER_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16625}
     ]
    },
    "events": "events_celestic_town",
-   "gone_from_vanilla": {},
+   "gone_from_vanilla": {
+    "hidden_items": [
+     {"count": 1, "daily": false, "event": "bg_events", "file": "events_celestic_town", "flag": 1003, "flag_name": "FLAG_OBTAINED_HIDDEN_CELESTIC_TOWN_KINGS_ROCK", "item": "ITEM_KINGS_ROCK", "item_id": 221, "line": 52, "reached": true}
+    ]
+   },
    "header": "MAP_HEADER_CELESTIC_TOWN",
    "init": "scripts_init_celestic_town",
    "location": "Celestic Town",
@@ -15981,7 +15985,7 @@
      {"at": ["events_resort_area:235"], "daily": false, "flag": 687, "name": "FLAG_HIDE_RESORT_AREA_GARDENIA", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_resort_area:280"], "daily": false, "flag": 690, "name": "FLAG_HIDE_RESORT_AREA_MAYLENE", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_resort_area:250"], "daily": false, "flag": 693, "name": "FLAG_HIDE_RESORT_AREA_BYRON", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_resort_area:39"], "commit": "41c0f3f30", "daily": false, "flag": 2668, "name": "FLAG_HIDE_TELEPORT_ABRA", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["events_resort_area:39"], "commit": "ab3640826", "daily": false, "flag": 2668, "name": "FLAG_HIDE_TELEPORT_ABRA", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["scripts_resort_area:141", "scripts_resort_area:227"], "daily": false, "flag": 682, "name": "FLAG_HIDE_RESORT_AREA_PROF_ROWAN", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_resort_area:160", "scripts_resort_area:228"], "daily": false, "flag": 685, "name": "FLAG_HIDE_RESORT_AREA_ROARK", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_resort_area:179", "scripts_resort_area:229"], "daily": false, "flag": 687, "name": "FLAG_HIDE_RESORT_AREA_GARDENIA", "op": "set", "origin": "vanilla", "reached": true},
@@ -19685,9 +19689,10 @@
   },
   "hidden_items": {
    "Oxide": 7,
-   "gone": 157,
+   "gone": 158,
    "total": 112,
-   "vanilla": 105
+   "unclear": 1,
+   "vanilla": 104
   },
   "item_balls": {
    "Oxide": 50,

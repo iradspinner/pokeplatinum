@@ -8173,6 +8173,34 @@ static const u16 sSlicingMoves[] = {
     MOVE_X_SCISSOR,
 };
 
+// Oxide: the moves Strong Jaw strengthens, the later games' biting moves.
+// Super Fang takes half the target's HP and Bug Bite is not a biting move.
+static const u16 sBitingMoves[] = {
+    MOVE_BITE,
+    MOVE_CRUNCH,
+    MOVE_FIRE_FANG,
+    MOVE_FISHIOUS_REND,
+    MOVE_HYPER_FANG,
+    MOVE_ICE_FANG,
+    MOVE_JAW_LOCK,
+    MOVE_POISON_FANG,
+    MOVE_PSYCHIC_FANGS,
+    MOVE_THUNDER_FANG,
+};
+
+// Oxide: the moves Mega Launcher strengthens, the later games' aura and pulse
+// moves, and Octazooka, the octopus's own cannon (Ian, 2026-12-25). Heal
+// Pulse, which it raises as well, does so in its own subscript.
+static const u16 sLauncherMoves[] = {
+    MOVE_AURA_SPHERE,
+    MOVE_DARK_PULSE,
+    MOVE_DRAGON_PULSE,
+    MOVE_OCTAZOOKA,
+    MOVE_ORIGIN_PULSE,
+    MOVE_TERRAIN_PULSE,
+    MOVE_WATER_PULSE,
+};
+
 // The punching moves, which Iron Fist and the Punching Glove raise. Oxide,
 // element 7: the later games' punches are added after Platinum's fifteen, from
 // hg-engine's PunchingMoveTable, less its Double Shock, which no main-series
@@ -8388,6 +8416,21 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
                 break;
             }
         }
+    }
+
+    // Strong Jaw raises biting moves by half, Mega Launcher aura and pulse
+    // moves by half, and Punk Rock its holder's sound moves by 30%.
+    if (attackerParams.ability == ABILITY_STRONG_JAW
+        && MoveInList(sBitingMoves, NELEMS(sBitingMoves), move)) {
+        movePower = movePower * 15 / 10;
+    }
+    if (attackerParams.ability == ABILITY_MEGALAUNCHER
+        && MoveInList(sLauncherMoves, NELEMS(sLauncherMoves), move)) {
+        movePower = movePower * 15 / 10;
+    }
+    if (attackerParams.ability == ABILITY_PUNK_ROCK
+        && MoveInList(sSoundMoves, NELEMS(sSoundMoves), move)) {
+        movePower = movePower * 13 / 10;
     }
 
     // Analytic raises a move by 30% when every other battler still up has
@@ -8903,6 +8946,11 @@ int BattleSystem_CalcMoveDamage(BattleSystem *battleSys,
         && moveClass == CLASS_SPECIAL) {
         damage /= 2;
     }
+    // Punk Rock also halves the sound moves that hit its holder.
+    if (Battler_IgnorableAbility(battleCtx, attacker, defender, ABILITY_PUNK_ROCK) == TRUE
+        && MoveInList(sSoundMoves, NELEMS(sSoundMoves), move)) {
+        damage /= 2;
+    }
 
     // Oxide: Multiscale halves the damage its holder takes at full HP
     // (hg-engine's CalcBaseDamage, 6.9.5). Mold Breaker ignores it.
@@ -9109,7 +9157,6 @@ static const u16 sCannotMetronomeMoves[] = {
     MOVE_SIMPLE_BEAM,
     MOVE_TOXIC_THREAD,
     MOVE_MAKE_IT_RAIN,
-    MOVE_TIDY_UP,
     MOVE_FORESTS_CURSE,
     MOVE_TRICK_OR_TREAT,
     MOVE_MAGIC_POWDER,

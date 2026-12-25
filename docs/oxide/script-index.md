@@ -17,7 +17,7 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 | Trainer battles | 579 | 492 | 18 | 69 | 0 | 29 |
 | Items given | 198 | 101 | 4 | 93 | 0 | 35 |
 | Item balls | 234 | 123 | 61 | 50 | 0 | 206 |
-| Hidden items | 112 | 105 | 0 | 7 | 0 | 157 |
+| Hidden items | 112 | 104 | 0 | 7 | 1 | 158 |
 | Flags | 3187 | 2807 | 166 | 214 | 0 | 262 |
 | Variables | 1105 | 1051 | 20 | 34 | 0 | 63 |
 
@@ -2814,7 +2814,11 @@ Trainer battles:
 
 Item balls:
 
-- ITEM_MYSTIC_WATER x1, one time, flag FLAG_OBTAINED_PASTORIA_CITY_MYSTIC_WATER. Vanilla. `events_pastoria_city.json:115`
+- ITEM_MYSTIC_WATER x1, one time, flag FLAG_OBTAINED_PASTORIA_CITY_MYSTIC_WATER. Vanilla. `events_pastoria_city.json:124`
+
+Hidden items:
+
+- ITEM_KINGS_ROCK x1, one time, flag FLAG_OBTAINED_HIDDEN_CELESTIC_TOWN_KINGS_ROCK. Added, origin unclear. `events_pastoria_city.json:4`
 
 Flags:
 
@@ -3306,11 +3310,7 @@ Trainer battles:
 
 Item balls:
 
-- ITEM_DRAGON_FANG x1, one time, flag FLAG_OBTAINED_CELESTIC_TOWN_DRAGON_FANG. Vanilla. `events_celestic_town.json:234`
-
-Hidden items:
-
-- ITEM_KINGS_ROCK x1, one time, flag FLAG_OBTAINED_HIDDEN_CELESTIC_TOWN_KINGS_ROCK. Vanilla. `events_celestic_town.json:52`
+- ITEM_DRAGON_FANG x1, one time, flag FLAG_OBTAINED_CELESTIC_TOWN_DRAGON_FANG. Vanilla. `events_celestic_town.json:226`
 
 Flags:
 
@@ -3323,6 +3323,8 @@ Variables:
 
 - Set: VAR_CELESTIC_TOWN_STATE, VAR_CELESTIC_TOWN_ELDER_STATE.
 - Checked: VAR_CELESTIC_TOWN_STATE, VAR_CELESTIC_TOWN_ELDER_STATE.
+
+Gone from vanilla: ITEM_KINGS_ROCK x1, one time, flag FLAG_OBTAINED_HIDDEN_CELESTIC_TOWN_KINGS_ROCK.
 
 ### Celestic Town Cave
 

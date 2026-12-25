@@ -64,7 +64,7 @@ The first table, moves the AI never calculates:
 | 39 | charge turn, high critical | Razor Wind | |
 | 75 | charge turn, critical and flinch | Sky Attack | |
 | 80 | recharge next turn | Hyper Beam, Giga Impact, Blast Burn, Frenzy Plant, Hydro Cannon, Rock Wrecker, Roar of Time | Eternabeam, Meteor Assault, Prismatic Laser |
-| 145 | charge turn, Defense up | Skull Bash | |
+| 145 | charge turn, Defense up | Skull Bash, until 2026-12-25 | |
 | 151 | charge turn skipped in sun | SolarBeam | Solar Blade |
 | 161 | Spit Up | Spit Up | |
 | 170 | Focus Punch | Focus Punch | |

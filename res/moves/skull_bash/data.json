@@ -2,18 +2,18 @@
     "name": "Skull Bash",
     "description": [
         "The user tucks in its\n",
-        "head to raise its\n",
-        "Defense in the first\n",
-        "turn, then rams the\n",
-        "foe on the next turn."
+        "head and rams the foe\n",
+        "at full speed. This\n",
+        "also boosts the\n",
+        "user’s Defense stat."
     ],
     "class": "CLASS_PHYSICAL",
     "type": "TYPE_NORMAL",
-    "power": 130,
+    "power": 95,
     "accuracy": 100,
     "pp": 10,
     "effect": {
-        "type": "BATTLE_EFFECT_CHARGE_TURN_DEF_UP",
+        "type": "BATTLE_EFFECT_RAISE_DEF_HIT",
         "chance": 100
     },
     "range": "RANGE_SINGLE_TARGET",

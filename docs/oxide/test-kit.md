@@ -414,12 +414,14 @@ needs its holder frozen, which the kit cannot do on demand. Normalize's
 1.2x, Shed Skin's one in three and the 1.5x critical hit change numbers
 with no message; the Critical hits entry shows the new rates instead.
 
-Steelworker, Sharpness and Battery change only a move's power, with no
-message, and the kit's Pokemon have random IVs and natures, so there is no
-fixed number to look for; they have no entry. Battery also needs a double
-battle, as do Hospitality, Healer and Telepathy, which have no entry either.
-Magician needs a foe holding an item, which the kit's wild battles cannot
-give, so it has no entry.
+Steelworker, Sharpness, Strong Jaw, Mega Launcher, Punk Rock and Battery
+change only a move's power, with no message, and the kit's Pokemon have random
+IVs and natures, so there is no fixed number to look for; they have no entry.
+Battery also needs a double battle, as do Hospitality, Healer and Telepathy,
+which have no entry either. Magician needs a foe holding an item, which the
+kit's wild battles cannot give, so it has no entry. The self-playing kit
+measures Strong Jaw, Mega Launcher and Punk Rock
+(`selftest/checks/unused_abilities.py`).
 
 Kit-only trainers whose teams use the new moves, so the AI's side gets seen too.
 Ian chose move sets first; trainers are the next step when he wants them.

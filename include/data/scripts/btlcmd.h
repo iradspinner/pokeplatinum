@@ -251,6 +251,7 @@ ScriptCommand(BTLCMD_TRYTEATIME,                  BtlCmd_TryTeatime)
 ScriptCommand(BTLCMD_TRYSKYDROP,                  BtlCmd_TrySkyDrop)
 ScriptCommand(BTLCMD_CHECKSAFEGUARD,              BtlCmd_CheckSafeguard)
 ScriptCommand(BTLCMD_TRYUPPERHAND,                BtlCmd_TryUpperHand)
+ScriptCommand(BTLCMD_TRYTIDYUP,                   BtlCmd_TryTidyUp)
 
 // clang-format on
 

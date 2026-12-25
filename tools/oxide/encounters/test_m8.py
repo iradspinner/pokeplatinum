@@ -885,6 +885,13 @@ def check_calc_mechanics(results):
     cases = {
         "sharp": ("Scyther", "Sharpness", "Bronzong", "", "Night Slash"),
         "blunt": ("Scyther", "Technician", "Bronzong", "", "Night Slash"),
+        "jaw": ("Huntail", "Strong Jaw", "Bronzong", "", "Crunch"),
+        "nojaw": ("Huntail", "Swift Swim", "Bronzong", "", "Crunch"),
+        "cannon": ("Octillery", "Mega Launcher", "Bronzong", "", "Octazooka"),
+        "nocannon": ("Octillery", "Suction Cups", "Bronzong", "", "Octazooka"),
+        "punk": ("Chatot", "Punk Rock", "Garchomp", "", "Hyper Voice"),
+        "nopunk": ("Chatot", "Big Pecks", "Garchomp", "", "Hyper Voice"),
+        "deaf": ("Chatot", "Big Pecks", "Garchomp", "Punk Rock", "Hyper Voice"),
         "pixie": ("Sylveon", "Pixilate", "Garchomp", "", "Hyper Voice"),
         "plain": ("Sylveon", "Cute Charm", "Garchomp", "", "Hyper Voice"),
         "sap": ("Venusaur", "Overgrow", "Goodra", "Sap Sipper", "Energy Ball"),
@@ -973,6 +980,16 @@ def check_calc_mechanics(results):
                     and rolls["pixie"][0] > rolls["plain"][-1] and set(rolls["sap"]) == {0},
                     f"Night Slash {rolls['blunt'][-1]} to {rolls['sharp'][-1]}, "
                     f"Hyper Voice {rolls['plain'][-1]} to {rolls['pixie'][-1]}"))
+    # The abilities nobody used before (Ian, 2026-12-25): Strong Jaw and Mega
+    # Launcher add half, Mega Launcher to Octazooka as well, and Punk Rock
+    # adds 30 per cent to its holder's sound moves and halves the ones it takes.
+    def times(one, other):
+        return rolls[one][-1] / rolls[other][-1]
+    results.append(("the calculator applies Strong Jaw, Mega Launcher and Punk Rock as Oxide does",
+                    1.4 < times("jaw", "nojaw") < 1.6 and 1.4 < times("cannon", "nocannon") < 1.6
+                    and 1.2 < times("punk", "nopunk") < 1.4 and 0.45 < times("deaf", "nopunk") < 0.55,
+                    f"{times('jaw', 'nojaw'):.2f}, {times('cannon', 'nocannon'):.2f}, "
+                    f"{times('punk', 'nopunk'):.2f}, {times('deaf', 'nopunk'):.2f}"))
     # Fury Cutter's three hits come to 60 power in all, three quarters of
     # X-Scissor's 80 (a single 10, a one-hit reading, would be an eighth),
     # and the profile's hook gives each hit its own: 10, 20, then 30 for

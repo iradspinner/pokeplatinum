@@ -109,6 +109,10 @@
                 "MOVE_ECHOED_VOICE"
             ],
             [
+                40,
+                "MOVE_TIDY_UP"
+            ],
+            [
                 54,
                 "MOVE_ROCK_BLAST"
             ],

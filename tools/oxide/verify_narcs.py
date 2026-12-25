@@ -539,6 +539,8 @@ REWORK_RECHARGE_TO_RECOIL = {63, 416, 439, 459}
 REWORK_STARTER_ULTIMATES = {307, 308, 338}
 # Sky Attack.
 REWORK_SKY_ATTACK = {143}
+# Skull Bash (Ian, 2026-12-25).
+REWORK_SKULL_BASH = {130}
 # Dig and Dive.
 REWORK_DIG_DIVE = {91, 291}
 # The two to five hit moves below 25 a hit: Double Slap, Comet Punch, Fury
@@ -740,6 +742,12 @@ DIVERGED = {
             "members": REWORK_SKY_ATTACK,
             "why": "Sky Attack in one turn at 120 power, with a third as recoil and a 20% "
                    "paralysis (the move reworks, Ian, 2026-10-06)",
+        },
+        {
+            "offsets": (0, 1, 3),  # effect, power
+            "members": REWORK_SKULL_BASH,
+            "why": "Skull Bash in one turn at 95 power, raising Defense as it lands "
+                   "(Ian, 2026-12-25)",
         },
         {
             "offsets": (0, 1, 3),  # effect, power

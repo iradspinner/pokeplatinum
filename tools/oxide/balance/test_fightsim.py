@@ -5069,6 +5069,23 @@ def check_defog(results):
     results.append(("Defog lowers evasion and clears screens, hazards and fog", out == want, str(out)))
 
 
+def check_tidy_up(results):
+    """Tidy Up (Ian, 2026-12-25; effect script 370): both sides lose every
+    hazard and every Pokemon on the field its Substitute, screens stay, and
+    the user's Attack and Speed rise a stage each."""
+    b, p, foe = battle(["Tidy Up"], ["Tackle"], {})
+    p.sub = foe.sub = 25
+    b.b.screens["Reflect"] = 4
+    b.b.web, b.p.web = 1, 1
+    b.b.hazards.update({"spikes": 2, "rocks": 1})
+    b.p.hazards.update({"tspikes": 1, "rocks": 1})
+    fs.status_move(b, p, fs.move("Tidy Up"), foe, True)
+    got = (tuple(b.b.hazards.values()), b.b.web, tuple(b.p.hazards.values()), b.p.web, p.sub, foe.sub,
+           b.b.screens["Reflect"], p.stages["atk"], p.stages["spe"])
+    results.append(("Tidy Up clears hazards and Substitutes and raises Attack and Speed",
+                    got == ((0, 0, 0), 0, (0, 0, 0), 0, 0, 0, 4, 1, 1), str(got)))
+
+
 def check_strength_sap(results):
     """Strength Sap (approved 2026-10-14; effect script 378): its user heals
     by the target's Attack stat at its stage, taken before the target's
@@ -9672,7 +9689,7 @@ def main():
                   check_sp_def_2_hit, check_tearful_look, check_venom_drench, check_false_swipe,
                   check_clear_smog, check_incinerate, check_life_dew,
                   check_mud_sport, check_punishment, check_sticky_web,
-                  check_defog, check_strength_sap, check_parting_shot,
+                  check_defog, check_tidy_up, check_strength_sap, check_parting_shot,
                   check_dragon_tail, check_side_guards, check_heat_crash,
                   check_healing_wish, check_guard_split, check_power_split,
                   check_embargo, check_magic_room,

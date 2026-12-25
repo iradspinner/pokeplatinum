@@ -150,7 +150,7 @@ ITEM_TM38	1	ball	Galactic	MAP_HEADER_ROUTE_228		ITEM_TM37			Fire Blast, strong; 
 ITEM_TM50	1	ball	Galactic	MAP_HEADER_STARK_MOUNTAIN_ROOM_1		ITEM_ESCAPE_ROPE			Overheat, strong; a ball that holds ITEM_ESCAPE_ROPE today
 ITEM_TM01	1	ball	Galactic	MAP_HEADER_STARK_MOUNTAIN_ROOM_2		ITEM_TM50			Hydro Pump, strong; a TM place today (ITEM_TM50)
 ITEM_TM25	1	gift	Galactic	MAP_HEADER_SURVIVAL_AREA_SOUTH_HOUSE		ITEM_TM42			Thunder, strong; a TM place today (ITEM_TM42)
-ITEM_TM21	1	trainer	Galactic	MAP_HEADER_ROUTE_225			TRAINER_ACE_TRAINER_DEANNA		Frustration, strong; an optional trainer late in the game; reading 3.2
+ITEM_TM21	1	trainer	Galactic	MAP_HEADER_ROUTE_225			TRAINER_ACE_TRAINER_DEANNA		Aura Sphere, strong; an optional trainer late in the game; reading 3.2
 ITEM_TM27	1	trainer	Galactic	MAP_HEADER_ROUTE_225			TRAINER_ACE_TRAINER_QUINN		Return, strong; an optional trainer late in the game; reading 3.2
 ITEM_TM70	1	trainer	Galactic	MAP_HEADER_ROUTE_225			TRAINER_ACE_TRAINER_DEANNA		Outrage, strong since the rework (140, one turn, half as recoil): one copy, a second reward from Ace Trainer Deanna in Galactic's split, the first its power allows (Ian, 2026-10-07)
 ITEM_TM86	2	trainer	Galactic	MAP_HEADER_ROUTE_226			TRAINER_BIRD_KEEPER_GENEVA		Grass Knot, utility; an optional trainer late in the game; reading 2.8

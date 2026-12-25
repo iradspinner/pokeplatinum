@@ -86,6 +86,9 @@ and how ordinary trainers climb through a split.
 - **Status moves** are rated by `docs/oxide/status-move-tiers.md`, adjusted
   for Oxide's own values, apart from instant-death moves and the entry
   hazards other than Toxic Spikes and Sticky Web.
+- **Moves nobody uses**: look a move up in `docs/oxide/move-verdicts.tsv`
+  before adding, skipping or cutting it. It says which of 171 unused moves are
+  worth using, fine as they are, or duds (`move-verdicts.md` explains it).
 - **Downsides count**: lock-in (Uproar is the worst), a recharge turn, heavy
   recoil and self-drops all make a move weaker in play than its power.
 - **Weak attacks** never move later and none is added. Dead weight goes:

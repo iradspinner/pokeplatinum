@@ -279,7 +279,7 @@ Each table gives the move's type, category and power, and whether Oxide's engine
 | Stuff Cheeks | Normal | Status | none | does nothing: its effect script ends in Splash's message or "But nothing happened!" |
 | Tar Shot | Rock | Status | none | does nothing: a status move on a script that only works out damage |
 | Telekinesis | Psychic | Status | none | does nothing: a status move on a script that only works out damage |
-| Tidy Up | Normal | Status | none | does nothing: its effect script ends in Splash's message or "But nothing happened!" |
+| Tidy Up | Normal | Status | none | written on 2026-12-25; Cinccino learns it at 40 |
 | Topsy-Turvy | Dark | Status | none | does nothing: a status move on a script that only works out damage |
 | Toxic Thread | Poison | Status | none | does nothing: its effect script ends in Splash's message or "But nothing happened!" |
 | Trick-or-Treat | Ghost | Status | none | does nothing: its effect script ends in Splash's message or "But nothing happened!" |

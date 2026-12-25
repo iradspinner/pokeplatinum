@@ -73,6 +73,11 @@
 #define TEATIME_CHECK 0
 #define TEATIME_NEXT  1
 
+// Oxide: the modes of the battle script command TryTidyUp.
+#define TIDY_UP_CHECK      0
+#define TIDY_UP_HAZARDS    1
+#define TIDY_UP_SUBSTITUTE 2
+
 #define MOVE_STATUS_MISSED              (1 << 0)
 #define MOVE_STATUS_SUPER_EFFECTIVE     (1 << 1)
 #define MOVE_STATUS_NOT_VERY_EFFECTIVE  (1 << 2)
