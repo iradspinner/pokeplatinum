@@ -45,10 +45,10 @@ Fire Fang closes every Grass answer to Steelix, and Ian's test for it was whethe
 | Araquanid | Leftovers | Mystic Water | 23.5, 22.5 |
 | Clodsire | Leftovers | Rocky Helmet | 60, 50.5 |
 | Ninetales | Wise Glasses | Charcoal | 2.5, 3 |
-| Charizard | Lum Berry | Dragon Fang | 8, 7 |
+| Charizard | Lum Berry | Salac Berry | 8, 8 |
 | Delphox | Life Orb at 74 | TwistedSpoon at 75 | 2, 1.5 |
 
-Ian took four of the five as they were, and gave Charizard the Salac Berry instead of the Dragon Fang (2026-12-25), so that it speeds up at a quarter of its HP. Drapion keeps the Life Orb, Steelix the Leftovers (any other item opened 10 to 11 answers to it) and Annihilape the Lum Berry. Life Orb on Delphox at 75 would have left it 0.5 answers.
+Ian took four of the five as they were, and gave Charizard the Salac Berry instead of the Dragon Fang (2026-12-25), so that it speeds up at a quarter of its HP. In 24 fights in the real engine with Charizard in the lead, the berry went off in 11. Drapion keeps the Life Orb, Steelix the Leftovers (any other item opened 10 to 11 answers to it) and Annihilape the Lum Berry. Life Orb on Delphox at 75 would have left it 0.5 answers.
 
 The four teams were then fought 72 times in the real engine, straight from the ROM, the player's moves at random. No fault showed. Two of Bertha's fights stopped at the kit's level-up prompt, the known limit of the kit.
 
