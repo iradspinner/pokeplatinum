@@ -9,6 +9,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 
 from . import pldifficulty, plgoal3, plwatch as pw
 
@@ -118,6 +119,16 @@ def a_night(home):
           and sh("git", "rev-parse", "oxide", at=os.path.join(home, "origin")) == tip)
 
 
+def a_stuck_one():
+    """A reading that says nothing more is stopped, with the workers it
+    started: the League's froze for an hour and a half on 2026-12-25."""
+    t = time.time()
+    code, out = pw.shown(["bash", "-c", "echo begun; sleep 60 & sleep 60; echo ended"], ".", quiet=1)
+    check("a reading gone silent is stopped with all it started", code != 0 and out == "begun\n" and time.time() - t < 20)
+    code, out = pw.shown(["bash", "-c", "for i in 1 2 3 4; do echo $i; sleep 0.5; done"], ".", quiet=1.5)
+    check("one that goes on speaking is left to finish", code == 0 and out == "1\n2\n3\n4\n")
+
+
 def the_timer():
     u = pw.units()
     check("the timer runs the night's reading, and makes up for a night the PC was off",
@@ -129,6 +140,7 @@ if __name__ == "__main__":
     what_reaches()
     with tempfile.TemporaryDirectory() as home:
         a_night(home)
+    a_stuck_one()
     the_timer()
     print(f"\n{sum(RESULTS)}/{len(RESULTS)} passed")
     sys.exit(0 if all(RESULTS) else 1)

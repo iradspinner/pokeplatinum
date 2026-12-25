@@ -1288,14 +1288,14 @@ def full_box(slug, seed):
     reach by the split, and each stage's level-up moves for as long as the
     player cares to hold it back. A catch that can become two Pokemon is
     listed as each, and so is each earlier stage, marked `held`; a party takes
-    one of them. `how` says where each move comes from."""
+    one of them. Each has the regular ability its catch rolled (plgoal3). `how` says where each move comes from."""
     k = (slug, int(seed))
     if k in _FULL:
         return _FULL[k]
     box = reading_box(slug, seed)
     f, _team = find_fight(slug)
     split, cap, places = f["split"], box["level"], plgoal3.places(f)
-    names, blob, have = plteam.move_names(), fs.calc.blob()["poks"], copies(split)
+    names, have = plteam.move_names(), copies(split)
     machines, tutors = pokedex.machines(bdata.ROOT), bpool._tutor_splits()
     recs, seen = [], collections.Counter()
     for old in box["records"]:
@@ -1332,7 +1332,7 @@ def full_box(slug, seed):
             seen[name] += 1
             how = {names[mv]: why for mv, why in how.items() if mv in names}
             recs.append(plteam.record(
-                final, cap, "Hardy", (blob.get(name) or {}).get("abilities", {}).get("0"), 15, list(how),
+                final, cap, "Hardy", plgoal3.regular(name, old["slot"])[0], 15, list(how),
                 label=name if seen[name] == 1 else f"{name} ({old['area']})", gender=old["gender"], line=old["line"],
                 caught=old["caught"], caught_level=old["caught_level"], area=old["area"], catch=old["catch"],
                 gives=old["gives"], how_moves=how, own=own, evolved_with=[it for _s, _l, it in path if it],

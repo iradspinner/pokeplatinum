@@ -458,6 +458,19 @@ def _move_changes(st, setup, sets):
     return [c for _g, _i, c in out[:CHANGES]]
 
 
+def _put(setup, i, change):
+    """The six with this member as `change` has it: its version and moves."""
+    return _swapped(setup, i, change.moves[i])._replace(team=setup.team[:i] + (change.team[i],) + setup.team[i + 1:])
+
+
+def _ability_changes(st, setup):
+    """Each member with its other regular ability, where the run has an
+    Ability Capsule left for it (or it does better without the one it had)."""
+    two = [(i, plteam.twin(st, k)) for i, k in enumerate(setup.team)]
+    out = [setup._replace(team=setup.team[:i] + (t,) + setup.team[i + 1:]) for i, t in two if t]
+    return [c for c in out if not too_many(st, c)]
+
+
 def _item_changes(st, setup):
     """Every item the run has, on each member it could help: the booster of
     each type it attacks with, and the Leftovers, Sitrus Berry and Macho Brace.
@@ -486,32 +499,39 @@ def _item_changes(st, setup):
 
 
 def tune(st, setup, pool, seed=0, rounds=TUNE_ROUNDS, log=print):
-    """(this six with its moves, items and lead chosen by play, a record of
-    what changed)."""
+    """(this six with its moves, abilities, items and lead chosen by play, a
+    record of what changed)."""
     name = lambda i: plteam.member_name(st["pokemon"][setup.team[i]])
+    ability = lambda i: st["pokemon"][setup.team[i]]["ability"]
     changes = []
 
     def note(what, gain, err):
         changes.append({"change": what, "gain": round(gain, 3), "error": round(err, 3)})
         log(f"    {what}: +{gain:.3f} (error {err:.3f})")
 
-    for r in range(rounds):
-        before, dice = setup, 1_000_000 * (seed + 1) + 10_000 * r
-        sets = pool.apply(_probe_job, ((setup, seed * 10 + r),))
-        kept = _best_change(pool, setup, _move_changes(st, setup, sets), dice)
-        for gain, err, change in kept:
-            # Every change is one member's set. A second member's goes in with
-            # the first, unless the two together play worse than the first.
-            i = next(i for i, (a, b) in enumerate(zip(change.moves, before.moves)) if a != b)
-            new = _swapped(setup, i, change.moves[i])
-            if setup.moves[i] != before.moves[i] or too_many(st, new):
+    def take_in(options, dice, told):
+        """The six with the best of these changes, each of one member. A
+        second member's goes in with the first, unless the two together play
+        worse than the first."""
+        nonlocal setup
+        start, member = setup, lambda s: list(zip(s.team, s.moves))
+        for gain, err, change in _best_change(pool, start, options, dice):
+            i = next(i for i, (a, b) in enumerate(zip(member(change), member(start))) if a != b)
+            new = _put(setup, i, change)
+            if member(setup)[i] != member(start)[i] or too_many(st, new):
                 continue
-            if setup != before:
+            if setup != start:
                 alone, both = play_all(pool, [setup, new], dice + 1000, 2 * BATCH)
                 if _gain(both, alone)[0] < 0:
                     continue
-            note(f"{name(i)} takes {', '.join(change.moves[i])}", gain, err)
             setup = new
+            note(told(i), gain, err)
+
+    for r in range(rounds):
+        before, dice = setup, 1_000_000 * (seed + 1) + 10_000 * r
+        sets = pool.apply(_probe_job, ((setup, seed * 10 + r),))
+        take_in(_move_changes(st, setup, sets), dice, lambda i: f"{name(i)} takes {', '.join(setup.moves[i])}")
+        take_in(_ability_changes(st, setup), dice + 6000, lambda i: f"{name(i)} has {ability(i)}")
         for gain, err, change in _best_change(pool, setup, _item_changes(st, setup), dice + 2000)[:1]:
             note("items: " + ", ".join(f"{name(i)} {it}" for i, (it, was) in enumerate(zip(change.held, setup.held))
                                        if it != was), gain, err)

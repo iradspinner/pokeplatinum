@@ -78,6 +78,16 @@ fight that used the trade takes both away from the later ones. The trade
 adds no roll, so every other catch is what it was. OXIDE_NO_TRADES=1 leaves
 the trades out, for a reading to set beside one from before.
 
+Abilities (Ian, 2026-12-25): each catch has one of its line's two regular
+abilities, rolled once a run by its slot as the game does, so it keeps the
+slot as it evolves. Never a hidden one, nor one that sets or cancels weather
+(his rule of 2026-09-26). A six may swap the ability of as many Pokemon as
+the run has Ability Capsules by the split: one from Wake, two from Galactic
+HQ, three from Barry 6 on. A swap in an earlier fight of the seed lasts, and
+counts at the later ones as a stone does. Until then every Pokemon had its
+first ability. OXIDE_FIRST_ABILITIES=1 reads on those boxes, for a reading to
+set beside one from before. The roll changes no other roll.
+
 The planned-box sample (Ian, 2026-10-15): with --planned, Mars 1,
 Gardenia, Maylene and Wake are also read on a fourth box, the Box sim's
 planning player's (its best catches and its encounter waits, planned to
@@ -594,6 +604,43 @@ def with_spares(st, keys, boss_keys, recs, mine=None):
     return list(recs) + spare
 
 
+CAPSULE = "ITEM_ABILITY_CAPSULE"
+ROLLED = not os.environ.get("OXIDE_FIRST_ABILITIES")    # off, every Pokemon has its first ability, as before 2026-12-25
+
+
+def ability_slot(tag):
+    """Which of its two regular abilities a catch has, 0 or 1, for the whole
+    run (`tag` is the catch's, as its gender's and its evolution's are)."""
+    return random.Random(f"ability / {tag}").randrange(2) if ROLLED else 0
+
+
+def regular(name, slot):
+    """(the ability a Pokemon of this species has by its slot, the other one
+    an Ability Capsule would give it, or None). A species with one regular
+    ability has it from either slot, and one that sets or cancels weather is
+    never the player's."""
+    has = (fs.calc.blob()["poks"].get(name) or {}).get("abilities", {})
+    two = [has.get("0"), has.get("1") or has.get("0")]
+    if not ROLLED:
+        return two[0], None
+    mine, other = two[slot], two[1 - slot]
+    if mine in fs.NO_WEATHER_ABILITY and other not in fs.NO_WEATHER_ABILITY:
+        mine = other
+    return mine, None if other == mine or other in fs.NO_WEATHER_ABILITY else other
+
+
+def with_capsules(recs, split):
+    """The box with a second version of each member that has another regular
+    ability, where the run has an Ability Capsule by the split: the same
+    Pokemon with that one. It "spends" a Capsule, so a six swaps no more than
+    the run has, and shares its catch, so no six has both."""
+    if not copies(split).get(CAPSULE):
+        return recs
+    return recs + [dict(r, ability=r["other"], other=r["ability"], swapped=True, spends=[*r["spends"], CAPSULE],
+                        label=f"{r['label']} ({r['other']} by Capsule)")
+                   for r in recs if r["other"] and not r["swapped"]]
+
+
 def box(caught, f, lvl, seed, hist=None, holds=True):
     """The box's members as the fight reads them, at this level, and the
     holds rule A leaves out: {"records": [record], "ruled_out": [hold]}.
@@ -639,13 +686,17 @@ def box(caught, f, lvl, seed, hist=None, holds=True):
     earlier fights bind it as they do a hold (traded): once a six used one
     side, the seed's later fights have only that side. It comes at the level
     its cost was caught at, the lowest the player can trade it at, and so
-    with every move it learns from there."""
+    with every move it learns from there.
+
+    Each member has the regular ability its catch rolled (ability_slot),
+    which is in "ability", the other one in "other", and with `holds` comes
+    beside itself with the other where the run has a Capsule (with_capsules).
+    A catch an earlier fight used so has it from then on."""
     hist = hist or {}
     caught = traded(caught, hist)
     swapped = {c.gives.area for c in caught if c.gives}
     items = items_at(f["split"])
     have = copies(f["split"])
-    blob = fs.calc.blob()["poks"]
     reached = sorted(places(f))
     recs, ruled, others = [], [], []
     for c in caught:
@@ -656,6 +707,7 @@ def box(caught, f, lvl, seed, hist=None, holds=True):
         tag = f"goal 3 / box {seed} / {c.area}"
         gender = fs.rolled_gender(c.species, tag)
         coin = random.Random(f"evolution / {tag}").randrange(1 << 16)
+        slot = ability_slot(tag)
 
         def path(hold, at=lvl, where=reached, take=None, its=items):
             return [list(p) for p in plteam.chain(c.species, min(caught_level, at), at, hold, places=where,
@@ -668,12 +720,15 @@ def box(caught, f, lvl, seed, hist=None, holds=True):
             learned = taught(way, f["split"])
             tm = {m: it for m, it in learned.items() if it and m not in pool_}
             pool_ = pool_ + [m for m in learned if m not in pool_]
-            ability = (blob.get(name) or {}).get("abilities", {}).get("0")
+            ability, other = regular(name, slot)
+            if swapped_now and other:
+                ability, other = other, ability
             return plteam.record(final, lvl, "Hardy", ability, 15, pool_, label=plteam.hold_label(name, hold),
                                  gender=gender, line=plniche.line_of(c.species), caught=c.species,
                                  caught_level=caught_level, area=c.area, catch=c.area, hold=dict(hold),
                                  held=held, gained=list(gained), hold_for=plteam.hold_moves(base, hold, gained),
-                                 path=way, take=dict(take or {}), by_machine=tm, spends=spends, arrives=arrives,
+                                 path=way, take=dict(take or {}), by_machine=tm, arrives=arrives, other=other,
+                                 slot=slot, swapped=swapped_now, spends=spends + [CAPSULE] * swapped_now,
                                  gives=c.gives and {"species": plteam.species_name(came.species), "area": came.area},
                                  evolved_with=plteam.path_items(way, items, gender))
 
@@ -685,6 +740,7 @@ def box(caught, f, lvl, seed, hist=None, holds=True):
 
         uses = [u for u in hist.get(c.area, []) if u["caught"] == c.species]
         base = dict(uses[-1]["hold"]) if uses else {}
+        swapped_now = bool(ROLLED and uses and uses[-1].get("swapped"))
         fixed = {s: t for s, t in (uses[-1].get("take") or {}).items() if t} if uses else {}
         recs.append(member(base, False, take=fixed))
         if not holds:
@@ -722,7 +778,7 @@ def box(caught, f, lvl, seed, hist=None, holds=True):
                 and x["path"][:len(r["path"])] == r["path"]]
         if not rest or any(set(x["evolved_with"]) & few for x in rest):
             recs.append(r)
-    return {"records": recs, "ruled_out": ruled}
+    return {"records": with_capsules(recs, f["split"]) if holds else recs, "ruled_out": ruled}
 
 
 def traded(caught, hist):
@@ -791,7 +847,8 @@ def uses(st, team, f, lvl):
         r = st["pokemon"][k]
         out.append({"fight": f["slug"], "area": r["area"], "caught": r["caught"], "species": r["constant"],
                     "label": r["label"], "hold": r.get("hold") or {}, "held": bool(r.get("held")), "level": lvl,
-                    "split": f["split"], "take": r.get("take") or {}, "places": sorted(places(f)), "path": r["path"]})
+                    "split": f["split"], "take": r.get("take") or {}, "swapped": bool(r.get("swapped")),
+                    "places": sorted(places(f)), "path": r["path"]})
     return out
 
 
@@ -835,7 +892,8 @@ def fight_state(key, recs, stock, v, slug, split=None):
         # None counted means only wild Pokemon hold it: one for each catch.
         st["copies"] = {it: copies(split).get(it) or 99 for r in recs
                         for it in [*r["evolved_with"], *r["by_machine"].values()]}
-        st["copies"].update({it: 1 for r in recs for it in r.get("spends") or ()})
+        # A Capsule counts as the run has them, a catch a trade hands over once.
+        st["copies"].update({it: copies(split).get(it, 1) for r in recs for it in r.get("spends") or ()})
     boss_keys, flags, _s = prep["variants"][v]
     return st, [f"p{i}" for i in range(len(recs))], boss_keys, flags
 

@@ -48,7 +48,7 @@ HELD = ["Miracle Seed", "Hard Stone", None, "Sitrus Berry", "Sitrus Berry", "Sit
 
 
 def setup():
-    """Ian's six at the reading's rules: level 26, Hardy, IVs of 15, the
+    """Ian's six at a reading's level 26, Hardy, IVs of 15, each species'
     first ability, and the held items above."""
     blob = fs.calc.blob()["poks"]
     recs = []
@@ -498,6 +498,13 @@ def check_full_box(results):
                     and {"Lombre", "Onix", "Murkrow"} <= held
                     and any(w == "tutor" for r in new["records"] for w in r["how_moves"].values()),
                     f"{len(new['records'])} Pokemon; late {late[:3]}; lost {lost[:3]}; missing {sorted(want - stages)}"))
+    # Each catch has the ability it rolled (Ian, 2026-12-25), the same one in
+    # the reading's box and in the blind trial's.
+    rolled = {(r["catch"], r["species"]): r["ability"] for r in old["records"]}
+    other = [r["label"] for r in new["records"] if rolled.get((r["catch"], r["species"]), r["ability"]) != r["ability"]]
+    second = [r["label"] for r in new["records"] if r["ability"] != fs.calc.blob()["poks"][r["species"]]["abilities"]["0"]]
+    results.append(("both boxes give a catch the ability it rolled", not other and len(second) > 10,
+                    f"{len(second)} of {len(new['records'])} with their second; {other[:3]}"))
     # One Shiny Stone too many warns; two forms of one catch are refused.
     shiny = [r["label"] for r in new["records"] if "ITEM_SHINY_STONE" in r["evolved_with"]]
     n = lt.copies(split)["ITEM_SHINY_STONE"]
