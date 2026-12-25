@@ -13876,7 +13876,7 @@
    "entries": {
     "flags": [
      {"at": ["scripts_route_217_west_house:12"], "daily": false, "flag": 222, "name": "FLAG_RECEIVED_ROUTE_217_WEST_HOUSE_ICICLE_PLATE", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_217_west_house:16"], "commit": null, "daily": false, "flag": 1175, "name": "FLAG_OBTAINED_ROUTE_217_HM08", "op": "check", "origin": "added", "reached": false, "source": "unclear"},
+     {"at": ["scripts_route_217_west_house:16"], "commit": "37d54a7bd", "daily": false, "flag": 1175, "name": "FLAG_OBTAINED_ROUTE_217_HM08", "op": "check", "origin": "added", "reached": false, "source": "Oxide"},
      {"at": ["scripts_route_217_west_house:36"], "daily": false, "flag": 222, "name": "FLAG_RECEIVED_ROUTE_217_WEST_HOUSE_ICICLE_PLATE", "op": "set", "origin": "vanilla", "reached": false}
     ],
     "items": [
@@ -19688,11 +19688,10 @@
    "vanilla": 1
   },
   "flags": {
-   "Oxide": 214,
+   "Oxide": 215,
    "base ROM": 166,
    "gone": 262,
    "total": 3188,
-   "unclear": 1,
    "vanilla": 2807
   },
   "hidden_items": {

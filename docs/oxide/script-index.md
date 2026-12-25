@@ -18,7 +18,7 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 | Items given | 198 | 101 | 4 | 93 | 0 | 35 |
 | Item balls | 234 | 123 | 61 | 50 | 0 | 206 |
 | Hidden items | 112 | 104 | 0 | 8 | 0 | 158 |
-| Flags | 3188 | 2807 | 166 | 214 | 1 | 262 |
+| Flags | 3188 | 2807 | 166 | 215 | 0 | 262 |
 | Variables | 1105 | 1051 | 20 | 34 | 0 | 63 |
 
 Events or init scripts that name a script number past the end of their map's script file; if one runs, the engine reads its script's address from beyond the file's table:
@@ -4116,7 +4116,7 @@ Items given:
 Flags:
 
 - Set: FLAG_RECEIVED_ROUTE_217_WEST_HOUSE_ICICLE_PLATE (unreached).
-- Checked: FLAG_RECEIVED_ROUTE_217_WEST_HOUSE_ICICLE_PLATE, FLAG_OBTAINED_ROUTE_217_HM08 (added, unclear) (unreached).
+- Checked: FLAG_RECEIVED_ROUTE_217_WEST_HOUSE_ICICLE_PLATE, FLAG_OBTAINED_ROUTE_217_HM08 (added, Oxide) (unreached).
 
 Scripts nothing reaches: code at `Route217WestHouse_TryGiveIciclePlate` (line 30).
 
