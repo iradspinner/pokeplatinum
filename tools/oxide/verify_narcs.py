@@ -980,6 +980,12 @@ PERSONAL_ABILITIES_DIVERGED = {
     99: ((52, 125), "Kingler: Hyper Cutter and Sheer Force; Shell Armor is hidden (Ian, 2026-09-29)"),
     471: ((246, 246), "Glaceon: Ice Scales in place of Snow Cloak (Ian, 2026-12-24)"),
     472: ((52, 8), "Gliscor: Hyper Cutter and Sand Veil, as Gligar (Ian, 2026-12-23)"),
+    # The abilities nobody used, each approved by name (Ian, 2026-12-25).
+    118: ((33, 31), "Goldeen: Swift Swim and Lightning Rod, as Seaking (Ian, 2026-12-25)"),
+    119: ((33, 31), "Seaking: Swift Swim and Lightning Rod, moved up from hidden (Ian, 2026-12-25)"),
+    224: ((178, 97), "Octillery: Mega Launcher in place of Suction Cups, and Sniper (Ian, 2026-12-25)"),
+    367: ((33, 173), "Huntail: Swift Swim and Strong Jaw (Ian, 2026-12-25)"),
+    441: ((113, 244), "Chatot: Scrappy and Punk Rock (Ian, 2026-12-25)"),
 }
 
 
