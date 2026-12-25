@@ -242,6 +242,13 @@ scene("Oreburgh's trade", ("gardenia", "oreburgh_city_north_house_1f", 11, 8, "u
 scene("Eterna's trade", ("fantina", "eterna_city_condominiums_1f", 5, 6, "up"), "&NINJA_BOY &NINJA_BOY", says=["for my POPPLIO?", "balloons out of water", "Is that POPPLIO I traded you"],
       never=["BUIZEL", "CHATOT"], party=["SPECIES_BIDOOF"] * 2)
 scene("the Meister's trade", ("volkner", "route_226_house", 4, 7, "up"), "&MEISTER &MEISTER", says=["MELOETTA"], party=["SPECIES_FINNEON"] * 2)
+scene("Canalave's trade", ("byron", "canalave_city", 41, 756, "up"), "&QUAY_SAILOR &QUAY_SAILOR",
+      says=["None of my crew has slept in days", "is watching me", "Would you trade one for my CHATOT?", "Not a peep!", "slept like logs"],
+      never=["no TENTACOOL"], party=["SPECIES_TENTACOOL"] * 2, party_is={0: {"species": "SPECIES_CHATOT", "ability": "Punk Rock", "item": "Chesto Berry"}})
+scene("Canalave's trade refuses another Pokemon", ("byron", "canalave_city", 41, 756, "up"), "&QUAY_SAILOR", says=["no TENTACOOL"],
+      never=["Not a peep!"], party=["SPECIES_TENTACRUEL"] * 2, party_is={0: {"species": "SPECIES_TENTACRUEL"}})
+scene("Canalave's trade turned down", ("byron", "canalave_city", 41, 756, "up"), "no", says=["another night with my"],
+      never=["Not a peep!", "no TENTACOOL"], party=["SPECIES_TENTACOOL"] * 2, party_is={0: {"species": "SPECIES_TENTACOOL"}})
 # What the base ROM added and Ian took out (2026-12-25). Each person's tile is free to walk onto.
 for _map, _x, _z in (("twinleaf_town", 117, 870), ("twinleaf_town", 106, 880), ("route_201", 118, 848), ("route_201", 119, 848),
                      ("oreburgh_city", 285, 757), ("eterna_city", 315, 563), ("hearthome_city", 501, 698), ("veilstone_city", 686, 612),

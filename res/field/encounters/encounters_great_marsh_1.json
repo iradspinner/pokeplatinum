@@ -7,7 +7,7 @@
         },
         {
             "level": 29,
-            "species": "SPECIES_LOTAD"
+            "species": "SPECIES_LOMBRE"
         },
         {
             "level": 29,
@@ -55,7 +55,7 @@
         "SPECIES_NONE"
     ],
     "day": [
-        "SPECIES_LOTAD",
+        "SPECIES_LOMBRE",
         "SPECIES_SURSKIT"
     ],
     "night": [
@@ -104,7 +104,7 @@
         {
             "level_max": 34,
             "level_min": 28,
-            "species": "SPECIES_DEWPIDER"
+            "species": "SPECIES_YANMA"
         },
         {
             "level_max": 37,
@@ -114,12 +114,12 @@
         {
             "level_max": 37,
             "level_min": 31,
-            "species": "SPECIES_FRILLISH"
+            "species": "SPECIES_CROAGUNK"
         },
         {
             "level_max": 40,
             "level_min": 34,
-            "species": "SPECIES_FROGADIER"
+            "species": "SPECIES_TANGELA"
         }
     ],
     "old_rod_rate": 25,
@@ -142,12 +142,12 @@
         {
             "level_max": 17,
             "level_min": 13,
-            "species": "SPECIES_QWILFISH"
+            "species": "SPECIES_CROAGUNK"
         },
         {
             "level_max": 18,
             "level_min": 14,
-            "species": "SPECIES_KRABBY"
+            "species": "SPECIES_CARNIVINE"
         }
     ],
     "good_rod_rate": 50,
@@ -165,7 +165,7 @@
         {
             "level_max": 28,
             "level_min": 22,
-            "species": "SPECIES_LOTAD"
+            "species": "SPECIES_STUNKY"
         },
         {
             "level_max": 28,
@@ -175,7 +175,7 @@
         {
             "level_max": 30,
             "level_min": 24,
-            "species": "SPECIES_FROGADIER"
+            "species": "SPECIES_FERROSEED"
         }
     ],
     "super_rod_rate": 75,
@@ -188,22 +188,22 @@
         {
             "level_max": 42,
             "level_min": 35,
-            "species": "SPECIES_LOMBRE"
-        },
-        {
-            "level_max": 45,
-            "level_min": 38,
             "species": "SPECIES_LUDICOLO"
         },
         {
             "level_max": 45,
             "level_min": 38,
-            "species": "SPECIES_ARAQUANID"
+            "species": "SPECIES_CARNIVINE"
+        },
+        {
+            "level_max": 45,
+            "level_min": 38,
+            "species": "SPECIES_SKUNTANK"
         },
         {
             "level_max": 48,
             "level_min": 41,
-            "species": "SPECIES_FERALIGATR"
+            "species": "SPECIES_DRAPION"
         }
     ],
     "map_category": {

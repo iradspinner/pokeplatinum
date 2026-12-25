@@ -617,10 +617,18 @@ static void SetBackgroundAndTerrain(FieldBattleDTO *dto, const FieldSystem *fiel
     dto->terrain = CalcTerrain(fieldSystem, dto->background);
 
     // Oxide: a town's backdrop is the paved arena, which vanilla never shows over tall grass,
-    // since no vanilla town has any. The grass patches in Sandgem, Jubilife, Floaroma and
-    // Solaceon take a route's backdrop instead.
-    if (dto->background == BACKGROUND_CITY && dto->terrain == TERRAIN_GRASS) {
-        dto->background = BACKGROUND_PLAIN;
+    // since no vanilla town has any. A town's grass patch takes a route's backdrop instead.
+    // Sunyshore's beach is sand with a cave floor's behaviour, because sand itself never
+    // rolls for a wild Pokemon. No backdrop shows a beach, so it takes a route's,
+    // as Route 222's beach next door does, and the ground is sand: Dusk Balls and Nature
+    // Power must not read it as a cave.
+    if (dto->background == BACKGROUND_CITY) {
+        if (dto->terrain == TERRAIN_GRASS) {
+            dto->background = BACKGROUND_PLAIN;
+        } else if (dto->terrain == TERRAIN_CAVE) {
+            dto->background = BACKGROUND_PLAIN;
+            dto->terrain = TERRAIN_SAND;
+        }
     }
 }
 

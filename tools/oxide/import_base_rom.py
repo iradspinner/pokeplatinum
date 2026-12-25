@@ -186,7 +186,7 @@ _ENC_ORDER = None
 
 # enum NPCTradeID in include/constants/npc_trades.h, which is also the order
 # npctradeproc packs npc_trades.narc in
-NPC_TRADES = ["kazza_abra", "charap_chatot", "gaspar_haunter", "foppa_magikarp"]
+NPC_TRADES = ["kazza_abra", "charap_chatot", "gaspar_haunter", "foppa_magikarp", "murmur_chatot"]
 
 
 def trade_json(index):
@@ -1452,6 +1452,7 @@ REBUILT_TRADES = {
     1: "Eterna: any Pokemon for a shiny Popplio",
     2: "Snowpoint: a Snover for a shiny Suicune, Serious, 15 across (2026-09-26)",
     3: "Route 226: the Meister trades a Meloetta for a Finneon (2026-09-27)",
+    4: "Canalave: the quay sailor trades a Chatot for a Tentacool, a fifth trade the base ROM has no record of (2026-12-25)",
 }
 
 TEXT_BANKS_SKIPPED = {

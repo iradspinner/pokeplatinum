@@ -2,6 +2,8 @@
 @ Byte-exact but machine-shaped: labels are offsets and operands are mostly
 @ numbers. Rewrite in the repo's idiom when this map gets proper attention.
 #include "macros/scrcmd.inc"
+#include "constants/npc_trades.h"
+#include "res/text/bank/canalave_city.h"
 
 
     ScriptEntry CanalaveCity_Entry0
@@ -30,6 +32,7 @@
     ScriptEntry CanalaveCity_Entry23
     ScriptEntry CanalaveCity_Entry24
     ScriptEntry CanalaveCity_Entry25
+    ScriptEntry CanalaveCity_QuaySailor
     ScriptEntryEnd
 
 CanalaveCity_Entry0:
@@ -667,6 +670,70 @@ CanalaveCity_09E4:
     BlackOutFromBattle
     ReleaseAll
     End
+
+@ Platinum Oxide (Ian, 2026-12-25): Canalave's catch need not come out of the
+@ water. A sailor on the quay gives his Chatot for a Tentacool: it repeats what
+@ Sailor Eldritch's boy says in his sleep, and the crew cannot sleep for it. The
+@ game has no overworld Chatot, so the bird is heard from its Ball, not seen.
+@ Like any trade it uses up the city's catch.
+CanalaveCity_QuaySailor:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfSet FLAG_TRADED_FOR_MURMUR_CHATOT, CanalaveCity_QuaySailor_CrewSleptLikeLogs
+    Message CanalaveCity_Text_CrewCantSleep
+    PlayCry SPECIES_CHATOT
+    Message CanalaveCity_Text_ChatotIsWatchingMe
+    WaitCry
+    Message CanalaveCity_Text_AskTradeTentacoolForChatot
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_YES, CanalaveCity_QuaySailor_TryTrade
+    GoTo CanalaveCity_QuaySailor_AnotherNightAwake
+
+CanalaveCity_QuaySailor_TryTrade:
+    CloseMessage
+    FadeScreenOut
+    WaitFadeScreen
+    SelectPokemonToTrade
+    FadeScreenIn
+    WaitFadeScreen
+    GoToIfEq VAR_RESULT, PARTY_SLOT_NONE, CanalaveCity_QuaySailor_AnotherNightAwake
+    InitNPCTrade NPC_TRADE_MURMUR_CHATOT
+    SetVar VAR_0x8004, VAR_RESULT
+    GetPartyMonSpecies VAR_0x8004, VAR_0x8005
+    GetNPCTradeRequestedSpecies VAR_RESULT
+    GoToIfNe VAR_0x8005, VAR_RESULT, CanalaveCity_QuaySailor_ThatsNoTentacool
+    StartNPCTrade VAR_0x8004
+    FinishNPCTrade
+    SetFlag FLAG_TRADED_FOR_MURMUR_CHATOT
+    Message CanalaveCity_Text_PeaceAndQuiet
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+CanalaveCity_QuaySailor_ThatsNoTentacool:
+    FinishNPCTrade
+    Message CanalaveCity_Text_ThatsNoTentacool
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+CanalaveCity_QuaySailor_AnotherNightAwake:
+    Message CanalaveCity_Text_AnotherNightAwake
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+CanalaveCity_QuaySailor_CrewSleptLikeLogs:
+    Message CanalaveCity_Text_CrewSleptLikeLogs
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
     .balign 4, 0
 CanalaveCity_Movement_0A32:
     WalkFastSouth 1

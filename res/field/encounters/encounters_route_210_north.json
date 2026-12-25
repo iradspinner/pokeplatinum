@@ -109,17 +109,17 @@
         {
             "level_max": 39,
             "level_min": 33,
-            "species": "SPECIES_FLOATZEL"
+            "species": "SPECIES_CASTFORM"
         },
         {
             "level_max": 39,
             "level_min": 33,
-            "species": "SPECIES_BUIZEL"
+            "species": "SPECIES_HONCHKROW"
         },
         {
             "level_max": 42,
             "level_min": 36,
-            "species": "SPECIES_FROGADIER"
+            "species": "SPECIES_NOCTOWL"
         }
     ],
     "old_rod_rate": 25,
@@ -142,12 +142,12 @@
         {
             "level_max": 19,
             "level_min": 15,
-            "species": "SPECIES_CHINCHOU"
+            "species": "SPECIES_CHINGLING"
         },
         {
             "level_max": 20,
             "level_min": 16,
-            "species": "SPECIES_FINNEON"
+            "species": "SPECIES_MEDITITE"
         }
     ],
     "good_rod_rate": 50,
@@ -165,7 +165,7 @@
         {
             "level_max": 32,
             "level_min": 26,
-            "species": "SPECIES_BARBOACH"
+            "species": "SPECIES_MEDITITE"
         },
         {
             "level_max": 32,
@@ -175,7 +175,7 @@
         {
             "level_max": 34,
             "level_min": 28,
-            "species": "SPECIES_FROGADIER"
+            "species": "SPECIES_CHIMECHO"
         }
     ],
     "super_rod_rate": 75,
@@ -198,12 +198,12 @@
         {
             "level_max": 47,
             "level_min": 39,
-            "species": "SPECIES_CRAWDAUNT"
+            "species": "SPECIES_MEDICHAM"
         },
         {
             "level_max": 50,
             "level_min": 42,
-            "species": "SPECIES_LUMINEON"
+            "species": "SPECIES_MISMAGIUS"
         }
     ],
     "map_category": {

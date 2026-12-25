@@ -47,7 +47,7 @@ replace a slot:
 | 6, 7 | `daily_encounters` (Trophy Garden) or the Great Marsh daily | National Dex, or a running Safari Game |
 | 8, 9 | `ruby`..`leafgreen` | National Dex and that GBA cartridge in the slot |
 
-167 rows across 31 locations, generated 2026-12-25.
+168 rows across 32 locations, generated 2026-12-25.
 
 ## Rows by method
 
@@ -74,8 +74,8 @@ replace a slot:
 | honey tree (uncommon, 7 badges) | 6 |
 | honey tree (common, 8 badges) | 6 |
 | honey tree (uncommon, 8 badges) | 6 |
+| in-game trade | 5 |
 | roamer | 5 |
-| in-game trade | 4 |
 | starter | 3 |
 | special tile (rod) | 1 |
 | pal park migration | 1 |
@@ -88,6 +88,12 @@ replace a slot:
 | Species | Method | Level | Conditions | Origin | On pick-list | Source |
 |---|---|---|---|---|---|---|
 | Darkrai | roamer | 40 | the slot exists in src/roaming_pokemon.c but no script calls ActivateRoamingPokemon for it, in this ROM or in vanilla, so it is unreachable | vanilla | yes | `src/roaming_pokemon.c` |
+
+### Canalave City
+
+| Species | Method | Level | Conditions | Origin | On pick-list | Source |
+|---|---|---|---|---|---|---|
+| Chatot | in-game trade | (traded mon's level) | trade away SPECIES_TENTACOOL to get it; once only; OT Briggs, holds ITEM_CHESTO_BERRY | **base-ROM** | yes | `res/npc_trades/murmur_chatot.json` |
 
 ### Distortion World
 

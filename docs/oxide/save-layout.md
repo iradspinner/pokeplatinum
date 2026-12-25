@@ -501,6 +501,12 @@ and `FLAG_UNUSED_0x0541` to `FLAG_UNUSED_0x0549` are set as each is taught
 Oxide, read or wrote them. They keep their pret names, so the reward placer
 counts them as taken. An older save meets all nine moves untaught.
 
+## Canalave's trade takes a spare flag (2026-12-25)
+
+Nothing moves. `FLAG_TRADED_FOR_MURMUR_CHATOT` is flag 0x0A93, which no script,
+vanilla or Oxide, read or wrote. The trade is a new record at the end of the
+trades table, which the save does not store.
+
 ## Mira's rescue takes a spare flag and eight free slots (2026-12-25)
 
 Nothing moves. `FLAG_HIDE_WAYWARD_CAVE_1F_GALACTIC` is flag 0x0A92, which no

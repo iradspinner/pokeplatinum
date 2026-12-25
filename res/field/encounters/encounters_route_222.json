@@ -11,7 +11,7 @@
         },
         {
             "level": 39,
-            "species": "SPECIES_CHATOT"
+            "species": "SPECIES_AMPHAROS"
         },
         {
             "level": 39,
@@ -109,17 +109,17 @@
         {
             "level_max": 45,
             "level_min": 39,
-            "species": "SPECIES_TENTACRUEL"
+            "species": "SPECIES_EMOLGA"
         },
         {
             "level_max": 45,
             "level_min": 39,
-            "species": "SPECIES_MANTINE"
+            "species": "SPECIES_TOUCANNON"
         },
         {
             "level_max": 48,
             "level_min": 42,
-            "species": "SPECIES_GASTRODON"
+            "species": "SPECIES_MAGNEZONE"
         }
     ],
     "old_rod_rate": 100,
@@ -137,17 +137,17 @@
         {
             "level_max": 23,
             "level_min": 19,
-            "species": "SPECIES_MANTYKE"
+            "species": "SPECIES_TOGEDEMARU"
         },
         {
             "level_max": 23,
             "level_min": 19,
-            "species": "SPECIES_PSYDUCK"
+            "species": "SPECIES_PLUSLE"
         },
         {
             "level_max": 24,
             "level_min": 20,
-            "species": "SPECIES_BUIZEL"
+            "species": "SPECIES_MINUN"
         }
     ],
     "good_rod_rate": 50,
@@ -155,7 +155,7 @@
         {
             "level_max": 36,
             "level_min": 30,
-            "species": "SPECIES_SHELLOS"
+            "species": "SPECIES_GASTRODON"
         },
         {
             "level_max": 36,
@@ -165,17 +165,17 @@
         {
             "level_max": 38,
             "level_min": 32,
-            "species": "SPECIES_LUMINEON"
+            "species": "SPECIES_GRAPPLOCT"
         },
         {
             "level_max": 38,
             "level_min": 32,
-            "species": "SPECIES_TENTACOOL"
+            "species": "SPECIES_TOGEDEMARU"
         },
         {
             "level_max": 40,
             "level_min": 34,
-            "species": "SPECIES_FLOATZEL"
+            "species": "SPECIES_PLUSLE"
         }
     ],
     "super_rod_rate": 75,
@@ -193,17 +193,17 @@
         {
             "level_max": 51,
             "level_min": 43,
-            "species": "SPECIES_POLIWRATH"
+            "species": "SPECIES_MAGNEZONE"
         },
         {
             "level_max": 51,
             "level_min": 43,
-            "species": "SPECIES_GASTRODON"
+            "species": "SPECIES_GRAPPLOCT"
         },
         {
             "level_max": 54,
             "level_min": 46,
-            "species": "SPECIES_GRENINJA"
+            "species": "SPECIES_MINUN"
         }
     ],
     "map_category": {

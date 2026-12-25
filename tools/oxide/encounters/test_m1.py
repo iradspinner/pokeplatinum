@@ -30,7 +30,7 @@ def check_inventory(results):
     # 2026-09-25, and the four towns' grass that replaced the gift clowns
     # (Sandgem, Jubilife, Floaroma, Solaceon; live land) on 2026-09-27;
     # vanilla on main still has 185.
-    for ref, label, want in ((None, "working tree", (192, 190, 177)),
+    for ref, label, want in ((None, "working tree", (192, 190, 181)),
                              ("main", "main", (185, 183, 171))):
         n, land, active = _counts(model.load_all(ref))
         results.append((f"inventory [{label}]",

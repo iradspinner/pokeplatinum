@@ -104,7 +104,7 @@
         {
             "level_max": 36,
             "level_min": 30,
-            "species": "SPECIES_QUAGSIRE"
+            "species": "SPECIES_KOFFING"
         },
         {
             "level_max": 39,
@@ -114,12 +114,12 @@
         {
             "level_max": 39,
             "level_min": 33,
-            "species": "SPECIES_MASQUERAIN"
+            "species": "SPECIES_DRIFBLIM"
         },
         {
             "level_max": 42,
             "level_min": 36,
-            "species": "SPECIES_RELICANTH"
+            "species": "SPECIES_MAGMORTAR"
         }
     ],
     "old_rod_rate": 25,
@@ -132,7 +132,7 @@
         {
             "level_max": 18,
             "level_min": 14,
-            "species": "SPECIES_BARBOACH"
+            "species": "SPECIES_GRIMER"
         },
         {
             "level_max": 19,
@@ -142,12 +142,12 @@
         {
             "level_max": 19,
             "level_min": 15,
-            "species": "SPECIES_KRABBY"
+            "species": "SPECIES_KOFFING"
         },
         {
             "level_max": 20,
             "level_min": 16,
-            "species": "SPECIES_FROGADIER"
+            "species": "SPECIES_MAGNEMITE"
         }
     ],
     "good_rod_rate": 50,
@@ -165,12 +165,12 @@
         {
             "level_max": 32,
             "level_min": 26,
-            "species": "SPECIES_BARBOACH"
+            "species": "SPECIES_GRIMER"
         },
         {
             "level_max": 32,
             "level_min": 26,
-            "species": "SPECIES_CORPHISH"
+            "species": "SPECIES_MAGNEMITE"
         },
         {
             "level_max": 34,
@@ -193,17 +193,17 @@
         {
             "level_max": 47,
             "level_min": 39,
-            "species": "SPECIES_CRAWDAUNT"
+            "species": "SPECIES_MUK"
         },
         {
             "level_max": 47,
             "level_min": 39,
-            "species": "SPECIES_LANTURN"
+            "species": "SPECIES_MAGNEZONE"
         },
         {
             "level_max": 50,
             "level_min": 42,
-            "species": "SPECIES_RELICANTH"
+            "species": "SPECIES_KLEFKI"
         }
     ],
     "map_category": {

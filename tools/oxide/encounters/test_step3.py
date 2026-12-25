@@ -21,6 +21,7 @@ from . import layout
 from . import lint
 from . import locations
 from . import model
+from . import pokedex
 from . import progression
 
 
@@ -272,9 +273,15 @@ def main():
                     ", ".join(f"{n.replace('encounters_', '')} {w}" for n, w in widths.items() if not 5 <= w <= 16)))
     rods = {n: e["old_rod"]["cast"] for n, e in entries.items() if e.get("old_rod")
             and (e.get("water_split") or e.get("split")) in ("Roark", "Gardenia")}
-    results.append(("every Old Rod table in the two splits ends in a starter at 4% or 1%",
-                    all(any(s in starters | {"SPECIES_POPPLIO", "SPECIES_FROAKIE"} for s in c[3:])
-                        for c in rods.values()) and len(rods) == 14, f"{len(rods)} rod tables"))
+    # Until 2026-12-25 every one ended in a starter, Froakie in most. Now the
+    # rare slots hold what lives beside the water (Ian), and a starter stays in
+    # the lakes, Twinleaf and Route 218.
+    def visitor(s):
+        return "WATER" not in pokedex.load(root, s)["types"]
+    results.append(("every Old Rod table in the two splits has a starter or a line that is not a "
+                    "Water Pokemon at 4% or 1%",
+                    all(any(s in starters or visitor(s) for s in c[3:]) for c in rods.values())
+                    and len(rods) == 14, f"{len(rods)} rod tables"))
     caves = ["encounters_oreburgh_gate_1f", "encounters_oreburgh_gate_b1f",
              "encounters_oreburgh_mine_b1f", "encounters_oreburgh_mine_b2f", "encounters_ravaged_path"]
     results.append(("the early caves carry five lines each, with Ian's additions",

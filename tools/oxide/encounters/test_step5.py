@@ -197,11 +197,11 @@ def check_inactive(results):
                 levels.append((a.name, lv))
         for layer in ("day", "night"):
             off += [(a.name, s) for s in (a.data.get(layer) or []) if s not in listed]
-    results.append(("all thirteen tables the game never rolls (land_rate 0) hold on-list "
+    results.append(("all nine tables the game never rolls (land_rate 0) hold on-list "
                     "species at a real level, day and night included",
-                    len(dead) == 13 and not off and not levels,
+                    len(dead) == 9 and not off and not levels,
                     f"{len(dead)} tables; {len(off)} off-list, {len(levels)} at level 0"))
-    results.append(("they are the thirteen the sidecar names inactive",
+    results.append(("they are the nine the sidecar names inactive",
                     sorted(a.name for a in dead) == sorted(sidecar["inactive_areas"]), ""))
 
 

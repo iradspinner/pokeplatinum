@@ -32,6 +32,7 @@ static const u8 sFixedTradeLevel[MAX_NPC_TRADES] = {
     [NPC_TRADE_CHARAP_CHATOT] = 20,
     [NPC_TRADE_GASPAR_HAUNTER] = 0,
     [NPC_TRADE_FOPPA_MAGIKARP] = 0,
+    [NPC_TRADE_MURMUR_CHATOT] = 0,
 };
 
 static inline String *NPCTrade_GetOTName(enum HeapID heapID, u32 npcTradeID);

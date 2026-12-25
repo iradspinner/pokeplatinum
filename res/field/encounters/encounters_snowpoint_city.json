@@ -132,12 +132,12 @@
         {
             "level_max": 20,
             "level_min": 16,
-            "species": "SPECIES_SEEL"
+            "species": "SPECIES_SWINUB"
         },
         {
             "level_max": 21,
             "level_min": 17,
-            "species": "SPECIES_SEEL"
+            "species": "SPECIES_DELIBIRD"
         },
         {
             "level_max": 21,
@@ -165,7 +165,7 @@
         {
             "level_max": 36,
             "level_min": 30,
-            "species": "SPECIES_SEEL"
+            "species": "SPECIES_JYNX"
         },
         {
             "level_max": 36,
@@ -193,7 +193,7 @@
         {
             "level_max": 49,
             "level_min": 41,
-            "species": "SPECIES_DEWGONG"
+            "species": "SPECIES_GALARIAN_MR_MIME"
         },
         {
             "level_max": 49,

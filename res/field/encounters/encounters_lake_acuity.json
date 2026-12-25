@@ -109,17 +109,17 @@
         {
             "level_max": 43,
             "level_min": 37,
-            "species": "SPECIES_BUIZEL"
+            "species": "SPECIES_DELIBIRD"
         },
         {
             "level_max": 43,
             "level_min": 37,
-            "species": "SPECIES_DEWGONG"
+            "species": "SPECIES_LAPRAS"
         },
         {
             "level_max": 46,
             "level_min": 40,
-            "species": "SPECIES_LAPRAS"
+            "species": "SPECIES_JYNX"
         }
     ],
     "old_rod_rate": 25,
@@ -132,12 +132,12 @@
         {
             "level_max": 20,
             "level_min": 16,
-            "species": "SPECIES_CLAMPERL"
+            "species": "SPECIES_SMOOCHUM"
         },
         {
             "level_max": 21,
             "level_min": 17,
-            "species": "SPECIES_GOLDEEN"
+            "species": "SPECIES_SWINUB"
         },
         {
             "level_max": 21,
@@ -147,7 +147,7 @@
         {
             "level_max": 22,
             "level_min": 18,
-            "species": "SPECIES_FROGADIER"
+            "species": "SPECIES_DELIBIRD"
         }
     ],
     "good_rod_rate": 50,
@@ -165,12 +165,12 @@
         {
             "level_max": 36,
             "level_min": 30,
-            "species": "SPECIES_CORPHISH"
+            "species": "SPECIES_SWINUB"
         },
         {
             "level_max": 36,
             "level_min": 30,
-            "species": "SPECIES_WAILMER"
+            "species": "SPECIES_DELIBIRD"
         },
         {
             "level_max": 38,
@@ -193,17 +193,17 @@
         {
             "level_max": 49,
             "level_min": 41,
-            "species": "SPECIES_LANTURN"
+            "species": "SPECIES_GALARIAN_MR_MIME"
         },
         {
             "level_max": 49,
             "level_min": 41,
-            "species": "SPECIES_QWILFISH"
+            "species": "SPECIES_JYNX"
         },
         {
             "level_max": 52,
             "level_min": 44,
-            "species": "SPECIES_GOREBYSS"
+            "species": "SPECIES_MAMOSWINE"
         }
     ],
     "map_category": {

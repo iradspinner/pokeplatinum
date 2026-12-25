@@ -224,9 +224,9 @@
     },
     "encounters_solaceon_town": {
       "home": ["SPECIES_HAPPINY", "SPECIES_GIRAFARIG", "SPECIES_LICKITUNG", "SPECIES_TRAPINCH", "SPECIES_MANKEY"],
-      "cameo": ["SPECIES_CHATOT", "SPECIES_MURKROW", "SPECIES_FLAAFFY", "SPECIES_MIGHTYENA"],
+      "cameo": ["SPECIES_MURKROW", "SPECIES_FLAAFFY", "SPECIES_MIGHTYENA", "SPECIES_SWABLU"],
       "tail": ["SPECIES_SMOOCHUM", "SPECIES_TROPIUS"],
-      "note": "The farm town (Ian, 2026-09-27, replacing the clown): Happiny by the nursery, Girafarig, Lickitung, Trapinch, Mightyena and Mankey in the fields, Chatot by day, Murkrow by night, Mareep on the top rung."
+      "note": "The farm town (Ian, 2026-09-27, replacing the clown): Happiny by the nursery, Girafarig, Lickitung, Trapinch, Mightyena and Mankey in the fields, Swablu over the pasture by day, Murkrow by night, Mareep on the top rung."
     },
     "encounters_mt_coronet_1f_south": {
       "home": ["SPECIES_GLIMMET"],
@@ -428,7 +428,7 @@
     },
     "encounters_great_marsh_1": {
       "home": ["SPECIES_WOOPER", "SPECIES_AZUMARILL"],
-      "cameo": ["SPECIES_LOTAD", "SPECIES_SURSKIT", "SPECIES_BARBOACH"],
+      "cameo": ["SPECIES_LOMBRE", "SPECIES_SURSKIT", "SPECIES_BARBOACH"],
       "tail": [],
       "note": "The Great Marsh's mudflats, Wooper's home: the lily pads and the shallow water."
     },
@@ -452,7 +452,7 @@
     },
     "encounters_great_marsh_5": {
       "home": ["SPECIES_YANMA"],
-      "cameo": ["SPECIES_DEWPIDER", "SPECIES_JOLTIK", "SPECIES_VESPIQUEN", "SPECIES_SURSKIT"],
+      "cameo": ["SPECIES_DEWPIDER", "SPECIES_JOLTIK", "SPECIES_VESPIQUEN", "SPECIES_MASQUERAIN"],
       "tail": [],
       "note": "The Great Marsh's bog, Yanma's home: the bugs over the water, Dewpider, Joltik and Combee."
     },
@@ -499,9 +499,9 @@
       "note": "The ironworks' yard: Magby and Magnemite at home, Larvesta's home moved here from Stark Mountain at 10 (Ian: earlier is harmless), and Charcadet at 10 below its stone's level with Ceruledge the top rung (Ian, 2026-09-27); Turtonator and Machoke the 1%s."
     },
     "encounters_route_218": {
-      "home": ["SPECIES_GALARIAN_MR_MIME", "SPECIES_CHATOT"],
-      "cameo": ["SPECIES_TOUCANNON", "SPECIES_QUAGSIRE", "SPECIES_ARAQUANID", "SPECIES_FLOATZEL", "SPECIES_FLETCHINDER", "SPECIES_MINCCINO"],
-      "tail": ["SPECIES_SHELLOS", "SPECIES_LIEPARD"],
+      "home": ["SPECIES_GALARIAN_MR_MIME"],
+      "cameo": ["SPECIES_TOUCANNON", "SPECIES_QUAGSIRE", "SPECIES_ARAQUANID", "SPECIES_FLOATZEL", "SPECIES_FLETCHINDER", "SPECIES_MINCCINO", "SPECIES_TROPIUS"],
+      "tail": ["SPECIES_GASTRODON", "SPECIES_LIEPARD"],
       "note": "The grass by Canalave, reached by Surf: Galarian Mr. Mime's home, the beach lines beside it."
     },
     "encounters_iron_island_1f": {
@@ -760,7 +760,7 @@
     },
     "encounters_route_222": {
       "home": ["SPECIES_ELECTIVIRE"],
-      "cameo": ["SPECIES_VIKAVOLT", "SPECIES_TOGEDEMARU", "SPECIES_CHATOT", "SPECIES_GALVANTULA", "SPECIES_LUXRAY", "SPECIES_FLOATZEL", "SPECIES_EMOLGA", "SPECIES_PAWMOT", "SPECIES_TALONFLAME", "SPECIES_CORVISQUIRE", "SPECIES_LIEPARD", "SPECIES_HOUNDOOM"],
+      "cameo": ["SPECIES_VIKAVOLT", "SPECIES_TOGEDEMARU", "SPECIES_GALVANTULA", "SPECIES_LUXRAY", "SPECIES_FLOATZEL", "SPECIES_EMOLGA", "SPECIES_PAWMOT", "SPECIES_TALONFLAME", "SPECIES_CORVISQUIRE", "SPECIES_LIEPARD", "SPECIES_HOUNDOOM", "SPECIES_AMPHAROS"],
       "tail": ["SPECIES_ARAQUANID", "SPECIES_SHELLOS"],
       "note": "The beach road to Sunyshore, Elekid's home: every electric line at once, the water starters as 1%s."
     },
@@ -850,13 +850,13 @@
     "encounters_route_226": {
       "home": [],
       "cameo": ["SPECIES_CORVIKNIGHT", "SPECIES_MIENSHAO", "SPECIES_ARAQUANID", "SPECIES_TOUCANNON", "SPECIES_SKARMORY", "SPECIES_CARBINK", "SPECIES_TALONFLAME", "SPECIES_ALTARIA", "SPECIES_ABSOL"],
-      "tail": ["SPECIES_FLOATZEL", "SPECIES_SHELLOS"],
+      "tail": ["SPECIES_FLOATZEL", "SPECIES_GASTRODON"],
       "note": "The cliff route above the sea: eight lines, the birds and the beach."
     },
     "encounters_route_227": {
       "home": ["SPECIES_SKARMORY"],
       "cameo": ["SPECIES_CERULEDGE", "SPECIES_RHYPERIOR", "SPECIES_WEEZING", "SPECIES_SALAZZLE", "SPECIES_TURTONATOR", "SPECIES_GARGANACL", "SPECIES_MAGCARGO", "SPECIES_HOUNDOOM", "SPECIES_RAPIDASH", "SPECIES_NINETALES"],
-      "tail": ["SPECIES_CHATOT", "SPECIES_HONCHKROW"],
+      "tail": ["SPECIES_HONCHKROW", "SPECIES_MAGMORTAR"],
       "note": "The road up Stark Mountain: Skarmory at home, Ceruledge among the fire lines (Charcadet's home is Fuego Ironworks since 2026-09-27), two fire starters as 1%s."
     },
     "encounters_stark_mountain_outside": {
@@ -1026,6 +1026,30 @@
       "home": [],
       "cameo": ["SPECIES_PROBOPASS", "SPECIES_STEELIX", "SPECIES_DHELMISE", "SPECIES_COFAGRIGUS", "SPECIES_CHANDELURE", "SPECIES_BRONZONG", "SPECIES_CROBAT"],
       "note": "Turnback Cave, room 46 of 46 at level 45: the ghost pool rotating so no two rooms read alike, Dhelmise from the deeper pillars on; shape A13."
+    },
+    "encounters_pastoria_city": {
+      "home": ["SPECIES_STUNKY"],
+      "cameo": ["SPECIES_CROAGUNK", "SPECIES_CARNIVINE", "SPECIES_YANMA", "SPECIES_TANGELA", "SPECIES_SKORUPI", "SPECIES_JUMPLUFF"],
+      "tail": ["SPECIES_GOOMY"],
+      "note": "The lawn at the marsh's edge (Ian, 2026-12-25, so the town's catch need not be a Water Pokemon): Croagunk and Carnivine out of the Great Marsh, Yanma over the grass by day, Stunky and Skorupi out at night."
+    },
+    "encounters_resort_area": {
+      "home": [],
+      "cameo": ["SPECIES_GRANBULL", "SPECIES_PURUGLY", "SPECIES_CINCCINO", "SPECIES_GIRAFARIG", "SPECIES_TOGEDEMARU", "SPECIES_DELCATTY", "SPECIES_MR_MIME"],
+      "tail": ["SPECIES_RAICHU"],
+      "note": "The villas' flower bed (Ian, 2026-12-25, so the town's catch need not be a Water Pokemon): the holidaymakers' pets let out, Granbull and Purugly first, with a Mr. Mime putting on a show after dark."
+    },
+    "encounters_sunyshore_city": {
+      "home": [],
+      "cameo": ["SPECIES_PLUSLE", "SPECIES_MINUN", "SPECIES_TOGEDEMARU", "SPECIES_MAGNEZONE", "SPECIES_EMOLGA", "SPECIES_GALVANTULA", "SPECIES_PAWMOT", "SPECIES_LUXRAY"],
+      "tail": ["SPECIES_ELECTIVIRE"],
+      "note": "The sand under the solar walkways (Ian, 2026-12-25, so the town's catch need not be a Water Pokemon): everything here came for the electricity, Plusle by day and Minun by night, before Volkner."
+    },
+    "encounters_pokemon_league": {
+      "home": [],
+      "cameo": ["SPECIES_MEDICHAM", "SPECIES_CHIMECHO", "SPECIES_SOLROCK", "SPECIES_LUNATONE", "SPECIES_MAWILE", "SPECIES_CLEFABLE", "SPECIES_NOCTOWL", "SPECIES_HAWLUCHA", "SPECIES_SKARMORY"],
+      "tail": ["SPECIES_PUPITAR"],
+      "note": "The lawn below the League (Ian, 2026-12-25, so the place's catch need not be a Water Pokemon): what trains or sings on a mountaintop, Solrock under the sun and Lunatone under the moon, and one Pupitar."
     }
   },
   "pool": {
@@ -1074,7 +1098,7 @@
     "SPECIES_REMORAID": ["encounters_route_218"],
     "SPECIES_BUIZEL": ["encounters_route_205_south", "encounters_valley_windworks_outside"],
     "SPECIES_SHELLOS": ["encounters_eterna_city", "encounters_oreburgh_gate_b1f"],
-    "SPECIES_MANTYKE": ["encounters_route_219", "encounters_route_223"],
+    "SPECIES_MANTYKE": ["encounters_route_223"],
     "SPECIES_CLAMPERL": ["encounters_route_223"],
     "SPECIES_CORSOLA": ["encounters_route_230"],
     "SPECIES_HORSEA": ["encounters_route_220"],
@@ -1089,9 +1113,11 @@
     "SPECIES_SLOWPOKE": ["encounters_great_marsh_6"],
     "SPECIES_SPHEAL": ["encounters_snowpoint_city"],
     "SPECIES_STARYU": ["encounters_route_219"],
-    "SPECIES_TOTODILE": ["encounters_sendoff_spring"],
+    "SPECIES_TOTODILE": ["encounters_route_208"],
     "SPECIES_WAILMER": ["encounters_route_220"],
-    "SPECIES_WINGULL": ["encounters_route_219"]
+    "SPECIES_WINGULL": ["encounters_route_219"],
+    "SPECIES_GRIMER": ["encounters_fuego_ironworks_outside"],
+    "SPECIES_DRATINI": ["encounters_sendoff_spring"]
   },
   "corridor_splits": ["Roark", "Gardenia"]
 }

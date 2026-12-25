@@ -109,17 +109,17 @@
         {
             "level_max": 31,
             "level_min": 25,
-            "species": "SPECIES_QUAGSIRE"
+            "species": "SPECIES_SKIPLOOM"
         },
         {
             "level_max": 31,
             "level_min": 25,
-            "species": "SPECIES_FRILLISH"
+            "species": "SPECIES_NOCTOWL"
         },
         {
             "level_max": 34,
             "level_min": 28,
-            "species": "SPECIES_FROAKIE"
+            "species": "SPECIES_BEAUTIFLY"
         }
     ],
     "old_rod_rate": 100,
@@ -137,7 +137,7 @@
         {
             "level_max": 14,
             "level_min": 10,
-            "species": "SPECIES_CHINCHOU"
+            "species": "SPECIES_DWEBBLE"
         },
         {
             "level_max": 14,
@@ -147,7 +147,7 @@
         {
             "level_max": 14,
             "level_min": 10,
-            "species": "SPECIES_MUDKIP"
+            "species": "SPECIES_MIENFOO"
         }
     ],
     "good_rod_rate": 50,
@@ -165,17 +165,17 @@
         {
             "level_max": 22,
             "level_min": 17,
-            "species": "SPECIES_SURSKIT"
+            "species": "SPECIES_TANGELA"
         },
         {
             "level_max": 22,
             "level_min": 17,
-            "species": "SPECIES_DEWPIDER"
+            "species": "SPECIES_DWEBBLE"
         },
         {
             "level_max": 24,
             "level_min": 19,
-            "species": "SPECIES_FROAKIE"
+            "species": "SPECIES_CARNIVINE"
         }
     ],
     "super_rod_rate": 75,
@@ -193,17 +193,17 @@
         {
             "level_max": 41,
             "level_min": 33,
-            "species": "SPECIES_ARAQUANID"
+            "species": "SPECIES_CARNIVINE"
         },
         {
             "level_max": 41,
             "level_min": 33,
-            "species": "SPECIES_JELLICENT"
+            "species": "SPECIES_FERROSEED"
         },
         {
             "level_max": 44,
             "level_min": 36,
-            "species": "SPECIES_GOLDUCK"
+            "species": "SPECIES_SNORLAX"
         }
     ],
     "map_category": {

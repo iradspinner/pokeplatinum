@@ -45,9 +45,10 @@ def main():
     # 237 since the Moon Stone joins Galarian Weezing to Koffing's family and
     # Galarian Rapidash to Ponyta's (2026-09-28, Ian: one family each). Still
     # 237 with Meloetta's line in and Alolan Ninetales joined to Vulpix's family
-    # by the Ice Stone (element 7, the same day).
-    results.append(("every one of the 237 lines has a row",
-                    len(rows) == 237, f"{len(rows)} rows"))
+    # by the Ice Stone (element 7, the same day). 239 with Grimer's and
+    # Dratini's lines (Ian, 2026-12-25).
+    results.append(("every one of the 239 lines has a row",
+                    len(rows) == 239, f"{len(rows)} rows"))
     results.append(("no line is without a source: every wild line has a home, "
                     "every gate line a script or a proposal",
                     not g["no_source"], ", ".join(g["no_source"][:5])))

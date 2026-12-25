@@ -27,7 +27,7 @@
         },
         {
             "level": 21,
-            "species": "SPECIES_CHATOT"
+            "species": "SPECIES_SWABLU"
         },
         {
             "level": 21,
@@ -55,7 +55,7 @@
         "SPECIES_NONE"
     ],
     "day": [
-        "SPECIES_CHATOT",
+        "SPECIES_SWABLU",
         "SPECIES_TRAPINCH"
     ],
     "night": [

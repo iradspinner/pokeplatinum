@@ -99,7 +99,7 @@
         {
             "level_max": 36,
             "level_min": 30,
-            "species": "SPECIES_TENTACOOL"
+            "species": "SPECIES_TENTACRUEL"
         },
         {
             "level_max": 36,
@@ -109,17 +109,17 @@
         {
             "level_max": 39,
             "level_min": 33,
-            "species": "SPECIES_SHELLOS"
+            "species": "SPECIES_TOUCANNON"
         },
         {
             "level_max": 39,
             "level_min": 33,
-            "species": "SPECIES_FRILLISH"
+            "species": "SPECIES_TROPIUS"
         },
         {
             "level_max": 42,
             "level_min": 36,
-            "species": "SPECIES_LANTURN"
+            "species": "SPECIES_DRIFBLIM"
         }
     ],
     "old_rod_rate": 100,
@@ -147,7 +147,7 @@
         {
             "level_max": 20,
             "level_min": 16,
-            "species": "SPECIES_MANTYKE"
+            "species": "SPECIES_SANDYGAST"
         }
     ],
     "good_rod_rate": 50,
@@ -175,7 +175,7 @@
         {
             "level_max": 34,
             "level_min": 28,
-            "species": "SPECIES_QUAGSIRE"
+            "species": "SPECIES_MUNCHLAX"
         }
     ],
     "super_rod_rate": 75,
@@ -193,17 +193,17 @@
         {
             "level_max": 47,
             "level_min": 39,
-            "species": "SPECIES_TENTACRUEL"
+            "species": "SPECIES_SANDYGAST"
         },
         {
             "level_max": 47,
             "level_min": 39,
-            "species": "SPECIES_OCTILLERY"
+            "species": "SPECIES_GRAPPLOCT"
         },
         {
             "level_max": 50,
             "level_min": 42,
-            "species": "SPECIES_GRENINJA"
+            "species": "SPECIES_MR_MIME"
         }
     ],
     "map_category": {

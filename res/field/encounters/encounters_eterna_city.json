@@ -109,17 +109,17 @@
         {
             "level_max": 31,
             "level_min": 25,
-            "species": "SPECIES_GOLDEEN"
+            "species": "SPECIES_HAUNTER"
         },
         {
             "level_max": 31,
             "level_min": 25,
-            "species": "SPECIES_CORPHISH"
+            "species": "SPECIES_DUSKULL"
         },
         {
             "level_max": 34,
             "level_min": 28,
-            "species": "SPECIES_PSYDUCK"
+            "species": "SPECIES_NOCTOWL"
         }
     ],
     "old_rod_rate": 100,
@@ -132,7 +132,7 @@
         {
             "level_max": 14,
             "level_min": 10,
-            "species": "SPECIES_LOTAD"
+            "species": "SPECIES_CHINGLING"
         },
         {
             "level_max": 14,
@@ -147,7 +147,7 @@
         {
             "level_max": 14,
             "level_min": 10,
-            "species": "SPECIES_FROAKIE"
+            "species": "SPECIES_CLEFAIRY"
         }
     ],
     "good_rod_rate": 50,
@@ -165,17 +165,17 @@
         {
             "level_max": 22,
             "level_min": 17,
-            "species": "SPECIES_CARVANHA"
+            "species": "SPECIES_SINISTEA"
         },
         {
             "level_max": 22,
             "level_min": 17,
-            "species": "SPECIES_BUIZEL"
+            "species": "SPECIES_MISDREAVUS"
         },
         {
             "level_max": 24,
             "level_min": 19,
-            "species": "SPECIES_POLIWAG"
+            "species": "SPECIES_LITWICK"
         }
     ],
     "super_rod_rate": 75,
@@ -193,17 +193,17 @@
         {
             "level_max": 41,
             "level_min": 33,
-            "species": "SPECIES_ALOMOMOLA"
+            "species": "SPECIES_LITWICK"
         },
         {
             "level_max": 41,
             "level_min": 33,
-            "species": "SPECIES_FLOATZEL"
+            "species": "SPECIES_SINISTEA"
         },
         {
             "level_max": 44,
             "level_min": 36,
-            "species": "SPECIES_FLOATZEL"
+            "species": "SPECIES_MISMAGIUS"
         }
     ],
     "map_category": {
