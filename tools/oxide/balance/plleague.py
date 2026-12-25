@@ -704,12 +704,19 @@ def _with(six, member, moves, since=0):
     return six._replace(fights=tuple(pick._swapped(s, member, moves) if i >= since else s for i, s in enumerate(six.fights)))
 
 
+def in_order(four, now):
+    """A set of four as a tuple: the moves known now as they stand, the new
+    ones after them by name. A set's own order changes from run to run, and
+    the search breaks its ties by the order of the moves."""
+    return tuple([m for m in now if m in four] + sorted(m for m in four if m not in now))
+
+
 def move_changes(pool, six, seed):
     """[Six]: the changes of moves worth playing, the most promising first:
     for each member its best other sets, and its best single-use TM written
     over a move at one of the four doors."""
     ask = lambda names: pool.map(_probe_job, [(i, six, seed + i, names) for i in range(len(SLUGS))], chunksize=1)
-    weigh = lambda got, k: {x: sum(g[k].get(x, 0.0) for g in got) for x in {x for g in got for x in g[k]}}
+    weigh = lambda got, k: {x: sum(g[k].get(x, 0.0) for g in got) for x in dict.fromkeys(x for g in got for x in g[k])}
     first = ask(None)
     names = {}
     for k in six.team:
@@ -719,20 +726,21 @@ def move_changes(pool, six, seed):
     out, st = [], _JOB["fights"][0][0]
     for j, k in enumerate(six.team):
         tms, w = st["pokemon"][k].get("by_machine") or {}, weigh(sets, k)
-        own = set(six.fights[0].moves[j])
+        known = six.fights[0].moves[j]
+        own = set(known)
         if any(set(s.moves[j]) != own for s in six.fights):
             continue                                 # it has had its turn
         found = []
         for four in sorted(w, key=lambda c: -w[c])[:60]:
             if set(four) != own:
-                found.append((w[four], _with(six, j, tuple(four))))
+                found.append((w[four], _with(six, j, in_order(four, known))))
         for since in range(1, len(SLUGS)):
             for m in tms:
-                for lost in own:
+                for lost in known:
                     four = frozenset(own - {lost} | {m})
                     g = sum(sets[i][k].get(four, 0.0) for i in range(since, len(SLUGS)))
                     if g > 0 and len(four) == 4:
-                        found.append((g - 0.01, _with(six, j, tuple(four), since)))    # a TM kept is worth a little
+                        found.append((g - 0.01, _with(six, j, in_order(four, known), since)))    # a TM kept is worth a little
         found = [x for x in sorted(found, key=lambda t: -t[0]) if not too_many(x[1])]
         out += found[:4]
     return [s for _g, s in sorted(out, key=lambda t: -t[0])[:OPTIONS]]

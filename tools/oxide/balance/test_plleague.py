@@ -234,6 +234,24 @@ def the_climb(st, six):
     check("what the leader's members learn is kept", best.fights[-1].moves[0] == taught and moves[six.team[0]] == taught, str(said))
 
 
+def the_changes(st, six):
+    """The changes of moves come out in one order, however a set happens to
+    keep its members in this run: two small readings alike in all but that
+    chose different moves for Corviknight."""
+    import types
+    k, known = six.team[0], six.fights[0].moves[0]
+    new = ("Ember", "Leer", "Growl", "Tackle", "Pound", "Absorb")
+    gains = [{q: {} for q in six.team} for _ in range(5)]
+    for g in gains:
+        g[k] = {frozenset(known[:3] + (m,)): 0.5 - 0.01 * n for n, m in enumerate(new[:4])}
+    pool = types.SimpleNamespace(map=lambda f, jobs, chunksize=1: gains)
+    was = league.too_many
+    league.too_many = lambda six: False
+    got = [s.fights[0].moves[0] for s in league.move_changes(pool, six, 1)]
+    league.too_many = was
+    check("a member's new set keeps the moves it knew in their places", got == [(*known[:3], m) for m in new[:4]], str(got))
+
+
 def the_practice(st, six):
     """Eight practices of 48 fights a round won Cynthia's fight 32 to 68
     percent of the time with members down; of 144, all won 62 to 68, and a six
@@ -265,6 +283,7 @@ def main():
     the_six(st, six)
     the_answers()
     the_earlier(st, six)
+    the_changes(st, six)
     the_practice(st, six)
     the_climb(st, six)
     print(f"{sum(RESULTS)} of {len(RESULTS)} checks passed")
