@@ -2046,7 +2046,7 @@ Trainer battles:
 - TRAINER_DUMMY_198 (Grunt, level 31, 4 Pokemon), sees the player. Added by Oxide (1d815f2d2). `events_wayward_cave_1f.json:501`
 - TRAINER_DUMMY_199 (Officer Boreas, level 29, 4 Pokemon), sees the player. Added by Oxide (1d815f2d2). `events_wayward_cave_1f.json:516`
 - TRAINER_DUMMY_200 (Officer Laverna, level 29, 4 Pokemon), sees the player. Added by Oxide (1d815f2d2). `events_wayward_cave_1f.json:531`
-- StartTrainerBattle: against TRAINER_MIRA_WAYWARD_CAVE (Mira, level 25, 4 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_wayward_cave_1f.s:156`
+- StartTrainerBattle: against TRAINER_MIRA_WAYWARD_CAVE (Mira, level 29, 4 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_wayward_cave_1f.s:156`
 
 Item balls:
 
