@@ -251,7 +251,7 @@ The source of the engine verdicts is `move-access.md` of 2026-10-14; the engine 
 | Simple Beam | Normal | Status |  |  | does nothing: its effect script ends in Splash's message or "But nothing happened!" |
 | Sketch | Normal | Status |  | 1: Ismael (no boss); learned only by unobtainable Smeargle | Smeargle (none obtainable) |
 | Stuff Cheeks | Normal | Status |  |  | does nothing: its effect script ends in Splash's message or "But nothing happened!" |
-| Tidy Up | Normal | Status |  |  | does nothing: its effect script ends in Splash's message or "But nothing happened!" |
+| Tidy Up | Normal | Status |  |  | written on 2026-12-25; Cinccino learns it at 40 |
 | Corrosive Gas | Poison | Status |  |  | does nothing: a status move on a script that only works out damage |
 | Purify | Poison | Status |  |  | does nothing: a status move on a script that only works out damage |
 | Toxic Thread | Poison | Status |  |  | does nothing: its effect script ends in Splash's message or "But nothing happened!" |

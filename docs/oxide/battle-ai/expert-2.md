@@ -61,7 +61,7 @@ The attacker's own ability and item are always read directly.
 | `Expert_BellyDrum` | 142 max Attack, lose half HP | 1712 |
 | `Expert_PsychUp` | 143 copy stat changes | 1713 |
 | `Expert_MirrorCoat` | 144 | 1714 |
-| `Expert_ChargeTurnNoInvuln` | 39 Razor Wind, 75 Sky Attack, 145 Skull Bash, 151 Solar Beam | 1657, 1682, 1715, 1716 |
+| `Expert_ChargeTurnNoInvuln` | 39 Razor Wind, 75 Sky Attack, 145 Skull Bash (until 2026-12-25), 151 Solar Beam | 1657, 1682, 1715, 1716 |
 | `Expert_Thunder` | 151 again (meant to be 152 Thunder), so never reached | 1719 |
 | `Expert_ChargeTurnWithInvuln` | 155 Fly, 255 Dive, 256 Dig, 263 Bounce | 1721, 1797, 1798, 1803 |
 | `Expert_ShadowForce` | 272 Shadow Force | 1808 |

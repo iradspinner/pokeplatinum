@@ -58,7 +58,6 @@
             "TM10",
             "TM13",
             "TM14",
-            "TM21",
             "TM27",
             "TM34",
             "TM40",
@@ -96,7 +95,8 @@
             "MOVE_GUST",
             "MOVE_WATER_SPORT",
             "MOVE_AQUA_RING",
-            "MOVE_KNOCK_OFF"
+            "MOVE_KNOCK_OFF",
+            "MOVE_SWALLOW"
         ]
     },
     "evolutions": [

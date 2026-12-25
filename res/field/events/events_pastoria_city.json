@@ -1,5 +1,14 @@
 {
-    "bg_events": [],
+    "bg_events": [
+        {
+            "script": 8273,
+            "type": 2,
+            "x": 583,
+            "z": 857,
+            "y": 0,
+            "player_facing_dir": "BG_EVENT_DIR_ALL"
+        }
+    ],
     "object_events": [
         {
             "id": "LOCALID_VENT_1",
@@ -453,22 +462,6 @@
             "z": 815,
             "y": 0,
             "clone_id": 20
-        },
-        {
-            "id": "LOCALID_OBJECT_30",
-            "graphics_id": "OBJ_EVENT_GFX_MAID",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "0",
-            "script": 25,
-            "initial_dir": 1,
-            "data": [  ],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 587,
-            "z": 828,
-            "y": 0,
-            "clone_id": 22
         }
     ],
     "warp_events": [

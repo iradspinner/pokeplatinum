@@ -47,7 +47,11 @@
     },
     {
       "id": "SnowpointCityWestHouse_Text_WeGotToBeFriends",
-      "en_US": "Please... Give it back..."
+      "en_US": [
+        "Is SUICUNE seeing lots of new places\n",
+        "with you?\r",
+        "I knew it wanted to travel."
+      ]
     }
   ]
 }

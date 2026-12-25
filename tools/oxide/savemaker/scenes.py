@@ -231,11 +231,25 @@ for _who in ("ARTICUNO", "CRESSELIA", "PHEROMOSA"):
     scene(f"Acuity Cavern holds {_who.title()}", ("volkner", "acuity_cavern", 14, 12, "up"), "&UXIE", says=[f"{_who} disappeared deep into its cavern..."],
           undo=[("VAR_LEGENDARY_POOL_ACUITY_SPECIES", "SPECIES_" + _who)])
 scene("Verity Cavern is empty while the roamers are off", ("volkner", "verity_cavern", 12, 15, "up"), "", absent=["MESPRIT"])
-scene("Mindy's trade", ("candice", "snowpoint_city_west_house", 4, 7, "up"), "&MINDY", says=["SUICUNE"], party=["SPECIES_SNOVER"] * 2)
+scene("Mindy's trade", ("candice", "snowpoint_city_west_house", 4, 7, "up"), "&MINDY &MINDY", says=["SUICUNE", "Is SUICUNE seeing lots of new places"], never=["Give it back"], party=["SPECIES_SNOVER"] * 2)
+scene("Oreburgh's trade", ("gardenia", "oreburgh_city_north_house_1f", 11, 8, "up"), "&SCHOOL_KID_F &SCHOOL_KID_F", says=["for my VULLABY?", "Be nice to my VULLABY!"],
+      never=["MACHOP", "DITTO"], party=["SPECIES_BIDOOF"] * 2)
+scene("Eterna's trade", ("fantina", "eterna_city_condominiums_1f", 5, 6, "up"), "&NINJA_BOY &NINJA_BOY", says=["for my POPPLIO?", "balloons out of water", "Is that POPPLIO I traded you"],
+      never=["BUIZEL", "CHATOT"], party=["SPECIES_BIDOOF"] * 2)
 scene("the Meister's trade", ("volkner", "route_226_house", 4, 7, "up"), "&MEISTER &MEISTER", says=["MELOETTA"], party=["SPECIES_FINNEON"] * 2)
-for _who, _n in (("Buck", "BUCK"), ("Barry", "OBJECT_7"), ("Cheryl", "TRAINER_2"), ("Riley", "TRAINER_3"), ("Marley", "TRAINER_4"), ("Mira", "OBJECT_6")):
-    scene(f"the Battleground's gift from {_who}", ("hall of fame", "battleground", 7, 10, "up"), f"&{_n}",
-          gets={"ITEM_SITRUS_BERRY": 0 if _who == "Barry" else 5})        # Barry only battles
+# What the base ROM added and Ian took out (2026-12-25). Each person's tile is free to walk onto.
+for _map, _x, _z in (("twinleaf_town", 117, 870), ("twinleaf_town", 106, 880), ("route_201", 118, 848), ("route_201", 119, 848),
+                     ("oreburgh_city", 285, 757), ("eterna_city", 315, 563), ("hearthome_city", 501, 698), ("veilstone_city", 686, 612),
+                     ("pastoria_city", 587, 828), ("canalave_city", 41, 732), ("snowpoint_city", 369, 223), ("sunyshore_city", 843, 748),
+                     ("pokemon_league", 851, 561), ("mt_coronet_outside_south", 45, 13),
+                     ("resort_area", 821, 454), ("stark_mountain_room_1", 32, 25), ("turnback_cave_giratina_room", 13, 15),
+                     ("battleground", 6, 8), ("hearthome_city_pokemon_fan_club", 8, 4)):
+    scene(f"nobody at {_x},{_z} in {_map}", ("hall of fame", _map, _x, _z + 1, "up"), "up", at=(_x, _z))
+scene("nobody at 9,12 in mt_coronet_outside_north", ("hall of fame", "mt_coronet_outside_north", 10, 12, "left"), "left", at=(9, 12))
+for _who, _map, _x, _z in (("ROARK", "oreburgh_city_gym", 6, 3), ("GARDENIA", "eterna_city_gym", 12, 3), ("FANTINA", "hearthome_city_gym_leader_room", 5, 10),
+                           ("MAYLENE", "veilstone_city_gym", 13, 4), ("CRASHER_WAKE", "pastoria_city_gym", 14, 4), ("BYRON", "canalave_city_gym", 17, 3),
+                           ("CANDICE", "snowpoint_city_gym", 12, 3), ("VOLKNER", "sunyshore_city_gym_room_3", 12, 3)):
+    scene(f"no rematch and no Happiny beside {_who.replace('_', ' ').title()}", ("hall of fame", _map, _x, _z + 1, "up"), f"up &{_who}", beats=[])
 scene("the Battleground is shut before the League", ("volkner", "survival_area", 652, 339, "up"), "up*2 play", ends="survival_area")
 
 # -- field moves by badge, with nobody in the party who knows them ------------
@@ -452,7 +466,7 @@ scene("the Oreburgh Gate man's TM", ("roark@oreburgh_gate_1f", "oreburgh_gate_1f
 scene("the Oreburgh Gate man sees the Coal Badge", ("gardenia", "oreburgh_gate_1f", 7, 22, "up"), "&HIKER", says=["City\u2019s Gym Badge!", "smash small boulders"])
 scene("Cynthia's two Brick Breaks in Eterna", ("gardenia@eterna_city_gym", "eterna_city", 303, 522, "right"), "right play", says=["Brick Break"], gets={"ITEM_TM31": 2},
       undo=[("VAR_ETERNA_CITY_STATE", 1)])
-scene("Fantina's two Strengths", ("fantina@hearthome_city_gym_leader_room", "hearthome_city_gym_leader_room", 4, 12, "up"), "&FANTINA", says=["Strength"],
+scene("Fantina's two Strengths", ("fantina@hearthome_city_gym_leader_room", "hearthome_city_gym_leader_room", 4, 12, "up"), "&FANTINA", says=["Strength", "level cap is now set to 39"], never=["move tutors"],
       beats=["TRAINER_LEADER_FANTINA"], gets={"ITEM_HM04": 2})
 scene("the Route 204 teacher's Lum Berry", ("fantina", "route_204_north", 191, 678, "up"), "&ACE_TRAINER_F &ACE_TRAINER_F", gets={"ITEM_LUM_BERRY": 1},
       undo=["FLAG_RECEIVED_ROUTE_204_NORTH_TM78"])
@@ -507,6 +521,7 @@ for _pick, _trainer, _team in (("PIPLUP", "TURTWIG", ("GRENINJA", "TURTONATOR"))
           "right*2 play right*3", starter="SPECIES_" + _pick, says=["sent out STARAPTOR"] + [f"sent out {m}" for m in _team])
 scene("Eterna City to Route 205 and back", ("fantina@eterna_city", "eterna_city", 291, 533, "left"), "left*10 wait !west right*10 wait !east", ends="eterna_city", at=(291, 533), beats=[])
 scene("Route 212 South to Pastoria and back", ("wake@pastoria_city", "route_212_south", 572, 848, "right"), "right*10 wait !east left*10 wait !west", ends="route_212_south", at=(572, 848), beats=[])
+scene("the King's Rock hidden in Pastoria", ("wake@pastoria_city", "pastoria_city", 582, 857, "right"), "talk", gets={"ITEM_KINGS_ROCK": 1})
 
 
 def three_fell(made, level, trainer):

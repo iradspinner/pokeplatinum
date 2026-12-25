@@ -7,18 +7,12 @@
     ScriptEntry OreburghCityGym_Entry0
     ScriptEntry OreburghCityGym_Entry1
     ScriptEntry OreburghCityGym_Entry2
-    ScriptEntry OreburghCityGym_Entry3
     ScriptEntryEnd
 
 OreburghCityGym_Entry0:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
-    CheckFlag FLAG_UNK_0x095E
-    GoToIf 1, OreburghCityGym_014B
-    GetLeagueVictories 32780
-    CompareVarToValue VAR_0x800C, 1
-    GoToIf 4, OreburghCityGym_0156
     CheckBadgeAcquired 0, VAR_0x800C
     CompareVarToValue VAR_0x800C, 1
     GoToIf 1, OreburghCityGym_0185
@@ -78,36 +72,6 @@ OreburghCityGym_Entry2:
     CloseMessage
     ReleaseAll
     End
-OreburghCityGym_Entry3:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message 14
-    ShowYesNoMenu VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, OreburghCityGym_021A
-    GoTo OreburghCityGym_0214
-OreburghCityGym_014B:
-    Message 12
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-OreburghCityGym_0156:
-    Message 10
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    StartTrainerBattle 858, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, OreburghCityGym_01E8
-    Message 11
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    SetFlag FLAG_UNK_0x095E
-    End
 OreburghCityGym_0185:
     CheckFlag FLAG_RECEIVED_ROARK_TM76
     GoToIf 0, OreburghCityGym_01A1
@@ -158,19 +122,3 @@ OreburghCityGym_020A:
     CloseMessage
     ReleaseAll
     End
-OreburghCityGym_0214:
-    CloseMessage
-    ReleaseAll
-    End
-OreburghCityGym_021A:
-    CloseMessage
-    PlayCry SPECIES_HAPPINY, 0
-    WaitCry
-    HealParty
-    Message 15
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-    .byte 0
-

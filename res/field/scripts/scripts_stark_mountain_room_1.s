@@ -6,7 +6,6 @@
 
     ScriptEntry StarkMountainRoom1_Entry0
     ScriptEntry StarkMountainRoom1_Entry1
-    ScriptEntry StarkMountainRoom1_Entry2
     ScriptEntryEnd
 
 StarkMountainRoom1_Entry0:
@@ -93,41 +92,8 @@ StarkMountainRoom1_Entry1:
     SetVarFromValue VAR_STARK_MOUNTAIN_ROOM_1_STATE, 1
     ReleaseAll
     End
-StarkMountainRoom1_Entry2:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    CheckFlag FLAG_UNK_0x0A66
-    GoToIf 0, StarkMountainRoom1_01A5
-    CheckFlag FLAG_UNK_0x0952
-    GoToIf 1, StarkMountainRoom1_01B0
-    Message 12
-    WaitButton
-    CloseMessage
-    StartTrainerBattle 61, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, StarkMountainRoom1_019F
-    SetFlag FLAG_UNK_0x0952
-    Message 13
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
 StarkMountainRoom1_019F:
     BlackOutFromBattle
-    ReleaseAll
-    End
-StarkMountainRoom1_01A5:
-    Message 10
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-StarkMountainRoom1_01B0:
-    Message 11
-    WaitButton
-    CloseMessage
     ReleaseAll
     End
     .balign 4, 0

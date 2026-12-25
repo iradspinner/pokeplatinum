@@ -35,7 +35,7 @@
     ],
     "abilities": [
         "ABILITY_LIMBER",
-        "ABILITY_LIMBER",
+        "ABILITY_TECHNICIAN",
         "ABILITY_TECHNICIAN"
     ],
     "safari_flee_rate": 0,

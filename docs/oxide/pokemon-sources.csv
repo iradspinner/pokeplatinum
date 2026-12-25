@@ -32,11 +32,11 @@ Eterna City,res/npc_trades/charap_chatot.json,SPECIES_POPPLIO,in-game trade,(tra
 Snowpoint City,res/npc_trades/gaspar_haunter.json,SPECIES_SUICUNE,in-game trade,(traded mon's level),"trade away SPECIES_SNOVER to get it; once only; OT Mindy, holds ITEM_NONE; vanilla gave SPECIES_HAUNTER holding ITEM_EVERSTONE",base-rom,yes
 Route 226,res/npc_trades/foppa_magikarp.json,SPECIES_MELOETTA,in-game trade,(traded mon's level),"trade away SPECIES_FINNEON to get it; once only; OT Meister, holds ITEM_LUM_BERRY; vanilla gave SPECIES_MAGIKARP holding ITEM_LUM_BERRY",base-rom,yes
 Distortion World,scripts_distortion_world_giratina_room.s,SPECIES_GIRATINA,static battle,47,the story battle in the Distortion World; Origin Forme; once,vanilla,yes
-Flower Paradise,scripts_flower_paradise.s,SPECIES_SHAYMIN,static battle,30,"needs Oak's Letter and the Seabreak Path; in vanilla the Letter was a Mystery Gift item, here the Sandgem lab hands it over with the National Dex",vanilla,yes
-Hall of Origin,scripts_hall_of_origin.s,SPECIES_ARCEUS,static battle,80,"needs the Azure Flute at the Spear Pillar; in vanilla the Flute was never distributed, here the Sandgem lab hands it over with the National Dex",vanilla,yes
+Flower Paradise,scripts_flower_paradise.s,SPECIES_SHAYMIN,static battle,30,"needs Oak's Letter and the Seabreak Path; in vanilla the Letter was a Mystery Gift item, and here nothing gives it, so this is unreachable (Ian, 2026-12-25)",vanilla,yes
+Hall of Origin,scripts_hall_of_origin.s,SPECIES_ARCEUS,static battle,80,"needs the Azure Flute at the Spear Pillar; in vanilla the Flute was never distributed, and here nothing gives it, so this is unreachable (Ian, 2026-12-25)",vanilla,yes
 Iceberg Ruins,scripts_iceberg_ruins.s,SPECIES_REGICE,static battle,30,"the Snowpoint Temple Regi puzzle, post-game",vanilla,yes
 Iron Ruins,scripts_iron_ruins.s,SPECIES_REGISTEEL,static battle,30,"the Iron Island Regi puzzle, post-game",vanilla,yes
-Newmoon Island,scripts_newmoon_island_forest.s,SPECIES_DARKRAI,static battle,50,"needs the Member Card for the Canalave sailor; in vanilla the Card was a Mystery Gift item, here the Sandgem lab hands it over with the National Dex",vanilla,yes
+Newmoon Island,scripts_newmoon_island_forest.s,SPECIES_DARKRAI,static battle,50,"needs the Member Card for the Canalave sailor; in vanilla the Card was a Mystery Gift item, and here nothing gives it, so this is unreachable (Ian, 2026-12-25)",vanilla,yes
 Old Chateau,scripts_old_chateau_back_middle_west_room.s,SPECIES_ROTOM,static battle,20,"the TV in the Old Chateau, once per day (FLAG_DAILY_BATTLED_OLD_CHATEAU_ROTOM)",vanilla,yes
 Rock Peak Ruins,scripts_rock_peak_ruins.s,SPECIES_REGIROCK,static battle,30,"the Route 228 Regi puzzle, post-game",vanilla,yes
 Route 209,scripts_route_209.s,SPECIES_SPIRITOMB,static battle,25,"put an Odd Keystone in the Hallowed Tower, talk to 32 Underground players, then check the tower; once",vanilla,yes

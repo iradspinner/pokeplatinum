@@ -43,7 +43,7 @@ Rules that say "the AI's damage estimate" use the game's own damage formula at t
 | Power that doubles in the right case | Facade with a status, Hex, Venoshock, Barb Barrage, Infernal Parade, Acrobatics, Brine, Assurance, SmellingSalt, Wake-Up Slap, Fickle Beam, and hits on a target using Fly, Dig or Dive are seen at their listed power |
 | Reckless on the trainer's Pokemon | Its recoil moves hit a fifth harder than the AI planned |
 
-Some moves are never estimated, so they never count as a knockout and never as the weaker move. The lookup marks them. They are Explosion, Self-Destruct, Misty Explosion, Focus Punch, Sucker Punch, Thunderclap, Superpower, Solar Beam, Solar Blade, Skull Bash, Razor Wind, Dream Eater, Eruption, Water Spout, Dragon Energy, Eternabeam, Meteor Assault, Prismatic Laser and Spit Up, and the moves with no fixed power, such as Counter, Flail, Fling, Super Fang and the one-hit KO moves.
+Some moves are never estimated, so they never count as a knockout and never as the weaker move. The lookup marks them. They are Explosion, Self-Destruct, Misty Explosion, Focus Punch, Sucker Punch, Thunderclap, Superpower, Solar Beam, Solar Blade, Razor Wind, Dream Eater, Eruption, Water Spout, Dragon Energy, Eternabeam, Meteor Assault, Prismatic Laser and Spit Up, and the moves with no fixed power, such as Counter, Flail, Fling, Super Fang and the one-hit KO moves.
 
 ## Effectiveness
 
@@ -201,6 +201,7 @@ Three kinds. A **fix** repairs what vanilla plainly meant to do. **In step** tea
 | 12-25 | Fix | **Wish, Yawn, Teeter Dance and Imprison** are no longer repeated when they must fail: Wish while one is on its way, Yawn on a drowsy Pokemon, Teeter Dance on a confused one, Imprison when the player's Pokemon shares no move. Before, a third of these were wasted |
 | 12-25 | Change | It does not repeat **Burn Up** or **Double Shock** once the type is spent |
 | 12-25 | Change | A trainer's **Trick** and **Switcheroo** work, where they always failed before. The player's Pokemon gets its own item back after the battle |
+| 12-25 | Change | Skull Bash hits in one turn now, so it is weighed as an ordinary attack |
 
 Trainers also carry more flags than in vanilla, so more of them play with Evaluate Attack and Expert. And they no longer use bag items, which vanilla's gym leaders did.
 

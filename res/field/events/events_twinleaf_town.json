@@ -146,38 +146,6 @@
             "z": 886,
             "y": 0,
             "clone_id": 7
-        },
-        {
-            "id": "LOCALID_OBJECT_9",
-            "graphics_id": "OBJ_EVENT_GFX_PSYCHIC",
-            "movement_type": "MOVEMENT_TYPE_LOOK_AROUND",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "0",
-            "script": 11,
-            "initial_dir": 1,
-            "data": [  ],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 117,
-            "z": 870,
-            "y": 0,
-            "clone_id": 8
-        },
-        {
-            "id": "LOCALID_OBJECT_10",
-            "graphics_id": "OBJ_EVENT_GFX_CLOWN",
-            "movement_type": "MOVEMENT_TYPE_WANDER_AROUND",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "0",
-            "script": 12,
-            "initial_dir": 1,
-            "data": [  ],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 106,
-            "z": 880,
-            "y": 0,
-            "clone_id": 9
         }
     ],
     "warp_events": [

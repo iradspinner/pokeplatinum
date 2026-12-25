@@ -1356,6 +1356,12 @@
     .long (\jump_on_fail-.) / 4 - 1
     .endm
 
+    .macro TryTidyUp mode, jump_none
+    .long BTLCMD_TRYTIDYUP
+    .long \mode
+    .long (\jump_none-.) / 4 - 1
+    .endm
+
     .text
     .globl _start
 _start:

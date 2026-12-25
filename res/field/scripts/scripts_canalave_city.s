@@ -30,7 +30,6 @@
     ScriptEntry CanalaveCity_Entry23
     ScriptEntry CanalaveCity_Entry24
     ScriptEntry CanalaveCity_Entry25
-    ScriptEntry CanalaveCity_Entry26
     ScriptEntryEnd
 
 CanalaveCity_Entry0:
@@ -340,23 +339,6 @@ CanalaveCity_Entry25:
     CompareVarToValue VAR_0x800C, 0
     GoToIf 1, CanalaveCity_086B
     GoTo CanalaveCity_089D
-CanalaveCity_Entry26:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message 46
-    ShowYesNoMenu VAR_0x800C
-    CompareVarToValue VAR_0x800C, 1
-    GoToIf 1, CanalaveCity_09EE
-    GetPartyCount VAR_0x8001
-    CountPartyMonsBelowLevelThreshold VAR_0x8002, 52
-    SubVar VAR_0x8001, VAR_0x8002
-    CompareVarToValue VAR_0x8001, 0
-    GoToIf 2, CanalaveCity_0A27
-    Message 47
-    CloseMessage
-    Call CanalaveCity_09F9
-    End
 CanalaveCity_0580:
     SetVarFromValue VAR_DARKRAI_EVENT_STATE, 0
     Return
@@ -685,37 +667,6 @@ CanalaveCity_09E4:
     BlackOutFromBattle
     ReleaseAll
     End
-CanalaveCity_09EE:
-    Message 48
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-CanalaveCity_09F9:
-    StartTrainerBattle 213, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, CanalaveCity_0A16
-    GoTo CanalaveCity_0A1C
-CanalaveCity_0A16:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-CanalaveCity_0A1C:
-    Message 49
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-CanalaveCity_0A27:
-    Message 50
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-    @ Every movement block below is a whole number of words, so one alignment
-    @ here keeps them all 4-aligned after the edit above.
     .balign 4, 0
 CanalaveCity_Movement_0A32:
     WalkFastSouth 1

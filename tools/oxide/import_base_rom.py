@@ -1415,6 +1415,8 @@ TEXT_ENTRIES_DIVERGED.setdefault(TEXT_BANK_ABILITY_DESCRIPTIONS, {})[5] = (
 # does not have).
 TEXT_ENTRIES_DIVERGED[TEXT_BANK_MOVE_DESCRIPTIONS][258] = (
     "Hail summons snow, which raises Ice types' Defense and damages no one (Ian, 2026-11-03)")
+TEXT_ENTRIES_DIVERGED[TEXT_BANK_MOVE_DESCRIPTIONS][130] = (
+    "Skull Bash strikes in one turn and raises Defense as it lands (Ian, 2026-12-25)")
 TEXT_ENTRIES_DIVERGED[TEXT_BANK_ABILITY_DESCRIPTIONS].update({
     entry: "snow took hail's place, so the ability's description says snowstorm (Ian, 2026-11-03)"
     for entry in (81, 115, 117)})  # Snow Cloak, Ice Body, Snow Warning
@@ -1444,6 +1446,8 @@ REBUILT_TRADES = {
 }
 
 TEXT_BANKS_SKIPPED = {
+    74: "the Oreburgh trade takes any Pokemon for a Vullaby, and its lines now say so "
+        "(Ian, 2026-12-25)",
     412: "species names decode identically; the bank differs only in bytes the decoder does not read",
     706: "Pokedex entries decode identically, same as species names",
     617: "trainer battle messages are keyed by TRMSG_* type per trainer, not by a flat bank index; "
@@ -1911,6 +1915,12 @@ def main():
         99: "Kingler: Hyper Cutter and Sheer Force; Shell Armor is hidden (Ian, 2026-09-29)",
         471: "Glaceon: Ice Scales in place of Snow Cloak (Ian, 2026-12-24)",
         472: "Gliscor: Hyper Cutter and Sand Veil, as Gligar (Ian, 2026-12-23)",
+        # The abilities nobody used, each approved by name (Ian, 2026-12-25).
+        118: "Goldeen: Swift Swim and Lightning Rod, as Seaking (Ian, 2026-12-25)",
+        119: "Seaking: Swift Swim and Lightning Rod, moved up from hidden (Ian, 2026-12-25)",
+        224: "Octillery: Mega Launcher in place of Suction Cups, and Sniper (Ian, 2026-12-25)",
+        367: "Huntail: Swift Swim and Strong Jaw (Ian, 2026-12-25)",
+        441: "Chatot: Scrappy and Punk Rock (Ian, 2026-12-25)",
     }
     # The two forms also take Overcoat beside Anticipation (Ian, 2026-09-29).
     ABILITIES_DIVERGED[499] += "; Overcoat too (Ian, 2026-09-29)"

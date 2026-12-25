@@ -10,16 +10,16 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 
 | Kind | Entries | Vanilla | Added from the base ROM | Added by Oxide | Added, unclear | Gone from vanilla |
 |---|---:|---:|---:|---:|---:|---:|
-| Pokemon given | 11 | 3 | 3 | 5 | 0 | 1 |
+| Pokemon given | 10 | 3 | 2 | 5 | 0 | 1 |
 | Eggs given | 3 | 1 | 0 | 2 | 0 | 1 |
 | Trades | 4 | 4 | 0 | 0 | 0 | 0 |
-| Static and legendary battles | 31 | 15 | 15 | 1 | 0 | 2 |
-| Trainer battles | 631 | 492 | 70 | 69 | 0 | 29 |
-| Items given | 224 | 101 | 24 | 99 | 0 | 35 |
+| Static and legendary battles | 16 | 15 | 0 | 1 | 0 | 2 |
+| Trainer battles | 579 | 492 | 18 | 69 | 0 | 29 |
+| Items given | 198 | 101 | 4 | 93 | 0 | 35 |
 | Item balls | 234 | 123 | 61 | 50 | 0 | 206 |
-| Hidden items | 112 | 105 | 0 | 7 | 0 | 157 |
-| Flags | 3233 | 2807 | 211 | 215 | 0 | 262 |
-| Variables | 1111 | 1051 | 26 | 34 | 0 | 63 |
+| Hidden items | 112 | 104 | 0 | 7 | 1 | 158 |
+| Flags | 3187 | 2807 | 166 | 214 | 0 | 262 |
+| Variables | 1105 | 1051 | 20 | 34 | 0 | 63 |
 
 Events or init scripts that name a script number past the end of their map's script file; if one runs, the engine reads its script's address from beyond the file's table:
 
@@ -29,12 +29,12 @@ What the tool could not read, counted rather than guessed:
 
 | Could not read | Count | Maps or files |
 |---|---:|---:|
-| raw data lines | 15 | 15 |
+| raw data lines | 12 | 12 |
 | commands with no name | 227 | 35 |
 | numbers no table holds | 0 | 0 |
 | variables set elsewhere | 29 | 8 |
 
-Scripts nothing reaches (no event, header, other script or `SCRIPT_ID()` in `src/` starts them): 240 numbered scripts and 68 stretches of code, listed in each section. The Villa's furniture and the Distortion World are started by the engine by number and are marked so; a few other map scripts are too (the Union Room's script 5), which the tool does not see. The shared files indexed by trainer, item or hidden item are not checked this way.
+Scripts nothing reaches (no event, header, other script or `SCRIPT_ID()` in `src/` starts them): 247 numbered scripts and 68 stretches of code, listed in each section. The Villa's furniture and the Distortion World are started by the engine by number and are marked so; a few other map scripts are too (the Union Room's script 5), which the tool does not see. The shared files indexed by trainer, item or hidden item are not checked this way.
 
 ### Maps by split
 
@@ -62,43 +62,21 @@ Map headers with nothing to index: `MAP_HEADER_EVERYWHERE`, `MAP_HEADER_NOTHING`
 
 `MAP_HEADER_TWINLEAF_TOWN`: scripts `scripts_twinleaf_town`, events `events_twinleaf_town`, init scripts `scripts_init_twinleaf_town`. Location name Twinleaf Town. In Roark's split, placed by its encounter table.
 
-Static and legendary battles:
-
-- StartLegendaryBattle: SPECIES_MEWTWO at level 70, by name. Added from the base ROM (81d02e28e). `scripts_twinleaf_town.s:381`
-- StartLegendaryBattle: SPECIES_MEW at level 70, by name. Added from the base ROM (81d02e28e). `scripts_twinleaf_town.s:395`
-- StartLegendaryBattle: SPECIES_RAIKOU at level 70, by name. Added from the base ROM (81d02e28e). `scripts_twinleaf_town.s:409`
-- StartLegendaryBattle: SPECIES_ENTEI at level 70, by name. Added from the base ROM (81d02e28e). `scripts_twinleaf_town.s:423`
-- StartLegendaryBattle: SPECIES_SUICUNE at level 70, by name. Added from the base ROM (81d02e28e). `scripts_twinleaf_town.s:437`
-- StartLegendaryBattle: SPECIES_LUGIA at level 70, by name. Added from the base ROM (81d02e28e). `scripts_twinleaf_town.s:451`
-- StartLegendaryBattle: SPECIES_HO_OH at level 70, by name. Added from the base ROM (81d02e28e). `scripts_twinleaf_town.s:465`
-- StartLegendaryBattle: SPECIES_CELEBI at level 70, by name. Added from the base ROM (81d02e28e). `scripts_twinleaf_town.s:479`
-- StartLegendaryBattle: SPECIES_LATIAS at level 70, by name. Added from the base ROM (81d02e28e). `scripts_twinleaf_town.s:493`
-- StartLegendaryBattle: SPECIES_LATIOS at level 70, by name. Added from the base ROM (81d02e28e). `scripts_twinleaf_town.s:507`
-- StartLegendaryBattle: SPECIES_KYOGRE at level 70, by name. Added from the base ROM (81d02e28e). `scripts_twinleaf_town.s:521`
-- StartLegendaryBattle: SPECIES_GROUDON at level 70, by name. Added from the base ROM (81d02e28e). `scripts_twinleaf_town.s:535`
-- StartLegendaryBattle: SPECIES_RAYQUAZA at level 70, by name. Added from the base ROM (81d02e28e). `scripts_twinleaf_town.s:549`
-- StartLegendaryBattle: SPECIES_JIRACHI at level 70, by name. Added from the base ROM (81d02e28e). `scripts_twinleaf_town.s:563`
-- StartLegendaryBattle: SPECIES_DEOXYS at level 70, by name. Added from the base ROM (81d02e28e). `scripts_twinleaf_town.s:577`
-
-Items given:
-
-- ITEM_RARE_CANDY x990. Added from the base ROM (81d02e28e). `scripts_twinleaf_town.s:188`
-
 Hidden items:
 
 - ITEM_ODD_KEYSTONE x1, one time, flag FLAG_OBTAINED_HIDDEN_TWINLEAF_TOWN_ODD_KEYSTONE. Vanilla. `events_twinleaf_town.json:4`
 
 Flags:
 
-- Set: FLAG_MAP_LOCAL_REMOVE_OBJECT (added, base ROM), FLAG_UNK_0x0A8B (added, base ROM).
-- Cleared: FLAG_MAP_LOCAL_REMOVE_OBJECT (added, base ROM), FLAG_HIDE_TWINLEAF_TOWN_RIVAL.
+- Set: FLAG_UNK_0x0A8B (added, base ROM).
+- Cleared: FLAG_HIDE_TWINLEAF_TOWN_RIVAL.
 - Checked: FLAG_HAS_POKEDEX, FLAG_RIVAL_LEFT_HOME, FLAG_UNK_0x0A8A (added, base ROM), FLAG_UNK_0x0A8B (added, base ROM).
 - Hide an object: FLAG_BLOCK_PASTORIA_CITY_CROAGUNK_EVENT, FLAG_HIDE_TWINLEAF_TOWN_RIVAL, FLAG_HIDE_TELEPORT_ABRA (added, Oxide).
 
 Variables:
 
-- Set: VAR_MAP_LOCAL_0x00 (added, base ROM), VAR_TWINLEAF_TOWN_GUITARIST_TRIGGER_STATE, VAR_PLAYER_HOUSE_STATE, VAR_TWINLEAF_TOWN_RIVAL_TRIGGER_STATE, VAR_DUMMY_0x40F4.
-- Checked: VAR_MAP_LOCAL_0x00 (added, base ROM), VAR_TWINLEAF_TOWN_GUITARIST_TRIGGER_STATE, VAR_VISITED_LAKE_VERITY_WITH_RIVAL, VAR_PLAYER_HOUSE_STATE, VAR_TWINLEAF_TOWN_RIVAL_TRIGGER_STATE, VAR_DUMMY_0x40F4.
+- Set: VAR_TWINLEAF_TOWN_GUITARIST_TRIGGER_STATE, VAR_PLAYER_HOUSE_STATE, VAR_TWINLEAF_TOWN_RIVAL_TRIGGER_STATE, VAR_DUMMY_0x40F4.
+- Checked: VAR_TWINLEAF_TOWN_GUITARIST_TRIGGER_STATE, VAR_VISITED_LAKE_VERITY_WITH_RIVAL, VAR_PLAYER_HOUSE_STATE, VAR_TWINLEAF_TOWN_RIVAL_TRIGGER_STATE, VAR_DUMMY_0x40F4.
 
 ### Twinleaf Town Northeast House
 
@@ -189,24 +167,23 @@ Flags:
 
 Pokemon given:
 
-- GivePokemon: set by GetPlayerStarterSpecies at level 5. Added from the base ROM (81d02e28e). `scripts_route_201.s:167`
-- GivePokemon: set by GetPlayerStarterSpecies at level 5. Vanilla. `scripts_route_201.s:445`
+- GivePokemon: set by GetPlayerStarterSpecies at level 5. Vanilla. `scripts_route_201.s:165`
 
 Trainer battles:
 
-- StartFirstBattle: against TRAINER_RIVAL_ROUTE_201_TURTWIG (Barry, level 5, 1 Pokemon), by name. Vanilla. `scripts_route_201.s:692`
-- StartFirstBattle: against TRAINER_RIVAL_ROUTE_201_CHIMCHAR (Barry, level 5, 1 Pokemon), by name. Vanilla. `scripts_route_201.s:695`
-- StartFirstBattle: against TRAINER_RIVAL_ROUTE_201_PIPLUP (Barry, level 5, 1 Pokemon), by name. Vanilla. `scripts_route_201.s:698`
+- StartFirstBattle: against TRAINER_RIVAL_ROUTE_201_TURTWIG (Barry, level 5, 1 Pokemon), by name. Vanilla. `scripts_route_201.s:625`
+- StartFirstBattle: against TRAINER_RIVAL_ROUTE_201_CHIMCHAR (Barry, level 5, 1 Pokemon), by name. Vanilla. `scripts_route_201.s:628`
+- StartFirstBattle: against TRAINER_RIVAL_ROUTE_201_PIPLUP (Barry, level 5, 1 Pokemon), by name. Vanilla. `scripts_route_201.s:631`
 
 Items given:
 
-- ITEM_POTION x1. Vanilla. `scripts_route_201.s:134`
+- ITEM_POTION x1. Vanilla. `scripts_route_201.s:132`
 
 Flags:
 
-- Set: FLAG_RECEIVED_ROUTE_201_POTION, FLAG_HIDE_ROUTE_201_RIVAL (unreached), FLAG_HIDE_ROUTE_201_PROF_ROWAN, FLAG_HIDE_ROUTE_201_COUNTERPART, FLAG_HIDE_ROUTE_201_BRIEFCASE, FLAG_DUMMY_0x0193 (unreached), FLAG_HIDE_LAKE_VERITY_LOW_WATER_RIVAL (unreached), FLAG_UNK_0x0A9A (added, base ROM).
-- Cleared: FLAG_HIDE_ROUTE_201_PROF_ROWAN, FLAG_HIDE_ROUTE_201_COUNTERPART, FLAG_HIDE_ROUTE_201_BRIEFCASE, FLAG_UNK_0x0A9A (added, base ROM).
-- Checked: FLAG_RECEIVED_ROUTE_201_POTION, FLAG_HAS_POKEDEX, FLAG_UNK_0x0A9A (added, base ROM).
+- Set: FLAG_RECEIVED_ROUTE_201_POTION, FLAG_HIDE_ROUTE_201_RIVAL (unreached), FLAG_HIDE_ROUTE_201_PROF_ROWAN, FLAG_HIDE_ROUTE_201_COUNTERPART, FLAG_HIDE_ROUTE_201_BRIEFCASE, FLAG_DUMMY_0x0193 (unreached), FLAG_HIDE_LAKE_VERITY_LOW_WATER_RIVAL (unreached).
+- Cleared: FLAG_HIDE_ROUTE_201_PROF_ROWAN, FLAG_HIDE_ROUTE_201_COUNTERPART, FLAG_HIDE_ROUTE_201_BRIEFCASE.
+- Checked: FLAG_RECEIVED_ROUTE_201_POTION, FLAG_HAS_POKEDEX.
 - Hide an object: FLAG_HIDE_ROUTE_201_RIVAL, FLAG_HIDE_ROUTE_201_PROF_ROWAN, FLAG_HIDE_ROUTE_201_COUNTERPART, FLAG_HIDE_ROUTE_201_BRIEFCASE, FLAG_HIDE_ETERNA_FOREST_CHERYL, FLAG_HIDE_ROUTE_205_SOUTH_GRUNTS.
 
 Variables:
@@ -214,7 +191,7 @@ Variables:
 - Set: VAR_MAP_LOCAL_0x00, VAR_OBJ_GFX_ID_0, VAR_OBJ_GFX_ID_6 (added, base ROM), VAR_VERITY_LAKEFRONT_STATE (unreached), VAR_FOLLOWER_RIVAL_STATE (unreached), VAR_PLAYER_HOUSE_STATE.
 - Checked: VAR_MAP_LOCAL_0x00, VAR_FOLLOWER_RIVAL_STATE.
 
-Scripts nothing reaches: script 5 `Route201_Entry4` (line 81).
+Scripts nothing reaches: script 5 `Route201_Entry4` (line 79).
 
 ### Unused Verity Lakefront House
 
@@ -367,10 +344,7 @@ Scripts nothing reaches: script 1 `SandgemTownPokecenterB1F_Dummy1` (line 7).
 
 Items given:
 
-- ITEM_OAKS_LETTER x1. Added from the base ROM (81d02e28e). `scripts_sandgem_town_pokemon_research_lab.s:409`
-- ITEM_MEMBER_CARD x1. Added from the base ROM (81d02e28e). `scripts_sandgem_town_pokemon_research_lab.s:410`
-- ITEM_AZURE_FLUTE x1. Added from the base ROM (81d02e28e). `scripts_sandgem_town_pokemon_research_lab.s:411`
-- ITEM_POKE_RADAR x1. Vanilla. `scripts_sandgem_town_pokemon_research_lab.s:439`
+- ITEM_POKE_RADAR x1. Vanilla. `scripts_sandgem_town_pokemon_research_lab.s:436`
 
 Flags:
 
@@ -608,10 +582,6 @@ Gone from vanilla: ITEM_POKE_BALL x1, one time, flag FLAG_OBTAINED_ROUTE_203_POK
 
 `MAP_HEADER_OREBURGH_CITY`: scripts `scripts_oreburgh_city`, events `events_oreburgh_city`, init scripts `scripts_init_oreburgh_city`. Location name Oreburgh City. In Roark's split, placed by its location name.
 
-Trainer battles:
-
-- StartTrainerBattle: against TRAINER_DUMMY_208 (Experiencia, level 12, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_oreburgh_city.s:392`
-
 Items given:
 
 - ITEM_SUPER_POTION x1. Vanilla. `scripts_oreburgh_city.s:114`
@@ -640,6 +610,8 @@ Gone from vanilla: ITEM_DIRE_HIT x1, one time, flag FLAG_OBTAINED_OREBURGH_CITY_
 
 Names a script the file does not have: bg_events runs script 45, and `scripts_oreburgh_city` has 24. Vanilla. `events_oreburgh_city.json:12`
 
+Scripts nothing reaches: script 23 `OreburghCity_Entry22` (line 255).
+
 ### Oreburgh City East House 2F
 
 `MAP_HEADER_OREBURGH_CITY_EAST_HOUSE_2F`: scripts `scripts_oreburgh_city_east_house_2f`, events `events_oreburgh_city_east_house_2f`, init scripts `scripts_init_oreburgh_city_east_house_2f`. Location name Oreburgh City. In Roark's split, placed by its location name.
@@ -663,26 +635,23 @@ Trainer battles:
 
 - TRAINER_YOUNGSTER_JONATHON (Jonathon, level 14, 3 Pokemon), sees the player. Vanilla. `events_oreburgh_city_gym.json:57`
 - TRAINER_YOUNGSTER_DARIUS (Darius, level 15, 4 Pokemon), sees the player. Vanilla. `events_oreburgh_city_gym.json:72`
-- StartTrainerBattle: against TRAINER_LEADER_ROARK (Roark, level 16, 5 Pokemon), by number. Vanilla. `scripts_oreburgh_city_gym.s:28`
-- StartTrainerBattle: against TRAINER_LEADER_ROARK_REMATCH (Roark, level 82, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_oreburgh_city_gym.s:101`
+- StartTrainerBattle: against TRAINER_LEADER_ROARK (Roark, level 16, 5 Pokemon), by number. Vanilla. `scripts_oreburgh_city_gym.s:22`
 
 Items given:
 
-- ITEM_TM06 x1. Added by Oxide (2f5fc736c). `scripts_oreburgh_city_gym.s:130`
+- ITEM_TM06 x1. Added by Oxide (2f5fc736c). `scripts_oreburgh_city_gym.s:94`
 
 Flags:
 
-- Set: FLAG_RECEIVED_ROARK_TM76, FLAG_HIDE_SANDGEM_TOWN_LAB_PROF_ROWAN, FLAG_HIDE_POKECENTER_BASEMENT_BLOCKADE, FLAG_DEFEATED_TRAINER_YOUNGSTER_JONATHON, FLAG_DEFEATED_TRAINER_YOUNGSTER_DARIUS, FLAG_UNK_0x095E (added, base ROM).
+- Set: FLAG_RECEIVED_ROARK_TM76, FLAG_HIDE_SANDGEM_TOWN_LAB_PROF_ROWAN, FLAG_HIDE_POKECENTER_BASEMENT_BLOCKADE, FLAG_DEFEATED_TRAINER_YOUNGSTER_JONATHON, FLAG_DEFEATED_TRAINER_YOUNGSTER_DARIUS.
 - Cleared: FLAG_HIDE_JUBILIFE_CITY_COUNTERPART, FLAG_HIDE_JUBILIFE_GALACTIC_GRUNTS, FLAG_HIDE_JUBILIFE_ROWAN.
-- Checked: FLAG_RECEIVED_ROARK_TM76, FLAG_UNK_0x095E (added, base ROM).
+- Checked: FLAG_RECEIVED_ROARK_TM76.
 
 Variables:
 
 - Set: VAR_OBJ_GFX_ID_6 (added, base ROM), VAR_JUBILIFE_LOOKER_PAL_PAD_STATE, VAR_JUBILIFE_CITY_STATE, VAR_OREBURGH_CITY_STATE, VAR_GTS_ACCESS_STATE.
 
 Gone from vanilla: ITEM_TM76 x1.
-
-Could not read: 1 raw data lines.
 
 ### Oreburgh City Mart
 
@@ -1257,15 +1226,11 @@ Scripts nothing reaches: script 2 `EternaForestOutside_Dummy2` (line 37), script
 
 Eggs given:
 
-- an egg of SPECIES_TOGEPI. Vanilla. `scripts_eterna_city.s:806`
-
-Trainer battles:
-
-- StartTrainerBattle: against TRAINER_DUMMY_209 (Experiencia, level 26, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_eterna_city.s:620`
+- an egg of SPECIES_TOGEPI. Vanilla. `scripts_eterna_city.s:773`
 
 Items given:
 
-- ITEM_TM31 x2. Added by Oxide (2f5fc736c). `scripts_eterna_city.s:732`
+- ITEM_TM31 x2. Added by Oxide (2f5fc736c). `scripts_eterna_city.s:699`
 
 Item balls:
 
@@ -1291,7 +1256,7 @@ Variables:
 
 Gone from vanilla: ITEM_HM01 x1; ITEM_TM46 x1, one time, flag FLAG_OBTAINED_ETERNA_CITY_TM46; ITEM_SUPER_POTION x1, one time, flag FLAG_OBTAINED_ETERNA_CITY_SUPER_POTION; ITEM_SUPER_POTION x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_205_NORTH_SUPER_POTION; flag FLAG_OBTAINED_ETERNA_CITY_SUPER_POTION (hides).
 
-Scripts nothing reaches: script 7 `EternaCity_Entry6` (line 98).
+Scripts nothing reaches: script 7 `EternaCity_Entry6` (line 98), script 29 `EternaCity_Entry28` (line 358).
 
 Could not read: 4 commands with no name.
 
@@ -1333,22 +1298,21 @@ Gone from vanilla: ITEM_TM67 x1.
 
 Trainer battles:
 
-- StartTrainerBattle: against TRAINER_LEADER_GARDENIA (Gardenia, level 26, 6 Pokemon), by number. Vanilla. `scripts_eterna_city_gym.s:60`
-- StartTrainerBattle: against TRAINER_LASS_CAROLINE (Caroline, level 23, 3 Pokemon), by number. Vanilla. `scripts_eterna_city_gym.s:89`
-- StartTrainerBattle: against TRAINER_AROMA_LADY_JENNA (Jenna, level 23, 4 Pokemon), by number. Vanilla. `scripts_eterna_city_gym.s:111`
-- StartTrainerBattle: against TRAINER_AROMA_LADY_ANGELA (Angela, level 24, 4 Pokemon), by number. Vanilla. `scripts_eterna_city_gym.s:133`
-- StartTrainerBattle: against TRAINER_LEADER_GARDENIA_REMATCH (Gardenia, level 83, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_eterna_city_gym.s:180`
+- StartTrainerBattle: against TRAINER_LEADER_GARDENIA (Gardenia, level 26, 6 Pokemon), by number. Vanilla. `scripts_eterna_city_gym.s:54`
+- StartTrainerBattle: against TRAINER_LASS_CAROLINE (Caroline, level 23, 3 Pokemon), by number. Vanilla. `scripts_eterna_city_gym.s:83`
+- StartTrainerBattle: against TRAINER_AROMA_LADY_JENNA (Jenna, level 23, 4 Pokemon), by number. Vanilla. `scripts_eterna_city_gym.s:105`
+- StartTrainerBattle: against TRAINER_AROMA_LADY_ANGELA (Angela, level 24, 4 Pokemon), by number. Vanilla. `scripts_eterna_city_gym.s:127`
 
 Items given:
 
-- ITEM_TM43 x2. Added by Oxide (2f5fc736c). `scripts_eterna_city_gym.s:209`
-- ITEM_TM43 x2. Added by Oxide (2f5fc736c). `scripts_eterna_city_gym.s:256`
+- ITEM_TM43 x2. Added by Oxide (2f5fc736c). `scripts_eterna_city_gym.s:173`
+- ITEM_TM43 x2. Added by Oxide (2f5fc736c). `scripts_eterna_city_gym.s:220`
 
 Flags:
 
-- Set: FLAG_RECEIVED_GARDENIA_TM86, FLAG_DEFEATED_TRAINER_AROMA_LADY_JENNA, FLAG_DEFEATED_TRAINER_AROMA_LADY_ANGELA, FLAG_DEFEATED_TRAINER_LASS_CAROLINE, FLAG_DEFEATED_TRAINER_BEAUTY_LINDSAY, FLAG_UNK_0x095D (added, base ROM).
+- Set: FLAG_RECEIVED_GARDENIA_TM86, FLAG_DEFEATED_TRAINER_AROMA_LADY_JENNA, FLAG_DEFEATED_TRAINER_AROMA_LADY_ANGELA, FLAG_DEFEATED_TRAINER_LASS_CAROLINE, FLAG_DEFEATED_TRAINER_BEAUTY_LINDSAY.
 - Cleared: FLAG_HIDE_ETERNA_FOREST_GARDENIA.
-- Checked: FLAG_RECEIVED_GARDENIA_TM86, FLAG_UNK_0x095D (added, base ROM).
+- Checked: FLAG_RECEIVED_GARDENIA_TM86.
 - Hide an object: FLAG_HIDE_ETERNA_CITY_GYM_GARDENIA.
 
 Variables:
@@ -1710,10 +1674,6 @@ Variables:
 
 `MAP_HEADER_HEARTHOME_CITY`: scripts `scripts_hearthome_city`, events `events_hearthome_city`, init scripts `scripts_init_hearthome_city`. Location name Hearthome City. In Fantina's split, placed by its location name.
 
-Trainer battles:
-
-- StartTrainerBattle: against TRAINER_DUMMY_210 (Experiencia, level 40, 2 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_hearthome_city.s:484`
-
 Flags:
 
 - Set: FLAG_MAP_LOCAL_0x01, FLAG_RECEIVED_HEARTHOME_CITY_GLOBE, FLAG_RECEIVED_HEARTHOME_CITY_GYM_STATUE, FLAG_RECEIVED_HEARTHOME_CITY_CUTE_CUP, FLAG_RECEIVED_HEARTHOME_CITY_COOL_CUP, FLAG_RECEIVED_HEARTHOME_CITY_BEAUTY_CUP, FLAG_RECEIVED_HEARTHOME_CITY_TOUGH_CUP, FLAG_RECEIVED_HEARTHOME_CITY_CLEVER_CUP, FLAG_RECEIVED_HEARTHOME_CITY_BLUE_CRYSTAL, FLAG_RECEIVED_HEARTHOME_CITY_PINK_CRYSTAL, FLAG_RECEIVED_HEARTHOME_CITY_RED_CRYSTAL, FLAG_RECEIVED_HEARTHOME_CITY_YELLOW_CRYSTAL, FLAG_RECEIVED_ALL_HEARTHOME_CITY_GOODS, FLAG_UNK_0x0A85 (added, base ROM).
@@ -1727,6 +1687,8 @@ Variables:
 - Checked: VAR_HEARTHOME_CITY_STATE.
 
 Gone from vanilla: ITEM_BIG_MUSHROOM x1, one time, flag FLAG_OBTAINED_HIDDEN_HEARTHOME_CITY_BIG_MUSHROOM.
+
+Scripts nothing reaches: script 33 `HearthomeCity_Entry32` (line 349).
 
 ### Hearthome City DP Gym Elevator Room 1
 
@@ -1848,18 +1810,17 @@ Scripts nothing reaches: code at `HearthomeGym_GymGuideAfterBadge` (line 38), co
 
 Trainer battles:
 
-- StartTrainerBattle: against TRAINER_LEADER_FANTINA (Fantina, level 33, 6 Pokemon), by number. Vanilla. `scripts_hearthome_city_gym_leader_room.s:114`
-- StartTrainerBattle: against TRAINER_LEADER_FANTINA_REMATCH (Fantina, level 84, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_hearthome_city_gym_leader_room.s:152`
+- StartTrainerBattle: against TRAINER_LEADER_FANTINA (Fantina, level 33, 6 Pokemon), by number. Vanilla. `scripts_hearthome_city_gym_leader_room.s:99`
 
 Items given:
 
-- ITEM_HM04 x2. Added by Oxide (2f5fc736c). `scripts_hearthome_city_gym_leader_room.s:37`
+- ITEM_HM04 x2. Added by Oxide (2f5fc736c). `scripts_hearthome_city_gym_leader_room.s:36`
 
 Flags:
 
-- Set: FLAG_RECEIVED_FANTINA_TM65, FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_HIDE_HEARTHOME_CITY_ROUTE_209_BLOCKADE, FLAG_HIDE_HEARTHOME_CITY_GYM_BOLLARDS, FLAG_DEFEATED_TRAINER_CAMPER_DREW, FLAG_DEFEATED_TRAINER_ACE_TRAINER_ALLEN, FLAG_DEFEATED_TRAINER_ACE_TRAINER_CATHERINE, FLAG_DEFEATED_TRAINER_LASS_MOLLY, FLAG_DEFEATED_TRAINER_PICNICKER_CHEYENNE, FLAG_DEFEATED_TRAINER_SCHOOL_KID_CHANCE, FLAG_DEFEATED_TRAINER_SCHOOL_KID_MACKENZIE, FLAG_DEFEATED_TRAINER_YOUNGSTER_DONNY, FLAG_UNK_0x095C (added, base ROM).
+- Set: FLAG_RECEIVED_FANTINA_TM65, FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_HIDE_HEARTHOME_CITY_ROUTE_209_BLOCKADE, FLAG_HIDE_HEARTHOME_CITY_GYM_BOLLARDS, FLAG_DEFEATED_TRAINER_CAMPER_DREW, FLAG_DEFEATED_TRAINER_ACE_TRAINER_ALLEN, FLAG_DEFEATED_TRAINER_ACE_TRAINER_CATHERINE, FLAG_DEFEATED_TRAINER_LASS_MOLLY, FLAG_DEFEATED_TRAINER_PICNICKER_CHEYENNE, FLAG_DEFEATED_TRAINER_SCHOOL_KID_CHANCE, FLAG_DEFEATED_TRAINER_SCHOOL_KID_MACKENZIE, FLAG_DEFEATED_TRAINER_YOUNGSTER_DONNY.
 - Cleared: FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_HIDE_HEARTHOME_CITY_ROUTE_209_GATE_RIVAL, FLAG_HIDE_HEARTHOME_CITY_GYM_BOLLARDS.
-- Checked: FLAG_RECEIVED_FANTINA_TM65, FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_UNK_0x095C (added, base ROM).
+- Checked: FLAG_RECEIVED_FANTINA_TM65, FLAG_MAP_LOCAL_REMOVE_OBJECT.
 - Hide an object: FLAG_HIDE_HEARTHOME_CITY_GYM_BOLLARDS.
 
 Variables:
@@ -1971,7 +1932,7 @@ Scripts nothing reaches: script 1 `HearthomeCityPokecenterB1F_Dummy1` (line 7).
 
 Items given:
 
-- ITEM_POFFIN_CASE x1. Vanilla. `scripts_hearthome_city_pokemon_fan_club.s:28`
+- ITEM_POFFIN_CASE x1. Vanilla. `scripts_hearthome_city_pokemon_fan_club.s:27`
 
 Flags:
 
@@ -2315,31 +2276,7 @@ Flags:
 
 Pokemon given:
 
-- GiveDesignedPokemon: SPECIES_FLOETTE at level 30. Added by Oxide (500df0ce9). `scripts_pokemon_day_care.s:262`
-
-Trainer battles:
-
-- StartTrainerBattle: against TRAINER_DUMMY_217 (Experiencia, level 1, 6 Pokemon), by number. Unreached. Added from the base ROM (81d02e28e). `scripts_pokemon_day_care.s:105`
-- StartTrainerBattle: against TRAINER_DUMMY_218 (Experiencia, level 1, 6 Pokemon), by number. Unreached. Added from the base ROM (81d02e28e). `scripts_pokemon_day_care.s:113`
-- StartTrainerBattle: against TRAINER_DUMMY_219 (Experiencia, level 1, 6 Pokemon), by number. Unreached. Added from the base ROM (81d02e28e). `scripts_pokemon_day_care.s:121`
-- StartTrainerBattle: against TRAINER_DUMMY_220 (Experiencia, level 1, 6 Pokemon), by number. Unreached. Added from the base ROM (81d02e28e). `scripts_pokemon_day_care.s:129`
-- StartTrainerBattle: against TRAINER_DUMMY_221 (Experiencia, level 1, 6 Pokemon), by number. Unreached. Added from the base ROM (81d02e28e). `scripts_pokemon_day_care.s:137`
-- StartTrainerBattle: against TRAINER_DUMMY_222 (Experiencia, level 1, 6 Pokemon), by number. Unreached. Added from the base ROM (81d02e28e). `scripts_pokemon_day_care.s:145`
-
-Items given:
-
-- ITEM_POWER_BRACER x2. Unreached. Added from the base ROM (81d02e28e). `scripts_pokemon_day_care.s:157`
-- ITEM_POWER_BELT x2. Unreached. Added from the base ROM (81d02e28e). `scripts_pokemon_day_care.s:160`
-- ITEM_POWER_LENS x2. Unreached. Added from the base ROM (81d02e28e). `scripts_pokemon_day_care.s:163`
-- ITEM_POWER_BAND x2. Unreached. Added from the base ROM (81d02e28e). `scripts_pokemon_day_care.s:166`
-- ITEM_POWER_ANKLET x2. Unreached. Added from the base ROM (81d02e28e). `scripts_pokemon_day_care.s:169`
-- ITEM_POWER_WEIGHT x2. Unreached. Added from the base ROM (81d02e28e). `scripts_pokemon_day_care.s:172`
-- ITEM_POMEG_BERRY x50. Unreached. Added from the base ROM (81d02e28e). `scripts_pokemon_day_care.s:180`
-- ITEM_KELPSY_BERRY x50. Unreached. Added from the base ROM (81d02e28e). `scripts_pokemon_day_care.s:183`
-- ITEM_QUALOT_BERRY x50. Unreached. Added from the base ROM (81d02e28e). `scripts_pokemon_day_care.s:186`
-- ITEM_HONDEW_BERRY x50. Unreached. Added from the base ROM (81d02e28e). `scripts_pokemon_day_care.s:189`
-- ITEM_GREPA_BERRY x50. Unreached. Added from the base ROM (81d02e28e). `scripts_pokemon_day_care.s:192`
-- ITEM_TAMATO_BERRY x50. Unreached. Added from the base ROM (81d02e28e). `scripts_pokemon_day_care.s:195`
+- GiveDesignedPokemon: SPECIES_FLOETTE at level 30. Added by Oxide (500df0ce9). `scripts_pokemon_day_care.s:76`
 
 Flags:
 
@@ -2871,14 +2808,17 @@ Gone from vanilla: ITEM_TM40 x1, one time, flag FLAG_OBTAINED_ROUTE_213_TM40; IT
 
 Trainer battles:
 
-- StartTrainerBattle: against TRAINER_RIVAL_PASTORIA_CITY_TURTWIG (Barry, level 42, 6 Pokemon), by number. Vanilla. `scripts_pastoria_city.s:490`
-- StartTrainerBattle: against TRAINER_RIVAL_PASTORIA_CITY_CHIMCHAR (Barry, level 42, 6 Pokemon), by number. Vanilla. `scripts_pastoria_city.s:493`
-- StartTrainerBattle: against TRAINER_RIVAL_PASTORIA_CITY_PIPLUP (Barry, level 42, 6 Pokemon), by number. Vanilla. `scripts_pastoria_city.s:496`
-- StartTrainerBattle: against TRAINER_DUMMY_212 (Experiencia, level 50, 2 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_pastoria_city.s:672`
+- StartTrainerBattle: against TRAINER_RIVAL_PASTORIA_CITY_TURTWIG (Barry, level 42, 6 Pokemon), by number. Vanilla. `scripts_pastoria_city.s:472`
+- StartTrainerBattle: against TRAINER_RIVAL_PASTORIA_CITY_CHIMCHAR (Barry, level 42, 6 Pokemon), by number. Vanilla. `scripts_pastoria_city.s:475`
+- StartTrainerBattle: against TRAINER_RIVAL_PASTORIA_CITY_PIPLUP (Barry, level 42, 6 Pokemon), by number. Vanilla. `scripts_pastoria_city.s:478`
 
 Item balls:
 
-- ITEM_MYSTIC_WATER x1, one time, flag FLAG_OBTAINED_PASTORIA_CITY_MYSTIC_WATER. Vanilla. `events_pastoria_city.json:115`
+- ITEM_MYSTIC_WATER x1, one time, flag FLAG_OBTAINED_PASTORIA_CITY_MYSTIC_WATER. Vanilla. `events_pastoria_city.json:124`
+
+Hidden items:
+
+- ITEM_KINGS_ROCK x1, one time, flag FLAG_OBTAINED_HIDDEN_CELESTIC_TOWN_KINGS_ROCK. Added, origin unclear. `events_pastoria_city.json:4`
 
 Flags:
 
@@ -2917,17 +2857,16 @@ Trainer battles:
 - TRAINER_SAILOR_SAMSON (Samson, level 43, 5 Pokemon), sees the player. Vanilla. `events_pastoria_city_gym.json:102`
 - TRAINER_FISHERMAN_ERICK (Erick, level 42, 4 Pokemon), sees the player. Vanilla. `events_pastoria_city_gym.json:117`
 - TRAINER_FISHERMAN_WALTER (Walter, level 42, 3 Pokemon), sees the player. Vanilla. `events_pastoria_city_gym.json:132`
-- StartTrainerBattle: against TRAINER_LEADER_WAKE (Wake, level 44, 6 Pokemon), by number. Vanilla. `scripts_pastoria_city_gym.s:58`
-- StartTrainerBattle: against TRAINER_LEADER_WAKE_REMATCH (Wake, level 86, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_pastoria_city_gym.s:149`
+- StartTrainerBattle: against TRAINER_LEADER_WAKE (Wake, level 44, 6 Pokemon), by number. Vanilla. `scripts_pastoria_city_gym.s:52`
 
 Items given:
 
-- ITEM_TM81 x2. Added by Oxide (2f5fc736c). `scripts_pastoria_city_gym.s:178`
+- ITEM_TM81 x2. Added by Oxide (2f5fc736c). `scripts_pastoria_city_gym.s:142`
 
 Flags:
 
-- Set: FLAG_RECEIVED_WAKE_TM55, FLAG_BLOCK_PASTORIA_CITY_CROAGUNK_EVENT, FLAG_HIDE_PASTORIA_CITY_GRUNT_M, FLAG_DEFEATED_TRAINER_FISHERMAN_ERICK, FLAG_DEFEATED_TRAINER_SAILOR_DAMIAN, FLAG_DEFEATED_TRAINER_FISHERMAN_WALTER, FLAG_DEFEATED_TRAINER_SAILOR_SAMSON, FLAG_DEFEATED_TRAINER_TUBER_JACKY, FLAG_DEFEATED_TRAINER_TUBER_CAITLYN, FLAG_UNK_0x095A (added, base ROM), FLAG_UNK_0x0A6F (added, base ROM).
-- Checked: FLAG_RECEIVED_WAKE_TM55, FLAG_UNK_0x095A (added, base ROM), FLAG_UNK_0x0A6F (added, base ROM).
+- Set: FLAG_RECEIVED_WAKE_TM55, FLAG_BLOCK_PASTORIA_CITY_CROAGUNK_EVENT, FLAG_HIDE_PASTORIA_CITY_GRUNT_M, FLAG_DEFEATED_TRAINER_FISHERMAN_ERICK, FLAG_DEFEATED_TRAINER_SAILOR_DAMIAN, FLAG_DEFEATED_TRAINER_FISHERMAN_WALTER, FLAG_DEFEATED_TRAINER_SAILOR_SAMSON, FLAG_DEFEATED_TRAINER_TUBER_JACKY, FLAG_DEFEATED_TRAINER_TUBER_CAITLYN, FLAG_UNK_0x0A6F (added, base ROM).
+- Checked: FLAG_RECEIVED_WAKE_TM55, FLAG_UNK_0x0A6F (added, base ROM).
 - Hide an object: FLAG_HIDE_PASTORIA_CITY_GYM_CRASHER_WAKE.
 
 Variables:
@@ -2936,8 +2875,6 @@ Variables:
 - Checked: VAR_MAP_LOCAL_0x01, VAR_MAP_LOCAL_0x02, VAR_MAP_LOCAL_0x03.
 
 Gone from vanilla: ITEM_TM55 x1.
-
-Could not read: 1 raw data lines.
 
 ### Pastoria City Mart
 
@@ -3373,11 +3310,7 @@ Trainer battles:
 
 Item balls:
 
-- ITEM_DRAGON_FANG x1, one time, flag FLAG_OBTAINED_CELESTIC_TOWN_DRAGON_FANG. Vanilla. `events_celestic_town.json:234`
-
-Hidden items:
-
-- ITEM_KINGS_ROCK x1, one time, flag FLAG_OBTAINED_HIDDEN_CELESTIC_TOWN_KINGS_ROCK. Vanilla. `events_celestic_town.json:52`
+- ITEM_DRAGON_FANG x1, one time, flag FLAG_OBTAINED_CELESTIC_TOWN_DRAGON_FANG. Vanilla. `events_celestic_town.json:226`
 
 Flags:
 
@@ -3390,6 +3323,8 @@ Variables:
 
 - Set: VAR_CELESTIC_TOWN_STATE, VAR_CELESTIC_TOWN_ELDER_STATE.
 - Checked: VAR_CELESTIC_TOWN_STATE, VAR_CELESTIC_TOWN_ELDER_STATE.
+
+Gone from vanilla: ITEM_KINGS_ROCK x1, one time, flag FLAG_OBTAINED_HIDDEN_CELESTIC_TOWN_KINGS_ROCK.
 
 ### Celestic Town Cave
 
@@ -3592,10 +3527,9 @@ Flags:
 
 Trainer battles:
 
-- StartTrainerBattle: against TRAINER_RIVAL_CANALAVE_CITY_TURTWIG (Barry, level 50, 6 Pokemon), by number. Vanilla. `scripts_canalave_city.s:662`
-- StartTrainerBattle: against TRAINER_RIVAL_CANALAVE_CITY_CHIMCHAR (Barry, level 50, 6 Pokemon), by number. Vanilla. `scripts_canalave_city.s:665`
-- StartTrainerBattle: against TRAINER_RIVAL_CANALAVE_CITY_PIPLUP (Barry, level 50, 6 Pokemon), by number. Vanilla. `scripts_canalave_city.s:668`
-- StartTrainerBattle: against TRAINER_DUMMY_213 (Experiencia, level 60, 2 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_canalave_city.s:695`
+- StartTrainerBattle: against TRAINER_RIVAL_CANALAVE_CITY_TURTWIG (Barry, level 50, 6 Pokemon), by number. Vanilla. `scripts_canalave_city.s:644`
+- StartTrainerBattle: against TRAINER_RIVAL_CANALAVE_CITY_CHIMCHAR (Barry, level 50, 6 Pokemon), by number. Vanilla. `scripts_canalave_city.s:647`
+- StartTrainerBattle: against TRAINER_RIVAL_CANALAVE_CITY_PIPLUP (Barry, level 50, 6 Pokemon), by number. Vanilla. `scripts_canalave_city.s:650`
 
 Item balls:
 
@@ -3637,18 +3571,17 @@ Trainer battles:
 - TRAINER_ACE_TRAINER_CESAR (Cesar, level 50, 4 Pokemon), sees the player. Vanilla. `events_canalave_city_gym.json:117`
 - TRAINER_WORKER_GERARDO (Gerardo, level 51, 3 Pokemon), sees the player. Vanilla. `events_canalave_city_gym.json:132`
 - TRAINER_ACE_TRAINER_BREANNA (Breanna, level 51, 4 Pokemon), sees the player. Vanilla. `events_canalave_city_gym.json:147`
-- StartTrainerBattle: against TRAINER_LEADER_BYRON (Byron, level 53, 6 Pokemon), by number. Vanilla. `scripts_canalave_city_gym.s:49`
-- StartTrainerBattle: against TRAINER_LEADER_BYRON_REMATCH (Byron, level 87, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_canalave_city_gym.s:145`
+- StartTrainerBattle: against TRAINER_LEADER_BYRON (Byron, level 53, 6 Pokemon), by number. Vanilla. `scripts_canalave_city_gym.s:44`
 
 Items given:
 
-- ITEM_TM47 x2. Added by Oxide (2f5fc736c). `scripts_canalave_city_gym.s:175`
+- ITEM_TM47 x2. Added by Oxide (2f5fc736c). `scripts_canalave_city_gym.s:142`
 
 Flags:
 
-- Set: FLAG_RECEIVED_BYRON_TM91, FLAG_HIDE_SANDGEM_TOWN_LAB_PROF_ROWAN, FLAG_DEFEATED_TRAINER_BLACK_BELT_DAVID, FLAG_DEFEATED_TRAINER_WORKER_JACKSON, FLAG_DEFEATED_TRAINER_WORKER_GARY, FLAG_DEFEATED_TRAINER_ACE_TRAINER_CESAR, FLAG_DEFEATED_TRAINER_ACE_TRAINER_BREANNA, FLAG_DEFEATED_TRAINER_BLACK_BELT_RICKY, FLAG_DEFEATED_TRAINER_WORKER_GERARDO, FLAG_UNK_0x0959 (added, base ROM), FLAG_UNK_0x0A6E (added, base ROM).
+- Set: FLAG_RECEIVED_BYRON_TM91, FLAG_HIDE_SANDGEM_TOWN_LAB_PROF_ROWAN, FLAG_DEFEATED_TRAINER_BLACK_BELT_DAVID, FLAG_DEFEATED_TRAINER_WORKER_JACKSON, FLAG_DEFEATED_TRAINER_WORKER_GARY, FLAG_DEFEATED_TRAINER_ACE_TRAINER_CESAR, FLAG_DEFEATED_TRAINER_ACE_TRAINER_BREANNA, FLAG_DEFEATED_TRAINER_BLACK_BELT_RICKY, FLAG_DEFEATED_TRAINER_WORKER_GERARDO, FLAG_UNK_0x0A6E (added, base ROM).
 - Cleared: FLAG_HIDE_CANALAVE_CITY_RIVAL_BRIDGE, FLAG_HIDE_CANALAVE_LIBRARY_COUNTERPART, FLAG_HIDE_CANALAVE_LIBRARY_ROWAN, FLAG_HIDE_CANALAVE_LIBRARY_RIVAL, FLAG_HIDE_CANALAVE_CITY_RIVAL_LIBRARY.
-- Checked: FLAG_RECEIVED_BYRON_TM91, FLAG_UNK_0x0959 (added, base ROM), FLAG_UNK_0x0A6E (added, base ROM).
+- Checked: FLAG_RECEIVED_BYRON_TM91, FLAG_UNK_0x0A6E (added, base ROM).
 
 Variables:
 
@@ -3656,6 +3589,8 @@ Variables:
 - Checked: VAR_MAP_LOCAL_0x00 (added, Oxide), VAR_IRON_ISLAND_B2F_LEFT_ROOM_FOLLOWER_RILEY_STATE (added, Oxide).
 
 Gone from vanilla: ITEM_TM91 x1.
+
+Scripts nothing reaches: script 7 `CanalaveCityGym_Entry6` (line 120).
 
 ### Canalave City Harbor Inn
 
@@ -4213,13 +4148,9 @@ Gone from vanilla: ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_ACUITY_LAKEF
 
 `MAP_HEADER_SNOWPOINT_CITY`: scripts `scripts_snowpoint_city`, events `events_snowpoint_city`, init scripts `scripts_init_snowpoint_city`. Location name Snowpoint City. In Candice's split, placed by its encounter table.
 
-Trainer battles:
-
-- StartTrainerBattle: against TRAINER_DUMMY_214 (Experiencia, level 70, 2 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_snowpoint_city.s:387`
-
 Items given:
 
-- ITEM_SUPER_ROD x1. Added from the base ROM (81d02e28e). `scripts_snowpoint_city.s:202`
+- ITEM_SUPER_ROD x1. Added from the base ROM (81d02e28e). `scripts_snowpoint_city.s:187`
 
 Flags:
 
@@ -4234,6 +4165,8 @@ Variables:
 - Checked: VAR_SNOWPOINT_CITY_STATE.
 
 Gone from vanilla: ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_SNOWPOINT_CITY_ULTRA_BALL; ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_HIDDEN_SNOWPOINT_CITY_RARE_CANDY; flag FLAG_OBTAINED_SNOWPOINT_CITY_ULTRA_BALL (hides).
+
+Scripts nothing reaches: script 14 `SnowpointCity_Entry13` (line 171).
 
 ### Snowpoint City East House
 
@@ -4256,17 +4189,16 @@ Trainer battles:
 - TRAINER_ACE_TRAINER_ISAIAH (Isaiah, level 53, 4 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:102`
 - TRAINER_ACE_TRAINER_BRENNA (Brenna, level 54, 3 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:117`
 - TRAINER_ACE_TRAINER_SERGIO (Sergio, level 54, 3 Pokemon), sees the player. Vanilla. `events_snowpoint_city_gym.json:132`
-- StartTrainerBattle: against TRAINER_LEADER_CANDICE (Candice, level 56, 6 Pokemon), by number. Vanilla. `scripts_snowpoint_city_gym.s:35`
-- StartTrainerBattle: against TRAINER_LEADER_CANDICE_REMATCH (Candice, level 88, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_snowpoint_city_gym.s:127`
+- StartTrainerBattle: against TRAINER_LEADER_CANDICE (Candice, level 56, 6 Pokemon), by number. Vanilla. `scripts_snowpoint_city_gym.s:29`
 
 Items given:
 
-- ITEM_LUM_BERRY x1. Added by Oxide (2f5fc736c). `scripts_snowpoint_city_gym.s:156`
+- ITEM_LUM_BERRY x1. Added by Oxide (2f5fc736c). `scripts_snowpoint_city_gym.s:120`
 
 Flags:
 
-- Set: FLAG_RECEIVED_CANDICE_TM72, FLAG_HIDE_VEILSTONE_GALACTIC_GRUNTS, FLAG_HIDE_SNOWPOINT_CITY_CANDICE, FLAG_DEFEATED_TRAINER_ACE_TRAINER_SERGIO, FLAG_DEFEATED_TRAINER_ACE_TRAINER_ISAIAH, FLAG_DEFEATED_TRAINER_ACE_TRAINER_SAVANNAH, FLAG_DEFEATED_TRAINER_ACE_TRAINER_ALICIA, FLAG_DEFEATED_TRAINER_ACE_TRAINER_ANTON, FLAG_DEFEATED_TRAINER_ACE_TRAINER_BRENNA, FLAG_UNK_0x0958 (added, base ROM), FLAG_UNK_0x0A6D (added, base ROM).
-- Checked: FLAG_RECEIVED_CANDICE_TM72, FLAG_DUMMY_0x00EB, FLAG_UNK_0x0958 (added, base ROM), FLAG_UNK_0x0A6D (added, base ROM).
+- Set: FLAG_RECEIVED_CANDICE_TM72, FLAG_HIDE_VEILSTONE_GALACTIC_GRUNTS, FLAG_HIDE_SNOWPOINT_CITY_CANDICE, FLAG_DEFEATED_TRAINER_ACE_TRAINER_SERGIO, FLAG_DEFEATED_TRAINER_ACE_TRAINER_ISAIAH, FLAG_DEFEATED_TRAINER_ACE_TRAINER_SAVANNAH, FLAG_DEFEATED_TRAINER_ACE_TRAINER_ALICIA, FLAG_DEFEATED_TRAINER_ACE_TRAINER_ANTON, FLAG_DEFEATED_TRAINER_ACE_TRAINER_BRENNA, FLAG_UNK_0x0A6D (added, base ROM).
+- Checked: FLAG_RECEIVED_CANDICE_TM72, FLAG_DUMMY_0x00EB, FLAG_UNK_0x0A6D (added, base ROM).
 
 Variables:
 
@@ -4579,9 +4511,8 @@ Could not read: 1 commands with no name.
 
 Trainer battles:
 
-- StartTrainerBattle: against TRAINER_COMMANDER_MARS_STARK_MOUNTAIN (Mars, level 61, 6 Pokemon), by number. Vanilla. `scripts_stark_mountain_room_1.s:24`
-- StartTrainerBattle: against TRAINER_COMMANDER_JUPITER_STARK_MOUNTAIN (Jupiter, level 61, 6 Pokemon), by number. Vanilla. `scripts_stark_mountain_room_1.s:46`
-- StartTrainerBattle: against TRAINER_DUMMY_061 (Steven, level 100, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_stark_mountain_room_1.s:107`
+- StartTrainerBattle: against TRAINER_COMMANDER_MARS_STARK_MOUNTAIN (Mars, level 61, 6 Pokemon), by number. Vanilla. `scripts_stark_mountain_room_1.s:23`
+- StartTrainerBattle: against TRAINER_COMMANDER_JUPITER_STARK_MOUNTAIN (Jupiter, level 61, 6 Pokemon), by number. Vanilla. `scripts_stark_mountain_room_1.s:45`
 
 Item balls:
 
@@ -4595,8 +4526,7 @@ Hidden items:
 
 Flags:
 
-- Set: FLAG_HIDE_ROUTE_227_BUCK, FLAG_UNK_0x0952 (added, base ROM), FLAG_FIRST_ARRIVAL_STARK_MOUNTAIN_INTERIOR.
-- Checked: FLAG_UNK_0x0952 (added, base ROM), FLAG_UNK_0x0A66 (added, base ROM).
+- Set: FLAG_HIDE_ROUTE_227_BUCK, FLAG_FIRST_ARRIVAL_STARK_MOUNTAIN_INTERIOR.
 - Hide an object: FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_5, FLAG_MAP_LOCAL_HIDE_OBSTACLE_6, FLAG_MAP_LOCAL_HIDE_OBSTACLE_7, FLAG_MAP_LOCAL_HIDE_OBSTACLE_8, FLAG_MAP_LOCAL_HIDE_OBSTACLE_9, FLAG_MAP_LOCAL_HIDE_OBSTACLE_10, FLAG_HIDE_STARK_MOUNTAIN_ROOM_1_TEAM_GALACTIC, FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_1_ESCAPE_ROPE, FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_1_PP_UP, FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_1_FULL_RESTORE.
 
 Variables:
@@ -4873,15 +4803,11 @@ Started by the engine by number (src/overlay009/ov9_02249960.c), not by an event
 
 `MAP_HEADER_RESORT_AREA`: scripts `scripts_resort_area`, events `events_resort_area`, init scripts `scripts_init_resort_area`. Location name Resort Area. In Galactic's split, placed by its encounter table.
 
-Trainer battles:
-
-- StartTrainerBattle: against TRAINER_DUMMY_060 (May, level 100, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_resort_area.s:291`
-
 Flags:
 
-- Set: FLAG_HIDE_RESORT_AREA_PROF_ROWAN, FLAG_HIDE_RESORT_AREA_ROARK, FLAG_HIDE_RESORT_AREA_GARDENIA, FLAG_HIDE_RESORT_AREA_MAYLENE, FLAG_HIDE_RESORT_AREA_BYRON, FLAG_UNK_0x0953 (added, base ROM), FLAG_VILLA_VISITOR_INSIDE, FLAG_UNK_0x0A79 (added, base ROM).
+- Set: FLAG_HIDE_RESORT_AREA_PROF_ROWAN, FLAG_HIDE_RESORT_AREA_ROARK, FLAG_HIDE_RESORT_AREA_GARDENIA, FLAG_HIDE_RESORT_AREA_MAYLENE, FLAG_HIDE_RESORT_AREA_BYRON, FLAG_VILLA_VISITOR_INSIDE, FLAG_UNK_0x0A79 (added, base ROM).
 - Cleared: FLAG_HIDE_RESORT_AREA_PROF_ROWAN, FLAG_HIDE_RESORT_AREA_ROARK, FLAG_HIDE_RESORT_AREA_GARDENIA, FLAG_HIDE_RESORT_AREA_MAYLENE, FLAG_HIDE_RESORT_AREA_BYRON.
-- Checked: FLAG_JOINED_RIBBON_SYNDICATE, FLAG_UNK_0x0953 (added, base ROM), FLAG_VILLA_VISITOR_INSIDE, FLAG_UNK_0x0A66 (added, base ROM), FLAG_UNK_0x0A76 (added, base ROM), FLAG_UNK_0x0A79 (added, base ROM), FLAG_UNK_0x0A7A (added, base ROM), FLAG_UNK_0x0A7B (added, base ROM).
+- Checked: FLAG_JOINED_RIBBON_SYNDICATE, FLAG_VILLA_VISITOR_INSIDE, FLAG_UNK_0x0A76 (added, base ROM), FLAG_UNK_0x0A79 (added, base ROM), FLAG_UNK_0x0A7A (added, base ROM), FLAG_UNK_0x0A7B (added, base ROM).
 - Hide an object: FLAG_HIDE_RESORT_AREA_SCHOOL_KID_M, FLAG_HIDE_RESORT_AREA_PROF_ROWAN, FLAG_HIDE_RESORT_AREA_ROARK, FLAG_HIDE_RESORT_AREA_GARDENIA, FLAG_HIDE_RESORT_AREA_MAYLENE, FLAG_HIDE_RESORT_AREA_BYRON, FLAG_HIDE_TELEPORT_ABRA (added, Oxide).
 
 Variables:
@@ -5034,10 +4960,6 @@ Gone from vanilla: ITEM_MAX_REPEL x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_COR
 
 `MAP_HEADER_MT_CORONET_OUTSIDE_SOUTH`: scripts `scripts_empty`, events `events_mt_coronet_outside_south`. Location name Mt. Coronet. In Galactic's split, placed by its encounter table.
 
-Trainer battles:
-
-- StartTrainerBattle: against TRAINER_DUMMY_058 (Red, level 100, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_empty.s:49`
-
 Hidden items:
 
 - ITEM_STAR_PIECE x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_OUTSIDE_STAR_PIECE_1. Vanilla. `events_mt_coronet_outside_south.json:4`
@@ -5046,8 +4968,8 @@ Hidden items:
 
 Flags:
 
-- Set: FLAG_UNK_0x0955 (added, base ROM), FLAG_UNK_0x0A6A (added, base ROM).
-- Checked: FLAG_UNK_0x0955 (added, base ROM), FLAG_UNK_0x0A66 (added, base ROM), FLAG_UNK_0x0A68 (added, base ROM), FLAG_UNK_0x0A69 (added, base ROM), FLAG_UNK_0x0A6A (added, base ROM).
+- Set: FLAG_UNK_0x0A6A (added, base ROM).
+- Checked: FLAG_UNK_0x0A68 (added, base ROM), FLAG_UNK_0x0A69 (added, base ROM), FLAG_UNK_0x0A6A (added, base ROM).
 - Hide an object: FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_4, FLAG_MAP_LOCAL_HIDE_OBSTACLE_5, FLAG_MAP_LOCAL_HIDE_OBSTACLE_6, FLAG_MAP_LOCAL_HIDE_OBSTACLE_7, FLAG_MAP_LOCAL_HIDE_OBSTACLE_8, FLAG_HIDE_TELEPORT_ABRA (added, Oxide).
 
 Gone from vanilla: ITEM_MAX_POTION x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_OUTSIDE_SOUTH_MAX_POTION; ITEM_REVIVAL_HERB x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_OUTSIDE_SOUTH_REVIVAL_HERB; ITEM_ENERGY_ROOT x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_OUTSIDE_SOUTH_ENERGY_ROOT.
@@ -5089,10 +5011,6 @@ Hidden items:
 
 `MAP_HEADER_MT_CORONET_OUTSIDE_NORTH`: scripts `scripts_empty`, events `events_mt_coronet_outside_north`. Location name Mt. Coronet. In Galactic's split, placed by its encounter table.
 
-Trainer battles:
-
-- StartTrainerBattle: against TRAINER_DUMMY_059 (Gold, level 100, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_empty.s:91`
-
 Hidden items:
 
 - ITEM_STAR_PIECE x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_OUTSIDE_STAR_PIECE_1. Vanilla. `events_mt_coronet_outside_north.json:4`
@@ -5102,8 +5020,8 @@ Hidden items:
 
 Flags:
 
-- Set: FLAG_UNK_0x0954 (added, base ROM), FLAG_UNK_0x0A69 (added, base ROM).
-- Checked: FLAG_UNK_0x0954 (added, base ROM), FLAG_UNK_0x0A66 (added, base ROM), FLAG_UNK_0x0A68 (added, base ROM), FLAG_UNK_0x0A69 (added, base ROM).
+- Set: FLAG_UNK_0x0A69 (added, base ROM).
+- Checked: FLAG_UNK_0x0A68 (added, base ROM), FLAG_UNK_0x0A69 (added, base ROM).
 - Hide an object: FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_4, FLAG_MAP_LOCAL_HIDE_OBSTACLE_5, FLAG_MAP_LOCAL_HIDE_OBSTACLE_6, FLAG_MAP_LOCAL_HIDE_OBSTACLE_7, FLAG_HIDE_TELEPORT_ABRA (added, Oxide).
 
 Gone from vanilla: ITEM_STARDUST x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_OUTSIDE_NORTH_STARDUST; ITEM_REVIVAL_HERB x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_OUTSIDE_NORTH_REVIVAL_HERB; ITEM_ENERGY_ROOT x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_OUTSIDE_NORTH_ENERGY_ROOT.
@@ -5306,13 +5224,9 @@ Scripts nothing reaches: script 3 `Route222WestHouse_Pikachu3_Unused` (line 22),
 
 `MAP_HEADER_SUNYSHORE_CITY`: scripts `scripts_sunyshore_city`, events `events_sunyshore_city`, init scripts `scripts_init_sunyshore_city`. Location name Sunyshore City. In Volkner's split, placed by its encounter table.
 
-Trainer battles:
-
-- StartTrainerBattle: against TRAINER_DUMMY_215 (Experiencia, level 95, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_sunyshore_city.s:612`
-
 Items given:
 
-- ITEM_TM19 x2. Added by Oxide (2f5fc736c). `scripts_sunyshore_city.s:577`
+- ITEM_TM19 x2. Added by Oxide (2f5fc736c). `scripts_sunyshore_city.s:559`
 
 Item balls:
 
@@ -5336,7 +5250,7 @@ Variables:
 
 Gone from vanilla: ITEM_HM07 x1; ITEM_CARBOS x1, one time, flag FLAG_OBTAINED_HIDDEN_SUNYSHORE_CITY_CARBOS.
 
-Scripts nothing reaches: script 2 `SunyshoreCity_Entry1` (line 38), script 17 `SunyshoreCity_Entry16` (line 171).
+Scripts nothing reaches: script 2 `SunyshoreCity_Entry1` (line 37), script 17 `SunyshoreCity_Entry16` (line 170).
 
 ### Sunyshore City East House
 
@@ -5393,17 +5307,16 @@ Trainer battles:
 - TRAINER_GUITARIST_PRESTON (Preston, level 66, 3 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:40`
 - TRAINER_GUITARIST_LONNIE (Lonnie, level 66, 3 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:55`
 - TRAINER_ACE_TRAINER_ZACHERY (Zachery, level 64, 5 Pokemon), sees the player. Vanilla. `events_sunyshore_city_gym_room_3.json:70`
-- StartTrainerBattle: against TRAINER_LEADER_VOLKNER (Volkner, level 68, 6 Pokemon), by number; and TRAINER_LEADER_VOLKNER (Volkner, level 68, 6 Pokemon), by number. Added by Oxide (87c6e5189). `scripts_sunyshore_city_gym_room_3.s:43`
-- StartTrainerBattle: against TRAINER_LEADER_VOLKNER_REMATCH (Volkner, level 89, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_sunyshore_city_gym_room_3.s:107`
+- StartTrainerBattle: against TRAINER_LEADER_VOLKNER (Volkner, level 68, 6 Pokemon), by number; and TRAINER_LEADER_VOLKNER (Volkner, level 68, 6 Pokemon), by number. Added by Oxide (87c6e5189). `scripts_sunyshore_city_gym_room_3.s:37`
 
 Items given:
 
-- ITEM_TM74 x2. Added by Oxide (2f5fc736c). `scripts_sunyshore_city_gym_room_3.s:136`
+- ITEM_TM74 x2. Added by Oxide (2f5fc736c). `scripts_sunyshore_city_gym_room_3.s:97`
 
 Flags:
 
-- Set: FLAG_RECEIVED_VOLKNER_TM57, FLAG_DEFEATED_TRAINER_ACE_TRAINER_ZACHERY, FLAG_DEFEATED_TRAINER_ACE_TRAINER_DESTINY, FLAG_DEFEATED_TRAINER_GUITARIST_JERRY, FLAG_DEFEATED_TRAINER_GUITARIST_PRESTON, FLAG_DEFEATED_TRAINER_GUITARIST_LONNIE, FLAG_DEFEATED_TRAINER_POKE_KID_MEGHAN, FLAG_DEFEATED_TRAINER_SCHOOL_KID_FORREST, FLAG_DEFEATED_TRAINER_SCHOOL_KID_TIERA, FLAG_UNK_0x0957 (added, base ROM), FLAG_UNK_0x0A6B (added, base ROM).
-- Checked: FLAG_RECEIVED_VOLKNER_TM57, FLAG_UNK_0x0957 (added, base ROM), FLAG_UNK_0x0A6B (added, base ROM).
+- Set: FLAG_RECEIVED_VOLKNER_TM57, FLAG_DEFEATED_TRAINER_ACE_TRAINER_ZACHERY, FLAG_DEFEATED_TRAINER_ACE_TRAINER_DESTINY, FLAG_DEFEATED_TRAINER_GUITARIST_JERRY, FLAG_DEFEATED_TRAINER_GUITARIST_PRESTON, FLAG_DEFEATED_TRAINER_GUITARIST_LONNIE, FLAG_DEFEATED_TRAINER_POKE_KID_MEGHAN, FLAG_DEFEATED_TRAINER_SCHOOL_KID_FORREST, FLAG_DEFEATED_TRAINER_SCHOOL_KID_TIERA, FLAG_UNK_0x0A6B (added, base ROM).
+- Checked: FLAG_RECEIVED_VOLKNER_TM57, FLAG_UNK_0x0A6B (added, base ROM).
 
 Variables:
 
@@ -5720,10 +5633,6 @@ Gone from vanilla: ITEM_LEFTOVERS x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_
 
 `MAP_HEADER_POKEMON_LEAGUE`: scripts `scripts_pokemon_league`, events `events_pokemon_league`, init scripts `scripts_init_pokemon_league`. Location name Pokémon League. In Barry's split, placed by its encounter table.
 
-Trainer battles:
-
-- StartTrainerBattle: against TRAINER_DUMMY_216 (Experiencia, level 100, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_pokemon_league.s:185`
-
 Hidden items:
 
 - ITEM_SKY_PLATE x1, one time, flag FLAG_OBTAINED_HIDDEN_POKEMON_LEAGUE_SKY_PLATE. Vanilla. `events_pokemon_league.json:4`
@@ -5786,18 +5695,17 @@ Gone from vanilla: flag FLAG_ARRESTED_CHARON_STARK_MOUNTAIN (check).
 
 Trainer battles:
 
-- StartTrainerBattle: against TRAINER_CHAMPION_CYNTHIA (Cynthia, level 78, 6 Pokemon), by number. Vanilla. `scripts_pokemon_league_champion_room.s:70`
-- StartTrainerBattle: against TRAINER_CHAMPION_CYNTHIA_REMATCH (Cynthia, level 90, 6 Pokemon), by number. Vanilla. `scripts_pokemon_league_champion_room.s:73`
+- StartTrainerBattle: against TRAINER_CHAMPION_CYNTHIA (Cynthia, level 78, 6 Pokemon), by number. Vanilla. `scripts_pokemon_league_champion_room.s:68`
+- StartTrainerBattle: against TRAINER_CHAMPION_CYNTHIA_REMATCH (Cynthia, level 90, 6 Pokemon), by number. Vanilla. `scripts_pokemon_league_champion_room.s:71`
 
 Flags:
 
-- Set: FLAG_DEFEATED_CYNTHIA, FLAG_HIDE_POKEMON_LEAGUE_HALLWAY_TO_HALL_OF_FAME_CYNTHIA, FLAG_HIDE_POKEMON_LEAGUE_HALLWAY_TO_HALL_OF_FAME_PROF_ROWAN, FLAG_ALT_MUSIC_CHAMPION_ROOM, FLAG_UNK_0x0A66 (added, base ROM).
+- Set: FLAG_DEFEATED_CYNTHIA, FLAG_HIDE_POKEMON_LEAGUE_HALLWAY_TO_HALL_OF_FAME_CYNTHIA, FLAG_HIDE_POKEMON_LEAGUE_HALLWAY_TO_HALL_OF_FAME_PROF_ROWAN, FLAG_ALT_MUSIC_CHAMPION_ROOM.
 - Cleared: FLAG_ALT_MUSIC_CHAMPION_ROOM.
 - Checked: FLAG_GAME_COMPLETED.
 
 Variables:
 
-- Set: VAR_OBJ_GFX_ID_6 (added, base ROM).
 - Checked: VAR_MAP_LOCAL_0x03.
 
 Gone from vanilla: flag FLAG_ARRESTED_CHARON_STARK_MOUNTAIN (check).
@@ -6017,20 +5925,16 @@ Static and legendary battles:
 
 - StartLegendaryBattle: SPECIES_GIRATINA at level 47, by name. Vanilla. `scripts_turnback_cave_giratina_room.s:29`
 
-Trainer battles:
-
-- StartTrainerBattle: against TRAINER_DUMMY_005 (Cyrus, level 100, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_turnback_cave_giratina_room.s:87`
-
 Items given:
 
 - ITEM_STARDUST x1. Added from the base ROM (81d02e28e). `scripts_turnback_cave_giratina_room.s:50`
-- ITEM_RARE_BONE if VAR_TURNBACK_CAVE_ROOMS_VISITED < 15, ITEM_REAPER_CLOTH if VAR_TURNBACK_CAVE_ROOMS_VISITED == 3 x1. Added from the base ROM (81d02e28e). `scripts_turnback_cave_giratina_room.s:174`
+- ITEM_RARE_BONE if VAR_TURNBACK_CAVE_ROOMS_VISITED < 15, ITEM_REAPER_CLOTH if VAR_TURNBACK_CAVE_ROOMS_VISITED == 3 x1. Added from the base ROM (81d02e28e). `scripts_turnback_cave_giratina_room.s:139`
 
 Flags:
 
-- Set: FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_CAUGHT_GIRATINA, FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_GIRATINA, FLAG_UNK_0x0956 (added, base ROM), FLAG_UNK_0x0A67 (added, base ROM).
+- Set: FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_CAUGHT_GIRATINA, FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_GIRATINA, FLAG_UNK_0x0A67 (added, base ROM).
 - Cleared: FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_GIRATINA.
-- Checked: FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_UNK_0x0956 (added, base ROM), FLAG_GAME_COMPLETED (added, Oxide), FLAG_UNK_0x0A67 (added, base ROM).
+- Checked: FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_UNK_0x0A67 (added, base ROM).
 - Hide an object: FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_GIRATINA, FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_ITEM, FLAG_HIDE_TELEPORT_ABRA (added, Oxide).
 
 Variables:
@@ -6038,6 +5942,8 @@ Variables:
 - Checked: VAR_TURNBACK_CAVE_ROOMS_VISITED.
 
 Gone from vanilla: ITEM_RARE_BONE if VAR_TURNBACK_CAVE_ROOMS_VISITED < 15, ITEM_REAPER_CLOTH if VAR_TURNBACK_CAVE_ROOMS_VISITED == 3, ITEM_STARDUST otherwise x1.
+
+Scripts nothing reaches: script 7 `TurnbackCaveGiratinaRoom_Entry6` (line 73).
 
 Could not read: 1 raw data lines.
 
@@ -6676,54 +6582,10 @@ Could not read: 7 commands with no name.
 
 `MAP_HEADER_BATTLEGROUND`: scripts `scripts_battleground`, events `events_battleground`, init scripts `scripts_init_battleground`. Location name Battleground. The encounter tool does not place it in a split.
 
-Trainer battles:
-
-- StartTrainerBattle: against TRAINER_BUCK_BATTLEGROUND (Buck, level 82, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:223`
-- StartTrainerBattle: against TRAINER_CHERYL_BATTLEGROUND (Cheryl, level 82, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:235`
-- StartTrainerBattle: against TRAINER_RILEY_BATTLEGROUND (Riley, level 82, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:247`
-- StartTrainerBattle: against TRAINER_MARLEY_BATTLEGROUND (Marley, level 82, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:259`
-- StartTrainerBattle: against TRAINER_MIRA_BATTLEGROUND (Mira, level 75, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:271`
-- StartTrainerBattle: against TRAINER_TOWER_TYCOON_PALMER_DUMMY (Palmer, level 90, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:306`
-- StartTrainerBattle: against TRAINER_HALL_MATRON_ARGENTA_DUMMY (Argenta, level 90, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:318`
-- StartTrainerBattle: against TRAINER_FACTORY_HEAD_THORTON_DUMMY (Thorton, level 90, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:330`
-- StartTrainerBattle: against TRAINER_CASTLE_VALET_DARACH_DUMMY (Darach, level 90, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:342`
-- StartTrainerBattle: against TRAINER_ARCADE_STAR_DAHLIA_DUMMY (Dahlia, level 90, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:354`
-- StartTrainerBattle: against TRAINER_DUMMY_779 (Dawn, level 68, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:564`
-- StartTrainerBattle: against TRAINER_DUMMY_780 (Dawn, level 68, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:570`
-- StartTrainerBattle: against TRAINER_DUMMY_781 (Dawn, level 68, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:576`
-- StartTrainerBattle: against TRAINER_DUMMY_782 (Lucas, level 68, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:582`
-- StartTrainerBattle: against TRAINER_DUMMY_783 (Lucas, level 68, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:588`
-- StartTrainerBattle: against TRAINER_DUMMY_784 (Lucas, level 68, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:594`
-- StartTrainerBattle: against TRAINER_RIVAL_SURVIVAL_AREA_1_TURTWIG (Barry, level 65, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:605`
-- StartTrainerBattle: against TRAINER_RIVAL_SURVIVAL_AREA_2_TURTWIG (Barry, level 85, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:608`
-- StartTrainerBattle: against TRAINER_RIVAL_SURVIVAL_AREA_1_CHIMCHAR (Barry, level 65, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:611`
-- StartTrainerBattle: against TRAINER_RIVAL_SURVIVAL_AREA_2_CHIMCHAR (Barry, level 85, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:614`
-- StartTrainerBattle: against TRAINER_RIVAL_SURVIVAL_AREA_1_PIPLUP (Barry, level 65, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:617`
-- StartTrainerBattle: against TRAINER_RIVAL_SURVIVAL_AREA_2_PIPLUP (Barry, level 85, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_battleground.s:620`
-
-Items given:
-
-- ITEM_SITRUS_BERRY x5. Added by Oxide (db3d896ed). `scripts_battleground.s:395`
-- ITEM_SITRUS_BERRY x5. Added by Oxide (db3d896ed). `scripts_battleground.s:409`
-- ITEM_SITRUS_BERRY x5. Added by Oxide (db3d896ed). `scripts_battleground.s:422`
-- ITEM_SITRUS_BERRY x5. Added by Oxide (db3d896ed). `scripts_battleground.s:435`
-- ITEM_SITRUS_BERRY x5. Added by Oxide (db3d896ed). `scripts_battleground.s:448`
-- ITEM_RARE_CANDY x50. Added from the base ROM (81d02e28e). `scripts_battleground.s:496`
-- ITEM_NUGGET x50. Added from the base ROM (81d02e28e). `scripts_battleground.s:510`
-- ITEM_PP_MAX x50. Added from the base ROM (81d02e28e). `scripts_battleground.s:524`
-- ITEM_MASTER_BALL x2. Added from the base ROM (81d02e28e). `scripts_battleground.s:538`
-- ITEM_SITRUS_BERRY x5. Added by Oxide (db3d896ed). `scripts_battleground.s:552`
-
 Flags:
 
-- Set: FLAG_BUCK_LEFT_BATTLEGROUND, FLAG_TALKED_TO_BATTLEGROUND_BUCK, FLAG_HIDE_BATTLEGROUND_BUCK, FLAG_DAILY_DEFEATED_SURVIVAL_AREA_RIVAL (daily) (added, base ROM).
-- Checked: FLAG_BATTLED_STARK_MOUNTAIN_ROOM_3_HEATRAN, FLAG_GALACTIC_LEFT_LAKE_VALOR (added, base ROM), FLAG_DAILY_DEFEATED_SURVIVAL_AREA_RIVAL (daily) (added, base ROM).
-- Hide an object: FLAG_HIDE_SURVIVAL_AREA_RIVAL (added, base ROM).
-
-Variables:
-
-- Set: VAR_MAP_LOCAL_0x00 (added, base ROM).
-- Checked: VAR_MAP_LOCAL_0x00 (added, base ROM), VAR_RANDOM_SURVIVAL_AREA_RIVAL_MESSAGE (added, base ROM).
+- Set: FLAG_BUCK_LEFT_BATTLEGROUND, FLAG_TALKED_TO_BATTLEGROUND_BUCK, FLAG_HIDE_BATTLEGROUND_BUCK.
+- Checked: FLAG_BATTLED_STARK_MOUNTAIN_ROOM_3_HEATRAN.
 
 Gone from vanilla: StartTrainerBattle: against one of 14, TRAINER_LEADER_CANDICE_REMATCH, TRAINER_LEADER_MAYLENE_REMATCH, TRAINER_LEADER_VOLKNER_REMATCH, TRAINER_LEADER_BYRON_REMATCH, TRAINER_LEADER_GARDENIA_REMATCH, TRAINER_LEADER_ROARK_REMATCH, TRAINER_LEADER_WAKE_REMATCH, TRAINER_LEADER_FANTINA_REMATCH, TRAINER_RILEY_BATTLEGROUND, TRAINER_BUCK_BATTLEGROUND, TRAINER_MARLEY_BATTLEGROUND, TRAINER_MIRA_BATTLEGROUND, TRAINER_CHERYL_BATTLEGROUND, set elsewhere (this map's script stores TRAINER_LEADER_CANDICE_REMATCH, TRAINER_LEADER_MAYLENE_REMATCH, TRAINER_LEADER_VOLKNER_REMATCH, TRAINER_LEADER_BYRON_REMATCH, TRAINER_LEADER_GARDENIA_REMATCH, TRAINER_LEADER_ROARK_REMATCH, TRAINER_LEADER_WAKE_REMATCH, TRAINER_LEADER_FANTINA_REMATCH, TRAINER_RILEY_BATTLEGROUND, TRAINER_BUCK_BATTLEGROUND, TRAINER_MARLEY_BATTLEGROUND, TRAINER_MIRA_BATTLEGROUND, TRAINER_CHERYL_BATTLEGROUND), chosen by VAR_MAP_LOCAL_0x01, through a variable; flag FLAG_VISITED_BATTLEGROUND (set); flag FLAG_DAILY_SET_BATTLEGROUND_TRAINERS (daily) (check); flag FLAG_DAILY_SET_BATTLEGROUND_TRAINERS (daily) (set); flag FLAG_HIDE_BATTLEGROUND_TRAINER_1 (clear); flag FLAG_HIDE_BATTLEGROUND_TRAINER_2 (clear); flag FLAG_HIDE_BATTLEGROUND_TRAINER_3 (clear); flag FLAG_HIDE_BATTLEGROUND_TRAINER_4 (clear); flag FLAG_MAP_LOCAL_0x01 (clear); flag FLAG_MAP_LOCAL_0x02 (clear); flag FLAG_MAP_LOCAL_0x03 (clear); flag FLAG_MAP_LOCAL_0x04 (clear); flag FLAG_MAP_LOCAL_0x05 (clear); flag FLAG_MAP_LOCAL_0x06 (clear); flag FLAG_MAP_LOCAL_0x07 (clear); flag FLAG_MAP_LOCAL_0x08 (clear); flag FLAG_HIDE_BATTLEGROUND_TRAINER_2 (set); flag FLAG_HIDE_BATTLEGROUND_TRAINER_3 (set); flag FLAG_HIDE_BATTLEGROUND_TRAINER_4 (set); flag FLAG_TRAVELED_WITH_CHERYL (check); flag FLAG_RECEIVED_RIOLU_EGG_FROM_RILEY (check); flag FLAG_TRAVELED_WITH_MARLEY (check); flag FLAG_BUCK_LEFT_BATTLEGROUND (check); flag FLAG_TRAVELED_WITH_MIRA (check); flag FLAG_MAP_LOCAL_0x05 (check); flag FLAG_MAP_LOCAL_0x01 (check); flag FLAG_MAP_LOCAL_0x05 (set); flag FLAG_MAP_LOCAL_0x01 (set); flag FLAG_MAP_LOCAL_0x06 (check); flag FLAG_MAP_LOCAL_0x02 (check); flag FLAG_MAP_LOCAL_0x06 (set); flag FLAG_MAP_LOCAL_0x02 (set); flag FLAG_MAP_LOCAL_0x07 (check); flag FLAG_MAP_LOCAL_0x03 (check); flag FLAG_MAP_LOCAL_0x07 (set); flag FLAG_MAP_LOCAL_0x03 (set); flag FLAG_MAP_LOCAL_0x08 (check); flag FLAG_MAP_LOCAL_0x04 (check); flag FLAG_MAP_LOCAL_0x08 (set); flag FLAG_MAP_LOCAL_0x04 (set); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_ROARK (daily) (set); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_GARDENIA (daily) (set); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_CRASHER_WAKE (daily) (set); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_MAYLENE (daily) (set); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_FANTINA (daily) (set); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_CANDICE (daily) (set); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_BYRON (daily) (set); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_VOLKNER (daily) (set); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_CHERYL (daily) (set); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_RILEY (daily) (set); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_MARLEY (daily) (set); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_BUCK (daily) (set); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_MIRA (daily) (set); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_ROARK (daily) (check); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_GARDENIA (daily) (check); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_CRASHER_WAKE (daily) (check); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_MAYLENE (daily) (check); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_FANTINA (daily) (check); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_CANDICE (daily) (check); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_BYRON (daily) (check); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_VOLKNER (daily) (check); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_CHERYL (daily) (check); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_RILEY (daily) (check); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_MARLEY (daily) (check); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_BUCK (daily) (check); flag FLAG_DAILY_DEFEATED_BATTLEGROUND_MIRA (daily) (check); flag FLAG_HIDE_BATTLEGROUND_BUCK (hides); flag FLAG_HIDE_BATTLEGROUND_TRAINER_1 (hides); flag FLAG_HIDE_BATTLEGROUND_TRAINER_2 (hides); flag FLAG_HIDE_BATTLEGROUND_TRAINER_3 (hides); flag FLAG_HIDE_BATTLEGROUND_TRAINER_4 (hides); variable VAR_OBJ_GFX_ID_2 (check); variable VAR_OBJ_GFX_ID_3 (check); variable VAR_OBJ_GFX_ID_4 (check); variable VAR_RANDOM_BATTLEGROUND_MESSAGE (set); variable VAR_OBJ_GFX_ID_1 (set); variable VAR_BATTLEGROUND_TRAINER_1 (check); variable VAR_OBJ_GFX_ID_2 (set); variable VAR_BATTLEGROUND_TRAINER_2 (check); variable VAR_OBJ_GFX_ID_3 (set); variable VAR_BATTLEGROUND_TRAINER_3 (check); variable VAR_OBJ_GFX_ID_4 (set); variable VAR_BATTLEGROUND_TRAINER_4 (check); variable VAR_BATTLEGROUND_STATE (set); variable VAR_MAP_LOCAL_0x01 (set); variable VAR_OBJ_GFX_ID_1 (check); variable VAR_MAP_LOCAL_0x05 (check); variable VAR_MAP_LOCAL_0x01 (check); variable VAR_MAP_LOCAL_0x05 (set); variable VAR_RANDOM_BATTLEGROUND_MESSAGE (check); variable VAR_BATTLEGROUND_STATE (check).
 
@@ -7927,18 +7789,17 @@ Scripts nothing reaches: script 1 `GateBetweenEternaCityRoute206_Dummy1` (line 7
 
 Trainer battles:
 
-- StartTrainerBattle: against TRAINER_DUMMY_101 (Grunt, level 56, 3 Pokemon), by name. Added by Oxide (610527338). `scripts_veilstone_city.s:181`
-- StartTrainerBattle: against TRAINER_DUMMY_211 (Experiencia, level 49, 1 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_veilstone_city.s:817`
-- StartTagBattle: partner TRAINER_LUCAS_VEILSTONE_CITY_TURTWIG (Lucas, level 41, 6 Pokemon) if VAR_RESULT (GetPlayerGender) == 1, TRAINER_LUCAS_VEILSTONE_CITY_CHIMCHAR (Lucas, level 41, 6 Pokemon) if VAR_RESULT (GetPlayerStarterSpecies) == SPECIES_SCORBUNNY; VAR_RESULT (GetPlayerGender) == 1, TRAINER_LUCAS_VEILSTONE_CITY_PIPLUP (Lucas, level 41, 6 Pokemon) if VAR_RESULT (GetPlayerStarterSpecies) == SPECIES_PIPLUP; VAR_RESULT (GetPlayerGender) == 1, TRAINER_DAWN_VEILSTONE_CITY_TURTWIG (Dawn, level 41, 6 Pokemon) if VAR_RESULT (GetPlayerGender) == 0, TRAINER_DAWN_VEILSTONE_CITY_CHIMCHAR (Dawn, level 41, 6 Pokemon) if VAR_RESULT (GetPlayerStarterSpecies) == SPECIES_SCORBUNNY; VAR_RESULT (GetPlayerGender) == 0, TRAINER_DAWN_VEILSTONE_CITY_PIPLUP (Dawn, level 41, 6 Pokemon) if VAR_RESULT (GetPlayerStarterSpecies) == SPECIES_PIPLUP; VAR_RESULT (GetPlayerGender) == 0, through a variable; against TRAINER_GALACTIC_GRUNT_VEILSTONE_CITY_1 (Officer Tyche, level 41, 5 Pokemon), by number; and TRAINER_GALACTIC_GRUNT_VEILSTONE_CITY_2 (Officer Hermes, level 41, 5 Pokemon), by number. Vanilla. `scripts_veilstone_city.s:870`
+- StartTrainerBattle: against TRAINER_DUMMY_101 (Grunt, level 56, 3 Pokemon), by name. Added by Oxide (610527338). `scripts_veilstone_city.s:180`
+- StartTagBattle: partner TRAINER_LUCAS_VEILSTONE_CITY_TURTWIG (Lucas, level 41, 6 Pokemon) if VAR_RESULT (GetPlayerGender) == 1, TRAINER_LUCAS_VEILSTONE_CITY_CHIMCHAR (Lucas, level 41, 6 Pokemon) if VAR_RESULT (GetPlayerStarterSpecies) == SPECIES_SCORBUNNY; VAR_RESULT (GetPlayerGender) == 1, TRAINER_LUCAS_VEILSTONE_CITY_PIPLUP (Lucas, level 41, 6 Pokemon) if VAR_RESULT (GetPlayerStarterSpecies) == SPECIES_PIPLUP; VAR_RESULT (GetPlayerGender) == 1, TRAINER_DAWN_VEILSTONE_CITY_TURTWIG (Dawn, level 41, 6 Pokemon) if VAR_RESULT (GetPlayerGender) == 0, TRAINER_DAWN_VEILSTONE_CITY_CHIMCHAR (Dawn, level 41, 6 Pokemon) if VAR_RESULT (GetPlayerStarterSpecies) == SPECIES_SCORBUNNY; VAR_RESULT (GetPlayerGender) == 0, TRAINER_DAWN_VEILSTONE_CITY_PIPLUP (Dawn, level 41, 6 Pokemon) if VAR_RESULT (GetPlayerStarterSpecies) == SPECIES_PIPLUP; VAR_RESULT (GetPlayerGender) == 0, through a variable; against TRAINER_GALACTIC_GRUNT_VEILSTONE_CITY_1 (Officer Tyche, level 41, 5 Pokemon), by number; and TRAINER_GALACTIC_GRUNT_VEILSTONE_CITY_2 (Officer Hermes, level 41, 5 Pokemon), by number. Vanilla. `scripts_veilstone_city.s:824`
 
 Items given:
 
-- ITEM_SITRUS_BERRY x1. Added by Oxide (2f5fc736c). `scripts_veilstone_city.s:111`
+- ITEM_SITRUS_BERRY x1. Added by Oxide (2f5fc736c). `scripts_veilstone_city.s:110`
 
 Item balls:
 
 - ITEM_FULL_INCENSE x1, one time, flag FLAG_OBTAINED_VEILSTONE_CITY_FULL_INCENSE. Vanilla. `events_veilstone_city.json:329`
-- ITEM_STAR_PIECE x1, one time, flag FLAG_OBTAINED_VEILSTONE_CITY_STAR_PIECE. Vanilla. `events_veilstone_city.json:465`
+- ITEM_STAR_PIECE x1, one time, flag FLAG_OBTAINED_VEILSTONE_CITY_STAR_PIECE. Vanilla. `events_veilstone_city.json:464`
 
 Hidden items:
 
@@ -7991,18 +7852,17 @@ Trainer battles:
 - TRAINER_BLACK_BELT_DARREN (Darren, level 37, 3 Pokemon), sees the player. Vanilla. `events_veilstone_city_gym.json:96`
 - TRAINER_BLACK_BELT_JEFFERY (Jeffery, level 38, 3 Pokemon), sees the player. Vanilla. `events_veilstone_city_gym.json:111`
 - TRAINER_BLACK_BELT_RAFAEL (Rafael, level 37, 3 Pokemon), sees the player. Vanilla. `events_veilstone_city_gym.json:126`
-- StartTrainerBattle: against TRAINER_LEADER_MAYLENE (Maylene, level 39, 6 Pokemon), by number. Vanilla. `scripts_veilstone_city_gym.s:37`
-- StartTrainerBattle: against TRAINER_LEADER_MAYLENE_REMATCH (Maylene, level 85, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_veilstone_city_gym.s:151`
+- StartTrainerBattle: against TRAINER_LEADER_MAYLENE (Maylene, level 39, 6 Pokemon), by number. Vanilla. `scripts_veilstone_city_gym.s:31`
 
 Items given:
 
-- ITEM_LUM_BERRY x1. Added by Oxide (2f5fc736c). `scripts_veilstone_city_gym.s:181`
+- ITEM_LUM_BERRY x1. Added by Oxide (2f5fc736c). `scripts_veilstone_city_gym.s:145`
 
 Flags:
 
-- Set: FLAG_RECEIVED_MAYLENE_TM60, FLAG_HIDE_GAME_CORNER_LOOKER, FLAG_DEFEATED_TRAINER_BLACK_BELT_COLBY, FLAG_DEFEATED_TRAINER_BLACK_BELT_DARREN, FLAG_DEFEATED_TRAINER_BLACK_BELT_RAFAEL, FLAG_DEFEATED_TRAINER_BLACK_BELT_JEFFERY, FLAG_UNK_0x095B (added, base ROM), FLAG_UNK_0x0A70 (added, base ROM).
+- Set: FLAG_RECEIVED_MAYLENE_TM60, FLAG_HIDE_GAME_CORNER_LOOKER, FLAG_DEFEATED_TRAINER_BLACK_BELT_COLBY, FLAG_DEFEATED_TRAINER_BLACK_BELT_DARREN, FLAG_DEFEATED_TRAINER_BLACK_BELT_RAFAEL, FLAG_DEFEATED_TRAINER_BLACK_BELT_JEFFERY, FLAG_UNK_0x0A70 (added, base ROM).
 - Cleared: FLAG_HIDE_VEILSTONE_COUNTERPART.
-- Checked: FLAG_RECEIVED_MAYLENE_TM60, FLAG_UNK_0x095B (added, base ROM), FLAG_UNK_0x0A70 (added, base ROM).
+- Checked: FLAG_RECEIVED_MAYLENE_TM60, FLAG_UNK_0x0A70 (added, base ROM).
 - Hide an object: FLAG_HIDE_VEILSTONE_CITY_GYM_MAYLENE.
 
 Variables:
@@ -8010,8 +7870,6 @@ Variables:
 - Set: VAR_OBJ_GFX_ID_6 (added, base ROM), VAR_VEILSTONE_WAREHOUSE_GUARDS_FIGHTABLE, VAR_VEILSTONE_CITY_COUNTERPART_NEEDS_HELP_STATE.
 
 Gone from vanilla: ITEM_TM60 x1.
-
-Could not read: 1 raw data lines.
 
 ### Veilstone City Northeast House
 
@@ -8391,17 +8249,12 @@ Scripts nothing reaches: code at `DayCareCommon_Unused` (line 349).
 
 A shared script file: other scripts, events and the engine start it by number.
 
-Trainer battles:
-
-- StartTrainerBattle: against TRAINER_DUMMY_058 (Red, level 100, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_empty.s:49`
-- StartTrainerBattle: against TRAINER_DUMMY_059 (Gold, level 100, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_empty.s:91`
-
 Flags:
 
-- Set: FLAG_UNK_0x0954 (added, base ROM), FLAG_UNK_0x0955 (added, base ROM), FLAG_UNK_0x0A69 (added, base ROM), FLAG_UNK_0x0A6A (added, base ROM).
-- Checked: FLAG_UNK_0x0954 (added, base ROM), FLAG_UNK_0x0955 (added, base ROM), FLAG_UNK_0x0A66 (added, base ROM), FLAG_UNK_0x0A68 (added, base ROM), FLAG_UNK_0x0A69 (added, base ROM), FLAG_UNK_0x0A6A (added, base ROM).
+- Set: FLAG_UNK_0x0A69 (added, base ROM), FLAG_UNK_0x0A6A (added, base ROM).
+- Checked: FLAG_UNK_0x0A68 (added, base ROM), FLAG_UNK_0x0A69 (added, base ROM), FLAG_UNK_0x0A6A (added, base ROM).
 
-Scripts nothing reaches: script 1 `Empty_Entry0` (line 14).
+Scripts nothing reaches: script 1 `Empty_Entry0` (line 13), script 3 `Empty_Entry2` (line 37).
 
 ### scripts_field_moves
 

@@ -856,6 +856,7 @@ no game played.
   Rotom has the same base stats as its forms, so the types are what tell the
   form apart; without the stub, a Fire move is super effective on it. This
   replaces the gym fight's Rotom-Mow check, since his gym Rotom is plain now.
+  The rematch itself is gone since 2026-12-25 (Ian).
   **Passed 2026-12-22** by reading the files: the stat formula was run on his team's data; it gives these six numbers.
 - [x] Acuity Lakefront's grass and the Poke Radar there give no Weavile,
   Abomasnow, Mamoswine or Glalie, and radar chains still build on the area's
@@ -1271,7 +1272,7 @@ no game played.
   (Vulpix, or some Ponyta and Houndour, Route 207): about half of Oreburgh
   Mine's encounters are Magby, against 1 in 100 without it. Lightning Rod
   (some Rhyhorn, Oreburgh Mine): about half of Route 203's are Shinx, against 1
-  in 10. Suction Cups (some Octillery, from Remoraid at 25): the Old Rod bites
+  in 10. Sticky Hold (some Muk; Octillery lost Suction Cups on 2026-12-25): the Old Rod bites
   about twice as often where bites are scarce. Cute Charm (Skitty, Jubilife
   City): most catches are the opposite gender. Fished Shellos match the sea of
   their map: pink in the west (Route 218), blue in the east (Route 222).
@@ -1938,3 +1939,4 @@ no game played.
   Berries, and the line says so. Barry only battles.
   **Passed 2026-12-24** in the cloud emulator, from made saves
   (`save-maker.md`).
+  Out of the game since 2026-12-25, with the Battleground's battles (Ian).

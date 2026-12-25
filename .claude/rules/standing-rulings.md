@@ -94,6 +94,10 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
   change that is not material stales nothing and sets off no re-read. A
   material one marks only the fights it names. Scores never block a landing.
   The rule exists because Roark's split was re-read more than 65 times.
+- **The game ends at the Hall of Fame** (Ian, 2026-12-25). Once the player has
+  beaten the League, the only way to play again is to start over, so whatever
+  can only be reached after it is out of scope. A leftover of that kind is
+  removed without asking him about it.
 - **The Battle Frontier is out of scope** (Ian, 2026-12-22), with every currency
   tied to it, such as Battle Points. Nobody changes it, and whatever it gives
   counts as unobtainable: no item, TM or Pokemon is placed, priced, scored or

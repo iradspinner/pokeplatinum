@@ -406,9 +406,6 @@ SandgemTownPokemonResearchLab_0506:
     CallIf 1, SandgemTownPokemonResearchLab_06E8
     CompareVarToValue VAR_FIGHT_AREA_STATE, 2
     CallIf 4, SandgemTownPokemonResearchLab_06EA
-    AddItem ITEM_OAKS_LETTER, 1, VAR_0x800C
-    AddItem ITEM_MEMBER_CARD, 1, VAR_0x800C
-    AddItem ITEM_AZURE_FLUTE, 1, VAR_0x800C
     SetFlag FLAG_UNK_0x0A9C
     BufferPlayerName 0
     PlayFanfare SEQ_FANFA4_sseq

@@ -195,13 +195,23 @@ var platinumOxideProfile = (0, helpers_1.makeProfile)({
                 }
             }
         ],
-        // After Technician, in the engine's order: Sharpness, Pixilate, Sheer
-        // Force, Normalize, the auras, Battery.
+        // After Technician, in the engine's order: Sharpness, Strong Jaw, Mega
+        // Launcher, Punk Rock, Pixilate, Sheer Force, Normalize, the auras,
+        // Battery.
         powerAfterTechnician: [
             function (ctx, basePower) {
                 var move = ctx.move, att = ctx.attacker, desc = ctx.desc;
                 if (att.hasAbility("Sharpness") && inList("slicing", move)) {
                     basePower = Math.floor(basePower * 15 / 10);
+                    desc.attackerAbility = att.ability;
+                }
+                if ((att.hasAbility("Strong Jaw") && inList("biting", move)) ||
+                    (att.hasAbility("Mega Launcher") && inList("launcher", move))) {
+                    basePower = Math.floor(basePower * 15 / 10);
+                    desc.attackerAbility = att.ability;
+                }
+                if (att.hasAbility("Punk Rock") && inList("sound", move)) {
+                    basePower = Math.floor(basePower * 13 / 10);
                     desc.attackerAbility = att.ability;
                 }
                 if (ctx.state.pixilated) {
@@ -309,7 +319,8 @@ var platinumOxideProfile = (0, helpers_1.makeProfile)({
             }
         ],
         // After Flash Fire and before the formula's +2: Fluffy halves contact
-        // moves and doubles Fire ones, and Ice Scales halves special moves.
+        // moves and doubles Fire ones, Ice Scales halves special moves, and
+        // Punk Rock halves sound moves.
         beforeFinalDamage: [
             function (ctx, baseDamage) {
                 var move = ctx.move, def = ctx.defender;
@@ -323,6 +334,10 @@ var platinumOxideProfile = (0, helpers_1.makeProfile)({
                     ctx.desc.defenderAbility = def.ability;
                 }
                 if (def.hasAbility("Ice Scales") && move.category === "Special") {
+                    baseDamage = Math.floor(baseDamage / 2);
+                    ctx.desc.defenderAbility = def.ability;
+                }
+                if (def.hasAbility("Punk Rock") && inList("sound", move)) {
                     baseDamage = Math.floor(baseDamage / 2);
                     ctx.desc.defenderAbility = def.ability;
                 }

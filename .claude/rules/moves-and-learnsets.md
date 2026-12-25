@@ -8,6 +8,7 @@ paths:
   - "docs/oxide/signature-moves.md"
   - "docs/oxide/stranded-moves.md"
   - "docs/oxide/status-move-tiers.md"
+  - "docs/oxide/move-verdicts.*"
   - "tools/oxide/balance/learn*.py"
 ---
 # Rulings on moves, learnsets and abilities
@@ -15,7 +16,8 @@ paths:
 Ian's standing rulings, as they hold today. `docs/oxide/rulings-detail.md`
 lists every move rework ("Move numbers and the move reworks") and the learnset
 rulings ("Level-up lists") in full: read the one that applies before changing a
-move or a list.
+move or a list. `docs/oxide/move-verdicts.tsv` says whether an unused move is
+overlooked, fine or a dud.
 
 ## Moves
 

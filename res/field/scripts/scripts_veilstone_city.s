@@ -37,7 +37,6 @@
     ScriptEntry VeilstoneCity_Entry30
     ScriptEntry VeilstoneCity_Entry31
     ScriptEntry VeilstoneCity_Entry32
-    ScriptEntry VeilstoneCity_Entry33
     ScriptEntryEnd
 
 VeilstoneCity_Entry0:
@@ -488,23 +487,6 @@ VeilstoneCity_Entry32:
     CompareVarToValue VAR_0x8008, 3
     GoToIf 1, VeilstoneCity_0B5B
     GoTo VeilstoneCity_0B8D
-VeilstoneCity_Entry33:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Message 75
-    ShowYesNoMenu VAR_0x800C
-    CompareVarToValue VAR_0x800C, 1
-    GoToIf 1, VeilstoneCity_0B93
-    GetPartyCount VAR_0x8001
-    CountPartyMonsBelowLevelThreshold VAR_0x8002, 38
-    SubVar VAR_0x8001, VAR_0x8002
-    CompareVarToValue VAR_0x8001, 0
-    GoToIf 2, VeilstoneCity_0B9E
-    Message 76
-    CloseMessage
-    Call VeilstoneCity_0BA9
-    End
 VeilstoneCity_0758:
     SetObjectEventPos 26, 717, 593
     SetObjectEventMovementType 26, 14
@@ -801,24 +783,6 @@ VeilstoneCity_0B8D:
     CloseMessage
     ReleaseAll
     End
-VeilstoneCity_0B93:
-    Message 77
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-VeilstoneCity_0B9E:
-    Message 79
-    WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-VeilstoneCity_0BA9:
-    StartTrainerBattle 211, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, VeilstoneCity_0C07
-    GoTo VeilstoneCity_0C0D
 VeilstoneCity_0BC6:
     RemoveObject 23
     GoTo VeilstoneCity_0A65
@@ -845,16 +809,6 @@ VeilstoneCity_0BF8:
     WaitButton
     CloseMessage
     CallCommonScript 2056
-    ReleaseAll
-    End
-VeilstoneCity_0C07:
-    BlackOutFromBattle
-    ReleaseAll
-    End
-VeilstoneCity_0C0D:
-    Message 78
-    WaitButton
-    CloseMessage
     ReleaseAll
     End
 VeilstoneCity_0C18:
