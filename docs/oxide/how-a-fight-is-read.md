@@ -110,14 +110,17 @@ done in the sixes tried so far. A box plays 300 whole runs at real odds and 100
 very unlucky ones, and besides the runs won it says how many of the five a run
 beats on average (`doors`), the better number while few runs are won.
 
-It is still on trial. Two readings of 2026-12-24, before the new Elite Four
-teams, averaged 18 and 20 percent of runs won, but single boxes moved by up to 21
-points between them, because each search settled on another six. So go by the
-average, call it a floor, and start each reading from the sixes of the ones
-before (`--start RUN,RUN`). Until the boxes hold still, the timed readings leave
-the League out (`LEAGUE` in `plwatch.py`), and the five are read one at a time
-with the other bosses, which shows a change to one of them but not how hard the
-League is.
+A door is practised with 144 fights a round, three times a single boss's 48: the
+members already down make it harder to learn. With 48, the same six won from 2 to
+24 percent of runs by the luck of its practice; with 144 it won 45 to 47.
+
+It is still on trial. The readings of 2026-12-24 (18 and 20 percent of runs won
+on the old Elite Four teams) used 48 and are too low: three of the same sixes won
+14, 46 and 50 percent with 144. Start each reading from the sixes of the ones
+before (`--start RUN,RUN`), since one search does not always find a box's best.
+Until the boxes hold still, the timed readings leave the League out (`LEAGUE` in
+`plwatch.py`), and the five are read one at a time with the other bosses, which
+shows a change to one of them but not how hard the League is.
 
 **What the numbers look like.** Readings on the simulator of 2026-10-03,
 real odds, with the six the scorer chose (before the Roark and Gardenia
