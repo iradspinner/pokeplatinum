@@ -946,8 +946,10 @@ BASIC_ROWS = [
     ("CheckClearBodyEffect: Leer into Beldum", "Gengar", "Beldum", "Leer", None, -10, -10),
     ("CheckClearBodyEffect: Leer into Torkoal (White Smoke or Shell Armor)", "Gengar", "Torkoal", "Leer", None, -10, 0),
     ("CheckStatStageImbalance: Psych Up with nothing raised", "Gengar", "Zigzagoon", "Psych Up", None, -10, -10),
-    ("CheckCanForceSwitch: Roar into Octillery (Suction Cups or Sniper)", "Arcanine", "Octillery", "Roar",
-     None, -10, 0),
+    # No species has Suction Cups since Octillery took Mega Launcher in its
+    # place (Ian, 2026-12-25), so the ability is named here.
+    ("CheckCanForceSwitch: Roar once Suction Cups is named", "Arcanine", "Octillery", "Roar",
+     _t(t_revealed="Suction Cups"), -10, -10),
     ("CheckCanRecoverHP: Recover at full HP", "Gengar", "Zigzagoon", "Recover", None, -8, -8),
     ("CheckCannotPoison: Toxic into Clefable (Magic Guard)", "Gengar", "Clefable", "Toxic", None, -10, -10),
     ("CheckCannotPoison: Toxic into Snorlax (Immunity or Thick Fat)", "Gengar", "Snorlax", "Toxic", None, -10, 0),
