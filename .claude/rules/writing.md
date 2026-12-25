@@ -22,7 +22,6 @@ than this, this still applies.
   in anything under about five hundred words.
 - Do not assume Ian is the expert on a question he asked. Answer it.
 - Annotate code in plain English: what it does and why, not what the syntax is.
-
 - Name the side in anything about the trainer AI, its rules or its odds: "the
   player's Pokemon", "the trainer's Pokemon" (the one the AI is choosing a move
   for) and "a Pokemon on the trainer's bench". Never "you", "the user" or "a
