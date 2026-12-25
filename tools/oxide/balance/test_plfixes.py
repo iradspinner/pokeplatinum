@@ -859,8 +859,8 @@ def infiltrator_checks():
 def charge_and_heal_block_checks():
     """Meteor Beam and Electro Shot charge with a Sp. Atk rise; a Power Herb
     skips the charge and still raises it, and Electro Shot skips in rain
-    unless Cloud Nine is out; Skull Bash's Power Herb raises Defense
-    (effect scripts 145, 324, 325). Heal Block and Psychic Noise block healing
+    unless Cloud Nine is out; Skull Bash hits at once and raises Defense
+    (effect scripts 138, 324, 325). Heal Block and Psychic Noise block healing
     for five turns: healing moves fail and cannot be chosen, draining and
     Leech Seed heal nothing, Leftovers still heals (subscript_heal_block_start,
     Move_HealBlocked, the drain and Leech Seed subscripts). Draining Kiss
@@ -891,12 +891,12 @@ def charge_and_heal_block_checks():
     got = {"Meteor Beam": charge("Meteor Beam"), "Meteor Beam, Power Herb": charge("Meteor Beam", "Power Herb"),
            "Electro Shot, rain": charge("Electro Shot", weather="Rain"),
            "Electro Shot, rain, Cloud Nine": charge("Electro Shot", weather="Rain", foe_ability="Cloud Nine"),
-           "Skull Bash, Power Herb": charge("Skull Bash", "Power Herb")}
+           "Skull Bash": charge("Skull Bash")}
     # The Sp. Atk rise lands before the hit, so a 20 row deals 30.
     want = {"Meteor Beam": ((0, True, 1, 0, None), 30), "Meteor Beam, Power Herb": ((30, False, 1, 0, None), 30),
             "Electro Shot, rain": ((30, False, 1, 0, None), 30),
             "Electro Shot, rain, Cloud Nine": ((0, True, 1, 0, None), 30),
-            "Skull Bash, Power Herb": ((20, False, 0, 1, None), 20)}
+            "Skull Bash": ((20, False, 0, 1, None), 20)}
     out.append(("Meteor Beam and Electro Shot charge with a Sp. Atk rise, as the engine runs them", got == want,
                 str(got)))
 

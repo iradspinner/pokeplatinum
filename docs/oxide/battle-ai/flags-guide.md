@@ -88,7 +88,7 @@ The check compares a move (`AICmd_FlagMoveDamageScore` in `trainer_ai.c`) when i
 |---|---|
 | status | every status move |
 | listed at power 1, outside the variable-power table | Counter, Mirror Coat, Metal Burst, Comeuppance, Bide, Fling, Super Fang, Nature's Madness, Ruination, Endeavor, Final Gambit, Flail, Reversal, Crush Grip, Wring Out, Punishment, Trump Card, Spit Up, Present, Magnitude, and the one-hit KO moves |
-| in the no-calculation table, whatever their power | Explosion, Self-Destruct and Misty Explosion; Dream Eater; Razor Wind and Skull Bash; Solar Beam and Solar Blade; Eternabeam, Meteor Assault and Prismatic Laser, the moves still carrying a recharge turn's effect; Focus Punch; Superpower; Eruption, Water Spout and Dragon Energy; Sucker Punch and Thunderclap |
+| in the no-calculation table, whatever their power | Explosion, Self-Destruct and Misty Explosion; Dream Eater; Razor Wind; Solar Beam and Solar Blade; Eternabeam, Meteor Assault and Prismatic Laser, the moves still carrying a recharge turn's effect; Focus Punch; Superpower; Eruption, Water Spout and Dragon Energy; Sucker Punch and Thunderclap |
 
 Low Kick, Grass Knot, Heavy Slam, Heat Crash, Gyro Ball, Return, Frustration, Natural Gift, Hidden Power, Judgment, Seismic Toss, Night Shade, Psywave, Dragon Rage and Sonic Boom are in the variable-power table, and Electro Ball and Hard Press are computed-power hits, so all of them are compared and gain nothing. So are Head Smash and the other recoil moves: Oxide took half recoil out of the no-calculation table with the move reworks of 2026-10-06, which this guide's earlier note on the flag had wrong. Hyper Beam and Giga Impact lost their recharge turn then too, so they are compared.
 

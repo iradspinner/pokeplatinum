@@ -70,3 +70,21 @@ def tidy_up_limit(t):
 def seaking(t):
     r = t.fight(mon("seaking", ["splash"], level=50, ability="lightning rod"), mon("raichu", ["thunderbolt"], level=50), [1])
     t.ok(r.lost(0, 1) == 0, "Thunderbolt does nothing to it")
+
+
+@check("skull bash", "Skull Bash strikes at once for 95 power and raises Defense")
+def skull_bash(t):
+    user = lambda move: mon("blastoise", [move], level=50, ability="torrent")
+    r = t.fight(user("skull bash"), wall(), [1])
+    t.silent(r, "tucked in its head!")
+    t.ok(r.stage(0, "def", 1) == 1, "Defense rises a stage on the turn it is chosen")
+    t.ratio(t.average(user("skull bash"), wall()), t.average(user("strength"), wall()), 95 / 80 - 0.08, 95 / 80 + 0.08, "against Strength's 80")
+
+
+@check("barb barrage", "Barb Barrage doubles into a poisoned target")
+def barb_barrage(t):
+    user = mon("qwilfish", ["barb barrage", "toxic"], level=30)
+    clean = t.fight(user, wall(), [1]).hit(1, 1, "BARB BARRAGE")
+    r = t.fight(user, wall(), [2, 1])
+    t.said(r, "badly poisoned", 1)
+    t.ratio(r.hit(1, 2, "BARB BARRAGE") or 0, clean, 1.7, 2.35, "poisoned against not")

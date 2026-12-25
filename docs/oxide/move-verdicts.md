@@ -48,14 +48,17 @@ Accelerock, Aqua Step, Bitter Malice, Lumina Crash, Mystical Power, Snipe Shot, 
 
 ## Problems
 
-Camouflage, Crafty Shield, Embargo, Frustration, Heal Block, Magic Room, Miracle Eye, Mirror Move, Mist, Power Swap, Power Trick, Role Play, Skull Bash, Trump Card, Mimic, Recycle, Refresh, Rolling Kick, Spit Up, Swallow.
+Skull Bash was one until it hit in one turn; it now sits in "fine".
 
-These are the places where a dud takes a level that mattered. The suggestions
-are not approved and not built; each is Ian's to rule on.
+Camouflage, Crafty Shield, Embargo, Frustration, Heal Block, Magic Room, Miracle Eye, Mirror Move, Mist, Power Swap, Power Trick, Role Play, Trump Card, Mimic, Recycle, Refresh, Rolling Kick, Spit Up, Swallow.
 
-| Where | Now | Suggested | Why |
+These are the places where a dud took a level that mattered. Ian approved all
+of them on 2026-12-25 ("All 18") and they are built, earlier stages included, so
+`learned_at` in the table is after the change.
+
+| Where | Before | Now | Why |
 |---|---|---|---|
-| Blastoise 39, Seaking 35, Sharpedo 50 | Skull Bash takes two turns | One turn, about 95 power, still +1 Defense | Sky Attack was fixed the same way. One edit helps three lines. |
+| Blastoise 39, Seaking 35, Sharpedo 50 | Skull Bash takes two turns | One turn, 95 power, still +1 Defense | Sky Attack was fixed the same way. One edit helps three lines. |
 | Drifblim 27 and 28 | Swallow, Spit Up | Drop both, add Air Cutter at 28 | It has no Flying attack between Gust at 11 and Oblivion Wing at 46. |
 | Carnivine 30 and 32 | Spit Up, Swallow | Drop both, add Sleep Powder at 32 | It learns Spit Up before Stockpile, when it can only fail. |
 | Pelipper 37 and 39 | Swallow, Spit Up | Drop both, add Air Slash at 39 | It has no special Flying attack until Hurricane at 58. |
@@ -72,7 +75,7 @@ are not approved and not built; each is Ian's to rule on.
 | Lickilicky 41 | Refresh | Wish | A slow, heavy Pokemon that can heal a partner. |
 | Electivire 72 | Rolling Kick | Close Combat | It is a Fighting type here and stops at Brick Break. |
 | Slowking 53 | Trump Card | Slack Off | Slowpoke learns it at 39 and Slowbro at 41. Slowking alone misses it. |
-| TM21, Ace Trainer Deanna on Route 225 | Frustration | Any TM worth finding, such as Aura Sphere | Return is won on the same route and does its job. |
+| TM21, Ace Trainer Deanna on Route 225 | Frustration | Aura Sphere | Return is won on the same route and does its job. |
 
 The other duds cost little where they are: Mirror Move (Blaziken 64 and Mandibuzz 70. A better attack follows within three levels); Lock-On (The Regi trio at 73, after their real moves); Power Swap (Espeon 78, after everything it needs); Miracle Eye, Camouflage, Crafty Shield (Early levels, one line or a few each. A dud there costs little); Mist, Heal Block, Embargo, Recycle (Filler on lists that have a good move within a few levels. Mandibuzz is the exception above); Mimic, Power Trick (Early, and a little personality for Sudowoodo and Medicham).
 

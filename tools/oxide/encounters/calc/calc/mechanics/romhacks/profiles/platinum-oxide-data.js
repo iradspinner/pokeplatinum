@@ -701,6 +701,7 @@ exports.platinumOxideData = {
   "Silver Wind",
   "Sizzly Slide",
   "Skitter Smack",
+  "Skull Bash",
   "Sky Attack",
   "Sludge",
   "Sludge Bomb",

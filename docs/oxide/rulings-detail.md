@@ -208,6 +208,8 @@ Poison Fang takes Kaizo's 90 power and 40% chance to badly poison (Ian,
 2026-10-06).
 Pursuit at 60 power, still doubled into a foe that is switching out
 (Ian, 2026-11-01).
+Skull Bash strikes in one turn at 95 power and raises Defense by one (Ian,
+2026-12-25).
 
 ## Level-up lists
 
@@ -230,6 +232,12 @@ the player chooses between them; a strong move below a line's catch level
 moves to or after it; and Eevee's evolutions are the exception to the
 stone rule's late, sparse lists, each learning a full moveset from 20, the
 level Bebe's Eevee is held at.
+
+The duds went on 2026-12-25 (Ian, "All 18"): Spit Up and Swallow left the
+seven lists that spent levels on them, and Embargo, Magic Room, Role Play,
+Refresh, Rolling Kick and Trump Card each lost a slot to a move the line
+wanted. `move-verdicts.md` has the table. TM21 teaches Aura Sphere, since
+Frustration did nothing beside Return.
 
 ## Abilities
 

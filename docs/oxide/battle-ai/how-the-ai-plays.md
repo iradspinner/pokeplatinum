@@ -43,7 +43,7 @@ Rules that say "the AI's damage estimate" use the game's own damage formula at t
 | Power that doubles in the right case | Facade with a status, Hex, Venoshock, Barb Barrage, Infernal Parade, Acrobatics, Brine, Assurance, SmellingSalt, Wake-Up Slap, Fickle Beam, and hits on a target using Fly, Dig or Dive are seen at their listed power |
 | Reckless on the trainer's Pokemon | Its recoil moves hit a fifth harder than the AI planned |
 
-Some moves are never estimated, so they never count as a knockout and never as the weaker move. The lookup marks them. They are Explosion, Self-Destruct, Misty Explosion, Focus Punch, Sucker Punch, Thunderclap, Superpower, Solar Beam, Solar Blade, Skull Bash, Razor Wind, Dream Eater, Eruption, Water Spout, Dragon Energy, Eternabeam, Meteor Assault, Prismatic Laser and Spit Up, and the moves with no fixed power, such as Counter, Flail, Fling, Super Fang and the one-hit KO moves.
+Some moves are never estimated, so they never count as a knockout and never as the weaker move. The lookup marks them. They are Explosion, Self-Destruct, Misty Explosion, Focus Punch, Sucker Punch, Thunderclap, Superpower, Solar Beam, Solar Blade, Razor Wind, Dream Eater, Eruption, Water Spout, Dragon Energy, Eternabeam, Meteor Assault, Prismatic Laser and Spit Up, and the moves with no fixed power, such as Counter, Flail, Fling, Super Fang and the one-hit KO moves.
 
 ## Effectiveness
 
@@ -198,6 +198,7 @@ Three kinds. A **fix** repairs what vanilla plainly meant to do. **In step** tea
 | 11-02 | In step | It sees Safety Goggles against powder, and an Air Balloon against Ground moves |
 | 12-24 | Fix | **Taunt** is never used on a Pokemon already taunted. Before, half of all trainers' Taunts were wasted |
 | 12-24 | Fix | **Doubles:** it no longer pulls a Pokemon out because its own ally's move hit it |
+| 12-25 | Change | Skull Bash hits in one turn now, so it is weighed as an ordinary attack |
 
 Trainers also carry more flags than in vanilla, so more of them play with Evaluate Attack and Expert. And they no longer use bag items, which vanilla's gym leaders did.
 
