@@ -913,6 +913,10 @@ BASIC_ROWS = [
     ("CheckTaunt: into Slowpoke (Oblivious or Own Tempo)", "Gengar", "Slowpoke", "Taunt", None, -10, 0),
     ("CheckTaunt: into a taunted Zigzagoon", "Gengar", "Zigzagoon", "Taunt", _t(t_taunt=3), -10, -10),
     ("CheckTaunt: into a Zigzagoon not taunted", "Gengar", "Zigzagoon", "Taunt", None, 0, 0),
+    ("CheckVenomDrench: into a healthy Zigzagoon", "Gengar", "Zigzagoon", "Venom Drench", None, -10, -10),
+    ("CheckVenomDrench: into a burned Zigzagoon", "Gengar", "Zigzagoon", "Venom Drench", _t(t_status="brn"), -10, -10),
+    ("CheckVenomDrench: into a poisoned Zigzagoon", "Gengar", "Zigzagoon", "Venom Drench", _t(t_status="psn"), 0, 0),
+    ("CheckVenomDrench: into a badly poisoned Zigzagoon", "Gengar", "Zigzagoon", "Venom Drench", _t(t_status="tox"), 0, 0),
     ("CheckCannotSleep: Hypnosis into Hoothoot (Insomnia or Tinted Lens)", "Gengar", "Hoothoot", "Hypnosis",
      None, -10, 0),
     ("CheckCannotSleep: Hypnosis once Tinted Lens is named", "Gengar", "Hoothoot", "Hypnosis",
@@ -960,8 +964,10 @@ BASIC_ROWS = [
     ("CheckClearBodyEffect: Leer into Beldum", "Gengar", "Beldum", "Leer", None, -10, -10),
     ("CheckClearBodyEffect: Leer into Torkoal (White Smoke or Shell Armor)", "Gengar", "Torkoal", "Leer", None, -10, 0),
     ("CheckStatStageImbalance: Psych Up with nothing raised", "Gengar", "Zigzagoon", "Psych Up", None, -10, -10),
-    ("CheckCanForceSwitch: Roar into Octillery (Suction Cups or Sniper)", "Arcanine", "Octillery", "Roar",
-     None, -10, 0),
+    # No species has Suction Cups since Octillery took Mega Launcher in its
+    # place (Ian, 2026-12-25), so the ability is named here.
+    ("CheckCanForceSwitch: Roar once Suction Cups is named", "Arcanine", "Octillery", "Roar",
+     _t(t_revealed="Suction Cups"), -10, -10),
     ("CheckCanRecoverHP: Recover at full HP", "Gengar", "Zigzagoon", "Recover", None, -8, -8),
     ("CheckCannotPoison: Toxic into Clefable (Magic Guard)", "Gengar", "Clefable", "Toxic", None, -10, -10),
     ("CheckCannotPoison: Toxic into Snorlax (Immunity or Thick Fat)", "Gengar", "Snorlax", "Toxic", None, -10, 0),

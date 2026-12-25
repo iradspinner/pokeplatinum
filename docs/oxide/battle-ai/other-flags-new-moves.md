@@ -267,7 +267,7 @@ The effect is the move's battle effect in `res/moves/`; effects up to 276 are Pl
 | Water Shuriken | 29, `MULTI_HIT` | DoubleSlap (its own effect) |
 | Mystical Fire | 71, `LOWER_SP_ATK_HIT` | Mist Ball (its own effect) |
 | Eerie Impulse | 61, `SP_ATK_DOWN_2` | no Platinum move; Sp. Atk down two stages (its own effect) |
-| Venom Drench | 361, `VENOM_DRENCH` | Growl |
+| Venom Drench | 361, `VENOM_DRENCH` | Growl (and Basic scores it -10 into a target that is not poisoned, 2026-12-24) |
 | Geomancy | 318, `CHARGE_TURN_ATK_SP_ATK_SPEED_UP_2` | Dragon Dance |
 | Dazzling Gleam | 0, `HIT` | Tackle (its own effect) |
 | Baby-Doll Eyes | 18, `ATK_DOWN` | Growl (its own effect) |

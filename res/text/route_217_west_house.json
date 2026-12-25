@@ -2,29 +2,32 @@
   "key": 7915,
   "messages": [
     {
-      "id": "Route217WestHouse_Text_IDroppedHM",
+      "id": "Route217WestHouse_Text_ILostMyBoots",
       "en_US": [
         "While I was fighting my way through\n",
-        "the blizzard, I dropped an HM.\r",
-        "If I still had that hidden move\n",
-        "Rock Climb, I’d be able to scale\f",
-        "sheer cliffs..."
+        "the blizzard, I lost my boots.\r",
+        "The snow just wouldn’t let them go.\n",
+        "I had to run home in my socks!\r",
+        "Sharp stones, spikes, sticky webs...\n",
+        "In those boots, nothing on the ground\f",
+        "could stop me."
       ]
     },
     {
-      "id": "Route217WestHouse_Text_YouFoundHM",
+      "id": "Route217WestHouse_Text_YouFoundMyBoots",
       "en_US": [
         "While I was fighting my way through\n",
-        "the blizzard, I dropped an HM.\r",
-        "If I still had that hidden move\n",
-        "Rock Climb, I’d be able to scale\f",
-        "sheer cliffs...\r",
+        "the blizzard, I lost my boots.\r",
+        "The snow just wouldn’t let them go.\n",
+        "I had to run home in my socks!\r",
         "Hey! What’s this?\n",
-        "You found the Hidden Machine?\r",
-        "But I’d already given it up for lost,\n",
-        "and you found it.\r",
-        "It’s yours to keep, my friend.\n",
-        "Make good use of it.\r",
+        "You found my boots?\r",
+        "But I’d given them up for lost,\n",
+        "and you found them.\r",
+        "They’re yours to keep, my friend.\n",
+        "Let one of your Pokémon wear them.\r",
+        "Sharp stones, spikes, sticky webs...\n",
+        "Nothing on the ground gets through.\r",
         "I like your honesty, though.\n",
         "Let me reward you with this.\r"
       ]

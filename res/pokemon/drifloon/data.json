@@ -46,8 +46,7 @@
             [ 19, "MOVE_OMINOUS_WIND" ],
             [ 22, "MOVE_STOCKPILE" ],
             [ 24, "MOVE_TAILWIND" ],
-            [ 27, "MOVE_SWALLOW" ],
-            [ 28, "MOVE_SPIT_UP" ],
+            [ 28, "MOVE_AIR_CUTTER" ],
             [ 33, "MOVE_BATON_PASS" ],
             [ 38, "MOVE_SHADOW_BALL" ]
         ],
@@ -57,7 +56,6 @@
             "TM07",
             "TM10",
             "TM11",
-            "TM21",
             "TM24",
             "TM25",
             "TM27",
@@ -103,7 +101,9 @@
             "MOVE_HAZE",
             "MOVE_HYPNOSIS",
             "MOVE_EXPLOSION",
-            "MOVE_SELFDESTRUCT"
+            "MOVE_SELFDESTRUCT",
+            "MOVE_SWALLOW",
+            "MOVE_SPIT_UP"
         ]
     },
     "evolutions": [

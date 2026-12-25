@@ -30,7 +30,7 @@
     "abilities": [
         "ABILITY_SWIFT_SWIM",
         "ABILITY_CHLOROPHYLL",
-        "ABILITY_WATER_VEIL"
+        "ABILITY_STORM_DRAIN"
     ],
     "safari_flee_rate": 0,
     "body_color": "MON_COLOR_BLUE",
@@ -63,7 +63,6 @@
             "TM13",
             "TM14",
             "TM20",
-            "TM21",
             "TM27",
             "TM41",
             "TM42",

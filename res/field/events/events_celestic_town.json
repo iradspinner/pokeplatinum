@@ -47,14 +47,6 @@
             "z": 521,
             "y": 0,
             "player_facing_dir": "BG_EVENT_DIR_NORTH"
-        },
-        {
-            "script": 8273,
-            "type": 2,
-            "x": 457,
-            "z": 523,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
         }
     ],
     "object_events": [

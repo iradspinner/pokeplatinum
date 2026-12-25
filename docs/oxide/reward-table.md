@@ -45,7 +45,7 @@ Every number from TM01, then the HMs: the move vanilla teaches by it, the move i
 | TM18 | Rain Dance | Scary Face | Barry | Rain Dance left (Ian's removal); new: 50 lines gain it that cannot learn it by level-up, 7 of them lines no boss takes |
 | TM19 | Giga Drain | Giga Drain | Volkner |  |
 | TM20 | Safeguard | Safeguard | Candice |  |
-| TM21 | Frustration | Frustration | Galactic |  |
+| TM21 | Frustration | Aura Sphere | Galactic | Frustration left on 2026-12-25 (Ian): Return is won on the same route |
 | TM22 | SolarBeam | SolarBeam | Maylene |  |
 | TM23 | Iron Tail | Iron Tail | Byron |  |
 | TM24 | Thunderbolt | Thunderbolt | Byron |  |
@@ -233,7 +233,7 @@ The TMs whose split or source changed from the first draft:
 | HM07 | Waterfall | Volkner, gift | Galactic, reward trainer |
 | TM01 | Hydro Pump | Galactic, gift | Galactic, ball |
 | TM14 | Blizzard | HQ, ball | Galactic, ball |
-| TM21 | Frustration | HQ, ball | Galactic, reward trainer |
+| TM21 | Aura Sphere | HQ, ball | Galactic, reward trainer |
 | TM25 | Thunder | HQ, ball | Galactic, gift |
 | TM27 | Return | HQ, ball | Galactic, reward trainer |
 | TM36 | Sludge Bomb | HQ, ball | Galactic, reward trainer |
@@ -339,7 +339,7 @@ One row per TM, by the split it first comes in. A number past 92 is new; a numbe
 | HM07 | Waterfall | Water | Physical | 80 | 100 | strong | 1 | Galactic | reward trainer |
 | TM01 | Hydro Pump | Water | Special | 110 | 80 | strong | 1 | Galactic | ball, Stark Mountain Room 2 |
 | TM14 | Blizzard | Ice | Special | 110 | 70 | strong | 1 | Galactic | ball, Route 226 |
-| TM21 | Frustration | Normal | Physical | varies | 100 | strong | 1 | Galactic | reward trainer |
+| TM21 | Aura Sphere | Fighting | Special | 80 | sure | strong | 1 | Galactic | reward trainer |
 | TM25 | Thunder | Electric | Special | 110 | 70 | strong | 1 | Galactic | gift, Survival Area South House |
 | TM27 | Return | Normal | Physical | varies | 100 | strong | 1 | Galactic | reward trainer |
 | TM36 | Sludge Bomb | Poison | Special | 90 | 100 | strong | 1 | Galactic | reward trainer |
@@ -485,7 +485,7 @@ Each is optional (the census reads it as avoidable or off the story path) and gi
 | TM22 SolarBeam | Maylene | Ruin Maniac Calvin | Route 215 | 2.3 |
 | TM40 Aerial Ace | Maylene | Jogger Scott | Route 215 | 2.3 |
 | TM72 Avalanche | Wake | Lady Melissa | Route 212 North | 2.3 |
-| TM21 Frustration | Galactic | Ace Trainer Deanna | Route 225 | 3.2 |
+| TM21 Aura Sphere | Galactic | Ace Trainer Deanna | Route 225 | 3.2 |
 | TM27 Return | Galactic | Ace Trainer Quinn | Route 225 | 3.2 |
 | TM70 Outrage | Galactic | Ace Trainer Deanna | Route 225 | Outrage, strong since the rework (140, one turn, half as recoil): one copy, a second reward from Ace Trainer Deanna in Galactic's split, the first its power allows (Ian, 2026-10-07) |
 | TM86 Grass Knot | Galactic | Bird Keeper Geneva | Route 226 | 2.8 |
@@ -538,7 +538,7 @@ A strong TM comes no earlier than the split each flagged line that learns it has
 - Fly: Arceus, Articuno, Chatot, Moltres, Togekiss, Volcarona, Zapdos
 - Focus Blast: Alakazam, Ampharos, Annihilape, Arceus, Armarouge, Charizard, Cinccino, Darkrai and 29 more
 - Foul Play: Abra, Alakazam, Alolan Ninetales, Ambipom, Arceus, Darkrai, Delphox, Haunter and 13 more
-- Frustration: Abra, Absol, Alakazam, Ampharos, Arceus, Armaldo, Articuno, Blastoise and 70 more
+- Frustration (until 2026-12-25): Abra, Absol, Alakazam, Ampharos, Arceus, Armaldo, Articuno, Blastoise and 70 more
 - Giga Impact: Absol, Alakazam, Alolan Ninetales, Ampharos, Arboliva, Arceus, Armaldo, Articuno and 95 more
 - Hydro Pump: Arceus, Castform, Dhelmise, Feraligatr, Floatzel, Grapploct, Hisuian Goodra, Kabutops and 7 more
 - Hyper Beam: Absol, Alakazam, Alolan Ninetales, Ampharos, Arboliva, Arceus, Armaldo, Articuno and 96 more

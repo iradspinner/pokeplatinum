@@ -2205,7 +2205,7 @@ VisibleItems_Entry426:
     SetVarFromValue VAR_0x8009, 1
     GoTo VisibleItems_Entry468
 VisibleItems_Entry427:
-    SetVarFromValue VAR_0x8008, ITEM_LUM_BERRY
+    SetVarFromValue VAR_0x8008, ITEM_HEAVY_DUTY_BOOTS
     SetVarFromValue VAR_0x8009, 1
     GoTo VisibleItems_Entry468
 VisibleItems_Entry428:

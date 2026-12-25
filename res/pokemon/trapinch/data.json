@@ -55,7 +55,6 @@
             "TM10",
             "TM15",
             "TM19",
-            "TM21",
             "TM22",
             "TM26",
             "TM27",
@@ -84,7 +83,8 @@
             "MOVE_FURY_CUTTER",
             "MOVE_MUD_SHOT",
             "MOVE_SANDSTORM",
-            "MOVE_ANCIENT_POWER"
+            "MOVE_ANCIENT_POWER",
+            "MOVE_BOOMBURST"
         ]
     },
     "evolutions": [

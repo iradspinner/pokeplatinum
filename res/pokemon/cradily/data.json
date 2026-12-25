@@ -54,8 +54,7 @@
             [ 61, "MOVE_LIQUIDATION" ],
             [ 63, "MOVE_LOW_SWEEP" ],
             [ 66, "MOVE_STOCKPILE" ],
-            [ 67, "MOVE_SPIT_UP" ],
-            [ 68, "MOVE_SWALLOW" ],
+            [ 67, "MOVE_RECOVER" ],
             [ 69, "MOVE_GIGA_DRAIN" ],
             [ 71, "MOVE_BODY_SLAM" ]
         ],
@@ -65,7 +64,6 @@
             "TM10",
             "TM15",
             "TM19",
-            "TM21",
             "TM22",
             "TM26",
             "TM27",

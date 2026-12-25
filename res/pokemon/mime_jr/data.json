@@ -55,7 +55,7 @@
             [ 33, "MOVE_MYSTICAL_POWER" ],
             [ 36, "MOVE_TRICK" ],
             [ 39, "MOVE_PSYCHIC" ],
-            [ 43, "MOVE_ROLE_PLAY" ],
+            [ 43, "MOVE_DAZZLING_GLEAM" ],
             [ 46, "MOVE_BATON_PASS" ],
             [ 50, "MOVE_SAFEGUARD" ]
         ],
@@ -67,7 +67,6 @@
             "TM12",
             "TM16",
             "TM20",
-            "TM21",
             "TM22",
             "TM24",
             "TM25",

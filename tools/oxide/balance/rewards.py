@@ -814,6 +814,10 @@ RESPLIT = {"ITEM_EJECT_BUTTON": "Byron", "ITEM_RED_CARD": "Byron"}
 # is Route 210 North's Black Belt, the one the player can reach (2026-12-22).
 REGIVEN = {"ITEM_TM55": ("Byron", "MAP_HEADER_ROUTE_210_NORTH")}
 
+# Places the approved table filled that ADDED now fills with something better,
+# so their old row goes: {(map, what the place held in vanilla)}.
+GIVEN_OVER = {("MAP_HEADER_ROUTE_217", "ITEM_HM08")}
+
 # Items the table never held, placed where Ian chose (2026-10-13). They
 # were placed while the 46 spare flags of the day were all taken, so each
 # reuses a flag: a ball that held something else, or a trainer that already
@@ -860,6 +864,16 @@ ADDED = [
     Row("ITEM_TOXIC_ORB", "1", "trainer", "Barry", "MAP_HEADER_VICTORY_ROAD_2F", "", "",
         "TRAINER_VETERAN_CLAYTON", "", "held item, for his Lickilicky's line, which has Poison Heal "
         "(Ian, 2026-12-22: late game)"),
+    # Off wild Pokemon, so each has one home (Ian, 2026-12-24).
+    Row("ITEM_DRAGON_SCALE", "1", "trainer", "Byron", "MAP_HEADER_ROUTE_213", "", "", "TRAINER_SWIMMER_EVAN", "",
+        "evolution item, off wild Pokemon (Ian, 2026-12-24), for Seadra; his ace is a Kingdra"),
+    Row("ITEM_DEEPSEATOOTH", "1", "trainer", "Byron", "MAP_HEADER_ROUTE_213", "", "", "TRAINER_SWIMMER_SHELTIN", "",
+        "evolution item, off wild Pokemon (Ian, 2026-12-24), for Clamperl to Huntail; his ace is a Sharpedo"),
+    Row("ITEM_DEEPSEASCALE", "1", "trainer", "Byron", "MAP_HEADER_ROUTE_213", "", "", "TRAINER_SWIMMER_MARY", "",
+        "evolution item, off wild Pokemon (Ian, 2026-12-24), for Clamperl to Gorebyss; her team is the sea's beauties"),
+    Row("ITEM_HEAVY_DUTY_BOOTS", "1", "ball", "Candice", "MAP_HEADER_ROUTE_217", "LOCALID_ITEM_HM08",
+        "ITEM_LUM_BERRY", "", "", "held item, very strong in the right fight; the boots the hiker in Route 217's "
+        "west cabin lost in the blizzard, where Rock Climb lay in vanilla (Ian, 2026-12-25)"),
 ]
 
 
@@ -896,7 +910,7 @@ def frozen_rows():
     for it, (split, map_) in REGIVEN.items():
         old = next(r for r in rows if r.reward == it and r.kind == "gift")
         rows[rows.index(old)] = old._replace(split=split, map=map_)
-    rows += ADDED
+    rows = [r for r in rows if (r.map, r.replaces) not in GIVEN_OVER] + ADDED
     rows.sort(key=lambda r: (si(r.split), r.kind, r.map, r.reward))
     return rows
 

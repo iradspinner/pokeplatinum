@@ -122,6 +122,11 @@ scene("Flame Orb from Trey", ("volkner@route_222_gate_to_sunyshore_city", "route
       "&RICH_BOY_TREY &RICH_BOY_TREY", beats=["TRAINER_RICH_BOY_TREY"], gets={"ITEM_FLAME_ORB": 1})
 scene("Toxic Orb from Clayton", ("cynthia", "victory_road_2f", 23, 27, "down"), "&VETERAN_CLAYTON &VETERAN_CLAYTON",
       beats=["TRAINER_VETERAN_CLAYTON"], gets={"ITEM_TOXIC_ORB": 1})
+# The hiker's words change only once his boots are found, and he pays for them once.
+scene("the hiker's boots lost on Route 217", ("candice", "route_217_west_house", 4, 7, "up"),
+      "&HIKER !lost %4,8 &ITEM_HM08 !boots %293,311 &HIKER !found &HIKER",
+      says=["run home in my socks", "could stop me", "You found my boots?"], after={"You found my boots?": "could stop me"},
+      gets={"ITEM_HEAVY_DUTY_BOOTS": 1, "ITEM_ICICLE_PLATE": 1})
 scene("Ability Patch and TM64 from Jose", ("volkner", "route_228", 777, 330, "up"), "&ACE_TRAINER_JOSE &ACE_TRAINER_JOSE",
       beats=["TRAINER_ACE_TRAINER_JOSE"], gets={"ITEM_ABILITY_PATCH": 1, "ITEM_TM64": 1})
 # Evan and Mary float side by side, so one tile brings both, and each prize still comes. Haley and
@@ -354,6 +359,8 @@ FLY = "x wait down wait a wait*3 a wait*2 down wait a wait*4 "         # the fir
 scene("Cynthia, the Hall of Fame and the reload", ("cynthia@pokemon_league_champion_room", "pokemon_league_champion_room", 8, 13, "up"),
       "play*4 %8,4 %6,10 " + FLY + "right wait right wait up wait a wait*5 %177,842 @12,4 up a wait*2 a wait down*4 a wait*2 down*3 a wait*3 a wait*2 b wait*3",
       beats=["TRAINER_CHAMPION_CYNTHIA"], says=["Satoru Iwata", "Sandgem Town", "Hall of Fame", "OT/"], never=["corrupted"], ends="sandgem_town_pokecenter_1f")
+scene("Flint's room starts in harsh sun", ("cynthia@pokemon_league_flint_room", "pokemon_league_flint_room", 8, 9, "up"), "wait !ash ~FLINT",
+      beats=["TRAINER_ELITE_FOUR_FLINT"], says=["The sunlight turned harsh!"], never=["Drought"])
 scene("Dig out of a cave", ("gardenia", "oreburgh_city", 282, 775, "down"), "wait x wait down a wait*2 a wait down a wait*8", ends="oreburgh_city",
       party=[("SPECIES_GARCHOMP", ["MOVE_DIG", "MOVE_TACKLE"], None)])
 
@@ -521,6 +528,7 @@ for _pick, _trainer, _team in (("PIPLUP", "TURTWIG", ("GRENINJA", "TURTONATOR"))
           "right*2 play right*3", starter="SPECIES_" + _pick, says=["sent out STARAPTOR"] + [f"sent out {m}" for m in _team])
 scene("Eterna City to Route 205 and back", ("fantina@eterna_city", "eterna_city", 291, 533, "left"), "left*10 wait !west right*10 wait !east", ends="eterna_city", at=(291, 533), beats=[])
 scene("Route 212 South to Pastoria and back", ("wake@pastoria_city", "route_212_south", 572, 848, "right"), "right*10 wait !east left*10 wait !west", ends="route_212_south", at=(572, 848), beats=[])
+scene("the King's Rock hidden in Pastoria", ("wake@pastoria_city", "pastoria_city", 582, 857, "right"), "talk", gets={"ITEM_KINGS_ROCK": 1})
 
 
 def three_fell(made, level, trainer):

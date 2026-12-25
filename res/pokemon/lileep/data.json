@@ -49,15 +49,13 @@
             [ 40, "MOVE_BLOCK" ],
             [ 50, "MOVE_ENERGY_BALL" ],
             [ 57, "MOVE_STOCKPILE" ],
-            [ 58, "MOVE_SPIT_UP" ],
-            [ 59, "MOVE_SWALLOW" ]
+            [ 58, "MOVE_RECOVER" ]
         ],
         "by_tm": [
             "TM06",
             "TM09",
             "TM10",
             "TM19",
-            "TM21",
             "TM22",
             "TM27",
             "TM36",

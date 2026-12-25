@@ -9689,6 +9689,12 @@
         "The foe’s {STRVAR_1 1, 0, 0} was afflicted\n",
         "with an infestation!"
       ]
+    },
+    {
+      "id": "BattleStrings_Text_TidyingUpIsComplete",
+      "en_US": [
+        "Tidying up is complete!"
+      ]
     }
   ]
 }

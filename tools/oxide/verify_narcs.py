@@ -539,6 +539,8 @@ REWORK_RECHARGE_TO_RECOIL = {63, 416, 439, 459}
 REWORK_STARTER_ULTIMATES = {307, 308, 338}
 # Sky Attack.
 REWORK_SKY_ATTACK = {143}
+# Skull Bash (Ian, 2026-12-25).
+REWORK_SKULL_BASH = {130}
 # Dig and Dive.
 REWORK_DIG_DIVE = {91, 291}
 # The two to five hit moves below 25 a hit: Double Slap, Comet Punch, Fury
@@ -743,6 +745,12 @@ DIVERGED = {
         },
         {
             "offsets": (0, 1, 3),  # effect, power
+            "members": REWORK_SKULL_BASH,
+            "why": "Skull Bash in one turn at 95 power, raising Defense as it lands "
+                   "(Ian, 2026-12-25)",
+        },
+        {
+            "offsets": (0, 1, 3),  # effect, power
             "members": REWORK_DIG_DIVE,
             "why": "Dig at 60 and Dive at 80 as plain one turn hits (the move reworks, "
                    "Ian, 2026-10-06)",
@@ -884,7 +892,8 @@ APPENDED = {
                                                "(element 3's 159 and Meloetta)"),
     "poketool/pokegra/height.narc": (640, "four for each of the 160 new species "
                                          "(element 3's 159 and Meloetta)"),
-    "itemtool/itemdata/item_icon.narc": (94, "a sprite and a palette for each of element 7's 46 new items and the Ice Stone"),
+    "itemtool/itemdata/item_icon.narc": (96, "a sprite and a palette for each of element 7's 46 new items, the Ice Stone and "
+                                              "the Heavy-Duty Boots"),
     "poketool/pokegra/pl_otherpoke.narc": (8, "back, front, normal and shiny palettes of Arceus's "
                                               "Fairy form (element 7's Pixie Plate), then the "
                                               "same four of Meloetta's Pirouette"),
@@ -972,6 +981,12 @@ PERSONAL_ABILITIES_DIVERGED = {
     99: ((52, 125), "Kingler: Hyper Cutter and Sheer Force; Shell Armor is hidden (Ian, 2026-09-29)"),
     471: ((246, 246), "Glaceon: Ice Scales in place of Snow Cloak (Ian, 2026-12-24)"),
     472: ((52, 8), "Gliscor: Hyper Cutter and Sand Veil, as Gligar (Ian, 2026-12-23)"),
+    # The abilities nobody used, each approved by name (Ian, 2026-12-25).
+    118: ((33, 31), "Goldeen: Swift Swim and Lightning Rod, as Seaking (Ian, 2026-12-25)"),
+    119: ((33, 31), "Seaking: Swift Swim and Lightning Rod, moved up from hidden (Ian, 2026-12-25)"),
+    224: ((178, 97), "Octillery: Mega Launcher in place of Suction Cups, and Sniper (Ian, 2026-12-25)"),
+    367: ((33, 173), "Huntail: Swift Swim and Strong Jaw (Ian, 2026-12-25)"),
+    441: ((113, 244), "Chatot: Scrappy and Punk Rock (Ian, 2026-12-25)"),
 }
 
 

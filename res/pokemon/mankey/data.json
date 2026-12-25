@@ -62,7 +62,6 @@
             "TM12",
             "TM17",
             "TM18",
-            "TM21",
             "TM23",
             "TM24",
             "TM25",
@@ -116,7 +115,8 @@
             "MOVE_CLOSE_COMBAT",
             "MOVE_FINAL_GAMBIT",
             "MOVE_ENDURE",
-            "MOVE_ACROBATICS"
+            "MOVE_ACROBATICS",
+            "MOVE_ZEN_HEADBUTT"
         ]
     },
     "evolutions": [

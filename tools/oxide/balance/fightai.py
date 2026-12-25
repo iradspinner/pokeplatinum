@@ -104,6 +104,7 @@ RAISES = {
     "SP_ATK_SP_DEF_UP": ("spa", ("spd",), False), "ATK_SPD_UP": ("atk", ("spe",), True),
     "ATK_ACC_UP": ("atk", ("acc",), False), "SP_ATK_SP_DEF_SPEED_UP": ("spa", ("spd", "spe"), True),
     "ATK_DEF_ACC_UP": ("atk", ("def", "acc"), False), "SPEED_UP_2_ATK_UP": ("atk", ("spe",), True),
+    "TIDY_UP": ("atk", ("spe",), True),
     "ATK_SP_ATK_SPEED_UP_2_DEF_SP_DEF_DOWN": ("atk", ("spa", "spe"), True),
     "ATK_SP_ATK_UP": ("atk", ("spa",), False),
     "ATK_SP_ATK_SPEED_UP_2_LOSE_HALF_MAX_HP": ("atk", ("spa", "spe"), True),
@@ -129,7 +130,7 @@ NONSTANDARD = {"BIDE", "CHARGE_TURN_HIGH_CRIT", "HALVE_HP", "40_DAMAGE_FLAT", "R
 # Status effects element 4 added whose effect is not written yet (442 to 456).
 UNWRITTEN = {"ADD_THIRD_TYPE_GHOST", "ADD_THIRD_TYPE_GRASS", "APPLY_TERRAINS",
              "CHANGE_TO_PSYCHIC_TYPE", "DECORATE", "ION_DELUGE", "POWDER", "QUASH",
-             "SET_ABILITY_TO_SIMPLE", "SHED_TAIL", "STUFF_CHEEKS", "TIDY_UP", "TOXIC_THREAD",
+             "SET_ABILITY_TO_SIMPLE", "SHED_TAIL", "STUFF_CHEEKS", "TOXIC_THREAD",
              "WEATHER_SNOW"}
 
 
@@ -950,6 +951,8 @@ def _basic_effect(b, u, t, mv):
         if t.taunt:
             return -10
         return -10 if not mold(u, t) and ability_of(b, u, t) == "Oblivious" else 0
+    if e == "VENOM_DRENCH":                                         # Basic_CheckVenomDrench
+        return 0 if t.status in ("psn", "tox") else -10
     return 0
 
 
