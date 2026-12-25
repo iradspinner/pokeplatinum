@@ -49,8 +49,9 @@ input{font-size:16px;width:100%;min-height:46px;padding:0 12px;border:1px solid 
 .mon .mv button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;border:1px solid var(--line);border-radius:4px;background:var(--pan);padding:6px 9px;line-height:1.3;min-height:48px}
 .mon .mv button[aria-pressed=true]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
 .mon .mv small{color:var(--mut);font-variant-numeric:tabular-nums}
-.sum{margin:14px 0 22px;padding:14px 16px;background:var(--pan);border-radius:6px}
+.sum{margin:14px 0 12px;padding:14px 16px;background:var(--pan);border-radius:6px}
 .sum strong{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums}
+.who{margin:0 0 22px;max-width:76ch}
 .flag{background:var(--pan);border-radius:6px;padding:16px;margin-top:12px}
 .flag>.top{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-bottom:8px}
 .rng{color:var(--mut);font-variant-numeric:tabular-nums}
@@ -88,7 +89,7 @@ td:first-child{font-weight:500}
 <div class="combo"><label class="lab" for="mq">Move</label><input id="mq" type="text" placeholder="Growl, Protect, Taunt" autocomplete="off"><ul id="ml" hidden></ul></div>
 <div class="combo"><label class="lab" for="tq">Trainer <span class="mut" style="font-weight:400">(sets the flags)</span></label><input id="tq" type="text" placeholder="Volkner, Barry, Galactic Grunt" autocomplete="off"><ul id="tl" hidden></ul></div>
 <div><div class="row"><span class="lab" id="fl">AI flags</span><span><button class="txt" id="usual">Usual three</button> &nbsp; <button class="txt" id="none">Clear</button></span></div><div class="chips" id="flags" role="group" aria-labelledby="fl"></div></div>
-<div><span class="lab" id="bl">Battle</span><div class="seg" id="mode" role="group" aria-labelledby="bl"><button data-m="0">Single</button><button data-m="1">Double, at you</button><button data-m="2">Double, at its partner</button></div></div>
+<div><span class="lab" id="bl">Battle</span><div class="seg" id="mode" role="group" aria-labelledby="bl"><button data-m="0">Single</button><button data-m="1">Double, at the player</button><button data-m="2">Double, at its ally</button></div></div>
 <div id="team"></div>
 </div>
 <div id="out" aria-live="polite"><p class="mut">Loading the rules.</p></div>
@@ -155,9 +156,10 @@ function draw(){
   out.append(el('p','mut',facts.join(', ')+(M.v?'.':'. New in Oxide, so there is no Platinum rule to compare.')));
   const s=el('div','sum'),r=range(m);
   s.append(r[0]==r[1]?'With these flags the score is always ':'It starts at 100. With these flags it ends no lower than ',el('strong','',r[0]==r[1]?`${r[0]}`:`${r[0]}`));if(r[0]!=r[1])s.append(' and no higher than ',el('strong','',`${r[1]}`));s.append('.');
-  s.append(' The highest of its four moves is used. In the rules, the user is the AI\u2019s Pokemon and the target is '+(st.mode==2?'its partner.':'yours.'));
-  if(st.mode==2)s.append(' It aims at its own partner only at 100 or more, and only if that beats its best move on you.');
+  s.append(' The highest of its four moves is used.');
+  if(st.mode==2)s.append(' It aims at its ally only at 100 or more, and only if that beats its best move on the player\u2019s Pokemon.');
   out.append(s);
+  out.append(el('p','mut who','The trainer\u2019s Pokemon is the one the AI is choosing this move for. '+['The player\u2019s Pokemon is the one it faces.','The player\u2019s Pokemon is the one the move is aimed at. An ally is the other Pokemon on the same side of the field.','The trainer\u2019s ally Pokemon is the other one on its side of the field, and here the move is aimed at it.'][st.mode]));
   const quiet=[],off=[];
   for(let f=0;f<nf();f++){
     const R=ruleOf(m,f),was=oldOf(m,f),has=R[2].length;
@@ -180,7 +182,7 @@ function team(){
   const[label,sp,flags,dbl,party]=D.trainers[st.trainer],h=el('div','row');
   h.append(el('h3','',label));const x=el('button','txt','Remove');x.onclick=()=>{st.trainer=null;$('#tq').value='';all()};h.append(x);box.append(h);
   const own=D.flags.filter((_,f)=>flags>>f&1).map(f=>f[1]).join(', ')||'no flags';
-  box.append(el('p','mut',`${D.splits[sp]} split, ${dbl==1?'double battle':dbl==2?'fights beside another trainer':'single battle'}. Flags: ${own}.`+(flags!=st.flags?' You have changed them.':'')));
+  box.append(el('p','mut',`${D.splits[sp]} split, ${dbl==1?'double battle':dbl==2?'a double battle beside another trainer':'single battle'}. Flags: ${own}.`+(flags!=st.flags?' The flags above have been changed.':'')));
   if(flags!=st.flags){const b=el('button','txt','Put their flags back');b.onclick=()=>{st.flags=flags;all()};box.append(b)}
   for(const[n,lv,item,ab,mv]of party){
     const d=el('div','mon');d.append(el('b','',n),` ${lv}`,el('span','mut',[item,ab].filter(Boolean).map(z=>', '+z).join('')));
@@ -190,7 +192,7 @@ function team(){
 function flagView(){
   const c=$('#fpick');c.textContent='';D.flags.forEach(([,n],f)=>{const b=el('button','chip',n);b.setAttribute('aria-pressed',String(f==st.flag));b.onclick=()=>{st.flag=f;flagView()};c.append(b)});
   const o=$('#fout'),f=st.flag;o.textContent='';o.append(el('h2','',D.flags[f][1]),el('p','',(SAYS[D.flags[f][1]]||'')+'.'));
-  const modes=el('div','seg');modes.style.maxWidth='520px';['Single','Double, at you','Double, at its partner'].forEach((t,m)=>{const b=el('button','',t);b.setAttribute('aria-pressed',String(m==st.mode));b.onclick=()=>{st.mode=m;all();flagView()};modes.append(b)});o.append(modes);
+  const modes=el('div','seg');modes.style.maxWidth='520px';['Single','Double, at the player','Double, at its ally'].forEach((t,m)=>{const b=el('button','',t);b.setAttribute('aria-pressed',String(m==st.mode));b.onclick=()=>{st.mode=m;all();flagView()};modes.append(b)});o.append(modes);
   const by=new Map;D.moves.forEach((M,i)=>{const r=M.r[st.mode*nf()+f];if(D.rules[r][2].length)(by.get(r)||by.set(r,[]).get(r)).push(i)});
   const gs=[...by].sort((a,b)=>b[1].length-a[1].length),n=gs.reduce((s,g)=>s+g[1].length,0);
   o.append(el('p','mut',n?`It has a rule for ${n} of ${D.moves.length} moves, in ${gs.length} different set${gs.length>1?'s':''}. Moves that share the same rules are together.`:'It has no rule here.'));

@@ -46,6 +46,9 @@ FLAGS = [
     ("harass", "Harassment", "Harrassment_Main"),
 ]
 MODES = ("singles", "doubles", "partner")
+# What the script reads from a single battle's two empty slots.
+EMPTY_LOADS = {"CheckBattlerAbility": "AI_UNKNOWN", "LoadBattlerAbility": "ABILITY_NONE", "FlagBattlerIsType": "AI_NOT_HAVE"}
+RANKED = " in the Speed order of all on the field"
 
 
 # ---------------------------------------------------------------- reading
@@ -210,6 +213,21 @@ class Game:
         return eff in self.alt_power or move in self.computed \
             or (m["power"] > 1 and eff not in self.no_calc)
 
+    @staticmethod
+    def empty_slot(name, a):
+        """What a yes or no question gets from an empty slot: no HP, no moves, no item, nothing on it."""
+        if name.startswith("IfHPPercent"):
+            n = int(a[1])
+            return {"EqualTo": n == 0, "NotEqualTo": n != 0, "LessThan": n > 0, "GreaterThan": False}[name[11:]]
+        if name in ("IfMoveKnown", "IfMoveEffectKnown", "IfStatus", "IfVolatileStatus", "IfMoveEffect",
+                "IfHoldEffectActive"):
+            return False
+        if name in ("IfMoveNotKnown", "IfMoveEffectNotKnown", "IfNotStatus", "IfNotVolatileStatus", "IfNotMoveEffect"):
+            return True
+        if name == "IfHeldItemEqualTo":
+            return a[1] == "ITEM_NONE"
+        return None
+
     # ------------------------------------------------------ walking the script
 
     def rules(self, move, flag, mode):
@@ -314,8 +332,11 @@ class Game:
                 # A single battle's other two slots are marked empty, with 0 HP.
                 if name == "IfBattlerFainted":
                     return go(to, loaded)
-                if name == "IfHPPercentEqualTo":
-                    return go(to if a[1] == "0" else pc + 1, loaded)
+                known = self.empty_slot(name, a)
+                if known is not None:
+                    return go(to if known else pc + 1, loaded)
+                if name in EMPTY_LOADS:
+                    return go(pc + 1, const(EMPTY_LOADS[name]))
             if name in ("IfMoveEffectKnown", "IfMoveEffectNotKnown") and a[1] not in self.by_effect:
                 # No move has this effect, so nobody can know one.
                 return go(to if name == "IfMoveEffectNotKnown" else pc + 1, loaded)
@@ -335,6 +356,8 @@ class Game:
                 if move == "MOVE_WEATHER_BALL" and self.oxide:
                     return go(pc + 1, ("val", ("weatherball",), frozenset()))
                 return go(pc + 1, const(typ))
+            if not doubles and name == "LoadTypeFrom" and "_PARTNER_" in a[0]:
+                return go(pc + 1, const("TYPE_NORMAL"))
             if name == "LoadBattleType":
                 return go(pc + 1, ("types",))
             if name in ("FlagMoveDamageScore", "CheckIfHighestDamageWithPartner"):
@@ -399,8 +422,12 @@ def title(const, prefix):
     return " ".join(small.get(w, w) if i else w for i, w in enumerate(words))
 
 
-WHO = {"AI_BATTLER_ATTACKER": "the user", "AI_BATTLER_DEFENDER": "the target",
-    "AI_BATTLER_ATTACKER_PARTNER": "the user's partner", "AI_BATTLER_DEFENDER_PARTNER": "the target's partner"}
+# Ian's words (2026-12-25): a side is always named, never "you", "the user" or
+# "a teammate". The trainer's Pokemon is the one the AI is choosing a move for,
+# and an ally is only ever the other Pokemon on the same side in a double battle.
+MINE, YOURS = "the trainer's Pokemon", "the player's Pokemon"
+MY_ALLY, YOUR_ALLY = "the trainer's ally Pokemon", "the player's ally Pokemon"
+SLOTS = {"ATTACKER": MINE, "DEFENDER": YOURS, "ATTACKER_PARTNER": MY_ALLY, "DEFENDER_PARTNER": YOUR_ALLY}
 STAT = {"HP": "HP", "ATTACK": "Attack", "DEFENSE": "Defense", "SPEED": "Speed", "SP_ATTACK": "Sp. Atk",
     "SP_DEFENSE": "Sp. Def", "ACCURACY": "accuracy", "EVASION": "evasion"}
 MULTI = {"TYPE_MULTI_IMMUNE": "0x", "TYPE_MULTI_QUARTER_DAMAGE": "1/4x", "TYPE_MULTI_HALF_DAMAGE": "1/2x",
@@ -442,16 +469,23 @@ def join(items, word="or"):
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + f" {word} " + items[-1]
 
 
-def poss(who):
-    return who + "'s"
-
-
 class Phrases:
     """Turns one condition into English, plain or denied."""
 
     def __init__(self, game):
         self.g = game
         self.lists = {}
+        self.mode = "singles"
+
+    def who(self, slot):
+        """Whose Pokemon a slot of the script is. Aimed at its own side, the target is the ally."""
+        slot = slot.replace("AI_BATTLER_", "")
+        if self.mode == "partner" and slot == "DEFENDER":
+            return MY_ALLY
+        return SLOTS[slot]
+
+    def side(self, slot):
+        return "the player" if self.who(slot) in (YOURS, YOUR_ALLY) else "the trainer"
 
     def one_of(self, table, yes):
         names = self.table(table)
@@ -494,43 +528,45 @@ class Phrases:
     def __call__(self, c, yes=True):
         name, a = c[0], c[1:]
         no = "" if yes else "not "
+        who = self.who(a[0]) if a and str(a[0]).startswith("AI_BATTLER_") else None
+        target = self.who("DEFENDER")
 
         if name == "val":
             return self.value(a[0], a[1], a[2], yes)
         if name == "drawn":
-            return ("the user has neither Normalize nor an unopposed Mold Breaker" if yes else
-                "the user has Normalize, or Mold Breaker with no Ability Shield on the field")
+            return (f"{MINE} has neither Normalize nor an unopposed Mold Breaker" if yes else
+                f"{MINE} has Normalize, or Mold Breaker with no Ability Shield on the field")
         if name == "raised":
             ab = join([x for x, on in (("Prankster", a[0]), ("a working Gale Wings", a[1])) if on])
-            return f"the user {'has' if yes else 'does not have'} {ab}"
+            return f"{MINE} {'has' if yes else 'does not have'} {ab}"
         if name == "darkprank":
-            return ("the user has Prankster and the target is a Dark type" if yes else
-                "the user lacks Prankster, or the target is not a Dark type")
+            return (f"{MINE} has Prankster and {target} is a Dark type" if yes else
+                f"{MINE} lacks Prankster, or {target} is not a Dark type")
         if name == "IfMoldBreakerIgnores":
-            return (f"the user has Mold Breaker and {WHO[a[0]]} has no Ability Shield" if yes else
-                f"the user has no Mold Breaker, or {WHO[a[0]]} holds an Ability Shield")
+            return (f"{MINE} has Mold Breaker and {who} has no Ability Shield" if yes else
+                f"{MINE} has no Mold Breaker, or {who} holds an Ability Shield")
         if name == "IfMoveEffectivenessEquals":
-            return f"the move is {no}{MULTI[a[0]]} on the target"
+            return f"the move is {no}{MULTI[a[0]]} on {target}"
         if name == "IfPartnerEffectivenessEquals":
-            return f"the move is {no}{MULTI[a[0]]} on the user's partner"
+            return f"the move is {no}{MULTI[a[0]]} on {MY_ALLY}"
         if name == "IfCurrentMoveKills":
-            return f"the AI's damage estimate {'KOs' if yes else 'does not KO'} the target"
+            return f"the AI's damage estimate {'KOs' if yes else 'does not KO'} {target}"
         if name.startswith("IfHPPercent"):
-            who, n, op = poss(WHO[a[0]]), int(a[1]), name[len("IfHPPercent"):]
+            n, op = int(a[1]), name[len("IfHPPercent"):]
             if op == "EqualTo":
                 if n == 100:
-                    return f"{who} HP is {'full' if yes else 'not full'}"
+                    return f"{who} is {no}at full HP"
                 if n == 0:
-                    return f"{who} HP is {'0' if yes else 'above 0'}%"
-                return f"{who} HP is {no}{n}%"
+                    return f"{who} has {'no HP' if yes else 'HP'} left"
+                return f"{who} is {no}at {n}% HP"
             if op == "LessThan":
-                return f"{who} HP is " + (f"under {n}%" if yes else f"{n}% or more")
-            return f"{who} HP is " + (f"over {n}%" if yes else f"{n}% or less")
+                return f"{who} is " + (f"below {n}% HP" if yes else f"at {n}% HP or more")
+            return f"{who} is " + (f"above {n}% HP" if yes else f"at {n}% HP or less")
         if name.startswith("IfStatStage"):
-            who, stat, n, op = poss(WHO[a[0]]), STAT[a[1][len("BATTLE_STAT_"):]], int(a[2]), name[len("IfStatStage"):]
-            s = f"{who} {stat} is "
+            stat, n, op = STAT[a[1][len("BATTLE_STAT_"):]], int(a[2]), name[len("IfStatStage"):]
+            s = f"{who} has its {stat} at "
             if op == "EqualTo":
-                return s + no + stage(n)
+                return s + ("" if yes else "anything but ") + stage(n)
             low = op == "LessThan"
             # "less than n" is "n - 1 or lower"; its denial is "n or higher".
             if low == yes:
@@ -540,17 +576,17 @@ class Phrases:
             return s + ("+6" if n == 12 else f"{stage(n)} or higher")
         if name == "IfStatus":
             if a[1] == "MON_CONDITION_ANY":
-                return f"{WHO[a[0]]} has {'a' if yes else 'no'} status condition"
-            return f"{WHO[a[0]]} is {no}{CONDITION[a[1]]}"
+                return f"{who} has {'a' if yes else 'no'} status condition"
+            return f"{who} is {no}{CONDITION[a[1]]}"
         if name == "IfVolatileStatus":
-            return f"{WHO[a[0]]} is {no}{VOLATILE[a[1][len('VOLATILE_CONDITION_'):]]}"
+            return f"{who} is {no}{VOLATILE[a[1][len('VOLATILE_CONDITION_'):]]}"
         if name == "IfMoveEffect":
             if a[1] == "MOVE_EFFECT_ABILITY_SUPPRESSED":
-                return f"{poss(WHO[a[0]])} ability {'has' if yes else 'has not'} been suppressed (Gastro Acid)"
-            return f"{WHO[a[0]]} is {no}{EFFECT[a[1][len('MOVE_EFFECT_'):]]}"
+                return f"the ability of {who} {'has' if yes else 'has not'} been suppressed (Gastro Acid)"
+            return f"{who} is {no}{EFFECT[a[1][len('MOVE_EFFECT_'):]]}"
         if name == "IfSideCondition":
             what = title(a[1], "SIDE_CONDITION_").replace("Future Sight", "Future Sight on its way")
-            return f"{poss(WHO[a[0]])} side has {'' if yes else 'no '}{what}"
+            return f"{self.side(a[0])}'s side has {'' if yes else 'no '}{what}"
         if name == "IfMoveKnown":
             return self.knows(a[0], self.g.name(a[1]), yes)
         if name == "IfMoveEffectKnown":
@@ -558,67 +594,76 @@ class Phrases:
         if name == "IfSpeedCompareEqualTo":
             k = a[0][len("COMPARE_SPEED_"):]
             if k == "FASTER":
-                return "the user is " + ("faster" if yes else "slower") + " (a speed tie is a coin flip)"
+                return f"{MINE} is {'faster' if yes else 'slower'} than {target} (a Speed tie is a coin flip)"
             if k == "SLOWER":
-                return "the user is " + ("slower" if yes else "faster, or tied")
-            return ("the two are tied on speed and the AI's coin flip comes up" if yes else
-                "the two are not tied on speed, or the AI's coin flip fails")
+                return f"{MINE} is " + (f"slower than {target}" if yes else f"faster than {target}, or tied")
+            return (f"{MINE} and {target} are tied on Speed and the AI's coin flip comes up" if yes else
+                f"{MINE} and {target} are not tied on Speed, or the AI's coin flip fails")
         if name == "IfFieldConditionsMask":
             s = FIELD[a[0][len("FIELD_CONDITION_"):]]
             return s if yes else s.replace(" is up", " is not up").replace("an Uproar is going", "no Uproar is going")
         if name == "IfBattlerFainted":
-            return f"{WHO[a[0]]} {'has fainted' if yes else 'is still standing'}"
+            return f"{who} {'has fainted' if yes else 'is still standing'}"
         if name == "IfHeldItemEqualTo":
             if a[1] == "ITEM_NONE":
-                return f"{WHO[a[0]]} holds {'no' if yes else 'an'} item"
-            return f"{WHO[a[0]]} {'holds' if yes else 'does not hold'} {self.g.item(a[1])}"
+                return f"{who} holds {'no' if yes else 'an'} item"
+            return f"{who} {'holds' if yes else 'does not hold'} {self.g.item(a[1])}"
         if name == "IfHoldEffectActive":
-            return f"{WHO[a[0]]} {'holds' if yes else 'does not hold'} {HOLD[a[1]]}"
+            return f"{who} {'holds' if yes else 'does not hold'} {HOLD[a[1]]}"
         if name == "IfTargetIsTaunted":
-            return f"the target is {no}taunted"
+            return f"{target} is {no}taunted"
         if name == "IfBattlerUnderEffect":
-            return f"{WHO[a[0]]} is {no}" + {"CHECK_DISABLE": "under Disable", "CHECK_ENCORE": "under Encore",
+            return f"{who} is {no}" + {"CHECK_DISABLE": "under Disable", "CHECK_ENCORE": "under Encore",
                 "CHECK_SALT_CURE": "salted by Salt Cure"}[a[1]]
         if name == "IfPartyMemberStatus":
-            return f"{'a' if yes else 'no'} living teammate on {poss(WHO[a[0]])} bench has a status condition"
+            return f"{'a' if yes else 'no'} living Pokemon on {self.side(a[0])}'s bench has a status condition"
         if name == "IfHasSuperEffectiveMove":
-            return f"the user {'knows a' if yes else 'knows no'} move that is super effective on a foe"
+            return f"{MINE} knows {'a' if yes else 'no'} move that is super effective on " + (
+                YOURS if self.mode == "singles" else "either of the player's Pokemon on the field")
         if name == "IfPartyMemberDealsMoreDamage":
-            return f"{'a' if yes else 'no'} living teammate's best move would do more damage than the user's best move"
+            return (f"{'a' if yes else 'no'} living Pokemon on the trainer's bench has a move that would do more damage "
+                f"than the best move of {MINE}")
         if name == "IfBattlerDealsMoreDamage":
-            return f"{poss(WHO[a[0]])} last move {'would do' if yes else 'would not do'} more damage than the user's best move"
+            return (f"the last move of {who} {'would do' if yes else 'would not do'} more damage "
+                f"than the best move of {MINE}")
         if name == "IfCanUseLastResort":
-            return f"{WHO[a[0]]} {'can' if yes else 'cannot yet'} use Last Resort"
+            return f"{who} {'can' if yes else 'cannot yet'} use Last Resort"
         if name == "IfAnyPartyMemberIsWounded":
-            return f"{'a' if yes else 'no'} teammate of {WHO[a[0]]} is missing HP"
+            return f"{'a' if yes else 'no'} Pokemon on {self.side(a[0])}'s bench is missing HP"
         if name == "IfAnyPartyMemberUsedPP":
-            return f"{'a' if yes else 'no'} teammate of {WHO[a[0]]} has used PP"
+            return f"{'a' if yes else 'no'} Pokemon on {self.side(a[0])}'s bench has used PP"
         if name == "IfActivatedFlashFire":
-            return f"{poss(WHO[a[0]])} Flash Fire {'has' if yes else 'has not'} been set off"
+            return f"Flash Fire {'has' if yes else 'has not'} been set off on {who}"
         if name == "IfLevel":
-            return f"the user's level is {'lower than' if yes else 'at least'} the target's"
+            return f"{MINE} is {'at a lower level than' if yes else 'at the same level as, or a higher one than,'} {target}"
         if name == "IfBattlerKnowsPriorityMove":
-            return f"{WHO[a[0]]} {'has' if yes else 'has not'} been seen using a move with raised priority"
+            return f"{who} {'has' if yes else 'has not'} been seen using a move with raised priority"
         if name == "IfAttackerHasNoDamagingMoves":
-            return f"the user knows {'no attacking move' if yes else 'an attacking move'}"
+            return f"{MINE} knows {'no attacking move' if yes else 'an attacking move'}"
         raise ValueError(f"no phrase for {c}")
+
+    def holds(self, who, table, yes):
+        names = self.table(table)
+        if len(names) <= 4:
+            return f"{who} {'holds' if yes else 'does not hold'} {join(names)}"
+        return f"{who} holds {self.one_of(table, yes)}"
 
     def knows(self, who, what, yes):
         # Of its own side the AI knows every move; of the player's, only what it has seen.
         if who.startswith("AI_BATTLER_DEFENDER"):
-            return f"{WHO[who]} {'has' if yes else 'has not'} been seen using {what}"
-        return f"{WHO[who]} {'knows' if yes else 'does not know'} {what}"
+            return f"{self.who(who)} {'has' if yes else 'has not'} been seen using {what}"
+        return f"{self.who(who)} {'knows' if yes else 'does not know'} {what}"
 
     def value(self, load, op, v, yes):
         name, a = load[0], load[1:]
         no = "" if yes else "not "
+        who = self.who(a[0]) if a and str(a[0]).startswith("AI_BATTLER_") else None
         num = {"eq": ("{}", "not {}"), "lt": ("under {}", "{} or more"), "gt": ("over {}", "{} or less")}
 
         def count(n=v):
             return num[op][0 if yes else 1].format(n)
 
         if name in ("LoadBattlerAbility", "LoadAbility", "CheckBattlerAbility"):
-            who = WHO[a[0]]
             if name == "CheckBattlerAbility":
                 ab = self.g.ability(a[1])
                 foe = a[0].startswith("AI_BATTLER_DEFENDER")
@@ -628,104 +673,110 @@ class Phrases:
                 if v == "AI_NOT_HAVE":
                     return f"{who} {sure + 'does not have' if yes else ('may have' if foe else 'has')} {ab}"
                 return f"the AI is {'unsure' if yes else 'sure'} whether {who} has {ab}"
-            what = "ability" + {"LoadAbility": " (read outright)"}.get(name, "")
-            if op == "in":
-                return f"{poss(who)} {what} is {self.one_of(v, yes)}"
-            return f"{poss(who)} {what} is {no}{self.g.ability(v) if v != 'ABILITY_NONE' else 'nothing'}"
+            sure = " (read outright)" if name == "LoadAbility" else ""
+            if op == "in" and len(self.table(v)) > 4:
+                return f"{who} has {self.one_of(v, yes)} as its ability{sure}"
+            if v == "ABILITY_NONE":
+                return f"{who} has {'no' if yes else 'an'} ability{sure}"
+            names = join(self.table(v)) if op == "in" else self.g.ability(v)
+            return f"{who} {'has' if yes else 'does not have'} the ability{sure} {names}"
         if name in ("FlagMoveDamageScore", "CheckIfHighestDamageWithPartner"):
-            whose = "any of the user's own moves" if name[0] == "F" else "any move of the user or its partner"
+            whose = f"all the moves of {MINE}"
+            if name[0] == "C" and self.mode != "singles":
+                whose += f" and {MY_ALLY}"
             high = (v == "AI_MOVE_IS_HIGHEST_DAMAGE") == yes
             return (f"this move's damage estimate is the highest of {whose}" if high else
                 f"this move's damage estimate is not the highest of {whose}")
         if name == "weatherball":
             return f"Weather Ball is {no}{title(v, 'TYPE_')} type in this weather"
         if name == "LoadTypeFrom":
-            who = {"ATTACKER": "the user", "DEFENDER": "the target", "ATTACKER_PARTNER": "the user's partner",
-                "DEFENDER_PARTNER": "the target's partner"}[a[0][5:].rsplit("_TYPE_", 1)[0]]
+            who = self.who(a[0][5:].rsplit("_TYPE_", 1)[0])
             slot = "first" if a[0].endswith("1") else "second"
             if op == "in":
-                return f"{poss(who)} {slot} type is {self.one_of(v, yes)}"
-            return f"{poss(who)} {slot} type is {no}{title(v, 'TYPE_')}"
+                return f"the {slot} type of {who} is {self.one_of(v, yes)}"
+            return f"the {slot} type of {who} is {no}{title(v, 'TYPE_')}"
         if name == "FlagBattlerIsType":
             is_type = (v in ("TRUE", "1", "AI_HAVE")) == yes
-            return type_line(WHO[a[0]], [a[1]], is_type)
+            return type_line(who, [a[1]], is_type)
         if name == "LoadCurrentWeather":
             return f"the weather is {no}{WEATHER[v]}"
         if name == "CountAlivePartyBattlers":
-            who = WHO[a[0]]
             if v == "0" and op == "eq":
-                return f"{who} has {'no' if yes else 'a'} living teammate on the bench"
-            return f"{who} has {count()} living teammates on the bench"
+                return f"{self.side(a[0])} has {'no' if yes else 'a'} living Pokemon on the bench"
+            return f"{self.side(a[0])} has {count()} living Pokemon on the bench"
         if name == "LoadIsFirstTurnInBattle":
             first = (v in ("TRUE", "1")) == yes
-            return f"it is {'' if first else 'not '}the user's first turn on the field"
+            return f"it is {'' if first else 'not '}the first turn on the field for {MINE}"
         if name == "LoadTurnCount" and op == "eq" and v == "0":
             return f"it is {no}the battle's first turn"
         if name == "LoadTurnCount":
             return f"the battle's turn count is {count()} (the first turn is 0)"
         if name == "LoadBattlerTurnCount":
-            return f"{WHO[a[0]]} has been out for {count()} turns"
+            return f"{who} has been out for {count()} turns"
         if name == "LoadProtectChain":
-            return f"{poss(WHO[a[0]])} run of Protect moves in a row is {count()}"
+            return f"the number of Protect moves {who} has used in a row is {count()}"
         if name == "LoadStockpileCount":
-            return f"{poss(WHO[a[0]])} Stockpile count is {count()}"
+            return f"the Stockpile count of {who} is {count()}"
         if name == "LoadSpikesLayers":
             most = {"SIDE_CONDITION_SPIKES": "3", "SIDE_CONDITION_TOXIC_SPIKES": "2"}[a[1]]
             assert op == "eq" and v == most
-            return f"{poss(WHO[a[0]])} side has {'all' if yes else 'fewer than'} {v} layers of {title(a[1], 'SIDE_CONDITION_')}"
+            return f"{self.side(a[0])}'s side has {'all' if yes else 'fewer than'} {v} layers of {title(a[1], 'SIDE_CONDITION_')}"
         if name == "LoadGender":
-            return f"{WHO[a[0]]} is {no}" + {"GENDER_MALE": "male", "GENDER_FEMALE": "female", "GENDER_NONE": "genderless"}[v]
+            return f"{who} is {no}" + {"GENDER_MALE": "male", "GENDER_FEMALE": "female", "GENDER_NONE": "genderless"}[v]
         if name == "LoadHeldItem":
             if op == "in":
-                return f"{poss(WHO[a[0]])} item is {self.one_of(v, yes)}"
+                return self.holds(who, v, yes)
             if v == "ITEM_NONE":
-                return f"{WHO[a[0]]} holds {'no' if yes else 'an'} item"
-            return f"{poss(WHO[a[0]])} item is {no}{self.g.item(v)}"
+                return f"{who} holds {'no' if yes else 'an'} item"
+            return f"{who} {'holds' if yes else 'does not hold'} {self.g.item(v)}"
         if name == "LoadHeldItemEffect":
             if op == "in":
-                return f"{poss(WHO[a[0]])} item is {self.one_of(v, yes)}"
+                return self.holds(who, v, yes)
             if v == "HOLD_EFFECT_NONE":
-                return f"{WHO[a[0]]} holds {'no item' if yes else 'an item'} that does anything in battle"
-            return f"{poss(WHO[a[0]])} item is {no}{self.listed(self.g.by_hold[v])}"
+                return f"{who} holds {'no item' if yes else 'an item'} that does anything in battle"
+            return f"{who} {'holds' if yes else 'does not hold'} {self.listed(self.g.by_hold[v])}"
         if name == "LoadRecycleItem":
             if op == "in":
-                return f"{poss(WHO[a[0]])} used-up item is {self.one_of(v, yes)}"
+                names = self.table(v)
+                return (f"{who} {'has' if yes else 'has not'} used up {join(names)}" if len(names) <= 4 else
+                    f"{who} has used up {self.one_of(v, yes)}")
             if v == "ITEM_NONE":
-                return f"{WHO[a[0]]} has {'used up no' if yes else 'used up an'} item"
-            return f"{poss(WHO[a[0]])} used-up item is {no}{self.g.item(v)}"
+                return f"{who} has {'used up no' if yes else 'used up an'} item"
+            return f"{who} {'has' if yes else 'has not'} used up {self.g.item(v)}"
         if name == "LoadFlingPower":
-            return f"the Fling power of {poss(WHO[a[0]])} item is {count()}"
+            return f"the Fling power of the item {who} holds is {count()}"
         if name == "LoadCurrentMovePP":
             return f"the move has {count()} PP left"
         if name == "LoadBattlerSpeedRank":
             rank = {"0": "first", "1": "second", "2": "third", "3": "last"}
+            if op == "lt" and v == "1":
+                op, v = "eq", "0"
             if op == "eq":
-                return f"{WHO[a[0]]} is {no}{rank[v]} in the speed order of all on the field"
-            return f"{poss(WHO[a[0]])} place in the speed order is {count()} (0 is fastest)"
+                return f"{who} is {no}{rank[v]}{RANKED}"
+            return f"the place of {who} in the Speed order is {count()} (0 is fastest)"
         if name == "DiffStatStages":
             stat = STAT[a[1][len("BATTLE_STAT_"):]]
-            s, n = f"{poss(WHO[a[0]])} {stat} stage is ", int(v)
+            s, n, than = f"{who} has its {stat} stage ", int(v), f"that of {MINE}"
             if op == "lt":
                 op, n, yes = "gt", n - 1, not yes
             if op == "eq":
-                return s + (no + "level with the user's" if n == 0 else no + f"exactly {n} above the user's")
+                return s + ("" if yes else "not ") + ("level with " if n == 0 else f"exactly {n} above ") + than
             if n == 0:
-                return s + ("" if yes else "not ") + "above the user's"
-            return s + (f"{n + 1} or more above the user's" if yes else f"less than {n + 1} above the user's")
+                return s + ("" if yes else "not ") + "above " + than
+            return s + (f"{n + 1} or more above " if yes else f"less than {n + 1} above ") + than
         if name == "SumPositiveStatStages":
-            return f"{poss(WHO[a[0]])} raised stat stages add up to {count()}"
+            return f"the raised stat stages of {who} add up to {count()}"
         if name == "LoadDefenderLastUsedMoveClass":
-            return f"the target's last move was {no}" + {"CLASS_PHYSICAL": "physical", "CLASS_SPECIAL": "special",
+            return f"the last move of {self.who('DEFENDER')} was {no}" + {"CLASS_PHYSICAL": "physical", "CLASS_SPECIAL": "special",
                 "CLASS_STATUS": "a status move"}[v]
         if name == "LoadBattlerPreviousMove":
-            who = poss(WHO[a[0]])
             if op == "in":
-                return f"{who} last move was {self.one_of(v, yes)}"
+                return f"the last move of {who} was {self.one_of(v, yes)}"
             if v == "MOVE_NONE":
-                return f"{WHO[a[0]]} has {'made no move' if yes else 'made a move'} yet" if yes else f"{WHO[a[0]]} has made a move"
-            return f"{who} last move was {no}{self.g.name(v)}"
+                return f"{who} has made no move yet" if yes else f"{who} has made a move"
+            return f"the last move of {who} was {no}{self.g.name(v)}"
         if name in ("LoadEffectOfLoadedMove", "LoadPowerOfLoadedMove", "LoadTypeOfLoadedMove"):
-            who = "the " + ("target's" if a[1:2] and "DEFENDER" in a[1] else "user's") + " last move"
+            who = "the last move of " + self.who(a[1] if a[1:2] and "DEFENDER" in a[1] else "ATTACKER")
             if name == "LoadPowerOfLoadedMove":
                 if v == "0":
                     st = (op == "eq") == yes
@@ -1107,15 +1158,14 @@ def merge_parts(e, w):
 
     lines = []
     for (who, op), pairs in whole.items():
-        name = {"ATTACKER": "the user", "DEFENDER": "the target", "ATTACKER_PARTNER": "the user's partner",
-            "DEFENDER_PARTNER": "the target's partner"}[who]
+        name = w.say.who(who)
         cs = [c for pair in pairs for c in pair]
         done.update(cs)
         if op == "eq":
             lines.append((first_of(cs), type_line(name, [c[3] for c, _ in pairs], yes)))
         else:
             for c, _ in pairs:
-                lines.append((first_of([c]), f"{'one' if yes else 'neither'} of {name}'s types is one of [[{c[3]}]]"))
+                lines.append((first_of([c]), f"{'a' if yes else 'neither'} type of {name} is one of [[{c[3]}]]"))
 
     groups = {}
     for i, p in enumerate(e[1]):
@@ -1143,7 +1193,7 @@ def merge_parts(e, w):
         if len(group) == 1:
             lines.append((at, w.english(group[0][1])))
         elif key[0] == "type":
-            lines.append((at, type_line(WHO[key[1]], [c[1][2] for c in cs], yes)))
+            lines.append((at, type_line(w.say.who(key[1]), [c[1][2] for c in cs], yes)))
         elif key[0] == "knows":
             names = []
             for c in cs:
@@ -1151,8 +1201,7 @@ def merge_parts(e, w):
             lines.append((at, w.say.knows(key[1], w.say.listed(names), yes)))
         elif key[0] == "val" and key[1][0] == "LoadEffectOfLoadedMove":
             names = [n for c in cs for n in w.say.effect_moves(c[3])]
-            whose = "target's" if "DEFENDER" in key[1][2] else "user's"
-            lines.append((at, f"the {whose} last move was {'' if yes else 'not '}{w.say.listed(names)}"))
+            lines.append((at, f"the last move of {w.say.who(key[1][2])} was {'' if yes else 'not '}{w.say.listed(names)}"))
         else:
             said = [w.say(c, yes) for c in cs]
             # What the lines share at the front is said once.
@@ -1161,7 +1210,8 @@ def merge_parts(e, w):
                 while not s.startswith(head):
                     head = head[:-1]
             head = head[:head.rfind(" ") + 1]
-            end = next((x for x in (" on the target", " on the user's partner") if all(s.endswith(x) for s in said)), "")
+            ends = [f" on {x}" for x in SLOTS.values()] + [RANKED]
+            end = next((x for x in ends if all(s.endswith(x) for s in said)), "")
             bits = [s[len(head):len(s) - len(end)] for s in said]
             if key[0].endswith("EffectivenessEquals"):
                 bits.sort(key=["0x", "1/4x", "1/2x", "2x", "4x"].index)
@@ -1333,9 +1383,10 @@ def page_data():
             for mode in MODES:
                 for _, _, label in FLAGS:
                     root = game.rules(m, label, mode)
-                    if root not in seen:
-                        seen[root] = pack(w.write(root), w.say)
-                    out[m].append(seen[root])
+                    if (root, mode) not in seen:
+                        w.say.mode = mode
+                        seen[root, mode] = pack(w.write(root), w.say)
+                    out[m].append(seen[root, mode])
         return out
 
     oxide, vanilla = Game(), Game("main")
@@ -1504,6 +1555,7 @@ def check(tries):
                 answers.setdefault(n[1][1], ["something else"]).append(n[1][3])
         for root, where in roots.items():
             lines = w.plan(root)
+            w.say.mode = where[2]
             w.write(root)
             for k, line in enumerate(lines):
                 if line[1] in ("if", "elif", "else", "chance") and (k + 1 == len(lines) or lines[k + 1][0] <= line[0]):
@@ -1542,6 +1594,7 @@ def main():
     if args.cmd == "show":
         key = "MOVE_" + re.sub(r"\W+", "_", args.move.strip().upper())
         w = Writer(game)
+        w.say.mode = args.mode
         for short, name, label in FLAGS:
             if args.flag and args.flag != short:
                 continue

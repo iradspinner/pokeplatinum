@@ -178,7 +178,7 @@ def lookup(t):
     # Belch cannot be chosen before a Berry is eaten, so it starts at 0.
     moves = sorted(m for m in game().moves if game().name(m).strip("- ") and m != "MOVE_BELCH")
     wrong, tried = [], 0
-    for n, (state, bit) in enumerate((("fresh", 0), ("fresh", 2), ("hurt", 0), ("hurt", 2), ("hurt", 8))):
+    for n, (state, bit) in enumerate((("fresh", 0), ("fresh", 2), ("hurt", 0), ("hurt", 2), ("hurt", 8), ("fresh", 7))):
         play = lambda player, foe, ai, seed: t.fight(player, foe, [1], trainer=True, ai_foe=True, ai=ai, seed=seed)
         for move, score, can in sweep(play, state, bit, moves[n * 11::58]):
             tried += 1
