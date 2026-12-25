@@ -14,12 +14,12 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 | Eggs given | 3 | 1 | 0 | 2 | 0 | 1 |
 | Trades | 4 | 4 | 0 | 0 | 0 | 0 |
 | Static and legendary battles | 31 | 15 | 15 | 1 | 0 | 2 |
-| Trainer battles | 623 | 492 | 70 | 61 | 0 | 29 |
-| Items given | 223 | 101 | 24 | 98 | 0 | 35 |
+| Trainer battles | 631 | 492 | 70 | 69 | 0 | 29 |
+| Items given | 224 | 101 | 24 | 99 | 0 | 35 |
 | Item balls | 234 | 123 | 61 | 50 | 0 | 206 |
 | Hidden items | 112 | 105 | 0 | 7 | 0 | 157 |
-| Flags | 3228 | 2807 | 211 | 210 | 0 | 262 |
-| Variables | 1109 | 1051 | 26 | 32 | 0 | 63 |
+| Flags | 3233 | 2807 | 211 | 215 | 0 | 262 |
+| Variables | 1111 | 1051 | 26 | 34 | 0 | 63 |
 
 Events or init scripts that name a script number past the end of their map's script file; if one runs, the engine reads its script's address from beyond the file's table:
 
@@ -813,12 +813,16 @@ Trainer battles:
 - TRAINER_HIKER_JUSTIN (Justin, level 28, 3 Pokemon), sees the player. Vanilla. `events_route_207.json:72`
 - TRAINER_HIKER_KEVIN (Kevin, level 27, 4 Pokemon), sees the player. Vanilla. `events_route_207.json:87`
 - TRAINER_BATTLE_GIRL_HELEN (Helen, level 28, 3 Pokemon), sees the player. Vanilla. `events_route_207.json:102`
-- StartTrainerBattle: against TRAINER_DUMMY_799 (Dawn, level 31, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_207.s:218`
-- StartTrainerBattle: against TRAINER_DUMMY_793 (Dawn, level 31, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_207.s:224`
-- StartTrainerBattle: against TRAINER_DUMMY_794 (Dawn, level 31, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_207.s:230`
-- StartTrainerBattle: against TRAINER_DUMMY_802 (Lucas, level 31, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_207.s:236`
-- StartTrainerBattle: against TRAINER_DUMMY_800 (Lucas, level 31, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_207.s:242`
-- StartTrainerBattle: against TRAINER_DUMMY_801 (Lucas, level 31, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_207.s:248`
+- StartTrainerBattle: against TRAINER_DUMMY_799 (Dawn, level 31, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_207.s:306`
+- StartTrainerBattle: against TRAINER_DUMMY_793 (Dawn, level 31, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_207.s:312`
+- StartTrainerBattle: against TRAINER_DUMMY_794 (Dawn, level 31, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_207.s:318`
+- StartTrainerBattle: against TRAINER_DUMMY_802 (Lucas, level 31, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_207.s:324`
+- StartTrainerBattle: against TRAINER_DUMMY_800 (Lucas, level 31, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_207.s:330`
+- StartTrainerBattle: against TRAINER_DUMMY_801 (Lucas, level 31, 6 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_route_207.s:336`
+
+Items given:
+
+- one of 11, ITEM_SHINY_STONE, ITEM_DUSK_STONE, ITEM_DAWN_STONE, ITEM_OVAL_STONE, ITEM_ICE_STONE, ITEM_SUN_STONE, ITEM_MOON_STONE, ITEM_FIRE_STONE, ITEM_THUNDERSTONE, ITEM_WATER_STONE, ITEM_LEAF_STONE, chosen by VAR_RESULT x1. Added by Oxide (1d815f2d2). `scripts_route_207.s:188`
 
 Item balls:
 
@@ -2024,17 +2028,25 @@ Variables:
 
 Trainer battles:
 
-- TRAINER_CAMPER_DIEGO (Diego, level 27, 3 Pokemon), sees the player. Vanilla. `events_wayward_cave_1f.json:127`
-- TRAINER_PICNICKER_TORI (Tori, level 27, 3 Pokemon), sees the player. Vanilla. `events_wayward_cave_1f.json:142`
-- TRAINER_LASS_CASSIDY (Cassidy, level 27, 3 Pokemon), sees the player. Vanilla. `events_wayward_cave_1f.json:157`
-- TRAINER_YOUNGSTER_WAYNE (Wayne, level 27, 3 Pokemon), sees the player. Vanilla. `events_wayward_cave_1f.json:172`
-- TRAINER_HIKER_REGINALD (Reginald, level 28, 3 Pokemon), sees the player. Vanilla. `events_wayward_cave_1f.json:187`
-- TRAINER_COLLECTOR_TERRY (Terry, level 27, 3 Pokemon), sees the player. Vanilla. `events_wayward_cave_1f.json:202`
-- TRAINER_PICNICKER_ANA (Ana, level 27, 3 Pokemon), sees the player. Vanilla. `events_wayward_cave_1f.json:217`
-- TRAINER_CAMPER_PARKER (Parker, level 27, 3 Pokemon), sees the player. Vanilla. `events_wayward_cave_1f.json:232`
-- TRAINER_RUIN_MANIAC_GERALD (Gerald, level 27, 3 Pokemon), sees the player. Vanilla. `events_wayward_cave_1f.json:247`
-- TRAINER_HIKER_LORENZO (Lorenzo, level 27, 3 Pokemon), sees the player. Vanilla. `events_wayward_cave_1f.json:262`
-- StartTrainerBattle: against TRAINER_MIRA_WAYWARD_CAVE (Mira, level 28, 2 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_wayward_cave_1f.s:126`
+- TRAINER_DUMMY_411 (Grunt, level 30, 3 Pokemon), sees the player. Added by Oxide (1d815f2d2). `events_wayward_cave_1f.json:96`
+- TRAINER_CAMPER_DIEGO (Diego, level 27, 3 Pokemon), sees the player. Vanilla. `events_wayward_cave_1f.json:126`
+- TRAINER_PICNICKER_TORI (Tori, level 27, 3 Pokemon), sees the player. Vanilla. `events_wayward_cave_1f.json:141`
+- TRAINER_LASS_CASSIDY (Cassidy, level 27, 3 Pokemon), sees the player. Vanilla. `events_wayward_cave_1f.json:156`
+- TRAINER_YOUNGSTER_WAYNE (Wayne, level 27, 3 Pokemon), sees the player. Vanilla. `events_wayward_cave_1f.json:171`
+- TRAINER_HIKER_REGINALD (Reginald, level 28, 3 Pokemon), sees the player. Vanilla. `events_wayward_cave_1f.json:186`
+- TRAINER_COLLECTOR_TERRY (Terry, level 27, 3 Pokemon), sees the player. Vanilla. `events_wayward_cave_1f.json:201`
+- TRAINER_PICNICKER_ANA (Ana, level 27, 3 Pokemon), sees the player. Vanilla. `events_wayward_cave_1f.json:216`
+- TRAINER_CAMPER_PARKER (Parker, level 27, 3 Pokemon), sees the player. Vanilla. `events_wayward_cave_1f.json:231`
+- TRAINER_RUIN_MANIAC_GERALD (Gerald, level 27, 3 Pokemon), sees the player. Vanilla. `events_wayward_cave_1f.json:246`
+- TRAINER_HIKER_LORENZO (Lorenzo, level 27, 3 Pokemon), sees the player. Vanilla. `events_wayward_cave_1f.json:261`
+- TRAINER_DUMMY_424 (Grunt, level 29, 3 Pokemon), sees the player. Added by Oxide (1d815f2d2). `events_wayward_cave_1f.json:441`
+- TRAINER_DUMMY_413 (Grunt, level 29, 3 Pokemon), sees the player. Added by Oxide (1d815f2d2). `events_wayward_cave_1f.json:456`
+- TRAINER_DUMMY_429 (Grunt, level 30, 3 Pokemon), sees the player. Added by Oxide (1d815f2d2). `events_wayward_cave_1f.json:471`
+- TRAINER_DUMMY_511 (Grunt, level 31, 3 Pokemon), sees the player. Added by Oxide (1d815f2d2). `events_wayward_cave_1f.json:486`
+- TRAINER_DUMMY_198 (Grunt, level 31, 4 Pokemon), sees the player. Added by Oxide (1d815f2d2). `events_wayward_cave_1f.json:501`
+- TRAINER_DUMMY_199 (Officer Boreas, level 29, 4 Pokemon), sees the player. Added by Oxide (1d815f2d2). `events_wayward_cave_1f.json:516`
+- TRAINER_DUMMY_200 (Officer Laverna, level 29, 4 Pokemon), sees the player. Added by Oxide (1d815f2d2). `events_wayward_cave_1f.json:531`
+- StartTrainerBattle: against TRAINER_MIRA_WAYWARD_CAVE (Mira, level 25, 4 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_wayward_cave_1f.s:156`
 
 Item balls:
 
@@ -2052,18 +2064,19 @@ Hidden items:
 
 Flags:
 
-- Set: FLAG_TALKED_TO_WAYWARD_CAVE_1F_MIRA, FLAG_TRAVELED_WITH_MIRA, FLAG_FIRST_ARRIVAL_WAYWARD_CAVE, FLAG_UNK_0x0A74 (added, base ROM).
+- Set: FLAG_TALKED_TO_WAYWARD_CAVE_1F_MIRA, FLAG_TRAVELED_WITH_MIRA, FLAG_HIDE_WAYWARD_CAVE_1F_MIRA (added, Oxide), FLAG_FIRST_ARRIVAL_WAYWARD_CAVE, FLAG_UNK_0x0A74 (added, base ROM), FLAG_HIDE_WAYWARD_CAVE_1F_GALACTIC (added, Oxide).
+- Cleared: FLAG_HIDE_WAYWARD_CAVE_1F_GALACTIC (added, Oxide).
 - Checked: FLAG_TALKED_TO_WAYWARD_CAVE_1F_MIRA, FLAG_TRAVELED_WITH_MIRA, FLAG_UNK_0x0A74 (added, base ROM).
-- Hide an object: FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_4, FLAG_MAP_LOCAL_HIDE_OBSTACLE_5, FLAG_MAP_LOCAL_HIDE_OBSTACLE_6, FLAG_MAP_LOCAL_HIDE_OBSTACLE_7, FLAG_MAP_LOCAL_HIDE_OBSTACLE_8, FLAG_MAP_LOCAL_HIDE_OBSTACLE_9, FLAG_MAP_LOCAL_HIDE_OBSTACLE_10, FLAG_MAP_LOCAL_HIDE_OBSTACLE_11, FLAG_HIDE_WAYWARD_CAVE_1F_MIRA, FLAG_OBTAINED_WAYWARD_CAVE_1F_TM32, FLAG_OBTAINED_WAYWARD_CAVE_1F_REVIVE, FLAG_OBTAINED_WAYWARD_CAVE_1F_TM26.
+- Hide an object: FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_4, FLAG_MAP_LOCAL_HIDE_OBSTACLE_5, FLAG_MAP_LOCAL_HIDE_OBSTACLE_6, FLAG_MAP_LOCAL_HIDE_OBSTACLE_7, FLAG_MAP_LOCAL_HIDE_OBSTACLE_8, FLAG_MAP_LOCAL_HIDE_OBSTACLE_9, FLAG_MAP_LOCAL_HIDE_OBSTACLE_10, FLAG_MAP_LOCAL_HIDE_OBSTACLE_11, FLAG_HIDE_WAYWARD_CAVE_1F_MIRA, FLAG_OBTAINED_WAYWARD_CAVE_1F_TM32, FLAG_OBTAINED_WAYWARD_CAVE_1F_REVIVE, FLAG_OBTAINED_WAYWARD_CAVE_1F_TM26, FLAG_HIDE_WAYWARD_CAVE_1F_GALACTIC (added, Oxide).
 
 Variables:
 
-- Set: VAR_PARTNER_TRAINER_ID, VAR_WAYWARD_CAVE_1F_FOLLOWER_MIRA_STATE, VAR_FOLLOWER_MIRA_TIMES_TALKED.
-- Checked: VAR_WAYWARD_CAVE_1F_FOLLOWER_MIRA_STATE, VAR_FOLLOWER_MIRA_TIMES_TALKED.
+- Set: VAR_MAP_LOCAL_0x00 (added, Oxide), VAR_PARTNER_TRAINER_ID, VAR_WAYWARD_CAVE_1F_FOLLOWER_MIRA_STATE, VAR_FOLLOWER_MIRA_TIMES_TALKED.
+- Checked: VAR_MAP_LOCAL_0x00 (added, Oxide), VAR_WAYWARD_CAVE_1F_FOLLOWER_MIRA_STATE, VAR_FOLLOWER_MIRA_TIMES_TALKED.
 
 Gone from vanilla: ITEM_TM26 x1, one time, flag FLAG_OBTAINED_WAYWARD_CAVE_1F_TM26; ITEM_TM32 x1, one time, flag FLAG_OBTAINED_WAYWARD_CAVE_1F_TM32; ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_WAYWARD_CAVE_1F_REVIVE; ITEM_ESCAPE_ROPE x1, one time, flag FLAG_OBTAINED_WAYWARD_CAVE_1F_ESCAPE_ROPE; ITEM_SUPER_POTION x1, one time, flag FLAG_OBTAINED_HIDDEN_WAYWARD_CAVE_1F_SUPER_POTION; flag FLAG_OBTAINED_WAYWARD_CAVE_1F_ESCAPE_ROPE (hides).
 
-Scripts nothing reaches: script 3 `WaywardCave1f_Entry2` (line 46).
+Scripts nothing reaches: script 3 `WaywardCave1f_Entry2` (line 70).
 
 ### Wayward Cave B1F
 
@@ -3885,7 +3898,7 @@ Gone from vanilla: ITEM_TM23 x1, one time, flag FLAG_OBTAINED_IRON_ISLAND_B2F_RI
 
 Eggs given:
 
-- an egg of one of 8, SPECIES_GLIGAR, SPECIES_HOUNDOUR, SPECIES_RALTS, SPECIES_SWABLU, SPECIES_SNORUNT, SPECIES_RIOLU, SPECIES_HIPPOPOTAS, SPECIES_CROAGUNK, chosen by VAR_0x8004. Added by Oxide (dfaf618ab). `scripts_iron_island_b2f_left_room.s:256`
+- an egg of one of 8, SPECIES_GLIGAR, SPECIES_HOUNDOUR, SPECIES_RALTS, SPECIES_SWABLU, SPECIES_SNORUNT, SPECIES_RIOLU, SPECIES_HIPPOPOTAS, SPECIES_CROAGUNK, chosen by VAR_0x8004. Added by Oxide (dfaf618ab). `scripts_iron_island_b2f_left_room.s:290`
 
 Trainer battles:
 
@@ -3897,7 +3910,7 @@ Trainer battles:
 - TRAINER_WORKER_QUENTIN (Quentin, level 50, 3 Pokemon), sees the player. Vanilla. `events_iron_island_b2f_left_room.json:165`
 - TRAINER_ACE_TRAINER_JONAH (Jonah, level 50, 4 Pokemon), sees the player. Vanilla. `events_iron_island_b2f_left_room.json:182`
 - TRAINER_ACE_TRAINER_BRENDA (Brenda, level 50, 4 Pokemon), sees the player. Vanilla. `events_iron_island_b2f_left_room.json:199`
-- StartTrainerBattle: against TRAINER_GALACTIC_GRUNT_IRON_ISLAND_1 (Officer Boreas, level 50, 4 Pokemon), by name; and TRAINER_GALACTIC_GRUNT_IRON_ISLAND_2 (Officer Laverna, level 51, 4 Pokemon), by name. Vanilla. `scripts_iron_island_b2f_left_room.s:172`
+- StartTrainerBattle: against TRAINER_GALACTIC_GRUNT_IRON_ISLAND_1 (Officer Boreas, level 50, 4 Pokemon), by name; and TRAINER_GALACTIC_GRUNT_IRON_ISLAND_2 (Officer Laverna, level 51, 4 Pokemon), by name. Vanilla. `scripts_iron_island_b2f_left_room.s:179`
 
 Item balls:
 
@@ -3914,7 +3927,7 @@ Flags:
 
 - Set: FLAG_TALKED_TO_IRON_ISLAND_B2F_LEFT_ROOM_RILEY, FLAG_COULD_NOT_RECEIVE_RIOLU_EGG, FLAG_RECEIVED_RIOLU_EGG_FROM_RILEY, FLAG_HIDE_IRON_ISLAND_B2F_LEFT_ROOM_RILEY.
 - Cleared: FLAG_COULD_NOT_RECEIVE_RIOLU_EGG.
-- Checked: FLAG_TALKED_TO_IRON_ISLAND_B2F_LEFT_ROOM_RILEY, FLAG_COULD_NOT_RECEIVE_RIOLU_EGG, FLAG_RECEIVED_RIOLU_EGG_FROM_RILEY.
+- Checked: FLAG_TALKED_TO_IRON_ISLAND_B2F_LEFT_ROOM_RILEY, FLAG_COULD_NOT_RECEIVE_RIOLU_EGG, FLAG_RECEIVED_RIOLU_EGG_FROM_RILEY, FLAG_DEFEATED_TRAINER_DUMMY_199 (added, Oxide).
 - Hide an object: FLAG_HIDE_IRON_ISLAND_B2F_LEFT_ROOM_RILEY, FLAG_HIDE_IRON_ISLAND_B2F_LEFT_ROOM_GRUNTS, FLAG_OBTAINED_IRON_ISLAND_B2F_LEFT_ROOM_RED_SHARD, FLAG_OBTAINED_IRON_ISLAND_B2F_LEFT_ROOM_NUGGET.
 
 Variables:
@@ -3924,7 +3937,7 @@ Variables:
 
 Gone from vanilla: an egg of SPECIES_RIOLU; ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_IRON_ISLAND_B2F_LEFT_ROOM_ULTRA_BALL; ITEM_DUSK_BALL x1, one time, flag FLAG_OBTAINED_IRON_ISLAND_B2F_LEFT_ROOM_DUSK_BALL; ITEM_MAX_POTION x1, one time, flag FLAG_OBTAINED_IRON_ISLAND_B2F_LEFT_ROOM_MAX_POTION; ITEM_HP_UP x1, one time, flag FLAG_OBTAINED_IRON_ISLAND_B2F_LEFT_ROOM_HP_UP; flag FLAG_OBTAINED_IRON_ISLAND_B2F_LEFT_ROOM_ULTRA_BALL (hides); flag FLAG_OBTAINED_IRON_ISLAND_B2F_LEFT_ROOM_DUSK_BALL (hides); flag FLAG_OBTAINED_IRON_ISLAND_B2F_LEFT_ROOM_MAX_POTION (hides); flag FLAG_OBTAINED_IRON_ISLAND_B2F_LEFT_ROOM_HP_UP (hides).
 
-Scripts nothing reaches: script 5 `IronIslandB2FLeftRoom_Dummy5` (line 146), script 6 `IronIslandB2FLeftRoom_Dummy6` (line 423), script 7 `IronIslandB2FLeftRoom_Dummy7` (line 426), code at `IronIslandB2FLeftRoom_Unused` (line 210), code at `IronIslandB2FLeftRoom_Unused2` (line 215).
+Scripts nothing reaches: script 5 `IronIslandB2FLeftRoom_Dummy5` (line 146), script 6 `IronIslandB2FLeftRoom_Dummy6` (line 457), script 7 `IronIslandB2FLeftRoom_Dummy7` (line 460), code at `IronIslandB2FLeftRoom_Unused` (line 244), code at `IronIslandB2FLeftRoom_Unused2` (line 249).
 
 Could not read: 2 commands with no name.
 

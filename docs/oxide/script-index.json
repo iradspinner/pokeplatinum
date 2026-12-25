@@ -9883,28 +9883,32 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_wayward_cave_1f:28", "scripts_wayward_cave_1f:30"], "daily": false, "flag": 224, "name": "FLAG_TALKED_TO_WAYWARD_CAVE_1F_MIRA", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_wayward_cave_1f:15"], "daily": false, "flag": 228, "name": "FLAG_TRAVELED_WITH_MIRA", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_wayward_cave_1f:23"], "commit": "81d02e28e", "daily": false, "flag": 2676, "name": "FLAG_UNK_0x0A74", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["events_wayward_cave_1f:276"], "daily": false, "flag": 32, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_1", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_wayward_cave_1f:291"], "daily": false, "flag": 33, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_2", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_wayward_cave_1f:306"], "daily": false, "flag": 34, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_3", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_wayward_cave_1f:321"], "daily": false, "flag": 35, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_4", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_wayward_cave_1f:336"], "daily": false, "flag": 36, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_5", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_wayward_cave_1f:351"], "daily": false, "flag": 37, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_6", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_wayward_cave_1f:366"], "daily": false, "flag": 38, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_7", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_wayward_cave_1f:381"], "daily": false, "flag": 39, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_8", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_wayward_cave_1f:396"], "daily": false, "flag": 40, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_9", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_wayward_cave_1f:411"], "daily": false, "flag": 41, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_10", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_wayward_cave_1f:95"], "daily": false, "flag": 42, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_11", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_wayward_cave_1f:111"], "daily": false, "flag": 484, "name": "FLAG_HIDE_WAYWARD_CAVE_1F_MIRA", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_wayward_cave_1f:32", "scripts_wayward_cave_1f:34"], "daily": false, "flag": 224, "name": "FLAG_TALKED_TO_WAYWARD_CAVE_1F_MIRA", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_wayward_cave_1f:19"], "daily": false, "flag": 228, "name": "FLAG_TRAVELED_WITH_MIRA", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_wayward_cave_1f:27"], "commit": "81d02e28e", "daily": false, "flag": 2676, "name": "FLAG_UNK_0x0A74", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_wayward_cave_1f:53"], "commit": "1d815f2d2", "daily": false, "flag": 2706, "name": "FLAG_HIDE_WAYWARD_CAVE_1F_GALACTIC", "op": "clear", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["events_wayward_cave_1f:275"], "daily": false, "flag": 32, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_1", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_wayward_cave_1f:290"], "daily": false, "flag": 33, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_2", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_wayward_cave_1f:305"], "daily": false, "flag": 34, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_3", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_wayward_cave_1f:320"], "daily": false, "flag": 35, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_4", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_wayward_cave_1f:335"], "daily": false, "flag": 36, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_5", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_wayward_cave_1f:350"], "daily": false, "flag": 37, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_6", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_wayward_cave_1f:365"], "daily": false, "flag": 38, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_7", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_wayward_cave_1f:380"], "daily": false, "flag": 39, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_8", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_wayward_cave_1f:395"], "daily": false, "flag": 40, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_9", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_wayward_cave_1f:410"], "daily": false, "flag": 41, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_10", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_wayward_cave_1f:425"], "daily": false, "flag": 42, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_11", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_wayward_cave_1f:110"], "daily": false, "flag": 484, "name": "FLAG_HIDE_WAYWARD_CAVE_1F_MIRA", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_wayward_cave_1f:65"], "daily": false, "flag": 1048, "name": "FLAG_OBTAINED_WAYWARD_CAVE_1F_TM32", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_wayward_cave_1f:80"], "daily": false, "flag": 1049, "name": "FLAG_OBTAINED_WAYWARD_CAVE_1F_REVIVE", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_wayward_cave_1f:50"], "daily": false, "flag": 1052, "name": "FLAG_OBTAINED_WAYWARD_CAVE_1F_TM26", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_wayward_cave_1f:36"], "daily": false, "flag": 224, "name": "FLAG_TALKED_TO_WAYWARD_CAVE_1F_MIRA", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_wayward_cave_1f:119"], "daily": false, "flag": 228, "name": "FLAG_TRAVELED_WITH_MIRA", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_wayward_cave_1f:14"], "daily": false, "flag": 2519, "name": "FLAG_FIRST_ARRIVAL_WAYWARD_CAVE", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_wayward_cave_1f:134"], "commit": "81d02e28e", "daily": false, "flag": 2676, "name": "FLAG_UNK_0x0A74", "op": "set", "origin": "added", "reached": true, "source": "base ROM"}
+     {"at": ["events_wayward_cave_1f:95", "events_wayward_cave_1f:440", "events_wayward_cave_1f:455", "events_wayward_cave_1f:470", "events_wayward_cave_1f:485", "events_wayward_cave_1f:500", "events_wayward_cave_1f:515", "events_wayward_cave_1f:530"], "commit": "1d815f2d2", "daily": false, "flag": 2706, "name": "FLAG_HIDE_WAYWARD_CAVE_1F_GALACTIC", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_wayward_cave_1f:44"], "daily": false, "flag": 224, "name": "FLAG_TALKED_TO_WAYWARD_CAVE_1F_MIRA", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_wayward_cave_1f:149"], "daily": false, "flag": 228, "name": "FLAG_TRAVELED_WITH_MIRA", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_wayward_cave_1f:87"], "commit": "1d815f2d2", "daily": false, "flag": 484, "name": "FLAG_HIDE_WAYWARD_CAVE_1F_MIRA", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_wayward_cave_1f:15"], "daily": false, "flag": 2519, "name": "FLAG_FIRST_ARRIVAL_WAYWARD_CAVE", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_wayward_cave_1f:164"], "commit": "81d02e28e", "daily": false, "flag": 2676, "name": "FLAG_UNK_0x0A74", "op": "set", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_wayward_cave_1f:18"], "commit": "1d815f2d2", "daily": false, "flag": 2706, "name": "FLAG_HIDE_WAYWARD_CAVE_1F_GALACTIC", "op": "set", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "hidden_items": [
      {"count": 1, "daily": false, "event": "bg_events", "file": "events_wayward_cave_1f", "flag": 736, "flag_name": "FLAG_OBTAINED_HIDDEN_WAYWARD_CAVE_1F_YELLOW_SHARD", "item": "ITEM_YELLOW_SHARD", "item_id": 74, "line": 4, "origin": "vanilla", "reached": true},
@@ -9919,24 +9923,34 @@
      {"commit": "dc8db120e", "count": 1, "daily": false, "event": "object_events", "file": "events_wayward_cave_1f", "flag": 1049, "flag_name": "FLAG_OBTAINED_WAYWARD_CAVE_1F_REVIVE", "item": "ITEM_ICE_STONE", "item_id": 492, "line": 81, "origin": "added", "reached": true, "replaces": "ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_WAYWARD_CAVE_1F_REVIVE", "source": "Oxide"}
     ],
     "trainers": [
-     {"event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 127, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_CAMPER_DIEGO", "value": 379, "when": ""}]}]},
-     {"event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 142, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_PICNICKER_TORI", "value": 458, "when": ""}]}]},
-     {"event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 157, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_LASS_CASSIDY", "value": 450, "when": ""}]}]},
-     {"event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 172, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_YOUNGSTER_WAYNE", "value": 496, "when": ""}]}]},
-     {"event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 187, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_HIKER_REGINALD", "value": 454, "when": ""}]}]},
-     {"event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 202, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_COLLECTOR_TERRY", "value": 383, "when": ""}]}]},
-     {"event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 217, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_PICNICKER_ANA", "value": 459, "when": ""}]}]},
-     {"event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 232, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_CAMPER_PARKER", "value": 380, "when": ""}]}]},
-     {"event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 247, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_RUIN_MANIAC_GERALD", "value": 443, "when": ""}]}]},
-     {"event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 262, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_HIKER_LORENZO", "value": 455, "when": ""}]}]},
-     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_wayward_cave_1f", "how": "StartTrainerBattle", "line": 126, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_MIRA_WAYWARD_CAVE", "value": 612, "when": ""}]}], "source": "base ROM"}
+     {"commit": "1d815f2d2", "event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 96, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_411", "value": 411, "when": ""}]}], "source": "Oxide"},
+     {"event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 126, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_CAMPER_DIEGO", "value": 379, "when": ""}]}]},
+     {"event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 141, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_PICNICKER_TORI", "value": 458, "when": ""}]}]},
+     {"event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 156, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_LASS_CASSIDY", "value": 450, "when": ""}]}]},
+     {"event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 171, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_YOUNGSTER_WAYNE", "value": 496, "when": ""}]}]},
+     {"event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 186, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_HIKER_REGINALD", "value": 454, "when": ""}]}]},
+     {"event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 201, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_COLLECTOR_TERRY", "value": 383, "when": ""}]}]},
+     {"event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 216, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_PICNICKER_ANA", "value": 459, "when": ""}]}]},
+     {"event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 231, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_CAMPER_PARKER", "value": 380, "when": ""}]}]},
+     {"event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 246, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_RUIN_MANIAC_GERALD", "value": 443, "when": ""}]}]},
+     {"event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 261, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_HIKER_LORENZO", "value": 455, "when": ""}]}]},
+     {"commit": "1d815f2d2", "event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 441, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_424", "value": 424, "when": ""}]}], "source": "Oxide"},
+     {"commit": "1d815f2d2", "event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 456, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_413", "value": 413, "when": ""}]}], "source": "Oxide"},
+     {"commit": "1d815f2d2", "event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 471, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_429", "value": 429, "when": ""}]}], "source": "Oxide"},
+     {"commit": "1d815f2d2", "event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 486, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_511", "value": 511, "when": ""}]}], "source": "Oxide"},
+     {"commit": "1d815f2d2", "event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 501, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_198", "value": 198, "when": ""}]}], "source": "Oxide"},
+     {"commit": "1d815f2d2", "event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 516, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_199", "value": 199, "when": ""}]}], "source": "Oxide"},
+     {"commit": "1d815f2d2", "event": "object_events", "file": "events_wayward_cave_1f", "how": "sees the player", "line": 531, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_200", "value": 200, "when": ""}]}], "source": "Oxide"},
+     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_wayward_cave_1f", "how": "StartTrainerBattle", "line": 156, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_MIRA_WAYWARD_CAVE", "value": 612, "when": ""}]}], "source": "base ROM"}
     ],
     "vars": [
-     {"at": ["events_wayward_cave_1f:457", "scripts_wayward_cave_1f:25"], "name": "VAR_WAYWARD_CAVE_1F_FOLLOWER_MIRA_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16529},
-     {"at": ["scripts_wayward_cave_1f:60", "scripts_wayward_cave_1f:62"], "name": "VAR_FOLLOWER_MIRA_TIMES_TALKED", "op": "check", "origin": "vanilla", "reached": true, "var": 16610},
-     {"at": ["scripts_wayward_cave_1f:41"], "name": "VAR_PARTNER_TRAINER_ID", "op": "set", "origin": "vanilla", "reached": true, "var": 16447},
-     {"at": ["scripts_wayward_cave_1f:37", "scripts_wayward_cave_1f:57", "scripts_wayward_cave_1f:120"], "name": "VAR_WAYWARD_CAVE_1F_FOLLOWER_MIRA_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16529},
-     {"at": ["scripts_wayward_cave_1f:94"], "name": "VAR_FOLLOWER_MIRA_TIMES_TALKED", "op": "set", "origin": "vanilla", "reached": true, "var": 16610}
+     {"at": ["scripts_wayward_cave_1f:84"], "commit": "1d815f2d2", "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "added", "reached": true, "source": "Oxide", "var": 16384},
+     {"at": ["events_wayward_cave_1f:576", "scripts_wayward_cave_1f:29"], "name": "VAR_WAYWARD_CAVE_1F_FOLLOWER_MIRA_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16529},
+     {"at": ["scripts_wayward_cave_1f:90", "scripts_wayward_cave_1f:92"], "name": "VAR_FOLLOWER_MIRA_TIMES_TALKED", "op": "check", "origin": "vanilla", "reached": true, "var": 16610},
+     {"at": ["scripts_wayward_cave_1f:83"], "commit": "1d815f2d2", "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "added", "reached": true, "source": "Oxide", "var": 16384},
+     {"at": ["scripts_wayward_cave_1f:49"], "name": "VAR_PARTNER_TRAINER_ID", "op": "set", "origin": "vanilla", "reached": true, "var": 16447},
+     {"at": ["scripts_wayward_cave_1f:45", "scripts_wayward_cave_1f:81", "scripts_wayward_cave_1f:150"], "name": "VAR_WAYWARD_CAVE_1F_FOLLOWER_MIRA_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16529},
+     {"at": ["scripts_wayward_cave_1f:124"], "name": "VAR_FOLLOWER_MIRA_TIMES_TALKED", "op": "set", "origin": "vanilla", "reached": true, "var": 16610}
     ]
    },
    "events": "events_wayward_cave_1f",
@@ -9966,7 +9980,7 @@
    "unreached": [
     {
      "label": "WaywardCave1f_Entry2",
-     "line": 46,
+     "line": 70,
      "number": 3
     }
    ]
@@ -10195,21 +10209,22 @@
   {
    "entries": {
     "eggs": [
-     {"command": "GiveEgg", "commit": "dfaf618ab", "file": "scripts_iron_island_b2f_left_room", "line": 256, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide", "species": [{"by": ["VAR_0x8004"], "name": "SPECIES_GLIGAR", "value": 207, "when": "VAR_0x8004 (GetRandom) == 4"}, {"by": ["VAR_0x8004"], "name": "SPECIES_HOUNDOUR", "value": 228, "when": "VAR_0x8004 (GetRandom) == 5"}, {"by": ["VAR_0x8004"], "name": "SPECIES_RALTS", "value": 280, "when": "VAR_0x8004 (GetRandom) == 1"}, {"by": ["VAR_0x8004"], "name": "SPECIES_SWABLU", "value": 333, "when": "VAR_0x8004 (GetRandom) == 3"}, {"by": ["VAR_0x8004"], "name": "SPECIES_SNORUNT", "value": 361, "when": "VAR_0x8004 (GetRandom) == 2"}, {"by": ["VAR_0x8004"], "name": "SPECIES_RIOLU", "value": 447, "when": "VAR_0x8004 (GetRandom) != 7; VAR_0x8004 (GetRandom) != 6; VAR_0x8004 (GetRandom) != 5"}, {"by": ["VAR_0x8004"], "name": "SPECIES_HIPPOPOTAS", "value": 449, "when": "VAR_0x8004 (GetRandom) == 7"}, {"by": ["VAR_0x8004"], "name": "SPECIES_CROAGUNK", "value": 453, "when": "VAR_0x8004 (GetRandom) == 6"}]}
+     {"command": "GiveEgg", "commit": "dfaf618ab", "file": "scripts_iron_island_b2f_left_room", "line": 290, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide", "species": [{"by": ["VAR_0x8004"], "name": "SPECIES_GLIGAR", "value": 207, "when": "VAR_0x8004 (GetRandom) == 4"}, {"by": ["VAR_0x8004"], "name": "SPECIES_HOUNDOUR", "value": 228, "when": "VAR_0x8004 (GetRandom) == 5"}, {"by": ["VAR_0x8004"], "name": "SPECIES_RALTS", "value": 280, "when": "VAR_0x8004 (GetRandom) == 1"}, {"by": ["VAR_0x8004"], "name": "SPECIES_SWABLU", "value": 333, "when": "VAR_0x8004 (GetRandom) == 3"}, {"by": ["VAR_0x8004"], "name": "SPECIES_SNORUNT", "value": 361, "when": "VAR_0x8004 (GetRandom) == 2"}, {"by": ["VAR_0x8004"], "name": "SPECIES_RIOLU", "value": 447, "when": "VAR_0x8004 (GetRandom) != 7; VAR_0x8004 (GetRandom) != 6; VAR_0x8004 (GetRandom) != 5"}, {"by": ["VAR_0x8004"], "name": "SPECIES_HIPPOPOTAS", "value": 449, "when": "VAR_0x8004 (GetRandom) == 7"}, {"by": ["VAR_0x8004"], "name": "SPECIES_CROAGUNK", "value": 453, "when": "VAR_0x8004 (GetRandom) == 6"}]}
     ],
     "flags": [
      {"at": ["scripts_iron_island_b2f_left_room:45", "scripts_iron_island_b2f_left_room:46"], "daily": false, "flag": 225, "name": "FLAG_TALKED_TO_IRON_ISLAND_B2F_LEFT_ROOM_RILEY", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_iron_island_b2f_left_room:433"], "daily": false, "flag": 226, "name": "FLAG_COULD_NOT_RECEIVE_RIOLU_EGG", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_iron_island_b2f_left_room:467"], "daily": false, "flag": 226, "name": "FLAG_COULD_NOT_RECEIVE_RIOLU_EGG", "op": "check", "origin": "vanilla", "reached": true},
      {"at": ["scripts_iron_island_b2f_left_room:20"], "daily": false, "flag": 229, "name": "FLAG_RECEIVED_RIOLU_EGG_FROM_RILEY", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_iron_island_b2f_left_room:258"], "daily": false, "flag": 226, "name": "FLAG_COULD_NOT_RECEIVE_RIOLU_EGG", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_iron_island_b2f_left_room:161", "scripts_iron_island_b2f_left_room:163", "scripts_iron_island_b2f_left_room:168", "scripts_iron_island_b2f_left_room:170", "scripts_iron_island_b2f_left_room:185", "scripts_iron_island_b2f_left_room:187"], "commit": "1d815f2d2", "daily": false, "flag": 1559, "name": "FLAG_DEFEATED_TRAINER_DUMMY_199", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_iron_island_b2f_left_room:292"], "daily": false, "flag": 226, "name": "FLAG_COULD_NOT_RECEIVE_RIOLU_EGG", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["events_iron_island_b2f_left_room:34"], "daily": false, "flag": 485, "name": "FLAG_HIDE_IRON_ISLAND_B2F_LEFT_ROOM_RILEY", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_iron_island_b2f_left_room:49", "events_iron_island_b2f_left_room:64"], "daily": false, "flag": 487, "name": "FLAG_HIDE_IRON_ISLAND_B2F_LEFT_ROOM_GRUNTS", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_iron_island_b2f_left_room:215"], "daily": false, "flag": 1301, "name": "FLAG_OBTAINED_IRON_ISLAND_B2F_LEFT_ROOM_RED_SHARD", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_iron_island_b2f_left_room:230"], "daily": false, "flag": 1303, "name": "FLAG_OBTAINED_IRON_ISLAND_B2F_LEFT_ROOM_NUGGET", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["scripts_iron_island_b2f_left_room:51"], "daily": false, "flag": 225, "name": "FLAG_TALKED_TO_IRON_ISLAND_B2F_LEFT_ROOM_RILEY", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_iron_island_b2f_left_room:294"], "daily": false, "flag": 226, "name": "FLAG_COULD_NOT_RECEIVE_RIOLU_EGG", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_iron_island_b2f_left_room:307"], "daily": false, "flag": 229, "name": "FLAG_RECEIVED_RIOLU_EGG_FROM_RILEY", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_iron_island_b2f_left_room:257"], "daily": false, "flag": 485, "name": "FLAG_HIDE_IRON_ISLAND_B2F_LEFT_ROOM_RILEY", "op": "set", "origin": "vanilla", "reached": true}
+     {"at": ["scripts_iron_island_b2f_left_room:328"], "daily": false, "flag": 226, "name": "FLAG_COULD_NOT_RECEIVE_RIOLU_EGG", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_iron_island_b2f_left_room:341"], "daily": false, "flag": 229, "name": "FLAG_RECEIVED_RIOLU_EGG_FROM_RILEY", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_iron_island_b2f_left_room:291"], "daily": false, "flag": 485, "name": "FLAG_HIDE_IRON_ISLAND_B2F_LEFT_ROOM_RILEY", "op": "set", "origin": "vanilla", "reached": true}
     ],
     "hidden_items": [
      {"count": 1, "daily": false, "event": "bg_events", "file": "events_iron_island_b2f_left_room", "flag": 786, "flag_name": "FLAG_OBTAINED_HIDDEN_IRON_ISLAND_B2F_LEFT_ROOM_IRON_PLATE", "item": "ITEM_IRON_PLATE", "item_id": 313, "line": 4, "origin": "vanilla", "reached": true},
@@ -10229,15 +10244,15 @@
      {"event": "object_events", "file": "events_iron_island_b2f_left_room", "how": "sees the player", "line": 165, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_WORKER_QUENTIN", "value": 506, "when": ""}]}]},
      {"event": "object_events", "file": "events_iron_island_b2f_left_room", "how": "sees the player", "line": 182, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_JONAH", "value": 388, "when": ""}]}]},
      {"event": "object_events", "file": "events_iron_island_b2f_left_room", "how": "sees the player", "line": 199, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_BRENDA", "value": 392, "when": ""}]}]},
-     {"command": "StartTrainerBattle", "file": "scripts_iron_island_b2f_left_room", "how": "StartTrainerBattle", "line": 172, "origin": "vanilla", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_GALACTIC_GRUNT_IRON_ISLAND_1", "value": 835, "when": ""}]}, {"mode": "name", "role": "enemyTrainer2", "values": [{"name": "TRAINER_GALACTIC_GRUNT_IRON_ISLAND_2", "value": 836, "when": ""}]}]}
+     {"command": "StartTrainerBattle", "file": "scripts_iron_island_b2f_left_room", "how": "StartTrainerBattle", "line": 179, "origin": "vanilla", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_GALACTIC_GRUNT_IRON_ISLAND_1", "value": 835, "when": ""}]}, {"mode": "name", "role": "enemyTrainer2", "values": [{"name": "TRAINER_GALACTIC_GRUNT_IRON_ISLAND_2", "value": 836, "when": ""}]}]}
     ],
     "vars": [
      {"at": ["events_iron_island_b2f_left_room:283"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
-     {"at": ["events_iron_island_b2f_left_room:263", "events_iron_island_b2f_left_room:273", "events_iron_island_b2f_left_room:293", "scripts_iron_island_b2f_left_room:24", "scripts_iron_island_b2f_left_room:434"], "name": "VAR_IRON_ISLAND_B2F_LEFT_ROOM_FOLLOWER_RILEY_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16530},
-     {"at": ["scripts_iron_island_b2f_left_room:435", "scripts_iron_island_b2f_left_room:436", "scripts_iron_island_b2f_left_room:437", "scripts_iron_island_b2f_left_room:438"], "name": "VAR_FOLLOWER_RILEY_TIMES_TALKED", "op": "check", "origin": "vanilla", "reached": true, "var": 16611},
+     {"at": ["events_iron_island_b2f_left_room:263", "events_iron_island_b2f_left_room:273", "events_iron_island_b2f_left_room:293", "scripts_iron_island_b2f_left_room:24", "scripts_iron_island_b2f_left_room:468"], "name": "VAR_IRON_ISLAND_B2F_LEFT_ROOM_FOLLOWER_RILEY_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16530},
+     {"at": ["scripts_iron_island_b2f_left_room:469", "scripts_iron_island_b2f_left_room:470", "scripts_iron_island_b2f_left_room:471", "scripts_iron_island_b2f_left_room:472"], "name": "VAR_FOLLOWER_RILEY_TIMES_TALKED", "op": "check", "origin": "vanilla", "reached": true, "var": 16611},
      {"at": ["scripts_iron_island_b2f_left_room:56"], "name": "VAR_PARTNER_TRAINER_ID", "op": "set", "origin": "vanilla", "reached": true, "var": 16447},
-     {"at": ["scripts_iron_island_b2f_left_room:25", "scripts_iron_island_b2f_left_room:52", "scripts_iron_island_b2f_left_room:87", "scripts_iron_island_b2f_left_room:295", "scripts_iron_island_b2f_left_room:308"], "name": "VAR_IRON_ISLAND_B2F_LEFT_ROOM_FOLLOWER_RILEY_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16530},
-     {"at": ["scripts_iron_island_b2f_left_room:467"], "name": "VAR_FOLLOWER_RILEY_TIMES_TALKED", "op": "set", "origin": "vanilla", "reached": true, "var": 16611}
+     {"at": ["scripts_iron_island_b2f_left_room:25", "scripts_iron_island_b2f_left_room:52", "scripts_iron_island_b2f_left_room:87", "scripts_iron_island_b2f_left_room:329", "scripts_iron_island_b2f_left_room:342"], "name": "VAR_IRON_ISLAND_B2F_LEFT_ROOM_FOLLOWER_RILEY_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16530},
+     {"at": ["scripts_iron_island_b2f_left_room:501"], "name": "VAR_FOLLOWER_RILEY_TIMES_TALKED", "op": "set", "origin": "vanilla", "reached": true, "var": 16611}
     ]
    },
    "events": "events_iron_island_b2f_left_room",
@@ -10277,22 +10292,22 @@
     },
     {
      "label": "IronIslandB2FLeftRoom_Dummy6",
-     "line": 423,
+     "line": 457,
      "number": 6
     },
     {
      "label": "IronIslandB2FLeftRoom_Dummy7",
-     "line": 426,
+     "line": 460,
      "number": 7
     },
     {
      "label": "IronIslandB2FLeftRoom_Unused",
-     "line": 210,
+     "line": 244,
      "number": null
     },
     {
      "label": "IronIslandB2FLeftRoom_Unused2",
-     "line": 215,
+     "line": 249,
      "number": null
     }
    ]
@@ -12392,18 +12407,18 @@
     "flags": [
      {"at": ["scripts_route_207:51"], "daily": false, "flag": 130, "name": "FLAG_RECEIVED_BICYCLE", "op": "check", "origin": "vanilla", "reached": true},
      {"at": ["scripts_route_207:85"], "commit": "81d02e28e", "daily": false, "flag": 228, "name": "FLAG_TRAVELED_WITH_MIRA", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_route_207:103"], "commit": "81d02e28e", "daily": false, "flag": 2664, "name": "FLAG_UNK_0x0A68", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_route_207:101"], "commit": "81d02e28e", "daily": false, "flag": 2665, "name": "FLAG_UNK_0x0A69", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_route_207:96"], "commit": "81d02e28e", "daily": false, "flag": 2666, "name": "FLAG_UNK_0x0A6A", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_route_207:106"], "commit": "81d02e28e", "daily": false, "flag": 2664, "name": "FLAG_UNK_0x0A68", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_route_207:104"], "commit": "81d02e28e", "daily": false, "flag": 2665, "name": "FLAG_UNK_0x0A69", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_route_207:99"], "commit": "81d02e28e", "daily": false, "flag": 2666, "name": "FLAG_UNK_0x0A6A", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
      {"at": ["scripts_route_207:83"], "commit": "81d02e28e", "daily": false, "flag": 2700, "name": "FLAG_UNK_0x0A8C", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_route_207:121"], "daily": false, "flag": 460, "name": "FLAG_HIDE_ROUTE_207_COUNTERPART", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_207:124"], "daily": false, "flag": 460, "name": "FLAG_HIDE_ROUTE_207_COUNTERPART", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["events_route_207:283"], "daily": false, "flag": 45, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_14", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_207:267"], "daily": false, "flag": 350, "name": "FLAG_GALACTIC_LEFT_LAKE_VALOR", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_207:299"], "daily": false, "flag": 460, "name": "FLAG_HIDE_ROUTE_207_COUNTERPART", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_207:177"], "daily": false, "flag": 1058, "name": "FLAG_OBTAINED_ROUTE_207_REVIVE", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_207:192"], "daily": false, "flag": 1059, "name": "FLAG_OBTAINED_ROUTE_207_IRON", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_207:161"], "commit": "be5a05bed", "daily": false, "flag": 2668, "name": "FLAG_HIDE_TELEPORT_ABRA", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_route_207:146"], "commit": "81d02e28e", "daily": false, "flag": 2700, "name": "FLAG_UNK_0x0A8C", "op": "set", "origin": "added", "reached": true, "source": "base ROM"}
+     {"at": ["scripts_route_207:189"], "commit": "81d02e28e", "daily": false, "flag": 2700, "name": "FLAG_UNK_0x0A8C", "op": "set", "origin": "added", "reached": true, "source": "base ROM"}
     ],
     "hidden_items": [
      {"count": 1, "daily": false, "event": "bg_events", "file": "events_route_207", "flag": 738, "flag_name": "FLAG_OBTAINED_HIDDEN_ROUTE_207_OR_WAYWARD_CAVE_1F_RED_SHARD", "item": "ITEM_RED_SHARD", "item_id": 72, "line": 4, "origin": "vanilla", "reached": true},
@@ -12413,6 +12428,9 @@
      {"commit": "be5a05bed", "count": 1, "daily": false, "event": "object_events", "file": "events_route_207", "flag": 1058, "flag_name": "FLAG_OBTAINED_ROUTE_207_REVIVE", "item": "ITEM_SHUCA_BERRY", "item_id": 191, "line": 178, "origin": "added", "reached": true, "replaces": "ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_ROUTE_207_REVIVE", "source": "Oxide"},
      {"commit": "be5a05bed", "count": 1, "daily": false, "event": "object_events", "file": "events_route_207", "flag": 1059, "flag_name": "FLAG_OBTAINED_ROUTE_207_IRON", "item": "ITEM_BABIRI_BERRY", "item_id": 199, "line": 193, "origin": "added", "reached": true, "replaces": "ITEM_IRON x1, one time, flag FLAG_OBTAINED_ROUTE_207_IRON", "source": "Oxide"}
     ],
+    "items": [
+     {"command": "CallCommonScript", "commit": "1d815f2d2", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_207", "how": "Common_GiveItemQuantity", "item": [{"by": ["VAR_RESULT"], "name": "ITEM_SHINY_STONE", "value": 107, "when": "VAR_RESULT (InitLocalTextListMenu) == 6"}, {"by": ["VAR_RESULT"], "name": "ITEM_DUSK_STONE", "value": 108, "when": "VAR_RESULT (InitLocalTextListMenu) == 7"}, {"by": ["VAR_RESULT"], "name": "ITEM_DAWN_STONE", "value": 109, "when": "VAR_RESULT (InitLocalTextListMenu) == 8"}, {"by": ["VAR_RESULT"], "name": "ITEM_OVAL_STONE", "value": 110, "when": "VAR_RESULT (InitLocalTextListMenu) == 10"}, {"by": ["VAR_RESULT"], "name": "ITEM_ICE_STONE", "value": 492, "when": "VAR_RESULT (InitLocalTextListMenu) == 9"}, {"by": ["VAR_RESULT"], "name": "ITEM_SUN_STONE", "value": 80, "when": "VAR_RESULT (InitLocalTextListMenu) == 5"}, {"by": ["VAR_RESULT"], "name": "ITEM_MOON_STONE", "value": 81, "when": "VAR_RESULT (InitLocalTextListMenu) == 4"}, {"by": ["VAR_RESULT"], "name": "ITEM_FIRE_STONE", "value": 82, "when": "VAR_RESULT (InitLocalTextListMenu) == 0"}, {"by": ["VAR_RESULT"], "name": "ITEM_THUNDERSTONE", "value": 83, "when": "VAR_RESULT (InitLocalTextListMenu) == 2"}, {"by": ["VAR_RESULT"], "name": "ITEM_WATER_STONE", "value": 84, "when": "VAR_RESULT (InitLocalTextListMenu) == 1"}, {"by": ["VAR_RESULT"], "name": "ITEM_LEAF_STONE", "value": 85, "when": "VAR_RESULT (InitLocalTextListMenu) == 3"}], "line": 188, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"}
+    ],
     "trainers": [
      {"event": "object_events", "file": "events_route_207", "how": "sees the player", "line": 27, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_CAMPER_ANTHONY", "value": 34, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_207", "how": "sees the player", "line": 42, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_PICNICKER_LAUREN", "value": 35, "when": ""}]}]},
@@ -12420,19 +12438,19 @@
      {"event": "object_events", "file": "events_route_207", "how": "sees the player", "line": 72, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_HIKER_JUSTIN", "value": 37, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_207", "how": "sees the player", "line": 87, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_HIKER_KEVIN", "value": 36, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_207", "how": "sees the player", "line": 102, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_BATTLE_GIRL_HELEN", "value": 38, "when": ""}]}]},
-     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_207", "how": "StartTrainerBattle", "line": 218, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_799", "value": 799, "when": ""}]}], "source": "base ROM"},
-     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_207", "how": "StartTrainerBattle", "line": 224, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_793", "value": 793, "when": ""}]}], "source": "base ROM"},
-     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_207", "how": "StartTrainerBattle", "line": 230, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_794", "value": 794, "when": ""}]}], "source": "base ROM"},
-     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_207", "how": "StartTrainerBattle", "line": 236, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_802", "value": 802, "when": ""}]}], "source": "base ROM"},
-     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_207", "how": "StartTrainerBattle", "line": 242, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_800", "value": 800, "when": ""}]}], "source": "base ROM"},
-     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_207", "how": "StartTrainerBattle", "line": 248, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_801", "value": 801, "when": ""}]}], "source": "base ROM"}
+     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_207", "how": "StartTrainerBattle", "line": 306, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_799", "value": 799, "when": ""}]}], "source": "base ROM"},
+     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_207", "how": "StartTrainerBattle", "line": 312, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_793", "value": 793, "when": ""}]}], "source": "base ROM"},
+     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_207", "how": "StartTrainerBattle", "line": 318, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_794", "value": 794, "when": ""}]}], "source": "base ROM"},
+     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_207", "how": "StartTrainerBattle", "line": 324, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_802", "value": 802, "when": ""}]}], "source": "base ROM"},
+     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_207", "how": "StartTrainerBattle", "line": 330, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_800", "value": 800, "when": ""}]}], "source": "base ROM"},
+     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_route_207", "how": "StartTrainerBattle", "line": 336, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_801", "value": 801, "when": ""}]}], "source": "base ROM"}
     ],
     "vars": [
      {"at": ["scripts_route_207:20", "scripts_route_207:22"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
      {"at": ["events_route_207:439"], "name": "VAR_ROUTE_207_COUNTERPART_TRIGGER_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16524},
      {"at": ["scripts_route_207:19"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384},
-     {"at": ["scripts_route_207:115", "scripts_route_207:118"], "name": "VAR_OBJ_GFX_ID_0", "op": "set", "origin": "vanilla", "reached": true, "var": 16416},
-     {"at": ["scripts_route_207:286"], "name": "VAR_ROUTE_207_COUNTERPART_TRIGGER_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16524}
+     {"at": ["scripts_route_207:118", "scripts_route_207:121"], "name": "VAR_OBJ_GFX_ID_0", "op": "set", "origin": "vanilla", "reached": true, "var": 16416},
+     {"at": ["scripts_route_207:374"], "name": "VAR_ROUTE_207_COUNTERPART_TRIGGER_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16524}
     ]
    },
    "events": "events_route_207",
@@ -19807,10 +19825,10 @@
    "vanilla": 1
   },
   "flags": {
-   "Oxide": 210,
+   "Oxide": 215,
    "base ROM": 211,
    "gone": 262,
-   "total": 3228,
+   "total": 3233,
    "vanilla": 2807
   },
   "hidden_items": {
@@ -19827,10 +19845,10 @@
    "vanilla": 123
   },
   "items": {
-   "Oxide": 98,
+   "Oxide": 99,
    "base ROM": 24,
    "gone": 35,
-   "total": 223,
+   "total": 224,
    "vanilla": 101
   },
   "pokemon": {
@@ -19853,17 +19871,17 @@
    "vanilla": 4
   },
   "trainers": {
-   "Oxide": 61,
+   "Oxide": 69,
    "base ROM": 70,
    "gone": 29,
-   "total": 623,
+   "total": 631,
    "vanilla": 492
   },
   "vars": {
-   "Oxide": 32,
+   "Oxide": 34,
    "base ROM": 26,
    "gone": 63,
-   "total": 1109,
+   "total": 1111,
    "vanilla": 1051
   }
  }
