@@ -6,7 +6,8 @@ Ian designs these five teams himself, one after another (from 2026-12-24). They 
 |---|---|
 | Aaron | locked in by Ian on 2026-12-24 ("lock it in as shown"), built on `claude/project-thread-mks9wx`, not landed |
 | Bertha | locked in by Ian on 2026-12-24, 4:54 pm, built on `claude/project-thread-mks9wx`, not landed |
-| Flint, Lucian, Cynthia | waiting on Ian's designs |
+| Flint | his room's harsh sun is built on `claude/project-thread-mks9wx`; the team is in work with Ian |
+| Lucian, Cynthia | waiting on Ian's designs |
 
 ## How the five are judged
 
@@ -73,3 +74,9 @@ A single battle in her room's permanent sandstorm. The tags are Basic, Evaluate 
 | The new scorer's search, playing to lose nobody, boxes 1 and 2 | Nobody down in 59 and 97 fights of 100, in 26 and 22 turns. The sheet before his four changes read 49 and 80; her old team, 50 and 69 |
 
 The simulator does not know the Eject Button, so the search played Flygon as if it held nothing.
+
+## Flint
+
+The team is not decided. His room is: every battle in it starts in harsh sun that never runs out, as Bertha's start in a sandstorm (Ian, 2026-12-25: "let's go with the default Sun in the room because that just makes sense"). No Pokemon has to spend its ability on the sun. The room keeps its falling ash, since no map weather means harsh sun; the battle alone is told otherwise, in `src/field_battle_data_transfer.c`. The simulator reads the room from that code (`splits.battle_sun_maps`).
+
+Played from a made save on 2026-12-25: the ash falls, Flint's battle opens with "The sunlight turned harsh!", and the Drought on his present Torkoal then has nothing to do.

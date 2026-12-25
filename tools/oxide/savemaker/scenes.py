@@ -326,6 +326,8 @@ FLY = "x wait down wait a wait*3 a wait*2 down wait a wait*4 "         # the fir
 scene("Cynthia, the Hall of Fame and the reload", ("cynthia@pokemon_league_champion_room", "pokemon_league_champion_room", 8, 13, "up"),
       "play*4 %8,4 %6,10 " + FLY + "right wait right wait up wait a wait*5 %177,842 @12,4 up a wait*2 a wait down*4 a wait*2 down*3 a wait*3 a wait*2 b wait*3",
       beats=["TRAINER_CHAMPION_CYNTHIA"], says=["Satoru Iwata", "Sandgem Town", "Hall of Fame", "OT/"], never=["corrupted"], ends="sandgem_town_pokecenter_1f")
+scene("Flint's room starts in harsh sun", ("cynthia@pokemon_league_flint_room", "pokemon_league_flint_room", 8, 9, "up"), "wait !ash ~FLINT",
+      beats=["TRAINER_ELITE_FOUR_FLINT"], says=["The sunlight turned harsh!"], never=["Drought"])
 scene("Dig out of a cave", ("gardenia", "oreburgh_city", 282, 775, "down"), "wait x wait down a wait*2 a wait down a wait*8", ends="oreburgh_city",
       party=[("SPECIES_GARCHOMP", ["MOVE_DIG", "MOVE_TACKLE"], None)])
 

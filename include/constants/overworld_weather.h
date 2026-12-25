@@ -35,7 +35,8 @@
 #define OVERWORLD_WEATHER_YEARLY_END       (OVERWORLD_WEATHER_YEARLY_START + 5)
 #define OVERWORLD_WEATHER_YEARLY_COUNT     (OVERWORLD_WEATHER_YEARLY_END - OVERWORLD_WEATHER_YEARLY_START)
 
-// these are only for the Battle Frontier
+// these exist only in battle, not on a map: the Battle Frontier sets both, and
+// Flint's room the sun (field_battle_data_transfer.c)
 #define OVERWORLD_WEATHER_HARSH_SUN  1001
 #define OVERWORLD_WEATHER_TRICK_ROOM 1002
 
