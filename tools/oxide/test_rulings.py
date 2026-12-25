@@ -386,7 +386,8 @@ def rare_items(t):
         if item == "ITEM_BOTTLE_CAP" and where not in CAP_PLACES:
             yield f"{item} in {where}", "Bottle Caps come only from Argenta"
     for item in ("ITEM_ABILITY_PATCH", "ITEM_ICE_STONE"):
-        places = sorted({w for i, w in t.items() if i == item})
+        # Route 207's scientist offers any one stone for saving Mira (Ian, 2026-12-25).
+        places = sorted({w for i, w in t.items() if i == item} - {"scripts_route_207"})
         if len(places) != 1:
             yield item, f"should be in one place, is in {places}"
 

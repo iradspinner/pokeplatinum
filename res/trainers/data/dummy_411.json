@@ -3,32 +3,86 @@
     "class": "TRAINER_CLASS_GALACTIC_GRUNT_MALE",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_RATTATA",
+            "species": "SPECIES_NUMEL",
             "form": 0,
-            "level": 5,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 28,
+            "item": "ITEM_SOFT_SAND",
+            "moves": [
+                "MOVE_EARTHQUAKE",
+                "MOVE_HEAT_WAVE",
+                "MOVE_AMNESIA",
+                "MOVE_WILL_O_WISP"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_QUIET",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_HIPPOPOTAS",
+            "form": 0,
+            "level": 29,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_EARTHQUAKE",
+                "MOVE_BODY_SLAM",
+                "MOVE_YAWN",
+                "MOVE_SLACK_OFF"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_IMPISH",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_GRAVELER",
+            "form": 0,
+            "level": 30,
+            "item": "ITEM_PASSHO_BERRY",
+            "moves": [
+                "MOVE_BULLDOZE",
+                "MOVE_ROCK_SLIDE",
+                "MOVE_KARATE_CHOP",
+                "MOVE_DEFENSE_CURL"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
         }
     ],
     "messages": [
         {
             "type": "TRMSG_PRE_BATTLE",
-            "garbage": 27
+            "en_US": [
+                "Hey, that’s the kid who saw us!\n",
+                "Get back in the dark, both of you!\r"
+            ]
         },
         {
             "type": "TRMSG_DEFEAT",
-            "garbage": 13
+            "en_US": [
+                "Buried by a kid and a lost kid!\n",
+                "This cave can keep you!\n"
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
-            "garbage": 55
+            "en_US": [
+                "We were only told to fill our balls\n",
+                "with cave Pokémon.\r",
+                "Nobody said there’d be witnesses."
+            ]
         }
     ]
 }

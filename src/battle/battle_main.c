@@ -700,6 +700,7 @@ static void BattleMain_CopyBattleSysToDTOAndFree(ApplicationManager *appMan)
     SetScreenColorBrightness(DS_SCREEN_SUB, COLOR_BLACK);
     BattleSystem_SetBurmyForm(battleSys);
     BattleSystem_RevertMeloettaForms(battleSys);
+    BattleSystem_ReturnSwappedItems(battleSys);
 
     if (battleSys->resultMask != BATTLE_RESULT_CAPTURED_MON) {
         BattleSystem_InitCaptureAttempt(battleSys, Party_GetPokemonBySlotIndex(battleSys->parties[BATTLER_ENEMY_1], 0));

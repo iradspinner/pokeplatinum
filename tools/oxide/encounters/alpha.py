@@ -13,10 +13,11 @@ follows the later steps (the reward placements, the combed teams) with no
 hand edits:
 
   trainers     the story bosses (tools/oxide/balance/fights.json) and every
-               ordinary trainer the balance census places, with its role,
-               reward and gauntlet section (docs/oxide/trainer-roles.tsv);
-               each one's team from res/trainers/data, its split as the
-               Trainers tab places it
+               ordinary trainer the balance census places today
+               (required.placements), with its role, reward and gauntlet
+               section (docs/oxide/trainer-roles.tsv); each one's team from
+               res/trainers/data. One is mandatory when the order of the
+               story fights (run-order.json) lists it, as on the Live page
   pickups      item balls and hidden items, with the split the census's
                reach opens each in and the field move that opens it
   gifts        items an NPC script gives
@@ -39,6 +40,8 @@ import os
 import re
 
 from . import dex, locations, model, scripted, trainers
+from ..balance import data as bdata
+from ..balance import required
 from ..balance import splits as bsplits
 
 SPLITS = list(bsplits.SPLITS)
@@ -118,6 +121,48 @@ def tables(root):
 
 def _bare(header):
     return header[len("MAP_HEADER_"):] if header and header.startswith("MAP_HEADER_") else header
+
+
+@functools.lru_cache(maxsize=None)
+def run_order(root):
+    """run-order.json's fights as one list, in play order, each with its
+    split."""
+    with open(os.path.join(root, RUN_ORDER), encoding="utf-8") as f:
+        return [dict(x, split=s["split"]) for s in json.load(f)["splits"] for x in s["fights"]]
+
+
+@functools.lru_cache(maxsize=None)
+def mandatory(root):
+    """The row keys of the fights the story makes the player take: a boss's
+    key or a trainer's constant. run-order.json is the one home of that (it
+    follows Ian's rule that a trainer who spins or walks is optional, and it
+    covers the dungeons required.py cannot walk), so trainer-roles.tsv's
+    "required" is not read here."""
+    return frozenset(k for x in run_order(root) if not x.get("optional")
+                     for k in ([x["boss"]] if "boss" in x else x["trainers"]))
+
+
+@functools.lru_cache(maxsize=None)
+def ordinary(root):
+    """[row] for every trainer who is not a story boss, as trainer-roles.tsv
+    has it (role, section, reward, reading), under the split the census gives
+    today. A trainer the file has yet to hear of is added with no role. So are
+    the partners the player also fights (Cheryl, Mira, Buck, Marley), whom the
+    census leaves out as partners; their Battleground rematches are not."""
+    with open(os.path.join(root, FIGHTS), encoding="utf-8") as f:
+        bosses = {c for x in json.load(f)["fights"] for c in x["trainers"]}
+    known = bdata.oxide_trainers()
+    split = {known[i]["constant"]: p["split"] for i, p in required.placements().items()}
+    maps = bsplits.trainer_maps()
+    for i, t in known.items():
+        if (t["stem"].startswith(required.PARTNER_STEMS) and "battleground" not in t["stem"]
+                and t["party"] and maps.get(i)):
+            split.setdefault(t["constant"], bsplits.trainer_split(i))
+    rows = [dict(r, split=split.get(r["trainer_id"], r["split"])) for r in tables(root)["roles"][0]]
+    listed = {r["trainer_id"] for r in rows}
+    rows += [{"trainer_id": c, "split": s, "trainer": _trainer_name(root, c)}
+             for c, s in sorted(split.items()) if c not in listed]
+    return [r for r in rows if r["trainer_id"] not in bosses and r["split"] in SPLITS]
 
 
 def zone_of(header):
@@ -439,7 +484,8 @@ def build(root=None):
     gauntlets, pickups, gifts, shop, wild, scripted and checks."""
     root = root or model.repo_root()
     tabs = tables(root)
-    roles, roles_from = tabs["roles"]
+    roles_from = tabs["roles"][1]
+    must = mandatory(root)
     tm_moves = {r["tm"]: r["move"] for r in tabs["tms"][0] if r.get("tm")}
     # The move table once per build: each label would otherwise check every
     # move file for a change.
@@ -449,7 +495,6 @@ def build(root=None):
     table_label = functools.partial(item_label, root, tm_moves=tm_moves, moves=all_moves)
     rewards, rewards_from = tabs["rewards"]
     caps = trainers.caps()
-    smap = trainers.split_map(root)
     zones = collections.defaultdict(lambda: collections.defaultdict(list))   # (split, zone) -> kind -> rows
     unplaced = []
 
@@ -470,15 +515,14 @@ def build(root=None):
     # variants are one row, each variant's team kept.
     with open(os.path.join(root, FIGHTS), encoding="utf-8") as f:
         fights = json.load(f)["fights"]
-    boss_constants = set()
     for fight in fights:
         consts = [c for c in fight["trainers"] if c in _trainer_ids(root)]
-        boss_constants.update(consts)
         if not consts:
             continue
         header = next((h for h in (trainer_map(root, c) for c in consts) if h), None)
         put(fight["split"], zone_of(header), "trainers", {
-            "key": fight["key"], "name": fight["label"], "kind": "boss", "required": True,
+            "key": fight["key"], "name": fight["label"], "kind": "boss",
+            "required": fight["key"] in must,
             "constants": consts, "map": header, "tag": bool(fight.get("tag")),
             "teams": [{"constant": c, "team": team(root, c),
                        "label": _variant_label(root, c, bool(fight.get("tag"))),
@@ -486,12 +530,9 @@ def build(root=None):
             "rewards": [x for c in consts for x in reward_of.get(c, [])], "rated": True})
 
     # Every ordinary trainer the census places.
-    for r in roles:
+    for r in ordinary(root):
         c = r["trainer_id"]
-        if c in boss_constants:
-            continue
         header = r.get("map") or trainer_map(root, c)
-        split = r.get("split") or smap.get(_stem(c))
         role = r.get("role") or "none"
         # A trainer the table plans and the main track has yet to create
         # (step 10's Game Corner challenger) has no file and no team yet.
@@ -499,10 +540,10 @@ def build(root=None):
         name = r.get("trainer") or ""
         if planned or not name or name.startswith("new"):
             name = c[len("TRAINER_"):].replace("_", " ").title() if planned else _trainer_name(root, c)
-        put(split, zone_of(header), "trainers", {
+        put(r["split"], zone_of(header), "trainers", {
             "key": c, "name": name, "planned": planned,
             "kind": "gauntlet" if role == "gauntlet" else "trainer",
-            "required": r.get("required") == "yes", "constants": [c], "map": header,
+            "required": c in must, "constants": [c], "map": header,
             "section": r.get("section") or None, "role": role,
             "teams": [{"constant": c, "team": team(root, c)}],
             "rewards": reward_of.get(c, []), "rated": role == "gauntlet",
@@ -611,15 +652,14 @@ def tick_targets(root):
     ids = _trainer_ids(root)
     with open(os.path.join(root, FIGHTS), encoding="utf-8") as f:
         fights = json.load(f)["fights"]
-    out, bosses = {}, set()
+    out = {}
     for fight in fights:
         consts = [c for c in fight["trainers"] if c in ids]
-        bosses.update(consts)
         if consts:
             out[fight["key"]] = [start + ids[c] for c in consts]
-    for r in tables(root)["roles"][0]:
+    for r in ordinary(root):
         c = r["trainer_id"]
-        if c not in bosses and c in ids:
+        if c in ids:
             out[c] = [start + ids[c]]
     flags = bsplits.flag_values()
     pickups = []
@@ -636,9 +676,7 @@ def win_markers(root):
     battles a map's script starts: the game sets a trainer's own flag only
     when the player walked into their sight, so a gym leader's never is
     (findings log, 2026-12-22)."""
-    with open(os.path.join(root, RUN_ORDER), encoding="utf-8") as f:
-        fights = [x for s in json.load(f)["splits"] for x in s["fights"]]
-    return {key: x["won"] for x in fights if x.get("won")
+    return {key: x["won"] for x in run_order(root) if x.get("won")
             for key in ([x["boss"]] if "boss" in x else x["trainers"])}
 
 

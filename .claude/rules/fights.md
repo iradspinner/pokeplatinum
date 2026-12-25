@@ -27,7 +27,10 @@ running or changing the scorer.
 - **Mini-bosses**, where difficulty may spike: Ace Trainers, solo or in a pair,
   the named Galactic officers, and the gauntlet sections.
 - **Everything else is an ordinary trainer.** The partner fights of Riley,
-  Mira, Buck and Marley are not yet placed in a kind. The Battle Zone's fights
+  Mira, Buck and Marley are not yet placed in a kind. Mira's own four are
+  about level with the grunts, 27 to 29, but lead with a Pokemon that does
+  little, so that the player does the work on the way out of Wayward Cave
+  (Ian, 2026-12-25). The Battle Zone's fights
   are not classed either: map the zone for Ian when its split is worked.
 
 ## Designing a team
@@ -60,6 +63,9 @@ running or changing the scorer.
   (`docs/oxide/battle-ai/flags-guide.md`): Check HP against Explosion and
   Self-Destruct, Weather against a lead's weather move, Harassment against a
   status-heavy team, Risky against high-critical-hit moves.
+- The AI's mark against Knock Off into a Pokemon that holds nothing is an
+  intentional gap (Ian, 2026-12-25): a player may bring no item on purpose to
+  turn a matchup round. Never fix it.
 - Any boss may carry two or three legendaries, Ultra Beasts and mythicals
   counted with them. Each is weighed by its base stat total and role like any
   other member.

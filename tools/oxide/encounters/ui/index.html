@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="theme.css">
 <!-- Blocking on purpose: it pins a chosen scheme before the first paint. -->
 <script src="theme.js"></script>
+<script src="typechart.js" defer></script>
 <style>
 /* A cold instrument, not a dashboard. Every colour comes from theme.css, where
    each hue has one meaning: teal is probability mass, pink is place, gold is
@@ -42,11 +43,12 @@ header .title .ox { color: var(--place-ink); }
    pushed right. The table metrics that had a second row went on 2026-12-22
    (Ian); the command line still prints them. */
 header > nav#views { margin-right: auto; }
-header > nav, header > .title, header > button, header > .themeseg, #golive { flex: none; }
-#golive { color: var(--place-ink); }
-@media (max-width: 1500px) {
+header > nav, header > .title, header > button, header > .themeseg, #golive, #goai { flex: none; }
+#golive, #goai { color: var(--place-ink); }
+@media (max-width: 1640px) {
   /* "Commit my edits" reads "Commit" and its count, so the first row still
-     holds the theme switch when the button shows (on Ian's server, always). */
+     holds the theme switch when the button shows (on Ian's server, always).
+     The width rose from 1500 with the Types and AI links (2026-12-25). */
   header .wide-only { display: none; }
 }
 main { display: grid; grid-template-columns: 460px minmax(520px, 1fr) 400px;
@@ -1227,6 +1229,11 @@ table.btpool .how { color: var(--dim); font-size: 13px; }
     <button data-view="sim" hidden>Box sim</button>
     <button data-view="alpha" title="Every zone in walking order, with what to check there in the alpha run">Alpha</button>
   </nav>
+  <!-- The type chart, over whatever tab is open (typechart.js; Ian, 2026-12-25). -->
+  <button id="typesbtn" title="The type chart, over whatever is on screen (Esc closes it)">Types</button>
+  <!-- The trainer AI lookup, the page ai_lookup.py writes, served at /ai/. In
+       a tab of its own, since that page has no way back here. -->
+  <a id="goai" href="/ai/" target="_blank" rel="noopener" title="How the trainer AI scores each move, what each flag does and when it switches. Opens in its own tab">AI</a>
   <a id="golive" href="/live.html" title="The run companion: the running game's team, the next fight, this place's items">Live</a>
   <button id="commit-edits" hidden disabled><span id="edits-label">Commit<span class="wide-only"> my edits</span></span>
     <b id="edits-n" class="num">0</b></button>
@@ -2201,7 +2208,7 @@ $("#calcbar").addEventListener("click", ev => {
     party.slice(0, 6).forEach(p => {
       const m = BT.box.members.find(x => x.species === p.sp && BT.six.includes(x.label)) || BT.box.members.find(x => x.species === p.sp);
       if (!m) return;
-      if (six.some(l => btMember(l).catch === m.catch)) { lost.push(`${m.label}, the same catch as another`); return; }
+      if (six.some(l => btOneCatch(btMember(l), m))) { lost.push(`${m.label}, the same catch as another`); return; }
       six.push(m.label);
       const moves = [...p.moves].filter(x => x && x !== "(No Move)");
       moves.filter(x => !m.pool.includes(x)).forEach(x => lost.push(`${m.label}'s ${x}`));
@@ -3782,7 +3789,11 @@ const btMove = m => `<div class="btmv typed" style="--t: var(--type-${m.type.toL
 const btMember = label => BT.box && BT.box.members.find(m => m.label === label);
 // The member of the six that is the same catch as this one, if any: a catch
 // that could have become two Pokemon is listed as both, and a party takes one.
-const btSameCatch = m => BT.six.find(l => l !== m.label && (btMember(l) || {}).catch === m.catch);
+// So is a Pokemon a trade gives and the one it costs.
+const btOneCatch = (a, b) => a.catch === b.catch || (a.gives || {}).area === b.catch || (b.gives || {}).area === a.catch;
+const btSameCatches = m => BT.six.filter(l => l !== m.label && btMember(l) && btOneCatch(btMember(l), m));
+const btSameCatch = m => btSameCatches(m)[0];
+const btFrom = m => m.gives ? `Trade at ${m.area} for the ${m.gives.species} from ${m.gives.area}` : m.area || "";
 
 function btLinesList() {
   const lines = BT.lines || [];
@@ -3867,9 +3878,9 @@ function drawBtTiles() {
   $("#btcount").textContent = `${found.length === all.length ? "" : `${found.length} of `}${all.length}, level ${box.level}`;
   $("#bttiles").innerHTML = found.map(([m, why]) => {
     const inn = BT.six.includes(m.label), same = !inn && btSameCatch(m);
-    const line = why.why || (stat && m.stats ? `${stat[1]} ${m.stats[stat[0]]}` : `${m.held ? "Held back, " : ""}${m.area || ""}`);
+    const line = why.why || (stat && m.stats ? `${stat[1]} ${m.stats[stat[0]]}` : m.gives ? `Trade for ${m.gives.species}` : `${m.held ? "Held back, " : ""}${m.area || ""}`);
     return `<div class="bttile${inn ? " in" : ""}${m.label === BT.look ? " look" : ""}${same ? " taken" : ""}" role="button" tabindex="0"
-      data-look="${esc(m.label)}" title="${esc(`${m.ability || ""}, ${m.area || ""}`)}${same ? esc(`\nThe same catch as ${same}: adding it swaps the two`) : ""}">
+      data-look="${esc(m.label)}" title="${esc(`${m.ability || ""}, ${btFrom(m)}`)}${same ? esc(`\nNot to be had together with ${btSameCatches(m).join(" or ")}: adding it swaps them`) : ""}">
       ${icon(m.constant)}<span class="txt"><span class="nm" style="display:block">${esc(m.label)}</span>${btTypes(m.types)}
         <span class="where">${esc(line)}</span></span>
       <button class="add" data-toggle="${esc(m.label)}" aria-label="${inn ? "Take out" : "Add"} ${esc(m.label)}"
@@ -3908,8 +3919,8 @@ function btLookCard(m) {
     <td class="num">${x.acc || ""}</td><td class="how">${how(n) === "tutor" ? "" : esc(how(n))}</td></tr>`; };
   return `<div class="card btlook"><div class="top">${icon(m.constant)}<div style="flex:1;min-width:0"><div class="nm">${esc(m.label)}</div>
       ${btTypes(m.types)} <span class="sub">${esc(m.ability || "")}${m.gender === "M" ? ", male" : m.gender === "F" ? ", female" : ""}</span><br>
-      <span class="sub">${esc(m.area || "")}${m.evolved_with && m.evolved_with.length ? `, evolved with ${esc(m.evolved_with.join(", "))}` : ""}</span></div>
-      <button class="${inn ? "" : "btgo"}" data-toggle="${esc(m.label)}">${inn ? "Take out" : same ? `Swap for ${esc(same)}` : "Add"}</button></div>
+      <span class="sub">${esc(btFrom(m))}${m.evolved_with && m.evolved_with.length ? `, evolved with ${esc(m.evolved_with.join(", "))}` : ""}</span></div>
+      <button class="${inn ? "" : "btgo"}" data-toggle="${esc(m.label)}">${inn ? "Take out" : same ? `Swap for ${esc(btSameCatches(m).join(" and "))}` : "Add"}</button></div>
     ${btStats(m.stats)}
     ${foes.length && m.stats ? `<p class="sub">${slower.length ? `Faster than ${esc(slower.map(f => f.species).join(", "))}` : "Slower than all of them, or level"},
       before items and abilities.</p>` : ""}
@@ -3938,8 +3949,8 @@ function drawSetupRight() {
 function btToggle(label) {
   if (BT.six.includes(label)) BT.six = BT.six.filter(l => l !== label);
   else {
-    const same = btSameCatch(btMember(label));
-    if (same) BT.six = BT.six.map(l => l === same ? label : l);
+    const same = btSameCatches(btMember(label));
+    if (same.length) BT.six = BT.six.map(l => l === same[0] ? label : l).filter(l => !same.slice(1).includes(l));
     else if (BT.six.length >= 6) { toast("The six are full: take one out first", true); return; }
     else BT.six = BT.six.concat([label]);
   }

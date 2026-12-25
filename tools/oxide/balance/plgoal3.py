@@ -68,6 +68,16 @@ dispute, each member that wants it also comes without it (with_spares).
 Each fight is read as though the run had saved its items for it. Readings
 from before this were on weaker boxes.
 
+Trades that cost a Pokemon (Ian, 2026-12-25): a run that holds, unevolved
+as caught, what a trader asks for by the time it reaches them is also
+offered what they give (Meloetta for a Finneon, Suicune for a Snover). The
+trade spends that Pokemon and the place's own catch, so a six takes one side
+of it; and as with a hold, an earlier fight of the seed that used the
+Pokemon evolved, or used the place's own catch, rules the trade out, and a
+fight that used the trade takes both away from the later ones. The trade
+adds no roll, so every other catch is what it was. OXIDE_NO_TRADES=1 leaves
+the trades out, for a reading to set beside one from before.
+
 The planned-box sample (Ian, 2026-10-15): with --planned, Mars 1,
 Gardenia, Maylene and Wake are also read on a fourth box, the Box sim's
 planning player's (its best catches and its encounter waits, planned to
@@ -146,7 +156,8 @@ ACE = "Ace Trainers"
 # cap or its own ace (fightsim.fight_cap).
 CLOSES = set(pool.CLOSING.values()) | set(fs.ELITE_FOUR_CAPS)
 
-Catch = collections.namedtuple("Catch", "species split place area")
+# gives: for a trade, the Catch it costs; its place's own catch goes too.
+Catch = collections.namedtuple("Catch", "species split place area gives", defaults=(None,))
 
 
 # ---- the fights -------------------------------------------------------------------------------------------
@@ -346,9 +357,10 @@ def run_of(seed):
     Each capture area, in the simulator's walking order, is rolled once at
     the run's first visit, among the options open then (Ian's choice:
     nobody waits for Surf or a rod): the options of the earliest split any
-    of its options opens in, with no repel manipulation and no trade that
-    costs a Pokemon, a species drawn by the option's own odds under the
-    dupes clause. Box k's starter is the starter list's k-th. This keeps
+    of its options opens in, with no repel manipulation, a species drawn by
+    the option's own odds under the dupes clause. A trade that costs a
+    Pokemon is no option to roll but an offer beside the catch rolled there
+    (trade_offers). Box k's starter is the starter list's k-th. This keeps
     the box sizes the per-split rolls had, where one roll among all of an
     area's options left the early boxes a third smaller (test_plgoal3 holds
     the sizes)."""
@@ -371,17 +383,35 @@ def run_of(seed):
             continue
         first = min(rank.get(o.split, 99) for o in opts)
         opt = rng.choice([o for o in opts if rank.get(o.split, 99) == first])
+        offers = trade_offers(area, first, rank, caught, box)
         sp = pboxes.roll(area, opt, box, rng, drawn)
         if sp is None:
+            caught += offers
             continue
         if opt.kind == "legendary":
             drawn.add(sp)
         box.add(sp, area["name"])
         caught.append(Catch(sp, opt.split, area_place(area), area["name"]))
+        caught += offers
     return tuple(caught)
 
 
-@functools.lru_cache(maxsize=None)
+def trade_offers(area, first, rank, caught, box):
+    """[Catch] of what this area's traders give a run that holds what they
+    ask for as it gets here: the very species, as it was caught, since a
+    trader turns away its evolution and the player can hold it back. Nothing
+    is added to the box the later areas are rolled against, so an offer
+    changes no roll."""
+    out = []
+    for o in area["options"]:
+        if not o.requires or o.repel is not None or rank.get(o.split, 99) != first:
+            continue
+        cost = next((c for c in caught if c.species == o.requires and not c.gives), None)
+        if cost:
+            out += [Catch(sp, o.split, area_place(area), area["name"], cost) for sp in sorted(o.shares) if not box.owns(sp)]
+    return out
+
+
 def roll(split, seed):
     """[Catch] of box seed's run by the split's end: its catches from options
     open by then, the starter first. Every fight of the seed draws on the
@@ -390,7 +420,8 @@ def roll(split, seed):
     if seed == PLANNED:
         return planned(split)
     rank = pboxes.context(LAST)["rank"]
-    return tuple(c for c in run_of(seed) if c.split is None or rank.get(c.split, 99) <= rank[split])
+    return tuple(c for c in run_of(seed) if (c.split is None or rank.get(c.split, 99) <= rank[split])
+                 and (pboxes.TRADES or not c.gives))
 
 
 @functools.lru_cache(maxsize=None)
@@ -600,15 +631,28 @@ def box(caught, f, lvl, seed, hist=None, holds=True):
     (Gardevoir or Gallade) comes as each, and as itself with no item used
     where too few copies go round. A use of the catch at an earlier fight
     binds its later ones as a hold does, except that a member that had not
-    used its item yet still can."""
+    used its item yet still can.
+
+    A trade that costs a Pokemon (Ian, 2026-12-25) comes beside the catch it
+    costs and its place's own, sharing the place as its catch and "spends"
+    with the Pokemon handed over, so that no six holds both sides. The
+    earlier fights bind it as they do a hold (traded): once a six used one
+    side, the seed's later fights have only that side. It comes at the level
+    its cost was caught at, the lowest the player can trade it at, and so
+    with every move it learns from there."""
     hist = hist or {}
+    caught = traded(caught, hist)
+    swapped = {c.gives.area for c in caught if c.gives}
     items = items_at(f["split"])
     have = copies(f["split"])
     blob = fs.calc.blob()["poks"]
     reached = sorted(places(f))
     recs, ruled, others = [], [], []
     for c in caught:
-        caught_level = 5 if c.split is None else plniche.catch_level(c.species, c.split)
+        came = c.gives or c
+        caught_level = 5 if came.split is None else plniche.catch_level(came.species, came.split)
+        arrives = arrival(c, min(caught_level, lvl)) if c.gives else None
+        spends = [f"the catch from {a}" for a in [came.area] if a in swapped]
         tag = f"goal 3 / box {seed} / {c.area}"
         gender = fs.rolled_gender(c.species, tag)
         coin = random.Random(f"evolution / {tag}").randrange(1 << 16)
@@ -619,7 +663,7 @@ def box(caught, f, lvl, seed, hist=None, holds=True):
 
         def member(hold, held, gained=(), take=None):
             final, pool_ = plteam.move_pool(c.species, min(caught_level, lvl), lvl, hold, places=reached,
-                                            gender=gender, coin=coin, items=items, take=take)
+                                            gender=gender, coin=coin, items=items, take=take, known=arrives)
             name, way = plteam.species_name(final), path(hold, take=take)
             learned = taught(way, f["split"])
             tm = {m: it for m, it in learned.items() if it and m not in pool_}
@@ -629,7 +673,8 @@ def box(caught, f, lvl, seed, hist=None, holds=True):
                                  gender=gender, line=plniche.line_of(c.species), caught=c.species,
                                  caught_level=caught_level, area=c.area, catch=c.area, hold=dict(hold),
                                  held=held, gained=list(gained), hold_for=plteam.hold_moves(base, hold, gained),
-                                 path=way, take=dict(take or {}), by_machine=tm,
+                                 path=way, take=dict(take or {}), by_machine=tm, spends=spends, arrives=arrives,
+                                 gives=c.gives and {"species": plteam.species_name(came.species), "area": came.area},
                                  evolved_with=plteam.path_items(way, items, gender))
 
         def fits(u, hold, take):
@@ -678,6 +723,36 @@ def box(caught, f, lvl, seed, hist=None, holds=True):
         if not rest or any(set(x["evolved_with"]) & few for x in rest):
             recs.append(r)
     return {"records": recs, "ruled_out": ruled}
+
+
+def traded(caught, hist):
+    """The catches with each trade settled as the seed's earlier fights left
+    it: gone where a six used the Pokemon it costs evolved, or the place's
+    own catch, and once a six used what it gives, the Pokemon it cost and
+    the place's own catch are gone instead."""
+    used = lambda c: [u for u in hist.get(c.area, []) if u["caught"] == c.species]
+    out = list(caught)
+    for t in [c for c in caught if c.gives]:
+        own = [c for c in caught if c.area == t.area and c != t]
+        if used(t):
+            out = [c for c in out if c != t.gives and c not in own]
+        elif any(used(c) for c in own) or any(u["species"] != t.gives.species for u in used(t.gives)):
+            out.remove(t)
+    return out
+
+
+def arrival(c, level):
+    """The moves a traded Pokemon comes with: the game gives it the last four
+    of its own list by the level of the Pokemon handed over, and a script
+    may then write its own move over the first (Meloetta's Relic Song)."""
+    four = []
+    for at, mv in plteam.mon_data(c.species)["learnset"]["by_level"]:
+        if 0 < at <= level and mv not in four:
+            four = four[-3:] + [mv]
+    own = pboxes.taught_by_trade().get((c.area, c.species))
+    if own and own not in four:
+        four[:1] = [own]
+    return [plteam.move_names()[mv] for mv in four]
 
 
 def records(caught, f, lvl, seed):
@@ -760,6 +835,7 @@ def fight_state(key, recs, stock, v, slug, split=None):
         # None counted means only wild Pokemon hold it: one for each catch.
         st["copies"] = {it: copies(split).get(it) or 99 for r in recs
                         for it in [*r["evolved_with"], *r["by_machine"].values()]}
+        st["copies"].update({it: 1 for r in recs for it in r.get("spends") or ()})
     boss_keys, flags, _s = prep["variants"][v]
     return st, [f"p{i}" for i in range(len(recs))], boss_keys, flags
 

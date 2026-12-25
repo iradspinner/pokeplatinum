@@ -122,6 +122,8 @@ ScriptCommand(AICMD_IFMOVECANBEREFLECTED,           AICmd_IfMoveCanBeReflected) 
 ScriptCommand(AICMD_IFMOLDBREAKERIGNORES,           AICmd_IfMoldBreakerIgnores)     // Oxide
 ScriptCommand(AICMD_IFBATTLERKNOWSPRIORITYMOVE,     AICmd_IfBattlerKnowsPriorityMove) // Oxide
 ScriptCommand(AICMD_IFHOLDEFFECTACTIVE,            AICmd_IfHoldEffectActive)       // Oxide
+ScriptCommand(AICMD_IFWISHISPENDING,               AICmd_IfWishIsPending)          // Oxide
+ScriptCommand(AICMD_IFNOFOESHARESMOVE,             AICmd_IfNoFoeSharesMove)        // Oxide
 
 // clang-format on
 

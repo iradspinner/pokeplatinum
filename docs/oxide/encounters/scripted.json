@@ -18,6 +18,8 @@
     "puts it in the fight's own box. `order` places a source with a",
     "location of its own in play order; one that shares a table's location",
     "takes that table's order.",
+    "`requires` is the species a trade asks for, and `teaches` a move its",
+    "script writes over the first one the Pokemon arrives with.",
     "`pick` is how the player ends up with one member of the pool: random",
     "(even odds), choice, or legendary_pool (the lake caverns draw without",
     "replacement from the availability plan's pool). `simulate: false` keeps",
@@ -178,6 +180,7 @@
       "from": {"file": "res/npc_trades/foppa_magikarp.json"},
       "pick": "random",
       "requires": "SPECIES_FINNEON",
+      "teaches": "MOVE_RELIC_SONG",
       "note": "Meloetta for a Finneon (Ian, 2026-09-26, in the game since 2026-09-27): it keeps the Finneon's level and IVs and arrives knowing Relic Song. The trade file keeps its old name, foppa_magikarp.json."
     },
     {

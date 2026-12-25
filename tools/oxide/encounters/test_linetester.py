@@ -523,6 +523,29 @@ def check_full_box(results):
                     bool(warned) and not both and not lt.party_warnings(recs[:1], [[]], split), f"{warned}; {two} refused: {not both}"))
 
 
+def check_trade(results):
+    """A trade that costs a Pokemon (Ian, 2026-12-25): Cynthia's box 2 offers
+    Meloetta for its Finneon, in both kinds of box, and a party holding both
+    sides, or Meloetta and Route 226's own catch, is refused."""
+    said = {}
+    for blind in (False, True):
+        box = lt.box_view((lt.full_box if blind else lt.reading_box)("cynthia", 2))
+        mel = next((m for m in box["members"] if m["species"] == "Meloetta"), None)
+        for area in ("Route 218", "Route 226"):
+            other = next(m["label"] for m in box["members"] if m["area"] == area and m is not mel)
+            for six in ([mel["label"], other], [other, mel["label"]]):
+                try:
+                    lt.setup_from_reading({"slug": "cynthia", "seed": 2, "six": six, "blind": blind})
+                except lt.Refused as exc:
+                    said[blind, area, six[0] == other] = str(exc)
+    alone = lt.setup_from_reading({"slug": "cynthia", "seed": 2, "six": ["Meloetta"], "blind": True})
+    lt.build(alone)
+    results.append(("Meloetta is offered for box 2's Finneon, and a party takes one side of the trade",
+                    len(said) == 8 and mel["gives"] == {"species": "Finneon", "area": "Route 218"}
+                    and mel["how"]["Relic Song"] == "in the trade" and list(mel["how"])[0] == "Relic Song",
+                    "; ".join(sorted(set(said.values())))))
+
+
 def check_spent_item(results):
     """The item a Pokemon evolved holding is gone (src/evolution.c), so a
     Lopunny-Mega that took the only Fist Plate is not handed it to hold, and
@@ -748,6 +771,7 @@ def main():
         check_setup_screen(results)
         check_rising_damage(results)
         check_spent_item(results)
+        check_trade(results)
     finally:
         shutil.rmtree(folder, ignore_errors=True)
     width = max(len(label) for label, _ok, _note in results)

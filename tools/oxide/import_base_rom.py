@@ -1601,6 +1601,15 @@ for _i, _why in ((521, "Palmer's lines"),
     _why += " (Ian, 2026-12-22)"
     TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
                               if _i in TEXT_BANKS_SKIPPED else _why)
+# Mira's rescue in Wayward Cave (Ian, 2026-12-25): she warns of Team Galactic
+# and asks before she comes along, Route 207's scientist pays with one stone,
+# and Boreas and Laverna remember the player on Iron Island.
+for _i, _why in ((272, "Mira warns of Team Galactic on the way out"),
+                 (277, "Boreas and Laverna remember a player who led Mira out"),
+                 (477, "the scientist offers a choice of one evolution stone for Mira")):
+    _why += " (Ian, 2026-12-25)"
+    TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
+                              if _i in TEXT_BANKS_SKIPPED else _why)
 
 
 def text_bank_names():

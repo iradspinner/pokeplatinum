@@ -84,6 +84,7 @@ int BattleSystem_GetPartyCount(BattleSystem *battleSys, int battler);
  */
 Pokemon *BattleSystem_GetPartyPokemon(BattleSystem *battleSys, int battler, int slot);
 void BattleSystem_TakeBackLentItem(BattleSystem *battleSys, int battler, int slot);
+void BattleSystem_ReturnSwappedItems(BattleSystem *battleSys);
 PokemonSpriteManager *BattleSystem_GetPokemonSpriteManager(BattleSystem *battleSys);
 BattleAnimSystem *BattleSystem_GetBattleAnimSystem(BattleSystem *battleSys);
 SpriteSystem *BattleSystem_GetSpriteSystem(BattleSystem *battleSys);

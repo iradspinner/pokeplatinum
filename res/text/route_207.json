@@ -133,14 +133,19 @@
         "into Wayward Cave, north of here\r",
         "below the Cycling Road. She hasn’t\n",
         "come back yet! Would you please\r",
-        "go look for her?"
+        "go look for her? I collect stones\n",
+        "that make Pokémon evolve.\r",
+        "Bring her out safely, and you can\n",
+        "choose any one of them."
       ]
     },
     {
       "id": "Route207_Text_15",
       "en_US": [
         "Oh, you found her!\n",
-        "Thank you so much!"
+        "Thank you so much!\r",
+        "As I promised, choose any one of my\n",
+        "evolution stones. Only one, mind!\r"
       ]
     },
     {
@@ -178,6 +183,87 @@
     {
       "id": "Route207_Text_23",
       "en_US": "Spear Pillar entrance"
+    },
+    {
+      "id": "Route207_Text_24",
+      "en_US": [
+        "The little girl who was lost in\n",
+        "Wayward Cave got out by herself!\r",
+        "What a relief that is."
+      ]
+    },
+    {
+      "id": "Route207_Text_25",
+      "en_US": "Which stone would you like?"
+    },
+    {
+      "id": "Route207_Text_26",
+      "en_US": [
+        "The {STRVAR_1 8, 0, 0}?\n",
+        "Is that the one you want?"
+      ]
+    },
+    {
+      "id": "Route207_Text_27",
+      "en_US": [
+        "Take all the time you need.\n",
+        "My stones aren’t going anywhere."
+      ]
+    },
+    {
+      "id": "Route207_Text_28",
+      "en_US": [
+        "You don’t have any room for it.\n",
+        "Come back when you do!"
+      ]
+    },
+    {
+      "id": "Route207_Text_29",
+      "en_US": "Fire Stone"
+    },
+    {
+      "id": "Route207_Text_30",
+      "en_US": "Water Stone"
+    },
+    {
+      "id": "Route207_Text_31",
+      "en_US": "Thunderstone"
+    },
+    {
+      "id": "Route207_Text_32",
+      "en_US": "Leaf Stone"
+    },
+    {
+      "id": "Route207_Text_33",
+      "en_US": "Moon Stone"
+    },
+    {
+      "id": "Route207_Text_34",
+      "en_US": "Sun Stone"
+    },
+    {
+      "id": "Route207_Text_35",
+      "en_US": "Shiny Stone"
+    },
+    {
+      "id": "Route207_Text_36",
+      "en_US": "Dusk Stone"
+    },
+    {
+      "id": "Route207_Text_37",
+      "en_US": "Dawn Stone"
+    },
+    {
+      "id": "Route207_Text_38",
+      "en_US": "Ice Stone"
+    },
+    {
+      "id": "Route207_Text_39",
+      "en_US": "Oval Stone"
+    },
+    {
+      "id": "Route207_Text_40",
+      "en_US": "Let me think"
     }
   ]
 }

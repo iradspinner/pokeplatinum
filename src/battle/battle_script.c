@@ -6848,7 +6848,8 @@ static BOOL BtlCmd_TryHelpingHand(BattleSystem *battleSys, BattleContext *battle
  * @brief Check if the attacker and defender can swap their items.
  *
  * This command will fail if any of the following are true:
- * - The attacker is an AI trainer outside of the Battle Frontier
+ * - The attacker is a wild Pokemon (Oxide: a trainer's Pokemon may swap, and
+ * the player's items go back after the battle)
  * - Either the attacker or defender have had their held items disabled by
  * Knock Off
  * - Neither the attacker nor defender are holding an item
@@ -6874,7 +6875,10 @@ static BOOL BtlCmd_TrySwapItems(BattleSystem *battleSys, BattleContext *battleCt
     int attacking = BattleSystem_GetBattlerSide(battleSys, battleCtx->attacker);
     int defending = BattleSystem_GetBattlerSide(battleSys, battleCtx->defender);
 
-    if (BattleSystem_GetBattlerSide(battleSys, battleCtx->attacker) && (battleType & BATTLE_TYPE_FRONTIER_LINK) == FALSE) {
+    if (BattleSystem_GetBattlerSide(battleSys, battleCtx->attacker)
+        && (battleType & (BATTLE_TYPE_FRONTIER_LINK | BATTLE_TYPE_TRAINER)) == FALSE) {
+        // Oxide: only a wild Pokemon's swap fails outright. Platinum failed a
+        // trainer's too, yet its AI kept choosing the move (Ian, 2026-12-25).
         BattleScript_Iter(battleCtx, jumpOnFail);
     } else if (BattleSystem_IsTrainersItem(battleSys, battleCtx->attacker, battleCtx->defender)) {
         // Oxide: the player cannot swap items with a trainer.
@@ -6888,6 +6892,8 @@ static BOOL BtlCmd_TrySwapItems(BattleSystem *battleSys, BattleContext *battleCt
         BattleScript_Iter(battleCtx, jumpOnFail);
     } else if (Battler_IgnorableAbility(battleCtx, battleCtx->attacker, battleCtx->defender, ABILITY_STICKY_HOLD) == TRUE) {
         BattleScript_Iter(battleCtx, jumpStickyHold);
+    } else if (attacking && (battleType & BATTLE_TYPE_FRONTIER_LINK) == FALSE) {
+        battleSys->trainerSwappedItems = TRUE;
     }
 
     return FALSE;
@@ -7211,56 +7217,22 @@ static BOOL BtlCmd_CalcHPFalloffPower(BattleSystem *battleSys, BattleContext *ba
  */
 static BOOL BtlCmd_TryImprison(BattleSystem *battleSys, BattleContext *battleCtx)
 {
-    // must declare C89-style to match
-    int jumpOnFail;
-    int attackingSide;
-    int i, j;
-    int battler, maxBattlers;
-    int defender1, defender2;
-
     BattleScript_Iter(battleCtx, 1);
-    jumpOnFail = BattleScript_Read(battleCtx);
+    int jumpOnFail = BattleScript_Read(battleCtx);
 
-    defender1 = BattleSystem_GetEnemyInSlot(battleSys, battleCtx->attacker, ENEMY_IN_SLOT_RIGHT);
-    defender2 = BattleSystem_GetEnemyInSlot(battleSys, battleCtx->attacker, ENEMY_IN_SLOT_LEFT);
+    int defender1 = BattleSystem_GetEnemyInSlot(battleSys, battleCtx->attacker, ENEMY_IN_SLOT_RIGHT);
+    int defender2 = BattleSystem_GetEnemyInSlot(battleSys, battleCtx->attacker, ENEMY_IN_SLOT_LEFT);
 
     battleCtx->battleMons[defender1].moveEffectsMask |= MOVE_EFFECT_IMPRISONED;
     battleCtx->battleMons[defender2].moveEffectsMask |= MOVE_EFFECT_IMPRISONED;
 
-    if (ATTACKING_MON.moveEffectsMask & MOVE_EFFECT_IMPRISON) {
+    // Oxide: the test for a shared move is in battle_lib.c, so that the
+    // trainer AI makes the same one (Ian, 2026-12-25).
+    if ((ATTACKING_MON.moveEffectsMask & MOVE_EFFECT_IMPRISON)
+        || BattleSystem_FoeSharesMove(battleSys, battleCtx, battleCtx->attacker) == FALSE) {
         BattleScript_Iter(battleCtx, jumpOnFail);
     } else {
-        attackingSide = BattleSystem_GetBattlerSide(battleSys, battleCtx->attacker);
-        maxBattlers = BattleSystem_GetMaxBattlers(battleSys);
-
-        // Check that the Imprisoning mon knows at least 1 move that the active defenders know
-        for (battler = 0; battler < maxBattlers; battler++) {
-            if (attackingSide != BattleSystem_GetBattlerSide(battleSys, battler)) {
-                for (i = 0; i < LEARNED_MOVES_MAX; i++) {
-                    for (j = 0; j < LEARNED_MOVES_MAX; j++) {
-                        if (ATTACKING_MON.moves[i] == battleCtx->battleMons[battler].moves[j]
-                            && ATTACKING_MON.moves[i]
-                            && battleCtx->battleMons[battler].moves[j]) {
-                            break;
-                        }
-                    }
-
-                    if (j != LEARNED_MOVES_MAX) {
-                        break;
-                    }
-                }
-
-                if (j != LEARNED_MOVES_MAX) {
-                    break;
-                }
-            }
-        }
-
-        if (battler == maxBattlers) {
-            BattleScript_Iter(battleCtx, jumpOnFail);
-        } else {
-            ATTACKING_MON.moveEffectsMask |= MOVE_EFFECT_IMPRISON;
-        }
+        ATTACKING_MON.moveEffectsMask |= MOVE_EFFECT_IMPRISON;
     }
 
     return FALSE;
@@ -8348,6 +8320,9 @@ static BOOL BtlCmd_GenerateEndOfBattleItem(BattleSystem *battleSys, BattleContex
     Pokemon *mon;
 
     BattleScript_Iter(battleCtx, 1);
+
+    // Oxide: before Pickup looks for an empty hand
+    BattleSystem_ReturnSwappedItems(battleSys);
 
     for (i = 0; i < BattleSystem_GetPartyCount(battleSys, BATTLER_US); i++) {
         mon = BattleSystem_GetPartyPokemon(battleSys, BATTLER_US, i);
