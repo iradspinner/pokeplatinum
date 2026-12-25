@@ -10,35 +10,68 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_KADABRA",
-            "form": 0,
-            "level": 28,
-            "item": null,
+            "species": "SPECIES_UNOWN",
+            "form": 12,
+            "level": 23,
+            "item": "ITEM_ORAN_BERRY",
             "moves": [
-                "MOVE_PSYBEAM",
-                "MOVE_SHOCK_WAVE",
-                "MOVE_REFLECT",
-                "MOVE_KINESIS"
+                "MOVE_HIDDEN_POWER"
             ],
             "iv_scale": 150,
+            "nature": "NATURE_BASHFUL",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_LEDIAN",
+            "form": 0,
+            "level": 23,
+            "item": "ITEM_PERSIM_BERRY",
+            "moves": [
+                "MOVE_REFLECT",
+                "MOVE_LIGHT_SCREEN",
+                "MOVE_SUPERSONIC",
+                "MOVE_TACKLE"
+            ],
+            "iv_scale": 150,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 1,
             "gender": null
         },
         {
             "species": "SPECIES_TOGETIC",
             "form": 0,
-            "level": 27,
-            "item": null,
+            "level": 24,
+            "item": "ITEM_LUM_BERRY",
             "moves": [
                 "MOVE_METRONOME",
-                "MOVE_YAWN",
-                "MOVE_UPROAR",
-                "MOVE_ENCORE"
+                "MOVE_GROWL",
+                "MOVE_ENCORE",
+                "MOVE_FAIRY_WIND"
             ],
             "iv_scale": 150,
+            "nature": "NATURE_DOCILE",
             "ball_seal": 0,
-            "ability": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_KADABRA",
+            "form": 0,
+            "level": 25,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_PSYBEAM",
+                "MOVE_KINESIS",
+                "MOVE_DISABLE",
+                "MOVE_REFLECT"
+            ],
+            "iv_scale": 150,
+            "nature": "NATURE_TIMID",
+            "ball_seal": 0,
+            "ability": 2,
             "gender": null
         }
     ],

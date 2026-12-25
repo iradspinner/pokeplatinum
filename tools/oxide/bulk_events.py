@@ -399,6 +399,12 @@ for _m in ("route_202", "route_203", "oreburgh_mine_b1f", "oreburgh_mine_b2f", "
     DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; then " + _why
                                 if f"events_{_m}" in DIVERGED else _why)
 
+# Mira's rescue (Ian, 2026-12-25; docs/oxide/mira-rescue.md). The first of the
+# eight stands in the place of the Revive's old neighbour and the last rock
+# goes back to its own number, 25, so every object is named by its place.
+DIVERGED["events_wayward_cave_1f"] += (
+    "; then Team Galactic's four pairs on the way out with Mira (Ian, 2026-12-25)")
+
 
 def render(record, existing, index):
     """One object event as the repo spells it, keeping the existing id."""

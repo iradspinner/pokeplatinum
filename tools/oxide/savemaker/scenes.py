@@ -261,6 +261,23 @@ scene("Theodore's two TMs", ("fantina@hearthome_city", "route_206", 303, 620, "d
 scene("Diego and Tori share one battle and hide an Ice Stone", ("fantina@hearthome_city", "wayward_cave_1f", 4, 16, "up"),
       "up*2 play &ITEM_REVIVE", gets={"ITEM_ICE_STONE": 1}, beats=["TRAINER_CAMPER_DIEGO", "TRAINER_PICNICKER_TORI"])
 
+# Mira's rescue (Ian, 2026-12-25): she fights, then asks, then follows past four pairs in Team Galactic's hands.
+CAVE, WAY_OUT = "fantina@hearthome_city", [f"TRAINER_DUMMY_{n}" for n in (411, 424, 413, 429, 511, 198, 199, 200)]
+scene("Mira is led out past Team Galactic", (CAVE, "wayward_cave_1f", 72, 15, "up"), "&MIRA @41,52 &BOREAS @41,53 play",
+      beats=["TRAINER_MIRA_WAYWARD_CAVE", *WAY_OUT], says=["You’re one of them", "I counted eight", "never forget a face", "There’s the exit"],
+      sets=["FLAG_TRAVELED_WITH_MIRA"], absent=["MIRA"])
+scene("Mira is gone after Fantina", ("maylene@route_209", "wayward_cave_1f", 72, 15, "up"), "", absent=["MIRA", "BOREAS"])
+SCIENTIST, SAVED = (CAVE, "route_207", 334, 711, "up"), dict(undo=[("FLAG_TRAVELED_WITH_MIRA", 1), "FLAG_UNK_0x0A8C"])
+STONES = "FIRE WATER THUNDER LEAF MOON SUN SHINY DUSK DAWN ICE OVAL".split()
+for _i in (0, 6, 9, 10):
+    _item = "ITEM_THUNDERSTONE" if STONES[_i] == "THUNDER" else f"ITEM_{STONES[_i]}_STONE"
+    scene(f"the scientist pays with the {STONES[_i].title()} Stone", SCIENTIST, "a wait*2 a wait*2 a wait*2 !menu " + "down " * _i + "wait !low a wait*2 !sure a talk talk",
+          says=["Which stone would you like?", f"The {STONES[_i].title()} Stone?", "I’m glad you helped her!"], gets={_item: 1}, sets=["FLAG_UNK_0x0A8C"], **SAVED)
+scene("the scientist lets the player think", SCIENTIST, "a wait*2 a wait*2 a wait*2 b wait*2 talk", says=["Take all the time you need."],
+      never=["I’m glad you helped her!"], **SAVED)
+scene("the scientist asks for help before Fantina", SCIENTIST, "talk", says=["choose any one of them"], undo=["FLAG_TRAVELED_WITH_MIRA"])
+scene("Mira got out by herself after Fantina", ("maylene@route_209", *SCIENTIST[1:]), "talk", says=["got out by herself"], undo=["FLAG_TRAVELED_WITH_MIRA"])
+
 # -- Galactic HQ's mandatory fights ------------------------------------------
 for _name, _save, _do, _who in (
         ("Phobos and Deimos in HQ's lobby", ("saturn 2@galactic_hq_2f", "galactic_hq_1f", 22, 20, "up"), "up talk up*5 play", (116, 117)),
@@ -406,6 +423,10 @@ scene("Riley's double and his Egg", ("byron@iron_island_b2f_left_room", "iron_is
       beats=["TRAINER_" + t for t in ("BLACK_BELT_KENDAL", "BATTLE_GIRL_TYLER", "WORKER_BRENDON", "WORKER_QUENTIN", "ACE_TRAINER_JONAH", "ACE_TRAINER_BRENDA",
                                       "GALACTIC_GRUNT_IRON_ISLAND_1", "GALACTIC_GRUNT_IRON_ISLAND_2")],
       party_is={3: {"level": 1}}, party="strong")
+for _how, _met, _words, _not in (("know the player from Wayward Cave", ("TRAINER_DUMMY_199", 1), ["From that cave", "nightmares", "twice now"], "We’re Team Galactic!"),
+                                ("have never met the player", "TRAINER_DUMMY_199", ["We’re Team Galactic!", "Your combination"], "twice now")):
+    scene(f"Boreas and Laverna {_how}", ("byron@iron_island_b2f_left_room", "iron_island_b2f_left_room", 37, 3, "left"),
+          "@35,3 play @28,22 play @21,41 play @21,41 play*3", says=_words, never=[_not], undo=[_met], party="strong")
 
 # -- one save, one Mint: the draw is made at the start of the game (45: the third of a dish's four, Dahlia's fifth) --
 scene("the meal's Mint is the save's own", ("volkner@route_222", "restaurant", 9, 11, "up"), "&WAITER &WAITER", gets={"ITEM_NAUGHTY_MINT": 1},

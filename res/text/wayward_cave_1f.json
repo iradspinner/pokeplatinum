@@ -47,17 +47,25 @@
         "Mira: Oh! There’s the exit!\r",
         "I want to get tougher so I\n",
         "won’t be such a scaredy-cat.\r",
+        "A scientist on Route 207 saw me go\n",
+        "in. Please say that I’m OK!\r",
         "{STRVAR_1 3, 0, 0}, bye-bye!\n",
         "Thank you!\r"
       ]
     },
     {
       "id": "WaywardCave1F_Text_Dummy6",
-      "en_US": "Please leave me alone!!\r"
+      "en_US": [
+        "You’re one of them! Please...\n",
+        "Please leave me alone!!\r"
+      ]
     },
     {
       "id": "WaywardCave1F_Text_Dummy7",
-      "en_US": "Sorry I got terrified...\r"
+      "en_US": [
+        "You’re not one of them...\n",
+        "Sorry, I got terrified...\r"
+      ]
     },
     {
       "id": "WaywardCave1F_Text_Dummy8",
@@ -88,6 +96,24 @@
         "your Pokémon?\r",
         "Yes! That has to be it!\n",
         "Mira will try like you!"
+      ]
+    },
+    {
+      "id": "WaywardCave1F_Text_TheyreBetweenUsAndTheExit",
+      "en_US": [
+        "There are scary people in the cave,\n",
+        "with hair like blue bowls.\r",
+        "I counted eight of them between\n",
+        "here and the exit!\r",
+        "We can’t turn back once we start.\n",
+        "Will you take me with you now?"
+      ]
+    },
+    {
+      "id": "WaywardCave1F_Text_IllWaitHere",
+      "en_US": [
+        "OK... I’ll hide here and wait.\n",
+        "Please don’t forget me..."
       ]
     }
   ]

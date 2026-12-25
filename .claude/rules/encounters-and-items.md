@@ -44,7 +44,10 @@ Ian's standing rulings, as they hold today.
   and Switcheroo take items only from wild Pokemon.
 - **Evolution stones are deliberately scarce.** Two lines competing for one
   stone is intended, because it makes the player choose. Do not add a stone to
-  settle a contest; the balance track's stone census sets the counts.
+  settle a contest; the balance track's stone census sets the counts. The one
+  stone the player chooses, any of the eleven, is Route 207's scientist's pay
+  for leading Mira out of Wayward Cave (Ian, 2026-12-25;
+  `docs/oxide/mira-rescue.md`). Counts of what a box can have leave it out.
 - **No wild Pokemon holds an evolution item** (Ian, 2026-12-24): whether a line
   can evolve is never luck. Each comes from a fixed place. The Dragon Scale,
   DeepSeaTooth and DeepSeaScale are the prizes of Swimmers Evan, Sheltin and
