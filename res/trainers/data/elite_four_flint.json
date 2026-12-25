@@ -21,7 +21,7 @@
                 "MOVE_WILL_O_WISP"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_JOLLY",
+            "nature": "NATURE_CAREFUL",
             "ball_seal": 0,
             "ability": 2,
             "gender": "male"
@@ -38,7 +38,7 @@
                 "MOVE_WILL_O_WISP"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_MODEST",
+            "nature": "NATURE_SERIOUS",
             "ball_seal": 0,
             "ability": 1,
             "gender": null
@@ -55,7 +55,7 @@
                 "MOVE_CALM_MIND"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_TIMID",
+            "nature": "NATURE_NAIVE",
             "ball_seal": 0,
             "ability": 1,
             "gender": "female"
@@ -68,11 +68,11 @@
             "moves": [
                 "MOVE_EARTHQUAKE",
                 "MOVE_STONE_EDGE",
-                "MOVE_GYRO_BALL",
+                "MOVE_WILL_O_WISP",
                 "MOVE_CURSE"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_IMPISH",
+            "nature": "NATURE_BASHFUL",
             "ball_seal": 0,
             "ability": 2,
             "gender": "male"
@@ -106,7 +106,7 @@
                 "MOVE_EARTHQUAKE"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_ADAMANT",
+            "nature": "NATURE_NAUGHTY",
             "ball_seal": 0,
             "ability": 1,
             "gender": "male"

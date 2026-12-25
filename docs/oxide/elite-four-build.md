@@ -7,7 +7,7 @@ Ian designs these five teams himself, one after another (from 2026-12-24). They 
 | Aaron | locked in by Ian on 2026-12-24 ("lock it in as shown"), built on `claude/project-thread-mks9wx`, not landed |
 | Bertha | locked in by Ian on 2026-12-24, 4:54 pm, built on `claude/project-thread-mks9wx`, not landed |
 | Flint | locked in by Ian on 2026-12-25, 12:22 pm, built on `claude/project-thread-mks9wx`, not landed |
-| Lucian | approved by Ian on 2026-12-25, 1:42 pm, built on `claude/project-thread-8sk6wt`, not landed. His natures, and a Psychic move for Annihilape and Magnezone, are still to settle |
+| Lucian | approved by Ian on 2026-12-25, 1:42 pm, built on `claude/project-thread-mks9wx`, not landed |
 | Cynthia | her six are settled, her sets wait on the four before her |
 
 ## How the five are judged
@@ -20,6 +20,26 @@ Ian's rule, 2026-12-24. The five fights are read as one thing: how hard it is to
 
 Until all five teams exist, each is read alone, by how often a six comes through with nobody down. That flatters the player, who picks a new six for each reading.
 
+## Two rules over the four teams
+
+Ian gave both on 2026-12-25. **An off-type Pokemon carries a move of its boss's type**, and **the ace stands in the sixth slot** (it need not be the crux, and the others need not be in level order). All four aces stand last. None of the seven off-type Pokemon met the first rule, so each lost one move for one of the boss's type. The swaps below are in the data as Claude's suggestion and wait for Ian's answer. The two number columns count the catches, of 81 in a box, that can switch in and win at least three fights in four with luck played out, before and after.
+
+| Pokemon | Gains | Loses | Box 1 | Box 2 |
+|---|---|---|---|---|
+| Glimmora | Signal Beam (new egg move, Glimmet) | Energy Ball | 11, 13 | 6, 12 |
+| Drapion | X-Scissor | Cross Poison | 5, 6 | 4, 5 |
+| Flygon | Earth Power | Dragon Tail | 31, 25 | 29, 23 |
+| Toxapex | Scorching Sands (new egg move, Mareanie) | Liquidation | 36, 39 | 37, 39 |
+| Steelix | Will-O-Wisp | Gyro Ball | 10, 14 | 15, 17 |
+| Annihilape | Zen Headbutt (new egg move, Mankey) | Thunder Punch | 2, 5 | 3, 4 |
+| Magnezone | Psychic | Tri Attack | 13, 12 | 12, 13 |
+
+Steelix does not take Fire Fang, which it learns: in his sun it burns the Grass types the team is built to lure in. Of nine Grass answers over the two boxes, one at most is left with it. Without Gyro Ball, a Flying type that outlasts Stone Edge's 5 PP leaves Steelix with nothing that hurts it but a burn.
+
+**Every one of the 24 has a nature of its own** (Ian's idea, the same day, with Cynthia apart). Five natures change nothing, so at least four Pokemon hold one of those; here it is five. The fit counts, for each Pokemon and all 25 natures, which matchups change in hits to a knockout or in who moves first, against everything in two boxes, and picks the 24 that change the least. Of 7,776 one on ones, 47 change their winner, 43 of them to the player. Ten Pokemon keep the nature Ian first gave them. Gentle is left over. The count uses average damage and leaves out setup moves.
+
+The readings in the boss sections below were taken before these swaps and natures.
+
 ## Aaron
 
 A single battle, cap 72. The tags are Basic, Evaluate Attack, Expert and Baton Pass. The Baton Pass tag stays because it gets the web down: on turn 1 in 66 of 84 fights with it, 26 of 84 without.
@@ -28,10 +48,10 @@ A single battle, cap 72. The tags are Basic, Evaluate Attack, Expert and Baton P
 |---|---|---|---|---|---|
 | Araquanid | 71 | Leftovers | Water Bubble | Brave | Sticky Web, Liquidation, Reflect, Leech Life |
 | Vespiquen | 70 | Heavy-Duty Boots | Tinted Lens | Bold | Attack Order, Defend Order, Heal Order, Toxic |
-| Glimmora | 70 | Wise Glasses | Toxic Debris | Modest | Power Gem, Sludge Wave, Earth Power, Energy Ball |
-| Buzzwole | 70 | Big Root | Beast Boost | Relaxed | Drain Punch, Leech Life, Power-Up Punch, Payback |
-| Scizor | 71 | Occa Berry | Technician | Adamant | Bullet Punch, X-Scissor, U-turn, Superpower |
-| Drapion | 72 | Life Orb | Hyper Cutter | Jolly | Cross Poison, Crunch, Earthquake, Swords Dance |
+| Glimmora | 70 | Wise Glasses | Toxic Debris | Modest | Power Gem, Sludge Wave, Earth Power, Signal Beam |
+| Buzzwole | 70 | Big Root | Beast Boost | Quiet | Drain Punch, Leech Life, Power-Up Punch, Payback |
+| Scizor | 71 | Occa Berry | Technician | Lonely | Bullet Punch, X-Scissor, U-turn, Superpower |
+| Drapion | 72 | Life Orb | Hyper Cutter | Quirky | X-Scissor, Crunch, Earthquake, Swords Dance |
 
 **What Ian decided.** The player may lay Stealth Rock, but it should not wreck the fight, and Vespiquen lost half her HP to it on every entry. He chose a new item, the Heavy-Duty Boots, over Magic Guard, leading with her, or a Pokemon that spins the rocks away. Attack Order is her only attack on purpose, beside Tinted Lens. Glimmora took Yanmega's old place as the special attacker, from ten off-type ideas. He held Chandelure back so that Flint can have it. He was shown Ice Punch for Buzzwole's Payback, which reads harder, and kept Payback.
 
@@ -55,18 +75,18 @@ A single battle in her room's permanent sandstorm. The tags are Basic, Evaluate 
 
 | Pokemon | Level | Item | Ability | Nature | Moves |
 |---|---|---|---|---|---|
-| Flygon | 71 | Eject Button | Levitate | Relaxed | First Impression, U-turn, Boomburst, Dragon Tail |
-| Clodsire | 71 | Leftovers | Unaware | Careful | Toxic Spikes, Bulldoze, Yawn, Recover |
-| Toxapex | 72 | Black Sludge | Regenerator | Bold | Venom Drench, Recover, Baneful Bunker, Liquidation |
+| Flygon | 71 | Eject Button | Levitate | Relaxed | First Impression, U-turn, Boomburst, Earth Power |
+| Clodsire | 71 | Leftovers | Unaware | Sassy | Toxic Spikes, Bulldoze, Yawn, Recover |
+| Toxapex | 72 | Black Sludge | Regenerator | Hardy | Venom Drench, Recover, Baneful Bunker, Scorching Sands |
 | Sandslash | 72 | Soft Sand | Sand Rush | Jolly | Swords Dance, Earthquake, Knock Off, Rock Slide |
 | Gliscor | 72 | Toxic Orb | Poison Heal | Impish | Earthquake, Toxic, U-turn, Ice Fang |
-| Rhyperior | 73 | Hard Stone | Solid Rock | Adamant | Earthquake, Stone Edge, Poison Jab, Ice Punch |
+| Rhyperior | 73 | Hard Stone | Solid Rock | Docile | Earthquake, Stone Edge, Poison Jab, Ice Punch |
 
 **What Ian decided.** He wanted "an extremely tanky stall team" and drew the first six himself, with Kleavor and Nihilego. That left two Ground types, which he had not meant, so Sandslash and Rhyperior took their places. Flygon and Toxapex are her two off-type Pokemon. On the sheet he was shown he changed four things: Flygon keeps Levitate (not a new hidden Sand Stream), Toxapex has Venom Drench for Haze, Gliscor U-turn for Protect, and Rhyperior Poison Jab for Megahorn.
 
 **Why Clodsire has Unaware.** With Water Absorb, his first six lost to a single Torterra with Shell Smash. Without Haze on Toxapex, Unaware is the only thing on the team that stops a set-up sweeper.
 
-**Moves off their species' lists**, now on the line's egg list: Boomburst and Dragon Tail (Trapinch).
+**Moves off their species' lists**, now on the line's egg list: Boomburst (Trapinch).
 
 | Check | Result |
 |---|---|
@@ -82,12 +102,12 @@ A single battle in his room's permanent sun. The tags are Basic, Evaluate Attack
 
 | Pokemon | Level | Item | Ability | Nature | Moves |
 |---|---|---|---|---|---|
-| Talonflame | 72 | Sharp Beak | Gale Wings | Jolly | Brave Bird, Flare Blitz, U-turn, Will-O-Wisp |
-| Heat Rotom | 72 | Sitrus Berry | Levitate | Modest | Overheat, Thunderbolt, Volt Switch, Will-O-Wisp |
-| Ninetales | 73 | Wise Glasses | Magic Guard | Timid | Flamethrower, Dazzling Gleam, Solar Beam, Calm Mind |
-| Steelix | 73 | Leftovers | Solid Rock | Impish | Earthquake, Stone Edge, Gyro Ball, Curse |
+| Talonflame | 72 | Sharp Beak | Gale Wings | Careful | Brave Bird, Flare Blitz, U-turn, Will-O-Wisp |
+| Heat Rotom | 72 | Sitrus Berry | Levitate | Serious | Overheat, Thunderbolt, Volt Switch, Will-O-Wisp |
+| Ninetales | 73 | Wise Glasses | Magic Guard | Naive | Flamethrower, Dazzling Gleam, Solar Beam, Calm Mind |
+| Steelix | 73 | Leftovers | Solid Rock | Bashful | Earthquake, Stone Edge, Will-O-Wisp, Curse |
 | Blacephalon | 72 | Expert Belt | Beast Boost | Hasty | Mind Blown, Shadow Ball, Psychic, Calm Mind |
-| Charizard | 74 | Lum Berry | Blaze | Adamant | Dragon Dance, Dragon Claw, Fire Punch, Earthquake |
+| Charizard | 74 | Lum Berry | Blaze | Naughty | Dragon Dance, Dragon Claw, Fire Punch, Earthquake |
 
 **What Ian decided.** He picked the crux first, Steelix, and the six is built back from it. Over two boxes, 23 Pokemon can come in on Steelix and win. Thirteen of them are Grass types, none is a Fire type, and the rest of the team burns them down. The six is his own draft with Heat Rotom in place of Altaria. Steelix is the only member with no Fire type. He set Blacephalon to level 72, because Mind Blown off 151 Special Attack "is pretty disgusting", and Charizard is the ace at 74. Ninetales was checked against four others in its slot and was the hardest of them; its Solar Beam stops the Garganacl that beats Talonflame, Rotom and Charizard.
 
@@ -107,28 +127,28 @@ A single battle. The tags are Basic, Evaluate Attack and Expert; the old team's 
 
 | Pokemon | Level | Item | Ability | Nature | Moves |
 |---|---|---|---|---|---|
-| Orbeetle | 72 | Light Clay | Frisk | Impish | Reflect, Light Screen, Body Press, U-turn |
+| Orbeetle | 72 | Light Clay | Frisk | Lax | Reflect, Light Screen, Body Press, U-turn |
 | Delphox | 74 | Life Orb | Blaze | Timid | Flamethrower, Psyshock, Focus Blast, Will-O-Wisp |
-| Magnezone | 74 | Magnet | Levitate | Modest | Thunderbolt, Flash Cannon, Tri Attack, Volt Switch |
+| Magnezone | 74 | Magnet | Levitate | Mild | Thunderbolt, Flash Cannon, Psychic, Volt Switch |
 | Girafarig | 74 | Silk Scarf | Sap Sipper | Rash | Hyper Voice, Psychic, Energy Ball, Shadow Ball |
-| Latias | 73 | Haban Berry | Levitate | Bold | Mist Ball, Thunderbolt, Ice Beam, Thunder Wave |
-| Annihilape | 75 | Lum Berry | Defiant | Adamant | Rage Fist, Drain Punch, Thunder Punch, Bulk Up |
+| Latias | 73 | Haban Berry | Levitate | Calm | Mist Ball, Thunderbolt, Ice Beam, Thunder Wave |
+| Annihilape | 75 | Lum Berry | Defiant | Adamant | Rage Fist, Drain Punch, Zen Headbutt, Bulk Up |
 
 **What Ian decided.** He put Annihilape in first, and the six is built back from it and Delphox, the pair he picked from four on a card. In a box of 81 about 13 Pokemon can come in on a fresh Annihilape and win, and almost none once it has been hit twice, because Rage Fist grows with every hit it takes. Florges, Leafeon and Milotic answer it fresh, and Delphox beats all three. Orbeetle, the lead, came from his own question. He ruled out Bronzong (too many trainers have it) and Uxie (Saturn's). Lucian is judged by how many Pokemon the player has left for Cynthia, so a planned sacrifice is fine here, as it is not at Aaron.
 
-**Two rules he gave with the approval.** An off-type Pokemon carries a move of the boss's type, and the ace goes in the sixth slot. Annihilape is last for the second. The first is not met yet: Annihilape and Magnezone have no Psychic move, and he settles that in the Elite Four thread. One on one with real dice, the player's average share of wins over a whole box (lower is harder):
+**A Psychic move for the two off-type Pokemon.** One on one with real dice, the player's average share of wins over a whole box (lower is harder):
 
 | Set | Box 1 | Box 2 |
 |---|---|---|
-| Annihilape as built | 5.5 | 6.6 |
+| Annihilape as approved | 5.5 | 6.6 |
 | Zen Headbutt for Thunder Punch | 8.4 | 8.4 |
 | Zen Headbutt for Bulk Up | 8.5 | 8.3 |
 | Psychic Fangs for Thunder Punch | 8.5 | 8.3 |
 | Meditate for Bulk Up | 6.6 | 8.4 |
-| Magnezone as built | 18.8 | 18.5 |
+| Magnezone as approved | 18.8 | 18.5 |
 | Psychic for Tri Attack | 17.2 | 18.7 |
 
-Magnezone already learns Psychic, and the swap costs nothing. No list of Annihilape's line has a Psychic attack, only Meditate on Mankey's, so an attack would be a new egg move.
+Magnezone already learns Psychic, and the swap costs nothing. No list of Annihilape's line had a Psychic attack, only Meditate on Mankey's, so Zen Headbutt is a new egg move.
 
 **Moves off their species' lists**, now on the line's egg list: Hyper Voice (Girafarig).
 

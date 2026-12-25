@@ -18,7 +18,7 @@
                 "MOVE_FIRST_IMPRESSION",
                 "MOVE_U_TURN",
                 "MOVE_BOOMBURST",
-                "MOVE_DRAGON_TAIL"
+                "MOVE_EARTH_POWER"
             ],
             "iv_scale": 255,
             "nature": "NATURE_RELAXED",
@@ -38,7 +38,7 @@
                 "MOVE_RECOVER"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_CAREFUL",
+            "nature": "NATURE_SASSY",
             "ball_seal": 0,
             "ability": 3,
             "gender": "male"
@@ -52,10 +52,10 @@
                 "MOVE_VENOM_DRENCH",
                 "MOVE_RECOVER",
                 "MOVE_BANEFUL_BUNKER",
-                "MOVE_LIQUIDATION"
+                "MOVE_SCORCHING_SANDS"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_BOLD",
+            "nature": "NATURE_HARDY",
             "ball_seal": 0,
             "ability": 3,
             "gender": "female"
@@ -106,7 +106,7 @@
                 "MOVE_ICE_PUNCH"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_ADAMANT",
+            "nature": "NATURE_DOCILE",
             "ball_seal": 0,
             "ability": 1,
             "gender": "male"

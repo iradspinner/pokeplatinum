@@ -21,7 +21,7 @@
                 "MOVE_U_TURN"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_IMPISH",
+            "nature": "NATURE_LAX",
             "ball_seal": 0,
             "ability": 2,
             "gender": "male"
@@ -51,11 +51,11 @@
             "moves": [
                 "MOVE_THUNDERBOLT",
                 "MOVE_FLASH_CANNON",
-                "MOVE_TRI_ATTACK",
+                "MOVE_PSYCHIC",
                 "MOVE_VOLT_SWITCH"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_MODEST",
+            "nature": "NATURE_MILD",
             "ball_seal": 0,
             "ability": 1,
             "gender": null
@@ -89,7 +89,7 @@
                 "MOVE_THUNDER_WAVE"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_BOLD",
+            "nature": "NATURE_CALM",
             "ball_seal": 0,
             "ability": 1,
             "gender": "female"
@@ -102,7 +102,7 @@
             "moves": [
                 "MOVE_RAGE_FIST",
                 "MOVE_DRAIN_PUNCH",
-                "MOVE_THUNDER_PUNCH",
+                "MOVE_ZEN_HEADBUTT",
                 "MOVE_BULK_UP"
             ],
             "iv_scale": 255,
