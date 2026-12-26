@@ -25,6 +25,7 @@ import sys
 import tempfile
 
 from ..balance import fightsim as fs
+from ..balance import kept_boxes
 from ..balance import plplan
 from ..balance import plteam
 from . import linetester as lt
@@ -752,6 +753,7 @@ def check_blind(results):
                     f"{sum(held)} of {len(held)} refused"))
 
 
+@kept_boxes.used()      # the checks name Pokemon in the scorer's boxes
 def main():
     folder = tempfile.mkdtemp(prefix="oxide-lines-test-")
     lt.LINES = folder
