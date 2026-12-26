@@ -1646,6 +1646,31 @@ for _i, _why in ((147, "Dahlia says when her tour moves on"),
     TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
                               if _i in TEXT_BANKS_SKIPPED else _why)
 
+# Lines the final audit before alpha 1 found out of date (Ian, 2026-12-25;
+# docs/oxide/final-audit-2026-12-25.md).
+for _i, _why in ((50, "the original's obedience rule left out"),
+                 (57, "an HM comes from who gives it now"),
+                 (65, "a used HM is gone, as a TM is"),
+                 (101, "the original's obedience rule left out"),
+                 (106, "the closed Underground left out"),
+                 (150, "the third floor's people speak of what it sells"),
+                 (151, "the fourth floor's clerks sell nothing now"),
+                 (164, "a line too wide for its box"),
+                 (169, "the Underground is sealed off"),
+                 (232, "the lost grunt is an officer in Oxide"),
+                 (248, "the hiker asks for a favor, and a used HM is gone"),
+                 (278, "a held item evolves at a level, with no trade"),
+                 (360, "Scorbunny's ball names Scorbunny"),
+                 (478, "a sign without the Underground"),
+                 (494, "shards without the closed Underground"),
+                 (525, "a trainer's line without the closed Battle Frontier"),
+                 (529, "the starters named are the ones Oxide has"),
+                 (530, "badges in place of the Hall of Fame"),
+                 (596, "the beach, not the Underground")):
+    _why += " (Ian, 2026-12-25)"
+    TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
+                              if _i in TEXT_BANKS_SKIPPED else _why)
+
 
 def text_bank_names():
     return [l.strip() for l in open(os.path.join(ROOT, "generated", "text_banks.txt")) if l.strip()]
