@@ -37,6 +37,9 @@ def the_fights():
     levels = [w.level(n, goal.trainers_of(f["row"])[0]) for n, f in enumerate(fights)]
     over = [f["slug"] for f, lvl in zip(fights, levels) if f["role"] == "ordinary" and lvl > pool.caps()[f["split"]]]
     check("nobody fights an ordinary trainer over the split's cap", not over, str(over[:3]))
+    early = [f["slug"] for f, lvl in zip(fights, levels)
+             if f["role"] == "prize" and lvl < min(w._ace(f) + 2, pool.caps()[f["split"]])]
+    check("a prize trainer waits until the level cap is over its ace", not early, str(early[:3]))
 
 
 def the_catches():
@@ -59,6 +62,29 @@ def the_catches():
           f"{sum(map(len, bare)) / 20:.0f} catches a run")
     a, b = (w.Run(7, False) for _ in range(2))
     check("a run rolls the same twice", a.catches == b.catches)
+
+
+def the_spins():
+    wrong, spun = [], 0
+    n = next(n for n, f in enumerate(w.fights()) if f["slug"] == "wake")
+    for number in range(1, 21):
+        run = w.Run(number, False)
+        was = {plrun.line(c.species) for c in run.catches.values() if w.has(c, n)}
+        fell = [a for a, _c in run.living(n)][:20]
+        for i, a in enumerate(fell):
+            run.dead[a], run.fallen, run.tms[a] = "x", run.fallen + 1, ["ITEM_TM01"]
+            run.spin(n)
+            if len(run.spins) != sum(run.fallen >= p for p in w.PRICES):
+                wrong.append((number, i, run.spins))
+        new = [plrun.line(sp) for _a, sp, *_ in run.spins]
+        wrong += [(number, sp) for _a, sp, *_ in run.spins if plrun.line(sp) in was or w.ghost(sp)]
+        wrong += [number] * (len(set(new)) != 3 or len(run.dead) + len(run.spins) != run.fallen)
+        wrong += [number] * (sum(map(len, run.tms.values())) != 20)
+        again = w.Run.of(json.loads(json.dumps(run.state())))
+        wrong += [number] * (again.catches != run.catches or again.state() != run.state())
+        spun += len(run.spins)
+    check("3, 8 and 15 deaths each buy a spin: a new family, no Ghost, in the place of one that fell", not wrong,
+          f"{spun} spins {wrong[:2] or ''}")
 
 
 def what_is_spent():
@@ -96,7 +122,8 @@ def a_short_play():
               [(x["fight"], x["run"]) for x in lines] == [(f, r) for f in only for r in (1, 2, 3)])
         check("a fight watched is the fight that was played", not sum(x["off"] for x in lines))
         fell = {r: [a for x in lines if x["run"] == r for a in x["fell"]] for r in (1, 2, 3)}
-        check("what falls is dead, and nothing else is", all(sorted(state[r]["dead"]) == sorted(fell[r]) for r in fell), str(fell))
+        check("what falls is dead, and nothing else is", all(sorted([*state[r]["dead"], *(s[0] for s in state[r]["spins"])]) == sorted(fell[r]) for r in fell),
+              str(fell))
         w.back_to("t", only[1])
         w.play("t", [], "careful", only=only)
         with open(os.path.join(tmp, "t", "lines.jsonl")) as fh:
@@ -117,6 +144,7 @@ def a_short_play():
 if __name__ == "__main__":
     the_fights()
     the_catches()
+    the_spins()
     what_is_spent()
     a_short_play()
     print(f"{sum(RESULTS)}/{len(RESULTS)} passed")

@@ -89,7 +89,9 @@ LEAGUE = "the League"
 # and 2.7 (2026-12-25), so he plays at least as well as rehearsed does.
 PLAYERS = {"quick": (16, False), "careful": (160, False), "rehearsed": (160, True)}
 CAUGHT = 24                 # catches a six is picked from: the best on paper, and two for each enemy
-SAFE = 0.9                  # an optional fight less likely won than this is walked past
+SAFE, WORTH = 0.9, 1.0      # an optional fight less likely won than this, or that costs more faints, is walked past
+HARD = 0.25                 # an ordinary fight that costs more faints a go than this is planned like a boss
+PRICES = 3, 8, 15           # the deaths that buy the first, the second and the third comeback spin
 TRIAL = 10                  # goes that say whether the last six will do
 CLEAN = 0.1                 # and the faints a go it may cost
 MEASURE = {"boss": 24, "ordinary": 12}
@@ -151,8 +153,8 @@ def fights():
     boss", "prize"), "row" (as plgoal3's rows), "single", "way" (of the two up
     Mt. Coronet), "section", "place"}] in the order a run meets them. A prize
     trainer stands before the first fight of its split that is as far along
-    the walk, and waits until the level cap is no more than a level below its
-    ace: nobody has to fight it earlier."""
+    the walk, and waits until the level cap is two levels over its ace, or as
+    high as the split lets it go: nobody has to fight it earlier."""
     rows = {tuple(sorted(r["ids"])): r for r in goal.all_rows()}
     by_slug = {r["slug"]: r for r in goal.all_rows()}
     ox, known = data.oxide_trainers(), {c: s for _p, c, role, s in _roles() if role == "gauntlet"}
@@ -192,7 +194,7 @@ def fights():
             f = ordinary(split, [c], "prize")
             far, strong = f["place"] if f["place"] is not None else math.inf, _ace(f)
             at = next((i for i, g in enumerate(here) if goal.closes(g["row"]) or
-                       (g["place"] is not None and g["place"] >= far and _cap(here, i, split) >= strong - 1)), len(here))
+                       (g["place"] is not None and g["place"] >= far and _cap(here, i, split) >= min(strong + 2, pool.caps()[split]))), len(here))
             here.insert(at, f)
         out += here
     PLACES.update({f["slug"]: f["place"] for f in out if f["slug"] not in by_slug})
@@ -253,6 +255,8 @@ def legs():
 
 # ---- the runs' catches ---------------------------------------------------------------------------------------
 
+HOME = "Route 201"           # the place that stands behind a starter
+WILD = ("land", "surf", "old_rod", "good_rod", "super_rod", "honey")
 Got = collections.namedtuple("Got", "species level split place area slot gender coin cost own")
 Got.__doc__ = """A catch as it goes through the game: the species and level it came at, where, which of its two abilities
 it has, its gender, the coin that settles Wurmple's evolution, and for a trade the area of the Pokemon it cost."""
@@ -263,6 +267,11 @@ COINS = (0, 1, 2, 3)
 def gendered(sp):
     """Whether a line's evolutions ask a gender."""
     return any("MALE" in str(e[0]) for s in family(sp) for e in plteam.mon_data(s).get("evolutions") or [])
+
+
+@functools.lru_cache(maxsize=None)
+def ghost(sp):
+    return "Ghost" in calc.blob()["poks"][plteam.species_name(sp)]["types"]
 
 
 @functools.lru_cache(maxsize=None)
@@ -507,24 +516,77 @@ def plscore_variants(key, st, trainers):
 
 class Run:
     """One run as it goes: who is dead, what each catch has been given, the
-    last six, and the fight it was lost at."""
+    last six, the fight it was lost at, and the comeback spins it has used
+    ([place, its new species, the fight it came after, the one that fell])."""
 
     def __init__(self, number, prizes, plain=False):
         self.number, self.prizes, self.plain = number, prizes, plain
         self.catches = {c.area: c for c in catches(number, plain)}
         self.starter = next(iter(self.catches.values())).species
         self.dead, self.gone, self.paths, self.tms, self.last, self.lost = {}, set(), {}, {}, [], None
+        self.fallen, self.spins = 0, []
 
     def state(self):
         return {"number": self.number, "prizes": self.prizes, "plain": self.plain, "dead": self.dead, "gone": sorted(self.gone),
-                "paths": self.paths, "tms": self.tms, "last": self.last, "lost": self.lost}
+                "paths": self.paths, "tms": self.tms, "last": self.last, "lost": self.lost,
+                "fallen": self.fallen, "spins": self.spins}
 
     @classmethod
     def of(cls, s):
         r = cls(s["number"], s["prizes"], s.get("plain", False))
         r.dead, r.gone, r.paths, r.tms = s["dead"], set(s["gone"]), s["paths"], s["tms"]
-        r.last, r.lost = s["last"], s["lost"]
+        r.last, r.lost, r.fallen, r.spins = s["last"], s["lost"], s["fallen"], s["spins"]
+        for area, sp, *_ in r.spins:
+            r.catches[area] = r.prize(area, sp)
         return r
+
+    def prize(self, area, sp):
+        """A spin's Pokemon, which takes the place of the one that fell."""
+        c, tag, place = self.catches[area], f"whole / {self.number} / {area} / spin", self.reel(area)
+        split = c.split or pool.SPLITS[0]
+        return Got(sp, plniche.catch_level(sp, split), split, goal.area_place(place), area, goal.ability_slot(tag),
+                   fs.rolled_gender(sp, tag) if gendered(sp) else usual(sp),
+                   COINS[int(plrun.luck(tag, "coin") * len(COINS))] if flips(sp) else 0, None, None)
+
+    def reel(self, area):
+        """The place whose wild Pokemon a fallen one's reel holds, which for
+        a starter is Route 201."""
+        name = HOME if area == next(iter(self.catches)) else area
+        return next(a for a in plrun.world()[0]["areas"] if a["name"] == name)
+
+    def spin(self, n):
+        """The comeback spin (docs/oxide/comeback-spin.md), used the moment
+        the deaths have bought it: one reel, set by one of the fallen, with
+        the wild Pokemon of its place that are no Ghosts and of no family the
+        run has ever caught. A place left empty is passed over."""
+        while len(self.spins) < len(PRICES) and self.fallen >= PRICES[len(self.spins)]:
+            k, now = len(self.spins), pool.split_index(fights()[n]["split"])
+            ctx = plrun.world()[0]
+            known = {plrun.line(c.species) for c in self.catches.values() if has(c, n)} | {plrun.line(s[3]) for s in self.spins}
+            if self.plain:
+                known |= favourites()
+            for area in sorted(self.dead, key=lambda a: plrun.luck(self.number, a, k, "reel")):
+                odds = collections.Counter()
+                for o in self.reel(area)["options"]:
+                    if o.kind in WILD and o.repel is None and not o.requires and ctx["rank"].get(o.split, 99) <= now:
+                        for sp, share in o.shares.items():
+                            if plrun.line(sp) not in known and not ghost(sp):
+                                odds[sp] += share
+                if odds:
+                    break
+            else:
+                return
+            at = plrun.luck(self.number, area, k, "spin") * sum(odds.values())
+            for sp in sorted(odds):
+                at -= odds[sp]
+                if at <= 0:
+                    break
+            self.spins.append([area, sp, n, self.catches[area].species])
+            self.catches[area] = self.prize(area, sp)
+            del self.dead[area]
+            self.paths.pop(area, None)
+            if area in self.tms:
+                self.tms[f"{area}, fallen {k}"] = self.tms.pop(area)
 
     def living(self, n):
         """[(area, catch)] the run can field at fight n. A trade counts once
@@ -881,6 +943,9 @@ def _leg_job(at):
         dice = int(plrun.luck(run.number, f["slug"], "fight") * 1_000_000)
         many, t1 = MEASURE["boss" if boss else "ordinary"], time.time()
         go, s = player(st, now, looks, rehearse and boss)
+        planned = rehearse and (boss or sum(go(x)["deaths"] for x in range(43_000, 43_000 + TRIAL)) > HARD * TRIAL)
+        if planned and not boss:
+            go, s = player(st, now, looks, True)
         took["ready"], t1 = round(time.time() - t1, 2), time.time()
         real, tries = go(dice), 1
         won = real["won"]
@@ -896,7 +961,7 @@ def _leg_job(at):
         again = now
         if not won and step:
             setup = again = anew(st, dead)
-            go, _s = player(st, again, looks, rehearse and boss)
+            go, _s = player(st, again, looks, planned)
         for k in now.team + again.team:
             given[of_area(k)] = (opt["rec"][back[k]]["path"], opt["rec"][back[k]]["evolved_with"])
         while not real["won"] and tries < TRIES:
@@ -904,7 +969,7 @@ def _leg_job(at):
         fell = [of_area(k) for k, left in zip(again.team, real["left"]) if left[0] <= 0] if real["won"] else []
         line = {"run": run.number, "fight": f["slug"], "n": n, "split": f["split"], "role": f["role"],
                 "level": st["pokemon"][now.team[0]]["level"], "alive": opt["alive"] - len(dead),
-                "how": how if not step else "same", "lead": areas[now.lead or 0],
+                "how": how if not step else "same", "planned": planned, "lead": areas[now.lead or 0],
                 "six": [{"area": a, "caught": st["pokemon"][k]["caught"], "is": st["pokemon"][k]["constant"],
                          "moves": list(mv), "item": it, "ability": st["pokemon"][k]["ability"]}
                         for a, k, mv, it in zip(areas, now.team, now.moves, now.held)],
@@ -1067,6 +1132,10 @@ def rolled(numbers, plain=False):
     return [Run(x, plrun.luck(x, "prizes") < 0.5, plain) for x in numbers]
 
 
+def costly(mean):
+    return mean["won"] < SAFE or mean["faints"] > WORTH
+
+
 def bury(run, lines, given):
     for area, (path, items) in given.items():
         run.paths[area] = path if len(path) >= len(run.paths.get(area, [])) else run.paths[area]
@@ -1076,6 +1145,7 @@ def bury(run, lines, given):
             run.lost = line["fight"]
         for a in line["fell"]:
             run.dead[a] = line["fight"]
+            run.fallen += 1
 
 
 def as_the_scorer(run, n):
@@ -1144,12 +1214,13 @@ def play(name, numbers, player="careful", procs=None, only=None, stop=None, scor
         single = [n for n in ns if fights()[n]["single"]]
         took = {}
         if single:
+            catch_up(here, i, procs)
             got, took = play_leg(single, here, PLAYERS[player], procs)
             for r, (rows, areas, given) in zip(here, got):
                 # An optional fight the run walks past is read all the same,
                 # and costs it nothing. Its team can be looked up, so nobody
                 # takes one that is likely to be lost.
-                past = side and (not r.prizes or rows[0]["mean"]["won"] < SAFE)
+                past = side and (not r.prizes or costly(rows[0]["mean"]))
                 for x in rows:
                     x["side"] = past
                 lines += rows
@@ -1161,10 +1232,12 @@ def play(name, numbers, player="careful", procs=None, only=None, stop=None, scor
             if not fights()[n]["single"]:
                 for r in here:
                     x = judged(n, r, player)
-                    x["side"] = side and (not r.prizes or x["mean"]["won"] < SAFE)
+                    x["side"] = side and (not r.prizes or costly(x["mean"]))
                     lines.append(x)
                     if not x["side"]:
                         bury(r, [x], {})
+        for r in here:
+            r.spin(ns[-1])
         with open(os.path.join(out, "lines.jsonl"), "a") as fh:
             for x in lines:
                 fh.write(json.dumps(x, separators=(",", ":")) + "\n")
@@ -1183,23 +1256,40 @@ def _paper_job(args):
     return paper(n, wanted)
 
 
+def wants(every, n):
+    """{identity: a Got like it} of all these runs' catches could bring to
+    fight n."""
+    wanted = {}
+    for run in every:
+        for c in run:
+            if has(c, n):
+                wanted.setdefault(identity(c), c)
+            if c.cost and has(c, n):
+                own = c._replace(species=c.own, level=plniche.catch_level(c.own, c.split), cost=None)
+                own = own._replace(gender=own.gender if gendered(own.species) else usual(own.species))
+                wanted.setdefault(identity(own), own)
+    return wanted
+
+
+def catch_up(runs, at, procs):
+    """Paper for what these runs hold that a leg's fights were never worked
+    out for, which a spin's prize is: this leg's, and with them those of the
+    legs to come, a fight to a process."""
+    every = [[c for a, c in r.catches.items() if a not in r.dead and a not in r.gone] for r in runs]
+    single = lambda leg: [n for n in leg[1] if fights()[n]["single"]]
+    short = lambda n: {i: c for i, c in wants(every, n).items() if i not in (kept(n) if os.path.exists(paper_path(n)) else {})}
+    if not any(short(n) for n in single(legs()[at])):
+        return
+    todo = [(n, short(n)) for leg in legs()[at:] for n in single(leg)][:3 * procs]
+    with plplan.fork_pool(procs, 1) as p:
+        for _ in p.imap(_paper_job, [x for x in todo if x[1]]):
+            pass
+
+
 def papers(numbers, procs, only=None, plain=False):
     """Every single battle on paper, for all these runs can bring to it."""
     every = [catches(x, plain) for x in numbers]
-    todo = []
-    for n, f in enumerate(fights()):
-        if not f["single"] or (only and f["slug"] not in only):
-            continue
-        wanted = {}
-        for run in every:
-            for c in run:
-                if has(c, n):
-                    wanted.setdefault(identity(c), c)
-                if c.cost and has(c, n):
-                    own = c._replace(species=c.own, level=plniche.catch_level(c.own, c.split), cost=None)
-                    own = own._replace(gender=own.gender if gendered(own.species) else usual(own.species))
-                    wanted.setdefault(identity(own), own)
-        todo.append((n, wanted))
+    todo = [(n, wants(every, n)) for n, f in enumerate(fights()) if f["single"] and not (only and f["slug"] not in only)]
     # A worker is replaced after each fight: it holds the whole box's answers.
     with plplan.fork_pool(procs, 1) as p:
         for _ in p.imap(_paper_job, todo):
