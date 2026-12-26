@@ -1197,6 +1197,17 @@ u16 Battler_HeldItem(BattleContext *battleCtx, int battler);
 BOOL Battler_MovedThisTurn(BattleContext *battleCtx, int battler);
 
 /**
+ * @brief Oxide: triggers the defender's Rocky Helmet, which hurts a battler
+ * that makes contact with its holder by a sixth of its own HP (the item's
+ * effect parameter), after hg-engine's CheckDefenderItemEffectOnHit.
+ *
+ * @param battleCtx
+ * @param[out] subscript    Return param for the subscript to load.
+ * @return TRUE if the subscript should be loaded, FALSE otherwise.
+ */
+BOOL BattleSystem_TriggerRockyHelmet(BattleContext *battleCtx, int *subscript);
+
+/**
  * @brief Trigger a held item's effect when its holder takes damage.
  *
  * @param battleSys

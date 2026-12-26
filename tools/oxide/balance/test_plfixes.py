@@ -5815,9 +5815,9 @@ def rocky_helmet_checks():
     (subscript_rocky_helmet only skips the animation then). It does nothing
     for a move without contact, for a Magic Guard or Long Reach attacker,
     for a hit its holder's Substitute took (the rest of that move
-    included), or for a U-turn whose user switches out (SYSCTL_UTURN_ACTIVE);
-    a U-turn with no one to switch to pays it. Until 2026-10-31 the
-    simulator ignored the item."""
+    included). A U-turn pays it whether or not its user switches out; until
+    2026-12-26 one that switched did not (Ian approved the fix, game and
+    simulator). Until 2026-10-31 the simulator ignored the item."""
     def cost(use, attacker, move, holder_hp=10 ** 6, sub=0, bench=False):
         # The calculator's rows hold only the moves a battle is built with,
         # so the attacker is built knowing the move it uses.
@@ -5847,7 +5847,8 @@ def rocky_helmet_checks():
             "U-turn, a bench to switch to": cost(use, machop, "U-turn", bench=True),
             "U-turn, no bench": cost(use, machop, "U-turn"),
         }
-        want = {k: (sixth if k in ("Tackle", "Tackle, holder knocked out", "U-turn, no bench")
+        want = {k: (sixth if k in ("Tackle", "Tackle, holder knocked out", "U-turn, no bench",
+                                             "U-turn, a bench to switch to")
                     else 2 * sixth if k == "Double Kick" else 0) for k, (_, sixth) in rows.items()}
         got = {k: lost for k, (lost, _) in rows.items()}
         out.append((f"the Rocky Helmet takes a sixth from a contact attacker, by the engine's rules ({name})",

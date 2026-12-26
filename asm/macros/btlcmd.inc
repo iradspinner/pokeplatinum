@@ -1362,6 +1362,12 @@
     .long (\jump_none-.) / 4 - 1
     .endm
 
+    @ Oxide: jumps when the defender's Rocky Helmet does not hurt the attacker.
+    .macro TriggerRockyHelmet jump_no_effect
+    .long BTLCMD_TRIGGERROCKYHELMET
+    .long (\jump_no_effect-.) / 4 - 1
+    .endm
+
     .text
     .globl _start
 _start:

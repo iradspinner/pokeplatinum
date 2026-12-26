@@ -8,6 +8,10 @@ _000:
     CallFromVar BTLVAR_SCRIPT_TEMP
 
 _010:
+    TriggerRockyHelmet _012
+    CallFromVar BTLVAR_SCRIPT_TEMP
+
+_012:
     TriggerHeldItemOnPivotMove _014
     CallFromVar BTLVAR_SCRIPT_TEMP
 

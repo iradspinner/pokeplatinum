@@ -252,6 +252,7 @@ ScriptCommand(BTLCMD_TRYSKYDROP,                  BtlCmd_TrySkyDrop)
 ScriptCommand(BTLCMD_CHECKSAFEGUARD,              BtlCmd_CheckSafeguard)
 ScriptCommand(BTLCMD_TRYUPPERHAND,                BtlCmd_TryUpperHand)
 ScriptCommand(BTLCMD_TRYTIDYUP,                   BtlCmd_TryTidyUp)
+ScriptCommand(BTLCMD_TRIGGERROCKYHELMET,          BtlCmd_TriggerRockyHelmet)
 
 // clang-format on
 

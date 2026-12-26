@@ -6260,29 +6260,17 @@ def rocky_helmet(b, att, dfn, mv, dealt):
     animation). The attacker must stand and lack Magic Guard, and the move
     must make contact (makes_contact, which Long Reach clears). Klutz on
     the holder stops it (Battler_HeldItem), as Embargo and Magic Room do by
-    holding the item in item_off. A U-turn or Flip Turn whose user switches
-    out pays nothing (SYSCTL_UTURN_ACTIVE, set only on the switch), and one
-    with no one to switch to pays as any contact hit does. A move of
-    several hits pays at each, since the after-move items run hit by hit
-    (land_hits). Until 2026-10-31 nothing read the item (Ian approved the
-    fix)."""
+    holding the item in item_off. A U-turn or Flip Turn pays before its user
+    switches out (TriggerRockyHelmet in subscript_attack_then_switch_out);
+    until 2026-12-26 one that switched paid nothing, in the game and here
+    (Ian approved the fix to both). A move of several hits pays at each,
+    since the after-move items run hit by hit (land_hits). Until 2026-10-31
+    nothing read the item (Ian approved the fix)."""
     if dealt <= 0 or dfn.item != "Rocky Helmet" or dfn.ability == "Klutz" or att is dfn:
         return
     if not att.alive() or att.ability == "Magic Guard" or not makes_contact(att, mv):
         return
-    if mv.effect == "SWITCH_HIT" and pivot_leaves(b, att):
-        return
     hurt(b, att, max(1, att.maxhp // 6))
-
-
-def pivot_leaves(b, att):
-    """Whether a U-turn's user switches out once its hit is in
-    (subscript_attack_then_switch_out): it stands, the target's side has
-    someone left (CheckBlackOut), and its own party has someone to send in
-    (TryReplaceFaintedMon), its own trainer's in a double battle. The turn
-    makes the switch itself (att.u_turn)."""
-    own, other = (b.p, b.b) if att.side == "p" else (b.b, b.p)
-    return att.alive() and bool(other.alive()) and bool(own.bench(owner=getattr(att, "owner", None)))
 
 
 # The abilities a hit of these types raises a stat of (subscript_justified,

@@ -331,6 +331,7 @@ static BOOL BtlCmd_TrySkyDrop(BattleSystem *battleSys, BattleContext *battleCtx)
 static BOOL BtlCmd_CheckSafeguard(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_TryUpperHand(BattleSystem *battleSys, BattleContext *battleCtx);
 static BOOL BtlCmd_TryTidyUp(BattleSystem *battleSys, BattleContext *battleCtx);
+static BOOL BtlCmd_TriggerRockyHelmet(BattleSystem *battleSys, BattleContext *battleCtx);
 
 static BOOL BattleScript_PickDraggedOutMon(BattleSystem *battleSys, BattleContext *battleCtx, BOOL checkLevel);
 static void BattleScript_RecordBerryEaten(BattleSystem *battleSys, BattleContext *battleCtx, int battler, int item);
@@ -10673,6 +10674,33 @@ static BOOL BtlCmd_AbilityStatChangeFromVar(BattleSystem *battleSys, BattleConte
     if (*stat < BATTLE_STAT_ATTACK
         || *stat > BATTLE_STAT_EVASION
         || AbilityStatChange(battleSys, battleCtx, holder, target, *stat, stages) == FALSE) {
+        BattleScript_Iter(battleCtx, jumpNoEffect);
+    }
+
+    return FALSE;
+}
+
+/**
+ * @brief Oxide: triggers the defender's Rocky Helmet. A pivot move's subscript
+ * calls this before its user switches out, apart from the other held items,
+ * since a Life Orb or a Shell Bell can act on the same hit.
+ *
+ * Inputs:
+ * 1. The distance to jump if the helmet does not hurt the attacker.
+ *
+ * Side effects:
+ * - battleCtx->scriptTemp will be set to the subscript to execute.
+ *
+ * @param battleSys
+ * @param battleCtx
+ * @return FALSE
+ */
+static BOOL BtlCmd_TriggerRockyHelmet(BattleSystem *battleSys, BattleContext *battleCtx)
+{
+    BattleScript_Iter(battleCtx, 1);
+    int jumpNoEffect = BattleScript_Read(battleCtx);
+
+    if (BattleSystem_TriggerRockyHelmet(battleCtx, &battleCtx->scriptTemp) == FALSE) {
         BattleScript_Iter(battleCtx, jumpNoEffect);
     }
 

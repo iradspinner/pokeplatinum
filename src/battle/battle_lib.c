@@ -6861,6 +6861,24 @@ BOOL BattleSystem_TriggerMirrorHerb(BattleSystem *battleSys, BattleContext *batt
     return copied;
 }
 
+BOOL BattleSystem_TriggerRockyHelmet(BattleContext *battleCtx, int *subscript)
+{
+    if (battleCtx->defender == BATTLER_NONE
+        || Battler_SubstituteWasHit(battleCtx, battleCtx->defender) == TRUE
+        || Battler_HeldItemEffect(battleCtx, battleCtx->defender) != HOLD_EFFECT_ROCKY_HELMET
+        || ATTACKING_MON.curHP == 0
+        || Battler_Ability(battleCtx, battleCtx->attacker) == ABILITY_MAGIC_GUARD
+        || (DEFENDER_SELF_TURN_FLAGS.physicalDamageTaken == 0 && DEFENDER_SELF_TURN_FLAGS.specialDamageTaken == 0)
+        || Battler_MoveMakesContact(battleCtx, battleCtx->attacker, battleCtx->moveCur) == FALSE) {
+        return FALSE;
+    }
+
+    battleCtx->hpCalcTemp = BattleSystem_Divide(ATTACKING_MON.maxHP * -1, Battler_HeldItemPower(battleCtx, battleCtx->defender, ITEM_POWER_CHECK_ALL));
+    *subscript = subscript_rocky_helmet;
+
+    return TRUE;
+}
+
 BOOL BattleSystem_TriggerHeldItemOnHit(BattleSystem *battleSys, BattleContext *battleCtx, int *subscript)
 {
     BOOL result = FALSE;
@@ -6916,19 +6934,11 @@ BOOL BattleSystem_TriggerHeldItemOnHit(BattleSystem *battleSys, BattleContext *b
         }
         break;
 
-    // Oxide, element 7, after hg-engine's CheckDefenderItemEffectOnHit. The
-    // Rocky Helmet stays and hurts a contact attacker by a sixth of its HP
-    // (the item's effect parameter); U-turn is left out, as for the Jaboca
-    // Berry above, since its user has already switched out here.
+    // Oxide, element 7: a pivot move has answered to the helmet already, in
+    // its own subscript, if its user switched out (TriggerRockyHelmet).
     case HOLD_EFFECT_ROCKY_HELMET:
-        if (ATTACKING_MON.curHP
-            && Battler_Ability(battleCtx, battleCtx->attacker) != ABILITY_MAGIC_GUARD
-            && (battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE
-            && (DEFENDER_SELF_TURN_FLAGS.physicalDamageTaken || DEFENDER_SELF_TURN_FLAGS.specialDamageTaken)
-            && Battler_MoveMakesContact(battleCtx, battleCtx->attacker, battleCtx->moveCur)) {
-            battleCtx->hpCalcTemp = BattleSystem_Divide(ATTACKING_MON.maxHP * -1, itemPower);
-            *subscript = subscript_rocky_helmet;
-            result = TRUE;
+        if ((battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE) {
+            result = BattleSystem_TriggerRockyHelmet(battleCtx, subscript);
         }
         break;
 
