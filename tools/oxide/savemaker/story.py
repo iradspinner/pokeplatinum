@@ -127,7 +127,7 @@ class World:
     def __init__(self, gender=0, starter="SPECIES_TURTWIG"):
         self.index = scriptindex.Index(scriptindex.Tree())
         self.values = self.index.consts.values
-        for name in ("badges", "poketch_apps", "accessories", "genders", "backdrops", "time_of_day"):
+        for name in ("badges", "poketch_apps", "accessories", "genders", "backdrops", "time_of_day", "hidden_locations"):
             self.values.update(scriptindex.metang(self.index.tree.read(f"generated/{name}.txt")))
         self.values.update({"MENU_YES": 0, "MENU_NO": 1, "DIR_NORTH": 0, "DIR_SOUTH": 1, "DIR_WEST": 2, "DIR_EAST": 3,
                             "MAX_PARTY_SIZE": 6, "BATTLE_RESULT_WIN": 1, "BATTLE_RESULT_LOSE": 2, "BATTLE_RESULT_DRAW": 3,
@@ -316,6 +316,10 @@ class World:
         elif c == "RaiseLevelCap":
             cap = self.values["VAR_LEVEL_CAP_SPLIT"]
             self.vars[cap] = max(self.vars[cap], v(next(iter(a))))
+        elif c in ("SetHiddenLocation", "EnableHiddenLocation"):    # a path stays under the trees until its variable holds its number
+            with open("src/system_vars.c", encoding="utf-8") as f:
+                numbers = re.findall(r"\[HIDDEN_LOCATION_\w+\] = (\w+)", f.read())
+            self.vars[self.values["VAR_HIDDEN_LOCATION_FULL_MOON_ISLAND"] + v("hiddenLocation")] = int(numbers[v("hiddenLocation")], 16)
         elif c == "GiveBadge":
             self.badges.add(v("badgeID"))
         elif c == "CheckBadgeAcquired":
