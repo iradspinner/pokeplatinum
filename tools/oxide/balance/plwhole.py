@@ -101,8 +101,10 @@ LEAGUE = "the League"
 # How far the player looks ahead at each decision, and how many times it has
 # practised a boss first. One who practises also picks a boss's six as the
 # scorer does, by a longer race and by tuning its moves, items and lead
-# (RACE's "planned"). At Wake, on the scorer's three boxes, two practices cost
-# 0.40 faints a fight and the scorer's eight 0.49 (2026-12-26).
+# (RACE's "planned"). It joins two practices where the scorer joins the best
+# four of eight. At Wake, Gardenia and Saturn 2, three boxes each, two lost
+# 0.40, 1.68 and 2.64 a fight and six to eight 0.49, 1.77 and 2.24, so more
+# buys little (2026-12-26).
 PLAYERS = {"quick": (16, 0), "careful": (160, 0), "rehearsed": (160, 2)}
 CAUGHT = 24                 # catches a six is picked from: the best on paper, and two for each enemy
 SAFE, WORTH = 0.9, 1.0      # an optional fight less likely won than this, or that costs more faints, is walked past
@@ -125,8 +127,9 @@ TRIES = 25                  # goes at a lost fight before the run is waved throu
 DICE, MEASURED, SWAPPED = 0, 5_000_000, 6_000_000
 FEMALE = {"F": "F", "M": "M"}
 # What each player here loses for each faint, and each lost fight, of
-# fightsim's simple player, from singles bosses read by both.
-SIMPLE = {"quick": (0.7, 0.3), "careful": (0.64, 0.25), "rehearsed": (0.55, 0.12)}
+# fightsim's simple player, from singles bosses read by both. Rounded, since a
+# double battle's cost is a judgement anyway.
+SIMPLE = {"quick": (0.6, 0.2), "careful": (0.5, 0.15), "rehearsed": (0.3, 0.02)}
 
 
 # ---- the fights, in order -----------------------------------------------------------------------------------
