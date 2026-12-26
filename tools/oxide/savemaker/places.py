@@ -123,8 +123,10 @@ class Visit:
                     out.append((tile, way))
                     break
         if field.tiles.overworld:
-            edge = [t for t in field.tiles if field.standable(t) and field.tiles.owner((t[0] + 1, t[1])) != field.tiles.owner(t)
-                    or field.standable(t) and field.tiles.owner((t[0], t[1] + 1)) != field.tiles.owner(t)]
+            edge = [t for t in field.tiles if field.standable(t) and any(
+                field.tiles.owner((t[0] + dx, t[1] + dz)) != field.tiles.owner(t) for dx, dz in STEP.values())]
+            # A made save cannot start on the water.
+            edge = [t for t in edge if field.tiles.attr(t)[0] not in required.WATER]
             out += [(t, "down") for t in edge[::max(1, len(edge) // 6)]]
         if not out:                 # no door of its own: anywhere the model can stand
             out = [(t, "down") for t in field.tiles if field.standable(t)][:1]
