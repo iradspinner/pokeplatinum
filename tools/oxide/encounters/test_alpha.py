@@ -362,6 +362,11 @@ def check_order(results, data, root):
                     set(before) <= first["species"] <= last["species"] <= set(end)
                     and first["items"] <= last["items"] <= gameorder.have(root, "Gardenia")["items"],
                     f"{len(before)}, {len(first['species'])}, {len(last['species'])}, {len(end)} Pokemon"))
+    # Cynthia's egg waits for Jupiter in Eterna, which pool leaves out so that
+    # the scorer's numbers do not move.
+    egg = [gameorder.who(root, name)["first"] for name in ("Togepi", "Togetic")]
+    results.append(("the Togepi egg and what it grows into come in Fantina's split",
+                    egg == ["Fantina", "Fantina"], str(egg)))
     # The story walk's legs are named by hand, so a new leg must have a split.
     walk, events = gameorder.story(root)
     zones = {z["zone"] for s in data["splits"] for z in s["zones"]}

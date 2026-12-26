@@ -13,7 +13,7 @@
             "species": "SPECIES_PELIPPER",
             "form": 0,
             "level": 66,
-            "item": "ITEM_DAMP_ROCK",
+            "item": "ITEM_SHARP_BEAK",
             "moves": [
                 "MOVE_HURRICANE",
                 "MOVE_SCALD",

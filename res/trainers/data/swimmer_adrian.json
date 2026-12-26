@@ -13,7 +13,7 @@
             "species": "SPECIES_QWILFISH",
             "form": 0,
             "level": 46,
-            "item": "ITEM_EVIOLITE",
+            "item": "ITEM_BLACK_SLUDGE",
             "moves": [
                 "MOVE_SPIKES",
                 "MOVE_TOXIC_SPIKES",

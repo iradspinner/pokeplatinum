@@ -108,6 +108,9 @@ UNREACHABLE_SCRIPT_SOURCES = {
         "Valor Cavern holds no legendary (Ian, 2026-09-27); its transition "
         "script sets FLAG_HIDE_VALOR_CAVERN_AZELF on every load, so the lab "
         "and the Hall of Fame clearing the flag never bring Azelf back",
+    ("scripts_route_209", "SPECIES_SPIRITOMB"):
+        "nobody comes out of the Hallowed Tower in alpha 1 (Ian, 2026-12-26); "
+        "the script jumps past the battle",
 }
 
 

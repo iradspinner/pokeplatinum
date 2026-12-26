@@ -24,7 +24,7 @@ NEEDS = [
     ("Route 212", "TM78 Captivate", ["Bicycle"]),            # over one
     ("Route 218", "Heart Scale", ["Surf"]),
     ("Ravaged Path", "Passho Berry", ["Rock Smash", "Surf"]),
-    ("Mt. Coronet", "Adamant Orb", ["Surf", "Waterfall"]),
+    ("Mt. Coronet", "Stone Plate", ["Surf", "Waterfall"]),
     ("Acuity Lakefront", "Reaper Cloth", ["Rock Climb"]),
 ]
 

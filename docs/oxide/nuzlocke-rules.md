@@ -50,8 +50,8 @@ says no sees none of it.
 9. Three deaths buy the first comeback spin, whose prize takes over the place of
    a fallen Pokemon ([comeback-spin.md](comeback-spin.md)).
 
-Rules 1, 4 and 6 are Claude's reading of the usual rule set, on the page Ian
-answered; he has not ruled on them one by one.
+Rules 1, 4 and 6 began as Claude's reading of the usual rule set. Ian confirmed
+all three on 2026-12-24.
 
 ## What it cannot see
 

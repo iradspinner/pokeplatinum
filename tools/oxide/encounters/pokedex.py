@@ -193,10 +193,11 @@ def _mega_of(root, species):
 
 
 def _evolution(root, entry):
-    """One evolution as {method, level, item, into}; the arity varies."""
+    """One evolution as {method, level, item, move, into}; the arity varies."""
     method = entry[0] if isinstance(entry[0], str) else ""
     ints = [x for x in entry if isinstance(x, int) and not isinstance(x, bool)]
     item = next((x for x in entry if isinstance(x, str) and x.startswith("ITEM_")), None)
+    move = next((x for x in entry if isinstance(x, str) and x.startswith("MOVE_")), None)
     # The result is the last species named; one before it is the partner the
     # method asks for (EVO_LEVEL_SPECIES_IN_PARTY, Mantyke with a Remoraid).
     named = [x for x in entry if isinstance(x, str) and x.startswith("SPECIES_")]
@@ -205,6 +206,7 @@ def _evolution(root, entry):
         "method": _strip(method, "EVO_"),
         "level": dex.evo_level(method, ints),
         "item": _strip(item, "ITEM_") if item else None,
+        "move": _strip(move, "MOVE_") if move else None,
         "into": into,
         "partner": named[0] if len(named) > 1 else None,
         "form": bool(into and _mega_of(root, into)),

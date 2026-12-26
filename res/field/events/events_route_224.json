@@ -1,50 +1,10 @@
 {
     "bg_events": [
         {
-            "script": 8124,
-            "type": 2,
-            "x": 881,
-            "z": 530,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8125,
-            "type": 2,
-            "x": 899,
-            "z": 535,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
             "script": 8126,
             "type": 2,
             "x": 908,
             "z": 530,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8127,
-            "type": 2,
-            "x": 914,
-            "z": 533,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8170,
-            "type": 2,
-            "x": 917,
-            "z": 529,
-            "y": 0,
-            "player_facing_dir": "BG_EVENT_DIR_ALL"
-        },
-        {
-            "script": 8172,
-            "type": 2,
-            "x": 908,
-            "z": 527,
             "y": 0,
             "player_facing_dir": "BG_EVENT_DIR_ALL"
         },
@@ -71,36 +31,6 @@
             "movement_range_z": 0,
             "x": 884,
             "z": 570,
-            "y": 0
-        },
-        {
-            "id": "LOCALID_ITEM_RARE_CANDY",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_ROUTE_224_RARE_CANDY",
-            "script": 7050,
-            "initial_dir": 0,
-            "data": [  ],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 869,
-            "z": 530,
-            "y": 0
-        },
-        {
-            "id": "LOCALID_ITEM_DESTINY_KNOT",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_ROUTE_224_DESTINY_KNOT",
-            "script": 7280,
-            "initial_dir": 0,
-            "data": [  ],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 907,
-            "z": 509,
             "y": 0
         },
         {
@@ -314,21 +244,6 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_REPEAT_BALL",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_ROUTE_224_REPEAT_BALL",
-            "script": 7009,
-            "initial_dir": 0,
-            "data": [  ],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 923,
-            "z": 503,
-            "y": 0
-        },
-        {
             "id": "LOCALID_ITEM_PP_MAX",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
@@ -341,36 +256,6 @@
             "movement_range_z": 0,
             "x": 904,
             "z": 524,
-            "y": 0
-        },
-        {
-            "id": "LOCALID_ITEM_ULTRA_BALL",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_ROUTE_224_ULTRA_BALL",
-            "script": 7002,
-            "initial_dir": 0,
-            "data": [  ],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 914,
-            "z": 509,
-            "y": 0
-        },
-        {
-            "id": "LOCALID_ITEM_UPGRADE",
-            "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
-            "movement_type": "MOVEMENT_TYPE_NONE",
-            "trainer_type": "TRAINER_TYPE_NONE",
-            "hidden_flag": "FLAG_OBTAINED_ROUTE_224_UPGRADE",
-            "script": 7252,
-            "initial_dir": 0,
-            "data": [  ],
-            "movement_range_x": 0,
-            "movement_range_z": 0,
-            "x": 877,
-            "z": 541,
             "y": 0
         },
         {

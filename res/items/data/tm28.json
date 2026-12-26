@@ -3,9 +3,9 @@
   "plural": "TM28s",
   "article": "a",
   "description": [
-    "The user burrows, then attacks on the\n",
-    "second turn. It can also be used to\n",
-    "exit dungeons."
+    "The user burrows and strikes from below\n",
+    "in one turn. It can also be used to exit\n",
+    "dungeons."
   ],
   "icon": {
     "sprite": "tm_NCGR",

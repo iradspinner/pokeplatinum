@@ -7,6 +7,7 @@ Every battle starts from the same savestate, so none can affect the next.
 """
 import os
 import re
+import signal
 import struct
 import sys
 from pathlib import Path
@@ -14,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 BUILD = ROOT / "build-selftest"
 
-MONS_AT, INPUTS_AT, LOG_AT, LOG_SIZE = 60, 732, 924, 0x5000
+CURSOR_AT, MONS_AT, INPUTS_AT, LOG_AT, LOG_SIZE = 48, 60, 732, 924, 0x5000
 MON = struct.Struct("<HBBHH4HBBBBHHI")
 IDLE, GO, RUNNING, SCRIPT_DONE, BATTLE_OVER = range(5)
 
@@ -57,11 +58,11 @@ def move_id(name):
     return _find(MOVES, "MOVE_", name)
 
 
-def mon(species, moves=(), level=50, ability=0, item=0, nature="HARDY", ivs=31, gender=0xFF, form=0, hp=0, status=0):
+def mon(species, moves=(), level=50, ability=0, item=0, nature="HARDY", ivs=31, gender=0xFF, form=0, hp=0, status=0, shiny=0):
     ids = [move_id(m) for m in moves] + [0] * (4 - len(moves))
     return dict(species=_find(SPECIES, "SPECIES_", species), level=level, form=form,
                 ability=_find(ABILITIES, "ABILITY_", ability), item=_find(ITEMS, "ITEM_", item), moves=ids,
-                ivs=ivs, nature=NATURES.index(nature.upper()), gender=gender, hp=hp, status=status)
+                ivs=ivs, nature=NATURES.index(nature.upper()), gender=gender, hp=hp, status=status, shiny=shiny)
 
 
 def _charmap():
@@ -107,7 +108,10 @@ class Result:
     def __init__(self, raw, state, timed_out):
         self.state, self.timed_out = state, timed_out
         self.events, self.final_party = [], []
-        self._decode(raw)
+        try:
+            self._decode(raw)
+        except struct.error:
+            pass    # the log was taken while the game was still writing its last event, so that one is left out
 
     def _decode(self, raw):
         at = 0
@@ -246,14 +250,21 @@ class Runner:
     def __init__(self, build=BUILD, workdir="/tmp"):
         os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
         os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
+        # Every state the emulator loads counts as one more user of the sound,
+        # and its library stops the program at 255 of them. A sweep loads more
+        # than that, and a player that dies takes its battle with it.
+        os.environ.setdefault("SDL_ASSERT", "always_ignore")
         from desmume.emulator import DeSmuME
 
         xmap = (Path(build) / "main.nef.xMAP").read_text(errors="replace")
         self.base = int(re.search(r"^\s*([0-9A-Fa-f]{8})\s.*\bgSelfTest\b", xmap, re.M)[1], 16)
-        self.emu = DeSmuME()
+        self.emu, self._ram_at = DeSmuME(), None
         self._translate()
         self.emu.set_savetype(5)
         self.emu.open(str(Path(build) / "pokeplatinum.us.nds"))
+        # The emulator's screen library catches the stop signal, so a sweep
+        # could wait for ever on a player it had already told to stop.
+        signal.signal(signal.SIGTERM, signal.SIG_DFL)
         self.emu.volume_set(0)
         for frame in range(3000):
             self.emu.cycle(False)
@@ -287,17 +298,33 @@ class Runner:
     def _u32(self, offset):
         return self.emu.memory.unsigned.read_long(self.base + offset)
 
+    def ram(self):
+        """A copy of main memory. Read a byte at a time it takes a second, so
+        the emulator's own buffer is found once and then copied whole."""
+        import ctypes
+        if self._ram_at is None:
+            mmu = ctypes.addressof(ctypes.c_char.in_dll(self.emu.lib, "MMU"))
+            head = bytes(self.emu.memory.unsigned[0x02000000:0x02000100])
+            self._ram_at = mmu + ctypes.string_at(mmu, 0x20000).index(head)
+        return ctypes.string_at(self._ram_at, 0x400000)
+
     def _write(self, offset, data):
         for i, value in enumerate(data):
             self.emu.memory.unsigned[self.base + offset + i] = value
 
     def play(self, player, foe, script, foe_script=None, seed=1, battle_type=0, ally=(), foe2=(), ally_script=None,
-             foe2_script=None, ai=0, weather=0, status_mask=0, trainers=(0, 0, 0, 0), max_frames=30000):
+             foe2_script=None, ai=0, weather=0, status_mask=0, trainers=(0, 0, 0, 0), max_frames=30000, to_the_end=False, look=None, press_on=False):
         """Fights one battle.
 
         `script` lists the player's choices: 1 to 4 for a move, ("switch", slot)
         with the party counted from 0, or (move, target battler). A side with no
         script is left to the game's own AI.
+
+        With `to_the_end` the scripts start over when they run out, so only the
+        battle's own end or max_frames stops it, and A is pressed at a screen
+        that waits, such as a level's new stats; `press_on` asks for the last
+        alone. `look(runner)` is called about
+        once a second of play, to watch the picture or the memory.
         """
         self.emu.savestate.load_file(self.state)
         seed = seed * 0x9E3779B1 & 0xFFFFFFFF  # so that seeds side by side roll differently
@@ -311,7 +338,7 @@ class Runner:
             for i, m in enumerate(party):
                 self._write(MONS_AT + (b * 6 + i) * MON.size, MON.pack(
                     m["species"], m["level"], m["form"], m["ability"], m["item"], *m["moves"],
-                    m["ivs"], m["nature"], m["gender"], 0, m["hp"], 0, m["status"]))
+                    m["ivs"], m["nature"], m["gender"], m["shiny"], m["hp"], 0, m["status"]))
         for b, s in enumerate(scripts):
             data = b""
             for choice in s or ():
@@ -323,7 +350,7 @@ class Runner:
                     data += bytes((choice[0], choice[1] + 1))
             self._write(INPUTS_AT + b * 48, data.ljust(48, b"\0"))
         self._write(4, struct.pack("<I", GO))
-        state = GO
+        state, kept, quiet = GO, b"", (0, 0)
         for frame in range(max_frames):
             if frame % 8:
                 self.emu.skip_next_frame()  # nothing looks at the picture
@@ -332,8 +359,32 @@ class Runner:
                 state = self._u32(4)
                 if state in (SCRIPT_DONE, BATTLE_OVER):
                     break
+            if look and frame % 60 == 0:
+                look(self)
+            if (to_the_end or press_on) and frame % 64 == 0:
+                kept, quiet = self._go_on(kept, quiet, frame, to_the_end)
         self.frames = frame
         size = self._u32(28)
         if size >= LOG_SIZE:
             raise RuntimeError("the battle's log ran out of room")
-        return Result(self._read(LOG_AT, size), state, state not in (SCRIPT_DONE, BATTLE_OVER))
+        return Result(kept + self._read(LOG_AT, size), state, state not in (SCRIPT_DONE, BATTLE_OVER))
+
+    def _go_on(self, kept, quiet, frame, again):
+        """Keeps a long battle going: takes the log away before it is full,
+        starts a script over before its end, and presses A when nothing has
+        been logged for fifteen seconds."""
+        size = self._u32(28)
+        logged = len(kept) + size
+        if size > LOG_SIZE // 2:
+            kept += self._read(LOG_AT, size)
+            self._write(28, struct.pack("<I", 0))
+        for battler, place in enumerate(self._read(CURSOR_AT, 4)):
+            if again and place >= 16:
+                self._write(CURSOR_AT + battler, b"\0")
+        if logged != quiet[0]:
+            return kept, (logged, frame)
+        if frame - quiet[1] >= 900:
+            from desmume.controls import Keys, keymask
+            press = self.emu.input.keypad_rm_key if (frame - quiet[1]) // 64 % 2 else self.emu.input.keypad_add_key
+            press(keymask(Keys.KEY_A))
+        return kept, quiet

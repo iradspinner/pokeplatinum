@@ -102,6 +102,16 @@
         "Nobody has lived there for years...\n",
         "So who’s watching it?"
       ]
+    },
+    {
+      "id": "VeilstoneStore4F_Text_OnlyOnDisplay",
+      "en_US": [
+        "Everything here is only on display.\r",
+        "It was all made for Secret Bases, and\n",
+        "the Underground is sealed off.\r",
+        "It wouldn’t be right to take your money\n",
+        "for it."
+      ]
     }
   ]
 }

@@ -1627,10 +1627,10 @@ const lvText = lv => lv === 0
 // An evolution's condition in the Dex's line, beside the level when it has
 // one (the redesign, 2026-09-29); the method names as the tree writes them,
 // without their EVO_ prefix.
-const EVO_WORDS = { LEVEL_KNOW_MOVE: "knowing a set move", LEVEL_MOSS_ROCK: "by the Moss Rock",
+const EVO_WORDS = { LEVEL_MOSS_ROCK: "by the Moss Rock",
   LEVEL_ICE_ROCK: "by the Ice Rock", LEVEL_MAGNETIC_FIELD: "in Mt. Coronet",
   LEVEL_BEAUTY: "with high Beauty", LEVEL_MALE: "male", LEVEL_FEMALE: "female",
-  LEVEL_SPECIES_IN_PARTY: "with a partner in the party", LEVEL_ATK_GT_DEF: "Attack over Defense",
+  LEVEL_ATK_GT_DEF: "Attack over Defense",
   LEVEL_ATK_LT_DEF: "Defense over Attack", LEVEL_ATK_EQ_DEF: "Attack equal to Defense",
   LEVEL_PID_LOW: "by its personality", LEVEL_PID_HIGH: "by its personality",
   LEVEL_NINJASK: "", LEVEL_SHEDINJA: "with a spare slot and a Poke Ball" };
@@ -1680,17 +1680,24 @@ function drawDexDetail() {
   // from the one before it: over the arrow when a stage has one way in, on
   // each card when a branch has several (Eevee's).
   const line = d.line || [];
-  const into = sp => { for (const m of line) for (const e of m.evolutions || [])
-    if (e.into === sp) return e; return null; };
-  const how = e => {
-    if (!e) return "";
+  const into = sp => line.flatMap(m => (m.evolutions || []).filter(e => e.into === sp));
+  // One way in. A held item is entered twice, by day and by night, so the
+  // hour is named only when the other half is missing (Gligar's Razor Fang).
+  const way = (e, all) => {
     const m = String(e.method || "").replace(/^EVO_/, "");
     const item = e.item && titled(e.item);
     const lv = e.level ? `Lv ${e.level}` : "";
-    if (/HELD_ITEM/.test(m)) return `holding ${item}${/NIGHT/.test(m) ? " at night" : /DAY/.test(m) ? " by day" : ""}`;
+    if (/HELD_ITEM/.test(m)) {
+      const either = all.some(o => o.item === e.item && o.method !== e.method);
+      return `holding ${item}${either ? "" : /NIGHT/.test(m) ? " at night" : " by day"}`;
+    }
     if (item) return item + (/MALE$/.test(m) ? (/FEMALE$/.test(m) ? ", female" : ", male") : "");
-    return [lv, EVO_WORDS[m] || (lv ? "" : tidy(m))].filter(Boolean).join(", ");
+    const words = e.move ? `knowing ${titled(e.move)}`
+      : e.partner ? `with ${titled(e.partner.replace("SPECIES_", ""))} in the party` : EVO_WORDS[m];
+    return [lv, words || (lv ? "" : tidy(m))].filter(Boolean).join(", ");
   };
+  // Every way in, since a stage can have two (Tangrowth's level or its move).
+  const how = all => [...new Set(all.map(e => way(e, all)))].join(" or ");
   const stages = stagesOf(line);
   // Where each is met: a card for each member with a place, the page's own
   // species first, and one line for the rest.

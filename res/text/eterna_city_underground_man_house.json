@@ -460,78 +460,57 @@
     {
       "id": "EternaCityUndergroundManHouse_Text_TunnelsGoEverywhere",
       "en_US": [
-        "The underground tunnels go\n",
+        "The underground tunnels used to go\n",
         "everywhere!\r",
-        "Grab your friends and let’s play\n",
-        "together using DS Wireless\f",
-        "Communications!"
+        "Now that they’re sealed off, we play\n",
+        "hide-and-seek up here instead."
       ]
     },
     {
       "id": "EternaCityUndergroundManHouse_Text_AllIUnearthAreArmorFossils",
       "en_US": [
-        "All I ever unearth are Armor Fossils.\n",
-        "My buddy only digs up Skull Fossils.\f",
-        "I wonder why that happens?\r",
-        "It doesn’t matter though. I can just\n",
-        "swap them with my buddy.\r",
-        "I simply let a Pokémon hold an Armor\n",
-        "Fossil and trade it to him."
+        "All I ever unearthed down there were\n",
+        "Armor Fossils.\r",
+        "My buddy only dug up Skull Fossils.\n",
+        "I wonder why that happened?"
       ]
     },
     {
       "id": "EternaCityUndergroundManHouse_Text_LetsDigUpSomeTreasure",
       "en_US": [
-        "Let’s dig up some Treasure!\r",
         "I’m from Oreburgh.\n",
         "I work at the mining museum there.\r",
-        "I got advice from the Underground\n",
-        "Man on digging up Treasure and Spheres.\r",
-        "Before I get digging, let me share\n",
-        "his advice with you.\r",
-        "While you’re digging, you may uncover\n",
-        "dark rocks.\r",
-        "They are very hard! If you keep\n",
-        "hitting them, the wall will collapse.\r",
-        "Don’t forget that, and you’ll be\n",
-        "digging up Treasure in no time!"
+        "I came to ask the Underground Man\n",
+        "about digging up Treasure.\r",
+        "But with his tunnels sealed off,\n",
+        "I’m left holding my pickax."
       ]
     },
     {
       "id": "EternaCityUndergroundManHouse_Text_YoudLikeMoreAdvice",
       "en_US": [
-        "Oh, you’d like more advice on digging\n",
-        "up Treasure and Spheres?\r",
-        "Well, your Explorer Kit contains\n",
-        "a sledgehammer and a pickax.\r",
-        "Choose either of these tools and\n",
-        "touch the lower screen to dig.\r",
-        "You get to keep the stuff you fully\n",
-        "uncover before the wall collapses.\r",
-        "Don’t forget, the dark rocks are\n",
-        "impossible to break.\r",
-        "If you hit them too often, the wall\n",
-        "will collapse.\r",
-        "Don’t forget that, and you’ll be\n",
-        "digging up Treasure in no time!"
+        "A good miner knows the dark rocks.\r",
+        "They are very hard! If you keep\n",
+        "hitting them, the wall collapses.\r",
+        "That must be how the tunnels went..."
       ]
     },
     {
       "id": "EternaCityUndergroundManHouse_Text_OnSaleUndergroundRadar",
       "en_US": [
-        "New and on sale!\n",
-        "Underground Radar!\r",
-        "The upper radar screen indicates\n",
-        "possible Treasure locations.\r",
-        "The lower Touch Radar indicates\n",
-        "precise locations!"
+        "An old poster for the Underground\n",
+        "Radar.\r",
+        "Someone has written across it:\n",
+        "No longer on sale."
       ]
     },
     {
       "id": "EternaCityUndergroundManHouse_Text_ShortcutToTheUnderground",
       "en_US": [
         "“Shortcut to the Underground” is on\n",
-        "the screen.\r"
+        "the screen.\r",
+        "It was written before the tunnels were\n",
+        "sealed off.\r"
       ]
     },
     {

@@ -92,7 +92,7 @@
       "pool": ["SPECIES_CRANIDOS", "SPECIES_SHIELDON", "SPECIES_LILEEP"],
       "level": 20,
       "pick": "choice",
-      "note": "The fossil comes from the Underground (Explorer Kit, Eterna City). The other four fossil items are to be deleted (tracker backlog)."
+      "note": "The Skull, Armor and Root Fossils are item balls in Oreburgh Mine B2F, and the museum revives them once the player is on Cycling Road. The other four fossil items are to be deleted (tracker backlog)."
     },
     {
       "id": "hearthome_eevee",
@@ -111,9 +111,10 @@
       "capture_area": "Route 209",
       "split": "Maylene",
       "from": {"file": "scripts_route_209.s"},
+      "pool": ["SPECIES_SPIRITOMB"],
       "pick": "random",
       "simulate": false,
-      "note": "Needs an Odd Keystone and 32 Underground players talked to, out of reach in an ordinary run."
+      "note": "The Odd Keystone (Route 208's Black Belt gives one) restores the tower, but nobody comes out in alpha 1 (Ian, 2026-12-26): the script jumps past the battle. Kept out of the boxes until Ian says otherwise."
     },
     {
       "id": "day_care_floette",
