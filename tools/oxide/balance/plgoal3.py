@@ -22,14 +22,17 @@ Trainers. The milestone reading before alpha 1 reads the bosses only (Ian,
 difficulty), so --kinds defaults to them.
 
 The boxes (Ian's answer 3 of 2026-09-30, a spread of rolled boxes): three
-random runs of the encounter simulator, seeds 1 to 3 (Ian cut five to three
-for this milestone, 2026-10-07), every catch alive. Each seed is one run
-through the whole game (Ian, 2026-10-15), so a catch is the same Pokemon
-at every fight: each capture area is rolled once, at the run's first
-visit, among the options open then (Ian's choice: nobody waits for Surf or
-a rod), which keeps the box sizes the per-split rolls had. Box k's starter
-is the starter list's k-th (Turtwig, Scorbunny, Piplup), so every rival
-team is met by one box. A fight that closes its split (and each Elite Four
+runs through the whole game (Ian, 2026-10-15), so a catch is the same
+Pokemon at every fight. plrun rolls them (Ian, 2026-12-25): each place is
+caught at once, as soon as anything there can be, by a player who plans for
+the bosses ahead at half the places, and each split takes its share of the
+box, 47 by the League. Ian cut five boxes to three on 2026-10-07 and kept
+three on 2026-12-25, now that they are picked to stand for the average run;
+the count is how many runs plrun --pick picks. Until 2026-12-25 the boxes
+were seeds 1 to 3 of a simpler roll, every catch alive, so no reading from
+before can be set beside a later one. OXIDE_NO_DEATHS=1 keeps every catch
+alive. Box k's starter is the starter list's k-th (Turtwig, Scorbunny,
+Piplup), so every rival team is met by one box. A fight that closes its split (and each Elite Four
 fight) takes the run's catches by the split's end; any other takes only
 the catches made before it in walking order (the encounter sidecar's
 order, which the OxiDex's Alpha tab follows) and every catch made from an
@@ -144,7 +147,7 @@ import time
 
 from . import plthreads  # noqa: F401  (one numpy thread per process, before anything loads numpy)
 from ..encounters import alpha, calc_trainers as encounter_items, model as encounter_model, pokedex
-from . import calc, data, fightsim as fs, pboxes, pldifficulty, plniche, plscore, plstudy, plteam, pool, splits
+from . import calc, data, fightsim as fs, pboxes, pldifficulty, plniche, plrun, plscore, plstudy, plteam, pool, splits
 
 # The reading runs from an extracted copy of a commit, which is not a git
 # checkout. The encounter tool finds its tree by asking git, which fails
@@ -153,7 +156,10 @@ from . import calc, data, fightsim as fs, pboxes, pldifficulty, plniche, plscore
 encounter_model.repo_root = lambda: data.ROOT
 
 OUT = os.path.expanduser("~/oxide-trials/goal3")
-SEEDS = (1, 2, 3)
+SEEDS = tuple(range(1, len(plrun.saved()["picked"]) + 1))
+# Whether the boxes lose Pokemon as the run goes on (Ian, 2026-12-25).
+# OXIDE_NO_DEATHS=1 reads on boxes where every catch lives.
+DEATHS = not os.environ.get("OXIDE_NO_DEATHS")
 # The planned-box sample (Ian, 2026-10-15): a fourth box, the Box sim's
 # planning player's, read once on these fights beside the random boxes.
 PLANNED = "planned"
@@ -167,7 +173,8 @@ ACE = "Ace Trainers"
 CLOSES = set(pool.CLOSING.values()) | set(fs.ELITE_FOUR_CAPS)
 
 # gives: for a trade, the Catch it costs; its place's own catch goes too.
-Catch = collections.namedtuple("Catch", "species split place area gives", defaults=(None,))
+# falls: the split it falls in, None for one that lives to the end.
+Catch = collections.namedtuple("Catch", "species split place area gives falls", defaults=(None, None))
 
 
 # ---- the fights -------------------------------------------------------------------------------------------
@@ -361,64 +368,48 @@ LAST = "League"
 @functools.lru_cache(maxsize=None)
 def run_of(seed):
     """[Catch] of box seed's one run through the whole game, the starter
-    first (Ian, 2026-10-15: each box seed is one run, so a catch is the same
-    Pokemon at every fight; until then each split rolled its own box, and
-    Gardenia's and Maylene's seed 1 agreed on 17 of 25 areas' catches).
-    Each capture area, in the simulator's walking order, is rolled once at
-    the run's first visit, among the options open then (Ian's choice:
-    nobody waits for Surf or a rod): the options of the earliest split any
-    of its options opens in, with no repel manipulation, a species drawn by
-    the option's own odds under the dupes clause. A trade that costs a
-    Pokemon is no option to roll but an offer beside the catch rolled there
-    (trade_offers). Box k's starter is the starter list's k-th. This keeps
-    the box sizes the per-split rolls had, where one roll among all of an
-    area's options left the early boxes a third smaller (test_plgoal3 holds
-    the sizes)."""
+    first (Ian, 2026-10-15: each box is one run, so a catch is the same
+    Pokemon at every fight). The boxes read are the runs picked to stand for
+    the average one (plrun, Ian, 2026-12-25), box k's starter the starter
+    list's k-th; any higher number is the run of that number."""
+    return run_from(plrun.saved()["picked"][seed - 1] if seed in SEEDS else seed)
+
+
+def run_from(run):
+    """[Catch] of one of plrun's runs, with what the traders offer beside
+    each place's own catch and the split each Pokemon falls in."""
     ctx = pboxes.context(LAST)
-    rank, values = ctx["rank"], ctx["values"]
-    rng = random.Random(seed)
-    box = pboxes.sim.Box(ctx["root"], values)
-    starters = ctx["starter_src"]["pool"]
-    rng.choice(starters)        # drawn as plniche.roll draws it, so the rolls after it are the seed's own
-    starter = starters[(seed - 1) % len(starters)]
-    where = ctx["starter_src"].get("capture_area") or "Route 201"
-    box.add(starter, where)
-    caught = [Catch(starter, None, None, where)]
-    drawn = set()
-    for area in ctx["areas"]:
-        if area["name"] == where:
+    rank, areas, falls = ctx["rank"], {a["name"]: a for a in ctx["areas"]}, plrun.fallen(run)
+    split_of = lambda i: None if i is None else pool.SPLITS[i]
+    caught = []
+    for sp, now, name in plrun.visits(run):
+        if now is None:
+            caught.append(Catch(sp, None, None, name, falls=split_of(falls.get(sp))))
             continue
-        opts = [o for o in area["options"] if o.repel is None and not o.requires]
-        if not opts:
-            continue
-        first = min(rank.get(o.split, 99) for o in opts)
-        opt = rng.choice([o for o in opts if rank.get(o.split, 99) == first])
-        offers = trade_offers(area, first, rank, caught, box)
-        sp = pboxes.roll(area, opt, box, rng, drawn)
-        if sp is None:
-            caught += offers
-            continue
-        if opt.kind == "legendary":
-            drawn.add(sp)
-        box.add(sp, area["name"])
-        caught.append(Catch(sp, opt.split, area_place(area), area["name"]))
+        place_, own = area_place(areas[name]), split_of(falls.get(sp))
+        offers = trade_offers(areas[name], now, rank, caught, own)
+        caught.append(Catch(sp, pool.SPLITS[now], place_, name, falls=own))
         caught += offers
     return tuple(caught)
 
 
-def trade_offers(area, first, rank, caught, box):
+def trade_offers(area, now, rank, caught, falls):
     """[Catch] of what this area's traders give a run that holds what they
-    ask for as it gets here: the very species, as it was caught, since a
-    trader turns away its evolution and the player can hold it back. Nothing
-    is added to the box the later areas are rolled against, so an offer
-    changes no roll."""
+    ask for as it gets here: the very species, as it was caught and still
+    alive, since a trader turns away its evolution and the player can hold it
+    back. Nothing is added to the box the later areas are rolled against, so
+    an offer changes no roll. The place gives the run one Pokemon either way,
+    so what the trader gives falls when the place's own catch does."""
     out = []
     for o in area["options"]:
-        if not o.requires or o.repel is not None or rank.get(o.split, 99) != first:
+        if not o.requires or o.repel is not None or rank.get(o.split, 99) > now:
             continue
-        cost = next((c for c in caught if c.species == o.requires and not c.gives), None)
+        cost = next((c for c in caught if c.species == o.requires and not c.gives
+                     and (c.falls is None or rank[c.falls] >= now)), None)
         if cost:
-            out += [Catch(sp, o.split, area_place(area), area["name"], cost) for sp in sorted(o.shares) if not box.owns(sp)]
+            have = {plrun.line(c.species) for c in caught if not c.gives}
+            out += [Catch(sp, pool.SPLITS[now], area_place(area), area["name"], cost, falls)
+                    for sp in sorted(o.shares) if plrun.line(sp) not in have]
     return out
 
 
@@ -452,13 +443,15 @@ def planned(split):
 
 
 def cut(caught, f):
-    """The catches a run has made by this fight (the module's rule)."""
-    at = place(f["slug"])
+    """The catches a run has made by this fight, less those that fell in an
+    earlier split (the module's rules)."""
+    at, rank = place(f["slug"]), pboxes.context(f["split"])["rank"]
+    if DEATHS:
+        caught = [c for c in caught if c.falls is None or rank[c.falls] >= rank[f["split"]]]
     if closes(f) or at is None:
         return list(caught)
-    rank = pboxes.context(f["split"])["rank"]
-    return [c for i, c in enumerate(caught)
-            if i == 0 or rank[c.split] < rank[f["split"]] or (c.place is not None and c.place <= at)]
+    return [c for c in caught
+            if c.split is None or rank[c.split] < rank[f["split"]] or (c.place is not None and c.place <= at)]
 
 
 @functools.lru_cache(maxsize=None)
@@ -1447,7 +1440,7 @@ def main(argv=None):
     p.add_argument("--only", help="slugs, comma-separated (story keys or trainer file stems)")
     p.add_argument("--kinds", default="boss", help="boss, ace, or both comma-separated (this milestone: boss)")
     p.add_argument("--boxes", default=",".join(map(str, SEEDS)), help="box seeds, comma-separated")
-    p.add_argument("--parallel", type=int, default=2)
+    p.add_argument("--parallel", type=int, default=len(SEEDS), help="fights read at once (one a box)")
     p.add_argument("--procs", type=int, default=14, help="workers for each job")
     p.add_argument("--tune", action="store_true",
                    help="with --old, tune the best two sixes' moves and leads by playing them (pltune; hours more a boss)")

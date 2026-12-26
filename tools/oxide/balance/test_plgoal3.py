@@ -14,7 +14,7 @@ import tempfile
 
 import numpy as np
 
-from . import fightsim as fs, plfastpick as pick, plgoal3 as g, plteam as pt, pool
+from . import fightsim as fs, kept_boxes, plfastpick as pick, plgoal3 as g, plteam as pt, pool
 
 
 def old_score_sixes(M, size=6, depth=0.3, hole=2.0):
@@ -439,7 +439,7 @@ def held_back_checks(by):
             found += [f"{slug} seed {s}: {c.species}" for c in box if c.species in ELEKID_LINE]
     return [("no box at Maylene, Wake or Byron offers the Elekid line, whose gift is gone",
              not found and not g.pboxes.HELD_BACK,
-             "; ".join(found[:4]) or "seeds 1 to 3, and the planned box at Maylene and Wake")]
+             "; ".join(found[:4]) or "the scorer's boxes, and the planned box at Maylene and Wake")]
 
 
 def trade_checks(by):
@@ -448,31 +448,46 @@ def trade_checks(by):
     adding no roll, and never one side of a trade beside the other, in a six
     or across a seed's fights."""
     out, name = [], lambda c: c.species[len("SPECIES_"):].title()
-    given = {s: [(name(c), name(c.gives), c.gives.area) for c in g.run_of(s) if c.gives] for s in g.SEEDS}
-    chatot = ("Chatot", "Tentacool", "Route 219")       # Canalave's, since the water tables of 2026-12-25
-    want = {1: [chatot, ("Suicune", "Snover", "Mt. Coronet North")], 2: [chatot, ("Meloetta", "Finneon", "Route 218")],
-            3: [chatot]}
-    out.append(("each box is offered the trades it holds the Pokemon for: Chatot, Suicune, Meloetta", given == want, str(given)))
+    runs = {s: g.run_from(s) for s in range(1, 41)}
+    index = {s: i for i, s in enumerate(pool.SPLITS)}
+    seen, bad = set(), []
+    for s, run in runs.items():
+        for i, c in enumerate(run):
+            if not c.gives:
+                continue
+            seen.add((name(c), name(c.gives)))
+            before = [x for x in run[:i] if not x.gives]
+            if c.gives not in before or index[c.gives.falls or "League"] < index[c.split] \
+                    or g.plrun.line(c.species) in {g.plrun.line(x.species) for x in before}:
+                bad.append(f"run {s} {name(c)}")
+    out.append(("a run is offered a trade where it holds, alive, what the trader asks for: Chatot, Suicune, Meloetta",
+                not bad and seen == {("Chatot", "Tentacool"), ("Suicune", "Snover"), ("Meloetta", "Finneon")},
+                "; ".join(bad[:4]) or str(sorted(seen))))
 
-    whole = g.roll("League", 2)
+    # The first run with Meloetta stands in for a box: what it caught where
+    # it got the Finneon and where it met the trader, and its starter.
+    seed = next(s for s, run in runs.items() if s not in g.SEEDS and any(name(c) == "Meloetta" for c in run))
+    whole = g.roll("League", seed)
     g.pboxes.TRADES = False
     try:
-        plain = g.roll("League", 2)
+        plain = g.roll("League", seed)
     finally:
         g.pboxes.TRADES = True
-    out.append(("with the trades off the box is the one from before, the rest of it untouched",
-                plain == tuple(c for c in whole if not c.gives) and len(whole) == len(plain) + 2, f"{len(plain)} catches"))
+    out.append(("with the trades off the rest of the box is untouched",
+                plain == tuple(c for c in whole if not c.gives) and len(whole) > len(plain), f"{len(plain)} catches"))
 
     f = by["cynthia"]
-    caught = [c for c in whole if c.area in ("Route 218", "Route 226", "Route 201")]
-    make = lambda hist=None: g.box(caught, f, 78, 2, hist)["records"]
+    trade = next(c for c in whole if name(c) == "Meloetta")
+    pond, met = trade.gives.area, trade.area
+    caught = [c for c in whole if c.area in (pond, met) and (c == trade or not c.gives) or c.split is None]
+    make = lambda hist=None: g.box(caught, f, 78, seed, hist)["records"]
     recs = make()
     mel = next(r for r in recs if r["species"] == "Meloetta")
-    first = {area: next(r for r in recs if r["area"] == area and r is not mel) for area in ("Route 218", "Route 226")}
+    first = {area: next(r for r in recs if r["area"] == area and r is not mel) for area in (pond, met)}
     out.append(("Meloetta comes at the Finneon's level with Relic Song, and shares the place's catch",
-                mel["caught_level"] == first["Route 218"]["caught_level"] and mel["moves"][0] == "Relic Song"
-                and mel["catch"] == first["Route 226"]["catch"] and mel["gives"] == {"species": "Finneon", "area": "Route 218"},
-                f"level {mel['caught_level']}, {mel['moves'][:4]}"))
+                mel["caught_level"] == first[pond]["caught_level"] and mel["moves"][0] == "Relic Song"
+                and mel["catch"] == first[met]["catch"] and mel["gives"] == {"species": "Finneon", "area": pond},
+                f"run {seed}, level {mel['caught_level']}, {mel['moves'][:4]}"))
 
     # Whatever the margins say, a six takes one side.
     keys = [f"p{i}" for i in range(len(recs))]
@@ -481,18 +496,18 @@ def trade_checks(by):
     st["copies"].update({it: 1 for r in recs for it in r["spends"]})
     M = np.array([[3.0, 3.0] if r is mel else [2.0, 1.0] for r in recs])
     six = [st["pokemon"][k] for k in pt.Slots(st, keys, M).team(keys)]
-    alone = [k for k in keys if st["pokemon"][k]["area"] != "Route 218"]
+    alone = [k for k in keys if st["pokemon"][k]["area"] != pond]
     without = [st["pokemon"][k] for k in pt.Slots(st, alone, M[[keys.index(k) for k in alone]]).team(alone)]
-    both = [pt.spends(st, keys[recs.index(r)]) for r in (mel, first["Route 218"])]
+    both = [pt.spends(st, keys[recs.index(r)]) for r in (mel, first[pond])]
     out.append(("no six holds Meloetta and the Finneon, or its place's own catch",
                 mel not in six and mel in without and len(without) == 2 and pt.overspent(st, both) == 1,
                 f"{[r['species'] for r in six]}, and without the Finneon {[r['species'] for r in without]}"))
 
     used = lambda r, slug, lvl: {r["area"]: [use_of(r, by[slug], lvl)]}
-    early = g.box(caught[:2], by["mars_1"], 19, 2)["records"]
+    early = g.box([caught[0], trade.gives], by["mars_1"], 19, seed)["records"]
     small = next(r for r in early if r["species"] == "Finneon")
     has = lambda hist: {r["species"] for r in make(hist)}
-    lum, own = first["Route 218"], first["Route 226"]
+    lum, own = first[pond], first[met]
     got = [("Meloetta" in has(h), lum["species"] in has(h), own["species"] in has(h)) for h in
            (used(small, "mars_1", 19), used(lum, "cyrus_3", 65), used(own, "cyrus_3", 65), used(mel, "cyrus_3", 65))]
     out.append(("a seed's earlier fight binds the trade: an unevolved Finneon leaves it open, either side used settles it",
@@ -523,7 +538,7 @@ def ability_checks(by):
     early = {r["catch"]: r["slot"] for r in box("roark", 1, 15, holds=False)}
     now = {r["catch"]: r["slot"] for r in late[1]}
     out.append(("it is rolled once a run: the same slot at Roark and at Aaron, evolved or not",
-                all(now[c] == n for c, n in early.items()) and len(set(early.values())) == 2, f"{len(early)} catches"))
+                all(now[c] == n for c, n in early.items() if c in now) and len(set(early.values())) == 2, f"{len(early)} catches"))
     g.ROLLED = False
     try:
         plain = box("aaron", 1, 72)
@@ -1037,9 +1052,10 @@ def main():
     rank = g.pboxes.context("Gardenia")["rank"]
     obeys = all(c.split is None or rank[c.split] < rank["Gardenia"] or (c.place is not None and c.place <= 20)
                 for c in mars)
-    results.append(("Mars 1's box is Gardenia's cut at Valley Windworks, the starter kept",
-                    len(gardenia) == len(whole) and set(mars) <= set(whole) and mars[0] == whole[0] and obeys
-                    and len(mars) < len(whole),
+    fell = {c for c in whole if c.falls == "Roark"}
+    results.append(("Mars 1's box is Gardenia's cut at Valley Windworks, less those who fell in Roark's split",
+                    set(gardenia) == set(whole) - fell and len(fell) == 3 and obeys
+                    and set(mars) < set(gardenia) and (whole[0] in mars or whole[0] in fell),
                     f"{len(mars)} of {len(whole)}: {', '.join(c.species[8:].title() for c in mars)}"))
     recs = g.records(mars, by["mars_1"], 19, 1)
     results.append(("a box's members stand at the fight's level, each with a gender and a move pool",
@@ -1059,36 +1075,45 @@ def main():
                     clash.append(f"seed {s} {c.area}: {seen[at]} and {c.species} ({f['slug']})")
     results.append(("a seed's catches agree across all its fights", not clash, "; ".join(clash[:3]) or
                     f"{len(rows)} fights on seeds {', '.join(map(str, g.SEEDS))}"))
+    fell = {c.area for c in g.run_of(1) if c.falls in ("Gardenia", "Fantina")}
     gard = {c.area: c.species for c in g.cut(g.roll("Gardenia", 1), by["gardenia"])}
     may = {c.area: c.species for c in g.cut(g.roll("Maylene", 1), by["maylene"])}
     agree = sum(may.get(a) == sp for a, sp in gard.items())
-    results.append(("Gardenia's and Maylene's seed 1 agree on every area Gardenia's box has",
-                    agree == len(gard) and set(gard) <= set(may), f"{agree} of {len(gard)}"))
-    # The box sizes over 20 seeds hold the Overseer's measure of 2026-10-15
-    # (boxsizes.py's first-visit mode), the per-split rolls' sizes, less the
-    # Veilstone Elekid from Maylene's split on (held out from 2026-10-21, and
-    # its gift removed from the game on 2026-11-02; held_back_checks).
+    results.append(("Gardenia's and Maylene's seed 1 agree on every area Gardenia's box has, but for those who fell between",
+                    agree == len(set(gard) - fell) and set(gard) - fell <= set(may), f"{agree} of {len(gard)}"))
+    # One catch a place, as soon as anything there can be caught, so with
+    # nobody fallen the box sizes over 20 runs hold the measure of 2026-10-15.
+    # The fallen then come off a split later (Ian, 2026-12-25).
     want = {"roark": 17.0, "mars_1": 21.0, "gardenia": 25.0, "jupiter_1": 27.0, "fantina": 34.0,
             "maylene": 41.0, "wake": 51.0}
-    got = {k: round(sum(len(g.cut(g.roll(by[k]["split"], s), by[k])) for s in range(1, 21)) / 20, 1)
-           for k in want}
-    results.append(("one run per seed keeps the box sizes over 20 seeds", got == want, str(got)))
+    sizes = lambda: {k: round(sum(len(g.cut(g.roll(by[k]["split"], s), by[k])) for s in range(1, 21)) / 20, 1)
+                     for k in want}
+    living, g.DEATHS = sizes(), False
+    try:
+        got = sizes()
+    finally:
+        g.DEATHS = True
+    results.append(("one run per seed keeps the box sizes over 20 seeds, everyone alive", got == want, str(got)))
+    want = {k: n - sum(g.plrun.FALLS[s] for s in pool.SPLITS[:pool.split_index(by[k]["split"])]) for k, n in want.items()}
+    results.append(("and is short of those who fell in the splits before", living == want, str(living)))
 
-    results += real_box_checks(by)
-    results += hold_rule_checks(by)
-    results += holds_checks(by)
-    results += search_checks()
-    results += paired_checks()
-    results += web_checks()
-    results += planned_checks()
-    results += held_back_checks(by)
     results += trade_checks(by)
-    results += ability_checks(by)
-    results += playoff_checks()
-    results += hold_move_checks()
-    results += playoff_fix_checks()
-    results += playoff_gap_checks()
-    results += on_time_checks()
+    results += held_back_checks(by)
+    # Checks that name a Pokemon in a box read the runs kept for the tests.
+    with kept_boxes.used():
+        results += real_box_checks(by)
+        results += hold_rule_checks(by)
+        results += holds_checks(by)
+        results += search_checks()
+        results += paired_checks()
+        results += web_checks()
+        results += planned_checks()
+        results += ability_checks(by)
+        results += playoff_checks()
+        results += hold_move_checks()
+        results += playoff_fix_checks()
+        results += playoff_gap_checks()
+        results += on_time_checks()
 
     got = {k: sorted(g.places(by[k])) for k in ("mars_1", "gardenia", "jupiter_1", "fantina", "candice")}
     # Mt. Coronet 1F North Room 1, off Route 211, is the first magnetic map.
