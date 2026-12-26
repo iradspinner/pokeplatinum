@@ -110,6 +110,9 @@ class Walk(Road):
         super().ride(want or "CYCLING_ROAD" in self.field.header and "bike" in self.able)
 
     def busy(self):
+        if self.game.in_mud():
+            self.game.settle()
+            return                              # held, and not sent back
         fights = len(self.fights)
         super().busy()
         if len(self.fights) == fights and self.game.free():
