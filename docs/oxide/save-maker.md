@@ -55,7 +55,12 @@ and a place with a file in the `--log` folder is not played twice.
 one save that only the game has written. It saves and loads at every stop of
 `story.PATH`, keeps each stop's save, and `--from wake` goes on from one. The
 story replay only tells it whom to see next. Where it cannot find the way, it is
-carried there and says so, and those places need a look by other means.
+carried there and says so, and those places need a look by other means. A gym's
+leader behind a puzzle is reached the same way.
+
+`corks.py` plays nothing: it reads the maps for a trainer who walks up to the
+player, battles, and is then left standing in a path one tile wide. The way is
+shut until the map is entered again.
 
 ## What to know before trusting a result
 

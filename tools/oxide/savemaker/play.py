@@ -401,8 +401,8 @@ class Game:
         return self.settle(60)
 
     def hurry(self):
-        """Every foe on the field down to 1 HP and the player's side at full,
-        for checks about what a battle leads to and not about the battle."""
+        """Every foe on the field down to 1 HP, the player's side at full and
+        never out of a move, for checks about what a battle leads to and not about the battle."""
         ram, at = self.ram(), layout.offsets()
         context = livegame.beacon(ram)["context"]
         first, size = at["BattleContext.battleMons[0].curHP"], at["BattleContext.battleMons[1].curHP"]
@@ -413,6 +413,9 @@ class Game:
             want = 1 if battler % 2 else most
             if now > 0 and now != want and most < 1000:
                 self.emu.memory.write_long(spot, want)
+            moves = spot - first + at["BattleContext.battleMons[0].ppCur"]
+            if battler % 2 == 0 and now > 0 and min(ram.bytes(moves, 4)) < 5:
+                self.emu.memory.write_long(moves, 0x1E1E1E1E)       # 30 PP in each move
 
     def field_state(self):
         """The four battlers as raw bytes: HP, PP and conditions, so that two

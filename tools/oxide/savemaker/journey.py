@@ -32,7 +32,7 @@ from tools.oxide.savemaker import layout, places, story
 from tools.oxide.savemaker import save as writer
 from tools.oxide.savemaker.make import STRONG
 from tools.oxide.savemaker.play import STEP, Game, symbol
-from tools.oxide.savemaker.road import Road
+from tools.oxide.savemaker.road import OTHER, Road
 
 HEADER = "MAP_HEADER_"
 FIELD_MOVES = {"rock_smash": "BADGE_ID_COAL", "cut": "BADGE_ID_FOREST", "surf": "BADGE_ID_RELIC", "strength": "BADGE_ID_MINE",
@@ -49,7 +49,7 @@ def names():
 
 class Oracle(story.World):
     """The story replay, given the running game's state before each question."""
-    asking, left = False, None
+    asking, left, wanted, wins = False, None, (), False
 
     def take(self, game):
         lay, ram = game.lay, game.ram()
@@ -73,13 +73,16 @@ class Oracle(story.World):
         super().arrive(header)
 
     def ask(self, number, at):
-        """(what a script would change, the map it would end on), changing nothing."""
+        """(what a script would change, the map it would end on), changing
+        nothing. `wins` then says whether it would record a win that is wanted."""
         kept = self.flags, self.vars, self.items, self.badges, self.map, self.previous, self.at, self.compare
         self.flags, self.vars, self.items, self.badges = set(self.flags), self.vars.copy(), self.items.copy(), set(self.badges)
         fought, before, self.at, self.asking, self.left = len(self.battles), self.state(), at, True, None
+        owed, self.wins = [m for m in self.wanted if not self.shows(m)], False
         try:
             self.run_id(number, self.map)
             changed = [i for i, (a, b) in enumerate(zip(before, self.left or self.state())) if a != b]
+            self.wins = any(self.shows(m) for m in owed)
             return changed + ["battle"] * (len(self.battles) > fought), self.map
         finally:
             self.asking = False
@@ -111,6 +114,7 @@ class Journey:
         self.saves, self.names, self.oracle = saves, names(), Oracle()
         self.game, self.found, self.carried, self.shut = None, [], [], collections.Counter()
         self.split, self.reaches, self.begun = "Roark", {}, time.time()
+        self.team, self.corks, self.set_down = [], collections.Counter(), set()
 
     def say(self, text, held=True):
         self.found.append((text, held))
@@ -138,21 +142,24 @@ class Journey:
         game.emu.memory.write_short(at, writer.OPTIONS | NO_ANIMATIONS)
 
     def arm(self):
-        """The team that wins everything, in the place of the player's own."""
+        """The team that wins everything, in the place of the player's own, and
+        from then on its health and its moves made whole."""
         game = self.game
         at, ram = game._at(writer.PARTY, 0), game.ram()
-        if not ram.get(at + 4, "I") or not game.free() or getattr(self, "armed", False):
+        held = ram.get(at + 4, "I")
+        if not held or not game.free():
             return
-        info, o = game._at(writer.PLAYER, 0), layout.offsets()
-        code = {v: k for k, v in writer.charmap().items()}
-        raw = struct.unpack("<8H", ram.bytes(info + o["PlayerSave.info.name"], 16))
-        name = "".join(code.get(c, "") for c in raw[:raw.index(0xFFFF)])
-        trainer = {"id": ram.get(info + o["PlayerSave.info.id"], "I"), "name": name, "gender": 0, "met": 16}
-        team = [writer.pokemon(m, 100, trainer, i, moves, ability=ability, pp=60) for i, (m, moves, ability) in enumerate(STRONG)]
-        self.poke(at + 8, b"".join(team))
-        game.emu.memory.write_long(at + 4, len(team))
-        self.armed = True
-        self.say("the first Pokemon is in the party; the test team takes its place")
+        if not self.team:
+            info, o = game._at(writer.PLAYER, 0), layout.offsets()
+            code = {v: k for k, v in writer.charmap().items()}
+            raw = struct.unpack("<8H", ram.bytes(info + o["PlayerSave.info.name"], 16))
+            name = "".join(code.get(c, "") for c in raw[:raw.index(0xFFFF)])
+            trainer = {"id": ram.get(info + o["PlayerSave.info.id"], "I"), "name": name, "gender": 0, "met": 16}
+            self.team = [writer.pokemon(m, 100, trainer, i, moves, ability=ability, pp=60)
+                         for i, (m, moves, ability) in enumerate(STRONG)]
+            self.say("the test team takes the place of the player's own")
+        self.poke(at + 8, b"".join(self.team))
+        game.emu.memory.write_long(at + 4, max(held, len(self.team)))
 
     def poke(self, at, raw):
         raw += bytes(-len(raw) % 4)
@@ -312,17 +319,44 @@ class Journey:
                 if self.names[self.game.where()[0]] == target:
                     return True
                 if self.game.where()[0] == before[0]:
+                    if self.corked(leg):
+                        continue
                     self.shut[leg[0], leg[2]] += 1
+                    if "_GYM" in leg[0]:        # the puzzle is in the way out as well
+                        self.carry(leg[1], out_of=leg[0])
+                        continue
                     print(f"        {leg[0]} at {self.game.where()[1:]}: no way by {leg[2]} to {leg[1]}", flush=True)
                     self.act()                  # somebody here may have to be seen first
         self.shut.clear()
         return carry and self.carry(target)
 
-    def carry(self, target):
+    def corked(self, leg):
+        """After a way that is open while everybody stands at home: a trainer
+        who walked up to the player may fill it until the map is entered again.
+        Leaves by another way if so, notes it, and says whether that worked."""
+        name, here = leg[0], self.game.where()[1:]
+        people = world.events(name)["object_events"]
+        moved = {tuple(at[:2]): people[i]["id"] for i, at in self.game.objects().items()
+                 if i < len(people) and people[i]["trainer_type"] != "TRAINER_TYPE_NONE"
+                 and "WALK" not in people[i]["movement_type"] and at[:2] != (people[i]["x"], people[i]["z"])}
+        close = [t for t in moved if abs(t[0] - here[0]) + abs(t[1] - here[1]) == 1]
+        if not close or self.corks[name] > 1:
+            return False
+        for there, _, how in self.ways(name, here):
+            if how != leg[2] and how[0] != "ride" and self.leg(name, there, how):
+                self.corks[name] += 1
+                self.say(f"{name.lower()}: {moved[close[0]]} fills the way {leg[2]} from {close[0]} after the battle,"
+                         " until the map is left", False)
+                return True
+        return False
+
+    def carry(self, target, out_of=None):
         """Puts the player down on a map the walker cannot get to, by way of a
         save, and notes it."""
         at = self.game.header()
         field, starts = places.Visit(target.lower(), self.split, "").starts()
+        starts = [((w["x"], w["z"] + 1), "down") for w in world.events(target)["warp_events"]
+                  if out_of and w["dest_header_id"] == HEADER + out_of] + starts
         (x, z), way = starts[0]
         self.carried.append((at, target.lower()))
         self.say(f"carried from {at} {self.game.where()[1:]} to {target.lower()} {(x, z)}")
@@ -407,8 +441,12 @@ class Journey:
             self.settle()
             if game.where()[0] != home:
                 return
-            todo = {k: v for k, v in self.candidates().items() if tried[k] < TRIES}
+            left = self.candidates()
+            todo = {k: v for k, v in left.items() if tried[k] < TRIES}
             if not todo:
+                if self.beside(left):
+                    tried.clear()
+                    continue
                 return
             road = self.road()
             road.around()
@@ -416,6 +454,9 @@ class Journey:
             near = next((k for k, (tiles, _) in todo.items() if at in tiles and k[0] != "tile"), None)
             way = near is None and road.plan(set().union(*(tiles for tiles, _ in todo.values())))
             if near is None and not way:
+                if self.beside(left):
+                    tried.clear()
+                    continue
                 return
             pick = near or next(k for k, (tiles, _) in todo.items() if way[-1] in tiles)
             tried[pick] += 1
@@ -427,6 +468,30 @@ class Journey:
             self.settle()
             print(f"        {self.names[home].lower()}: {self.called(event, pick)}, "
                   f"{'moved the story on' if self.oracle.state() != before else 'nothing changed: ' + ' / '.join(game.heard[heard:])[-200:]}", flush=True)
+
+    def beside(self, todo):
+        """Past the puzzle in front of a gym's leader, whom the walker sees and
+        cannot reach: the save is made and loaded with the player next to them.
+        Noted, as every carry is."""
+        game, there = self.game, self.game.objects()
+        name = self.names[game.where()[0]]
+        people, field = world.events(name)["object_events"], self.field(name)
+        for kind, i in todo:
+            if kind != "who" or (name, i) in self.set_down:
+                continue
+            x, z = there[i][:2]
+            self.oracle.ask(people[i]["script"], (x, z + 1))
+            spots = [((x + dx, z + dz), OTHER[way]) for way, (dx, dz) in sorted(STEP.items(), key=lambda s: s[0] != there[i][2])
+                     if field.standable((x + dx, z + dz))]
+            if self.oracle.wins and spots:
+                (spot, way), who = spots[0], self.called(world.events(name), (kind, i))
+                self.set_down.add((name, i))
+                self.carried.append((name.lower(), who))
+                self.say(f"carried over the puzzle of {name.lower()}, from {game.where()[1:]} to {who} at {spot}")
+                self.save()
+                self.open(self.moved(self.export(), name, *spot, way))
+                return True
+        return False
 
     def do(self, road, event, pick, tiles):
         game, (kind, i) = self.game, pick
@@ -452,6 +517,7 @@ class Journey:
     def stop(self, name, steps, wanted, skip=0):
         leg = places.LEGS.get(name, name.capitalize())
         self.split = leg if leg in required.SPLITS else "Barry"
+        self.oracle.wanted = [marker for _, marker in wanted]
         road = [(i, step.partition("#")[0].upper()) for i, step in enumerate(steps.split()) if not step.startswith("+")]
         missed = []
         for self.at, target in road:
@@ -492,7 +558,6 @@ class Journey:
         stops = [n for n, _ in story.PATH]
         if start:
             with open(os.path.join(self.saves, start.replace(" ", "_").replace("'", "") + ".sav"), "rb") as f:
-                self.armed = True
                 self.open(f.read())
         else:
             self.start()
