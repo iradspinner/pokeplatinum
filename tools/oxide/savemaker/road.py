@@ -6,6 +6,8 @@ after every battle or scene, around everybody where they stand now. So "she
 cannot be passed" and "the way is open afterwards" are both seen, not worked out.
 """
 import collections
+import heapq
+import itertools
 
 from tools.oxide.balance import required, world
 from tools.oxide.savemaker.play import STEP
@@ -46,7 +48,18 @@ class Road:
         if "BRIDGE" not in kind:
             off = not up or self.kind(here) == "BRIDGE_START" or there in self.warps
             return False if off else None
-        return up
+        return up if up or self.ground_under(there) else None
+
+    def ground_under(self, tile):
+        """Whether there is ground to walk on under this tile of a bridge: only
+        where the way passes below it, so from the side of the bridge."""
+        for dx, dz in STEP.values():
+            x, z = tile
+            while "BRIDGE" in self.kind((x, z)) and self.kind((x, z)) != "BRIDGE_START":
+                x, z = x + dx, z + dz
+            if self.kind((x, z)) != "BRIDGE_START" and self.field.standable((x, z)):
+                return True
+        return False
 
     def plan(self, goal):
         """The tiles from here to the nearest tile of goal, or None. Found on
@@ -87,7 +100,11 @@ class Road:
         return self.game.talk(12)
 
     def ride(self, want):
-        """On or off the bicycle, which Y is set to."""
+        """On or off the bicycle, which Y is set to. Nobody gets off it on the
+        Cycling Road, whose gates let nobody through on foot."""
+        if self.game.flag("FLAG_ON_CYCLING_ROAD"):
+            return
+        want = want or "CYCLING_ROAD" in self.field.header and "bike" in self.able
         if want != (self.game.cycling() is not None) and self.game.free():
             self.game.press("y", after=60)
             self.game.settle()
@@ -115,7 +132,13 @@ class Road:
         return up or not self.game.free()
 
     def busy(self):
-        """Something took over: a battle, a scene or a door."""
+        """Something took over: a battle, a scene, a door or deep mud, which
+        lets go after a few pushes of the pad."""
+        if self.kind(self.game.where()[1:]).startswith("MUD_DEEP") and not self.game.battle():
+            for i in range(20):
+                self.game.press(("left", "right")[i % 2], hold=6, after=20)
+                if self.game.free():
+                    return
         won = self.game.fight()
         if won:
             self.fights.append(won)
@@ -140,7 +163,7 @@ class Road:
                     return False
                 continue
             self.game.step(OTHER[beside[at]])       # he is in the way, so this only turns
-            if self.game.where()[1:] == at:
+            if self.game.where()[1:] == at and (self.game.objects().get(local) or there)[:2] == there[:2]:     # not walked off meanwhile
                 if refuse:
                     self.game.press("a", after=40)
                 return self.game.talk(key="b" if refuse else "a") or True
@@ -165,43 +188,97 @@ class Road:
         return True
 
     def push(self, goal):
-        """Pushes the first boulder on the way ahead of the player until the
-        way is open. True if it moved."""
+        """Pushes the first boulder in the way until the way is open, from the
+        side that needs the fewest pushes. True if it moved."""
         ids = {i for i, o in enumerate(self.events["object_events"])
                if "strength" in self.able and required.OBSTACLES.get(o["graphics_id"]) == "strength"}
         boulders = {(x, z): who for who, (x, z, _) in self.game.objects().items() if who in ids}
-        walls = self.field.objects
-        self.field.objects = {spot: who for spot, who in walls.items() if spot not in boulders}
-        way = self.plan(goal) or []
-        self.field.objects = walls
-        spot = next((t for t in way if t in boulders), None)
-        if spot is None:
+        walls, goal = self.field.objects, set(goal)
+        bare = {spot: who for spot, who in walls.items() if spot not in boulders}
+
+        def opens(spot, stand):
+            self.field.objects = {**bare, spot: "boulder"}
+            try:
+                return not goal.isdisjoint(self.field.reach({stand}))
+            finally:
+                self.field.objects = walls
+
+        found = []
+        here = self.game.where()[1:]
+        for spot in boulders:
+            if opens(spot, here):
+                continue                # not this one's fault
+            for step, (dx, dz) in STEP.items():
+                stand = spot[0] - dx, spot[1] - dz
+                way = [] if stand == here else self.plan({stand})
+                for n in range(1, 41) if way is not None else ():       # Stark Mountain has a long corridor
+                    to = spot[0] + n * dx, spot[1] + n * dz
+                    if not self.field.standable(to) or to in walls:
+                        break
+                    if opens(to, (to[0] - dx, to[1] - dz)):
+                        found.append((n, len(way), step, stand, boulders[spot]))
+                        break
+        if not found and not (found := self.several(goal, boulders, bare)):
             return False
-        before = ([self.game.where()[1:]] + way)[way.index(spot)]
-        if self.game.where()[1:] != before and not self.travel({before}, limit=60):
+        times, _, step, stand, who = min(found)
+        if self.game.where()[1:] != stand and not self.travel({stand}, limit=60):
             return False
-        step = next(w for w, d in STEP.items() if d == (spot[0] - before[0], spot[1] - before[1]))
         self.ride(False)
-        self.game.step(step)            # it is in the way, so this only turns
-        if self.game.free():
+        first, stuck = self.game.objects()[who][:2], 0
+        self.game.step(step)            # it is in the way, so this only turns, or pushes once Strength was used here
+        self.game.run(60)
+        if self.game.objects()[who][:2] != first:
+            times -= 1
+        elif self.game.free():
             self.use()                  # asked once a map, and nothing after that
-        moved, stuck = False, 0
-        while stuck < 3:
-            was = self.game.objects()[boulders[spot]][:2]
+        while stuck < 3 and times:
+            was = self.game.objects()[who][:2]
             self.game.repel()
             self.game.step(step)
             self.game.run(60)
             self.game.settle()
             if not self.game.free():
                 return True             # a battle; the walk goes on after it
-            if self.game.objects()[boulders[spot]][:2] == was:
+            if self.game.objects()[who][:2] == was:
                 stuck += 1              # it may still have been rolling from the last push
-                continue
-            moved, stuck = True, 0
-            self.around()
-            if self.plan(goal):
-                break
-        return moved
+            else:
+                stuck, times = 0, times - 1
+        self.around()
+        return self.game.objects()[who][:2] != first
+
+    def several(self, goal, boulders, bare, tries=1500):
+        """The first pushes, as push() lists them, where more than one boulder
+        has to move or none is alone in the way: fewest boulders moved first,
+        then fewest pushes."""
+        walls, steps = self.field.objects, [(name, dx, dz) for name, (dx, dz) in STEP.items()]
+        start, count = tuple(sorted((who, spot) for spot, who in boulders.items())), itertools.count()
+        line, seen = [(0, 0, next(count), start, self.game.where()[1:], ())], set()
+        try:
+            while line and tries:
+                _, pushes, _, state, here, done = heapq.heappop(line)
+                spots = {spot: who for who, spot in state}
+                self.field.objects = {**bare, **spots}
+                room = self.field.reach({here})
+                if (state, min(room)) in seen:
+                    continue
+                seen.add((state, min(room)))
+                tries -= 1
+                if not goal.isdisjoint(room):
+                    if not done:
+                        break               # the boulders were never in the way
+                    who, stand, step = done[0]
+                    times = next((n for n, (w, _, d) in enumerate(done) if (w, d) != (who, step)), len(done))
+                    return [(times, 0, step, stand, who)]
+                for (x, z), who in spots.items():
+                    for step, dx, dz in steps:
+                        stand, to = (x - dx, z - dz), (x + dx, z + dz)
+                        if stand in room and self.field.standable(to) and to not in self.field.objects:
+                            moved = tuple((w, to if w == who else spot) for w, spot in state)
+                            heapq.heappush(line, (len({w for w, a in moved if (w, a) not in start}), pushes + 1,
+                                                  next(count), moved, (x, z), (*done, (who, stand, step))))
+        finally:
+            self.field.objects = walls
+        return []
 
     def leave(self, doors):
         """Off this map by one of the doors. A mat needs a push the right way."""
@@ -259,13 +336,16 @@ class Road:
         """Walks to any tile of goal. True on arrival, or once a door or a
         border has led off the map from beside one."""
         self.tried = set()
-        goal, home, patience = set(goal), self.game.where()[0], 2
+        goal, home, patience, been = set(goal), self.game.where()[0], 2, collections.Counter()
         for _ in range(limit):
             if not self.game.free():
                 self.busy()
             here = self.game.where()
             if here[1:] in goal or here[0] != home:
                 return True
+            been[here] += 1
+            if been[here] > 20:
+                return False            # round and round, as on a gym's ice
             self.around()
             way = self.plan(goal)
             if way is None and (self.push(goal) or self.tread() or self.through()):

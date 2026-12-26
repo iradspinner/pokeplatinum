@@ -111,6 +111,8 @@ def wrong(result, foes):
             seen.add(key)
             want = members[side][now["slot"]]
             species, form = engine.SPECIES[want["species"]], want.get("form", 0)
+            if want["species"] in ("SPECIES_CHERRIM", "SPECIES_CASTFORM"):      # their form follows the weather
+                now = dict(now, form=form)
             if now["level"] != want["level"] or now["species"] != species or now["form"] != form:
                 if now["species"] != 0 and not (now["volatile"] & 1 << 21):       # Transform copies the other side
                     out.append(f"slot {now['slot']} came out as species {now['species']} form {now['form']} level {now['level']}, "
@@ -167,7 +169,7 @@ def _run(job):
             script = [dice.choice((1, 1, 2, 3, 4)) for _ in range(23)]
             other = [dice.choice((1, 2, 3, 4)) for _ in range(23)] if kinds & DOUBLES and not partner else None
             result = RUNNER.play(party(kind, min(100, level + up), dice), [], script, None, seed=dice.getrandbits(16), battle_type=kinds,
-                                 ally_script=other, trainers=tuple(ids), max_frames=FRAMES, to_the_end=to_the_end, look=look)
+                                 ally_script=other, trainers=tuple(ids), max_frames=FRAMES, to_the_end=to_the_end, look=look, press_on=True)
             lines, here, count = wrong(result, foes)
             seen |= here
             found += [f"fight {n + 1}: {line}" for line in dict.fromkeys(lines)]

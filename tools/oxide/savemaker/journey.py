@@ -105,11 +105,10 @@ class Walk(Road):
         super().__init__(game, name, split)
         self.able, self.field.can, self.sent = frozenset(can), set(can), collections.Counter()
 
-    def ride(self, want):
-        """The gates of the Cycling Road let nobody through on foot."""
-        super().ride(want or "CYCLING_ROAD" in self.field.header and "bike" in self.able)
-
     def busy(self):
+        if self.game.in_mud():
+            self.game.settle()
+            return                              # held, and not sent back
         fights = len(self.fights)
         super().busy()
         if len(self.fights) == fights and self.game.free():
@@ -210,14 +209,16 @@ class Journey:
                         d = doors[int(w["dest_warp_id"])]
                         out.append((there, (d["x"], d["z"]), ("door", (w["x"], w["z"]))))
             if field.tiles.overworld:
-                seen = set()
+                parts = collections.defaultdict(list)       # a border may lead to a ledge with no way on
                 for x, z in sorted(reach):
                     for way, (dx, dz) in STEP.items():
                         near = x + dx, z + dz
                         there = field.tiles.owner(near)
-                        if there and there != name and (there, way) not in seen and self.field(there).standable(near):
-                            seen.add((there, way))
-                            out.append((there, near, ("border", way)))
+                        if there and there != name and self.field(there).standable(near):
+                            on = self.field(there).reach({near})
+                            if not any(near in part and first in on for first, part in parts[there, way]):
+                                parts[there, way].append((near, on))
+                                out.append((there, near, ("border", way, near)))
             self.reaches[key] = out
         return self.reaches[key]
 
@@ -263,7 +264,7 @@ class Journey:
     def leg(self, name, there, how):
         """Plays one leg. True once on another map."""
         game, road = self.game, self.road()
-        home, (kind, what) = game.where()[0], how
+        home, (kind, what, *part) = game.where()[0], how
         if kind == "door":
             return road.leave({what})
         if kind == "ride":
@@ -271,8 +272,9 @@ class Journey:
             self.settle()
             return game.where()[0] != home
         dx, dz = STEP[what]
+        beyond = self.field(there)
         edge = {t for t in road.field.tiles if road.field.standable(t) and road.field.tiles.owner((t[0] + dx, t[1] + dz)) == there
-                and self.field(there).standable((t[0] + dx, t[1] + dz))}
+                and part[0] in beyond.reach({(t[0] + dx, t[1] + dz)})}
         for _ in range(4):
             if game.where()[1:] not in edge and not road.travel(edge):
                 return False
@@ -351,7 +353,7 @@ class Journey:
         moved = {tuple(at[:2]): people[i]["id"] for i, at in self.game.objects().items()
                  if i < len(people) and people[i]["trainer_type"] != "TRAINER_TYPE_NONE"
                  and "WALK" not in people[i]["movement_type"] and at[:2] != (people[i]["x"], people[i]["z"])}
-        close = [t for t in moved if abs(t[0] - here[0]) + abs(t[1] - here[1]) == 1]
+        close = [t for t in moved if abs(t[0] - here[0]) + abs(t[1] - here[1]) <= 2]
         if not close or self.corks[name] > 1:
             return False
         for there, _, how in self.ways(name, here):

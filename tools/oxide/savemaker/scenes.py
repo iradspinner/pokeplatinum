@@ -268,7 +268,8 @@ scene("Barry on Route 209", ("maylene@route_209_gate_to_hearthome_city", "route_
       "right*2 play right*3", beats=["TRAINER_RIVAL_ROUTE_209_TURTWIG"], says=["sent out STARAPTOR", "sent out SERPERIOR"])
 scene("Tyche and Hermes in Veilstone", ("maylene@veilstone_city/2", "veilstone_city", 700, 597, "left"), "play &COUNTERPART play",
       says=["Tyche:", "Hermes:", "And make ourselves scarce"])
-scene("Barry at Canalave's library", ("candice@canalave_library_1f", "canalave_city", 38, 722, "up"), "&RIVAL_LIBRARY")
+scene("Barry at Canalave's library", ("byron@canalave_city/4", "canalave_city", 38, 722, "up"), "&RIVAL_LIBRARY",
+      says=["come with me to the library"], absent=["RIVAL_LIBRARY"])
 for _way, _at in (("west", (880, 558)), ("east", (881, 558))):
     scene(f"Palmer turns you back, {_way} tile", ("cynthia", "route_224", *_at, "up"), "up play", beats=[])
 scene("Palmer asks first, gives the Patch once and opens the road", ("cynthia", "route_224", 879, 558, "up"),
@@ -494,8 +495,10 @@ for _where, _save in (("a cave", ("gardenia", "oreburgh_mine_b1f", 16, 18, "up")
           says=["Tester booted up the PC.", "Withdraw Pokémon"], **POCKET_PC)
 scene("the Pocket PC outside Aaron's room", ("cynthia", "pokemon_league_north_pokecenter_1f", 11, 5, "up"), "y wait*2 a wait a wait*2 a wait*2 b wait*2 b wait b wait*2",
       says=["Tester booted up the PC.", "Withdraw Pokémon"], **POCKET_PC)
-scene("the Hidden Power APP", TOWN, "y wait*2 a wait down*3 a wait*2 down a wait*2 a wait*3 a wait*2 a wait*2 a wait*2", party=["SPECIES_KOFFING"], **POCKET_PC)
-scene("a TM bought once", ("cynthia", "veilstone_store_3f", 5, 4, "left"), "a wait*2 a wait*2 a wait*2 a wait*2 a wait*2 a wait*2", **POCKET_PC)
+scene("the Hidden Power APP", TOWN, "y wait*2 a wait down*3 a wait*2 down a wait*2 a wait*3 a wait*2 a wait*2 a wait*2", party=["SPECIES_KOFFING"],
+      says=["Hidden Power is the"], **POCKET_PC)
+scene("a TM bought once", ("cynthia", "veilstone_store_3f", 5, 4, "left"), "a wait*2 a wait*2 a wait*2 a wait*2 a wait*2 a wait*2",
+      says=["You put away the"], **POCKET_PC)
 
 # -- the boxes, on a Center's PC and on the Pocket PC, and levels past the cap --
 STORAGE = "y wait*2 a wait a wait*2 a wait "
