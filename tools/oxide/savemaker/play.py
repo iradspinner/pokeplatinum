@@ -93,6 +93,7 @@ class Game:
     def __init__(self, data):
         os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
         os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
+        os.environ.setdefault("SDL_ASSERT", "always_ignore")    # SDL counts to 255 loads, then asks what to do (selftest/engine.py)
         from desmume.emulator import DeSmuME
         self.lay, self.shots, self.snaps, self.heard, self._ram_at = savefile._vars_layout(), [], {}, [], None
         self.fought, self.parties, self.sent, self.hurt = [], {}, 0, None
