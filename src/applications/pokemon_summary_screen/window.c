@@ -964,7 +964,6 @@ static void PrintStaticWindows(PokemonSummaryScreen *summaryScreen)
 {
     PrintTextToStaticWindow(summaryScreen, SUMMARY_WINDOW_LABEL_INFO, PokemonSummary_Text_PageTitleInfo, SUMMARY_TEXT_WHITE, ALIGN_LEFT);
     PrintTextToStaticWindow(summaryScreen, SUMMARY_WINDOW_LABEL_MEMO, PokemonSummary_Text_PageTitleMemo, SUMMARY_TEXT_WHITE, ALIGN_LEFT);
-    PrintTextToStaticWindow(summaryScreen, SUMMARY_WINDOW_LABEL_SKILLS, PokemonSummary_Text_PageTitleSkills, SUMMARY_TEXT_WHITE, ALIGN_LEFT);
     PrintTextToStaticWindow(summaryScreen, SUMMARY_WINDOW_LABEL_CONDITION, PokemonSummary_Text_PageTitleCondition, SUMMARY_TEXT_WHITE, ALIGN_LEFT);
     PrintTextToStaticWindow(summaryScreen, SUMMARY_WINDOW_LABEL_BATTLE_MOVES, PokemonSummary_Text_PageTitleBattleMoves, SUMMARY_TEXT_WHITE, ALIGN_LEFT);
     PrintTextToStaticWindow(summaryScreen, SUMMARY_WINDOW_LABEL_CONTEST_MOVES, PokemonSummary_Text_PageTitleContestMoves, SUMMARY_TEXT_WHITE, ALIGN_LEFT);
@@ -1180,6 +1179,15 @@ static void DrawMemoPageWindows(PokemonSummaryScreen *summaryScreen)
 
 static void DrawSkillsPageWindows(PokemonSummaryScreen *summaryScreen)
 {
+    // The title says which numbers the page is showing, and the prompt which
+    // ones R would bring.
+    BOOL showIVs = PokemonSummaryScreen_StatView() == SUMMARY_STAT_VIEW_IVS;
+
+    Window_FillTilemap(&summaryScreen->staticWindows[SUMMARY_WINDOW_LABEL_SKILLS], 0);
+    PrintTextToStaticWindow(summaryScreen, SUMMARY_WINDOW_LABEL_SKILLS, showIVs ? PokemonSummary_Text_PageTitleIVs : PokemonSummary_Text_PageTitleStats, SUMMARY_TEXT_WHITE, ALIGN_LEFT);
+    PokemonSummaryScreen_ClearAndPrintButtonPrompt(summaryScreen, showIVs ? PokemonSummary_Text_PromptShowStats : PokemonSummary_Text_PromptShowIVs);
+    PokemonSummaryScreen_ShowRButtonSprite(summaryScreen, &summaryScreen->staticWindows[SUMMARY_WINDOW_BUTTON_PROMPT]);
+
     Window_ScheduleCopyToVRAM(&summaryScreen->staticWindows[SUMMARY_WINDOW_LABEL_SKILLS]);
     Window_ScheduleCopyToVRAM(&summaryScreen->staticWindows[SUMMARY_WINDOW_LABEL_HP]);
     Window_ScheduleCopyToVRAM(&summaryScreen->staticWindows[SUMMARY_WINDOW_LABEL_ATTACK]);
@@ -1200,42 +1208,28 @@ static void DrawSkillsPageWindows(PokemonSummaryScreen *summaryScreen)
 
     u32 hpWindowWidth = Window_GetWidth(&summaryScreen->extraWindows[SUMMARY_WINDOW_HP]) * 8;
 
-    // The seven numbers on this page are the mon's stats, its IVs or its EVs,
-    // depending on which view the R button has cycled to. The labels are not
-    // relabelled for the other two views, so the page reads as plain numbers.
-    // HP has no "current out of maximum" reading in those views, so both halves
-    // of the pair get the same number and the line reads as "31/31".
-    u16 curHP = summaryScreen->monData.curHP;
-    u16 maxHP = summaryScreen->monData.maxHP;
+    // The numbers on this page are the mon's stats or its IVs, depending on
+    // which view the R button has switched to.
     u16 attack = summaryScreen->monData.attack;
     u16 defense = summaryScreen->monData.defense;
     u16 spAttack = summaryScreen->monData.spAttack;
     u16 spDefense = summaryScreen->monData.spDefense;
     u16 speed = summaryScreen->monData.speed;
 
-    switch (PokemonSummaryScreen_StatView()) {
-    case SUMMARY_STAT_VIEW_IVS:
-        curHP = summaryScreen->monData.ivs[STAT_HP];
-        maxHP = summaryScreen->monData.ivs[STAT_HP];
+    if (showIVs) {
         attack = summaryScreen->monData.ivs[STAT_ATTACK];
         defense = summaryScreen->monData.ivs[STAT_DEFENSE];
         spAttack = summaryScreen->monData.ivs[STAT_SPECIAL_ATTACK];
         spDefense = summaryScreen->monData.ivs[STAT_SPECIAL_DEFENSE];
         speed = summaryScreen->monData.ivs[STAT_SPEED];
-        break;
 
-    case SUMMARY_STAT_VIEW_EVS:
-        curHP = summaryScreen->monData.evs[STAT_HP];
-        maxHP = summaryScreen->monData.evs[STAT_HP];
-        attack = summaryScreen->monData.evs[STAT_ATTACK];
-        defense = summaryScreen->monData.evs[STAT_DEFENSE];
-        spAttack = summaryScreen->monData.evs[STAT_SPECIAL_ATTACK];
-        spDefense = summaryScreen->monData.evs[STAT_SPECIAL_DEFENSE];
-        speed = summaryScreen->monData.evs[STAT_SPEED];
-        break;
+        // An IV has no "current out of maximum", so HP is one number here.
+        SetAndFormatNumberBuf(summaryScreen, PokemonSummary_Text_TemplateMaxHp, summaryScreen->monData.ivs[STAT_HP], 3, PADDING_MODE_NONE);
+        PrintStringToWindow(summaryScreen, &summaryScreen->extraWindows[SUMMARY_WINDOW_HP], SUMMARY_TEXT_BLACK, ALIGN_CENTER);
+    } else {
+        PrintCurrentAndMaxInfo(summaryScreen, 0, PokemonSummary_Text_Slash, PokemonSummary_Text_TemplateCurrentHp, PokemonSummary_Text_TemplateMaxHp, summaryScreen->monData.curHP, summaryScreen->monData.maxHP, 3, hpWindowWidth / 2, 0);
     }
 
-    PrintCurrentAndMaxInfo(summaryScreen, 0, PokemonSummary_Text_Slash, PokemonSummary_Text_TemplateCurrentHp, PokemonSummary_Text_TemplateMaxHp, curHP, maxHP, 3, hpWindowWidth / 2, 0);
     SetAndFormatNumberBuf(summaryScreen, PokemonSummary_Text_TemplateAttack, attack, 3, PADDING_MODE_NONE);
     PrintStringToWindow(summaryScreen, &summaryScreen->extraWindows[SUMMARY_WINDOW_ATTACK], SUMMARY_TEXT_BLACK, ALIGN_RIGHT);
     SetAndFormatNumberBuf(summaryScreen, PokemonSummary_Text_TemplateDefense, defense, 3, PADDING_MODE_NONE);

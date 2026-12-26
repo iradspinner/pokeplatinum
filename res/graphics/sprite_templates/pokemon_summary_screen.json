@@ -343,6 +343,14 @@
       "compressed": false,
       "on_main_screen": true,
       "on_sub_screen": false
+    },
+    {
+      "id": "PokemonSummaryScreen_Chars_RButton",
+      "from_narc": "NARC_INDEX_GRAPHIC__PL_PST_GRA",
+      "from_file": "r_button_NCGR",
+      "compressed": false,
+      "on_main_screen": true,
+      "on_sub_screen": false
     }
   ],
   "palettes": [
@@ -1000,6 +1008,15 @@
       "animations": "PokemonSummaryScreen_Anims_PokerusIcon",
       "vram_transfer": false,
       "priority": 3
+    },
+    {
+      "id": "PokemonSummaryScreen_Template_RButton",
+      "characters": "PokemonSummaryScreen_Chars_RButton",
+      "palette": "PokemonSummaryScreen_Palette_Shared",
+      "cells": "PokemonSummaryScreen_Cells_ConditionArrow",
+      "animations": "PokemonSummaryScreen_Anims_ConditionArrow",
+      "vram_transfer": false,
+      "priority": 0
     }
   ]
 }

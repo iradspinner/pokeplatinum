@@ -58,12 +58,12 @@ enum SummaryDataType {
     SUMMARY_DATA_BOX_MON,
 };
 
-// Which set of numbers the Skills page shows. The R button cycles through
-// these; see HandleInput_Main. Ported from the base ROM's EV+IV_Viewer routine.
+// Which set of numbers the Skills page shows. The R button switches between
+// these; see HandleInput_Main. Ported from the base ROM's EV+IV_Viewer routine,
+// without its EV view: nothing in the game gives EVs, so it only showed zeros.
 enum SummaryStatView {
     SUMMARY_STAT_VIEW_STATS = 0,
     SUMMARY_STAT_VIEW_IVS,
-    SUMMARY_STAT_VIEW_EVS,
 
     SUMMARY_STAT_VIEW_MAX,
 };
@@ -294,8 +294,9 @@ enum SummarySprite {
     SUMMARY_CONDITION_FLASH_SPRITES_END = SUMMARY_SPRITE_CONDITION_FLASH_TOUGH,
 
     SUMMARY_SPRITE_POKERUS_ICON,
+    SUMMARY_SPRITE_R_BUTTON, // Platinum Oxide: beside the Skills page's prompt
 
-    SUMMARY_SPRITE_MAX = 77,
+    SUMMARY_SPRITE_MAX = 78,
 };
 
 enum SummaryStatus {
@@ -387,12 +388,11 @@ typedef struct PokemonSummaryMonData {
     u16 ability; // Platinum Oxide: u16, ability ids run past 255
     u8 nature;
 
-    // The stat viewer's alternate readings, in enum PokemonStat order. They sit
+    // The stat viewer's other reading, in enum PokemonStat order. It sits
     // beside the real stats rather than replacing them, so the HP bar and
     // anything else reading curHP/maxHP still sees real HP while the Skills
-    // page is showing IVs or EVs.
+    // page is showing IVs.
     u8 ivs[STAT_MAX];
-    u8 evs[STAT_MAX];
 
     u16 moves[LEARNED_MOVES_MAX];
     u8 curPP[LEARNED_MOVES_MAX];

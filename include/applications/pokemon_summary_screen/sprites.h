@@ -27,6 +27,7 @@ void PokemonSummaryScreen_InitButtonTapAnim(PokemonSummaryScreen *summaryScreen)
 void PokemonSummaryScreen_HideButtonTapCircle(PokemonSummaryScreen *summaryScreen);
 void PokemonSummaryScreen_UpdateConditionArrowSprites(PokemonSummaryScreen *summaryScreen);
 void PokemonSummaryScreen_UpdateAButtonSprite(PokemonSummaryScreen *summaryScreen, Window *window);
+void PokemonSummaryScreen_ShowRButtonSprite(PokemonSummaryScreen *summaryScreen, Window *window);
 void PokemonSummaryScreen_SetMonIcon(PokemonSummaryScreen *summaryScreen);
 void PokemonSummaryScreen_ShowMonIcon(PokemonSummaryScreen *summaryScreen);
 void PokemonSummaryScreen_DrawContestStatDots(PokemonSummaryScreen *summaryScreen);

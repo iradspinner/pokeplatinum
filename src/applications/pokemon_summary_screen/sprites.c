@@ -891,6 +891,16 @@ static const SpriteTemplateFromResourceHeader sSummaryScreenSpriteTemplates[] = 
         .plttIdx = 1,
         .vramType = NNS_G2D_VRAM_TYPE_2DMAIN,
     },
+    [SUMMARY_SPRITE_R_BUTTON] = {
+        .resourceHeaderID = PokemonSummaryScreen_Template_RButton,
+        .x = 0,
+        .y = 0,
+        .z = 0,
+        .animIdx = 0,
+        .priority = 0,
+        .plttIdx = 0,
+        .vramType = NNS_G2D_VRAM_TYPE_2DMAIN,
+    },
 };
 
 static const u8 sBallIDToPaletteNum[] = {
@@ -1000,6 +1010,7 @@ void PokemonSummaryScreen_SetDefaultSpriteStates(PokemonSummaryScreen *summarySc
     Sprite_SetDrawFlag(summaryScreen->sprites[SUMMARY_SPRITE_CONDITION_FLASH_SMART], FALSE);
     Sprite_SetDrawFlag(summaryScreen->sprites[SUMMARY_SPRITE_CONDITION_FLASH_TOUGH], FALSE);
     Sprite_SetDrawFlag(summaryScreen->sprites[SUMMARY_SPRITE_POKERUS_ICON], FALSE);
+    Sprite_SetDrawFlag(summaryScreen->sprites[SUMMARY_SPRITE_R_BUTTON], FALSE);
 }
 
 static u8 CalcPageTabsBaseXPos(PokemonSummaryScreen *summaryScreen)
@@ -1404,8 +1415,12 @@ void PokemonSummaryScreen_UpdateConditionArrowSprites(PokemonSummaryScreen *summ
     }
 }
 
+// Only the Skills page shows the R button, and every page change comes through
+// here with no window, so the two buttons share the prompt's place.
 void PokemonSummaryScreen_UpdateAButtonSprite(PokemonSummaryScreen *summaryScreen, Window *window)
 {
+    Sprite_SetDrawFlag(summaryScreen->sprites[SUMMARY_SPRITE_R_BUTTON], FALSE);
+
     if (window == NULL) {
         Sprite_SetDrawFlag(summaryScreen->sprites[SUMMARY_SPRITE_A_BUTTON], FALSE);
         return;
@@ -1413,6 +1428,12 @@ void PokemonSummaryScreen_UpdateAButtonSprite(PokemonSummaryScreen *summaryScree
 
     Sprite_SetPositionXY(summaryScreen->sprites[SUMMARY_SPRITE_A_BUTTON], Window_GetXPos(window) * 8 - 10, 8);
     Sprite_SetDrawFlag(summaryScreen->sprites[SUMMARY_SPRITE_A_BUTTON], TRUE);
+}
+
+void PokemonSummaryScreen_ShowRButtonSprite(PokemonSummaryScreen *summaryScreen, Window *window)
+{
+    Sprite_SetPositionXY(summaryScreen->sprites[SUMMARY_SPRITE_R_BUTTON], Window_GetXPos(window) * 8 - 10, 8);
+    Sprite_SetDrawFlag(summaryScreen->sprites[SUMMARY_SPRITE_R_BUTTON], TRUE);
 }
 
 void PokemonSummaryScreen_SetMonIcon(PokemonSummaryScreen *summaryScreen)

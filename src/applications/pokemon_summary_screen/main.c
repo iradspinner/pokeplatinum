@@ -616,10 +616,8 @@ static int HandleInput_Main(PokemonSummaryScreen *summaryScreen)
         return SUMMARY_STATE_HANDLE_INPUT;
     }
 
-    // Stats, then IVs, then EVs, then back to stats. Only the Skills page shows
-    // any of these, so R does nothing anywhere else. Note that the "L=A" button
-    // mode clears both L and R before any of this runs (ApplyButtonModeToInput),
-    // so the viewer is unreachable while that mode is selected.
+    // Stats, then IVs, then back to stats. Only the Skills page shows either,
+    // so R does nothing anywhere else.
     if (JOY_NEW(PAD_BUTTON_R) && summaryScreen->page == SUMMARY_PAGE_SKILLS) {
         Sound_PlayEffect(SEQ_SE_DP_SELECT5_sseq);
 
@@ -1134,13 +1132,10 @@ static void SetMonDataFromMon(PokemonSummaryScreen *summaryScreen, Pokemon *mon,
     monData->ability = Pokemon_GetValue(mon, MON_DATA_ABILITY, NULL);
     monData->nature = Pokemon_GetNature(mon);
 
-    // MON_DATA_HP_IV..MON_DATA_SPDEF_IV and MON_DATA_HP_EV..MON_DATA_SPDEF_EV
-    // are both laid out in enum PokemonStat order, so one index serves all three.
     // The IV shown is the one the stat is computed from, 31 once a Bottle Cap
     // has Hyper Trained it, so the viewer and the stat page agree.
     for (u8 stat = 0; stat < STAT_MAX; stat++) {
         monData->ivs[stat] = Pokemon_GetStatIV(mon, stat);
-        monData->evs[stat] = Pokemon_GetValue(mon, MON_DATA_HP_EV + stat, NULL);
     }
 
     u16 i;

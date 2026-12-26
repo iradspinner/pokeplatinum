@@ -48,6 +48,7 @@ sprites_png_clobbersize = files(
     'tabs.png',
     'move_cursor.png',
     'pokerus_icon.png',
+    'r_button.png',
 )
 
 balls_dir = 'balls/'
