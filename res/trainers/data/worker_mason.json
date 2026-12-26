@@ -47,7 +47,7 @@
             "species": "SPECIES_CHARCADET",
             "form": 0,
             "level": 13,
-            "item": "ITEM_CHARCOAL",
+            "item": "ITEM_POISON_BARB",
             "moves": [
                 "MOVE_WILL_O_WISP",
                 "MOVE_CLEAR_SMOG",

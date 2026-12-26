@@ -13,7 +13,7 @@
             "species": "SPECIES_BELDUM",
             "form": 0,
             "level": 19,
-            "item": "ITEM_METAL_COAT",
+            "item": "ITEM_SILK_SCARF",
             "moves": [
                 "MOVE_TAKE_DOWN",
                 "MOVE_IRON_DEFENSE"

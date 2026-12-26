@@ -29,7 +29,7 @@
             "species": "SPECIES_PELIPPER",
             "form": 0,
             "level": 46,
-            "item": "ITEM_SHARP_BEAK",
+            "item": "ITEM_MYSTIC_WATER",
             "moves": [
                 "MOVE_ICE_BEAM",
                 "MOVE_SCALD",
