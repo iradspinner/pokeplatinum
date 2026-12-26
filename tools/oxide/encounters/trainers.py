@@ -125,7 +125,8 @@ def summary(root=None):
     each with its stored difficulty (or None) for the list to sort by."""
     root = root or model.repo_root()
     hard = stored_difficulty(root)
-    return [dict(r, difficulty=hard.get(r["stem"])) for r in _summary(root, _stamp(root))]
+    rated = ratings(root)
+    return [dict(r, difficulty=hard.get(r["stem"]), rating=rated.get(r["stem"])) for r in _summary(root, _stamp(root))]
 
 
 # -- the difficulty number (Ian, 2026-10-07) ----------------------------------------
@@ -178,6 +179,48 @@ def _stored_difficulty(root, path, stamp):
                          "won": r["won"], "faints": r["faints"], "clean": r.get("clean"),
                          "fights": r.get("fights"), "date": r.get("date"), "team": r["team"],
                          "stale": r.get("stale"), "label": r.get("label"), "key": key}
+    return out
+
+
+# -- the rating: every fight on one scale (Ian, 2026-12-26) ---------------------------
+# What a fight costs a good player who walks in without having looked it up,
+# from 0 to 100, simulated the same way for a Youngster and for Cynthia
+# (balance/plrate.py, kept in ratings.json). The list shows and sorts by it. The
+# reading above is another scale, the best six after practice, and stands beside
+# it on a boss's card. The page keeps a rating to itself until the save has left
+# its split behind (Ian, the same day).
+
+def ratings(root=None):
+    """{stem or pair key: {"score", "won", "faints", "clean", "fights",
+    "estimate", "stale", "rank", "of", "date"}}; `rank` is its place among the
+    `of` rated fights of its split, hardest first."""
+    from ..balance import pldifficulty
+    root = root or model.repo_root()
+    path = os.environ.get("OXIDE_RATINGS_FILE") or pldifficulty.RATINGS
+    if not os.path.exists(path):
+        return {}
+    return _ratings(root, path, os.stat(path).st_mtime_ns, _stamp(root))
+
+
+@functools.lru_cache(maxsize=2)
+def _ratings(root, path, _mtime, stamp):
+    from ..balance import pldifficulty
+    with open(path, encoding="utf-8") as f:
+        kept = json.load(f)
+    split = {r["stem"]: r["split"] for r in _summary(root, stamp)}
+    split.update({p["key"]: p["split"] or split.get(p["stems"][0]) for p in pair_entries()})
+    out, by_split = {}, {}
+    for key, r in kept["fights"].items():
+        stems_ = key.split("+")
+        if key not in split or not all(s in split for s in stems_):
+            continue            # renamed or taken out since
+        now = [pldifficulty.mark(load(root, s)) for s in stems_]
+        out[key] = {"score": pldifficulty.score(r), "won": r["won"], "faints": r["faints"], "clean": r["clean"],
+                    "fights": r["fights"], "estimate": r["estimate"], "stale": now != r["marks"], "date": kept["date"]}
+        by_split.setdefault(split[key], []).append((-pldifficulty.difficulty(r), key))
+    for rows in by_split.values():
+        for n, (_d, key) in enumerate(sorted(rows), 1):
+            out[key].update(rank=n, of=len(rows))
     return out
 
 
@@ -267,6 +310,7 @@ def pair_rows(root=None):
             "difficulty": stored_difficulty(root).get(p["key"]) or max(
                 (s["difficulty"] for s in sides if s.get("difficulty")),
                 key=lambda d: d["difficulty"], default=None),
+            "rating": ratings(root).get(p["key"]),
             "top": max(s["top"] for s in sides), "split": split, "cap": caps().get(split),
             "maps": p["maps"], "partners": [label(st) for st in p["partners"]],
             # For two trainers who see the player at once: how many tiles both
