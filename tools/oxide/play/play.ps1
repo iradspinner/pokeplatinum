@@ -106,8 +106,12 @@ function Wait-Until($seconds, [scriptblock]$ready) {
     } while ((Get-Date) -lt $end)
 }
 
+# Asked at 127.0.0.1: "localhost" is tried at its IPv6 address first, which never
+# answers under WSL's mirrored networking, and PowerShell waits on it until it
+# gives up. Chrome moves on by itself, and Ian's settings are kept under localhost.
 function Test-Site {
-    try { (Invoke-WebRequest "$Site/live.html" -UseBasicParsing -TimeoutSec 2).StatusCode -eq 200 } catch { $false }
+    $address = $Site.Replace("//localhost", "//127.0.0.1")
+    try { (Invoke-WebRequest "$address/live.html" -UseBasicParsing -TimeoutSec 2).StatusCode -eq 200 } catch { $false }
 }
 
 # Whether the OxiDex and the recorder both run already, from WSL itself.
