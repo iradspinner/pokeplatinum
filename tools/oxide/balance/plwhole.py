@@ -893,6 +893,8 @@ def _leg_job(at):
                 "won": won, "tries": tries, "fell": fell,
                 "to": [foe for _m, foe in real["faints"]], "turns": turns,
                 "mean": summed(rows), "work": book.share(many), "did": once.share(1), "off": book.off + once.off,
+                "spread": dict(collections.Counter(r["deaths"] if r["won"] else "lost" for r in rows)),
+                "paper": round(float(plteam.score_rows(opt["M"][[keys.index(k) for k in now.team]])), 2),
                 "faints": dict(collections.Counter(f"{m}|{foe}" for r in rows for m, foe in r["faints"])),
                 "beats": opt["beats"] if not step else None, "others": tried if not step else None}
         if boss and WITHOUT and len(ns) == 1:
