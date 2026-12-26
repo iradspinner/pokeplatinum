@@ -389,32 +389,43 @@ def check_batching(results, blob):
     pairs = [[a, d, moves[a], w] for w in (None, "Rain", "Sand") for a in pokemon for d in pokemon if a != d]
     jobs = {"pokemon": pokemon, "pairs": pairs}
     calls = []
-    real = calc.subprocess.run
+    real = calc.subprocess.Popen
 
     def counted(*args, **kw):
         calls.append(args)
         return real(*args, **kw)
 
     saved = getattr(calc, "BATCH_MOVES", None)
-    calc.subprocess.run = counted
+    calc.subprocess.Popen = counted
     try:
         whole = _run(blob, jobs)
         one = len(calls)
         calc.BATCH_MOVES = 7
         split = _run(blob, jobs)
+        runs = len(calls) - one
+        # A process that remembers may split a job over the cores it owns.
+        least, calc.LEAST_MOVES, calc.BATCH_MOVES = calc.LEAST_MOVES, 5, saved
+        calc.remember(side=3)
+        beside = _run(blob, jobs)
+        calc.remember(False)
+        calc.LEAST_MOVES = least
     finally:
-        calc.subprocess.run = real
+        calc.subprocess.Popen = real
+        calc.remember(False)
         if saved is None:
             del calc.BATCH_MOVES
         else:
             calc.BATCH_MOVES = saved
-    runs = len(calls) - one
-    for out in (whole, split):
+    side = len(calls) - one - runs
+    for out in (whole, split, beside):
         out.pop("seconds", None)
     same = json.dumps(whole) == json.dumps(split)
     results.append(("a big job runs in batches whose joined answer is one process's", one == 1 and runs > 1 and same,
                     f"{len(pairs)} pairs: one process, then {runs} batches of at most 7 moves; "
                     f"answers {'identical' if same else 'differ'}"))
+    same = whole == beside and list(whole["pokemon"]) == list(beside["pokemon"])
+    results.append(("a job split over idle cores gets one process's answer", side == 3 and same,
+                    f"{side} processes side by side; answers {'identical' if same else 'differ'}"))
 
 
 def main():

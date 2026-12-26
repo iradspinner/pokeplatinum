@@ -176,9 +176,9 @@ def batches(pairs, budget):
 
 def run_node(blob_path, jobs):
     """Node processes one after another, each waited on, so nothing else runs
-    beside them: one for a job of up to BATCH_MOVES moves, and for a bigger
-    job one for each batch of its pairs, joined into the answer one process
-    would have given. Each batch is sent every Pokemon, so each runner sets
+    beside them (but see remember): one for a job of up to BATCH_MOVES moves,
+    and for a bigger job one for each batch of its pairs, joined into the
+    answer one process would have given. Each batch is sent every Pokemon, so each runner sets
     up its engine as the one would (the Eviolite's and exact types' tables);
     the calculator copies a Pokemon before each matchup, so no row depends
     on the rows run before it in the same process. The results keep the
@@ -204,13 +204,20 @@ READS = ("species", "level", "ability", "ability_on", "calc_gender", "item", "na
          "species_data", "can_evolve")
 
 
-def remember(on=True):
+# How many Node processes a big job is split over, side by side, and the
+# fewest moves worth a process of their own (one takes about a third of a
+# second to start).
+SIDE, LEAST_MOVES = 1, 5_000
+
+
+def remember(on=True, side=1):
     """Ask the calculator nothing twice in this process. A reading prepares
     its box once to see which TMs are fought over and again with the spare
     versions in it, which is the same question and was half of what setting
-    a boss up cost."""
-    global KNOWN
-    KNOWN = {} if on else None
+    a boss up cost. Its fight workers are not started yet at that point, so
+    the calculator may use their cores: up to `side` processes at once."""
+    global KNOWN, SIDE
+    KNOWN, SIDE = ({}, max(1, side)) if on else (None, 1)
 
 
 def _remembered(blob_path, jobs):
@@ -262,25 +269,42 @@ def _copy(row):
 
 
 def _run_all(blob_path, jobs):
-    runs = batches(jobs.get("pairs") or [], BATCH_MOVES)
+    pairs = jobs.get("pairs") or []
+    share = -(-sum(1 + len(p[2]) for p in pairs) // SIDE)
+    runs = batches(pairs, min(BATCH_MOVES, max(LEAST_MOVES, share)) if SIDE > 1 else BATCH_MOVES)
     if len(runs) == 1:
         return _run_once(blob_path, jobs)
     out = {"pokemon": {}, "results": [], "seconds": 0.0}
-    for run in runs:
-        part = _run_once(blob_path, dict(jobs, pairs=run))
-        out["results"].extend(part["results"])
-        for k, info in part["pokemon"].items():
-            out["pokemon"].setdefault(k, info)
-        out["seconds"] += part.get("seconds", 0.0)
+    for i in range(0, len(runs), SIDE):
+        several = [dict(jobs, pairs=run) for run in runs[i:i + SIDE]]
+        for part in _run_side(blob_path, several) if SIDE > 1 else [_run_once(blob_path, several[0])]:
+            out["results"].extend(part["results"])
+            for k, info in part["pokemon"].items():
+                out["pokemon"].setdefault(k, info)
+            out["seconds"] += part.get("seconds", 0.0)
     return out
 
 
 def _run_once(blob_path, jobs):
     """One Node process on one job, waited on."""
+    return _run_side(blob_path, [jobs])[0]
+
+
+def _run_side(blob_path, several):
+    """The answers to these jobs, a Node process each, side by side and all
+    waited on."""
     with tempfile.TemporaryDirectory(prefix="oxide-b3-") as tmp:
-        jobs_path, out_path = os.path.join(tmp, "jobs.json"), os.path.join(tmp, "out.json")
-        with open(jobs_path, "w", encoding="utf-8") as f:
-            json.dump(jobs, f)
-        subprocess.run(["node", RUNNER, blob_path, jobs_path, out_path], check=True)
-        with open(out_path, encoding="utf-8") as f:
-            return json.load(f)
+        running = []
+        for i, jobs in enumerate(several):
+            jobs_path, out_path = os.path.join(tmp, f"jobs{i}.json"), os.path.join(tmp, f"out{i}.json")
+            with open(jobs_path, "w", encoding="utf-8") as f:
+                json.dump(jobs, f)
+            running.append((subprocess.Popen(["node", RUNNER, blob_path, jobs_path, out_path]), out_path))
+        codes = [proc.wait() for proc, _path in running]
+        if any(codes):
+            raise subprocess.CalledProcessError(max(codes, key=abs), ["node", RUNNER])
+        out = []
+        for _proc, out_path in running:
+            with open(out_path, encoding="utf-8") as f:
+                out.append(json.load(f))
+        return out
