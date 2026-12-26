@@ -114,6 +114,17 @@ def what_is_spent():
           and run.allowed(area, dict(rec, path=["A", "B", "D"]), "Wake", True) == {})
 
 
+def a_used_up_tm():
+    bare = {"path": ["A"], "scarce": False, "by_machine": {}, "picks": [["Tackle", "Growl", "Peck", "Leer"]], "rows": "bare"}
+    full = {"path": ["A"], "scarce": True, "by_machine": {"Surf": "TM1", "Toxic": "TM2"}, "picks": [["Surf", "Toxic", "Peck", "Leer"]], "rows": "full"}
+    plain = {w.way_and_tms(bare): bare}
+    got = w.in_reach(full, plain, 0, lambda it: it == "TM1")
+    check("a TM used up gives way to the best move without it, and the others stay",
+          got["picks"][0] == ["Surf", "Peck", "Leer", "Tackle"] and got["by_machine"] == {"Surf": "TM1"} and got["rows"] == "bare", str(got))
+    check("a version with every TM in reach is played as it is, and one with none is not played",
+          w.in_reach(full, plain, 0, lambda it: True) is full and w.in_reach(full, plain, 0, lambda it: False) is None)
+
+
 def a_short_play():
     only = ["dummy_238", "barry_2"]
     with tempfile.TemporaryDirectory() as tmp:
@@ -150,6 +161,11 @@ def a_short_play():
         check("the work of a six adds up to the team it beat",
               abs(done - len(goal.trainers_of(next(f for f in w.fights() if f["slug"] == "barry_2")["row"])[0]["party"])) < 1.5,
               f"{done:.2f} enemies' worth of damage a fight")
+        w.RACE["planned"] = dict(w.RACE["ordinary"])
+        w.play("p", [1], "rehearsed", only=only[1:])
+        with open(os.path.join(tmp, "p", "lines.jsonl")) as fh:
+            x = json.loads(fh.read())
+        check("one who practises a boss is watched playing the same fight too", x["planned"] and x["won"] and not x["off"], str(x["mean"]))
 
 
 if __name__ == "__main__":
@@ -157,6 +173,7 @@ if __name__ == "__main__":
     the_catches()
     the_spins()
     what_is_spent()
+    a_used_up_tm()
     a_short_play()
     print(f"{sum(RESULTS)}/{len(RESULTS)} passed")
     sys.exit(0 if all(RESULTS) else 1)

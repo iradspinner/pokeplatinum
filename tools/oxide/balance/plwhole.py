@@ -31,16 +31,18 @@ What a run may use:
   Capsules, so a run is a little weaker than the scorer's box.
 - Stones, held items to evolve by, and TMs, each as many times as the game has
   it. What a catch once took stays with it and dies with it. The scorer hands
-  every boss the whole bag; a run here spends it. TMs are spent on bosses only.
-- The items plfastpick hands a six (with_items).
+  every boss the whole bag; a run here spends it. TMs are spent on bosses only,
+  and a catch some of whose TMs are used up plays with the rest (in_reach).
+- The items plfastpick hands a six (with_items), or for a boss tunes it to.
 
 How it picks (choose): the six of the last fight stays if it wins this one
 clean on a short trial, since nobody rebuilds a team for a Youngster. If not,
-the best sixes on paper race. A boss is always raced for. In a gauntlet and at
-the League nobody can swap, so one six is picked for the hardest fight of the
-section and keeps going.
+the best sixes on paper race. A boss is always raced for, and a player who
+practises then tunes the six's moves, TMs, items and lead by play. In a
+gauntlet and at the League nobody can swap, so one six is picked for the
+hardest fight of the section and keeps going.
 
-The player is plfast's. PLAYERS holds how far it looks ahead and whether it
+The player is plfast's. PLAYERS holds how far it looks ahead and how often it
 practises each boss (plfastlearn) before it plays.
 
 What is kept of each fight, a line of JSON a run and fight: the six, their
@@ -96,11 +98,12 @@ IN_THE_WAY = {*ETERNA_GYM, "TRAINER_BLACK_BELT_RAFAEL",
               "TRAINER_ACE_TRAINER_DESTINY", "TRAINER_GUITARIST_PRESTON", "TRAINER_ACE_TRAINER_ZACHERY"}
 LEAGUE = "the League"
 
-# How far the player looks ahead at each decision, and whether it has practised
-# a boss first. With Ian's own sixes in three of his blind wins, where he lost
-# 2, 1 and 1, careful loses 4.6, 0.7 and 2.1 on average and rehearsed 2.7, 0.6
-# and 2.7 (2026-12-25), so he plays at least as well as rehearsed does.
-PLAYERS = {"quick": (16, False), "careful": (160, False), "rehearsed": (160, True)}
+# How far the player looks ahead at each decision, and how many times it has
+# practised a boss first. One who practises also picks a boss's six as the
+# scorer does, by a longer race and by tuning its moves, items and lead
+# (RACE's "planned"). At Wake, on the scorer's three boxes, two practices cost
+# 0.40 faints a fight and the scorer's eight 0.49 (2026-12-26).
+PLAYERS = {"quick": (16, 0), "careful": (160, 0), "rehearsed": (160, 2)}
 CAUGHT = 24                 # catches a six is picked from: the best on paper, and two for each enemy
 SAFE, WORTH = 0.9, 1.0      # an optional fight less likely won than this, or that costs more faints, is walked past
 HARD = 0.25                 # an ordinary fight that costs more faints a go than this is planned like a boss
@@ -111,6 +114,7 @@ MEASURE = {"boss": 24, "ordinary": 12}
 WITHOUT = 12                # goes with a member swapped out
 RACE = {"boss": dict(top=12, first=((4, 12), (10, 6)), new=((4, 8), (10, 4)), breed=8, generations=2,
                      last=((28, 3),), keep=6, step=4),
+        "planned": dict(pick.RACE, top=16, last=((28, 3),)),
         "ordinary": dict(top=8, first=((4, 4), (12, 2)), new=(), breed=0, generations=0, last=((20, 1),), keep=2,
                          step=0)}
 LEAGUE_HOW = dict(race=dict(top=16, first=((2, 12), (6, 8)), new=((2, 8), (6, 4)), breed=12, generations=2, last=((24, 6),),
@@ -121,7 +125,7 @@ TRIES = 25                  # goes at a lost fight before the run is waved throu
 DICE, MEASURED, SWAPPED = 0, 5_000_000, 6_000_000
 FEMALE = {"F": "F", "M": "M"}
 # What each player here loses for each faint, and each lost fight, of
-# fightsim's simple player: SCALE_NOTE.
+# fightsim's simple player, from singles bosses read by both.
 SIMPLE = {"quick": (0.7, 0.3), "careful": (0.64, 0.25), "rehearsed": (0.55, 0.12)}
 
 
@@ -521,7 +525,8 @@ def paper(n, wanted):
         own = {m: it for m, it in r["by_machine"].items() if any(m in p for p in picks[k])}
         if r["scarce"] and not own:
             continue                # the TMs change nothing here
-        have[i].append(dict({x: y for x, y in r.items() if x != "moves"}, by_machine=own, picks=picks[k], rows=rows[k]))
+        have[i].append(dict({x: y for x, y in r.items() if x != "moves"}, by_machine=own, machines=r["by_machine"],
+                            pool=[m for m in r["moves"] if m not in r["by_machine"]], picks=picks[k], rows=rows[k]))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with gzip.open(path + ".part", "wb", compresslevel=3) as fh:
         pickle.dump(have, fh)
@@ -690,6 +695,23 @@ def variant(f, starter):
     return goal.met(f["row"], starter)[:2]
 
 
+def in_reach(rec, plain, v, free):
+    """This version of a catch, or where some of its TMs are used up the one
+    with those it can still have: the moves paper gives it without any TM
+    fill the gaps, and its margins are that one's. None where that leaves no
+    TM at all."""
+    gone = {m for m, it in rec["by_machine"].items() if not free(it)}
+    if not gone:
+        return rec
+    own = {m: it for m, it in rec["by_machine"].items() if m not in gone}
+    bare = plain[way_and_tms(rec)[0], False]
+    four = [m for m in rec["picks"][v] if m not in gone]
+    if not any(m in own for m in four):
+        return None
+    four = (four + [m for m in bare["picks"][v] if m not in four])[:4]
+    return dict(rec, by_machine=own, rows=bare["rows"], picks={**dict(enumerate(rec["picks"])), v: four}, scarce=False)
+
+
 def on_paper(run, hard, ns, boss, read=None):
     """A run's box on paper for a leg: (keys, state, margins), a key for each
     way a catch can be brought. `hard` is the leg's hardest fight, which the
@@ -699,11 +721,15 @@ def on_paper(run, hard, ns, boss, read=None):
     look = [hard] + ([n for n in ns if n != hard] if fights()[hard]["split"] == "League" else [])
     papers = [read(n) for n in look]
     vs = [variant(fights()[n], run.starter)[1] for n in look]
-    split, keys, st, rows = fights()[hard]["split"], [], {"pokemon": {}, "moves": {}}, []
+    split, keys, st, rows = fights()[hard]["split"], [], {"pokemon": {}, "moves": {}, "pool": {}}, []
+    spare = run.spare(split)
     for area, c in run.living(ns[0]):
         others = [{way_and_tms(r): r for r in p.get(identity(c), ())} for p in papers]
+        had = run.tms.get(area, [])
+        free = lambda it: it in had or (boss and spare.get(it, 0) > 0)
         for j, rec in enumerate(papers[0].get(identity(c), ())):
-            cost = run.allowed(area, rec, split, boss)
+            rec = in_reach(rec, others[0], vs[0], free)
+            cost = rec and run.allowed(area, rec, split, boss)
             if cost is None:
                 continue
             k = f"{area}#{j}"
@@ -711,8 +737,11 @@ def on_paper(run, hard, ns, boss, read=None):
             way, tms = way_and_tms(rec)
             same = [o.get((way, tms)) or o[way, False] for o in others]
             keys.append(k)
-            st["pokemon"][k] = dict({x: y for x, y in rec.items() if x not in ("rows", "picks")}, catch=area, area=area, evolved_with=list(cost), by_machine={}, held=False)
+            st["pokemon"][k] = dict({x: y for x, y in rec.items() if x not in ("rows", "picks", "pool", "machines")}, catch=area, area=area, held=False,
+                                    evolved_with=[it for it in cost if it in rec["evolved_with"]],
+                                    by_machine={m: it for m, it in rec["machines"].items() if it not in had and free(it)})
             st["moves"][k] = rec["picks"][vs[0]]
+            st["pool"][k] = list(dict.fromkeys([*st["moves"][k], *rec["pool"], *(m for m, it in rec["machines"].items() if free(it))]))
             rows.append(np.hstack([p["rows"][v] for p, v in zip(same, vs)]))
     st["copies"] = {it: n for it, n in run.spare(split).items()}
     return keys, st, np.array(rows, float)
@@ -732,7 +761,7 @@ def options(run, hard, ns, boss):
     keep = [k for k in keys if k in set(keep) | set(had)]
     at = {k: i for i, k in enumerate(keys)}
     slots = plteam.Slots(st, keep, M[[at[k] for k in keep]])
-    how = RACE["boss" if boss else "ordinary"]
+    how = RACE["planned" if boss else "ordinary"]
     sixes = [list(t) for _s, t in slots.top(how["top"], 2 if len(slots.slots) > 7 else 1)]
     last = slots.team([next(k for k in keep if st["pokemon"][k]["area"] == a) for a in run.last
                        if any(st["pokemon"][k]["area"] == a for k in keep)]) if run.last else ()
@@ -750,7 +779,7 @@ def options(run, hard, ns, boss):
                 last = tuple(last) + (k,)
         last = slots.team(last)
     return {"run": run.number, "keys": keep, "rec": {k: st["pokemon"][k] for k in keep},
-            "moves": {k: st["moves"][k] for k in keep}, "M": M[[at[k] for k in keep]], "copies": st["copies"],
+            "moves": {k: st["moves"][k] for k in keep}, "pool": {k: st["pool" if boss else "moves"][k] for k in keep}, "M": M[[at[k] for k in keep]], "copies": st["copies"],
             "sixes": sixes, "last": list(last), "beats": beats, "alive": len(beats)}
 
 
@@ -886,23 +915,29 @@ class Here:
     def imap(job, todo):
         return map(job, todo)
 
+    @staticmethod
+    def map(job, todo, chunksize=1):
+        return [job(x) for x in todo]
 
-def player(st, setup, looks, rehearsed=False):
+    @staticmethod
+    def apply(job, args):
+        return job(*args)
+
+
+def player(st, setup, looks, practices=0):
     """(a function that plays the fight on a die, the search's own state of
-    the fight): the shared player, or one that has practised this six here."""
+    the fight): the shared player, or one that has practised this six here
+    this many times, its practices joined as the scorer joins them."""
     s, start, search = pick._shared_search(st, setup, seed=1)
-    if rehearsed:
-        search = plfastlearn.practise(s, setup.team, pick._JOB["boss_keys"], pick._JOB["flags"], setup.lead or 0).fresh()
-        start = search.start
+    if practices:
+        boss_keys, flags = pick._JOB["boss_keys"], pick._JOB["flags"]
+        setup = setup._replace(lead=setup.lead or 0)
+        mine = pick.joined([pick.practised(st, boss_keys, flags, setup, i, 1, {}) for i in range(practices)])
+        start = plfast.opening(s, setup.team, boss_keys, flags, setup.lead)
+        search = pick.played_by(mine, s, setup.team, boss_keys, start)
     if looks > plfast.LOOKS:
         plfast.for_reading(search)
     return (lambda seed: plfast.read_one(search, start, seed, looks)), s
-
-
-def played(st, setup, seeds, looks):
-    """[plfast.play's result for each of these dice]."""
-    go, _s = player(st, setup, looks)
-    return [go(x) for x in seeds]
 
 
 def summed(rows):
@@ -915,7 +950,7 @@ def summed(rows):
 def _leg_job(at):
     """One run through the leg."""
     opt, run = _JOB["options"][at], _JOB["runs"][at]
-    ns, hard, boss, (looks, rehearse) = _JOB["ns"], _JOB["hard"], _JOB["boss"], _JOB["looks"]
+    ns, hard, boss, (looks, practices) = _JOB["ns"], _JOB["hard"], _JOB["boss"], _JOB["looks"]
     plplan.reset()
     of = opt["of"]                               # its keys in the leg's shared states
     back = {v: k for k, v in of.items()}
@@ -926,11 +961,11 @@ def _leg_job(at):
         st, teams, flags = _JOB["states"][n]
         st = dict(st, pokemon=dict(st["pokemon"], **{of[k]: dict(st["pokemon"][of[k]], **opt["rec"][k]) for k in opt["keys"]}),
                   copies=opt["copies"])
-        pick._start(st, keys, teams[v(n)], flags[v(n)], {k: st["moves"][k] for k in keys})
+        pick._start(st, keys, teams[v(n)], flags[v(n)], {of[k]: opt["pool"][k] for k in opt["keys"]})
         return st, teams[v(n)], flags[v(n)]
     st, boss_keys, flags = seat(hard)
     moves = {of[k]: list(opt["moves"][k]) for k in opt["keys"]}
-    slots = plteam.Slots(st, keys, opt["M"])
+    slots = plteam.Slots(dict(st, moves=moves), keys, opt["M"])
     make = lambda team: pick.with_items(st, team, {k: moves[k] for k in team})
     t0, how, tried, hints = time.time(), "kept", [], {}
     setup = None
@@ -944,11 +979,13 @@ def _leg_job(at):
             setup = first._replace(lead=collections.Counter(r[3] for r in rows).most_common(1)[0][0])
     if setup is None:
         how, sixes = "raced", ([last] if last else []) + [[of[k] for k in s] for s in opt["sixes"]]
-        plan = RACE["boss" if boss else "ordinary"]
+        plan = RACE["planned" if boss and practices else "boss" if boss else "ordinary"]
         best = pick.race(st, sixes, slots, moves, Here, seed=run.number, log=lambda *_a: None,
                          how=dict(plan, top=plan["top"] + 1), make=make)
         setup, hints = best[0], {}
         tried = [[opt["rec"][back[k]]["area"] for k in s.team] for s in best[1:4]]
+        if boss and practices:
+            setup, _changes = pick.tune(st, setup, Here, run.number, log=lambda *_a: None)
     took = {"pick": round(time.time() - t0, 2)}
     of_area = lambda k: opt["rec"][back[k]]["area"]
     given = {}
@@ -975,10 +1012,10 @@ def _leg_job(at):
         now = setup if n == hard and not step else led(make_again(st, setup, stay))
         dice = int(plrun.luck(run.number, f["slug"], "fight") * 1_000_000)
         many, t1 = MEASURE["boss" if boss else "ordinary"], time.time()
-        go, s = player(st, now, looks, rehearse and boss)
-        planned = rehearse and (boss or sum(go(x)["deaths"] for x in range(43_000, 43_000 + TRIAL)) > HARD * TRIAL)
+        go, s = player(st, now, looks, practices if boss else 0)
+        planned = bool(practices) and (boss or sum(go(x)["deaths"] for x in range(43_000, 43_000 + TRIAL)) > HARD * TRIAL)
         if planned and not boss:
-            go, s = player(st, now, looks, True)
+            go, s = player(st, now, looks, practices)
         took["ready"], t1 = round(time.time() - t1, 2), time.time()
         real, tries = go(dice), 1
         won = real["won"]
@@ -994,9 +1031,11 @@ def _leg_job(at):
         again = now
         if not won and step:
             setup = again = anew(st, dead)
-            go, _s = player(st, again, looks, planned)
+            go, _s = player(st, again, looks, practices if planned else 0)
         for k in now.team + again.team:
-            given[of_area(k)] = (opt["rec"][back[k]]["path"], opt["rec"][back[k]]["evolved_with"])
+            rec = opt["rec"][back[k]]
+            taught = [rec["by_machine"][m] for m in dict(zip(now.team + again.team, now.moves + again.moves))[k] if m in rec["by_machine"]]
+            given[of_area(k)] = (rec["path"], [*rec["evolved_with"], *taught])
         while not real["won"] and tries < TRIES:
             real, tries = go(dice + 7919 * tries), tries + 1
         fell = [of_area(k) for k, left in zip(again.team, real["left"]) if left[0] <= 0] if real["won"] else []
@@ -1015,7 +1054,8 @@ def _leg_job(at):
                 "beats": opt["beats"] if not step else None, "others": tried if not step else None}
         if boss and WITHOUT and len(ns) == 1:
             t0 = time.time()
-            line["without"] = without(st, now, slots, make)
+            settled = dict(moves, **{k: list(m) for k, m in zip(now.team, now.moves)})
+            line["without"] = without(st, now, slots, lambda team: pick.with_items(st, team, {k: settled[k] for k in team}))
             took["without"] = round(time.time() - t0, 2)
         dead |= set(fell)
         line["took"], took = took, {}
@@ -1033,10 +1073,12 @@ def make_again(st, setup, stay):
 
 def without(st, setup, slots, make):
     """[how much worse the fight goes, in worth, faints and wins, with each
-    member swapped for the best the box has instead of it]."""
+    member swapped for the best the box has instead of it]. `make` gives both
+    sixes their items by the same rule."""
     dice = range(SWAPPED, SWAPPED + WITHOUT)
-    with_ = played(st, setup, dice, plfast.LOOKS)
-    base, out = summed(with_), []
+    # Each fight is led by whoever looks best for it, on both sides alike.
+    goes = lambda team: np.mean([r[:3] for r in pick._race_job((make(team), dice, {}))[0]], 0)
+    base, out = goes(setup.team), []
     for i, k in enumerate(setup.team):
         rest = [x for x in setup.team if x != k]
         used = {slots.slot_of[x] for x in setup.team}
@@ -1053,11 +1095,8 @@ def without(st, setup, slots, make):
         if best is None:
             out.append(None)
             continue
-        rows, _h = pick._race_job((make(tuple(best[1])), range(SWAPPED, SWAPPED + WITHOUT), {}))
-        n = len(rows)
-        out.append({"worth": round(base["worth"] - sum(r[0] for r in rows) / n, 3),
-                    "faints": round(sum(r[2] for r in rows) / n - base["faints"], 2),
-                    "won": round(base["won"] - sum(r[1] for r in rows) / n, 2),
+        worth, won, faints = goes(tuple(best[1])) - base
+        out.append({"worth": round(-worth, 3), "faints": round(faints, 2), "won": round(-won, 2),
                     "for": st["pokemon"][best[2]]["area"]})
     return out
 
@@ -1093,7 +1132,8 @@ def _play_leg(ns, runs, looks, procs, back):
         _JOB.update(paper=papers, runs=runs, hard=hard, ns=ns, boss=boss, looks=looks)
         with plplan.fork_pool(procs, plplan.ROOM) as p:
             opts = p.map(_options_job, range(len(runs)))
-        # The runs' members, each Pokemon with its four moves once.
+        # The runs' members, each Pokemon with its four moves once, and with
+        # every move a boss's six may be tuned to.
         shared, records = {}, []
         for o in opts:
             o["of"] = {}
@@ -1105,8 +1145,10 @@ def _play_leg(ns, runs, looks, procs, back):
                     tag += "+"
                 if tag not in shared:
                     shared[tag] = f"p{len(records)}"
-                    records.append(dict(r, moves=list(o["moves"][k])))
+                    records.append(dict(r, moves=[]))
                 o["of"][k] = shared[tag]
+                mine = records[int(shared[tag][1:])]["moves"]
+                mine += [m for m in o["pool"][k] if m not in mine]
         t1 = time.time()
         states = leg_states(ns, records)
         t2 = time.time()
