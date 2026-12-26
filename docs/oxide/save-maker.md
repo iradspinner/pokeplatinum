@@ -11,6 +11,8 @@ python3 -m tools.oxide.savemaker.test_savemaker             # reads made saves b
 pip install py-desmume==0.0.9
 python3 -m tools.oxide.savemaker.checks --sheets /tmp/seen [part of a name ...]  # about 250 checks, 25 minutes
 python3 -m tools.oxide.savemaker.roads --jobs 3             # walks the mandatory fights, 42 map crossings, about half an hour
+python3 -m tools.oxide.savemaker.places --jobs 4 --log /tmp/places [place ...]   # every place entered, everybody met, every door used
+python3 -m tools.oxide.savemaker.journey --saves /tmp/journey   # one save from a new game to the Hall of Fame
 python3 -m tools.oxide.savemaker.walls                      # trainers who could seal the road, no emulator
 python3 -m tools.oxide.savemaker.pictures /tmp/pics [name]  # the screens a person should look at
 python3 -m tools.oxide.savemaker.smooth [name]              # the smoothed overworld against the plain one, 1 minute
@@ -40,6 +42,20 @@ the game's own collision map, takes ledges, stairs, lifts and warps, uses field
 moves, pushes boulders, and beats who stops it. With a partner following it
 does not Surf or climb, as the game refuses both. Every check also watches the
 game's memory, and a crash or a damaged heap is a failure.
+
+## The two long walks
+
+Both are for the audit before an alpha (Ian, 2026-12-25). `places.py` enters
+every place a run can enter, at the end of the split that opens it and again
+before the League for whoever was missing. It speaks to everybody, reads every
+sign and leaves by every door. `--part 1/3` shares the places between machines,
+and a place with a file in the `--log` folder is not played twice.
+
+`journey.py` starts from a cartridge nobody has played and walks the story on
+one save that only the game has written. It saves and loads at every stop of
+`story.PATH`, keeps each stop's save, and `--from wake` goes on from one. The
+story replay only tells it whom to see next. Where it cannot find the way, it is
+carried there and says so, and those places need a look by other means.
 
 ## What to know before trusting a result
 

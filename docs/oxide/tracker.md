@@ -8,6 +8,8 @@ The one home of open work (Ian, 2026-10-13). Every session adds its items here a
 
 **What must happen before the alpha starts** is on one page Ian opens, [Road to Alpha 1](https://claude.ai/artifact/22dA67cv36Fiin8LZDmh6t) (Ian asked for it on 2026-12-24): his part, Claude's, the cleanup, the small calls, launch day in order, and what is parked. The detail of each item stays here. A session that finishes or adds something bearing on the alpha updates both.
 
+**The final audit** (Ian, 2026-12-25, "The full audit, all twelve checks"): it starts once the approved builds are on `oxide`, which then takes only the audit's own fixes until the alpha. [The plan](https://claude.ai/artifact/VgUkMht8mcWJ4b4izYz1a2) has the checks; its players are in `self-test.md` and `save-maker.md`.
+
 **The road to alpha 1**, Ian's timeline of 2026-10-29 (steps 1 to 13, 17 and 18 of the old road are done; `alpha-readiness.md` keeps their record):
 
 | Step | What | Who | Status |

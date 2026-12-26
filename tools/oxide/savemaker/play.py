@@ -35,6 +35,7 @@ FOLLOW_PLAYER = 48              # MOVEMENT_TYPE_FOLLOW_PLAYER
 FIELD_OBJECTS = 0x38
 CONTEXT = multiprocessing.get_context("spawn")       # an emulator does not survive a fork
 STEP = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
+OTHER_WAY = {"up": "down", "down": "up", "left": "right", "right": "left"}
 
 
 @functools.lru_cache(maxsize=None)
@@ -96,16 +97,12 @@ class Game:
         self.lay, self.shots, self.snaps, self.heard, self._ram_at = savefile._vars_layout(), [], {}, [], None
         self.fought, self.parties, self.sent, self.hurt = [], {}, 0, None
         self.folder = tempfile.mkdtemp(prefix="savemaker-")
-        rom, sav = os.path.join(self.folder, f"play{os.getpid()}.nds"), os.path.join(self.folder, "made.sav")
+        rom = os.path.join(self.folder, f"play{os.getpid()}.nds")
         os.symlink(ROM, rom)
-        with open(sav, "wb") as f:
-            f.write(data)
         self.emu = DeSmuME()
         translate(self.emu)
         self.emu.open(rom, False)
-        if not self.emu.backup.import_file(sav):
-            raise RuntimeError("the emulator refused the save")
-        self.emu.reset()
+        self.load(data)
         self.emu.volume_set(0)
 
     def __enter__(self):
@@ -113,6 +110,18 @@ class Game:
 
     def __exit__(self, *_):
         shutil.rmtree(self.folder, ignore_errors=True)
+
+    def load(self, data):
+        """Turns the console on with this save in the cartridge, or with one
+        nobody has played for None. A process can only hold one emulator, so a
+        second save goes into the same one."""
+        if data is not None:
+            sav = os.path.join(self.folder, "made.sav")
+            with open(sav, "wb") as f:
+                f.write(data)
+            if not self.emu.backup.import_file(sav):
+                raise RuntimeError("the emulator refused the save")
+        self.emu.reset()
 
     def run(self, frames):
         for i in range(frames):
@@ -144,10 +153,11 @@ class Game:
         self.press("b")
         self.run(250)
 
-    def save(self):
-        """Saves through the start menu, over the made save."""
+    def save(self, rows=4):
+        """Saves through the start menu, over the made save. SAVE is the fifth
+        row once the player has a Pokedex, a team and a bag."""
         self.press("x", after=60)
-        for _ in range(4):
+        for _ in range(rows):
             self.press("down", after=20)
         for _ in range(3):
             self.press("a", after=150)

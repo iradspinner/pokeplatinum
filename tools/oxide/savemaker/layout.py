@@ -33,12 +33,13 @@ FIELDS = {
     "RecordMixedRNG": ["playerName"],
     "BattleContext": ["battleMons[0].curHP", "battleMons[1].curHP", "battleMons[0].maxHP", "battleMons[1].species",
                       "battleMons[1].personality", "battleMons[1].type2"],
+    "FieldSystem": ["menuCursorPos"],
     "PCBoxes": ["currentBoxID", "boxMons", "names", "wallpapers"],
 }
 HEADERS = ["system_data.h", "save_player.h", "bag.h", "poketch.h", "field_overworld_state.h", "pokedex.h",
            "savedata_misc.h", "game_records.h", "pc_boxes.h", "struct_defs/player_data.h", "struct_defs/daycare.h", "mail.h",
            "struct_defs/special_encounter.h", "record_mixed_rng.h",
-           "battle/battle_context.h"]
+           "battle/battle_context.h", "field/field_system.h"]
 
 
 @functools.lru_cache(maxsize=1)
