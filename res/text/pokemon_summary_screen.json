@@ -895,6 +895,22 @@
     {
       "id": "PokemonSummary_Text_RibbonMaxNumber",
       "en_US": "{STRVAR_1 52, 0, 0}"
+    },
+    {
+      "id": "PokemonSummary_Text_PageTitleStats",
+      "en_US": "POKéMON STATS"
+    },
+    {
+      "id": "PokemonSummary_Text_PageTitleIVs",
+      "en_US": "POKéMON IVs"
+    },
+    {
+      "id": "PokemonSummary_Text_PromptShowStats",
+      "en_US": "STATS"
+    },
+    {
+      "id": "PokemonSummary_Text_PromptShowIVs",
+      "en_US": "IVs"
     }
   ]
 }
