@@ -645,10 +645,11 @@ def check_team_sheet(results):
                 short.append(f"{fg} on {bg} {ratio(tok[fg], tok[bg]):.1f}")
     results.append(("the team sheet's type tints and its paper keep text at WCAG's 4.5:1",
                     bool(m) and bool(tok) and not short, "; ".join(short) or f"{len(tok)} tokens"))
+    flags = open(os.path.join(ui, "aiflags.js"), encoding="utf-8").read()
     classes = os.path.join(model.repo_root(), "res", "trainers", "classes")
     results.append(("trainer sprites come from res/trainers/classes, and the AI flags are a fixed grid",
                     os.path.isfile(os.path.join(classes, "leader_roark", "front.png"))
-                    and "/api/trainer-sprite/" in page and "const AI_GRID = [" in page
+                    and "/api/trainer-sprite/" in page and "const AI_GRID = [" in flags and 'src="aiflags.js"' in page
                     and 'class="aigrid"' in page, ""))
 
 

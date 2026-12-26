@@ -9,6 +9,7 @@
 <!-- Blocking on purpose: it pins a chosen scheme before the first paint. -->
 <script src="theme.js"></script>
 <script src="typechart.js" defer></script>
+<script src="aiflags.js"></script>
 <style>
 /* A cold instrument, not a dashboard. Every colour comes from theme.css, where
    each hue has one meaning: teal is probability mass, pink is place, gold is
@@ -3558,31 +3559,10 @@ function drawTrainer() {
 // use has its own cell in its own place, lit when the trainer has it, so a
 // team's AI reads at a glance. Double battle is the grid's last cell. A wild
 // battle's flags (roaming, the Safari Zone, the catch tutorial) and unused
-// bits appear only on a trainer that sets them.
-const AI_GRID = ["AI_FLAG_BASIC", "AI_FLAG_EVAL_ATTACK", "AI_FLAG_EXPERT",
-  "AI_FLAG_SETUP_FIRST_TURN", "AI_FLAG_RISKY", "AI_FLAG_PRIORITIZE_EXTREMES",
-  "AI_FLAG_BATON_PASS", "AI_FLAG_TAG_STRATEGY", "AI_FLAG_CHECK_HP",
-  "AI_FLAG_WEATHER", "AI_FLAG_HARRASSMENT", "DOUBLE"];
-// Each icon a few strokes in the text colour, so it follows the cell.
-const AI_ICON = {
-  AI_FLAG_BASIC: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/>',
-  AI_FLAG_EVAL_ATTACK: '<path d="M5 19l4-4M7 17l2 2M14.5 4.5L20 4l-.5 5.5L9 20l-5-5z"/>',
-  AI_FLAG_EXPERT: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5l-5.3 2.9 1.2-6-4.5-4.1 6-.7z"/>',
-  AI_FLAG_SETUP_FIRST_TURN: '<circle cx="12" cy="12" r="9"/><path d="M12 16.5v-9M8.5 11L12 7.5l3.5 3.5"/>',
-  AI_FLAG_RISKY: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01M12 12h.01" stroke-width="3"/>',
-  AI_FLAG_PRIORITIZE_EXTREMES: '<path d="M4 6v12M20 6v12M7 12h10M10 9l-3 3 3 3M14 9l3 3-3 3"/>',
-  AI_FLAG_BATON_PASS: '<path d="M4 8h13M14 5l3 3-3 3M20 16H7M10 13l-3 3 3 3"/>',
-  AI_FLAG_TAG_STRATEGY: '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M11 20c0-3 2.2-5 5-5s5 2 5 5"/>',
-  AI_FLAG_CHECK_HP: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
-  AI_FLAG_WEATHER: '<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11.5 3.3 3.3 0 0 0 7 18z"/>',
-  AI_FLAG_HARRASSMENT: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
-  DOUBLE: '<rect x="3" y="8" width="10" height="10" rx="2"/><rect x="11" y="5" width="10" height="10" rx="2"/>',
-};
-const AI_OTHER = '<path d="M5 21V4h11l-2 4 2 4H5"/>';
+// bits appear only on a trainer that sets them. The order and the pictures are
+// aiflags.js, which OxiDex Live draws from too.
 const aiLabel = f => f === "DOUBLE" ? "Double battle"
   : f === "AI_FLAG_HARRASSMENT" ? "Harassment" : f === "AI_FLAG_CHECK_HP" ? "Check HP" : flagLabel(f);
-const aiIcon = f => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
-  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${AI_ICON[f] || AI_OTHER}</svg>`;
 
 function battleCard() {
   const d = TRDETAIL, t = TREDIT, party = t.party || [], on = new Set(t.ai_flags || []);

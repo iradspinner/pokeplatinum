@@ -263,7 +263,8 @@ def _team(stem, _stamp):
             "ability": b["ability"], "nature": b["nature"],
             "moves": [{"name": x, "type": _move_types().get(x)} for x in b["moves"]],
             "speed": _speed(m["stats"]["speed"], m["iv"], m["file"]["level"], b["nature"]) if m["stats"] else None})
-    return {"label": d["label"], "stem": stem, "sprite": d["sprite"], "double": d["double_battle"], "members": members}
+    return {"label": d["label"], "stem": stem, "sprite": d["sprite"], "double": d["double_battle"], "members": members,
+            "ai": d["ai_flags"]}
 
 
 def team(constant):
@@ -1165,7 +1166,7 @@ def text(v):
         out += ["", f"NEXT: {n['label']}, {n['place']}" + (", a double battle" if n["double"] else "")
                 + (", each place from one of these two teams" if n["mixed"] else ", one of these teams" if n["hidden"] else "")]
         for t in n["teams"]:
-            out += [f"  {t['label']}"] + ["    " + _line(m) for m in t["members"]]
+            out += [f"  {t['label']}, AI flags: " + (", ".join(x[8:].replace("_", " ").title() for x in t["ai"]) or "none")] + ["    " + _line(m) for m in t["members"]]
         out += ["  then " + "; ".join(f"{f['label']} (ace {f['ace']})" for f in v["after"])] if v["after"] else []
     p = v["place"]
     if p:
