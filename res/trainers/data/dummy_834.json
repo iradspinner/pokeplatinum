@@ -24,7 +24,7 @@
                 "MOVE_KNOCK_OFF"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_ADAMANT",
+            "nature": "NATURE_BRAVE",
             "ball_seal": 0,
             "ability": 3,
             "gender": "male"
@@ -58,7 +58,7 @@
                 "MOVE_SUCKER_PUNCH"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_ADAMANT",
+            "nature": "NATURE_LONELY",
             "ball_seal": 0,
             "ability": 0,
             "gender": null
@@ -92,7 +92,7 @@
                 "MOVE_VOLT_SWITCH"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_TIMID",
+            "nature": "NATURE_HASTY",
             "ball_seal": 0,
             "ability": 0,
             "gender": null

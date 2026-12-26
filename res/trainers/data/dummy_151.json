@@ -1,34 +1,73 @@
 {
-    "name": "Angelica",
-    "class": "TRAINER_CLASS_SWIMMER_FEMALE",
+    "name": "Nima",
+    "class": "TRAINER_CLASS_BATTLE_GIRL",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_TAG_STRATEGY"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_RATTATA",
+            "species": "SPECIES_CHIMECHO",
             "form": 0,
-            "level": 5,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 60,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_AURA_SPHERE",
+                "MOVE_PSYCHIC",
+                "MOVE_HELPING_HAND",
+                "MOVE_YAWN"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_BOLD",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_BLASTOISE",
+            "form": 0,
+            "level": 61,
+            "item": "ITEM_WHITE_HERB",
+            "moves": [
+                "MOVE_SHELL_SMASH",
+                "MOVE_AURA_SPHERE",
+                "MOVE_MUDDY_WATER",
+                "MOVE_DARK_PULSE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_MIENSHAO",
+            "form": 0,
+            "level": 62,
+            "item": "ITEM_BLACK_BELT",
+            "moves": [
+                "MOVE_FAKE_OUT",
+                "MOVE_AURA_SPHERE",
+                "MOVE_POISON_JAB",
+                "MOVE_U_TURN"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_NAIVE",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
         }
     ],
     "messages": [
         {
-            "type": "TRMSG_PRE_BATTLE",
-            "garbage": 43
-        },
-        {
             "type": "TRMSG_DEFEAT",
-            "garbage": 9
-        },
-        {
-            "type": "TRMSG_POST_BATTLE",
-            "garbage": 26
+            "en_US": [
+                "Quiet now. The better side won.\n"
+            ]
         }
     ]
 }

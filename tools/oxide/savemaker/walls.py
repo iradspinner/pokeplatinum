@@ -5,7 +5,8 @@
 A trainer who sees the player walks up to them and stays there, beaten, until
 the map is left. In a passage one tile wide that seals it. For every tile a
 trainer can see, this moves the trainer up to a player standing on it and asks
-the field model (balance/required.py) which ways off the map are lost.
+the field model (balance/required.py) which ways off the map are lost, or
+which of the places in GOALS.
 
 It found PI Carlos on Route 214 and the first grunt in drained Lake Valor.
 """
@@ -21,9 +22,14 @@ KNOWN = {
 }
 
 
+# Places on a map the player has to reach, as an exit is.
+GOALS = {"ROUTE_224": {(908, 492): "the stone tablet"}}
+
+
 def exits(field):
-    """{tile: the way off the map it is}."""
+    """{tile: the way off the map it is, or the place to reach}."""
     out = {(w["x"], w["z"]): w["dest_header_id"].replace("MAP_HEADER_", "") for w in world.events(field.header)["warp_events"]}
+    out.update(GOALS.get(field.header, {}))
     if field.tiles.overworld:
         for _, name, *ends in required.CROSSINGS:
             for part in "|".join(ends).split("|") if name == field.header else []:

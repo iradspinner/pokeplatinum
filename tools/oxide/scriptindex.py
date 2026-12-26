@@ -117,6 +117,7 @@ WRITE_PARAMS = {
 TRAINER_CMDS = {
     "StartTrainerBattle": ("enemyTrainer1", "enemyTrainer2"),
     "StartTagBattle": ("partnerTrainer", "enemyTrainer1", "enemyTrainer2"),
+    "StartPickedTagBattle": ("partnerTrainer", "enemyTrainer1", "enemyTrainer2"),
     "StartFirstBattle": ("trainerID",),
 }
 STATIC_CMDS = {

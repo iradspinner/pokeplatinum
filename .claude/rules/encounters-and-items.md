@@ -72,13 +72,17 @@ Ian's standing rulings, as they hold today.
   split.
 - **Mints and Bottle Caps come from optional bosses only**, because they make
   every run's Pokemon the same: one random Mint from Dahlia, one from the
-  restaurant's meal, and three Bottle Caps from Argenta. No Gold Bottle Cap is
+  restaurant's meal, one that raises Speed from Marley (Ian, 2026-12-25), and
+  three Bottle Caps from Argenta. No Gold Bottle Cap is
   obtainable. Placing another needs Ian's word.
 - **An optional fight with a strong prize leaves with its split's Leader** (Ian,
   2026-12-25) where he has named it: Dahlia, Darach and the maids at Wake,
   Thorton and Argenta at Byron, the restaurant's meals at Volkner, Mira at
-  Fantina. It says so in advance, and one beaten in time stays
-  (`docs/oxide/expiring-fights.md`).
+  Fantina. Seven prizes sit with travelling trainers for the same reason:
+  Eviolite until Gardenia; Assault Vest, the Ability Patch and Aura Sphere with
+  Outrage until Cyrus falls in the Distortion World; Weakness Policy, Eject
+  Button and Red Card until Volkner. Each says so in advance, and a prize the
+  Bag refused can still be fetched (`docs/oxide/expiring-fights.md`).
 - A trainer's reward, held item or TM, is given automatically straight after
   the win, not on talking to the trainer again.
 - The Game Corner sells its gated TMs and what else it sold before, with no

@@ -13,7 +13,7 @@
             "species": "SPECIES_TORKOAL",
             "form": 0,
             "level": 58,
-            "item": "ITEM_HEAT_ROCK",
+            "item": "ITEM_SHUCA_BERRY",
             "moves": [
                 "MOVE_LAVA_PLUME",
                 "MOVE_EARTH_POWER",

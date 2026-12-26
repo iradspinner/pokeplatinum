@@ -626,8 +626,178 @@ def volkner_double(game):
         game, "LANTURN and VIKAVOLT!", "the Beacon Badge from Volkner.") + [("you can walk on", game.free())]
 
 
+# The end of Route 224 (Ian, 2026-12-25; docs/oxide/marley-build.md): three Pokemon each,
+# picked on the Battle Frontier's screen, and the party of six put back together after it.
+BLAZE = ["MOVE_ERUPTION", "MOVE_HEAT_WAVE", "MOVE_EARTH_POWER"]
+FRAIL = [("SPECIES_KOFFING", ["MOVE_TACKLE"], None, 30), ("SPECIES_PONYTA", ["MOVE_TACKLE"], None, 40), ("SPECIES_MAGIKARP", ["MOVE_SPLASH"])]
+SIX = [("SPECIES_MEWTWO", BLAZE, "ABILITY_MOLD_BREAKER"), *FRAIL[:2], ("SPECIES_LUGIA", BLAZE, "ABILITY_MOLD_BREAKER"),
+       ("SPECIES_HO_OH", BLAZE, "ABILITY_MOLD_BREAKER"), FRAIL[2]]
+AT_TABLET = ("cynthia", "route_224", 901, 496, "right")
+WON_ROAD = [("TRAINER_DUMMY_125", 1), ("FLAG_UNK_0x0A71", 1), ("FLAG_TRAVELED_WITH_MARLEY", 1)]
+WON_THREE = WON_ROAD + [("TRAINER_RILEY_ROUTE_224", 1), ("TRAINER_BUCK_ROUTE_224", 1), ("VAR_ROUTE_224_STATE", 2)]
+
+
+def to_picking(game, who="RILEY"):
+    """Through Marley's call and up to the picking screen, by saying yes."""
+    road = Road(game, "ROUTE_224", "Barry")
+    road.travel({(904, 496)})
+    road.travel({(910, 493)} if who == "RILEY" else {(911, 494)})
+    game.step("up")
+    for _ in range(40):
+        game.press("a", after=50)
+        game.listen()
+        if game.said("Choose Pok\u00e9mon and confirm."):
+            break
+    game.run(60)
+
+
+def pick(game, *slots):
+    at = 0
+    for slot in slots:
+        for way, count in (("down", slot // 2 - at // 2), ("up", at // 2 - slot // 2), ("right", slot % 2 - at % 2), ("left", at % 2 - slot % 2)):
+            for _ in range(count):
+                game.press(way, after=10)
+        at = slot
+        game.press("a", after=40)
+        game.press("a", after=60)
+        game.shot()
+
+
+def health(game):
+    return [(m["species"][8:], *m["hp"]) for m in game.look()["party"]]
+
+
+@check("three each at the tablet, won with one of the picks lost", AT_TABLET + ("SPECIES_TURTWIG", 0, SIX, 100), undo=WON_ROAD, quick=True)
+def three_each(game):
+    before = health(game)
+    to_picking(game)
+    pick(game, 5, 3, 0)
+    game.press("a", after=60)           # the cursor has gone to CONFIRM
+    game.forget()
+    hit = []
+    for _ in range(150):                # Magikarp opens, and the battle takes its course until it falls
+        battle = game.battle()
+        if battle:
+            hit = [m["hp"] for m in battle["player_party"] if m]
+            if hit[0][0] == 0:
+                break
+        game.press("a", after=30)
+    fallen = len(hit) == 3 and hit[0][0] == 0
+    game.fight(shots=True)
+    after = health(game)
+    return [(f"three went in, Magikarp first and down: {hit}", fallen and hit[0][1] == before[5][2]),
+            (f"they are fought together: {game.fought}", game.fought == ["TRAINER_RILEY_ROUTE_224", "TRAINER_BUCK_ROUTE_224"]),
+            ("both are recorded as beaten", all(game.beaten(t) for t in game.fought)),
+            (f"the six are in their old order: {after}", [m[0] for m in after] == [m[0] for m in before]),
+            ("Magikarp is down and the two at home were healed and unharmed", after[5][1] == 0 and all(after[i][1] == after[i][2] for i in (1, 2, 4)))
+            ] + ask(game, "They moved as one", "I think it\u2019s waiting for you") + [("you can walk on", game.free())]
+
+
+@check("three each at the tablet, lost with three left out", AT_TABLET + ("SPECIES_TURTWIG", 0, SIX[:1] + FRAIL + SIX[3:5], 20), undo=WON_ROAD, quick=True)
+def three_lost(game):
+    to_picking(game, "BUCK")
+    pick(game, 1, 2, 3)
+    game.press("a", after=60)
+    game.forget()
+    fought = game.fight(hurry=False, shots=True)
+    return [(f"both battle: {fought}", len(fought) == 2), ("neither is recorded as beaten", not any(game.beaten(t) for t in fought)),
+            ("the player is off the road", game.where()[0] != header("route_224")), (f"the six are in their old order: {health(game)}",
+             [m[0] for m in health(game)] == ["MEWTWO", "KOFFING", "PONYTA", "MAGIKARP", "LUGIA", "HO_OH"])] + ask(game, "blacked out")
+
+
+@check("three each at the tablet, called off on the picking screen", AT_TABLET + ("SPECIES_TURTWIG", 0, SIX, 100), undo=WON_ROAD)
+def three_off(game):
+    to_picking(game)
+    pick(game, 2)
+    for _ in range(3):
+        game.press("b", after=60)
+    game.talk()
+    return [("no battle", not game.fought), ("you can walk on", game.free()), ("Riley is not beaten", not game.beaten("TRAINER_RILEY_ROUTE_224")),
+            (f"the six are as they were, healed: {health(game)}", all(now == most for _, now, most in health(game)))]
+
+
+@check("the tablet turns away a pick of two", AT_TABLET + ("SPECIES_TURTWIG", 0, SIX, 100), undo=WON_ROAD)
+def three_short(game):
+    to_picking(game)
+    pick(game, 2, 0)
+    for _ in range(3):              # below the last of the party stands CONFIRM
+        game.press("down", after=10)
+    game.shot()
+    game.press("a", after=60)
+    game.shot()
+    game.listen()
+    return ask(game, "Three Pok\u00e9mon are needed") + [("no battle begins", not game.battle() and not game.free())]
+
+
+def thank(game, name=True):
+    """Writes the letter under the cursor on the tablet, or leaves it bare, and
+    stays with the scene until the map is free again or a nickname is asked."""
+    Road(game, "ROUTE_224", "Barry").travel({(908, 492)})
+    game.step("up")
+    game.press("a", after=60)
+    for _ in range(12):
+        game.listen()
+        game.shot()
+        if game.said("BACK") or game.said("OK"):
+            break
+        game.press("a", after=90)
+    game.run(120)
+    game.shot()
+    if name:
+        game.press("a", after=30)
+    game.press("start", after=30)
+    game.press("a", after=200)
+    game.shot()
+
+
+@check("the tablet, and Shaymin joins", AT_TABLET + ("SPECIES_TURTWIG", 0, SIX[:5], 71), undo=WON_THREE + [("FLAG_TRAVELED_WITH_MIRA", 1)], quick=True)
+def shaymin_joins(game):
+    thank(game)
+    for _ in range(40):
+        game.listen()
+        game.shot()
+        if game.said("nickname"):
+            break
+        game.press("a", after=90)
+    for _ in range(4):              # the question about a nickname types itself out first
+        game.press("b", after=60)
+    game.talk(key="b")
+    new = game.look()["party"][-1]
+    return ask(game, "Marley: Thank you", "was joined by") + [
+        (f"Shaymin at 71 with Seed Flare: {new['species']} {new['level']} {new['moves']} from {new['met_location']}",
+         (new["species"], new["level"], new["moves"][0], new["met_location"]) == ("SPECIES_SHAYMIN", 71, "Seed Flare", "Flower Paradise")),
+        ("the Gracidea", game.count("ITEM_GRACIDEA") == 1), ("you can walk on", game.free())]
+
+
+@check("the tablet with a full party, and Shaymin waits", AT_TABLET + ("SPECIES_TURTWIG", 0, SIX, 71), undo=WON_THREE, quick=True)
+def shaymin_waits(game):
+    thank(game)
+    game.talk()
+    return [("the party is as it was", [m["species"] for m in game.look()["party"]] == [m[0] for m in SIX]), ("you can walk on", game.free()),
+            ("Shaymin stands there", 16 in game.objects()), ("it has not joined", not game.flag("FLAG_CAUGHT_SHAYMIN"))]
+
+
+@check("Shaymin joins later, once there is room", AT_TABLET + ("SPECIES_TURTWIG", 0, SIX[:2], 71),
+       undo=WON_THREE + [("FLAG_WROTE_ON_ROUTE_224_TABLET", 1)], quick=True)
+def shaymin_later(game):
+    alone = [i for i in (21, 24, 25, 26) if i in game.objects()]
+    Road(game, "ROUTE_224", "Barry").meet("SHAYMIN")
+    return [(f"nobody else is left there: {alone}", not alone), ("it has joined", [m["species"] for m in game.look()["party"]][2:] == ["SPECIES_SHAYMIN"]),
+            ("it is gone from the tablet", 16 not in game.objects()), ("you can walk on", game.free())]
+
+
+@check("two Pokemon are enough for the three each", AT_TABLET + ("SPECIES_TURTWIG", 0, SIX[3:5], 100), undo=WON_ROAD, quick=True)
+def three_with_two(game):
+    to_picking(game)
+    pick(game, 1, 0)
+    game.press("a", after=60)
+    fought = game.fight(shots=True)
+    return [(f"both battle: {fought}", len(fought) == 2), (f"the two are in their old order: {health(game)}", [m[0] for m in health(game)] == ["LUGIA", "HO_OH"])
+            ] + ask(game, "They moved as one") + [("you can walk on", game.free())]
+
+
 # Rotom's TV by the clock, which the emulator takes from this process's own.
-CLOCK = {}
+CLOCK = {"the Gracidea by day": 12, "the Gracidea by night": 22}
 for _hour, _stop, _wakes in ((23, "fantina", False), (12, "maylene", False), (19, "maylene", False),
                              (20, "maylene", True), (2, "maylene", True)):
     _name = f"Rotom's TV at {_hour}:00 after {_stop.title()}"

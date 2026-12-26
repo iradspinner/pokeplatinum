@@ -429,12 +429,12 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_WATER_STONE",
+            "id": "LOCALID_ITEM_PP_UP",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_ROUTE_213_WATER_STONE",
-            "script": 7084,
+            "script": 7051,
             "initial_dir": 0,
             "data": [],
             "movement_range_x": 0,
@@ -459,12 +459,12 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ITEM_PP_UP",
+            "id": "LOCALID_ITEM_WATER_STONE",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_ROUTE_213_PP_UP",
-            "script": 7051,
+            "script": 7084,
             "initial_dir": 0,
             "data": [],
             "movement_range_x": 0,

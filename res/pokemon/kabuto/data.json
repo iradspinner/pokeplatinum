@@ -97,7 +97,8 @@
             "MOVE_CONFUSE_RAY",
             "MOVE_MUD_SHOT",
             "MOVE_ICY_WIND",
-            "MOVE_SCREECH"
+            "MOVE_SCREECH",
+            "MOVE_LEECH_LIFE"
         ]
     },
     "evolutions": [

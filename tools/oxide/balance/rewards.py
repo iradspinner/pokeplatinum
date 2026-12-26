@@ -803,16 +803,30 @@ REHOMED = {
     "ITEM_TM72": ("TRAINER_LADY_MELISSA", "Avalanche, weak; reading 2.3"),
 }
 
-# Rewards whose trainer now first falls in a later split than the approved
-# table says. Route 219's tubers need Surf, which waits on Cyrus at Celestic
-# Town, so their Eject Button and Red Card come in Byron's split, not Wake's;
-# the census placed them in Wake's only while their teams sat at Wake's
-# levels (Byron's split's climb, 2026-10-31, docs/oxide/archive/splits/byron-split.md).
-RESPLIT = {"ITEM_EJECT_BUTTON": "Byron", "ITEM_RED_CARD": "Byron"}
-
 # Gifts whose giver now stands on another map: {reward: (split, map)}. TM55's
 # is Route 210 North's Black Belt, the one the player can reach (2026-12-22).
 REGIVEN = {"ITEM_TM55": ("Byron", "MAP_HEADER_ROUTE_210_NORTH")}
+
+# Prizes an optional trainer held until 2026-12-25, when Ian gave them to
+# trainers who are passing through and leave once their split's boss is beaten
+# (docs/oxide/expiring-fights.md): {reward: (split, map, note)}. Their own
+# scripts ask first and give the prize straight after the win, so each is a
+# gift here, under the flag of the trainer who held it (the Ability Patch
+# takes FLAG_UNUSED_0x0976, since Jose keeps his for TM64).
+PASSING = {
+    "ITEM_EVIOLITE": ("Gardenia", "MAP_HEADER_ROUTE_205_NORTH", "Idol Dolly (TRAINER_DUMMY_155)"),
+    "ITEM_ASSAULT_VEST": ("Galactic", "MAP_HEADER_ROUTE_229",
+                          "Cowgirl Jo and Rancher Hank, a double (TRAINER_DUMMY_156 and 157)"),
+    "ITEM_ABILITY_PATCH": ("Galactic", "MAP_HEADER_ROUTE_228",
+                           "Scientist Janus (TRAINER_DUMMY_150); the first of the game's two Ability Patches, Palmer giving the other"),
+    "ITEM_TM21": ("Galactic", "MAP_HEADER_ROUTE_225",
+                  "Aura Sphere; Battle Girl Nima and Dragon Tamer Blaise, a double (TRAINER_DUMMY_151 and 152)"),
+    "ITEM_TM70": ("Galactic", "MAP_HEADER_ROUTE_225",
+                  "Outrage; Battle Girl Nima and Dragon Tamer Blaise, a double (TRAINER_DUMMY_151 and 152)"),
+    "ITEM_WEAKNESS_POLICY": ("Volkner", "MAP_HEADER_SUNYSHORE_CITY", "Gentleman Percy (TRAINER_DUMMY_149)"),
+    "ITEM_EJECT_BUTTON": ("Volkner", "MAP_HEADER_ROUTE_222", "Clown Bingo, the circus's first act (TRAINER_DUMMY_158)"),
+    "ITEM_RED_CARD": ("Volkner", "MAP_HEADER_ROUTE_222", "Psychic Orsino, the circus's second act (TRAINER_DUMMY_165)"),
+}
 
 # Places the approved table filled that ADDED now fills with something better,
 # so their old row goes: {(map, what the place held in vanilla)}.
@@ -837,7 +851,8 @@ ADDED = [
         "2026-10-13 until then)"),
     Row("ITEM_ABILITY_PATCH", "1", "trainer", "Galactic", "MAP_HEADER_ROUTE_228", "", "",
         "TRAINER_ACE_TRAINER_JOSE", "",
-        "the game's one Ability Patch, a second reward from a six-Pokemon optional fight "
+        "the first of the game's two Ability Patches, Palmer giving the other (Ian, 2026-12-25), "
+        "a second reward from a six-Pokemon optional fight "
         "(Ian, 2026-10-13: in the Battle Zone)"),
     Row("ITEM_ABILITY_CAPSULE", "1", "ball", "HQ", "MAP_HEADER_GALACTIC_HQ_3F", "27,10", "", "", "",
         "the game's second Ability Capsule, a new ball in 3F west's locked room, past both of 3F "
@@ -904,13 +919,14 @@ def frozen_rows():
         old = next(r for r in rows if r.reward == it and r.kind == "trainer")
         h, _obj = trainer_objects()[_trainer_number(trainer_id)]
         rows[rows.index(old)] = old._replace(map=header(h), trainer_id=trainer_id, note=why)
-    for it, split in RESPLIT.items():
-        old = next(r for r in rows if r.reward == it and r.kind == "trainer")
-        rows[rows.index(old)] = old._replace(split=split)
     for it, (split, map_) in REGIVEN.items():
         old = next(r for r in rows if r.reward == it and r.kind == "gift")
         rows[rows.index(old)] = old._replace(split=split, map=map_)
     rows = [r for r in rows if (r.map, r.replaces) not in GIVEN_OVER] + ADDED
+    for it, (split, map_, who) in PASSING.items():
+        old = next(r for r in rows if r.reward == it and r.kind == "trainer")
+        rows[rows.index(old)] = old._replace(kind="gift", split=split, map=map_, replaces=it, trainer_id="",
+                                             note=f"{who}, gone once the split's boss is beaten (Ian, 2026-12-25)")
     rows.sort(key=lambda r: (si(r.split), r.kind, r.map, r.reward))
     return rows
 

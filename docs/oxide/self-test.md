@@ -77,4 +77,5 @@ assertions fails.
 - The battles use the plain background, an empty bag and no badges.
 
 `tools/oxide/check_battle_scripts.py` is a separate check that needs no
-emulator: it fails when a battle script is too long for its buffer.
+emulator: it fails when a battle script is too long for its buffer. The gate
+runs it at every landing (Ian, 2026-12-25).

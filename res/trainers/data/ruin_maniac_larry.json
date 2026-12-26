@@ -10,18 +10,72 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_AERODACTYL",
+            "species": "SPECIES_RELICANTH",
             "form": 0,
-            "level": 84,
-            "item": null,
+            "level": 67,
+            "item": "ITEM_DAMP_ROCK",
             "moves": [
-                "MOVE_IRON_HEAD",
-                "MOVE_STONE_EDGE",
-                "MOVE_THUNDER_FANG",
-                "MOVE_GIGA_IMPACT"
+                "MOVE_RAIN_DANCE",
+                "MOVE_HEAD_SMASH",
+                "MOVE_WATERFALL",
+                "MOVE_YAWN"
             ],
-            "iv_scale": 231,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_IMPISH",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_OMASTAR",
+            "form": 0,
+            "level": 67,
+            "item": "ITEM_MYSTIC_WATER",
+            "moves": [
+                "MOVE_SCALD",
+                "MOVE_ICE_BEAM",
+                "MOVE_ANCIENT_POWER",
+                "MOVE_EARTH_POWER"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_KABUTOPS",
+            "form": 0,
+            "level": 68,
+            "item": "ITEM_WIDE_LENS",
+            "moves": [
+                "MOVE_LIQUIDATION",
+                "MOVE_ROCK_SLIDE",
+                "MOVE_AQUA_JET",
+                "MOVE_LEECH_LIFE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_CRADILY",
+            "form": 0,
+            "level": 68,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_GIGA_DRAIN",
+                "MOVE_ANCIENT_POWER",
+                "MOVE_RECOVER",
+                "MOVE_SLUDGE_BOMB"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_SASSY",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
         }
     ],
     "messages": [

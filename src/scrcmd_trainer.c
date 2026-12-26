@@ -2,20 +2,24 @@
 #include <string.h>
 
 #include "constants/heap.h"
+#include "constants/pokemon.h"
 #include "generated/trainer_message_types.h"
 
 #include "struct_decls/map_object.h"
 
+#include "applications/party_menu/defs.h"
 #include "field/field_system.h"
 
 #include "encounter.h"
 #include "field_battle_data_transfer.h"
 #include "field_bgm.h"
 #include "field_script_context.h"
+#include "heap.h"
 #include "inlines.h"
 #include "map_object.h"
 #include "party.h"
 #include "player_avatar.h"
+#include "pokemon.h"
 #include "script_manager.h"
 #include "sound.h"
 #include "sys_task_manager.h"
@@ -24,6 +28,7 @@
 #include "trainer_encounter.h"
 #include "unk_020528D0.h"
 #include "unk_02054884.h"
+#include "unk_0206B9D8.h"
 #include "vars_flags.h"
 
 BOOL ScrCmd_StartApproachingTrainerTask(ScriptContext *ctx)
@@ -155,6 +160,69 @@ BOOL ScrCmd_StartTagBattle(ScriptContext *ctx)
         enemyTrainer1,
         enemyTrainer2,
         partnerTrainer,
+        HEAP_ID_FIELD2,
+        battleResultMaskPtr);
+    return TRUE;
+}
+
+// Platinum Oxide: the three commands of a tag battle the player brings only some
+// Pokemon to, against Riley and Buck at Route 224's tablet. This one opens the Battle
+// Frontier's picking screen for three Pokemon, or for as many as can still fight.
+BOOL ScrCmd_PickPokemonForBattle(ScriptContext *ctx)
+{
+    FieldSystem *fieldSystem = ctx->fieldSystem;
+    Party *party = SaveData_GetParty(fieldSystem->saveData);
+    void **partyMenuPtr = FieldSystem_GetScriptMemberPtr(fieldSystem, SCRIPT_MANAGER_PARTY_MANAGEMENT_DATA);
+    u8 count = 0;
+
+    for (int i = 0; i < Party_GetCurrentCount(party) && count < MAX_PICKED_POKEMON; i++) {
+        Pokemon *mon = Party_GetPokemonBySlotIndex(party, i);
+
+        if (Pokemon_GetValue(mon, MON_DATA_HP, NULL) != 0 && !Pokemon_GetValue(mon, MON_DATA_IS_EGG, NULL)) {
+            count++;
+        }
+    }
+
+    FieldTask_PickPokemonForBattle(ctx->task, partyMenuPtr, count);
+    return TRUE;
+}
+
+// Sets the variable to the picks, one hex digit each with the first lowest, a digit being
+// the party slot counted from 1. It is 0 if the player cancelled. StartPickedTagBattle
+// takes the same number.
+BOOL ScrCmd_GetPickedPokemon(ScriptContext *ctx)
+{
+    u16 *destVar = ScriptContext_GetVarPointer(ctx);
+    void **partyMenuPtr = FieldSystem_GetScriptMemberPtr(ctx->fieldSystem, SCRIPT_MANAGER_PARTY_MANAGEMENT_DATA);
+    PartyMenu *partyMenu = *partyMenuPtr;
+
+    *destVar = 0;
+
+    if (partyMenu->menuSelectionResult == 0 && partyMenu->selectedMonSlot != MAX_PARTY_SIZE + 1) {
+        for (int i = 0; i < partyMenu->maxSelectionSlots; i++) {
+            *destVar |= partyMenu->selectionOrder[i] << (4 * i);
+        }
+    }
+
+    Heap_Free(partyMenu);
+    *partyMenuPtr = NULL;
+    return FALSE;
+}
+
+BOOL ScrCmd_StartPickedTagBattle(ScriptContext *ctx)
+{
+    FieldSystem *fieldSystem = ctx->fieldSystem;
+    int *battleResultMaskPtr = FieldSystem_GetScriptMemberPtr(fieldSystem, SCRIPT_MANAGER_BATTLE_RESULT);
+    u16 partnerTrainer = ScriptContext_GetVar(ctx);
+    u16 enemyTrainer1 = ScriptContext_GetVar(ctx);
+    u16 enemyTrainer2 = ScriptContext_GetVar(ctx);
+    u16 picks = ScriptContext_GetVar(ctx);
+
+    Encounter_NewVsTrainerWithPicks(ctx->task,
+        enemyTrainer1,
+        enemyTrainer2,
+        partnerTrainer,
+        picks,
         HEAP_ID_FIELD2,
         battleResultMaskPtr);
     return TRUE;

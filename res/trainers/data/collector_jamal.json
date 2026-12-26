@@ -21,6 +21,7 @@
                 "MOVE_RECYCLE"
             ],
             "iv_scale": 248,
+            "nature": "NATURE_CALM",
             "ball_seal": 0,
             "ability": 1,
             "gender": null
@@ -37,6 +38,7 @@
                 "MOVE_HEAT_WAVE"
             ],
             "iv_scale": 234,
+            "nature": "NATURE_HASTY",
             "ball_seal": 0,
             "ability": 2,
             "gender": null
@@ -53,6 +55,7 @@
                 "MOVE_RECYCLE"
             ],
             "iv_scale": 206,
+            "nature": "NATURE_QUIET",
             "ball_seal": 0,
             "ability": 1,
             "gender": null
@@ -69,6 +72,7 @@
                 "MOVE_GUNK_SHOT"
             ],
             "iv_scale": 189,
+            "nature": "NATURE_BRAVE",
             "ball_seal": 0,
             "ability": 2,
             "gender": null

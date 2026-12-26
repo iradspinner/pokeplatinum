@@ -275,12 +275,12 @@
     ],
     "object_events": [
         {
-            "id": "LOCALID_ITEM_KASIB_BERRY",
+            "id": "LOCALID_ITEM_DAWN_STONE",
             "graphics_id": "OBJ_EVENT_GFX_POKEBALL",
             "movement_type": "MOVEMENT_TYPE_NONE",
             "trainer_type": "TRAINER_TYPE_NONE",
             "hidden_flag": "FLAG_OBTAINED_ROUTE_209_LOST_TOWER_3F_REVIVE",
-            "script": 7196,
+            "script": 7109,
             "initial_dir": 0,
             "data": [  ],
             "movement_range_x": 0,

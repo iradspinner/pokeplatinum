@@ -177,7 +177,7 @@ def quick(last, tip):
 def night(last, tip):
     run = f"whole-{tip[:9]}"
     tree(tip)
-    code, _out = reading("tools.oxide.balance.plgoal3", "--run", run, "--parallel", "3", "--procs", "8")
+    code, _out = reading("tools.oxide.balance.plgoal3", "--run", run, "--procs", "8")       # one fight a box at once
     if code:
         return run, code
     # The League as one fight, which the bosses' own readings are not. If it

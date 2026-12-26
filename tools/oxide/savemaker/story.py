@@ -289,13 +289,15 @@ class World:
         elif c == "StartGiratinaOriginBattle":
             for _, number, *_ in self.init("OnLoad"):       # the map loads again after the battle
                 self.run_id(number, self.map)
-        elif c in ("StartTrainerBattle", "StartFirstBattle", "StartTagBattle"):
+        elif c in ("StartTrainerBattle", "StartFirstBattle", "StartTagBattle", "StartPickedTagBattle"):
             foes = [v(p) for p in ("trainerID", "enemyTrainer1", "enemyTrainer2") if p in a]
             self.battles.append([self.index.consts.name("trainer", f) for f in foes if f])
         elif c in ("CheckWonBattle", "CanFitItem", "CheckHasTwoAliveMons", "CheckPoketchEnabled"):
             answer(1)
         elif c == "CheckLostBattle":
             answer(0)
+        elif c == "GetPickedPokemon":           # the first three, in party order
+            answer(0x321)
         elif c == "CountAliveMonsExcept":
             answer(5)
         elif c == "GetPlayerGender":
