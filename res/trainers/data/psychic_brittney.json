@@ -10,32 +10,55 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_HYPNO",
+            "species": "SPECIES_MR_MIME",
             "form": 0,
-            "level": 80,
-            "item": null,
+            "level": 66,
+            "item": "ITEM_LIGHT_CLAY",
             "moves": [
-                "MOVE_PSYCHO_CUT",
-                "MOVE_DRAIN_PUNCH",
-                "MOVE_THUNDER_PUNCH",
-                "MOVE_FIRE_PUNCH"
+                "MOVE_REFLECT",
+                "MOVE_LIGHT_SCREEN",
+                "MOVE_PSYCHIC",
+                "MOVE_DAZZLING_GLEAM"
             ],
-            "iv_scale": 244,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_TIMID",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
         },
         {
-            "species": "SPECIES_ALAKAZAM",
+            "species": "SPECIES_JYNX",
             "form": 0,
-            "level": 80,
-            "item": null,
+            "level": 67,
+            "item": "ITEM_NEVERMELTICE",
             "moves": [
-                "MOVE_CALM_MIND",
+                "MOVE_ICE_BEAM",
                 "MOVE_PSYCHIC",
                 "MOVE_ENERGY_BALL",
-                "MOVE_FOCUS_BLAST"
+                "MOVE_FAKE_TEARS"
             ],
-            "iv_scale": 254,
-            "ball_seal": 0
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_HYPNO",
+            "form": 0,
+            "level": 68,
+            "item": "ITEM_LEFTOVERS",
+            "moves": [
+                "MOVE_NASTY_PLOT",
+                "MOVE_PSYCHIC",
+                "MOVE_FOCUS_BLAST",
+                "MOVE_THUNDER_WAVE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
         }
     ],
     "messages": [

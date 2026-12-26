@@ -557,7 +557,7 @@ def lint_hidden(grants):
     """R18 (error): no script hands a Pokemon a hidden ability that sets or
     cancels weather, at its own stage or any it can evolve into, since the
     hidden slot stays through evolution. The player never controls weather
-    (Ian, 2026-09-26), and the game's one Ability Patch is the only way to
+    (Ian, 2026-09-26), and an Ability Patch is the only way to
     such a hidden slot. `grants` is audit.hidden_ability_grants(): a flag no
     command takes, or a species the reader cannot see, fails too, because
     neither can be checked."""

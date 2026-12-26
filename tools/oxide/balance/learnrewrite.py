@@ -139,7 +139,8 @@ IAN_EGG_MOVES = {
                          ("MOVE_DREAM_EATER", "the egg-list rule (Ian, 2026-10-29): Officer Somnu 2's "
                                               "Stantler at 51, a TM in Generation 4 only, a draft")],
     "SPECIES_GROWLITHE": [("MOVE_RAGING_FURY", "Ian, 2026-10-21, on signature-moves.md: Hisuian Arcanine's, "
-                                               "for trainers' Arcanine")],
+                                               "for trainers' Arcanine"),
+                          ("MOVE_CLOSE_COMBAT", "the egg-list rule (Ian, 2026-10-29): Marley's Arcanine")],
     # Fantina's six (Ian, 2026-10-29, on fantina-redesign.md: "legalise via
     # egg lists"): the moves of his team that no list gave at its levels.
     "SPECIES_YAMASK": [("MOVE_CONFUSE_RAY", "Ian, 2026-10-29: Fantina's Runerigus"),
@@ -151,7 +152,8 @@ IAN_EGG_MOVES = {
     "SPECIES_ROTOM": [("MOVE_PAIN_SPLIT", "Ian, 2026-10-29: Fantina's Rotom"),
                       ("MOVE_OVERHEAT", "Ian, 2026-10-31: Krystal's Heat Rotom"),
                       ("MOVE_SUNNY_DAY", "Ian, 2026-10-31: Krystal's Heat Rotom"),
-                      ("MOVE_LEAF_STORM", "Ian, 2026-12-24: Volkner's Mow Rotom, with a White Herb")],
+                      ("MOVE_LEAF_STORM", "Ian, 2026-12-24: Volkner's Mow Rotom, with a White Herb"),
+                      ("MOVE_AIR_SLASH", "the egg-list rule (Ian, 2026-10-29): Buck's Fan Rotom")],
     "SPECIES_ROWLET": [("MOVE_SPIRIT_SHACKLE", "Ian, 2026-10-29: Fantina's Decidueye, which learns it "
                                                "only at 40"),
                        ("MOVE_PURSUIT", "Ian, 2026-10-29: Fantina's Decidueye")],
@@ -185,7 +187,8 @@ IAN_EGG_MOVES = {
     # here so the OxiDex's list, which reads only today's TMs, agrees.
     "SPECIES_AZURILL": [("MOVE_AQUA_JET", "Ian, 2026-10-29: Poke Kid Danielle's Azumarill, Pokefan Rebekah's "
                                           "Marill")],
-    "SPECIES_EXEGGCUTE": [("MOVE_SUNNY_DAY", "Ian, 2026-10-29: Belle and Pa Beth and Bob's Exeggutor")],
+    "SPECIES_EXEGGCUTE": [("MOVE_SUNNY_DAY", "Ian, 2026-10-29: Belle and Pa Beth and Bob's Exeggutor"),
+                          ("MOVE_FUTURE_SIGHT", "the egg-list rule (Ian, 2026-10-29): Psychic Maxwell's Exeggutor")],
     "SPECIES_TORCHIC": [("MOVE_PROTECT", "Ian, 2026-10-29: Breeder Kahlil's Blaziken"),
                         ("MOVE_DYNAMIC_PUNCH", "Ian, 2026-10-31: Krystal's Blaziken"),
                         ("MOVE_FLARE_BLITZ", "Ian, 2026-10-31: Krystal's Blaziken"),
@@ -472,6 +475,17 @@ IAN_EGG_MOVES = {
                                              "Regirock")],
     "SPECIES_GALARIAN_MOLTRES": [("MOVE_HEAT_WAVE", "the egg-list rule (Ian, 2026-10-29): Charon's "
                                                     "Galarian Moltres")],
+    # Marley, Riley, Buck and the Route 224 Trainers (docs/oxide/marley-build.md), by the egg-list rule.
+    "SPECIES_SMOLIV": [("MOVE_HYPER_VOICE", "the egg-list rule (Ian, 2026-10-29): Ace Trainer Ruben's Arboliva"),
+                       ("MOVE_EARTH_POWER", "the egg-list rule (Ian, 2026-10-29): Ace Trainer Ruben's Arboliva")],
+    "SPECIES_FOMANTIS": [("MOVE_LEAF_STORM", "the egg-list rule (Ian, 2026-10-29): Ace Trainer Ruben's Lurantis"),
+                         ("MOVE_SUPERPOWER", "the egg-list rule (Ian, 2026-10-29): Ace Trainer Ruben's Lurantis")],
+    "SPECIES_LATIOS": [("MOVE_DRACO_METEOR", "the egg-list rule (Ian, 2026-10-29): Marley's Latios")],
+    "SPECIES_ANORITH": [("MOVE_AQUA_JET", "the egg-list rule (Ian, 2026-10-29): Riley's Armaldo")],
+    "SPECIES_KABUTO": [("MOVE_LEECH_LIFE", "the egg-list rule (Ian, 2026-10-29): Ruin Maniac Larry's Kabutops")],
+    "SPECIES_SENTRET": [("MOVE_THUNDER_WAVE", "the egg-list rule (Ian, 2026-10-29): Veteran Armando's Furret at 66, which learns it at 67")],
+    "SPECIES_SPEAROW": [("MOVE_FOCUS_ENERGY", "the egg-list rule (Ian, 2026-10-29): Veteran Armando's Fearow"),
+                        ("MOVE_DRILL_RUN", "the egg-list rule (Ian, 2026-10-29): Veteran Armando's Fearow")],
 }
 # Damage that needs a condition the user rarely has, or comes out random:
 # never added (learnstudy's conditional moves, and Natural Gift, which Ian

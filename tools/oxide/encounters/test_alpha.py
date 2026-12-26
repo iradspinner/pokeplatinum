@@ -46,10 +46,10 @@ def check_trainers(results, data, root):
     bosses = {c for f in fights for c in f["trainers"]}
     known = bdata.oxide_trainers()
     # The census as it stands today, every trainer the reward table lists,
-    # and the partners fought once, whom the census leaves out as partners.
+    # and the partners fought once, whom the census leaves out as partners
+    # (Marley, a boss since 2026-12-25, is among the story fights).
     want_ordinary = ({known[i]["constant"] for i in required.placements()} | {r["trainer_id"] for r in roles}
-                     | {"TRAINER_CHERYL_ETERNA_FOREST", "TRAINER_MIRA_WAYWARD_CAVE", "TRAINER_BUCK_STARK_MOUNTAIN",
-                        "TRAINER_MARLEY_VICTORY_ROAD"}) - bosses
+                     | {"TRAINER_CHERYL_ETERNA_FOREST", "TRAINER_MIRA_WAYWARD_CAVE", "TRAINER_BUCK_STARK_MOUNTAIN"}) - bosses
     got = collections.Counter(t["key"] for _s, _z, t in _all(data, "trainers"))
     once = all(got[k] == 1 for k in [*want_bosses, *want_ordinary])
     extra = set(got) - set(want_bosses) - set(want_ordinary)

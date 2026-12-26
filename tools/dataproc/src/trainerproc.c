@@ -279,11 +279,11 @@ static void emit_name(datafile_t *df, enum TrainerID trainer, const TrainerHeade
     };
 
     static const enum TrainerID uncompressed_trainers[] = {
-        TRAINER_RILEY_BATTLEGROUND,
-        TRAINER_BUCK_BATTLEGROUND,
-        TRAINER_MARLEY_BATTLEGROUND,
+        TRAINER_RILEY_ROUTE_224,
+        TRAINER_BUCK_ROUTE_224,
+        TRAINER_MARLEY_VICTORY_ROAD_OPPONENT,
         TRAINER_MIRA_BATTLEGROUND,
-        TRAINER_CHERYL_BATTLEGROUND,
+        TRAINER_MARLEY_ROUTE_224,
     };
 
     char buf[BUFSIZE]  = { 0 };

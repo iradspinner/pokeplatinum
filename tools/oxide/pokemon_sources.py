@@ -676,6 +676,9 @@ GIFT_NOTES = {
         "(FLAG_UNK_0x0A65), cleared again by the post-game Trades/Gifts "
         "Reset; the base ROM had the office maid offer it, and vanilla only "
         "ever gave it through Mystery Gift",
+    "route_224": "joins at the stone tablet once the player and Marley have "
+        "beaten Riley and Buck there (Ian, 2026-12-25), with the Gracidea; a "
+        "full party leaves it waiting; counts as Flower Paradise's capture",
     "sandgem_town_house": "pick one of three from a list menu; once only "
         "(FLAG_RECEIVED_SANDGEM_TOWN_HOUSE_GIFT)",
     "solaceon_town_northeast_house": "clown gift, one of three rolled at "

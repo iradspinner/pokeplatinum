@@ -837,7 +837,8 @@ ADDED = [
         "2026-10-13 until then)"),
     Row("ITEM_ABILITY_PATCH", "1", "trainer", "Galactic", "MAP_HEADER_ROUTE_228", "", "",
         "TRAINER_ACE_TRAINER_JOSE", "",
-        "the game's one Ability Patch, a second reward from a six-Pokemon optional fight "
+        "the first of the game's two Ability Patches, Palmer giving the other (Ian, 2026-12-25), "
+        "a second reward from a six-Pokemon optional fight "
         "(Ian, 2026-10-13: in the Battle Zone)"),
     Row("ITEM_ABILITY_CAPSULE", "1", "ball", "HQ", "MAP_HEADER_GALACTIC_HQ_3F", "27,10", "", "", "",
         "the game's second Ability Capsule, a new ball in 3F west's locked room, past both of 3F "

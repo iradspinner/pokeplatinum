@@ -405,6 +405,11 @@ for _m in ("route_202", "route_203", "oreburgh_mine_b1f", "oreburgh_mine_b2f", "
 DIVERGED["events_wayward_cave_1f"] += (
     "; then Team Galactic's four pairs on the way out with Mira (Ian, 2026-12-25)")
 
+# Marley to Shaymin (Ian, 2026-12-25; docs/oxide/marley-build.md).
+DIVERGED["events_route_224"] += (
+    "; then Mira in Prof. Oak's place, Marley, Riley, Buck, Cheryl and Shaymin at the stone "
+    "tablet, and Armando, Jamie and Hayden across the only way up (Ian, 2026-12-25)")
+
 # What the base ROM added for after the League is gone, since the game ends at
 # the Hall of Fame, and so are its training maids, its healing Happinies and
 # the candy clown (Ian, 2026-12-25). Where someone stood in the middle of a
