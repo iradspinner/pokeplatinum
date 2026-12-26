@@ -97,7 +97,7 @@ class Visit:
             if OUT.search(w["dest_header_id"].lower()):
                 continue
             self.doors[w["dest_header_id"][11:].lower(), self._mouth(w)].add((w["x"], w["z"]))
-        self.met, self.read, self.used, self.absent = set(), set(), set(), set()
+        self.met, self.read, self.used, self.absent, self.carried = set(), set(), set(), set(), set()
         self.fights, self.probe, self.played = 0, False, None
 
     def _mouth(self, warp):
@@ -191,6 +191,8 @@ class Visit:
             self.notes.append(f"a scene took the player from {tile} to {game.header()}")
             if not game.free():
                 self.fault(f"standing at {tile} the player is never let go: {' / '.join(game.heard[-3:])}")
+            elif game.header() != self.name:
+                self.carried.add(game.header())
             return
         for i in self.people:
             if i not in game.objects():
@@ -299,6 +301,11 @@ class Visit:
         if not done:
             game.fight(presses=900 if game.said("Competition") else 120)        # a contest is four acts long
             done = game.free() or game.talk(60, key="b", shots=False)
+        if not done and game.said("Choose a word or phrase"):       # A and B alone go round for ever on that screen:
+            for key in ["b", "up", "a", "b", "b", "up", "a"]:       # B asks whether to quit, and Yes is above No
+                if not game.free():
+                    game.press(key, after=60)
+            done = game.free() or game.talk(40, shots=False)
         self.fights += len(game.fought) - before
         if not done:
             name = self.people[i]["id"] if what == "person" else f"sign {i}"
@@ -339,9 +346,12 @@ class Visit:
         shut = [f"{there} at {spot}" for (there, spot) in self.doors if (there, spot) not in self.used]
         out = [(f"{len(self.met)} of {len(self.people)} people and things met, {len(self.absent)} not there at {self.stop}, "
                 f"{len(self.read)} of {len(self.signs)} signs, {len(self.used)} of {len(self.doors)} doors, {self.fights} battles", True)]
-        if not self.met | self.read | self.used and self.people | self.signs | self.doors:
+        carried = self.carried and not self.met | self.read | self.used         # a lift, or a room that is all one scene
+        if carried:
+            out.append((f"look: its scene always takes the player on to {', '.join(sorted(self.carried))}", True))
+        if not carried and not self.met | self.read | self.used and self.people | self.signs | self.doors:
             out.append(("nothing in the place could be reached", False))
-        if self.doors and not self.used:
+        if self.doors and not self.used and not carried:
             out.append((f"no way out was found, of {', '.join(shut)}", False))
         out += self.found
         out += [(f"look: out of reach: {', '.join(far)}", True)] * bool(far)
