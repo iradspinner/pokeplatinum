@@ -50,9 +50,15 @@ def check_trainers(results, data, root):
     # (Marley, a boss since 2026-12-25, is among the story fights).
     want_ordinary = ({known[i]["constant"] for i in required.placements()} | {r["trainer_id"] for r in roles}
                      | {"TRAINER_CHERYL_ETERNA_FOREST", "TRAINER_MIRA_WAYWARD_CAVE", "TRAINER_BUCK_STARK_MOUNTAIN"}) - bosses
+    # The census places three trainers on maps no door leads to.
+    nowhere = want_ordinary & alpha.met_nowhere(root)
+    want_ordinary -= nowhere
     got = collections.Counter(t["key"] for _s, _z, t in _all(data, "trainers"))
     once = all(got[k] == 1 for k in [*want_bosses, *want_ordinary])
     extra = set(got) - set(want_bosses) - set(want_ordinary)
+    results.append(("the trainers who can't be met are the three known ones, and none is on the page",
+                    nowhere == {"TRAINER_CAMPER_DREW", "TRAINER_PICNICKER_CHEYENNE", "TRAINER_BEAUTY_LINDSAY"}
+                    and not nowhere & set(got), ", ".join(sorted(nowhere))))
     results.append(("every story fight and every trainer the census places shows once",
                     once and not extra and len(want_ordinary) > 0,
                     f"{len(want_bosses)} fights, {len(want_ordinary)} trainers, extra {sorted(extra)[:3]}"))

@@ -73,7 +73,11 @@ def stems(root):
 
 
 def load(root, stem):
-    """The trainer's file as JSON. A stem is a file name, never a path."""
+    """The trainer's file as JSON. A stem is a file name, never a path. The
+    Test Trainer's is outside the tree (testtrainer.py)."""
+    if stem == calc_trainers.TEST_STEM:
+        from . import testtrainer
+        return testtrainer.state(root)["data"]
     if not stem or "/" in stem or "\\" in stem or stem.startswith("."):
         raise KeyError(stem)
     with open(path_of(root, stem), encoding="utf-8") as f:
@@ -120,9 +124,31 @@ def split_order():
     return list(pool.SPLITS)
 
 
+@functools.lru_cache(maxsize=1)
+def fought(root):
+    """The stems of the trainers the player can battle before the Hall of
+    Fame, mandatory and optional: the story bosses and every ordinary trainer
+    the Alpha tab lists, so the two tabs agree. The rest of the 928 files are
+    rematches (the Vs. Seeker is gone, and the game ends at the Hall of Fame),
+    empty slots, trainers who only fight beside the player, and the Pokemon
+    Center's visitors, hidden for alpha 1. Ian asked for them to be out of
+    every search on 2026-12-26."""
+    from . import alpha
+    with open(os.path.join(root, alpha.FIGHTS), encoding="utf-8") as f:
+        constants = {c for x in json.load(f)["fights"] for c in x["trainers"]}
+    constants |= {r["trainer_id"] for r in alpha.ordinary(root) if r["split"] != "Post"}
+    return frozenset(c[len("TRAINER_"):].lower() for c in constants) & frozenset(stems(root))
+
+
+def listed(root=None):
+    """summary's rows for the trainers a search offers: those who are fought."""
+    root = root or model.repo_root()
+    return [r for r in summary(root) if r["stem"] in fought(root)]
+
+
 def summary(root=None):
-    """One row per trainer for the list, rebuilt when a trainer file changes,
-    each with its stored difficulty (or None) for the list to sort by."""
+    """One row per trainer file, rebuilt when a trainer file changes, each
+    with its stored difficulty (or None) for the list to sort by."""
     root = root or model.repo_root()
     hard = stored_difficulty(root)
     rated = ratings(root)
@@ -207,7 +233,7 @@ def _ratings(root, path, _mtime, stamp):
     from ..balance import pldifficulty
     with open(path, encoding="utf-8") as f:
         kept = json.load(f)
-    split = {r["stem"]: r["split"] for r in _summary(root, stamp)}
+    split = {r["stem"]: r["split"] for r in _summary(root, stamp) if r["stem"] in fought(root)}
     split.update({p["key"]: p["split"] or split.get(p["stems"][0]) for p in pair_entries()})
     out, by_split = {}, {}
     for key, r in kept["fights"].items():
@@ -245,6 +271,7 @@ def versions(root):
 
 @functools.lru_cache(maxsize=2)
 def _summary(root, stamp):
+    from . import fightweather      # it reads the teams through this module
     places, cap = split_map(root), caps()
     version = versions(root)
     rows = []
@@ -259,6 +286,8 @@ def _summary(root, stamp):
             "double": bool(data.get("double_battle")),
             "party": [{"species": m["species"], "level": m["level"]} for m in party],
             "top": max((m["level"] for m in party), default=0),
+            # A trainer who is only ever met in a pair shows the pair's.
+            "weather": fightweather.ways(root, stem)[0]["weather"] if party else None,
         })
     return rows
 
@@ -292,6 +321,7 @@ def pair_rows(root=None):
     pair's difficulty, the higher level, the split and its cap, and how the
     pair is fought. A trainer in two pairs (Ranger Ashlee on Route 225) is
     in both rows."""
+    from . import fightweather
     root = root or model.repo_root()
     by_stem = {r["stem"]: r for r in summary(root)}
     label = lambda st: by_stem[st]["label"] if st in by_stem else st
@@ -313,6 +343,7 @@ def pair_rows(root=None):
             "rating": ratings(root).get(p["key"]),
             "top": max(s["top"] for s in sides), "split": split, "cap": caps().get(split),
             "maps": p["maps"], "partners": [label(st) for st in p["partners"]],
+            "weather": fightweather.pair(root, p["key"]),
             # For two trainers who see the player at once: how many tiles both
             # see, and whether the player can meet each alone instead.
             "shared_tiles": p.get("shared_tiles"), "each_alone": p.get("each_alone"),
@@ -323,11 +354,12 @@ def pair_rows(root=None):
 def pair_detail(root, key):
     """Both trainers of a pair as the Trainers tab edits them, and the
     pair's facts."""
+    from . import fightweather
     p = pair_entry(key)
     sides = [detail(root, stem) for stem in p["stems"]]
     split = p["split"] or sides[0]["split"]
     return {"key": key, "how": p["how"], "story": p.get("story"), "maps": p["maps"],
-            "split": split, "cap": caps().get(split),
+            "split": split, "cap": caps().get(split), "weather": fightweather.pair(root, key),
             "partners": [calc_trainers.trainer_name(root, load(root, st), st) for st in p["partners"]],
             # Who fights beside the player, with the team they bring: a pair
             # read without it looks like the player's six against both teams
@@ -361,8 +393,12 @@ def _pair_edits(key, edits):
 def pair_preview(root, key, edits):
     """Each edited side rebuilt and linted as `preview` does. Nothing is
     written."""
+    from . import fightweather
     _pair_edits(key, edits)
-    return {"sides": {stem: preview(root, stem, data) for stem, data in edits.items()}}
+    out = {"sides": {stem: preview(root, stem, data) for stem, data in edits.items()}}
+    if all(s["detail"] for s in out["sides"].values()):
+        out["weather"] = fightweather.pair(root, key, edits)
+    return out
 
 
 def pair_save(root, key, edits, folder=None, registry=None):
@@ -435,11 +471,16 @@ def _class_folder(root, cls):
 def detail(root, stem, data=None):
     """One trainer's team, as the file has it and as the game builds it.
     `data` is an unsaved edit of the file, shown the same way."""
+    from . import fightweather
     data = data if data is not None else load(root, stem)
     moves = pokedex.moves(root)
     built = calc_trainers.build_trainer(root, stem, data)
     party = data.get("party") or []
-    split = split_map(root).get(stem)
+    test = None
+    if stem == calc_trainers.TEST_STEM:
+        from . import testtrainer
+        test = testtrainer.facts(root)
+    split = split_map(root).get(test["place"] if test else stem)
     members = []
     for m, (showdown, s) in zip(party, built):
         rec = pokedex.load(root, m["species"]) or {}
@@ -463,7 +504,7 @@ def detail(root, stem, data=None):
             "abilities": _ability_options(root, m["species"], m.get("form")),
             "iv": m["iv_scale"] * calc_trainers.MAX_IV // calc_trainers.MAX_IV_SCALE,
             "built": {"nature": s["nature"], "ability": s["ability"], "gender": s["gender"],
-                      "moves": s["moves"], "item": s.get("item"),
+                      "moves": s["moves"], "item": s.get("item"), "personality": s["personality"],
                       "default_moves": not isinstance(file_moves, list)},
             "move_names": [(moves.get(mv) or {}).get("name", mv)
                            for mv in (file_moves or []) if mv and mv != "MOVE_NONE"],
@@ -482,8 +523,14 @@ def detail(root, stem, data=None):
         "ai_flags": data.get("ai_flags") or [], "double_battle": bool(data.get("double_battle")),
         "items": data.get("items") or [], "split": split, "cap": caps().get(split),
         "members": members,
+        # Every way of meeting them, since a pair can open in the other's weather.
+        "weather": [dict(w["weather"], beside=[calc_trainers.trainer_name(root, load(root, st), st)
+                                               for st in w["stems"] if st != stem])
+                    for w in fightweather.ways(root, stem, data)] if party else [],
         "all_ai_flags": ai_flags(root, data.get("ai_flags") or []),
         "ability_choices": ABILITY_CHOICES,
+        # The Test Trainer only: whom it stands in for (testtrainer.facts).
+        "test": test,
     }
 
 

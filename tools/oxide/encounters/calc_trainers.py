@@ -33,6 +33,7 @@ Whether a party carries moves and items is decided by its first member, as
 the packer (`trainerproc.c`) decides it.
 """
 import functools
+import itertools
 import json
 import os
 import re
@@ -67,6 +68,12 @@ FORM_FOLDERS = {
     ("SPECIES_ROTOM", 3): "frost", ("SPECIES_ROTOM", 4): "fan",
     ("SPECIES_ROTOM", 5): "mow",
 }
+
+
+# The Test Trainer (testtrainer.py), who is in no file of the tree: the stem and
+# id it goes by here, an id past every trainer's, and the name the Battle tab
+# and the calculator ask for its team by, which no branch can have.
+TEST_STEM, TEST_ID, TEST_NAME, TEST_BRANCH = "test_trainer", 4095, "Test Trainer", "@test-trainer"
 
 
 def _lines(root, rel):
@@ -187,24 +194,27 @@ def trainer_name(root, data, stem):
     """What the trainer is called in the calculator: its class as the game
     prints it, then its name. The game's Pokemon Trainer class uses two glyphs
     for PKMN, written out here."""
+    if stem == TEST_STEM:
+        return TEST_NAME
     t = _tables(root)
     cls = t["class_names"][t["class_ids"][data["class"]]]
     cls = cls.replace("₧₦", "Pkmn")
     return f"{cls} {data['name']}".strip()
 
 
-def build_trainer(root, stem, data=None):
+def build_trainer(root, stem, data=None, moves=None):
     """One trainer as a list of calculator sets, in party order, plus what
-    the calculator's set list needs to find them."""
+    the calculator's set list needs to find them. Asking for the moves table
+    looks at every move's file, so a caller with many trainers passes it."""
     t = _tables(root)
     if data is None:
         with open(os.path.join(root, "res", "trainers", "data", stem + ".json"),
                   encoding="utf-8") as f:
             data = json.load(f)
-    trainer_id = t["ids"]["TRAINER_" + stem.upper()]
+    trainer_id = TEST_ID if stem == TEST_STEM else t["ids"]["TRAINER_" + stem.upper()]
     class_id = t["class_ids"][data["class"]]
     female = t["class_genders"].get(data["class"]) == "GENDER_FEMALE"
-    moves_table = pokedex.moves(root)
+    moves_table = moves if moves is not None else pokedex.moves(root)
     party = data.get("party") or []
     has_moves = bool(party) and isinstance(party[0].get("moves"), list)
     has_items = bool(party) and isinstance(party[0].get("item"), str)
@@ -286,57 +296,94 @@ def _stamp(root):
 
 def all_sets(root=None):
     """Cached against the files it reads, since building every party takes
-    over a second and the calculator asks on every load."""
+    over a second and the calculator asks on every load. The Test Trainer's
+    team is read fresh each time."""
     root = root or model.repo_root()
-    return _all_sets(root, _stamp(root), id(pokedex.moves(root)))
+    sets = _all_sets(root, _stamp(root), id(pokedex.moves(root)))
+    out = {species: dict(by) for species, by in sets.items()}
+    for species, by in test_sets(root).items():
+        out.setdefault(species, {}).update(by)
+    return out
+
+
+def test_sets(root):
+    """The Test Trainer's team as the calculator lists it: {species: {set name: set}}."""
+    from . import testtrainer
+    data, out = testtrainer.state(root)["data"], {}
+    _add(out, f"Lvl {min(m['level'] for m in data['party'])} {TEST_NAME}", build_trainer(root, TEST_STEM, data))
+    return out
+
+
+def _add(out, label, team):
+    """A team's sets put into `out` under one name. A second of one species
+    in a party would take the first's key; the calculator's own convention
+    for that is a Slot suffix."""
+    seen = {}
+    for species, entry in team:
+        seen[species] = seen.get(species, 0) + 1
+        out.setdefault(species, {})[label if seen[species] == 1 else f"{label} Slot{seen[species]}"] = entry
+
+
+def _places(root):
+    """{stem: "pal_park"}, or "route_207_turtwig" for a fight kept once per
+    starter, for the trainers whose file is one of the old dummy_ slots."""
+    from . import alpha, trainers
+    versions, out = trainers.versions(root), {}
+    for stem in trainers.fought(root):
+        if stem.startswith("dummy_"):
+            zone = alpha.zone_of(alpha.trainer_map(root, "TRAINER_" + stem.upper()) or "") or ""
+            chose = (versions.get(stem) or "").replace("if you chose", "")
+            out[stem] = "_".join(re.findall(r"[a-z0-9]+", f"{zone} {chose}".lower())) or stem
+    return out
 
 
 @functools.lru_cache(maxsize=2)
 def _all_sets(root, stamp, moves_version):
     """{species: {set name: set}}, the calculator's `formatted_sets`, for
-    every trainer with a party.
+    every trainer the player can fight (trainers.fought).
 
     A set name is "Lvl <lowest level in the party> <class> <name>", the shape
     the calculator parses a trainer out of (`getTrainerName` wants "Lvl N"
-    and no bracket inside). A class and name used twice (rematches, the
-    rival's battles) gets the rest of its file name to tell them apart:
-    "Leader Roark Rematch", "Pkmn Trainer Barry Canalave City Chimchar"."""
-    base = os.path.join(root, "res", "trainers", "data")
-    stems = sorted(f[:-5] for f in os.listdir(base) if f.endswith(".json"))
+    and no bracket inside). A class and name used twice (the rival's battles,
+    the officers') gets the rest of its file name to tell them apart: "Pkmn
+    Trainer Barry Canalave City Chimchar", or its place where the file is an
+    old empty slot: "Galactic Officer Phobos Pal Park"."""
+    from . import trainers
     loaded = {}
-    for stem in stems:
-        with open(os.path.join(base, stem + ".json"), encoding="utf-8") as f:
-            data = json.load(f)
-        if data.get("party") and not stem.startswith("dummy"):
+    for stem in sorted(trainers.fought(root)):
+        data = trainers.load(root, stem)
+        if data.get("party"):
             loaded[stem] = data
     names = {stem: trainer_name(root, d, stem) for stem, d in loaded.items()}
     counts = {}
     for n in names.values():
         counts[n] = counts.get(n, 0) + 1
+    place, taken = _places(root), set()
     out = {}
     for stem, data in loaded.items():
         label = names[stem]
         if counts[label] > 1:
             words = set(re.findall(r"[a-z0-9]+", label.lower()))
-            rest = stem.split("_")
+            # A dummy_ file's name says nothing, so its place stands in.
+            rest = place.get(stem, stem).split("_")
             while rest and rest[0] in words:
                 rest = rest[1:]
             if rest:
                 label = f"{label} {' '.join(w.title() for w in rest)}"
+        label = next(x for n in itertools.count(1) if (x := f"{label} {n}" if n > 1 else label) not in taken)
+        taken.add(label)
         label = f"Lvl {min(m['level'] for m in data['party'])} {label}"
-        seen = {}
-        for species, entry in build_trainer(root, stem, data):
-            # A second of one species in a party would take the first's key;
-            # the calculator's own convention for that is a Slot suffix.
-            seen[species] = seen.get(species, 0) + 1
-            key = label if seen[species] == 1 else f"{label} Slot{seen[species]}"
-            out.setdefault(species, {})[key] = entry
+        _add(out, label, build_trainer(root, stem, data))
     return out
 
 
 def branch_file(root, branch, stem):
-    """A trainer's file as another branch has it. ValueError with the reason
-    where the name is no branch or the branch has no such file."""
+    """A trainer's file as another branch has it, or the Test Trainer's team
+    in its stead for TEST_BRANCH. ValueError with the reason where the name is
+    no branch or the branch has no such file."""
+    if branch == TEST_BRANCH:
+        from . import testtrainer
+        return testtrainer.state(root)["data"]
     if not re.fullmatch(r"[A-Za-z0-9_.][A-Za-z0-9_./~^-]*", branch or "") or not re.fullmatch(r"\w+", stem or ""):
         raise ValueError(f"{branch!r} is not a branch or commit name")
     run = subprocess.run(["git", "-C", root, "show", f"{branch}:res/trainers/data/{stem}.json"],
@@ -358,10 +405,7 @@ def sets_with(root, stem, data):
         raise ValueError(f"the calculator has no team for {stem}")
     out = {sp: {k: e for k, e in by.items() if e["tr_id"] != trainer_id} for sp, by in sets.items()}
     label = re.sub(r"^Lvl \d+", f"Lvl {min(m['level'] for m in data['party'])}", label)
-    seen = {}
-    for species, entry in build_trainer(root, stem, data):
-        seen[species] = seen.get(species, 0) + 1
-        out.setdefault(species, {})[label if seen[species] == 1 else f"{label} Slot{seen[species]}"] = entry
+    _add(out, label, build_trainer(root, stem, data))
     return {sp: by for sp, by in out.items() if by}
 
 

@@ -921,23 +921,20 @@ class _BranchTrainers:
     """While a fight is prepared, the trainers' files from another branch:
     data.oxide_trainers answers with those trainers rebuilt from the branch's
     files, and plscore.with_genders reads the branch's file for them. Taken
-    out again as soon as the fight is prepared."""
+    out again as soon as the fight is prepared. `team` is the Test Trainer's,
+    which every one of them then fields."""
 
-    def __init__(self, branch, stems):
-        self.branch, self.stems = branch, stems
+    def __init__(self, branch, stems, team=None):
+        self.branch, self.stems, self.team = branch, stems, team
 
     def __enter__(self):
         root = bdata.ROOT
-        if not re.fullmatch(r"[A-Za-z0-9_.][A-Za-z0-9_./~^-]*", self.branch or ""):
-            raise Refused(f"{self.branch!r} is not a branch or commit name")
         files = {}
         for stem in self.stems:
             try:
-                text = subprocess.run(["git", "-C", root, "show", f"{self.branch}:res/trainers/data/{stem}.json"],
-                                      check=True, capture_output=True, text=True).stdout
-            except subprocess.CalledProcessError as exc:
-                raise Refused(f"no res/trainers/data/{stem}.json on {self.branch}: {exc.stderr.strip()}")
-            files[stem] = json.loads(text)
+                files[stem] = self.team or calc_trainers.branch_file(root, self.branch, stem)
+            except ValueError as exc:
+                raise Refused(str(exc))
         base = bdata.oxide_trainers()
         out = dict(base)
         for tr_id, t in base.items():
@@ -970,13 +967,25 @@ def fight_trainers(key):
     return None, [t]
 
 
-def prepare_fight(key, records, branch=None):
+def test_team(branch):
+    """The Test Trainer's team as a battle that asks for it starts with it,
+    or None. The line keeps it, so an edit made later does not change a
+    battle already played."""
+    if branch != calc_trainers.TEST_BRANCH:
+        return None
+    team = calc_trainers.branch_file(bdata.ROOT, branch, None)
+    if team.get("double_battle"):
+        raise Refused("the Test Trainer's team is set to a double battle, and the Battle tab plays singles only")
+    return team
+
+
+def prepare_fight(key, records, branch=None, team=None):
     """plscore.prepare for this party, the trainers' files read from
     `branch` when one is named."""
     if not branch:
         return plscore.prepare(plscore.parse_fight(key), given_side=records)
     fight, trainers = fight_trainers(key)
-    with _BranchTrainers(branch, [t["stem"] for t in trainers]):
+    with _BranchTrainers(branch, [t["stem"] for t in trainers], team):
         return plscore.prepare(plscore.parse_fight(key), given_side=records)
 
 
@@ -1007,7 +1016,7 @@ def build(setup):
     records = setup["records"]
     if not 1 <= len(records) <= 6:
         raise Refused("a party is one to six Pokemon")
-    prep = prepare_fight(setup["fight"], records, setup.get("branch"))
+    prep = prepare_fight(setup["fight"], records, setup.get("branch"), setup.get("test_team"))
     if prep is None or prep.get("doubles"):
         raise Refused("this is a double or tag battle, which version 1 leaves out")
     st = prep["st"]
@@ -2731,6 +2740,7 @@ def setup_from_reading(req):
     items = req.get("items")
     held = None if items is None else [items.get(label) or None for label in six]
     return {"source": "reading", "fight": box["fight"], "variant": box["variant"], "branch": req.get("branch") or None,
+            "test_team": test_team(req.get("branch")),
             "records": recs, "moves": moves, "held": held, "lead": int(req.get("lead") or 0),
             "level": box["level"], "pools": pools, "abilities": abilities,
             "reading": {"slug": box["slug"], "seed": box["seed"]}, "blind": blind,
@@ -2748,7 +2758,12 @@ def setup_from_calc(req):
     tr = req.get("trainer") or {}
     if tr.get("tr_id") is None:
         raise Refused("pick a trainer's Pokemon on the calculator's right side")
-    key, v = fight_of_trainer(int(tr["tr_id"]))
+    tr_id, branch = int(tr["tr_id"]), req.get("branch") or None
+    if tr_id == calc_trainers.TEST_ID:
+        from . import testtrainer
+        place = testtrainer.state(bdata.ROOT)["place"]
+        tr_id, branch = calc_trainers._tables(bdata.ROOT)["ids"]["TRAINER_" + place.upper()], calc_trainers.TEST_BRANCH
+    key, v = fight_of_trainer(tr_id)
     recs = calc_records(party[:6])
     level = None
     slug = plscore.parse_fight(key)[1] if key[:3] != "tr:" else None
@@ -2758,7 +2773,7 @@ def setup_from_calc(req):
             level = plgoal3.level(f, fight_trainers(key)[1][v])
         except Exception:
             level = None
-    return {"source": "calc", "fight": key, "variant": v, "branch": req.get("branch") or None,
+    return {"source": "calc", "fight": key, "variant": v, "branch": branch, "test_team": test_team(branch),
             "records": recs, "moves": [r["moves"] for r in recs], "held": [r.get("item") for r in recs],
             "lead": 0, "level": level, "label": f"{fight_label(key)} (from the calculator)",
             "trainer_set": tr.get("set")}
@@ -2804,7 +2819,8 @@ class Worker:
             # The same party against the trainer read from another branch (or
             # this tree's again): a new line.
             old = self.line(req)
-            line = Line(dict(old.setup, branch=(req.get("branch") or "").strip() or None))
+            branch = (req.get("branch") or "").strip() or None
+            line = Line(dict(old.setup, branch=branch, test_team=test_team(branch)))
             line.save()
             self.lines[line.name] = line
             return {"line": line.name, "view": line.view(0)}

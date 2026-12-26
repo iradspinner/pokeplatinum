@@ -10,6 +10,7 @@
 <script src="theme.js"></script>
 <script src="typechart.js" defer></script>
 <script src="aiflags.js"></script>
+<script src="weather.js"></script>
 <style>
 /* A cold instrument, not a dashboard. Every colour comes from theme.css, where
    each hue has one meaning: teal is probability mass, pink is place, gold is
@@ -381,6 +382,7 @@ tr.got .spname { font-weight: 600; }
 .trrow .nm { grid-column: 1 / -1; overflow-wrap: anywhere; font-weight: 600; }
 .trrow .nm .ver { display: block; font-weight: 400; font-size: 14px; color: var(--dim); }
 .trrow .party { grid-column: 1 / -1; display: flex; }
+.trrow .skies { grid-column: 1 / -1; margin: 2px 0; } .trrow .sky { font-size: 13px; padding: 0 7px 0 4px; } .trrow .sky svg { width: 14px; height: 14px; }
 .trrow .trscore { color: var(--act); font-family: var(--mono); display: inline-block;
   min-width: 2.4em; text-align: right; }
 /* A score whose team has changed since reads faint and struck through. */
@@ -397,7 +399,14 @@ tr.got .spname { font-weight: 600; }
 .partnerline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 2px 0 10px; font-size: 16px; }
 .partnerline .party { display: flex; gap: 8px; }
 .partnerline .pm { display: inline-flex; align-items: center; gap: 2px; }
+.partnerline .linkish { font: inherit; font-weight: 700; color: inherit; }
 .trrow.sub { padding-left: 34px; font-size: 15px; }
+/* The Test Trainer: its row above the list, and the line under its name that
+   says whose place it takes and what can be done with its team. */
+.trrow.test { border-bottom: 2px solid var(--rule); }
+.trrow .tag.test { background: var(--place-bg); color: var(--place-ink); }
+.testline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 6px 0 12px; }
+.testline input { width: 300px; max-width: 100%; font: inherit; }
 /* The team sheet: paper in every theme, as Ian's own trainer sheets are,
    with a slate header and legend; a move's cell takes its type's tint. */
 .sheet { display: grid; grid-template-columns: 130px repeat(6, minmax(0, 1fr)) 118px;
@@ -1332,6 +1341,7 @@ table.btpool .how { color: var(--dim); font-size: 13px; }
   </section>
   <section id="trainmid"><p class="sub">Choose a trainer.</p></section>
   <datalist id="dl-species"></datalist><datalist id="dl-moves"></datalist><datalist id="dl-items"></datalist>
+  <datalist id="dl-places"></datalist>
 </main>
 
 <!-- The vendored damage calculator, fed Oxide's data by /api/calc-data. It is
@@ -2185,17 +2195,19 @@ async function borrowCalc(what) {
     const foes = w.eval(`Object.entries(setdex).flatMap(([sp, by]) => Object.entries(by).filter(([, s]) => s.tr_id === ${
       Number(what.tr_id)}).map(([n, s]) => ({ id: sp + " (" + n + ")", sp: sp, at: s.sub_index })))`);
     const foe = foes.find(f => what.foeName ? f.sp === what.foeName : f.at === what.foe) || foes[0];
-    // The calculator clears a set picked while it is still settling, so each
-    // pick is made again until it holds.
-    const picks = [foe && ["#p2", foe.id], what.left && ["#p1", `${what.left} (My Box)`]].filter(Boolean);
-    for (let i = 0, held = 0; i < 40 && held < 3; i++) {
-      const off = picks.filter(([side, id]) => w.$(`${side} .set-selector`).val() !== id);
-      held = off.length ? 0 : held + 1;
-      off.forEach(([side, id]) => { w.$(`${side} .set-selector`).val(id).change();
-                                    w.$(`${side} .set-selector .select2-chosen`).first().text(id); });
-      await new Promise(r => setTimeout(r, 150));
-    }
+    await calcPick(w, [foe && ["#p2", foe.id], what.left && ["#p1", `${what.left} (My Box)`]].filter(Boolean));
   } catch (e) { toast(e.message, true); }
+}
+// The calculator clears a set picked while it is still settling, so each
+// pick is made again until it holds.
+async function calcPick(w, picks) {
+  for (let i = 0, held = 0; i < 40 && held < 3; i++) {
+    const off = picks.filter(([side, id]) => w.$(`${side} .set-selector`).val() !== id);
+    held = off.length ? 0 : held + 1;
+    off.forEach(([side, id]) => { w.$(`${side} .set-selector`).val(id).change();
+                                  w.$(`${side} .set-selector .select2-chosen`).first().text(id); });
+    await new Promise(r => setTimeout(r, 150));
+  }
 }
 
 $("#calcbar").addEventListener("click", ev => {
@@ -2924,7 +2936,7 @@ async function loadTrainers() {
   sortTrainers();
   const keep = $("#trainsplit").value;
   $("#trainsplit").innerHTML = `<option value="">Every split</option>` + TRAINERS.splits.map(s =>
-    `<option>${esc(s)}</option>`).join("") + `<option value="-">No split</option>`;
+    `<option>${esc(s)}</option>`).join("");
   $("#trainsplit").value = keep;
   for (const kind of ["species", "moves", "items"]) {
     const pairs = TRAINERS.choices[kind];
@@ -2932,8 +2944,141 @@ async function loadTrainers() {
     TRBY[kind] = new Map(pairs.map(([c, n]) => [n.toLowerCase(), c]));
     $("#dl-" + kind).innerHTML = pairs.map(([, n]) => `<option value="${esc(n)}">`).join("");
   }
+  // Whose place the Test Trainer can take, each by a name of its own.
+  TRPLACES = new Map();
+  TRAINERS.rows.forEach(r => {
+    const name = `${r.label}${r.version ? ` (${r.version})` : ""}, ${r.split === "League" ? "the League" : `${r.split}'s split`}`;
+    let one = name;
+    for (let n = 2; TRPLACES.has(one.toLowerCase()); n++) one = `${name}, ${n}`;
+    TRPLACES.set(one.toLowerCase(), { stem: r.stem, name: one });
+  });
+  $("#dl-places").innerHTML = [...TRPLACES.values()].map(p => `<option value="${esc(p.name)}">`).join("");
   TRTYPE = new Map(TRAINERS.choices.moves.map(([c, , t]) => [c, t]));
   TRMOVE = new Map(Object.entries(TRAINERS.choices.move_info || {}));
+}
+
+// ---- the Test Trainer ----------------------------------------------------
+// One trainer who is not in the game (testtrainer.py; Ian, 2026-12-26), at
+// the top of the list, whose team is there to try an idea on. Its page is any
+// trainer's page, but it has no Save: every edit without an error is kept at
+// once, so the Calc, the Battle tab and Claude read the team on the screen.
+const TEST = "test_trainer", TESTBRANCH = "@test-trainer";
+let TRPLACES = new Map(), TESTSETS = null;
+const onTest = () => !TRPAIR && TRSEL === TEST;
+const testPlace = d => `${d.test.place_label}${d.test.place_version ? ` (${d.test.place_version})` : ""}`;
+
+function testRow() {
+  const q = ($("#trainfilter").value || "").trim().toLowerCase(), d = TRAINERS.test;
+  if (q && !"test trainer".includes(q)) return "";
+  const party = d.data.party || [];
+  return `<div class="trrow test${onTest() ? " on" : ""}" data-tr="${TEST}">
+      <span class="nm">Test Trainer<span class="ver">in the place of ${esc(testPlace(d))}</span></span>
+      <span><span class="tag test" title="Not in the game: a team of your own to try an idea on">yours</span>
+        <span class="num sub" title="The team's highest level, and the split's level cap">${
+          Math.max(0, ...party.map(m => m.level || 0))}${d.cap ? " / " + d.cap : ""}</span></span>
+      ${rowWeather({ weather: (d.weather || [])[0] })}
+      <span class="party">${party.map(m => icon(m.species)).join("")}</span></div>`;
+}
+
+const askTest = body => api("/api/test-trainer", { method: "POST",
+  headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+
+// What an answer about the Test Trainer changes everywhere else: its row, and
+// the sets of a calculator that is already open.
+function testKept(out) {
+  TRAINERS.test = out.detail;
+  TESTSETS = out.sets;
+  testToCalc();
+  drawTrainerList();
+}
+
+// An open calculator read its trainers when it loaded, so the Test Trainer's
+// new sets are put into it. One of them on its right side is picked again, or
+// the team's first where that Pokemon has left it; a closed one opens on the
+// set it last had there, which it keeps as "right" in this page's storage.
+function testToCalc() {
+  if (!TESTSETS) return;
+  const ids = Object.entries(TESTSETS).flatMap(([sp, by]) => Object.keys(by).map(n => `${sp} (${n})`));
+  const still = id => ids.includes(id) ? id : ids[0];
+  try {
+    if ((localStorage.right || "").includes("Test Trainer")) localStorage.right = still(localStorage.right);
+    const w = $("#calcframe").contentWindow, sets = w.eval("typeof setdex !== 'undefined' && setdex");
+    if (!sets) return;
+    for (const by of Object.values(sets)) for (const n of Object.keys(by)) if (by[n].tr_id === TESTID) delete by[n];
+    for (const [sp, by] of Object.entries(TESTSETS))
+      Object.assign(sets[sp] = sets[sp] || {}, w.JSON.parse(JSON.stringify(by)));
+    w.eval("TR_NAMES = get_trainer_names()");        // its list of every set, which a team is found in
+    const pick = w.$("#p2 .set-selector"), now = String(pick.val() || "");
+    if (!now.includes("Test Trainer")) return;
+    // The name on show first: the calculator reads the team to preview from it.
+    w.$("#p2 .set-selector .select2-chosen").first().text(still(now));
+    pick.val(still(now)).change();
+  } catch (e) { /* still loading: it reads the kept team itself */ }
+}
+const TESTID = 4095;                                 // calc_trainers.TEST_ID
+
+// Sends the team on the screen now, and waits for the answer: before
+// anything that reads the kept team.
+async function keepTest() {
+  if (!onTest() || !TRDIRTY) return;
+  clearTimeout(TRTIMER);
+  await runPreview();
+}
+
+// A copy, a new place or a copy taken back: the answer is the page anew.
+async function changeTest(body, say) {
+  try {
+    await keepTest();
+    const out = await askTest(body);
+    testKept(out);
+    TRDIRTY = false;
+    if (VIEW !== "trainers" || !onTest()) await selectTrainer(TEST);
+    else {
+      TRDETAIL = out.detail;
+      TREDIT = clone(out.detail.data);
+      TRFINDINGS = [];
+      TRMEMBER = TRLISTS = TRFOCUS = null;
+      drawTrainer();
+    }
+    toast(say);
+  } catch (e) { toast(e.message, true); }
+}
+
+const TR_FIGHT = '<button id="trfight" title="Choose six from a box in the Battle tab, with this team beside it">Choose a team for this fight</button>';
+
+function testLine(d) {
+  const before = d.test.before;
+  return `<p class="sub">Not in the game. Every edit is kept as you make it, and the Calc, the Battle tab and
+      Claude read the team as it stands here.${TREDIT.double_battle ? " As a double battle, the Battle tab can't play it." : ""}</p>
+    <div class="testline"><label class="inline" title="Sets the split, the level cap, the weather and the box it is tried under">In the place of
+        <input id="testplace" list="dl-places" value="${esc(testPlace(d))}"></label>
+      <button data-test="copy" title="Replace this team with ${esc(testPlace(d))}'s team from the game">Copy ${esc(testPlace(d))}'s team here</button>
+      ${before ? `<button data-test="back" title="${esc(before.map(s => nameOf("species", s)).join(", "))}">Put back the team before</button>` : ""}
+      <span class="grow"></span>
+      <button data-test="text">Copy as text</button>
+      <button data-test="calc">Open in Calc</button>
+      ${TREDIT.double_battle ? "" : TR_FIGHT}</div>`;
+}
+
+async function testDo(what) {
+  if (what === "copy") return changeTest({ do: "copy", stem: TRDETAIL.test.place }, "Copied");
+  if (what === "back") return changeTest({ do: "back" }, "The team before is back");
+  await keepTest();
+  try {
+    if (what === "text") {
+      const { text } = await askTest({ do: "text" });
+      await navigator.clipboard.writeText(text);
+      return toast("Copied as text");
+    }
+    CALCSHOWS = "own";
+    await setView("calc");
+    remember();
+    const w = await calcReady($("#calcframe"));
+    testToCalc();
+    const id = w.eval(`(Object.entries(setdex).flatMap(([sp, by]) => Object.entries(by).filter(([, s]) => s.tr_id === ${
+      TESTID} && s.sub_index === 0).map(([n]) => sp + " (" + n + ")")))[0]`);
+    await calcPick(w, [["#p2", id]]);
+  } catch (e) { toast(e.message, true); }
 }
 
 // Play order is by split, then by the team's highest level.
@@ -2989,7 +3134,7 @@ const rateNum = r => r.rating && rateOpen(r)
 function trainerMatch(r) {
   const q = ($("#trainfilter").value || "").trim().toLowerCase();
   const split = $("#trainsplit").value;
-  if (split === "-" ? r.split : split && r.split !== split) return false;
+  if (split && r.split !== split) return false;
   if (!q) return true;
   const word = q.replace(/ /g, "_");
   return r.label.toLowerCase().includes(q) || (r.version || "").toLowerCase().includes(q)
@@ -3017,6 +3162,11 @@ function pairHow(p) {
 }
 
 
+const rowWeather = r => {
+  const chips = weatherChips(r.weather, true);
+  return chips && `<span class="skies">${chips}</span>`;
+};
+
 function trainerRow(r, sub) {
   return `
     <div class="trrow${sub ? " sub" : ""}${r.stem === TRSEL && !TRPAIR ? " on" : ""}" data-tr="${r.stem}">
@@ -3025,6 +3175,7 @@ function trainerRow(r, sub) {
         r.version ? `<span class="ver" title="Which version of the fight this is">${esc(r.version)}</span>` : ""}</span>
       <span>${sub ? "" : splitTag(r.split)} <span class="num sub" title="The team's highest level, and the split's level cap">${
         r.top}${r.cap ? " / " + r.cap : ""}</span>${rateNum(r)}</span>
+      ${rowWeather(r)}
       <span class="party">${r.party.map(m => icon(m.species)).join("")}</span>
     </div>`;
 }
@@ -3039,6 +3190,7 @@ function pairRow(p) {
       <span><span class="tag" title="${esc(pairHow(p))}">double</span>${pairPartners(p)
         ? ` <span class="tag partner" title="${esc(pairPartners(p))} fights beside you, so it is two teams against two">with ${esc(pairPartners(p))}</span>` : ""} ${splitTag(p.split)} <span class="num sub" title="The higher of the two teams' highest levels, and the split's level cap">${
         p.top}${p.cap ? " / " + p.cap : ""}</span>${rateNum(p)}</span>
+      ${rowWeather(p)}
       <span class="party">${p.parties.map(party => party.map(m => icon(m.species)).join("")).join(
         '<span class="pairgap" title="and"></span>')}</span>
     </div>${open ? p.members.map(m => trainerRow(m, true)).join("") : ""}`;
@@ -3046,7 +3198,7 @@ function pairRow(p) {
 
 function drawTrainerList() {
   const rows = TRAINERS.items.filter(trainerMatch);
-  $("#trainrows").innerHTML = rows.map(r => r.kind === "pair" ? pairRow(r) : trainerRow(r)).join("")
+  $("#trainrows").innerHTML = testRow() + rows.map(r => r.kind === "pair" ? pairRow(r) : trainerRow(r)).join("")
     || `<p class="sub" style="padding:10px 12px">Nothing matches.</p>`;
   $("#trainrows").querySelectorAll(".trrow").forEach(el => el.onclick = ev => {
     const fold = ev.target.closest("[data-open]");
@@ -3093,6 +3245,7 @@ function anyDirty() {
 const openLabel = () => TRPAIR ? TRPAIR.info.label : TRDETAIL && TRDETAIL.label;
 
 async function selectPair(key) {
+  await keepTest();
   // Clicking the open pair's own row keeps its unsaved edits (Revert clears
   // them first when a reload is wanted).
   if (TRPAIR && TRPAIR.key === key && anyDirty()) return drawTrainerList();
@@ -3115,6 +3268,7 @@ async function selectPair(key) {
 }
 
 async function selectTrainer(stem) {
+  await keepTest();
   if (anyDirty() && (TRPAIR || stem !== TRSEL) && !confirm(`Leave ${openLabel()} without saving?`))
     return drawTrainerList();
   TRPAIR = null;
@@ -3212,6 +3366,7 @@ function edited() {
 // newest one answers for both sides.
 const TRSEQS = {};
 async function runPreview() {
+  if (onTest()) return keepEdit();
   const seq = ++TRSEQ, k = sideNow(), slot = k === null ? "one" : "pair";
   const pair = TRPAIR && TRPAIR.key, stem = activeStem();
   TRSEQS[slot] = seq;
@@ -3228,6 +3383,7 @@ async function runPreview() {
         if (p) onSide(i, Object.assign(p.detail ? { detail: p.detail } : {},
                                       { findings: p.findings }));
       });
+      if (out.weather) TRPAIR.info.weather = out.weather;
       drawTrainer();
       return;
     } else {
@@ -3237,6 +3393,25 @@ async function runPreview() {
     if (TRSEQS[slot] !== seq || (TRPAIR ? TRPAIR.key : null) !== pair) return;
     onSide(k, Object.assign(r.detail ? { detail: r.detail } : {},
                             { findings: r.findings }));
+    drawTrainer();
+    const f = TRMEMBER !== null && TREDIT.party[TRMEMBER];
+    if (f && TRLISTS && (TRLISTS.species !== f.species || TRLISTS.level !== f.level
+                         || TRLISTS.form !== (f.form || 0))) showMoveLists(TRMEMBER, true);
+  } catch (e) { toast(e.message, true); }
+}
+
+// The Test Trainer's edit, kept instead of previewed. With an error in it the
+// last good team stays kept, and the bar says so.
+async function keepEdit() {
+  const seq = ++TRSEQ, sent = JSON.stringify(TREDIT);
+  TRSEQS.one = seq;
+  try {
+    const r = await askTest({ do: "keep", data: TREDIT });
+    if (r.kept) testKept(r);
+    if (TRSEQS.one !== seq || !onTest()) return;
+    if (r.detail) TRDETAIL = r.detail;
+    TRFINDINGS = r.findings;
+    if (r.kept && JSON.stringify(TREDIT) === sent) TRDIRTY = false;
     drawTrainer();
     const f = TRMEMBER !== null && TREDIT.party[TRMEMBER];
     if (f && TRLISTS && (TRLISTS.species !== f.species || TRLISTS.level !== f.level
@@ -3523,6 +3698,20 @@ function asSide(k, fn) {
   finally { [TREDIT, TRDETAIL, TRFINDINGS, TRDIRTY, TRMEMBER] = keep; }
 }
 
+// Who fights beside the player, a line for each team they may bring: Lucas and
+// Dawn bring the same one, which follows the player's starter.
+function partnerLines(teams) {
+  const lines = new Map();
+  teams.forEach(t => {
+    const k = JSON.stringify([t.version, t.party]);
+    lines.set(k, (lines.get(k) || []).concat(t));
+  });
+  return [...lines.values()].map(same => `<p class="partnerline"><span>${same.map(t =>
+      `<button class="linkish" data-partner="${esc(t.stem)}" title="Open this team">${esc(t.label)}</button>`).join(" or ")}${
+      same[0].version ? ` <span class="sub">(${esc(same[0].version)})</span>` : ""} fights beside you, with ${same[0].party.length} of their own:</span>
+      <span class="party">${same[0].party.map(m => `<span class="pm">${icon(m.species)}<span class="num">${m.level}</span></span>`).join("")}</span></p>`).join("");
+}
+
 // A pair: one header for the fight, then each team's sheet, the one being
 // worked on outlined. Its element ids carry the side's number, so the two
 // sheets never share one.
@@ -3547,9 +3736,8 @@ function drawPair() {
       : "Not placed in a split, so it has no level cap. "}One battle against both: ${esc(pairHow(info))}${
       info.maps.length ? ", " + esc(info.maps.map(mapName).join(", ")) : ""}. Save writes both teams,
       or neither if either has an error. Click into a team to work on it.</p>
-    ${(info.partner_teams || []).map(t => `<p class="partnerline"><b>${esc(t.label)}</b>${
-      t.version ? ` <span class="sub">(${esc(t.version)})</span>` : ""} fights beside you, with ${t.party.length} of their own:
-      <span class="party">${t.party.map(m => `<span class="pm">${icon(m.species)}<span class="num">${m.level}</span></span>`).join("")}</span></p>`).join("")}
+    ${partnerLines(info.partner_teams || [])}
+    ${weatherLine(info.weather)}
     ${sheets.join("")}
     ${TR_TAIL}`;
   restoreMenus(menus);
@@ -3557,6 +3745,13 @@ function drawPair() {
   drawTrainerRight();
   if (focus && /^tr\d-/.test(focus) && document.getElementById(focus))
     document.getElementById(focus).focus();
+}
+
+// One line for a trainer met one way, or whose fights all open alike; else one
+// for each way of meeting them.
+function trainerWeather(ways) {
+  const lines = ways.map(w => weatherLine(w)), one = new Set(lines).size === 1;
+  return one ? lines[0] : ways.map(w => weatherLine(w, w.beside.length ? `with ${w.beside.join(" and ")}` : "alone")).join("");
 }
 
 function drawTrainer() {
@@ -3568,11 +3763,13 @@ function drawTrainer() {
   $("#trainmid").innerHTML = `
     <div class="trtop"><h1>${esc(d.label)}</h1>
       <span class="chip plain">${d.split ? esc(d.split) + " split" : "No split"}${d.cap ? ", cap " + d.cap : ""}</span>
-      <code>${esc(d.stem)}.json</code>
+      ${d.test ? "" : `<code>${esc(d.stem)}.json</code>`}
       ${TR_SAVEBAR}</div>
-    <p class="sub">${d.cap ? `The team's highest level is ${top}.`
+    ${d.test ? testLine(d) : `<p class="sub">${d.cap ? `The team's highest level is ${top}.`
       : "Not placed in a split, so it has no level cap."}${TREDIT.double_battle ? ""
-      : ` <button id="trfight" title="Choose six from a box in the Battle tab, with this team beside it">Choose a team for this fight</button>`}</p>
+      : ` ${TR_FIGHT}`}
+      ${TRAINERS.rows.some(r => r.stem === d.stem) ? `<button data-totest title="Its team goes to the Test Trainer, where you can change it without touching the game">Try changes on the Test Trainer</button>` : ""}</p>`}
+    ${trainerWeather(d.weather || [])}
     ${findingsList()}
     <div class="sheet">${sheetHtml()}</div>
     ${TR_TAIL}`;
@@ -3629,7 +3826,9 @@ function drawTrainerRight() {
   const state = !dirty ? "No unsaved changes" : errors
     ? `${errors} error${errors > 1 ? "s" : ""} to fix before saving` : "Unsaved changes";
   const bar = $("#trsavebar");
-  if (bar) bar.innerHTML = `<span class="sub">${state}</span>
+  if (bar && onTest()) bar.innerHTML = `<span class="sub">${errors
+    ? `${errors} error${errors > 1 ? "s" : ""} to fix: the last good team is kept` : dirty ? "Keeping" : "Kept as you edit"}</span>`;
+  else if (bar) bar.innerHTML = `<span class="sub">${state}</span>
     <button id="trrevert"${dirty ? "" : " disabled"}>Revert</button>
     <button id="trsave"${!dirty || errors ? " disabled" : ""}>Save${TRPAIR ? " both" : ""}</button>`;
   const bottom = $("#trbottom");
@@ -3687,6 +3886,8 @@ async function battleShown() {
   } catch (e) { toast(e.message, true); }
   drawBattle();
   if (btSetup() && !BT.box && !BT.busy && BT.slug) btLoadBox();
+  // The Test Trainer may have been edited since the tab was last shown.
+  else if (btSetup() && BT.box && BT.branch === TESTBRANCH) btLoadTeam();
 }
 
 // The fight's box and the team it meets. The newest request wins, so
@@ -3846,8 +4047,9 @@ function drawSetupMid() {
   h += `<div class="btboxhead"><h2>${team && team.trainer ? esc(team.trainer) : "The team to beat"}</h2>
     <span class="btseg"><button data-branch=""${BT.branch ? "" : ' class="on"'}>As the game is now</button>${
       others.map(o => `<button data-branch="${esc(o.branch)}"${o.branch === BT.branch ? ' class="on"' : ""}
-        title="This branch has a different team, last changed ${esc(o.date)}">${esc(o.branch.replace(/^origin\//, ""))}</button>`).join("")}</span>
-    <input id="btbranch" value="${esc(BT.branch)}" placeholder="or another branch" spellcheck="false" style="flex:0 1 240px"
+        title="This branch has a different team, last changed ${esc(o.date)}">${esc(o.branch.replace(/^origin\//, ""))}</button>`).join("")}<button data-branch="${TESTBRANCH}"${BT.branch === TESTBRANCH ? ' class="on"' : ""}
+        title="The Trainers tab's Test Trainer in this fight's place">Test Trainer</button></span>
+    <input id="btbranch" value="${esc(BT.branch === TESTBRANCH ? "" : BT.branch)}" placeholder="or another branch" spellcheck="false" style="flex:0 1 240px"
       title="The trainer's team, here and in the battle, is read from this branch"></div>`;
   h += team && team.error ? `<p class="btwarn">${esc(team.error)}</p>`
     : `<div class="btfoes">${team ? team.foes.map(btFoeCard).join("") : `<p class="sub">Loading the team.</p>`}</div>`;
@@ -4020,8 +4222,8 @@ function drawBtLeft() {
     <div class="row"><input id="btname" value="${esc(BT.line)}" spellcheck="false" style="flex:1;min-width:0">
       <button id="btrename" title="Rename this line's file">Rename</button></div>
     <div class="row"><input id="btagain" placeholder="a branch, or empty for this tree" spellcheck="false"
-        value="${esc((BT.view && BT.view.branch) || "")}" style="flex:1;min-width:0">
-      <button id="btagaingo" title="The same party against this fight's trainer read from that branch, as a new line">Fight again</button></div>
+        value="${esc(BT.view && BT.view.branch === TESTBRANCH ? "Test Trainer" : (BT.view && BT.view.branch) || "")}" style="flex:1;min-width:0">
+      <button id="btagaingo" title="The same party against this fight's trainer read from that branch, or the Test Trainer's team as it is now, as a new line">Fight again</button></div>
     <p class="sub">Saved after every change.</p></details>
     <details><summary>Saved lines (${(BT.lines || []).length})</summary>${btLinesList()}</details></div>`;
   $("#btleft").innerHTML = h;
@@ -4201,7 +4403,7 @@ function drawBtMid() {
                      f.wonder_room ? `Wonder Room ${f.wonder_room}` : "", f.fog ? "deep fog" : ""].filter(Boolean);
   const o = v.order || {};
   let h = `<div class="card"><div class="row" style="justify-content:space-between"><h2>${esc(v.label)}</h2>
-      <span class="sub">${esc(v.line)}, position ${v.node}, turn ${f.turn + 1}${v.branch ? `, the trainer from ${esc(v.branch)}` : ""}
+      <span class="sub">${esc(v.line)}, position ${v.node}, turn ${f.turn + 1}${v.branch === TESTBRANCH ? ", the Test Trainer's team" : v.branch ? `, the trainer from ${esc(v.branch)}` : ""}
         <button id="btcalcline" title="This party and this trainer's team in a calculator of their own; your save's box is left alone">Open in Calc</button></span></div>
     ${v.finished ? `<p class="headline ${v.finished === "won" ? "good" : "bad"}">${v.finished === "won" ? "Won" : "Lost"}</p>` : ""}
     <p class="sub">Field: ${esc(fieldBits.join(", "))}. Your side: ${esc(btSideText(sides.player))}. Theirs: ${esc(btSideText(sides.trainer))}.</p></div>`;
@@ -4431,7 +4633,7 @@ $("#btmain").addEventListener("click", async ev => {
   } else if (t.id === "btagaingo") {
     BT.busy = true; drawBattle();
     try {
-      const out = await bt("again", { line: BT.line, branch: $("#btagain").value });
+      const out = await bt("again", { line: BT.line, branch: $("#btagain").value.trim() === "Test Trainer" ? TESTBRANCH : $("#btagain").value });
       BT.line = out.line;
       btLand(out.view);
       BT.lines = (await bt("lines")).lines;
@@ -4550,17 +4752,23 @@ $("#btmid").addEventListener("click", async ev => {
 });
 
 // From a trainer's page to choosing a team against that trainer.
-async function openFight(stem) {
+async function openFight(stem, branch = "") {
   try {
+    await keepTest();
     if (!BT.fights) BT.fights = (await bt("fights")).fights;
     const f = BT.fights.find(x => (x.stems || []).includes(stem));
-    if (!f) return toast("The Battle tab has the bosses and Ace Trainers in single battles only");
+    if (!f) return toast(branch ? "The Battle tab has the bosses and Ace Trainers only: give the Test Trainer one's place, or use the Calc's Fight button"
+      : "The Battle tab has the bosses and Ace Trainers in single battles only", true);
     if (BT.slug !== f.slug || !btSetup()) {
       if (BT.slug) btKeep();
       else Object.assign(BT, { seed: BTDRAFTS.seed || "1", blind: !!BTDRAFTS.blind });
-      Object.assign(BT, { choosing: true, slug: f.slug, branch: "", find: "" });
+      Object.assign(BT, { choosing: true, slug: f.slug, branch, find: "" });
       BTDRAFTS.slug = f.slug;
       btLoadBox();
+    } else if (BT.branch !== branch && (branch || BT.branch === TESTBRANCH)) {
+      BT.branch = branch;
+      btKeep();
+      btLoadTeam();
     }
     await setView("battle");
     remember();
@@ -5326,7 +5534,15 @@ document.querySelectorAll("#trainlist .sortbar button[data-k]").forEach(b => b.o
 // header line and the cards under the sheet.
 $("#trainmid").addEventListener("click", ev => {
   if (!TREDIT) return;
-  if (ev.target.closest("#trfight")) return openFight(TRDETAIL.stem);
+  if (ev.target.closest("#trfight")) return onTest() ? openFight(TRDETAIL.test.place, TESTBRANCH) : openFight(TRDETAIL.stem);
+  if (ev.target.closest("[data-totest]")) {
+    if (TRDIRTY) return toast("Save or revert this trainer's edits first", true);
+    return changeTest({ do: "copy", stem: TRSEL }, "Copied to the Test Trainer");
+  }
+  const test = ev.target.closest("[data-test]");
+  if (test) return testDo(test.dataset.test);
+  const partner = ev.target.closest("[data-partner]");
+  if (partner) return selectTrainer(partner.dataset.partner);
   sideOf(ev);
   if (ev.target.closest("[data-closelists]")) {
     TRPANE = "trainer";
@@ -5457,6 +5673,13 @@ function swapMembers(a, b) {
 // A field is committed when it changes (Enter, or leaving the box). A name
 // that is not a species, move or item is refused and put back.
 $("#trainmid").addEventListener("change", ev => {
+  if (ev.target.id === "testplace") {
+    const p = TRPLACES.get(ev.target.value.trim().toLowerCase());
+    if (p) return changeTest({ do: "place", stem: p.stem }, `In the place of ${p.name}`);
+    toast(`No fight called ${ev.target.value}`, true);
+    ev.target.value = testPlace(TRDETAIL);
+    return;
+  }
   const el = ev.target.closest(".ed");
   if (!el || !TREDIT) return;
   sideOf(ev);
