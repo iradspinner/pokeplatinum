@@ -1131,6 +1131,7 @@ static void SetMonDataFromMon(PokemonSummaryScreen *summaryScreen, Pokemon *mon,
     monData->speed = Pokemon_GetValue(mon, MON_DATA_SPEED, NULL);
     monData->ability = Pokemon_GetValue(mon, MON_DATA_ABILITY, NULL);
     monData->nature = Pokemon_GetNature(mon);
+    monData->statNature = Pokemon_GetStatNature(mon);
 
     // The IV shown is the one the stat is computed from, 31 once a Bottle Cap
     // has Hyper Trained it, so the viewer and the stat page agree.

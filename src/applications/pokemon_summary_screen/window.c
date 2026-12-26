@@ -1177,6 +1177,26 @@ static void DrawMemoPageWindows(PokemonSummaryScreen *summaryScreen)
     Window_ScheduleCopyToVRAM(&summaryScreen->extraWindows[SUMMARY_WINDOW_MEMO]);
 }
 
+// Platinum Oxide: a stat its nature raises is red and one it lowers is blue. A
+// Mint's nature counts, since that is the one the stats follow. IVs stay black.
+static void PrintSkillsPageNumber(PokemonSummaryScreen *summaryScreen, enum SummaryExtraWindowSkills window, u32 entryID, u16 value, u8 stat)
+{
+    TextColor color = SUMMARY_TEXT_BLACK;
+
+    if (PokemonSummaryScreen_StatView() == SUMMARY_STAT_VIEW_STATS) {
+        s8 affinity = Pokemon_GetStatAffinityOf(summaryScreen->monData.statNature, stat);
+
+        if (affinity > 0) {
+            color = SUMMARY_TEXT_RED;
+        } else if (affinity < 0) {
+            color = SUMMARY_TEXT_BLUE;
+        }
+    }
+
+    SetAndFormatNumberBuf(summaryScreen, entryID, value, 3, PADDING_MODE_NONE);
+    PrintStringToWindow(summaryScreen, &summaryScreen->extraWindows[window], color, ALIGN_RIGHT);
+}
+
 static void DrawSkillsPageWindows(PokemonSummaryScreen *summaryScreen)
 {
     // The title says which numbers the page is showing, and the prompt which
@@ -1230,16 +1250,11 @@ static void DrawSkillsPageWindows(PokemonSummaryScreen *summaryScreen)
         PrintCurrentAndMaxInfo(summaryScreen, 0, PokemonSummary_Text_Slash, PokemonSummary_Text_TemplateCurrentHp, PokemonSummary_Text_TemplateMaxHp, summaryScreen->monData.curHP, summaryScreen->monData.maxHP, 3, hpWindowWidth / 2, 0);
     }
 
-    SetAndFormatNumberBuf(summaryScreen, PokemonSummary_Text_TemplateAttack, attack, 3, PADDING_MODE_NONE);
-    PrintStringToWindow(summaryScreen, &summaryScreen->extraWindows[SUMMARY_WINDOW_ATTACK], SUMMARY_TEXT_BLACK, ALIGN_RIGHT);
-    SetAndFormatNumberBuf(summaryScreen, PokemonSummary_Text_TemplateDefense, defense, 3, PADDING_MODE_NONE);
-    PrintStringToWindow(summaryScreen, &summaryScreen->extraWindows[SUMMARY_WINDOW_DEFENSE], SUMMARY_TEXT_BLACK, ALIGN_RIGHT);
-    SetAndFormatNumberBuf(summaryScreen, PokemonSummary_Text_TemplateSpAttack, spAttack, 3, PADDING_MODE_NONE);
-    PrintStringToWindow(summaryScreen, &summaryScreen->extraWindows[SUMMARY_WINDOW_SP_ATTACK], SUMMARY_TEXT_BLACK, ALIGN_RIGHT);
-    SetAndFormatNumberBuf(summaryScreen, PokemonSummary_Text_TemplateSpDefense, spDefense, 3, PADDING_MODE_NONE);
-    PrintStringToWindow(summaryScreen, &summaryScreen->extraWindows[SUMMARY_WINDOW_SP_DEFENSE], SUMMARY_TEXT_BLACK, ALIGN_RIGHT);
-    SetAndFormatNumberBuf(summaryScreen, PokemonSummary_Text_TemplateSpeed, speed, 3, PADDING_MODE_NONE);
-    PrintStringToWindow(summaryScreen, &summaryScreen->extraWindows[SUMMARY_WINDOW_SPEED], SUMMARY_TEXT_BLACK, ALIGN_RIGHT);
+    PrintSkillsPageNumber(summaryScreen, SUMMARY_WINDOW_ATTACK, PokemonSummary_Text_TemplateAttack, attack, STAT_ATTACK);
+    PrintSkillsPageNumber(summaryScreen, SUMMARY_WINDOW_DEFENSE, PokemonSummary_Text_TemplateDefense, defense, STAT_DEFENSE);
+    PrintSkillsPageNumber(summaryScreen, SUMMARY_WINDOW_SP_ATTACK, PokemonSummary_Text_TemplateSpAttack, spAttack, STAT_SPECIAL_ATTACK);
+    PrintSkillsPageNumber(summaryScreen, SUMMARY_WINDOW_SP_DEFENSE, PokemonSummary_Text_TemplateSpDefense, spDefense, STAT_SPECIAL_DEFENSE);
+    PrintSkillsPageNumber(summaryScreen, SUMMARY_WINDOW_SPEED, PokemonSummary_Text_TemplateSpeed, speed, STAT_SPEED);
 
     StringTemplate_SetAbilityName(summaryScreen->strFormatter, 0, summaryScreen->monData.ability);
     String *buf = MessageLoader_GetNewString(summaryScreen->msgLoader, PokemonSummary_Text_TemplateAbility);

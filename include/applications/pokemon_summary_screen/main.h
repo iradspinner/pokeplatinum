@@ -387,6 +387,7 @@ typedef struct PokemonSummaryMonData {
     u16 speed;
     u16 ability; // Platinum Oxide: u16, ability ids run past 255
     u8 nature;
+    u8 statNature;
 
     // The stat viewer's other reading, in enum PokemonStat order. It sits
     // beside the real stats rather than replacing them, so the HP bar and

@@ -55,6 +55,10 @@ for _map, _x, _z in (("floaroma_town_middle_house", 4, 7), ("eterna_city_condomi
 
 # -- menus ----------------------------------------------------------------------
 picture("options", PLACE, "x wait down*5 wait a wait*3 !top down*4 wait !cursor")
+for _name, _pv in (("Adamant", 3), ("Timid", 10), ("Hardy", 0)):
+    def natured(made, level, trainer, pv=_pv):
+        made.party([writer.pokemon("SPECIES_GARCHOMP", 50, trainer, pv=pv)])
+    picture(f"nature colours {_name}", PLACE, SUMMARY + "right*2 wait !stats r wait !ivs", edit=natured)
 picture("Fairy summary", PLACE, SUMMARY + "!info", party=["SPECIES_CLEFAIRY"])
 picture("Fairy dex", PLACE, "x wait a wait*4 !list a wait*4 !page", party=["SPECIES_CLEFAIRY"])
 picture("Arceus with the Pixie Plate", PLACE, BAG + "a wait !ask a wait*3 a wait*3 !gave a wait b wait*2 b wait*2 b wait x wait up wait a wait*3 a wait*2 a wait*4 !summary",
