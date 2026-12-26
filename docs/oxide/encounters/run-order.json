@@ -214,7 +214,9 @@
       {"trainers": ["TRAINER_DRAGON_TAMER_CLINTON"]},
       {"trainers": ["TRAINER_VETERAN_EDGAR"]},
       {"boss": "barry_6", "won": {"var": "VAR_RIVAL_BEAT_SUNYSHORE_GYM", "at_least": 1}},
-      {"boss": "palmer", "optional": true}
+      {"boss": "marley", "optional": true},
+      {"boss": "palmer", "optional": true},
+      {"boss": "riley_buck", "optional": true}
     ]},
     {"split": "League", "fights": [
       {"boss": "aaron", "won": {"flag": "FLAG_DEFEATED_AARON"}},

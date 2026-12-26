@@ -92,7 +92,8 @@
             "MOVE_PAIN_SPLIT",
             "MOVE_OVERHEAT",
             "MOVE_SUNNY_DAY",
-            "MOVE_LEAF_STORM"
+            "MOVE_LEAF_STORM",
+            "MOVE_AIR_SLASH"
         ]
     },
     "evolutions": [  ],

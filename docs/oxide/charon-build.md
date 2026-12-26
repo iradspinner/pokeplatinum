@@ -1,6 +1,6 @@
 # Charon's build: a team behind a six-digit code
 
-Charon closes the Battle Zone. The player fights him in Stark Mountain's last room, after Mars and Jupiter, where he used to be arrested without a battle. Each of his six places holds one of two Pokemon, so a save file meets one team out of 64. Six optional Ace Trainers of the zone each hand over one digit of his code, and the digit is a number found in the Pokemon that waits in that place. The idea is Ian's, and so is the final pick of the twelve (both 2026-12-24). Nobody has fought him in a real run yet.
+Charon closes the Battle Zone. The player fights him in Stark Mountain's last room, after Mars and Jupiter, where he used to be arrested without a battle. Each of his six places holds one of two Pokemon, so a save file meets one team out of 64. Six optional fights of the zone, five Ace Trainers and a pair, each hand over one digit of his code, and the digit is a number found in the Pokemon that waits in that place. The idea is Ian's, and so is the final pick of the twelve (both 2026-12-24). Nobody has fought him in a real run yet.
 
 A save's team is fixed when the save is started. A reset, or a lost battle, meets the same team again.
 
@@ -29,9 +29,9 @@ Tried and left out: Dugtrio, Dodrio and Octillery, which Ian replaced as too wea
 
 ## Who gives the digits
 
-| Digit | Ace Trainer | Route |
+| Digit | Trainer | Route |
 |---:|---|---|
-| 1 | Deanna | 225 |
+| 1 | Nima and Blaise, who took Deanna's place on 2026-12-25 and leave once Cyrus is beaten in the Distortion World ([expiring-fights.md](expiring-fights.md)) | 225 |
 | 2 | Quinn | 225 |
 | 3 | Saul | 227 |
 | 4 | Mikayla | 227 |
@@ -66,7 +66,7 @@ Softening dials, untested: Ninetales' Life Orb, then Galarian Moltres' Nasty Plo
 - Two trainer slots hold the twelve: `TRAINER_SCIENTIST_CHARON_STARK_MOUNTAIN` and `..._SECOND`, vanilla's unused slots 815 and 816. The script only ever starts the first. `TrainerData_BuildParty` then swaps in the second's Pokemon place by place.
 - The picks are bits 1 to 6 of the half of the player's ID that the game never shows. Bit 0 is Cyrus 3's. The save layout is unchanged, and saves already in progress work.
 - The digits themselves are `sCharonDigits` in `src/trainer_data.c`. A change to a Pokemon there needs its digit changed with it.
-- The script command `GetCharonDigit` gives the digit of a place. `Battles_CharonsCode` in `scripts_battles.s` calls it for the six Ace Trainers, after the win and whenever they are talked to.
+- The script command `GetCharonDigit` gives the digit of a place. `Battles_CharonsCode` in `scripts_battles.s` calls it for the five Ace Trainers, after the win and whenever they are talked to, and Route 225's own script for Nima and Blaise.
 - Losing to Charon puts him back in his room, by the Magma Stone, for the next try.
 - `fights.json` keeps both halves under `charon` with `mixed` set. The OxiDex and its Live page show all twelve, and never say which half a save has.
 

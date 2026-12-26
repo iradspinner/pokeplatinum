@@ -95,7 +95,10 @@
         "by_tutor": [
             "MOVE_SYNTHESIS"
         ],
-        "egg_moves": []
+        "egg_moves": [
+            "MOVE_LEAF_STORM",
+            "MOVE_SUPERPOWER"
+        ]
     },
     "evolutions": [
         [

@@ -2032,6 +2032,10 @@ u8 PartyMenu_CheckEligibility(PartyMenuApplication *application, u8 partySlot)
         return PARTY_MENU_SELECTION_INELIGIBLE;
     }
 
+    if (application->partyMenu->refuseFainted && application->partyMembers[partySlot].curHP == 0) {
+        return PARTY_MENU_SELECTION_INELIGIBLE;
+    }
+
     return PARTY_MENU_SELECTION_ELIGIBLE;
 }
 

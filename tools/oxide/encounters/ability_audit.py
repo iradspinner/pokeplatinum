@@ -8,7 +8,7 @@ Overseer), written to docs/oxide/encounters/ability-audit.md. Two lists:
 
 - a weather-setting or weather-cancelling ability in a regular slot, which
   Ian's standing rule of 2026-09-26 allows only as a hidden ability, reached
-  through the game's single Ability Patch;
+  through an Ability Patch;
 - an ability that does nothing because terrain is not in the game
   (src/battle/battle_lib.c: "terrain is not ported").
 
@@ -291,7 +291,7 @@ def render(out, today=None):
         "the place is where; an evolved stage names the stage it comes from.\n\n"
         "The first list is the weather abilities in a regular slot. Ian's standing "
         "rule (2026-09-26) keeps weather out of the player's hands, allowing a "
-        "weather ability only as a hidden one, which the game's single Ability "
+        "weather ability only as a hidden one, which an Ability "
         "Patch reaches.\n\n"
         + _table(out["weather"], WEATHER) +
         "\nThe second list is the abilities that do nothing, because terrain is not "

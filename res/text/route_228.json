@@ -14,6 +14,62 @@
         "Rt. 228\n",
         "Rt. 229"
       ]
+    },
+    {
+      "id": "Route228_Text_JanusIntro",
+      "en_US": [
+        "Janus: Shh! You didn’t see me.\r",
+        "I walked out of Team Galactic’s labs,\n",
+        "and an Ability Patch came with me.\r",
+        "It wakes the talent a Pokémon hides.\n",
+        "All six of mine have had one.\r",
+        "Once Cyrus is finished I won’t need to\n",
+        "be here, and the Patch leaves with me.\r",
+        "Beat us, and I’ll trust you with it. Will\n",
+        "you try?"
+      ]
+    },
+    {
+      "id": "Route228_Text_JanusDeclined",
+      "en_US": [
+        "Janus: Then walk on. I’m gone once\n",
+        "Cyrus is, and you still didn’t see me."
+      ]
+    },
+    {
+      "id": "Route228_Text_JanusBegin",
+      "en_US": [
+        "Janus: Careful, then. Nothing here\n",
+        "does what you expect.\r"
+      ]
+    },
+    {
+      "id": "Route228_Text_JanusWin",
+      "en_US": [
+        "Janus: You really might be the one to\n",
+        "finish him...\r"
+      ]
+    },
+    {
+      "id": "Route228_Text_JanusGift",
+      "en_US": [
+        "Take the Ability Patch. It was never\n",
+        "mine to keep.\r"
+      ]
+    },
+    {
+      "id": "Route228_Text_JanusKeptPrize",
+      "en_US": [
+        "Janus: You again. I still have the\n",
+        "Ability Patch for you.\r"
+      ]
+    },
+    {
+      "id": "Route228_Text_JanusGoodbye",
+      "en_US": [
+        "Janus: Finish Cyrus, and I can go home.\n",
+        "Until then, you didn’t see me."
+      ]
     }
   ]
 }

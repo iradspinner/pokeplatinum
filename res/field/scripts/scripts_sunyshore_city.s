@@ -2,6 +2,7 @@
 @ Byte-exact but machine-shaped: labels are offsets and operands are mostly
 @ numbers. Rewrite in the repo's idiom when this map gets proper attention.
 #include "macros/scrcmd.inc"
+#include "res/text/bank/sunyshore_city.h"
 
 
     ScriptEntry SunyshoreCity_Entry0
@@ -24,6 +25,7 @@
     ScriptEntry SunyshoreCity_Entry17
     ScriptEntry SunyshoreCity_Entry18
     ScriptEntry SunyshoreCity_Entry19
+    ScriptEntry SunyshoreCity_Percy
     ScriptEntryEnd
 
 SunyshoreCity_Entry0:
@@ -202,6 +204,7 @@ SunyshoreCity_Entry17:
     ReleaseAll
     End
 SunyshoreCity_Entry18:
+    Call SunyshoreCity_HidePercy
     CompareVarToValue VAR_SANDGEM_TOWN_LAB_STATE, 2
     CallIf 1, SunyshoreCity_04D5
     CompareVarToValue VAR_SANDGEM_TOWN_LAB_STATE, 3
@@ -584,6 +587,82 @@ SunyshoreCity_0918:
     RemoveObject 18
     ReleaseAll
     End
+
+@ Platinum Oxide (Ian, 2026-12-25; docs/oxide/expiring-fights.md): Percy
+@ stands here for the Weakness Policy, only until Volkner is beaten. The
+@ question comes first, since a loss ends an Oxide run, and the prize straight
+@ after the win. Whoever still holds a prize a full Bag refused stays for the
+@ player; otherwise a hide flag local to the map takes the trainer away.
+SunyshoreCity_HidePercy:
+    CheckBadgeAcquired BADGE_ID_BEACON, VAR_MAP_LOCAL_0x00
+    GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, SunyshoreCity_HidePercy_End
+    GoToIfNotDefeated TRAINER_DUMMY_149, SunyshoreCity_HidePercy_Hide
+    GoToIfUnset FLAG_UNUSED_0x02CE, SunyshoreCity_HidePercy_End
+SunyshoreCity_HidePercy_Hide:
+    SetFlag FLAG_MAP_LOCAL_0x01
+SunyshoreCity_HidePercy_End:
+    Return
+
+SunyshoreCity_Percy:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfDefeated TRAINER_DUMMY_149, SunyshoreCity_PercyBeaten
+    Message SunyshoreCity_Text_PercyIntro
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, SunyshoreCity_PercyDeclined
+    Message SunyshoreCity_Text_PercyBegin
+    CloseMessage
+    StartTrainerBattle TRAINER_DUMMY_149
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, SunyshoreCity_PercyBlackOut
+    SetTrainerFlag TRAINER_DUMMY_149
+    Message SunyshoreCity_Text_PercyWin
+    GoToIfSet FLAG_UNUSED_0x02CE, SunyshoreCity_PercyAfterPrize
+    Message SunyshoreCity_Text_PercyGift
+    GoTo SunyshoreCity_PercyGivePrize
+    End
+
+@ Once beaten, a prize a full Bag refused is given here.
+SunyshoreCity_PercyBeaten:
+    GoToIfSet FLAG_UNUSED_0x02CE, SunyshoreCity_PercyAfterPrize
+    Message SunyshoreCity_Text_PercyKeptPrize
+    GoTo SunyshoreCity_PercyGivePrize
+    End
+
+SunyshoreCity_PercyGivePrize:
+    SetVar VAR_0x8004, ITEM_WEAKNESS_POLICY
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, SunyshoreCity_PercyBagIsFull
+    Common_GiveItemQuantity
+    SetFlag FLAG_UNUSED_0x02CE
+    GoTo SunyshoreCity_PercyAfterPrize
+    End
+
+SunyshoreCity_PercyAfterPrize:
+    Message SunyshoreCity_Text_PercyGoodbye
+    GoTo SunyshoreCity_PercyEnd
+    End
+
+SunyshoreCity_PercyDeclined:
+    Message SunyshoreCity_Text_PercyDeclined
+SunyshoreCity_PercyEnd:
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SunyshoreCity_PercyBagIsFull:
+    Common_MessageBagIsFull
+    CloseMessage
+    ReleaseAll
+    End
+
+SunyshoreCity_PercyBlackOut:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
     .balign 4, 0
 
 SunyshoreCity_Movement_0964:

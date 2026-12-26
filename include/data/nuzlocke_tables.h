@@ -85,10 +85,11 @@ static const NuzlockePlace sPlaces[] = {
     { PLACE_SENDOFF_SPRING, LEVEL_CAP_SPLIT_BARRY, FALSE, LocationNames_Text_SendoffSpring },
     { PLACE_ROUTE_223, LEVEL_CAP_SPLIT_BARRY, FALSE, LocationNames_Text_Route223 },
     { PLACE_VICTORY_ROAD, LEVEL_CAP_SPLIT_BARRY, FALSE, LocationNames_Text_VictoryRoad },
+    { PLACE_ROUTE_224, LEVEL_CAP_SPLIT_BARRY, FALSE, LocationNames_Text_Route224 },
     { PLACE_POKEMON_LEAGUE, LEVEL_CAP_SPLIT_BARRY, FALSE, LocationNames_Text_PokemonLeague },
+    { PLACE_FLOWER_PARADISE, LEVEL_CAP_SPLIT_BARRY, FALSE, LocationNames_Text_FlowerParadise },
     { PLACE_TURNBACK_CAVE, LEVEL_CAP_SPLIT_NONE, FALSE, LocationNames_Text_TurnbackCave },
     { PLACE_SPEAR_PILLAR, LEVEL_CAP_SPLIT_NONE, FALSE, LocationNames_Text_SpearPillar },
-    { PLACE_ROUTE_224, LEVEL_CAP_SPLIT_NONE, FALSE, LocationNames_Text_Route224 },
     { PLACE_SNOWPOINT_TEMPLE, LEVEL_CAP_SPLIT_NONE, FALSE, LocationNames_Text_SnowpointTemple },
 };
 

@@ -37,7 +37,7 @@ overlooked, fine or a dud.
 The player cannot set, change or end weather at any point in the game. No
 weather move is in any player learnset, TM, tutor or egg list, and no
 weather-setting or weather-cancelling ability is in an obtainable Pokemon's
-regular slots. The two exceptions are the game's single Ability Patch, which
+regular slots. The two exceptions are the game's two Ability Patches, which
 may give a weather ability as a hidden ability, and Defog, which still clears
 fog. A weather ability found in an obtainable line's regular slot moves to its
 hidden slot, so trainers keep their weather teams.
@@ -50,8 +50,9 @@ Where each line comes from is in `docs/oxide/rulings-detail.md`, "Abilities".
   have and the player may not: Drizzle on Pelipper, Drought on Torkoal, Protean
   on Greninja. No gift, egg, trade, static or wild Pokemon gives the player a
   hidden ability, whatever the ability is.
-- **The one way through is the game's single Ability Patch.** The player may
-  spend it on any Pokemon, a starter's Libero or a weather ability included.
+- **The one way through is an Ability Patch.** The game has two, from Ace
+  Trainer Jose and from Palmer (Ian, 2026-12-25). The player may spend one on
+  any Pokemon, a starter's Libero or a weather ability included.
   An Ability Capsule only swaps the two regular abilities.
 - **A hidden ability becomes a regular one only when Ian approves it for that
   Pokemon by name**, as he did for Sylveon's Pixilate and Talonflame's Gale

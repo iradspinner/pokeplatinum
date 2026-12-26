@@ -340,20 +340,18 @@
             "y": 0
         },
         {
-            "id": "LOCALID_ACE_TRAINER_DEANNA",
-            "graphics_id": "OBJ_EVENT_GFX_ACE_TRAINER_F",
-            "movement_type": "MOVEMENT_TYPE_LOOK_EAST",
-            "trainer_type": "TRAINER_TYPE_NORMAL",
-            "hidden_flag": "0",
-            "script": "TRAINER_ACE_TRAINER_DEANNA",
-            "initial_dir": 3,
-            "data": [
-                4
-            ],
+            "id": "LOCALID_BATTLE_GIRL_NIMA",
+            "graphics_id": "OBJ_EVENT_GFX_BATTLE_GIRL",
+            "movement_type": "MOVEMENT_TYPE_LOOK_SOUTH",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "FLAG_MAP_LOCAL_0x01",
+            "script": 4,
+            "initial_dir": 1,
+            "data": [],
             "movement_range_x": 0,
             "movement_range_z": 0,
-            "x": 619,
-            "z": 340,
+            "x": 636,
+            "z": 334,
             "y": 0
         },
         {
@@ -451,6 +449,21 @@
             "movement_range_z": 0,
             "x": 630,
             "z": 338,
+            "y": 0
+        },
+        {
+            "id": "LOCALID_DRAGON_TAMER_BLAISE",
+            "graphics_id": "OBJ_EVENT_GFX_ACE_TRAINER_M",
+            "movement_type": "MOVEMENT_TYPE_LOOK_SOUTH",
+            "trainer_type": "TRAINER_TYPE_NONE",
+            "hidden_flag": "FLAG_MAP_LOCAL_0x01",
+            "script": 5,
+            "initial_dir": 1,
+            "data": [],
+            "movement_range_x": 0,
+            "movement_range_z": 0,
+            "x": 637,
+            "z": 334,
             "y": 0
         }
     ],

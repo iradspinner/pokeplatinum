@@ -1652,7 +1652,8 @@ no game played.
   Route 228 gives an Ability Patch and then TM64, straight after the win.
   With a full Bag, talking to him again gives what was refused.
   **Passed 2026-12-24** in the cloud emulator, from made saves
-  (`save-maker.md`). The full-bag case was not looked at.
+  (`save-maker.md`). The full-bag case was not looked at. The Patch moved to
+  Scientist Janus on the same route on 2026-12-25 (`expiring-fights.md`).
 - [x] Acuity Cavern: Uxie's sprite, but the cry and the level 50 battle are one
   of Articuno, Cresselia or Pheromosa, and running or fainting it prints that
   name in "disappeared deep into its cavern". A new game can draw a different
@@ -1897,6 +1898,20 @@ no game played.
   and his portrait play.
   **Passed 2026-12-24** in the cloud emulator, from made saves
   (`save-maker.md`).
+  Since 2026-12-25 the way opens as soon as he is beaten, and he gives an
+  Ability Patch once.
+  **Passed 2026-12-25** in the cloud emulator, from made saves.
+- [x] **Marley to Shaymin** (Ian, 2026-12-25; `marley-build.md`): Marley asks
+  first, and a no leaves them where they stood. The win gives a Speed Mint and
+  the tunnel follows as before. At the stone tablet the player picks three, the
+  three left out come back untouched after a win or a loss, and a pick of two
+  is refused while a party of two is allowed. Shaymin joins at 71 knowing Seed
+  Flare, waits when the party is full, and the Gracidea changes it by day and
+  not by night. Armando, Jamie and Hayden can't be passed, and no Trainer seals
+  the road.
+  **Passed 2026-12-25** in the cloud emulator, from made saves
+  (`save-maker.md`), and the twelve teams in the self-playing kit. Not looked
+  at: how the scene looks on a screen, and giving Shaymin a nickname.
 - [x] **Route 222's and 223's mandatory fights**: Fisherman Brett, Sailor
   Luther and Fisherman Cole in that order at the east end of Route 222, and
   Oscar, Colton with Paige as one double, Zachariah and Gabrielle on Route 223.

@@ -66,6 +66,100 @@
         "Pokémon Size Contest\n",
         "Big Pokémon Wanted!"
       ]
+    },
+    {
+      "id": "Route222_Text_CircusIntro",
+      "en_US": [
+        "Bingo: Last nights by the sea!\r",
+        "We pack the tent when Sunyshore’s\n",
+        "lights come back.\r",
+        "Two acts, one right after the other,\n",
+        "with no rest in between!\r",
+        "Bingo the human cannonball has an\n",
+        "Eject Button for you!\r",
+        "Orsino: And the Great Orsino, a Red\n",
+        "Card.\r",
+        "Bingo: So, will you step into the ring?"
+      ]
+    },
+    {
+      "id": "Route222_Text_CircusDeclined",
+      "en_US": [
+        "Bingo: Awww! The tent stays up until\n",
+        "Sunyshore’s lights come back!"
+      ]
+    },
+    {
+      "id": "Route222_Text_BingoBegin",
+      "en_US": "Bingo: Three! Two! One! BOOM!\r"
+    },
+    {
+      "id": "Route222_Text_BingoWin",
+      "en_US": "Bingo: Wheee! Right over the wall!\r"
+    },
+    {
+      "id": "Route222_Text_BingoGift",
+      "en_US": [
+        "Bingo: The Eject Button is yours!\n",
+        "Press it, and off you go!\r"
+      ]
+    },
+    {
+      "id": "Route222_Text_BingoGoodbye",
+      "en_US": [
+        "Bingo: What a show! My ears are still\n",
+        "ringing!"
+      ]
+    },
+    {
+      "id": "Route222_Text_BingoPointsToOrsino",
+      "en_US": [
+        "Bingo: The Great Orsino is still waiting\n",
+        "for you! On with the show!"
+      ]
+    },
+    {
+      "id": "Route222_Text_SecondAct",
+      "en_US": "Orsino: The second act begins at once.\r"
+    },
+    {
+      "id": "Route222_Text_OrsinoWaits",
+      "en_US": [
+        "Orsino: The first act is Bingo’s. Speak\n",
+        "to him, and I come straight after."
+      ]
+    },
+    {
+      "id": "Route222_Text_OrsinoAsksAgain",
+      "en_US": [
+        "Orsino: You never saw the second act.\n",
+        "Shall we begin?"
+      ]
+    },
+    {
+      "id": "Route222_Text_OrsinoBegin",
+      "en_US": [
+        "Orsino: Pick a card, any card. Ah. It is\n",
+        "always the red one.\r"
+      ]
+    },
+    {
+      "id": "Route222_Text_OrsinoWin",
+      "en_US": "Orsino: Bravo. You have the last bow.\r"
+    },
+    {
+      "id": "Route222_Text_OrsinoGift",
+      "en_US": [
+        "Orsino: And here is your card. A Red\n",
+        "Card, naturally.\r"
+      ]
+    },
+    {
+      "id": "Route222_Text_OrsinoGoodbye",
+      "en_US": [
+        "Orsino: The curtain is down. I hope you\n",
+        "enjoyed the show."
+      ]
     }
   ]
 }

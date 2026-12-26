@@ -15,7 +15,7 @@ the fights are scripted once the teams are final.
 | Darach, Castle Valet | Wake (44) | The Pokemon Mansion on Route 212 | Access to the Mansion | A double battle as one trainer, Darach's own class (his sprite already shows Caitlin beside him) |
 | Thorton, Factory Head | Byron (53) | The heart of Fuego Ironworks, in the building now named "Ironworks Hall" (the name Ian approved) | The player picks one of the two starter lines they did not choose, fully evolved at level 40, a capture of its own | Opens in a permanent Trick Room (Saturn 2's mechanism) |
 | Argenta, Hall Matron | Byron (53), in Barry 5's stretch | Pal Park lobby's north gallery, once the Pal Park partner double is won | Three Bottle Caps, once (Ian, 2026-12-22, who took out the Gold one; `archive/splits/argenta-place.md`) | Ordinary |
-| Palmer, Tower Tycoon | Barry (71), the last optional boss before the Elite Four | The mouth of Route 224, through Victory Road's side rooms, once Barry 6 is beaten (Ian, 2026-12-22; `league-build.md`) | Ian's to name; nothing yet | Ordinary |
+| Palmer, Tower Tycoon | Barry (71), the last optional boss before the Elite Four | The mouth of Route 224, through Victory Road's side rooms, once Barry 6 is beaten (Ian, 2026-12-22; `league-build.md`) | An Ability Patch, and the road up Route 224 (Ian, 2026-12-25; `marley-build.md`) | Ordinary |
 
 All five placements are settled.
 
@@ -75,8 +75,9 @@ unless the player beat them first (Ian, 2026-12-25; `expiring-fights.md`).
   Gold one of 2026-11-01 is gone). Needs: Ian's in-game check.
 - Palmer: placed (2026-12-22, `league-build.md`). He asks before his fight, an
   ordinary single battle, and turns the player back at the neck north of him
-  until they are Champion. Needs: Ian's word on his sets, his prize, and the
-  in-game check.
+  until he is beaten. His win gives an Ability Patch once, under flag 0x0A95
+  (Ian, 2026-12-25; `marley-build.md`), played from made saves. Needs: Ian's
+  word on his sets.
 - Dahlia, Darach and Argenta joined Thorton in `fights.json` (Ian,
   2026-11-01: "Add her along with Dahlia and Darach"), each in its split's
   story order with no honour cap of its own. Goal 3 reads Dahlia and

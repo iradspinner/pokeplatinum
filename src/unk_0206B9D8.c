@@ -47,6 +47,7 @@ typedef struct {
     u8 unk_0D;
     u8 unk_0E[6];
     void **unk_14;
+    BOOL refuseFainted;
 } UnkStruct_0206B9D8;
 
 typedef struct {
@@ -82,6 +83,7 @@ static int sub_0206B9D8(UnkStruct_0206B9D8 *param0, FieldSystem *fieldSystem, en
     partyMenu->maxSelectionSlots = param0->unk_0B;
     partyMenu->reqLevel = param0->unk_0C;
     partyMenu->selectedMonSlot = param0->unk_0D;
+    partyMenu->refuseFainted = param0->refuseFainted;
 
     for (v0 = 0; v0 < 6; v0++) {
         partyMenu->selectionOrder[v0] = param0->unk_0E[v0];
@@ -216,6 +218,26 @@ void sub_0206BBFC(FieldTask *param0, void **param1, u8 param2, u8 param3, u8 par
     v1->unk_14 = param1;
 
     FieldTask_InitCall(fieldSystem->task, sub_0206BB94, v1);
+}
+
+// Platinum Oxide: the Battle Frontier's screen for choosing Pokemon in order, for a story
+// battle. The player enters exactly count of them, or cancels. The menu is left in
+// *partyMenuPtr for the caller to read and free, as sub_0206BBFC leaves it.
+void FieldTask_PickPokemonForBattle(FieldTask *task, void **partyMenuPtr, u8 count)
+{
+    FieldSystem *fieldSystem = FieldTask_GetFieldSystem(task);
+    UnkStruct_0206B9D8 *env = Heap_Alloc(HEAP_ID_FIELD2, sizeof(UnkStruct_0206B9D8));
+
+    MI_CpuClear8(env, sizeof(UnkStruct_0206B9D8));
+
+    env->unk_08 = PARTY_MENU_MODE_SELECT_CONFIRM;
+    env->unk_0A = count;
+    env->unk_0B = count;
+    env->unk_0C = MAX_POKEMON_LEVEL;
+    env->unk_14 = partyMenuPtr;
+    env->refuseFainted = TRUE;
+
+    FieldTask_InitCall(fieldSystem->task, sub_0206BB94, env);
 }
 
 static int sub_0206BC48(UnkStruct_0206BC48 *param0, FieldSystem *fieldSystem)

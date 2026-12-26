@@ -1,34 +1,74 @@
 {
-    "name": "Angelica",
-    "class": "TRAINER_CLASS_SWIMMER_FEMALE",
+    "name": "Blaise",
+    "class": "TRAINER_CLASS_DRAGON_TAMER",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT",
+        "AI_FLAG_TAG_STRATEGY"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_RATTATA",
+            "species": "SPECIES_MEGANIUM",
             "form": 0,
-            "level": 5,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 60,
+            "item": "ITEM_PERSIM_BERRY",
+            "moves": [
+                "MOVE_OUTRAGE",
+                "MOVE_PETAL_DANCE",
+                "MOVE_BODY_SLAM",
+                "MOVE_SYNTHESIS"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_BRAVE",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_KOMMO_O",
+            "form": 0,
+            "level": 61,
+            "item": "ITEM_ROSELI_BERRY",
+            "moves": [
+                "MOVE_OUTRAGE",
+                "MOVE_DRAIN_PUNCH",
+                "MOVE_IRON_HEAD",
+                "MOVE_NOBLE_ROAR"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_GYARADOS_M",
+            "form": 0,
+            "level": 62,
+            "item": "ITEM_LUM_BERRY",
+            "moves": [
+                "MOVE_OUTRAGE",
+                "MOVE_WATERFALL",
+                "MOVE_CRUNCH",
+                "MOVE_SCARY_FACE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_JOLLY",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
         }
     ],
     "messages": [
         {
-            "type": "TRMSG_PRE_BATTLE",
-            "garbage": 36
-        },
-        {
             "type": "TRMSG_DEFEAT",
-            "garbage": 12
-        },
-        {
-            "type": "TRMSG_POST_BATTLE",
-            "garbage": 23
+            "en_US": [
+                "GRAAAH! What a battle!\n",
+                "I could shout it off a cliff!\n"
+            ]
         }
     ]
 }

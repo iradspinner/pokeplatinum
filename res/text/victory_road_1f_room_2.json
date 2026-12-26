@@ -4,9 +4,7 @@
     {
       "id": "VictoryRoad1FRoom2_Text_LetMeGoWithYou",
       "en_US": [
-        "...I’m Marley.\n",
-        "...You are?\r",
-        "Oh... {STRVAR_1 3, 0, 0}, will you help me,\n",
+        "{STRVAR_1 3, 0, 0}, will you help me,\n",
         "please?\r",
         "I want to get through this tunnel.\n",
         "Will you let me go with you?\r"
@@ -53,32 +51,56 @@
       ]
     },
     {
-      "id": "VictoryRoad1FRoom2_Text_Dummy6",
-      "garbage": 0
+      "id": "VictoryRoad1FRoom2_Text_Challenge",
+      "en_US": [
+        "...I’m Marley.\n",
+        "...You are?\r",
+        "Oh... {STRVAR_1 3, 0, 0}.\r",
+        "I want to go into this tunnel...\n",
+        "The Trainers in it fight in pairs.\r",
+        "I don’t know if you’re strong enough...\n",
+        "So I want to battle you first.\r",
+        "I have six Pokémon. ...They’re fast.\n",
+        "Will you battle me?"
+      ]
     },
     {
-      "id": "VictoryRoad1FRoom2_Text_Dummy7",
-      "garbage": 15
+      "id": "VictoryRoad1FRoom2_Text_ChallengeAgain",
+      "en_US": [
+        "Marley: ...You came back.\r",
+        "...Will you battle me now?"
+      ]
     },
     {
-      "id": "VictoryRoad1FRoom2_Text_Dummy8",
-      "garbage": 22
+      "id": "VictoryRoad1FRoom2_Text_Declined",
+      "en_US": [
+        "Marley: ...Oh. I’ll wait."
+      ]
     },
     {
-      "id": "VictoryRoad1FRoom2_Text_Dummy9",
-      "garbage": 13
+      "id": "VictoryRoad1FRoom2_Text_GiveMint",
+      "en_US": [
+        "Marley: ...You’re strong.\r",
+        "...Here. It’s a Mint.\n",
+        "It helps a Pokémon be fast...\r"
+      ]
     },
     {
-      "id": "VictoryRoad1FRoom2_Text_Dummy10",
-      "garbage": 14
+      "id": "VictoryRoad1FRoom2_Text_MintBagIsFull",
+      "en_US": [
+        "Marley: ...Your Bag is full.\n",
+        "I’ll keep it for you...\r"
+      ]
     },
     {
       "id": "VictoryRoad1FRoom2_Text_Dummy11",
       "garbage": 11
     },
     {
-      "id": "VictoryRoad1fRoom2_Text_12",
-      "en_US": "... Battle...."
+      "id": "VictoryRoad1FRoom2_Text_BattleBegin",
+      "en_US": [
+        "Marley: ...Thank you. ...Go!\r"
+      ]
     }
   ]
 }

@@ -2,6 +2,7 @@
 @ Byte-exact but machine-shaped: labels are offsets and operands are mostly
 @ numbers. Rewrite in the repo's idiom when this map gets proper attention.
 #include "macros/scrcmd.inc"
+#include "res/text/bank/victory_road_1f_room_2.h"
 
 
     ScriptEntry VictoryRoad1fRoom2_Entry0
@@ -149,8 +150,13 @@ VictoryRoad1fRoom2_027E:
     End
 VictoryRoad1fRoom2_0286:
     BufferPlayerName 0
-    CheckFlag FLAG_UNK_0x0A71
-    CallIf 0, VictoryRoad1fRoom2_02F9
+    @ Platinum Oxide (Ian, 2026-12-25; docs/oxide/marley-build.md): Marley is a boss
+    @ here, with six of their own, and asks before the fight. The Mint comes straight
+    @ after the win, and then they walk the tunnel together as before, Marley with the
+    @ tunnel's three (trainer 610).
+    GoToIfUnset FLAG_UNK_0x0A71, VictoryRoad1fRoom2_Marley_AskBattle
+VictoryRoad1fRoom2_Marley_Beaten:
+    CallIfUnset FLAG_RECEIVED_VICTORY_ROAD_MARLEY_MINT, VictoryRoad1fRoom2_Marley_GiveMint
     CheckFlag FLAG_TALKED_TO_VICTORY_ROAD_1F_ROOM_2_MARLEY
     CallIf 0, VictoryRoad1fRoom2_02EF
     CheckFlag FLAG_TALKED_TO_VICTORY_ROAD_1F_ROOM_2_MARLEY
@@ -184,21 +190,140 @@ VictoryRoad1fRoom2_02EF:
 VictoryRoad1fRoom2_02F4:
     Message 3
     Return
-VictoryRoad1fRoom2_02F9:
-    Message 12
-    WaitButton
+VictoryRoad1fRoom2_Marley_AskBattle:
+    GoToIfEq VAR_MAP_LOCAL_0x05, 1, VictoryRoad1fRoom2_Marley_AskAgain
+    Message VictoryRoad1FRoom2_Text_Challenge
+    GoTo VictoryRoad1fRoom2_Marley_Answer
+
+VictoryRoad1fRoom2_Marley_AskAgain:
+    Message VictoryRoad1FRoom2_Text_ChallengeAgain
+VictoryRoad1fRoom2_Marley_Answer:
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, VictoryRoad1fRoom2_Marley_Declined
+    Message VictoryRoad1FRoom2_Text_BattleBegin
     CloseMessage
-    StartTrainerBattle 610, 0
-    CheckWonBattle VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 1, VictoryRoad1fRoom2_0320
+    StartTrainerBattle TRAINER_MARLEY_VICTORY_ROAD_OPPONENT
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, VictoryRoad1fRoom2_Marley_BlackOut
+    SetTrainerFlag TRAINER_MARLEY_VICTORY_ROAD_OPPONENT
     SetFlag FLAG_UNK_0x0A71
     BufferPlayerName 0
-    Return
-VictoryRoad1fRoom2_0320:
+    GoTo VictoryRoad1fRoom2_Marley_Beaten
+    End
+
+VictoryRoad1fRoom2_Marley_BlackOut:
     BlackOutFromBattle
     ReleaseAll
     End
+
+@ The four Mints that raise Speed have item numbers in a row from the Timid Mint. Which
+@ one it is was settled when the save was started, so a reset does not change it.
+VictoryRoad1fRoom2_Marley_GiveMint:
+    Message VictoryRoad1FRoom2_Text_GiveMint
+    GetSaveRoll 4, VAR_0x8004
+    AddVar VAR_0x8004, ITEM_TIMID_MINT
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, VictoryRoad1fRoom2_Marley_MintBagIsFull
+    Common_GiveItemQuantity
+    SetFlag FLAG_RECEIVED_VICTORY_ROAD_MARLEY_MINT
+    BufferPlayerName 0
+    Return
+
+VictoryRoad1fRoom2_Marley_MintBagIsFull:
+    Message VictoryRoad1FRoom2_Text_MintBagIsFull
+    BufferPlayerName 0
+    Return
+
+@ After a no the player steps back off the trigger, and Marley goes back to their place.
+@ They are number 28 to the game here, the clone_id in the events file, and the LOCALID name is wrong.
+VictoryRoad1fRoom2_Marley_Declined:
+    SetVar VAR_MAP_LOCAL_0x05, 1
+    Message VictoryRoad1FRoom2_Text_Declined
+    WaitButton
+    CloseMessage
+    GetPlayerMapPos VAR_0x8004, VAR_0x8005
+    ApplyMovement LOCALID_PLAYER, VictoryRoad1fRoom2_Movement_PlayerStepBack
+    CallIfEq VAR_0x8005, 55, VictoryRoad1fRoom2_Marley_BackFrom55
+    CallIfEq VAR_0x8005, 56, VictoryRoad1fRoom2_Marley_BackFrom56
+    CallIfEq VAR_0x8005, 57, VictoryRoad1fRoom2_Marley_BackFrom57
+    CallIfEq VAR_0x8005, 58, VictoryRoad1fRoom2_Marley_BackFrom58
+    CallIfEq VAR_0x8005, 59, VictoryRoad1fRoom2_Marley_BackFrom59
+    CallIfEq VAR_0x8005, 60, VictoryRoad1fRoom2_Marley_BackFrom60
+    WaitMovement
+    ReleaseAll
+    End
+
+VictoryRoad1fRoom2_Marley_BackFrom55:
+    ApplyMovement 28, VictoryRoad1fRoom2_Movement_MarleyBackFrom55
+    Return
+
+VictoryRoad1fRoom2_Marley_BackFrom56:
+    ApplyMovement 28, VictoryRoad1fRoom2_Movement_MarleyBackFrom56
+    Return
+
+VictoryRoad1fRoom2_Marley_BackFrom57:
+    ApplyMovement 28, VictoryRoad1fRoom2_Movement_MarleyBackFrom57
+    Return
+
+VictoryRoad1fRoom2_Marley_BackFrom58:
+    ApplyMovement 28, VictoryRoad1fRoom2_Movement_MarleyBackFrom58
+    Return
+
+VictoryRoad1fRoom2_Marley_BackFrom59:
+    ApplyMovement 28, VictoryRoad1fRoom2_Movement_MarleyBackFrom59
+    Return
+
+VictoryRoad1fRoom2_Marley_BackFrom60:
+    ApplyMovement 28, VictoryRoad1fRoom2_Movement_MarleyBackFrom60
+    Return
+
+    .balign 4, 0
+VictoryRoad1fRoom2_Movement_PlayerStepBack:
+    WalkNormalWest 1
+    EndMovement
+
+    .balign 4, 0
+VictoryRoad1fRoom2_Movement_MarleyBackFrom55:
+    WalkNormalEast 1
+    WalkNormalSouth 3
+    WalkOnSpotNormalEast 1
+    EndMovement
+
+    .balign 4, 0
+VictoryRoad1fRoom2_Movement_MarleyBackFrom56:
+    WalkNormalEast 1
+    WalkNormalSouth 2
+    WalkOnSpotNormalEast 1
+    EndMovement
+
+    .balign 4, 0
+VictoryRoad1fRoom2_Movement_MarleyBackFrom57:
+    WalkNormalEast 1
+    WalkNormalSouth 1
+    WalkOnSpotNormalEast 1
+    EndMovement
+
+    .balign 4, 0
+VictoryRoad1fRoom2_Movement_MarleyBackFrom58:
+    WalkNormalEast 1
+    WalkOnSpotNormalEast 1
+    EndMovement
+
+    .balign 4, 0
+VictoryRoad1fRoom2_Movement_MarleyBackFrom59:
+    WalkNormalEast 1
+    WalkNormalNorth 1
+    WalkOnSpotNormalEast 1
+    EndMovement
+
+    .balign 4, 0
+VictoryRoad1fRoom2_Movement_MarleyBackFrom60:
+    WalkNormalEast 1
+    WalkNormalNorth 2
+    WalkOnSpotNormalEast 1
+    EndMovement
+
+    .balign 4, 0
 VictoryRoad1fRoom2_Movement_0326:
     WalkOnSpotNormalWest 1
     EmoteExclamationMark 1

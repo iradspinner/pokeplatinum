@@ -57,8 +57,8 @@ def check_order(results):
                     and pos("victory_road_1f") < pos("victory_road_2f") < pos("victory_road_b1f"),
                     ""))
     # The Battle Zone opens from Snowpoint in the Galactic split (Ian,
-    # 2026-09-25); Route 224, reached from the League, and the unknown rooms
-    # stay post-game and last.
+    # 2026-09-25); Route 224, whose road Palmer opens when beaten (Ian,
+    # 2026-12-25), comes after Victory Road, and the unknown rooms last.
     results.append(("the Battle Zone follows Snowpoint, and Route 224 and the unknown rooms come last",
                     pos("lake_acuity") < pos("snowpoint_city") < pos("route_225")
                     < pos("route_230") < pos("mt_coronet_1f_tunnel_room")

@@ -10,16 +10,16 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 
 | Kind | Entries | Vanilla | Added from the base ROM | Added by Oxide | Added, unclear | Gone from vanilla |
 |---|---:|---:|---:|---:|---:|---:|
-| Pokemon given | 10 | 3 | 2 | 5 | 0 | 1 |
+| Pokemon given | 11 | 3 | 2 | 6 | 0 | 1 |
 | Eggs given | 3 | 1 | 0 | 2 | 0 | 1 |
 | Trades | 5 | 4 | 0 | 1 | 0 | 0 |
 | Static and legendary battles | 16 | 14 | 0 | 2 | 0 | 3 |
-| Trainer battles | 579 | 492 | 18 | 69 | 0 | 29 |
-| Items given | 198 | 101 | 4 | 93 | 0 | 35 |
-| Item balls | 234 | 119 | 61 | 54 | 0 | 210 |
-| Hidden items | 112 | 101 | 0 | 11 | 0 | 161 |
-| Flags | 3197 | 2807 | 166 | 224 | 0 | 262 |
-| Variables | 1113 | 1053 | 20 | 40 | 0 | 61 |
+| Trainer battles | 586 | 491 | 17 | 78 | 0 | 30 |
+| Items given | 201 | 101 | 4 | 96 | 0 | 35 |
+| Item balls | 234 | 123 | 61 | 50 | 0 | 206 |
+| Hidden items | 112 | 104 | 0 | 8 | 0 | 158 |
+| Flags | 3238 | 2807 | 165 | 266 | 0 | 262 |
+| Variables | 1115 | 1047 | 19 | 49 | 0 | 67 |
 
 Events or init scripts that name a script number past the end of their map's script file; if one runs, the engine reads its script's address from beyond the file's table:
 
@@ -30,7 +30,7 @@ What the tool could not read, counted rather than guessed:
 | Could not read | Count | Maps or files |
 |---|---:|---:|
 | raw data lines | 12 | 12 |
-| commands with no name | 227 | 35 |
+| commands with no name | 226 | 34 |
 | numbers no table holds | 0 | 0 |
 | variables set elsewhere | 29 | 8 |
 
@@ -48,9 +48,9 @@ Scripts nothing reaches (no event, header, other script or `SCRIPT_ID()` in `src
 - HQ's split: [Lake Acuity](#lake-acuity), [Lake Acuity Low Water](#lake-acuity-low-water), [Mt Coronet 2F](#mt-coronet-2f).
 - Galactic's split: [Route 225](#route-225), [Route 225 House](#route-225-house), [Route 226](#route-226), [Route 226 House](#route-226-house), [Route 227](#route-227), [Stark Mountain Outside](#stark-mountain-outside), [Stark Mountain Room 3](#stark-mountain-room-3), [Stark Mountain Room 1](#stark-mountain-room-1), [Stark Mountain Room 2](#stark-mountain-room-2), [Route 228](#route-228), [Route 228 North House](#route-228-north-house), [Route 228 Rock Peak Ruins](#route-228-rock-peak-ruins), [Route 229](#route-229), [Distortion World 1F](#distortion-world-1f), [Distortion World B1F](#distortion-world-b1f), [Distortion World B2F](#distortion-world-b2f), [Distortion World B3F](#distortion-world-b3f), [Distortion World B4F](#distortion-world-b4f), [Distortion World B5F](#distortion-world-b5f), [Distortion World B6F](#distortion-world-b6f), [Distortion World B7F](#distortion-world-b7f), [Distortion World Giratina Room](#distortion-world-giratina-room), [Distortion World Turnback Cave Room](#distortion-world-turnback-cave-room), [Resort Area](#resort-area), [Resort Area Pokecenter 1F](#resort-area-pokecenter-1f), [Resort Area Pokecenter 2F](#resort-area-pokecenter-2f), [Resort Area Pokecenter B1F](#resort-area-pokecenter-b1f), [Resort Area Ribbon Syndicate 1F](#resort-area-ribbon-syndicate-1f), [Resort Area Ribbon Syndicate 2F](#resort-area-ribbon-syndicate-2f), [Resort Area Ribbon Syndicate Elevator](#resort-area-ribbon-syndicate-elevator), [Unknown 578](#unknown-578), [Unused Resort Area Mart](#unused-resort-area-mart), [Route 230](#route-230), [Mt Coronet 1F Tunnel Room](#mt-coronet-1f-tunnel-room), [Mt Coronet 3F](#mt-coronet-3f), [Mt Coronet Outside South](#mt-coronet-outside-south), [Mt Coronet 4F Rooms 1 And 2](#mt-coronet-4f-rooms-1-and-2), [Mt Coronet 4F Room 3](#mt-coronet-4f-room-3), [Mt Coronet Outside North](#mt-coronet-outside-north), [Mt Coronet 5F](#mt-coronet-5f), [Mt Coronet 6F](#mt-coronet-6f).
 - Volkner's split: [Lake Valor](#lake-valor), [Lake Valor Drained](#lake-valor-drained), [Acuity Cavern](#acuity-cavern), [Valor Cavern](#valor-cavern), [Route 222](#route-222), [Route 222 East House](#route-222-east-house), [Route 222 West House](#route-222-west-house), [Sunyshore City](#sunyshore-city), [Sunyshore City East House](#sunyshore-city-east-house), [Sunyshore City Gym Room 1](#sunyshore-city-gym-room-1), [Sunyshore City Gym Room 2](#sunyshore-city-gym-room-2), [Sunyshore City Gym Room 3](#sunyshore-city-gym-room-3), [Sunyshore City Mart](#sunyshore-city-mart), [Sunyshore City Northeast House](#sunyshore-city-northeast-house), [Sunyshore City Pokecenter 1F](#sunyshore-city-pokecenter-1f), [Sunyshore City Pokecenter 2F](#sunyshore-city-pokecenter-2f), [Sunyshore City Pokecenter B1F](#sunyshore-city-pokecenter-b1f), [Unused Sunyshore City House 1](#unused-sunyshore-city-house-1), [Unused Sunyshore City House 2](#unused-sunyshore-city-house-2), [Iceberg Ruins](#iceberg-ruins), [Iron Ruins](#iron-ruins), [Rock Peak Ruins](#rock-peak-ruins).
-- Barry's split: [Sendoff Spring](#sendoff-spring), [Route 223](#route-223), [Victory Road 1F](#victory-road-1f), [Victory Road 2F](#victory-road-2f), [Victory Road B1F](#victory-road-b1f), [Victory Road 1F Room 2](#victory-road-1f-room-2), [Pokemon League](#pokemon-league), [Pokemon League Aaron Room](#pokemon-league-aaron-room), [Pokemon League Bertha Room](#pokemon-league-bertha-room), [Pokemon League Champion Room](#pokemon-league-champion-room), [Pokemon League Elevator To Aaron Room](#pokemon-league-elevator-to-aaron-room), [Pokemon League Elevator To Bertha Room](#pokemon-league-elevator-to-bertha-room), [Pokemon League Elevator To Champion Room](#pokemon-league-elevator-to-champion-room), [Pokemon League Elevator To Flint Room](#pokemon-league-elevator-to-flint-room), [Pokemon League Elevator To Lucian Room](#pokemon-league-elevator-to-lucian-room), [Pokemon League Flint Room](#pokemon-league-flint-room), [Pokemon League Hall Of Fame](#pokemon-league-hall-of-fame), [Pokemon League Hallway To Hall Of Fame](#pokemon-league-hallway-to-hall-of-fame), [Pokemon League Lucian Room](#pokemon-league-lucian-room), [Pokemon League North Pokecenter 1F](#pokemon-league-north-pokecenter-1f), [Pokemon League North Pokecenter 2F](#pokemon-league-north-pokecenter-2f), [Pokemon League North Pokecenter B1F](#pokemon-league-north-pokecenter-b1f), [Pokemon League South Pokecenter 1F](#pokemon-league-south-pokecenter-1f), [Pokemon League South Pokecenter 2F](#pokemon-league-south-pokecenter-2f), [Pokemon League South Pokecenter B1F](#pokemon-league-south-pokecenter-b1f).
-- Post's split: [Turnback Cave Entrance](#turnback-cave-entrance), [Turnback Cave Giratina Room](#turnback-cave-giratina-room), [Turnback Cave Pillar 1 Room 1](#turnback-cave-pillar-1-room-1), [Turnback Cave Pillar 3 Room 6](#turnback-cave-pillar-3-room-6), [Turnback Cave Pillar Room](#turnback-cave-pillar-room), [Turnback Cave Pillar 1 Room 2](#turnback-cave-pillar-1-room-2), [Turnback Cave Pillar 1 Room 3](#turnback-cave-pillar-1-room-3), [Turnback Cave Pillar 1 Room 4](#turnback-cave-pillar-1-room-4), [Turnback Cave Pillar 1 Room 5](#turnback-cave-pillar-1-room-5), [Turnback Cave Pillar 1 Room 6](#turnback-cave-pillar-1-room-6), [Turnback Cave Pillar 2 Room 1](#turnback-cave-pillar-2-room-1), [Turnback Cave Pillar 2 Room 2](#turnback-cave-pillar-2-room-2), [Turnback Cave Pillar 2 Room 3](#turnback-cave-pillar-2-room-3), [Turnback Cave Pillar 2 Room 4](#turnback-cave-pillar-2-room-4), [Turnback Cave Pillar 2 Room 5](#turnback-cave-pillar-2-room-5), [Turnback Cave Pillar 2 Room 6](#turnback-cave-pillar-2-room-6), [Turnback Cave Pillar 3 Room 1](#turnback-cave-pillar-3-room-1), [Turnback Cave Pillar 3 Room 2](#turnback-cave-pillar-3-room-2), [Turnback Cave Pillar 3 Room 3](#turnback-cave-pillar-3-room-3), [Turnback Cave Pillar 3 Room 4](#turnback-cave-pillar-3-room-4), [Turnback Cave Pillar 3 Room 5](#turnback-cave-pillar-3-room-5), [Spear Pillar](#spear-pillar), [Spear Pillar Dialga](#spear-pillar-dialga), [Spear Pillar Distorted](#spear-pillar-distorted), [Spear Pillar Palkia](#spear-pillar-palkia), [Route 224](#route-224), [Snowpoint Temple 1F](#snowpoint-temple-1f), [Snowpoint Temple B1F](#snowpoint-temple-b1f), [Snowpoint Temple B2F](#snowpoint-temple-b2f), [Snowpoint Temple B3F](#snowpoint-temple-b3f), [Snowpoint Temple B4F](#snowpoint-temple-b4f), [Snowpoint Temple B5F](#snowpoint-temple-b5f).
-- Not placed: [Battle Arcade](#battle-arcade), [Battle Castle](#battle-castle), [Battle Factory](#battle-factory), [Battle Frontier](#battle-frontier), [Battle Frontier Gate To Fight Area](#battle-frontier-gate-to-fight-area), [Battle Hall](#battle-hall), [Battle Tower](#battle-tower), [Battle Tower Battle Room](#battle-tower-battle-room), [Battle Tower Battle Salon](#battle-tower-battle-salon), [Battle Tower Corridor](#battle-tower-corridor), [Battle Tower Corridor Multi](#battle-tower-corridor-multi), [Battle Tower Elevator](#battle-tower-elevator), [Battle Tower Multi Battle Room](#battle-tower-multi-battle-room), [Battleground](#battleground), [Cafe](#cafe), [Canalave Library 1F](#canalave-library-1f), [Canalave Library 2F](#canalave-library-2f), [Canalave Library 3F](#canalave-library-3f), [Communication Club Colosseum 2P](#communication-club-colosseum-2p), [Communication Club Colosseum 4P](#communication-club-colosseum-4p), [Contest Hall Lobby](#contest-hall-lobby), [Contest Hall Stage Ongoing Contest](#contest-hall-stage-ongoing-contest), [Cycle Shop](#cycle-shop), [Fight Area](#fight-area), [Fight Area Mart](#fight-area-mart), [Fight Area Pokecenter 1F](#fight-area-pokecenter-1f), [Fight Area Pokecenter 2F](#fight-area-pokecenter-2f), [Fight Area Pokecenter B1F](#fight-area-pokecenter-b1f), [Floaroma Meadow](#floaroma-meadow), [Flower Paradise](#flower-paradise), [Flower Shop](#flower-shop), [Footstep House](#footstep-house), [Fullmoon Island](#fullmoon-island), [Fullmoon Island Forest](#fullmoon-island-forest), [Galactic HQ 1F](#galactic-hq-1f), [Galactic HQ 2F](#galactic-hq-2f), [Galactic HQ 3F](#galactic-hq-3f), [Galactic HQ 4F](#galactic-hq-4f), [Galactic HQ B1F](#galactic-hq-b1f), [Galactic HQ B2F](#galactic-hq-b2f), [Galactic HQ Control Room](#galactic-hq-control-room), [Galactic HQ Hall](#galactic-hq-hall), [Galactic HQ Laboratory](#galactic-hq-laboratory), [Game Corner](#game-corner), [Global Terminal 1F](#global-terminal-1f), [Global Terminal 2F](#global-terminal-2f), [Global Terminal 3F](#global-terminal-3f), [Grand Lake Route 213 Lobby](#grand-lake-route-213-lobby), [Grand Lake Route 213 Northeast House](#grand-lake-route-213-northeast-house), [Grand Lake Route 213 Northwest House](#grand-lake-route-213-northwest-house), [Grand Lake Valor Lakefront East House](#grand-lake-valor-lakefront-east-house), [Grand Lake Valor Lakefront West House](#grand-lake-valor-lakefront-west-house), [Hall Of Origin](#hall-of-origin), [Jubilife Tv 1F](#jubilife-tv-1f), [Jubilife Tv 2F](#jubilife-tv-2f), [Jubilife Tv 2F Gallery](#jubilife-tv-2f-gallery), [Jubilife Tv 3F Global Ranking Room](#jubilife-tv-3f-global-ranking-room), [Jubilife Tv 3F Group Ranking Room](#jubilife-tv-3f-group-ranking-room), [Jubilife Tv Elevator](#jubilife-tv-elevator), [Mt Coronet Iceberg Ruins](#mt-coronet-iceberg-ruins), [Newmoon Island](#newmoon-island), [Newmoon Island Forest](#newmoon-island-forest), [Pal Park](#pal-park), [Pal Park Lobby](#pal-park-lobby), [Poffin House](#poffin-house), [Poketch Co 1F](#poketch-co-1f), [Restaurant](#restaurant), [Rotoms Room](#rotoms-room), [Sunyshore Market](#sunyshore-market), [Survival Area](#survival-area), [Survival Area Mart](#survival-area-mart), [Survival Area Pokecenter 1F](#survival-area-pokecenter-1f), [Survival Area Pokecenter 2F](#survival-area-pokecenter-2f), [Survival Area Pokecenter B1F](#survival-area-pokecenter-b1f), [Survival Area South House](#survival-area-south-house), [Team Galactic Eterna Building 1F](#team-galactic-eterna-building-1f), [Team Galactic Eterna Building 2F](#team-galactic-eterna-building-2f), [Team Galactic Eterna Building 3F](#team-galactic-eterna-building-3f), [Team Galactic Eterna Building 4F](#team-galactic-eterna-building-4f), [Trainers School](#trainers-school), [Underground](#underground), [Union Room](#union-room), [Unused Battle Park](#unused-battle-park), [Unused Battle Park Exchange Service Corner](#unused-battle-park-exchange-service-corner), [Unused Battle Park Gate To Fight Area](#unused-battle-park-gate-to-fight-area), [Unused Gate Between Eterna City Route 206](#unused-gate-between-eterna-city-route-206), [Veilstone City](#veilstone-city), [Veilstone City Galactic Warehouse](#veilstone-city-galactic-warehouse), [Veilstone City Gym](#veilstone-city-gym), [Veilstone City Northeast House](#veilstone-city-northeast-house), [Veilstone City Pokecenter 1F](#veilstone-city-pokecenter-1f), [Veilstone City Pokecenter 2F](#veilstone-city-pokecenter-2f), [Veilstone City Pokecenter B1F](#veilstone-city-pokecenter-b1f), [Veilstone City Prize Exchange](#veilstone-city-prize-exchange), [Veilstone City Southeast House](#veilstone-city-southeast-house), [Veilstone City Southwest House](#veilstone-city-southwest-house), [Veilstone Store 1F](#veilstone-store-1f), [Veilstone Store 2F](#veilstone-store-2f), [Veilstone Store 5F](#veilstone-store-5f), [Veilstone Store B1F](#veilstone-store-b1f), [Veilstone Store Elevator](#veilstone-store-elevator), [Verity Cavern](#verity-cavern), [Villa](#villa), [Vista Lighthouse](#vista-lighthouse), [Vista Lighthouse Elevator](#vista-lighthouse-elevator).
+- Barry's split: [Sendoff Spring](#sendoff-spring), [Route 223](#route-223), [Victory Road 1F](#victory-road-1f), [Victory Road 2F](#victory-road-2f), [Victory Road B1F](#victory-road-b1f), [Victory Road 1F Room 2](#victory-road-1f-room-2), [Route 224](#route-224), [Pokemon League](#pokemon-league), [Pokemon League Aaron Room](#pokemon-league-aaron-room), [Pokemon League Bertha Room](#pokemon-league-bertha-room), [Pokemon League Champion Room](#pokemon-league-champion-room), [Pokemon League Elevator To Aaron Room](#pokemon-league-elevator-to-aaron-room), [Pokemon League Elevator To Bertha Room](#pokemon-league-elevator-to-bertha-room), [Pokemon League Elevator To Champion Room](#pokemon-league-elevator-to-champion-room), [Pokemon League Elevator To Flint Room](#pokemon-league-elevator-to-flint-room), [Pokemon League Elevator To Lucian Room](#pokemon-league-elevator-to-lucian-room), [Pokemon League Flint Room](#pokemon-league-flint-room), [Pokemon League Hall Of Fame](#pokemon-league-hall-of-fame), [Pokemon League Hallway To Hall Of Fame](#pokemon-league-hallway-to-hall-of-fame), [Pokemon League Lucian Room](#pokemon-league-lucian-room), [Pokemon League North Pokecenter 1F](#pokemon-league-north-pokecenter-1f), [Pokemon League North Pokecenter 2F](#pokemon-league-north-pokecenter-2f), [Pokemon League North Pokecenter B1F](#pokemon-league-north-pokecenter-b1f), [Pokemon League South Pokecenter 1F](#pokemon-league-south-pokecenter-1f), [Pokemon League South Pokecenter 2F](#pokemon-league-south-pokecenter-2f), [Pokemon League South Pokecenter B1F](#pokemon-league-south-pokecenter-b1f), [Flower Paradise](#flower-paradise).
+- Post's split: [Turnback Cave Entrance](#turnback-cave-entrance), [Turnback Cave Giratina Room](#turnback-cave-giratina-room), [Turnback Cave Pillar 1 Room 1](#turnback-cave-pillar-1-room-1), [Turnback Cave Pillar 3 Room 6](#turnback-cave-pillar-3-room-6), [Turnback Cave Pillar Room](#turnback-cave-pillar-room), [Turnback Cave Pillar 1 Room 2](#turnback-cave-pillar-1-room-2), [Turnback Cave Pillar 1 Room 3](#turnback-cave-pillar-1-room-3), [Turnback Cave Pillar 1 Room 4](#turnback-cave-pillar-1-room-4), [Turnback Cave Pillar 1 Room 5](#turnback-cave-pillar-1-room-5), [Turnback Cave Pillar 1 Room 6](#turnback-cave-pillar-1-room-6), [Turnback Cave Pillar 2 Room 1](#turnback-cave-pillar-2-room-1), [Turnback Cave Pillar 2 Room 2](#turnback-cave-pillar-2-room-2), [Turnback Cave Pillar 2 Room 3](#turnback-cave-pillar-2-room-3), [Turnback Cave Pillar 2 Room 4](#turnback-cave-pillar-2-room-4), [Turnback Cave Pillar 2 Room 5](#turnback-cave-pillar-2-room-5), [Turnback Cave Pillar 2 Room 6](#turnback-cave-pillar-2-room-6), [Turnback Cave Pillar 3 Room 1](#turnback-cave-pillar-3-room-1), [Turnback Cave Pillar 3 Room 2](#turnback-cave-pillar-3-room-2), [Turnback Cave Pillar 3 Room 3](#turnback-cave-pillar-3-room-3), [Turnback Cave Pillar 3 Room 4](#turnback-cave-pillar-3-room-4), [Turnback Cave Pillar 3 Room 5](#turnback-cave-pillar-3-room-5), [Spear Pillar](#spear-pillar), [Spear Pillar Dialga](#spear-pillar-dialga), [Spear Pillar Distorted](#spear-pillar-distorted), [Spear Pillar Palkia](#spear-pillar-palkia), [Snowpoint Temple 1F](#snowpoint-temple-1f), [Snowpoint Temple B1F](#snowpoint-temple-b1f), [Snowpoint Temple B2F](#snowpoint-temple-b2f), [Snowpoint Temple B3F](#snowpoint-temple-b3f), [Snowpoint Temple B4F](#snowpoint-temple-b4f), [Snowpoint Temple B5F](#snowpoint-temple-b5f).
+- Not placed: [Battle Arcade](#battle-arcade), [Battle Castle](#battle-castle), [Battle Factory](#battle-factory), [Battle Frontier](#battle-frontier), [Battle Frontier Gate To Fight Area](#battle-frontier-gate-to-fight-area), [Battle Hall](#battle-hall), [Battle Tower](#battle-tower), [Battle Tower Battle Room](#battle-tower-battle-room), [Battle Tower Battle Salon](#battle-tower-battle-salon), [Battle Tower Corridor](#battle-tower-corridor), [Battle Tower Corridor Multi](#battle-tower-corridor-multi), [Battle Tower Elevator](#battle-tower-elevator), [Battle Tower Multi Battle Room](#battle-tower-multi-battle-room), [Battleground](#battleground), [Cafe](#cafe), [Canalave Library 1F](#canalave-library-1f), [Canalave Library 2F](#canalave-library-2f), [Canalave Library 3F](#canalave-library-3f), [Communication Club Colosseum 2P](#communication-club-colosseum-2p), [Communication Club Colosseum 4P](#communication-club-colosseum-4p), [Contest Hall Lobby](#contest-hall-lobby), [Contest Hall Stage Ongoing Contest](#contest-hall-stage-ongoing-contest), [Cycle Shop](#cycle-shop), [Fight Area](#fight-area), [Fight Area Mart](#fight-area-mart), [Fight Area Pokecenter 1F](#fight-area-pokecenter-1f), [Fight Area Pokecenter 2F](#fight-area-pokecenter-2f), [Fight Area Pokecenter B1F](#fight-area-pokecenter-b1f), [Floaroma Meadow](#floaroma-meadow), [Flower Shop](#flower-shop), [Footstep House](#footstep-house), [Fullmoon Island](#fullmoon-island), [Fullmoon Island Forest](#fullmoon-island-forest), [Galactic HQ 1F](#galactic-hq-1f), [Galactic HQ 2F](#galactic-hq-2f), [Galactic HQ 3F](#galactic-hq-3f), [Galactic HQ 4F](#galactic-hq-4f), [Galactic HQ B1F](#galactic-hq-b1f), [Galactic HQ B2F](#galactic-hq-b2f), [Galactic HQ Control Room](#galactic-hq-control-room), [Galactic HQ Hall](#galactic-hq-hall), [Galactic HQ Laboratory](#galactic-hq-laboratory), [Game Corner](#game-corner), [Global Terminal 1F](#global-terminal-1f), [Global Terminal 2F](#global-terminal-2f), [Global Terminal 3F](#global-terminal-3f), [Grand Lake Route 213 Lobby](#grand-lake-route-213-lobby), [Grand Lake Route 213 Northeast House](#grand-lake-route-213-northeast-house), [Grand Lake Route 213 Northwest House](#grand-lake-route-213-northwest-house), [Grand Lake Valor Lakefront East House](#grand-lake-valor-lakefront-east-house), [Grand Lake Valor Lakefront West House](#grand-lake-valor-lakefront-west-house), [Hall Of Origin](#hall-of-origin), [Jubilife Tv 1F](#jubilife-tv-1f), [Jubilife Tv 2F](#jubilife-tv-2f), [Jubilife Tv 2F Gallery](#jubilife-tv-2f-gallery), [Jubilife Tv 3F Global Ranking Room](#jubilife-tv-3f-global-ranking-room), [Jubilife Tv 3F Group Ranking Room](#jubilife-tv-3f-group-ranking-room), [Jubilife Tv Elevator](#jubilife-tv-elevator), [Mt Coronet Iceberg Ruins](#mt-coronet-iceberg-ruins), [Newmoon Island](#newmoon-island), [Newmoon Island Forest](#newmoon-island-forest), [Pal Park](#pal-park), [Pal Park Lobby](#pal-park-lobby), [Poffin House](#poffin-house), [Poketch Co 1F](#poketch-co-1f), [Restaurant](#restaurant), [Rotoms Room](#rotoms-room), [Sunyshore Market](#sunyshore-market), [Survival Area](#survival-area), [Survival Area Mart](#survival-area-mart), [Survival Area Pokecenter 1F](#survival-area-pokecenter-1f), [Survival Area Pokecenter 2F](#survival-area-pokecenter-2f), [Survival Area Pokecenter B1F](#survival-area-pokecenter-b1f), [Survival Area South House](#survival-area-south-house), [Team Galactic Eterna Building 1F](#team-galactic-eterna-building-1f), [Team Galactic Eterna Building 2F](#team-galactic-eterna-building-2f), [Team Galactic Eterna Building 3F](#team-galactic-eterna-building-3f), [Team Galactic Eterna Building 4F](#team-galactic-eterna-building-4f), [Trainers School](#trainers-school), [Underground](#underground), [Union Room](#union-room), [Unused Battle Park](#unused-battle-park), [Unused Battle Park Exchange Service Corner](#unused-battle-park-exchange-service-corner), [Unused Battle Park Gate To Fight Area](#unused-battle-park-gate-to-fight-area), [Unused Gate Between Eterna City Route 206](#unused-gate-between-eterna-city-route-206), [Veilstone City](#veilstone-city), [Veilstone City Galactic Warehouse](#veilstone-city-galactic-warehouse), [Veilstone City Gym](#veilstone-city-gym), [Veilstone City Northeast House](#veilstone-city-northeast-house), [Veilstone City Pokecenter 1F](#veilstone-city-pokecenter-1f), [Veilstone City Pokecenter 2F](#veilstone-city-pokecenter-2f), [Veilstone City Pokecenter B1F](#veilstone-city-pokecenter-b1f), [Veilstone City Prize Exchange](#veilstone-city-prize-exchange), [Veilstone City Southeast House](#veilstone-city-southeast-house), [Veilstone City Southwest House](#veilstone-city-southwest-house), [Veilstone Store 1F](#veilstone-store-1f), [Veilstone Store 2F](#veilstone-store-2f), [Veilstone Store 5F](#veilstone-store-5f), [Veilstone Store B1F](#veilstone-store-b1f), [Veilstone Store Elevator](#veilstone-store-elevator), [Verity Cavern](#verity-cavern), [Villa](#villa), [Vista Lighthouse](#vista-lighthouse), [Vista Lighthouse Elevator](#vista-lighthouse-elevator).
 - Shared script files: [scripts_battle_frontier_records](#scripts_battle_frontier_records), [scripts_battles](#scripts_battles), [scripts_berry_tree_interaction](#scripts_berry_tree_interaction), [scripts_bg_events](#scripts_bg_events), [scripts_common](#scripts_common), [scripts_communication_club](#scripts_communication_club), [scripts_contests](#scripts_contests), [scripts_counterpart_talk](#scripts_counterpart_talk), [scripts_day_care_common](#scripts_day_care_common), [scripts_empty](#scripts_empty), [scripts_field_moves](#scripts_field_moves), [scripts_follower_partners](#scripts_follower_partners), [scripts_group_connection](#scripts_group_connection), [scripts_hidden_items](#scripts_hidden_items), [scripts_init_new_game](#scripts_init_new_game), [scripts_mystery_gift_deliveryman](#scripts_mystery_gift_deliveryman), [scripts_poffin_common](#scripts_poffin_common), [scripts_poke_radar](#scripts_poke_radar), [scripts_pokedex_ratings](#scripts_pokedex_ratings), [scripts_pokemon_center_2f_common](#scripts_pokemon_center_2f_common), [scripts_pokemon_center_b1f_common](#scripts_pokemon_center_b1f_common), [scripts_pokemon_center_daily_trainers](#scripts_pokemon_center_daily_trainers), [scripts_record_chatot_cry](#scripts_record_chatot_cry), [scripts_safari_game](#scripts_safari_game), [scripts_scratch_off_cards](#scripts_scratch_off_cards), [scripts_tv_broadcast](#scripts_tv_broadcast), [scripts_tv_reporter_interviews](#scripts_tv_reporter_interviews), [scripts_unused_0397](#scripts_unused_0397), [scripts_visible_items](#scripts_visible_items), [scripts_vs_seeker](#scripts_vs_seeker).
 - Script files no header uses: [scripts_trophy_garden](#scripts_trophy_garden), [scripts_unk_0022](#scripts_unk_0022), [scripts_unk_0173](#scripts_unk_0173), [scripts_unk_0210](#scripts_unk_0210), [scripts_unk_0222](#scripts_unk_0222), [scripts_unk_0225](#scripts_unk_0225), [scripts_unk_0226](#scripts_unk_0226), [scripts_unk_0227](#scripts_unk_0227), [scripts_unk_0228](#scripts_unk_0228), [scripts_unk_0229](#scripts_unk_0229), [scripts_unk_0230](#scripts_unk_0230), [scripts_unk_0235](#scripts_unk_0235), [scripts_unk_0241](#scripts_unk_0241), [scripts_unk_0242](#scripts_unk_0242), [scripts_unk_0251](#scripts_unk_0251), [scripts_unk_0252](#scripts_unk_0252), [scripts_unk_0254](#scripts_unk_0254), [scripts_unk_0255](#scripts_unk_0255), [scripts_unk_0256](#scripts_unk_0256), [scripts_unk_0257](#scripts_unk_0257), [scripts_unk_0258](#scripts_unk_0258), [scripts_unk_0259](#scripts_unk_0259), [scripts_unk_0260](#scripts_unk_0260), [scripts_unk_0261](#scripts_unk_0261), [scripts_unk_0262](#scripts_unk_0262), [scripts_unk_0263](#scripts_unk_0263), [scripts_unk_0265](#scripts_unk_0265), [scripts_unk_0266](#scripts_unk_0266), [scripts_unk_0268](#scripts_unk_0268), [scripts_unk_0269](#scripts_unk_0269), [scripts_unk_0271](#scripts_unk_0271), [scripts_unk_0272](#scripts_unk_0272), [scripts_unk_0276](#scripts_unk_0276), [scripts_unk_0287](#scripts_unk_0287), [scripts_unk_0311](#scripts_unk_0311), [scripts_unk_0313](#scripts_unk_0313), [scripts_unk_0314](#scripts_unk_0314), [scripts_unk_0315](#scripts_unk_0315), [scripts_unk_0316](#scripts_unk_0316), [scripts_unk_0319](#scripts_unk_0319), [scripts_unk_0326](#scripts_unk_0326), [scripts_unk_0328](#scripts_unk_0328), [scripts_unk_0335](#scripts_unk_0335), [scripts_unk_0336](#scripts_unk_0336), [scripts_unk_0338](#scripts_unk_0338), [scripts_unk_0340](#scripts_unk_0340), [scripts_unk_0350](#scripts_unk_0350), [scripts_unk_0354](#scripts_unk_0354), [scripts_unk_0358](#scripts_unk_0358), [scripts_unk_0366](#scripts_unk_0366), [scripts_unk_0391](#scripts_unk_0391), [scripts_unk_0393](#scripts_unk_0393), [scripts_unk_0395](#scripts_unk_0395), [scripts_unk_0402](#scripts_unk_0402), [scripts_unk_0403](#scripts_unk_0403), [scripts_unk_0405](#scripts_unk_0405), [scripts_unk_0421](#scripts_unk_0421), [scripts_unk_0443](#scripts_unk_0443), [scripts_unk_0444](#scripts_unk_0444), [scripts_unk_0445](#scripts_unk_0445), [scripts_unk_0488](#scripts_unk_0488), [scripts_unk_0496](#scripts_unk_0496), [scripts_unk_1087](#scripts_unk_1087), [scripts_unk_1119](#scripts_unk_1119), [scripts_unk_1120](#scripts_unk_1120).
 
@@ -1147,10 +1147,22 @@ Could not read: 1 raw data lines.
 Trainer battles:
 
 - TRAINER_FISHERMAN_ZACHARY (Zachary, level 22, 4 Pokemon), sees the player. Vanilla. `events_route_205_north.json:10`
+- StartTrainerBattle: against TRAINER_DUMMY_155 (Dolly, level 25, 5 Pokemon), by name. Added by Oxide (c3b5cd136). `scripts_route_205_north.s:50`
+
+Items given:
+
+- ITEM_EVIOLITE x1. Added by Oxide (c3b5cd136). `scripts_route_205_north.s:71`
 
 Flags:
 
-- Hide an object: FLAG_UNK_0x0041.
+- Set: FLAG_MAP_LOCAL_0x01 (added, Oxide), FLAG_UNUSED_0x0163 (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_155 (added, Oxide).
+- Checked: FLAG_UNUSED_0x0163 (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_155 (added, Oxide).
+- Hide an object: FLAG_MAP_LOCAL_0x01 (added, Oxide), FLAG_UNK_0x0041.
+
+Variables:
+
+- Set: VAR_MAP_LOCAL_0x00 (added, Oxide).
+- Checked: VAR_MAP_LOCAL_0x00 (added, Oxide).
 
 Gone from vanilla: TRAINER_FISHERMAN_ANDREW (Andrew, level 20, 5 Pokemon), sees the player; TRAINER_FISHERMAN_JOSEPH (Joseph, level 18, 4 Pokemon), sees the player; ITEM_GUARD_SPEC x1, one time, flag FLAG_OBTAINED_ROUTE_205_NORTH_GUARD_SPEC; ITEM_SUPER_POTION x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_205_NORTH_SUPER_POTION; flag FLAG_OBTAINED_ROUTE_205_NORTH_GUARD_SPEC (hides).
 
@@ -1240,7 +1252,7 @@ Hidden items:
 
 - ITEM_DRACO_PLATE x1, one time, flag FLAG_OBTAINED_HIDDEN_ETERNA_CITY_DRACO_PLATE. Vanilla. `events_eterna_city.json:4`
 - ITEM_GREAT_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_211_WEST_GREAT_BALL. Vanilla. `events_eterna_city.json:20`
-- ITEM_STAR_PIECE x1, one time, flag FLAG_OBTAINED_HIDDEN_ETERNA_CITY_MOON_STONE. Added by Oxide (3bdf7f18f). Replaces vanilla's ITEM_MOON_STONE x1, one time, flag FLAG_OBTAINED_HIDDEN_ETERNA_CITY_MOON_STONE. `events_eterna_city.json:28`
+- ITEM_MOON_STONE x1, one time, flag FLAG_OBTAINED_HIDDEN_ETERNA_CITY_MOON_STONE. Vanilla. `events_eterna_city.json:28`
 
 Flags:
 
@@ -1254,7 +1266,7 @@ Variables:
 - Set: VAR_MAP_LOCAL_0x00, VAR_ETERNA_CITY_STATE, VAR_ETERNA_CITY_BLOCK_EXITS_STATE.
 - Checked: VAR_MAP_LOCAL_0x00, VAR_ETERNA_CITY_STATE, VAR_ROUTE_207_COUNTERPART_TRIGGER_STATE, VAR_ETERNA_CITY_BLOCK_EXITS_STATE.
 
-Gone from vanilla: ITEM_HM01 x1; ITEM_TM46 x1, one time, flag FLAG_OBTAINED_ETERNA_CITY_TM46; ITEM_SUPER_POTION x1, one time, flag FLAG_OBTAINED_ETERNA_CITY_SUPER_POTION; ITEM_SUPER_POTION x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_205_NORTH_SUPER_POTION; ITEM_MOON_STONE x1, one time, flag FLAG_OBTAINED_HIDDEN_ETERNA_CITY_MOON_STONE; flag FLAG_OBTAINED_ETERNA_CITY_SUPER_POTION (hides).
+Gone from vanilla: ITEM_HM01 x1; ITEM_TM46 x1, one time, flag FLAG_OBTAINED_ETERNA_CITY_TM46; ITEM_SUPER_POTION x1, one time, flag FLAG_OBTAINED_ETERNA_CITY_SUPER_POTION; ITEM_SUPER_POTION x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_205_NORTH_SUPER_POTION; flag FLAG_OBTAINED_ETERNA_CITY_SUPER_POTION (hides).
 
 Scripts nothing reaches: script 7 `EternaCity_Entry6` (line 98), script 29 `EternaCity_Entry28` (line 358).
 
@@ -1451,14 +1463,14 @@ Item balls:
 Hidden items:
 
 - ITEM_RED_SHARD x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_NORTH_ROOM_1_RED_SHARD. Vanilla. `events_mt_coronet_1f_north_room_1.json:4`
-- ITEM_MOON_STONE x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_NORTH_ROOM_1_STAR_PIECE. Added by Oxide (3bdf7f18f). Replaces vanilla's ITEM_STAR_PIECE x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_NORTH_ROOM_1_STAR_PIECE. `events_mt_coronet_1f_north_room_1.json:12`
+- ITEM_STAR_PIECE x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_NORTH_ROOM_1_STAR_PIECE. Vanilla. `events_mt_coronet_1f_north_room_1.json:12`
 - ITEM_STAR_PIECE x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_NORTH_ROOM_1_STARDUST. Added by Oxide (be5a05bed). Replaces vanilla's ITEM_STARDUST x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_NORTH_ROOM_1_STARDUST. `events_mt_coronet_1f_north_room_1.json:20`
 
 Flags:
 
 - Hide an object: FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_4, FLAG_MAP_LOCAL_HIDE_OBSTACLE_5, FLAG_MAP_LOCAL_HIDE_OBSTACLE_6, FLAG_MAP_LOCAL_HIDE_OBSTACLE_7, FLAG_MAP_LOCAL_HIDE_OBSTACLE_8, FLAG_MAP_LOCAL_HIDE_OBSTACLE_9, FLAG_MAP_LOCAL_HIDE_OBSTACLE_10, FLAG_MAP_LOCAL_HIDE_OBSTACLE_11, FLAG_HIDE_MT_CORONET_1F_NORTH_ROOM_1_GRUNT_F, FLAG_HIDE_MT_CORONET_1F_NORTH_ROOM_1_GRUNTS_M, FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_TM69, FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_TM02.
 
-Gone from vanilla: ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_RARE_CANDY; ITEM_TM69 x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_TM69; ITEM_ESCAPE_ROPE x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_ESCAPE_ROPE; ITEM_TM02 x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_TM02; ITEM_ICE_HEAL x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_ICE_HEAL; ITEM_STAR_PIECE x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_NORTH_ROOM_1_STAR_PIECE; ITEM_STARDUST x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_NORTH_ROOM_1_STARDUST; ITEM_ENERGYPOWDER x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_NORTH_ROOM_1_ENERGYPOWDER; ITEM_NUGGET x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_NORTH_ROOM_1_NUGGET; flag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_RARE_CANDY (hides); flag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_ESCAPE_ROPE (hides); flag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_ICE_HEAL (hides).
+Gone from vanilla: ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_RARE_CANDY; ITEM_TM69 x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_TM69; ITEM_ESCAPE_ROPE x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_ESCAPE_ROPE; ITEM_TM02 x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_TM02; ITEM_ICE_HEAL x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_ICE_HEAL; ITEM_STARDUST x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_NORTH_ROOM_1_STARDUST; ITEM_ENERGYPOWDER x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_NORTH_ROOM_1_ENERGYPOWDER; ITEM_NUGGET x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_NORTH_ROOM_1_NUGGET; flag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_RARE_CANDY (hides); flag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_ESCAPE_ROPE (hides); flag FLAG_OBTAINED_MT_CORONET_1F_NORTH_ROOM_1_ICE_HEAL (hides).
 
 ## Fantina's split
 
@@ -2162,7 +2174,7 @@ Trainer battles:
 
 Item balls:
 
-- ITEM_KASIB_BERRY x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_SOUTH_DAWN_STONE. Added by Oxide (3bdf7f18f). Replaces vanilla's ITEM_DAWN_STONE x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_SOUTH_DAWN_STONE. `events_mt_coronet_1f_south.json:70`
+- ITEM_DAWN_STONE x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_SOUTH_DAWN_STONE. Vanilla. `events_mt_coronet_1f_south.json:70`
 
 Flags:
 
@@ -2173,7 +2185,7 @@ Variables:
 - Set: VAR_MT_CORONET_1F_SOUTH_STATE.
 - Checked: VAR_MT_CORONET_1F_SOUTH_STATE.
 
-Gone from vanilla: ITEM_PROTEIN x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_SOUTH_PROTEIN; ITEM_DAWN_STONE x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_SOUTH_DAWN_STONE; ITEM_STARDUST x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_SOUTH_STARDUST; ITEM_ENERGYPOWDER x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_SOUTH_ENERGYPOWDER; ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_SOUTH_REVIVE; flag FLAG_OBTAINED_MT_CORONET_1F_SOUTH_PROTEIN (hides).
+Gone from vanilla: ITEM_PROTEIN x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_SOUTH_PROTEIN; ITEM_STARDUST x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_SOUTH_STARDUST; ITEM_ENERGYPOWDER x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_SOUTH_ENERGYPOWDER; ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_SOUTH_REVIVE; flag FLAG_OBTAINED_MT_CORONET_1F_SOUTH_PROTEIN (hides).
 
 ## Maylene's split
 
@@ -2300,7 +2312,7 @@ Trainer battles:
 
 Item balls:
 
-- ITEM_DAWN_STONE x1, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_TOWER_3F_REVIVE. Added by Oxide (3bdf7f18f). Replaces vanilla's ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_TOWER_3F_REVIVE. `events_route_209_lost_tower_3f.json:283`
+- ITEM_KASIB_BERRY x1, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_TOWER_3F_REVIVE. Added by Oxide (be5a05bed). Replaces vanilla's ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_TOWER_3F_REVIVE. `events_route_209_lost_tower_3f.json:283`
 
 Flags:
 
@@ -2350,7 +2362,7 @@ Flags:
 
 Item balls:
 
-- ITEM_SUN_STONE x1, one time, flag FLAG_OBTAINED_SOLACEON_TOWN_PP_UP. Added by Oxide (3bdf7f18f). Replaces vanilla's ITEM_PP_UP x1, one time, flag FLAG_OBTAINED_SOLACEON_TOWN_PP_UP. `events_solaceon_town.json:296`
+- ITEM_PP_UP x1, one time, flag FLAG_OBTAINED_SOLACEON_TOWN_PP_UP. Vanilla. `events_solaceon_town.json:296`
 
 Flags:
 
@@ -2364,7 +2376,7 @@ Variables:
 - Set: VAR_MAP_LOCAL_0x00, VAR_SOLACEON_TOWN_STATE.
 - Checked: VAR_MAP_LOCAL_0x00, VAR_SOLACEON_TOWN_STATE.
 
-Gone from vanilla: ITEM_PP_UP x1, one time, flag FLAG_OBTAINED_SOLACEON_TOWN_PP_UP; ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_SOLACEON_TOWN_RARE_CANDY; ITEM_BIG_MUSHROOM x1, one time, flag FLAG_OBTAINED_HIDDEN_SOLACEON_TOWN_BIG_MUSHROOM; flag FLAG_OBTAINED_SOLACEON_TOWN_RARE_CANDY (hides).
+Gone from vanilla: ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_SOLACEON_TOWN_RARE_CANDY; ITEM_BIG_MUSHROOM x1, one time, flag FLAG_OBTAINED_HIDDEN_SOLACEON_TOWN_BIG_MUSHROOM; flag FLAG_OBTAINED_SOLACEON_TOWN_RARE_CANDY (hides).
 
 ### Solaceon Town East House
 
@@ -2740,7 +2752,7 @@ Item balls:
 
 Hidden items:
 
-- ITEM_PP_UP x1, one time, flag FLAG_OBTAINED_HIDDEN_VALOR_LAKEFRONT_SUN_STONE. Added by Oxide (3bdf7f18f). Replaces vanilla's ITEM_SUN_STONE x1, one time, flag FLAG_OBTAINED_HIDDEN_VALOR_LAKEFRONT_SUN_STONE. `events_valor_lakefront.json:4`
+- ITEM_SUN_STONE x1, one time, flag FLAG_OBTAINED_HIDDEN_VALOR_LAKEFRONT_SUN_STONE. Vanilla. `events_valor_lakefront.json:4`
 - ITEM_PP_UP x1, one time, flag FLAG_OBTAINED_HIDDEN_VALOR_LAKEFRONT_PP_UP. Vanilla. `events_valor_lakefront.json:12`
 
 Flags:
@@ -2755,7 +2767,7 @@ Variables:
 - Set: VAR_PASTORIA_CITY_STATE, VAR_DUMMY_0x4083.
 - Checked: VAR_VALOR_LAKEFRONT_BLOCK_SUNYSHORE_STATE.
 
-Gone from vanilla: ITEM_TM85 x1, one time, flag FLAG_OBTAINED_VALOR_LAKEFRONT_TM85; ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_VALOR_LAKEFRONT_ULTRA_BALL; ITEM_IRON x1, one time, flag FLAG_OBTAINED_VALOR_LAKEFRONT_IRON; ITEM_SUN_STONE x1, one time, flag FLAG_OBTAINED_HIDDEN_VALOR_LAKEFRONT_SUN_STONE; ITEM_MAX_REVIVE x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_213_MAX_REVIVE; ITEM_BIG_MUSHROOM x1, one time, flag FLAG_OBTAINED_HIDDEN_VALOR_LAKEFRONT_BIG_MUSHROOM; flag FLAG_OBTAINED_VALOR_LAKEFRONT_ULTRA_BALL (hides).
+Gone from vanilla: ITEM_TM85 x1, one time, flag FLAG_OBTAINED_VALOR_LAKEFRONT_TM85; ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_VALOR_LAKEFRONT_ULTRA_BALL; ITEM_IRON x1, one time, flag FLAG_OBTAINED_VALOR_LAKEFRONT_IRON; ITEM_MAX_REVIVE x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_213_MAX_REVIVE; ITEM_BIG_MUSHROOM x1, one time, flag FLAG_OBTAINED_HIDDEN_VALOR_LAKEFRONT_BIG_MUSHROOM; flag FLAG_OBTAINED_VALOR_LAKEFRONT_ULTRA_BALL (hides).
 
 ### Route 213
 
@@ -2780,9 +2792,9 @@ Item balls:
 - ITEM_SITRUS_BERRY x1, one time, flag FLAG_OBTAINED_ROUTE_213_TM40. Added from the base ROM (9cf282b53). Replaces vanilla's ITEM_TM40 x1, one time, flag FLAG_OBTAINED_ROUTE_213_TM40. `events_route_213.json:392`
 - ITEM_YELLOW_SHARD x1, one time, flag FLAG_OBTAINED_ROUTE_213_YELLOW_SHARD. Vanilla. `events_route_213.json:407`
 - ITEM_LIECHI_BERRY x1, one time, flag FLAG_OBTAINED_ROUTE_213_MAX_REVIVE. Added by Oxide (be5a05bed). Replaces vanilla's ITEM_MAX_REVIVE x1, one time, flag FLAG_OBTAINED_ROUTE_213_MAX_REVIVE. `events_route_213.json:422`
-- ITEM_PP_UP x1, one time, flag FLAG_OBTAINED_ROUTE_213_WATER_STONE. Added by Oxide (3bdf7f18f). Replaces vanilla's ITEM_WATER_STONE x1, one time, flag FLAG_OBTAINED_ROUTE_213_WATER_STONE. `events_route_213.json:437`
+- ITEM_WATER_STONE x1, one time, flag FLAG_OBTAINED_ROUTE_213_WATER_STONE. Vanilla. `events_route_213.json:437`
 - ITEM_LUM_BERRY x1, one time, flag FLAG_OBTAINED_ROUTE_213_TM05. Added from the base ROM (9cf282b53). Replaces vanilla's ITEM_TM05 x1, one time, flag FLAG_OBTAINED_ROUTE_213_TM05. `events_route_213.json:452`
-- ITEM_WATER_STONE x1, one time, flag FLAG_OBTAINED_ROUTE_213_PP_UP. Added by Oxide (3bdf7f18f). Replaces vanilla's ITEM_PP_UP x1, one time, flag FLAG_OBTAINED_ROUTE_213_PP_UP. `events_route_213.json:467`
+- ITEM_PP_UP x1, one time, flag FLAG_OBTAINED_ROUTE_213_PP_UP. Vanilla. `events_route_213.json:467`
 
 Hidden items:
 
@@ -2802,7 +2814,7 @@ Variables:
 - Set: VAR_MAP_LOCAL_0x00.
 - Checked: VAR_MAP_LOCAL_0x00.
 
-Gone from vanilla: ITEM_TM40 x1, one time, flag FLAG_OBTAINED_ROUTE_213_TM40; ITEM_MAX_REVIVE x1, one time, flag FLAG_OBTAINED_ROUTE_213_MAX_REVIVE; ITEM_WATER_STONE x1, one time, flag FLAG_OBTAINED_ROUTE_213_WATER_STONE; ITEM_TM05 x1, one time, flag FLAG_OBTAINED_ROUTE_213_TM05; ITEM_PP_UP x1, one time, flag FLAG_OBTAINED_ROUTE_213_PP_UP; ITEM_PROTEIN x1, one time, flag FLAG_OBTAINED_ROUTE_213_PROTEIN; ITEM_HP_UP x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_213_HP_UP; ITEM_BIG_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_213_BIG_PEARL_1; ITEM_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_213_PEARL_1; ITEM_HYPER_POTION x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_213_HYPER_POTION; ITEM_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_213_PEARL_2; ITEM_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_213_PEARL_3; ITEM_MAX_REVIVE x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_213_MAX_REVIVE; ITEM_BIG_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_213_BIG_PEARL_2; ITEM_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_213_PEARL_4; flag FLAG_OBTAINED_ROUTE_213_PROTEIN (hides).
+Gone from vanilla: ITEM_TM40 x1, one time, flag FLAG_OBTAINED_ROUTE_213_TM40; ITEM_MAX_REVIVE x1, one time, flag FLAG_OBTAINED_ROUTE_213_MAX_REVIVE; ITEM_TM05 x1, one time, flag FLAG_OBTAINED_ROUTE_213_TM05; ITEM_PROTEIN x1, one time, flag FLAG_OBTAINED_ROUTE_213_PROTEIN; ITEM_HP_UP x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_213_HP_UP; ITEM_BIG_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_213_BIG_PEARL_1; ITEM_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_213_PEARL_1; ITEM_HYPER_POTION x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_213_HYPER_POTION; ITEM_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_213_PEARL_2; ITEM_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_213_PEARL_3; ITEM_MAX_REVIVE x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_213_MAX_REVIVE; ITEM_BIG_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_213_BIG_PEARL_2; ITEM_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_213_PEARL_4; flag FLAG_OBTAINED_ROUTE_213_PROTEIN (hides).
 
 ### Pastoria City
 
@@ -4355,9 +4367,14 @@ Trainer battles:
 - TRAINER_BIRD_KEEPER_AUDREY (Audrey, level 55, 3 Pokemon), sees the player. Vanilla. `events_route_225.json:297`
 - TRAINER_PSYCHIC_DAISY (Daisy, level 56, 2 Pokemon), sees the player. Vanilla. `events_route_225.json:314`
 - TRAINER_DRAGON_TAMER_GEOFFREY (Geoffrey, level 56, 2 Pokemon), sees the player. Vanilla. `events_route_225.json:331`
-- TRAINER_ACE_TRAINER_DEANNA (Deanna, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_225.json:348`
-- TRAINER_RANGER_DWAYNE (Dwayne, level 57, 4 Pokemon), sees the player. Vanilla. `events_route_225.json:383`
-- TRAINER_ACE_TRAINER_QUINN (Quinn, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_225.json:400`
+- TRAINER_RANGER_DWAYNE (Dwayne, level 57, 4 Pokemon), sees the player. Vanilla. `events_route_225.json:381`
+- TRAINER_ACE_TRAINER_QUINN (Quinn, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_225.json:398`
+- StartTrainerBattle: against TRAINER_DUMMY_151 (Nima, level 62, 3 Pokemon), by name; and TRAINER_DUMMY_152 (Blaise, level 62, 3 Pokemon), by name. Added by Oxide (c3b5cd136). `scripts_route_225.s:59`
+
+Items given:
+
+- ITEM_TM21 x1. Added by Oxide (c3b5cd136). `scripts_route_225.s:86`
+- ITEM_TM70 x1. Added by Oxide (c3b5cd136). `scripts_route_225.s:89`
 
 Item balls:
 
@@ -4365,13 +4382,19 @@ Item balls:
 - ITEM_LAX_INCENSE x1, one time, flag FLAG_OBTAINED_ROUTE_225_LAX_INCENSE. Vanilla. `events_route_225.json:59`
 - ITEM_DUBIOUS_DISC x1, one time, flag FLAG_OBTAINED_ROUTE_225_DUBIOUS_DISC. Vanilla. `events_route_225.json:74`
 - ITEM_CHOPLE_BERRY x1, one time, flag FLAG_OBTAINED_ROUTE_225_REVIVE. Added by Oxide (be5a05bed). Replaces vanilla's ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_ROUTE_225_REVIVE. `events_route_225.json:157`
-- ITEM_GREEN_SHARD x1, one time, flag FLAG_OBTAINED_ROUTE_225_GREEN_SHARD. Vanilla. `events_route_225.json:447`
+- ITEM_GREEN_SHARD x1, one time, flag FLAG_OBTAINED_ROUTE_225_GREEN_SHARD. Vanilla. `events_route_225.json:445`
 
 Flags:
 
-- Hide an object: FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_4, FLAG_MAP_LOCAL_HIDE_OBSTACLE_5, FLAG_MAP_LOCAL_HIDE_OBSTACLE_6, FLAG_MAP_LOCAL_HIDE_OBSTACLE_7, FLAG_MAP_LOCAL_HIDE_OBSTACLE_8, FLAG_HIDE_TEAM_GALACTIC_ETERNA_BUILDING_1F_GRUNT_M_LOOKER, FLAG_OBTAINED_ROUTE_225_RAZOR_FANG, FLAG_OBTAINED_ROUTE_225_LAX_INCENSE, FLAG_OBTAINED_ROUTE_225_DUBIOUS_DISC, FLAG_OBTAINED_ROUTE_225_REVIVE, FLAG_OBTAINED_ROUTE_225_GREEN_SHARD.
+- Set: FLAG_MAP_LOCAL_0x01 (added, Oxide), FLAG_UNUSED_0x0095 (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_151 (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_152 (added, Oxide).
+- Checked: FLAG_UNUSED_0x0095 (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_151 (added, Oxide).
+- Hide an object: FLAG_MAP_LOCAL_0x01 (added, Oxide), FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_4, FLAG_MAP_LOCAL_HIDE_OBSTACLE_5, FLAG_MAP_LOCAL_HIDE_OBSTACLE_6, FLAG_MAP_LOCAL_HIDE_OBSTACLE_7, FLAG_MAP_LOCAL_HIDE_OBSTACLE_8, FLAG_HIDE_TEAM_GALACTIC_ETERNA_BUILDING_1F_GRUNT_M_LOOKER, FLAG_OBTAINED_ROUTE_225_RAZOR_FANG, FLAG_OBTAINED_ROUTE_225_LAX_INCENSE, FLAG_OBTAINED_ROUTE_225_DUBIOUS_DISC, FLAG_OBTAINED_ROUTE_225_REVIVE, FLAG_OBTAINED_ROUTE_225_GREEN_SHARD.
 
-Gone from vanilla: ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_ROUTE_225_RARE_CANDY; ITEM_HP_UP x1, one time, flag FLAG_OBTAINED_ROUTE_225_HP_UP; ITEM_DAWN_STONE x1, one time, flag FLAG_OBTAINED_ROUTE_225_DAWN_STONE; ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_ROUTE_225_REVIVE; ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_225_RARE_CANDY; ITEM_BIG_MUSHROOM x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_225_BIG_MUSHROOM; ITEM_LEAF_STONE x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_225_LEAF_STONE; ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_225_ULTRA_BALL; flag FLAG_OBTAINED_ROUTE_225_RARE_CANDY (hides); flag FLAG_OBTAINED_ROUTE_225_HP_UP (hides); flag FLAG_OBTAINED_ROUTE_225_DAWN_STONE (hides).
+Variables:
+
+- Checked: VAR_DISTORTION_WORLD_PROGRESS (added, Oxide).
+
+Gone from vanilla: TRAINER_ACE_TRAINER_DEANNA (Deanna, level 64, 6 Pokemon), sees the player; ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_ROUTE_225_RARE_CANDY; ITEM_HP_UP x1, one time, flag FLAG_OBTAINED_ROUTE_225_HP_UP; ITEM_DAWN_STONE x1, one time, flag FLAG_OBTAINED_ROUTE_225_DAWN_STONE; ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_ROUTE_225_REVIVE; ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_225_RARE_CANDY; ITEM_BIG_MUSHROOM x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_225_BIG_MUSHROOM; ITEM_LEAF_STONE x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_225_LEAF_STONE; ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_225_ULTRA_BALL; flag FLAG_OBTAINED_ROUTE_225_RARE_CANDY (hides); flag FLAG_OBTAINED_ROUTE_225_HP_UP (hides); flag FLAG_OBTAINED_ROUTE_225_DAWN_STONE (hides).
 
 ### Route 225 House
 
@@ -4615,6 +4638,11 @@ Trainer battles:
 - TRAINER_PSYCHIC_CORBIN (Corbin, level 58, 2 Pokemon), sees the player. Vanilla. `events_route_228.json:335`
 - TRAINER_ACE_TRAINER_MEAGAN (Meagan, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_228.json:350`
 - TRAINER_BLACK_BELT_DAVON (Davon, level 57, 3 Pokemon), sees the player. Vanilla. `events_route_228.json:365`
+- StartTrainerBattle: against TRAINER_DUMMY_150 (Janus, level 63, 6 Pokemon), by name. Added by Oxide (c3b5cd136). `scripts_route_228.s:87`
+
+Items given:
+
+- ITEM_ABILITY_PATCH x1. Added by Oxide (c3b5cd136). `scripts_route_228.s:108`
 
 Item balls:
 
@@ -4632,13 +4660,14 @@ Hidden items:
 
 Flags:
 
-- Checked: FLAG_GALACTIC_LEFT_LAKE_VALOR (added, base ROM).
-- Hide an object: FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_4, FLAG_OBTAINED_ROUTE_228_PROTECTOR, FLAG_OBTAINED_ROUTE_228_IRON, FLAG_OBTAINED_ROUTE_228_SHINY_STONE, FLAG_OBTAINED_ROUTE_228_SHED_SHELL, FLAG_OBTAINED_ROUTE_228_TM37.
+- Set: FLAG_MAP_LOCAL_0x01 (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_150 (added, Oxide), FLAG_UNUSED_0x0976 (added, Oxide).
+- Checked: FLAG_GALACTIC_LEFT_LAKE_VALOR (added, base ROM), FLAG_DEFEATED_TRAINER_DUMMY_150 (added, Oxide), FLAG_UNUSED_0x0976 (added, Oxide).
+- Hide an object: FLAG_MAP_LOCAL_0x01 (added, Oxide), FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_4, FLAG_OBTAINED_ROUTE_228_PROTECTOR, FLAG_OBTAINED_ROUTE_228_IRON, FLAG_OBTAINED_ROUTE_228_SHINY_STONE, FLAG_OBTAINED_ROUTE_228_SHED_SHELL, FLAG_OBTAINED_ROUTE_228_TM37.
 
 Variables:
 
 - Set: VAR_MAP_LOCAL_0x01, VAR_MAP_LOCAL_0x02 (added, base ROM), VAR_ROCK_PEAK_RUINS_STATE.
-- Checked: VAR_MAP_LOCAL_0x01, VAR_MAP_LOCAL_0x02 (added, base ROM), VAR_ROCK_PEAK_RUINS_STATE.
+- Checked: VAR_MAP_LOCAL_0x01, VAR_MAP_LOCAL_0x02 (added, base ROM), VAR_DISTORTION_WORLD_PROGRESS (added, Oxide), VAR_ROCK_PEAK_RUINS_STATE.
 
 Gone from vanilla: ITEM_IRON x1, one time, flag FLAG_OBTAINED_ROUTE_228_IRON; ITEM_TM37 x1, one time, flag FLAG_OBTAINED_ROUTE_228_TM37; ITEM_CALCIUM x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_228_CALCIUM; ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_228_RARE_CANDY; ITEM_MAX_REPEL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_228_MAX_REPEL.
 
@@ -4679,11 +4708,13 @@ Trainer battles:
 - TRAINER_ACE_TRAINER_FELIX (Felix, level 64, 3 Pokemon), sees the player. Vanilla. `events_route_229.json:247`
 - TRAINER_ACE_TRAINER_DANA (Dana, level 64, 3 Pokemon), sees the player. Vanilla. `events_route_229.json:264`
 - TRAINER_ACE_TRAINER_SANDRA (Sandra, level 64, 6 Pokemon), sees the player. Vanilla. `events_route_229.json:281`
+- StartTrainerBattle: against TRAINER_DUMMY_156 (Jo, level 63, 3 Pokemon), by name; and TRAINER_DUMMY_157 (Hank, level 63, 3 Pokemon), by name. Added by Oxide (c3b5cd136). `scripts_route_229.s:86`
 
 Items given:
 
-- ITEM_NUGGET x1. Vanilla. `scripts_route_229.s:18`
-- ITEM_NUGGET x1. Vanilla. `scripts_route_229.s:24`
+- ITEM_NUGGET x1. Vanilla. `scripts_route_229.s:21`
+- ITEM_NUGGET x1. Vanilla. `scripts_route_229.s:27`
+- ITEM_ASSAULT_VEST x1. Added by Oxide (c3b5cd136). `scripts_route_229.s:108`
 
 Item balls:
 
@@ -4693,9 +4724,13 @@ Item balls:
 
 Flags:
 
-- Set: FLAG_RECEIVED_ROUTE_229_NUGGET.
-- Checked: FLAG_RECEIVED_ROUTE_229_NUGGET.
-- Hide an object: FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_4, FLAG_MAP_LOCAL_HIDE_OBSTACLE_5, FLAG_HIDE_SPEAR_PILLAR_MARS_JUPITER, FLAG_OBTAINED_ROUTE_229_REAPER_CLOTH, FLAG_OBTAINED_ROUTE_229_PROTEIN, FLAG_OBTAINED_ROUTE_229_FULL_RESTORE.
+- Set: FLAG_MAP_LOCAL_0x01 (added, Oxide), FLAG_RECEIVED_ROUTE_229_NUGGET, FLAG_UNUSED_0x02D9 (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_156 (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_157 (added, Oxide).
+- Checked: FLAG_RECEIVED_ROUTE_229_NUGGET, FLAG_UNUSED_0x02D9 (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_156 (added, Oxide).
+- Hide an object: FLAG_MAP_LOCAL_0x01 (added, Oxide), FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_4, FLAG_MAP_LOCAL_HIDE_OBSTACLE_5, FLAG_HIDE_SPEAR_PILLAR_MARS_JUPITER, FLAG_OBTAINED_ROUTE_229_REAPER_CLOTH, FLAG_OBTAINED_ROUTE_229_PROTEIN, FLAG_OBTAINED_ROUTE_229_FULL_RESTORE.
+
+Variables:
+
+- Checked: VAR_DISTORTION_WORLD_PROGRESS (added, Oxide).
 
 Gone from vanilla: ITEM_PROTEIN x1, one time, flag FLAG_OBTAINED_ROUTE_229_PROTEIN; ITEM_THUNDERSTONE x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_229_THUNDERSTONE.
 
@@ -5176,10 +5211,14 @@ Trainer battles:
 - TRAINER_POLICEMAN_THOMAS (Thomas, level 65, 4 Pokemon), sees the player. Vanilla. `events_route_222.json:171`
 - TRAINER_TUBER_HOLLY (Holly, level 65, 4 Pokemon), sees the player. Vanilla. `events_route_222.json:189`
 - TRAINER_SAILOR_MARC (Marc, level 65, 3 Pokemon), sees the player. Vanilla. `events_route_222.json:206`
+- StartTrainerBattle: against TRAINER_DUMMY_158 (Bingo, level 66, 3 Pokemon), by name. Added by Oxide (c3b5cd136). `scripts_route_222.s:114`
+- StartTrainerBattle: against TRAINER_DUMMY_165 (Orsino, level 66, 4 Pokemon), by name. Added by Oxide (c3b5cd136). `scripts_route_222.s:171`
 
 Items given:
 
-- ITEM_TM08 x1. Added by Oxide (2f5fc736c). `scripts_route_222.s:40`
+- ITEM_TM08 x1. Added by Oxide (2f5fc736c). `scripts_route_222.s:44`
+- ITEM_EJECT_BUTTON x1. Added by Oxide (c3b5cd136). `scripts_route_222.s:144`
+- ITEM_RED_CARD x1. Added by Oxide (c3b5cd136). `scripts_route_222.s:187`
 
 Item balls:
 
@@ -5195,10 +5234,10 @@ Hidden items:
 
 Flags:
 
-- Set: FLAG_RECEIVED_ROUTE_222_TM56, FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS_NO_BATTLE, FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS.
+- Set: FLAG_MAP_LOCAL_0x01 (added, Oxide), FLAG_RECEIVED_ROUTE_222_TM56, FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS_NO_BATTLE, FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS, FLAG_UNUSED_0x02D6 (added, Oxide), FLAG_UNUSED_0x02D7 (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_158 (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_165 (added, Oxide).
 - Cleared: FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS_NO_BATTLE, FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS.
-- Checked: FLAG_RECEIVED_ROUTE_222_TM56.
-- Hide an object: FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS_NO_BATTLE, FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS, FLAG_OBTAINED_ROUTE_222_FULL_RESTORE, FLAG_OBTAINED_ROUTE_222_PP_UP.
+- Checked: FLAG_RECEIVED_ROUTE_222_TM56, FLAG_UNUSED_0x02D6 (added, Oxide), FLAG_UNUSED_0x02D7 (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_158 (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_165 (added, Oxide).
+- Hide an object: FLAG_MAP_LOCAL_0x01 (added, Oxide), FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS_NO_BATTLE, FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS, FLAG_OBTAINED_ROUTE_222_FULL_RESTORE, FLAG_OBTAINED_ROUTE_222_PP_UP.
 
 Variables:
 
@@ -5237,9 +5276,14 @@ Scripts nothing reaches: script 3 `Route222WestHouse_Pikachu3_Unused` (line 22),
 
 `MAP_HEADER_SUNYSHORE_CITY`: scripts `scripts_sunyshore_city`, events `events_sunyshore_city`, init scripts `scripts_init_sunyshore_city`. Location name Sunyshore City. In Volkner's split, placed by its encounter table.
 
+Trainer battles:
+
+- StartTrainerBattle: against TRAINER_DUMMY_149 (Percy, level 67, 6 Pokemon), by name. Added by Oxide (c3b5cd136). `scripts_sunyshore_city.s:616`
+
 Items given:
 
-- ITEM_TM19 x2. Added by Oxide (2f5fc736c). `scripts_sunyshore_city.s:559`
+- ITEM_TM19 x2. Added by Oxide (2f5fc736c). `scripts_sunyshore_city.s:562`
+- ITEM_WEAKNESS_POLICY x1. Added by Oxide (c3b5cd136). `scripts_sunyshore_city.s:637`
 
 Item balls:
 
@@ -5251,19 +5295,19 @@ Hidden items:
 
 Flags:
 
-- Set: FLAG_RECEIVED_SUNYSHORE_CITY_HM07, FLAG_HIDE_SANDGEM_TOWN_LAB_COUNTERPART, FLAG_UNK_0x0A7E (added, base ROM).
+- Set: FLAG_MAP_LOCAL_0x01 (added, Oxide), FLAG_RECEIVED_SUNYSHORE_CITY_HM07, FLAG_HIDE_SANDGEM_TOWN_LAB_COUNTERPART, FLAG_UNUSED_0x02CE (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_149 (added, Oxide), FLAG_UNK_0x0A7E (added, base ROM).
 - Cleared: FLAG_HIDE_SUNYSHORE_CITY_FLINT, FLAG_HIDE_SUNYSHORE_CITY_RIVAL.
-- Checked: FLAG_RECEIVED_SUNYSHORE_CITY_HM07, FLAG_VOLKNER_RETURNED_TO_GYM, FLAG_UNK_0x0A78 (added, base ROM), FLAG_UNK_0x0A7D (added, base ROM), FLAG_UNK_0x0A7E (added, base ROM), FLAG_UNK_0x0A82 (added, base ROM), FLAG_UNK_0x0A83 (added, base ROM).
-- Hide an object: FLAG_HIDE_SUNYSHORE_CITY_FLINT, FLAG_HIDE_SUNYSHORE_CITY_RIVAL, FLAG_OBTAINED_SUNYSHORE_CITY_THUNDERSTONE, FLAG_HIDE_TELEPORT_ABRA (added, Oxide).
+- Checked: FLAG_RECEIVED_SUNYSHORE_CITY_HM07, FLAG_VOLKNER_RETURNED_TO_GYM, FLAG_UNUSED_0x02CE (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_149 (added, Oxide), FLAG_UNK_0x0A78 (added, base ROM), FLAG_UNK_0x0A7D (added, base ROM), FLAG_UNK_0x0A7E (added, base ROM), FLAG_UNK_0x0A82 (added, base ROM), FLAG_UNK_0x0A83 (added, base ROM).
+- Hide an object: FLAG_MAP_LOCAL_0x01 (added, Oxide), FLAG_HIDE_SUNYSHORE_CITY_FLINT, FLAG_HIDE_SUNYSHORE_CITY_RIVAL, FLAG_OBTAINED_SUNYSHORE_CITY_THUNDERSTONE, FLAG_HIDE_TELEPORT_ABRA (added, Oxide).
 
 Variables:
 
-- Set: VAR_SUNYSHORE_CITY_STATE, VAR_SANDGEM_TOWN_LAB_STATE.
-- Checked: VAR_SUNYSHORE_CITY_STATE, VAR_SANDGEM_TOWN_LAB_STATE.
+- Set: VAR_MAP_LOCAL_0x00 (added, Oxide), VAR_SUNYSHORE_CITY_STATE, VAR_SANDGEM_TOWN_LAB_STATE.
+- Checked: VAR_MAP_LOCAL_0x00 (added, Oxide), VAR_SUNYSHORE_CITY_STATE, VAR_SANDGEM_TOWN_LAB_STATE.
 
 Gone from vanilla: ITEM_HM07 x1; ITEM_CARBOS x1, one time, flag FLAG_OBTAINED_HIDDEN_SUNYSHORE_CITY_CARBOS.
 
-Scripts nothing reaches: script 2 `SunyshoreCity_Entry1` (line 37), script 17 `SunyshoreCity_Entry16` (line 170).
+Scripts nothing reaches: script 2 `SunyshoreCity_Entry1` (line 39), script 17 `SunyshoreCity_Entry16` (line 172).
 
 ### Sunyshore City East House
 
@@ -5614,7 +5658,11 @@ Trainer battles:
 - TRAINER_DRAGON_TAMER_JOE (Joe, level 70, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:269`
 - TRAINER_BLACK_BELT_WILLIE (Willie, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:284`
 - TRAINER_VETERAN_BRENDEN (Brenden, level 70, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:299`
-- StartTrainerBattle: against TRAINER_MARLEY_VICTORY_ROAD (Marley, level 70, 3 Pokemon), by number. Added from the base ROM (81d02e28e). `scripts_victory_road_1f_room_2.s:191`
+- StartTrainerBattle: against TRAINER_MARLEY_VICTORY_ROAD_OPPONENT (Marley, level 70, 6 Pokemon), by name. Added by Oxide (0718b5485). `scripts_victory_road_1f_room_2.s:205`
+
+Items given:
+
+- set by AddVar x1. Added by Oxide (0718b5485). `scripts_victory_road_1f_room_2.s:227`
 
 Item balls:
 
@@ -5631,16 +5679,75 @@ Hidden items:
 
 Flags:
 
-- Set: FLAG_TALKED_TO_VICTORY_ROAD_1F_ROOM_2_MARLEY, FLAG_TRAVELED_WITH_MARLEY, FLAG_UNK_0x0A71 (added, base ROM).
-- Checked: FLAG_TALKED_TO_VICTORY_ROAD_1F_ROOM_2_MARLEY, FLAG_TRAVELED_WITH_MARLEY, FLAG_UNK_0x0A71 (added, base ROM).
+- Set: FLAG_TALKED_TO_VICTORY_ROAD_1F_ROOM_2_MARLEY, FLAG_TRAVELED_WITH_MARLEY, FLAG_DEFEATED_TRAINER_MARLEY_VICTORY_ROAD_OPPONENT (added, Oxide), FLAG_UNK_0x0A71 (added, base ROM), FLAG_RECEIVED_VICTORY_ROAD_MARLEY_MINT (added, Oxide).
+- Checked: FLAG_TALKED_TO_VICTORY_ROAD_1F_ROOM_2_MARLEY, FLAG_TRAVELED_WITH_MARLEY, FLAG_UNK_0x0A71 (added, Oxide), FLAG_RECEIVED_VICTORY_ROAD_MARLEY_MINT (added, Oxide).
 - Hide an object: FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_4, FLAG_MAP_LOCAL_HIDE_OBSTACLE_5, FLAG_MAP_LOCAL_HIDE_OBSTACLE_6, FLAG_MAP_LOCAL_HIDE_OBSTACLE_7, FLAG_MAP_LOCAL_HIDE_OBSTACLE_8, FLAG_MAP_LOCAL_HIDE_OBSTACLE_9, FLAG_MAP_LOCAL_HIDE_OBSTACLE_10, FLAG_HIDE_VICTORY_ROAD_1F_ROOM_2_MARLEY, FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_FULL_RESTORE, FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_DUSK_STONE, FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_NUGGET.
 
 Variables:
 
-- Set: VAR_PARTNER_TRAINER_ID, VAR_VICTORY_ROAD_1F_ROOM_2_FOLLOWER_MARLEY_STATE.
-- Checked: VAR_VICTORY_ROAD_1F_ROOM_2_FOLLOWER_MARLEY_STATE.
+- Set: VAR_MAP_LOCAL_0x05 (added, Oxide), VAR_PARTNER_TRAINER_ID, VAR_VICTORY_ROAD_1F_ROOM_2_FOLLOWER_MARLEY_STATE.
+- Checked: VAR_MAP_LOCAL_0x05 (added, Oxide), VAR_VICTORY_ROAD_1F_ROOM_2_FOLLOWER_MARLEY_STATE.
 
 Gone from vanilla: ITEM_LEFTOVERS x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_LEFTOVERS; ITEM_HP_UP x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_HP_UP; flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_LEFTOVERS (hides).
+
+### Route 224
+
+`MAP_HEADER_ROUTE_224`: scripts `scripts_route_224`, events `events_route_224`, init scripts `scripts_init_route_224`. Location name Route 224. In Barry's split, placed by its encounter table.
+
+Pokemon given:
+
+- GivePokemon: SPECIES_SHAYMIN at level 71. Added by Oxide (0718b5485). `scripts_route_224.s:378`
+
+Trainer battles:
+
+- TRAINER_ACE_TRAINER_RUBEN (Ruben, level 68, 4 Pokemon), sees the player. Vanilla. `events_route_224.json:187`
+- TRAINER_PSYCHIC_MAXWELL (Maxwell, level 68, 3 Pokemon), sees the player. Vanilla. `events_route_224.json:202`
+- TRAINER_BLACK_BELT_CARL (Carl, level 69, 3 Pokemon), sees the player. Vanilla. `events_route_224.json:217`
+- TRAINER_VETERAN_ARMANDO (Armando, level 68, 5 Pokemon), sees the player. Vanilla. `events_route_224.json:232`
+- TRAINER_PSYCHIC_BRITTNEY (Brittney, level 68, 3 Pokemon), sees the player. Vanilla. `events_route_224.json:247`
+- TRAINER_ACE_TRAINER_JAMIE (Jamie, level 69, 4 Pokemon), sees the player. Vanilla. `events_route_224.json:262`
+- TRAINER_RUIN_MANIAC_LARRY (Larry, level 68, 4 Pokemon), sees the player. Vanilla. `events_route_224.json:277`
+- TRAINER_DRAGON_TAMER_HAYDEN (Hayden, level 69, 5 Pokemon), sees the player. Vanilla. `events_route_224.json:292`
+- StartTrainerBattle: against TRAINER_DUMMY_125 (Palmer, level 71, 6 Pokemon), by name. Added by Oxide (ce0209758). `scripts_route_224.s:96`
+- StartPickedTagBattle: partner TRAINER_MARLEY_ROUTE_224 (Marley, level 70, 3 Pokemon), by name; against TRAINER_RILEY_ROUTE_224 (Riley, level 69, 3 Pokemon), by name; and TRAINER_BUCK_ROUTE_224 (Buck, level 69, 3 Pokemon), by name. Added by Oxide (0718b5485). `scripts_route_224.s:272`
+
+Items given:
+
+- ITEM_ABILITY_PATCH x1. Added by Oxide (0718b5485). `scripts_route_224.s:123`
+- ITEM_GRACIDEA x1. Added by Oxide (0718b5485). `scripts_route_224.s:388`
+
+Item balls:
+
+- ITEM_RAZOR_CLAW x1, one time, flag FLAG_OBTAINED_ROUTE_224_RAZOR_CLAW. Vanilla. `events_route_224.json:67`
+- ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_ROUTE_224_RARE_CANDY. Vanilla. `events_route_224.json:82`
+- ITEM_DESTINY_KNOT x1, one time, flag FLAG_OBTAINED_ROUTE_224_DESTINY_KNOT. Vanilla. `events_route_224.json:97`
+- ITEM_REPEAT_BALL x1, one time, flag FLAG_OBTAINED_ROUTE_224_REPEAT_BALL. Vanilla. `events_route_224.json:322`
+- ITEM_PP_MAX x1, one time, flag FLAG_OBTAINED_ROUTE_224_PP_MAX. Vanilla. `events_route_224.json:337`
+- ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_ROUTE_224_ULTRA_BALL. Vanilla. `events_route_224.json:352`
+- ITEM_UPGRADE x1, one time, flag FLAG_OBTAINED_ROUTE_224_UPGRADE. Vanilla. `events_route_224.json:367`
+
+Hidden items:
+
+- ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_RARE_CANDY. Vanilla. `events_route_224.json:4`
+- ITEM_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_PEARL_1. Vanilla. `events_route_224.json:12`
+- ITEM_HEART_SCALE x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_HEART_SCALE. Vanilla. `events_route_224.json:20`
+- ITEM_BIG_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_BIG_PEARL. Vanilla. `events_route_224.json:28`
+- ITEM_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_PEARL_2. Vanilla. `events_route_224.json:36`
+- ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_ULTRA_BALL. Vanilla. `events_route_224.json:44`
+
+Flags:
+
+- Set: FLAG_CAUGHT_SHAYMIN (added, Oxide), FLAG_WROTE_ON_ROUTE_224_TABLET, FLAG_HIDE_ROUTE_224_MIRA, FLAG_HIDE_ROUTE_224_SHAYMIN, FLAG_HIDE_ROUTE_224_MARLEY, FLAG_DEFEATED_TRAINER_DUMMY_125 (added, Oxide), FLAG_DEFEATED_TRAINER_RILEY_ROUTE_224 (added, Oxide), FLAG_DEFEATED_TRAINER_BUCK_ROUTE_224 (added, Oxide), FLAG_UNK_0x0A77 (added, base ROM), FLAG_RECEIVED_PALMER_ABILITY_PATCH (added, Oxide).
+- Cleared: FLAG_HIDE_ROUTE_224_MIRA, FLAG_HIDE_ROUTE_224_SHAYMIN (added, Oxide), FLAG_HIDE_ROUTE_224_MARLEY.
+- Checked: FLAG_TRAVELED_WITH_MIRA (added, Oxide), FLAG_CAUGHT_SHAYMIN (added, Oxide), FLAG_WROTE_ON_ROUTE_224_TABLET, FLAG_DEFEATED_TRAINER_DUMMY_125 (added, Oxide), FLAG_DEFEATED_TRAINER_RILEY_ROUTE_224 (added, Oxide), FLAG_UNK_0x0A77 (added, base ROM), FLAG_RECEIVED_PALMER_ABILITY_PATCH (added, Oxide).
+- Hide an object: FLAG_HIDE_ROUTE_224_MIRA, FLAG_HIDE_ROUTE_224_SHAYMIN, FLAG_HIDE_ROUTE_224_MARLEY, FLAG_OBTAINED_ROUTE_224_RAZOR_CLAW, FLAG_OBTAINED_ROUTE_224_RARE_CANDY, FLAG_OBTAINED_ROUTE_224_DESTINY_KNOT, FLAG_OBTAINED_ROUTE_224_UPGRADE, FLAG_OBTAINED_ROUTE_224_REPEAT_BALL, FLAG_OBTAINED_ROUTE_224_PP_MAX, FLAG_OBTAINED_ROUTE_224_ULTRA_BALL, FLAG_HIDE_TELEPORT_ABRA (added, Oxide).
+
+Variables:
+
+- Set: VAR_MAP_LOCAL_0x01 (added, Oxide), VAR_ROUTE_224_STATE.
+- Checked: VAR_MAP_LOCAL_0x01 (added, Oxide), VAR_ROUTE_224_STATE.
+
+Gone from vanilla: ITEM_ZINC x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_ZINC; variable VAR_SHAYMIN_EVENT_STATE (check); variable VAR_MAP_LOCAL_0x00 (set); variable VAR_MAP_LOCAL_0x00 (check); variable VAR_ROUTE_224_PROF_OAK_STATE (check); variable VAR_SHAYMIN_EVENT_STATE (set); variable VAR_ROUTE_224_PROF_OAK_STATE (set).
 
 ### Pokemon League
 
@@ -5913,6 +6020,22 @@ Variables:
 - Checked: VAR_ENTERED_WIFI_PLAZA, VAR_VISITED_POKEMON_CENTER_B1F.
 
 Scripts nothing reaches: script 1 `PokemonLeagueSouthPokecenterB1F_Dummy1` (line 7).
+
+### Flower Paradise
+
+`MAP_HEADER_FLOWER_PARADISE`: scripts `scripts_flower_paradise`, events `events_flower_paradise`, init scripts `scripts_init_flower_paradise`. Location name Flower Paradise. In Barry's split, placed by its location name.
+
+Flags:
+
+- Set: FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_CAUGHT_SHAYMIN, FLAG_HIDE_FLOWER_PARADISE_SHAYMIN, FLAG_FIRST_ARRIVAL_FLOWER_PARADISE.
+- Cleared: FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_HIDE_FLOWER_PARADISE_SHAYMIN.
+- Checked: FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_CAUGHT_SHAYMIN.
+- Hide an object: FLAG_HIDE_FLOWER_PARADISE_SHAYMIN.
+
+Variables:
+
+- Set: VAR_MAP_LOCAL_0x00.
+- Checked: VAR_MAP_LOCAL_0x00.
 
 ## Post's split
 
@@ -6282,57 +6405,6 @@ Variables:
 - Checked: VAR_MAP_LOCAL_0x00, VAR_SPEAR_PILLAR_PALKIA_STATE, VAR_HALL_OF_ORIGIN_STATE.
 
 Could not read: 1 raw data lines.
-
-### Route 224
-
-`MAP_HEADER_ROUTE_224`: scripts `scripts_route_224`, events `events_route_224`, init scripts `scripts_init_route_224`. Location name Route 224. In Post's split, placed by its encounter table.
-
-Trainer battles:
-
-- TRAINER_ACE_TRAINER_RUBEN (Ruben, level 80, 2 Pokemon), sees the player. Vanilla. `events_route_224.json:187`
-- TRAINER_PSYCHIC_MAXWELL (Maxwell, level 80, 2 Pokemon), sees the player. Vanilla. `events_route_224.json:202`
-- TRAINER_BLACK_BELT_CARL (Carl, level 82, 2 Pokemon), sees the player. Vanilla. `events_route_224.json:217`
-- TRAINER_VETERAN_ARMANDO (Armando, level 80, 3 Pokemon), sees the player. Vanilla. `events_route_224.json:232`
-- TRAINER_PSYCHIC_BRITTNEY (Brittney, level 80, 2 Pokemon), sees the player. Vanilla. `events_route_224.json:247`
-- TRAINER_ACE_TRAINER_JAMIE (Jamie, level 84, 1 Pokemon), sees the player. Vanilla. `events_route_224.json:262`
-- TRAINER_RUIN_MANIAC_LARRY (Larry, level 84, 1 Pokemon), sees the player. Vanilla. `events_route_224.json:277`
-- TRAINER_DRAGON_TAMER_HAYDEN (Hayden, level 85, 2 Pokemon), sees the player. Vanilla. `events_route_224.json:292`
-- StartTrainerBattle: against TRAINER_DUMMY_125 (Palmer, level 71, 6 Pokemon), by name. Added by Oxide (ce0209758). `scripts_route_224.s:171`
-
-Item balls:
-
-- ITEM_RAZOR_CLAW x1, one time, flag FLAG_OBTAINED_ROUTE_224_RAZOR_CLAW. Vanilla. `events_route_224.json:67`
-- ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_ROUTE_224_RARE_CANDY. Vanilla. `events_route_224.json:82`
-- ITEM_DESTINY_KNOT x1, one time, flag FLAG_OBTAINED_ROUTE_224_DESTINY_KNOT. Vanilla. `events_route_224.json:97`
-- ITEM_REPEAT_BALL x1, one time, flag FLAG_OBTAINED_ROUTE_224_REPEAT_BALL. Vanilla. `events_route_224.json:322`
-- ITEM_PP_MAX x1, one time, flag FLAG_OBTAINED_ROUTE_224_PP_MAX. Vanilla. `events_route_224.json:337`
-- ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_ROUTE_224_ULTRA_BALL. Vanilla. `events_route_224.json:352`
-- ITEM_UPGRADE x1, one time, flag FLAG_OBTAINED_ROUTE_224_UPGRADE. Vanilla. `events_route_224.json:367`
-
-Hidden items:
-
-- ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_RARE_CANDY. Vanilla. `events_route_224.json:4`
-- ITEM_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_PEARL_1. Vanilla. `events_route_224.json:12`
-- ITEM_HEART_SCALE x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_HEART_SCALE. Vanilla. `events_route_224.json:20`
-- ITEM_BIG_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_BIG_PEARL. Vanilla. `events_route_224.json:28`
-- ITEM_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_PEARL_2. Vanilla. `events_route_224.json:36`
-- ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_ULTRA_BALL. Vanilla. `events_route_224.json:44`
-
-Flags:
-
-- Set: FLAG_WROTE_ON_ROUTE_224_TABLET, FLAG_HIDE_ROUTE_224_PROF_OAK, FLAG_HIDE_ROUTE_224_SHAYMIN, FLAG_HIDE_ROUTE_224_MARLEY, FLAG_DEFEATED_TRAINER_DUMMY_125 (added, Oxide), FLAG_UNK_0x0A77 (added, base ROM).
-- Cleared: FLAG_HIDE_ROUTE_224_PROF_OAK, FLAG_HIDE_ROUTE_224_MARLEY.
-- Checked: FLAG_WROTE_ON_ROUTE_224_TABLET, FLAG_DEFEATED_TRAINER_DUMMY_125 (added, Oxide), FLAG_GAME_COMPLETED (added, Oxide), FLAG_UNK_0x0A77 (added, base ROM).
-- Hide an object: FLAG_HIDE_ROUTE_224_PROF_OAK, FLAG_HIDE_ROUTE_224_SHAYMIN, FLAG_HIDE_ROUTE_224_MARLEY, FLAG_OBTAINED_ROUTE_224_RAZOR_CLAW, FLAG_OBTAINED_ROUTE_224_RARE_CANDY, FLAG_OBTAINED_ROUTE_224_DESTINY_KNOT, FLAG_OBTAINED_ROUTE_224_UPGRADE, FLAG_OBTAINED_ROUTE_224_REPEAT_BALL, FLAG_OBTAINED_ROUTE_224_PP_MAX, FLAG_OBTAINED_ROUTE_224_ULTRA_BALL, FLAG_HIDE_TELEPORT_ABRA (added, Oxide).
-
-Variables:
-
-- Set: VAR_MAP_LOCAL_0x00, VAR_MAP_LOCAL_0x01 (added, Oxide), VAR_SHAYMIN_EVENT_STATE, VAR_ROUTE_224_STATE, VAR_ROUTE_224_PROF_OAK_STATE.
-- Checked: VAR_MAP_LOCAL_0x00, VAR_MAP_LOCAL_0x01 (added, Oxide), VAR_SHAYMIN_EVENT_STATE, VAR_ROUTE_224_STATE, VAR_ROUTE_224_PROF_OAK_STATE, 32767 (added, base ROM).
-
-Gone from vanilla: ITEM_ZINC x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_ZINC.
-
-Could not read: 1 commands with no name.
 
 ### Snowpoint Temple 1F
 
@@ -6845,22 +6917,6 @@ Variables:
 Gone from vanilla: ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_FLOAROMA_MEADOW_ULTRA_BALL; ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_FLOAROMA_MEADOW_RARE_CANDY; ITEM_MAX_REVIVE x1, one time, flag FLAG_OBTAINED_HIDDEN_FLOAROMA_MEADOW_MAX_REVIVE; ITEM_HYPER_POTION x1, one time, flag FLAG_OBTAINED_HIDDEN_FLOAROMA_MEADOW_HYPER_POTION; ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_HIDDEN_FLOAROMA_MEADOW_REVIVE; ITEM_FULL_HEAL x1, one time, flag FLAG_OBTAINED_HIDDEN_FLOAROMA_MEADOW_FULL_HEAL; flag FLAG_OBTAINED_FLOAROMA_MEADOW_ULTRA_BALL (hides).
 
 Scripts nothing reaches: script 6 `FloaromaMeadow_Dummy6` (line 231), code at `FloaromaMeadow_Unused` (line 149).
-
-### Flower Paradise
-
-`MAP_HEADER_FLOWER_PARADISE`: scripts `scripts_flower_paradise`, events `events_flower_paradise`, init scripts `scripts_init_flower_paradise`. Location name Flower Paradise. The encounter tool does not place it in a split.
-
-Flags:
-
-- Set: FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_CAUGHT_SHAYMIN, FLAG_HIDE_FLOWER_PARADISE_SHAYMIN, FLAG_FIRST_ARRIVAL_FLOWER_PARADISE.
-- Cleared: FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_HIDE_FLOWER_PARADISE_SHAYMIN.
-- Checked: FLAG_MAP_LOCAL_REMOVE_OBJECT, FLAG_CAUGHT_SHAYMIN.
-- Hide an object: FLAG_HIDE_FLOWER_PARADISE_SHAYMIN.
-
-Variables:
-
-- Set: VAR_MAP_LOCAL_0x00.
-- Checked: VAR_MAP_LOCAL_0x00.
 
 ### Flower Shop
 
@@ -8106,67 +8162,59 @@ Trainer battles:
 
 Items given:
 
-- ITEM_RING_TARGET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1296`
-- ITEM_TM92 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1307`
-- ITEM_TM21 x1. Added by Oxide (b77848cce). `scripts_battles.s:1323`
-- ITEM_TM70 x1. Added by Oxide (b77848cce). `scripts_battles.s:1326`
-- ITEM_ABILITY_PATCH x1. Added by Oxide (dc8db120e). `scripts_battles.s:1342`
-- ITEM_TM64 x1. Added by Oxide (dc8db120e). `scripts_battles.s:1345`
-- ITEM_TM87 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1356`
-- ITEM_TM27 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1367`
-- ITEM_AIR_BALLOON x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1378`
-- ITEM_PIXIE_PLATE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1389`
-- ITEM_CELL_BATTERY x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1400`
-- ITEM_TM86 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1411`
-- ITEM_ROCKY_HELMET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1422`
-- ITEM_SAFETY_GOGGLES x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1433`
-- ITEM_EVIOLITE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1444`
-- ITEM_ABSORB_BULB x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1455`
-- ITEM_FAIRY_FEATHER x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1466`
-- ITEM_TM62 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1477`
-- ITEM_TM34 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1488`
-- ITEM_BINDING_BAND x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1499`
-- ITEM_CLEAR_AMULET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1510`
-- ITEM_WIDE_LENS x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1521`
-- ITEM_COVERT_CLOAK x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1532`
-- ITEM_TM88 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1543`
-- ITEM_METRONOME x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1554`
-- ITEM_TM32 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1565`
-- ITEM_TM66 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1576`
-- ITEM_TM03 x1. Added by Oxide (b77848cce). `scripts_battles.s:1592`
-- ITEM_TM28 x1. Added by Oxide (b77848cce). `scripts_battles.s:1595`
-- ITEM_SILK_SCARF x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1606`
-- ITEM_TM40 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1617`
-- ITEM_TM10 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1628`
-- ITEM_TM72 x1. Added by Oxide (1ecd6aa1f). `scripts_battles.s:1639`
-- ITEM_TM57 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1650`
-- ITEM_LOADED_DICE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1661`
-- ITEM_TM60 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1672`
-- ITEM_FLAME_ORB x1. Added by Oxide (c4654599d). `scripts_battles.s:1683`
-- ITEM_TM22 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1694`
-- ITEM_WEAKNESS_POLICY x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1705`
-- ITEM_ABILITY_SHIELD x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1716`
-- ITEM_ZOOM_LENS x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1727`
-- ITEM_TM54 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1738`
-- ITEM_DRAGON_SCALE x1. Added by Oxide (31047b702). `scripts_battles.s:1749`
-- ITEM_MIRROR_HERB x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1760`
-- ITEM_TM36 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1771`
-- ITEM_DEEPSEASCALE x1. Added by Oxide (31047b702). `scripts_battles.s:1782`
-- ITEM_HM07 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1793`
-- ITEM_DEEPSEATOOTH x1. Added by Oxide (31047b702). `scripts_battles.s:1804`
-- ITEM_TM48 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1815`
-- ITEM_RED_CARD x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1826`
-- ITEM_EJECT_BUTTON x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1837`
-- ITEM_TOXIC_ORB x1. Added by Oxide (c4654599d). `scripts_battles.s:1848`
-- ITEM_PUNCHING_GLOVE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1859`
-- ITEM_FOCUS_BAND x1. Added by Oxide (e51370ca6). `scripts_battles.s:1870`
-- ITEM_BRIGHTPOWDER x1. Added by Oxide (e51370ca6). `scripts_battles.s:1881`
-- ITEM_ASSAULT_VEST x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1892`
+- ITEM_RING_TARGET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1289`
+- ITEM_TM92 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1300`
+- ITEM_TM64 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1311`
+- ITEM_TM87 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1322`
+- ITEM_TM27 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1333`
+- ITEM_AIR_BALLOON x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1344`
+- ITEM_PIXIE_PLATE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1355`
+- ITEM_CELL_BATTERY x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1366`
+- ITEM_TM86 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1377`
+- ITEM_ROCKY_HELMET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1388`
+- ITEM_SAFETY_GOGGLES x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1399`
+- ITEM_ABSORB_BULB x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1410`
+- ITEM_FAIRY_FEATHER x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1421`
+- ITEM_TM62 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1432`
+- ITEM_TM34 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1443`
+- ITEM_BINDING_BAND x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1454`
+- ITEM_CLEAR_AMULET x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1465`
+- ITEM_WIDE_LENS x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1476`
+- ITEM_COVERT_CLOAK x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1487`
+- ITEM_TM88 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1498`
+- ITEM_METRONOME x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1509`
+- ITEM_TM32 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1520`
+- ITEM_TM66 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1531`
+- ITEM_TM03 x1. Added by Oxide (b77848cce). `scripts_battles.s:1547`
+- ITEM_TM28 x1. Added by Oxide (b77848cce). `scripts_battles.s:1550`
+- ITEM_SILK_SCARF x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1561`
+- ITEM_TM40 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1572`
+- ITEM_TM10 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1583`
+- ITEM_TM72 x1. Added by Oxide (1ecd6aa1f). `scripts_battles.s:1594`
+- ITEM_TM57 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1605`
+- ITEM_LOADED_DICE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1616`
+- ITEM_TM60 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1627`
+- ITEM_FLAME_ORB x1. Added by Oxide (c4654599d). `scripts_battles.s:1638`
+- ITEM_TM22 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1649`
+- ITEM_ABILITY_SHIELD x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1660`
+- ITEM_ZOOM_LENS x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1671`
+- ITEM_TM54 x2. Added by Oxide (2f5fc736c). `scripts_battles.s:1682`
+- ITEM_DRAGON_SCALE x1. Added by Oxide (31047b702). `scripts_battles.s:1693`
+- ITEM_MIRROR_HERB x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1704`
+- ITEM_TM36 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1715`
+- ITEM_DEEPSEASCALE x1. Added by Oxide (31047b702). `scripts_battles.s:1726`
+- ITEM_HM07 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1737`
+- ITEM_DEEPSEATOOTH x1. Added by Oxide (31047b702). `scripts_battles.s:1748`
+- ITEM_TM48 x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1759`
+- ITEM_TOXIC_ORB x1. Added by Oxide (c4654599d). `scripts_battles.s:1770`
+- ITEM_PUNCHING_GLOVE x1. Added by Oxide (2f5fc736c). `scripts_battles.s:1781`
+- ITEM_FOCUS_BAND x1. Added by Oxide (e51370ca6). `scripts_battles.s:1792`
+- ITEM_BRIGHTPOWDER x1. Added by Oxide (e51370ca6). `scripts_battles.s:1803`
 
 Flags:
 
-- Set: FLAG_UNUSED_0x006F (added, Oxide), FLAG_UNUSED_0x0094 (added, Oxide), FLAG_UNUSED_0x0095 (added, Oxide), FLAG_UNUSED_0x0096 (added, Oxide), FLAG_UNUSED_0x00A4 (added, Oxide), FLAG_UNUSED_0x00AE (added, Oxide), FLAG_UNUSED_0x00D4 (added, Oxide), FLAG_UNUSED_0x00EC (added, Oxide), FLAG_UNUSED_0x0101 (added, Oxide), FLAG_UNUSED_0x0114 (added, Oxide), FLAG_UNUSED_0x0122 (added, Oxide), FLAG_UNUSED_0x015F (added, Oxide), FLAG_UNUSED_0x0163 (added, Oxide), FLAG_UNUSED_0x0167 (added, Oxide), FLAG_UNUSED_0x0168 (added, Oxide), FLAG_UNUSED_0x0169 (added, Oxide), FLAG_UNUSED_0x016A (added, Oxide), FLAG_UNUSED_0x016B (added, Oxide), FLAG_UNUSED_0x016C (added, Oxide), FLAG_UNUSED_0x016D (added, Oxide), FLAG_UNUSED_0x016E (added, Oxide), FLAG_UNUSED_0x016F (added, Oxide), FLAG_UNUSED_0x0170 (added, Oxide), FLAG_UNUSED_0x0171 (added, Oxide), FLAG_UNUSED_0x0187 (added, Oxide), FLAG_UNUSED_0x0193 (added, Oxide), FLAG_UNUSED_0x01C4 (added, Oxide), FLAG_UNUSED_0x01C6 (added, Oxide), FLAG_UNUSED_0x01CE (added, Oxide), FLAG_UNUSED_0x01CF (added, Oxide), FLAG_UNUSED_0x01D0 (added, Oxide), FLAG_UNUSED_0x021F (added, Oxide), FLAG_UNUSED_0x023E (added, Oxide), FLAG_UNUSED_0x02CD (added, Oxide), FLAG_UNUSED_0x02CE (added, Oxide), FLAG_UNUSED_0x02CF (added, Oxide), FLAG_UNUSED_0x02D0 (added, Oxide), FLAG_UNUSED_0x02D1 (added, Oxide), FLAG_UNUSED_0x02D2 (added, Oxide), FLAG_UNUSED_0x02D3 (added, Oxide), FLAG_UNUSED_0x02D4 (added, Oxide), FLAG_UNUSED_0x02D5 (added, Oxide), FLAG_UNUSED_0x02D6 (added, Oxide), FLAG_UNUSED_0x02D7 (added, Oxide), FLAG_UNUSED_0x02D8 (added, Oxide), FLAG_UNUSED_0x02D9 (added, Oxide), FLAG_UNUSED_0x03D0 (added, Oxide), FLAG_UNUSED_0x03D1 (added, Oxide), FLAG_UNUSED_0x03D2 (added, Oxide), FLAG_UNUSED_0x03D3 (added, Oxide), FLAG_UNUSED_0x03D7 (added, Oxide), FLAG_UNUSED_0x03D8 (added, Oxide), FLAG_UNUSED_0x03D9 (added, Oxide).
-- Checked: FLAG_UNUSED_0x006F (added, Oxide), FLAG_UNUSED_0x0094 (added, Oxide), FLAG_UNUSED_0x0095 (added, Oxide), FLAG_UNUSED_0x0096 (added, Oxide), FLAG_UNUSED_0x00A4 (added, Oxide), FLAG_UNUSED_0x00AE (added, Oxide), FLAG_UNUSED_0x00D4 (added, Oxide), FLAG_UNUSED_0x00EC (added, Oxide), FLAG_UNUSED_0x0101 (added, Oxide), FLAG_UNUSED_0x0114 (added, Oxide), FLAG_UNUSED_0x0122 (added, Oxide), FLAG_UNUSED_0x015F (added, Oxide), FLAG_UNUSED_0x0163 (added, Oxide), FLAG_UNUSED_0x0167 (added, Oxide), FLAG_UNUSED_0x0168 (added, Oxide), FLAG_UNUSED_0x0169 (added, Oxide), FLAG_UNUSED_0x016A (added, Oxide), FLAG_UNUSED_0x016B (added, Oxide), FLAG_UNUSED_0x016C (added, Oxide), FLAG_UNUSED_0x016D (added, Oxide), FLAG_UNUSED_0x016E (added, Oxide), FLAG_UNUSED_0x016F (added, Oxide), FLAG_UNUSED_0x0170 (added, Oxide), FLAG_UNUSED_0x0171 (added, Oxide), FLAG_UNUSED_0x0187 (added, Oxide), FLAG_UNUSED_0x0193 (added, Oxide), FLAG_UNUSED_0x01C4 (added, Oxide), FLAG_UNUSED_0x01C6 (added, Oxide), FLAG_UNUSED_0x01CE (added, Oxide), FLAG_UNUSED_0x01CF (added, Oxide), FLAG_UNUSED_0x01D0 (added, Oxide), FLAG_UNUSED_0x021F (added, Oxide), FLAG_UNUSED_0x023E (added, Oxide), FLAG_UNUSED_0x02CD (added, Oxide), FLAG_UNUSED_0x02CE (added, Oxide), FLAG_UNUSED_0x02CF (added, Oxide), FLAG_UNUSED_0x02D0 (added, Oxide), FLAG_UNUSED_0x02D1 (added, Oxide), FLAG_UNUSED_0x02D2 (added, Oxide), FLAG_UNUSED_0x02D3 (added, Oxide), FLAG_UNUSED_0x02D4 (added, Oxide), FLAG_UNUSED_0x02D5 (added, Oxide), FLAG_UNUSED_0x02D6 (added, Oxide), FLAG_UNUSED_0x02D7 (added, Oxide), FLAG_UNUSED_0x02D8 (added, Oxide), FLAG_UNUSED_0x02D9 (added, Oxide), FLAG_UNUSED_0x03D0 (added, Oxide), FLAG_UNUSED_0x03D1 (added, Oxide), FLAG_UNUSED_0x03D2 (added, Oxide), FLAG_UNUSED_0x03D3 (added, Oxide), FLAG_UNUSED_0x03D7 (added, Oxide), FLAG_UNUSED_0x03D8 (added, Oxide), FLAG_UNUSED_0x03D9 (added, Oxide).
+- Set: FLAG_UNUSED_0x006F (added, Oxide), FLAG_UNUSED_0x0094 (added, Oxide), FLAG_UNUSED_0x0096 (added, Oxide), FLAG_UNUSED_0x00A4 (added, Oxide), FLAG_UNUSED_0x00AE (added, Oxide), FLAG_UNUSED_0x00D4 (added, Oxide), FLAG_UNUSED_0x00EC (added, Oxide), FLAG_UNUSED_0x0101 (added, Oxide), FLAG_UNUSED_0x0114 (added, Oxide), FLAG_UNUSED_0x0122 (added, Oxide), FLAG_UNUSED_0x015F (added, Oxide), FLAG_UNUSED_0x0167 (added, Oxide), FLAG_UNUSED_0x0168 (added, Oxide), FLAG_UNUSED_0x0169 (added, Oxide), FLAG_UNUSED_0x016A (added, Oxide), FLAG_UNUSED_0x016B (added, Oxide), FLAG_UNUSED_0x016C (added, Oxide), FLAG_UNUSED_0x016D (added, Oxide), FLAG_UNUSED_0x016E (added, Oxide), FLAG_UNUSED_0x016F (added, Oxide), FLAG_UNUSED_0x0170 (added, Oxide), FLAG_UNUSED_0x0171 (added, Oxide), FLAG_UNUSED_0x0187 (added, Oxide), FLAG_UNUSED_0x0193 (added, Oxide), FLAG_UNUSED_0x01C4 (added, Oxide), FLAG_UNUSED_0x01C6 (added, Oxide), FLAG_UNUSED_0x01CE (added, Oxide), FLAG_UNUSED_0x01CF (added, Oxide), FLAG_UNUSED_0x01D0 (added, Oxide), FLAG_UNUSED_0x021F (added, Oxide), FLAG_UNUSED_0x023E (added, Oxide), FLAG_UNUSED_0x02CD (added, Oxide), FLAG_UNUSED_0x02CF (added, Oxide), FLAG_UNUSED_0x02D0 (added, Oxide), FLAG_UNUSED_0x02D1 (added, Oxide), FLAG_UNUSED_0x02D2 (added, Oxide), FLAG_UNUSED_0x02D3 (added, Oxide), FLAG_UNUSED_0x02D4 (added, Oxide), FLAG_UNUSED_0x02D5 (added, Oxide), FLAG_UNUSED_0x02D8 (added, Oxide), FLAG_UNUSED_0x03D0 (added, Oxide), FLAG_UNUSED_0x03D1 (added, Oxide), FLAG_UNUSED_0x03D2 (added, Oxide), FLAG_UNUSED_0x03D3 (added, Oxide), FLAG_UNUSED_0x03D7 (added, Oxide), FLAG_UNUSED_0x03D8 (added, Oxide), FLAG_UNUSED_0x03D9 (added, Oxide).
+- Checked: FLAG_UNUSED_0x006F (added, Oxide), FLAG_UNUSED_0x0094 (added, Oxide), FLAG_UNUSED_0x0096 (added, Oxide), FLAG_UNUSED_0x00A4 (added, Oxide), FLAG_UNUSED_0x00AE (added, Oxide), FLAG_UNUSED_0x00D4 (added, Oxide), FLAG_UNUSED_0x00EC (added, Oxide), FLAG_UNUSED_0x0101 (added, Oxide), FLAG_UNUSED_0x0114 (added, Oxide), FLAG_UNUSED_0x0122 (added, Oxide), FLAG_UNUSED_0x015F (added, Oxide), FLAG_UNUSED_0x0167 (added, Oxide), FLAG_UNUSED_0x0168 (added, Oxide), FLAG_UNUSED_0x0169 (added, Oxide), FLAG_UNUSED_0x016A (added, Oxide), FLAG_UNUSED_0x016B (added, Oxide), FLAG_UNUSED_0x016C (added, Oxide), FLAG_UNUSED_0x016D (added, Oxide), FLAG_UNUSED_0x016E (added, Oxide), FLAG_UNUSED_0x016F (added, Oxide), FLAG_UNUSED_0x0170 (added, Oxide), FLAG_UNUSED_0x0171 (added, Oxide), FLAG_UNUSED_0x0187 (added, Oxide), FLAG_UNUSED_0x0193 (added, Oxide), FLAG_UNUSED_0x01C4 (added, Oxide), FLAG_UNUSED_0x01C6 (added, Oxide), FLAG_UNUSED_0x01CE (added, Oxide), FLAG_UNUSED_0x01CF (added, Oxide), FLAG_UNUSED_0x01D0 (added, Oxide), FLAG_UNUSED_0x021F (added, Oxide), FLAG_UNUSED_0x023E (added, Oxide), FLAG_UNUSED_0x02CD (added, Oxide), FLAG_UNUSED_0x02CF (added, Oxide), FLAG_UNUSED_0x02D0 (added, Oxide), FLAG_UNUSED_0x02D1 (added, Oxide), FLAG_UNUSED_0x02D2 (added, Oxide), FLAG_UNUSED_0x02D3 (added, Oxide), FLAG_UNUSED_0x02D4 (added, Oxide), FLAG_UNUSED_0x02D5 (added, Oxide), FLAG_UNUSED_0x02D8 (added, Oxide), FLAG_UNUSED_0x03D0 (added, Oxide), FLAG_UNUSED_0x03D1 (added, Oxide), FLAG_UNUSED_0x03D2 (added, Oxide), FLAG_UNUSED_0x03D3 (added, Oxide), FLAG_UNUSED_0x03D7 (added, Oxide), FLAG_UNUSED_0x03D8 (added, Oxide), FLAG_UNUSED_0x03D9 (added, Oxide).
 
 ### scripts_berry_tree_interaction
 
@@ -8311,7 +8359,7 @@ A shared script file: other scripts, events and the engine start it by number.
 
 Flags:
 
-- Set: FLAG_HIDE_TWINLEAF_TOWN_PLAYER_HOUSE_2F_RIVAL, FLAG_HIDE_TWINLEAF_TOWN_RIVAL, FLAG_HIDE_LAKE_VERITY_LOW_WATER_PROF_ROWAN, FLAG_HIDE_ROUTE_201_PROF_ROWAN, FLAG_HIDE_ROUTE_201_COUNTERPART, FLAG_HIDE_JUBILIFE_CITY_COUNTERPART, FLAG_HIDE_ROUTE_201_BRIEFCASE, FLAG_HIDE_ROUTE_205_SOUTH_YOUNGSTER, FLAG_HIDE_ETERNA_CITY_CYNTHIA, FLAG_HIDE_MT_CORONET_2F_CAVE_PAINTING_SHARDS, FLAG_HIDE_VEILSTONE_STORE_B1F_PROF_ROWAN, FLAG_HIDE_CANALAVE_LIBRARY_1F_LUCIAN, FLAG_HIDE_JUBILIFE_CITY_COLLECTOR, FLAG_HIDE_ETERNA_CITY_RIVAL, FLAG_HIDE_LAKE_VERITY_LOW_WATER_STARLY, FLAG_HIDE_VEILSTONE_CRASHER_WAKE, FLAG_HIDE_CYCLE_SHOP_POKEFAN_M, FLAG_HIDE_LAKE_VERITY_LOW_WATER_COUNTERPART, FLAG_DUMMY_0x0193, FLAG_HIDE_SANDGEM_TOWN_RIVAL, FLAG_DUMMY_0x019A, FLAG_HIDE_JUBILIFE_GALACTIC_GRUNTS, FLAG_HIDE_JUBILIFE_ROWAN, FLAG_HIDE_FLOAROMA_MEADOW_WORKS_KEY, FLAG_HIDE_CELESTIC_TOWN_CAVE_CYNTHIA, FLAG_HIDE_VALOR_LAKEFRONT_CYNTHIA, FLAG_HIDE_ROUTE_210_SOUTH_CYNTHIA, FLAG_HIDE_CANALAVE_CITY_RIVAL_BRIDGE, FLAG_HIDE_CANALAVE_CITY_PROF_ROWAN, FLAG_HIDE_CANALAVE_CITY_SAILOR, FLAG_HIDE_CANALAVE_CITY_COUNTERPART, FLAG_HIDE_CANALAVE_LIBRARY_COUNTERPART, FLAG_HIDE_CANALAVE_LIBRARY_ROWAN, FLAG_HIDE_CANALAVE_LIBRARY_RIVAL, FLAG_HIDE_LAKE_ACUITY_JUPITER, FLAG_HIDE_TEAM_GALACTIC_ETERNA_BUILDING_1F_LOOKER, FLAG_HIDE_CELESTIC_TOWN_CYNTHIA, FLAG_HIDE_CELESTIC_TOWN_NORTH_HOUSE_ELDER, FLAG_HIDE_BATTLE_TOWER_BATTLE_ROOM_OPPONENT, FLAG_HIDE_ROUTE_207_COUNTERPART, FLAG_HIDE_SPEAR_PILLAR_DISTORTED_CYNTHIA, FLAG_HIDE_DAY_CARE_GYM_GUIDE, FLAG_HIDE_VALOR_LAKEFRONT_RIVAL, FLAG_HIDE_BATTLEGROUND_BUCK, FLAG_HIDE_SURVIVAL_AREA_RIVAL, FLAG_HIDE_STARK_MOUNTAIN_ROOM_2_BUCK, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_HEATRAN, FLAG_HIDE_VERITY_CAVERN_MESPRIT, FLAG_HIDE_VALOR_CAVERN_AZELF, FLAG_HIDE_ACUITY_CAVERN_UXIE, FLAG_HIDE_FIGHT_AREA_PALMER, FLAG_HIDE_ROUTE_213_LOOKER, FLAG_HIDE_BATTLE_TOWER_TEALA, FLAG_HIDE_TWINLEAF_TOWN_PLAYER_HOUSE_1F_RIVAL_MOM, FLAG_HIDE_SNOWPOINT_CITY_CANDICE, FLAG_HIDE_JUBILIFE_CITY_CLOWNS_1_AND_2, FLAG_HIDE_JUBILIFE_CITY_POKETCH_CO_PRESIDENT, FLAG_HIDE_POKETCH_CO_1F_POKETCH_CO_PRESIDENT, FLAG_HIDE_VALLEY_WINDWORKS_BUILDING_LITTLE_GIRL, FLAG_HIDE_VALLEY_WINDWORKS_OUTSIDE_LOOKER, FLAG_HIDE_PASTORIA_CITY_CRASHER_WAKE, FLAG_HIDE_ETERNA_FOREST_GARDENIA, FLAG_HIDE_ETERNA_CITY_POKECENTER_1F_BUNEARY, FLAG_HIDE_CYCLE_SHOP_CLEFAIRY, FLAG_HIDE_HEARTHOME_CITY_ROUTE_209_GATE_RIVAL, FLAG_HIDE_VEILSTONE_CITY_GALACTIC_WAREHOUSE_LOOKER, FLAG_HIDE_GRAND_LAKE_ROUTE_213_LOBBY_LOOKER, FLAG_HIDE_POFFIN_HOUSE_REPORTER, FLAG_HIDE_ROUTE_213_GRUNT_M, FLAG_HIDE_VALOR_LAKEFRONT_GRUNT_M, FLAG_HIDE_POKEMON_LEAGUE_NORTH_POKECENTER_1F_RIVAL, FLAG_HIDE_SOLACEON_TOWN_RIVAL, FLAG_HIDE_VEILSTONE_CITY_GRUNT_M_STORAGE_KEY, FLAG_HIDE_CELESTIC_TOWN_CAVE_ELDER, FLAG_HIDE_SANDGEM_TOWN_LAB_PROF_OAK, FLAG_HIDE_SURVIVAL_AREA_BUCK, FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_BUCK, FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_LOOKER, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_POLICEMEN, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_LOOKER, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_CROAGUNK, FLAG_HIDE_HEARTHOME_CITY_KEIRA, FLAG_HIDE_HEARTHOME_CITY_BUNEARY, FLAG_HIDE_ETERNA_CITY_SOUTH_HOUSE_PROF_OAK, FLAG_HIDE_IRON_ISLAND_HOUSE_BYRON, FLAG_HIDE_ROUTE_224_PROF_OAK, FLAG_HIDE_GALACTIC_HQ_HALL_CYRUS, FLAG_HIDE_SUNYSHORE_CITY_RIVAL, FLAG_HIDE_SNOWPOINT_CITY_CYNTHIA, FLAG_HIDE_CANALAVE_CITY_SAILOR_ELDRITCH_HOUSE_SAILOR_ELDRITCH, FLAG_HIDE_GRAND_LAKE_VALOR_LAKEFRONT_EAST_HOUSE_BEAUTY, FLAG_HIDE_BATTLE_PARK_PALMER, FLAG_HIDE_BATTLE_PARK_RIVAL, FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_ITEM, FLAG_HIDE_VEILSTONE_CITY_LOOKER, FLAG_HIDE_GALACTIC_HQ_1F_SATURN, FLAG_HIDE_LAKE_ACUITY_LOW_WATER_RIVAL, FLAG_HIDE_MT_CORONET_1F_NORTH_ROOM_1_GRUNT_F, FLAG_HIDE_VERITY_CAVERN_PROF_OAK, FLAG_HIDE_ROUTE_217_MAYLENE, FLAG_HIDE_CELESTIC_TOWN_CAVE_CYRUS, FLAG_HIDE_PASTORIA_CITY_CROAGUNK, FLAG_HIDE_MT_CORONET_2F_LOOKER, FLAG_HIDE_SPEAR_PILLAR_DISTORTED_MESPRIT, FLAG_HIDE_ROTOMS_ROOM_PROF_ROWAN, FLAG_HIDE_SANDGEM_TOWN_PROF_ROWAN, FLAG_HIDE_VILLA_DELIVERY_GUY, FLAG_HIDE_VILLA_BOOK, FLAG_HIDE_ROUTE_224_MARLEY, FLAG_HIDE_CANALAVE_CITY_RIVAL_LIBRARY, FLAG_OBTAINED_FULLMOON_ISLAND_FOREST_LUNAR_WING, FLAG_UNUSED_0x04E4, FLAG_HIDE_TELEPORT_ABRA (added, Oxide).
+- Set: FLAG_HIDE_TWINLEAF_TOWN_PLAYER_HOUSE_2F_RIVAL, FLAG_HIDE_TWINLEAF_TOWN_RIVAL, FLAG_HIDE_LAKE_VERITY_LOW_WATER_PROF_ROWAN, FLAG_HIDE_ROUTE_201_PROF_ROWAN, FLAG_HIDE_ROUTE_201_COUNTERPART, FLAG_HIDE_JUBILIFE_CITY_COUNTERPART, FLAG_HIDE_ROUTE_201_BRIEFCASE, FLAG_HIDE_ROUTE_205_SOUTH_YOUNGSTER, FLAG_HIDE_ETERNA_CITY_CYNTHIA, FLAG_HIDE_MT_CORONET_2F_CAVE_PAINTING_SHARDS, FLAG_HIDE_VEILSTONE_STORE_B1F_PROF_ROWAN, FLAG_HIDE_CANALAVE_LIBRARY_1F_LUCIAN, FLAG_HIDE_JUBILIFE_CITY_COLLECTOR, FLAG_HIDE_ETERNA_CITY_RIVAL, FLAG_HIDE_LAKE_VERITY_LOW_WATER_STARLY, FLAG_HIDE_VEILSTONE_CRASHER_WAKE, FLAG_HIDE_CYCLE_SHOP_POKEFAN_M, FLAG_HIDE_LAKE_VERITY_LOW_WATER_COUNTERPART, FLAG_DUMMY_0x0193, FLAG_HIDE_SANDGEM_TOWN_RIVAL, FLAG_DUMMY_0x019A, FLAG_HIDE_JUBILIFE_GALACTIC_GRUNTS, FLAG_HIDE_JUBILIFE_ROWAN, FLAG_HIDE_FLOAROMA_MEADOW_WORKS_KEY, FLAG_HIDE_CELESTIC_TOWN_CAVE_CYNTHIA, FLAG_HIDE_VALOR_LAKEFRONT_CYNTHIA, FLAG_HIDE_ROUTE_210_SOUTH_CYNTHIA, FLAG_HIDE_CANALAVE_CITY_RIVAL_BRIDGE, FLAG_HIDE_CANALAVE_CITY_PROF_ROWAN, FLAG_HIDE_CANALAVE_CITY_SAILOR, FLAG_HIDE_CANALAVE_CITY_COUNTERPART, FLAG_HIDE_CANALAVE_LIBRARY_COUNTERPART, FLAG_HIDE_CANALAVE_LIBRARY_ROWAN, FLAG_HIDE_CANALAVE_LIBRARY_RIVAL, FLAG_HIDE_LAKE_ACUITY_JUPITER, FLAG_HIDE_TEAM_GALACTIC_ETERNA_BUILDING_1F_LOOKER, FLAG_HIDE_CELESTIC_TOWN_CYNTHIA, FLAG_HIDE_CELESTIC_TOWN_NORTH_HOUSE_ELDER, FLAG_HIDE_BATTLE_TOWER_BATTLE_ROOM_OPPONENT, FLAG_HIDE_ROUTE_207_COUNTERPART, FLAG_HIDE_SPEAR_PILLAR_DISTORTED_CYNTHIA, FLAG_HIDE_DAY_CARE_GYM_GUIDE, FLAG_HIDE_VALOR_LAKEFRONT_RIVAL, FLAG_HIDE_BATTLEGROUND_BUCK, FLAG_HIDE_SURVIVAL_AREA_RIVAL, FLAG_HIDE_STARK_MOUNTAIN_ROOM_2_BUCK, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_HEATRAN, FLAG_HIDE_VERITY_CAVERN_MESPRIT, FLAG_HIDE_VALOR_CAVERN_AZELF, FLAG_HIDE_ACUITY_CAVERN_UXIE, FLAG_HIDE_FIGHT_AREA_PALMER, FLAG_HIDE_ROUTE_213_LOOKER, FLAG_HIDE_BATTLE_TOWER_TEALA, FLAG_HIDE_TWINLEAF_TOWN_PLAYER_HOUSE_1F_RIVAL_MOM, FLAG_HIDE_SNOWPOINT_CITY_CANDICE, FLAG_HIDE_JUBILIFE_CITY_CLOWNS_1_AND_2, FLAG_HIDE_JUBILIFE_CITY_POKETCH_CO_PRESIDENT, FLAG_HIDE_POKETCH_CO_1F_POKETCH_CO_PRESIDENT, FLAG_HIDE_VALLEY_WINDWORKS_BUILDING_LITTLE_GIRL, FLAG_HIDE_VALLEY_WINDWORKS_OUTSIDE_LOOKER, FLAG_HIDE_PASTORIA_CITY_CRASHER_WAKE, FLAG_HIDE_ETERNA_FOREST_GARDENIA, FLAG_HIDE_ETERNA_CITY_POKECENTER_1F_BUNEARY, FLAG_HIDE_CYCLE_SHOP_CLEFAIRY, FLAG_HIDE_HEARTHOME_CITY_ROUTE_209_GATE_RIVAL, FLAG_HIDE_VEILSTONE_CITY_GALACTIC_WAREHOUSE_LOOKER, FLAG_HIDE_GRAND_LAKE_ROUTE_213_LOBBY_LOOKER, FLAG_HIDE_POFFIN_HOUSE_REPORTER, FLAG_HIDE_ROUTE_213_GRUNT_M, FLAG_HIDE_VALOR_LAKEFRONT_GRUNT_M, FLAG_HIDE_POKEMON_LEAGUE_NORTH_POKECENTER_1F_RIVAL, FLAG_HIDE_SOLACEON_TOWN_RIVAL, FLAG_HIDE_VEILSTONE_CITY_GRUNT_M_STORAGE_KEY, FLAG_HIDE_CELESTIC_TOWN_CAVE_ELDER, FLAG_HIDE_SANDGEM_TOWN_LAB_PROF_OAK, FLAG_HIDE_SURVIVAL_AREA_BUCK, FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_BUCK, FLAG_HIDE_STARK_MOUNTAIN_OUTSIDE_LOOKER, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_POLICEMEN, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_LOOKER, FLAG_HIDE_STARK_MOUNTAIN_ROOM_3_CROAGUNK, FLAG_HIDE_HEARTHOME_CITY_KEIRA, FLAG_HIDE_HEARTHOME_CITY_BUNEARY, FLAG_HIDE_ETERNA_CITY_SOUTH_HOUSE_PROF_OAK, FLAG_HIDE_IRON_ISLAND_HOUSE_BYRON, FLAG_HIDE_ROUTE_224_MIRA, FLAG_HIDE_GALACTIC_HQ_HALL_CYRUS, FLAG_HIDE_SUNYSHORE_CITY_RIVAL, FLAG_HIDE_SNOWPOINT_CITY_CYNTHIA, FLAG_HIDE_CANALAVE_CITY_SAILOR_ELDRITCH_HOUSE_SAILOR_ELDRITCH, FLAG_HIDE_GRAND_LAKE_VALOR_LAKEFRONT_EAST_HOUSE_BEAUTY, FLAG_HIDE_BATTLE_PARK_PALMER, FLAG_HIDE_BATTLE_PARK_RIVAL, FLAG_HIDE_TURNBACK_CAVE_GIRATINA_ROOM_ITEM, FLAG_HIDE_VEILSTONE_CITY_LOOKER, FLAG_HIDE_GALACTIC_HQ_1F_SATURN, FLAG_HIDE_LAKE_ACUITY_LOW_WATER_RIVAL, FLAG_HIDE_MT_CORONET_1F_NORTH_ROOM_1_GRUNT_F, FLAG_HIDE_VERITY_CAVERN_PROF_OAK, FLAG_HIDE_ROUTE_217_MAYLENE, FLAG_HIDE_CELESTIC_TOWN_CAVE_CYRUS, FLAG_HIDE_PASTORIA_CITY_CROAGUNK, FLAG_HIDE_MT_CORONET_2F_LOOKER, FLAG_HIDE_SPEAR_PILLAR_DISTORTED_MESPRIT, FLAG_HIDE_ROTOMS_ROOM_PROF_ROWAN, FLAG_HIDE_SANDGEM_TOWN_PROF_ROWAN, FLAG_HIDE_VILLA_DELIVERY_GUY, FLAG_HIDE_VILLA_BOOK, FLAG_HIDE_ROUTE_224_MARLEY, FLAG_HIDE_CANALAVE_CITY_RIVAL_LIBRARY, FLAG_OBTAINED_FULLMOON_ISLAND_FOREST_LUNAR_WING, FLAG_UNUSED_0x04E4, FLAG_HIDE_TELEPORT_ABRA (added, Oxide).
 
 Variables:
 

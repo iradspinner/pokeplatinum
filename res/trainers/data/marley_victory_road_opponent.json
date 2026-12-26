@@ -1,0 +1,130 @@
+{
+    "name": "Marley",
+    "class": "TRAINER_CLASS_TRAINER_MARLEY",
+    "items": [  ],
+    "ai_flags": [
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
+    ],
+    "double_battle": false,
+    "party": [
+        {
+            "species": "SPECIES_KLEAVOR",
+            "form": 0,
+            "level": 68,
+            "item": "ITEM_HARD_STONE",
+            "moves": [
+                "MOVE_STONE_AXE",
+                "MOVE_X_SCISSOR",
+                "MOVE_CLOSE_COMBAT",
+                "MOVE_NIGHT_SLASH"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_JOLLY",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_CHANDELURE",
+            "form": 0,
+            "level": 69,
+            "item": "ITEM_SPELL_TAG",
+            "moves": [
+                "MOVE_SHADOW_BALL",
+                "MOVE_FLAMETHROWER",
+                "MOVE_ENERGY_BALL",
+                "MOVE_WILL_O_WISP"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_CINCCINO",
+            "form": 0,
+            "level": 69,
+            "item": "ITEM_SILK_SCARF",
+            "moves": [
+                "MOVE_TAIL_SLAP",
+                "MOVE_BULLET_SEED",
+                "MOVE_ROCK_BLAST",
+                "MOVE_TRIPLE_AXEL"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_HASTY",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_TAPU_KOKO",
+            "form": 0,
+            "level": 69,
+            "item": "ITEM_MAGNET",
+            "moves": [
+                "MOVE_THUNDERBOLT",
+                "MOVE_DAZZLING_GLEAM",
+                "MOVE_U_TURN",
+                "MOVE_GRASS_KNOT"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_NAIVE",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_LATIOS",
+            "form": 0,
+            "level": 69,
+            "item": "ITEM_WHITE_HERB",
+            "moves": [
+                "MOVE_DRACO_METEOR",
+                "MOVE_PSYCHIC",
+                "MOVE_SURF",
+                "MOVE_THUNDERBOLT"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_TIMID",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_ARCANINE",
+            "form": 0,
+            "level": 70,
+            "item": "ITEM_LIFE_ORB",
+            "moves": [
+                "MOVE_EXTREME_SPEED",
+                "MOVE_FLARE_BLITZ",
+                "MOVE_CLOSE_COMBAT",
+                "MOVE_WILD_CHARGE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        }
+    ],
+    "messages": [
+        {
+            "type": "TRMSG_LAST_BATTLER_HALF_HP",
+            "en_US": [
+                "...Arcanine and I...\n",
+                "We\u2019re still running.\n"
+            ]
+        },
+        {
+            "type": "TRMSG_DEFEAT",
+            "en_US": [
+                "...You\u2019re strong. ...Good.\n"
+            ]
+        }
+    ]
+}

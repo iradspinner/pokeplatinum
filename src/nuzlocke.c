@@ -148,10 +148,18 @@ static void TakeFromPlace(SaveData *saveData, BoxPokemon *boxMon, u32 number)
     UsePlace(saveData, number);
 }
 
-// For a catch, a gift, a fossil or a trade. An egg waits until it hatches.
+// For a catch, a gift, a fossil or a trade. An egg waits until it hatches. The Shaymin
+// that joins at Route 224's tablet counts as Flower Paradise's, where it comes from, so
+// that a wild catch on the route does not make a prize a second catch.
 void Nuzlocke_OnObtained(SaveData *saveData, BoxPokemon *boxMon, enum MapHeaderID mapHeaderID)
 {
-    TakeFromPlace(saveData, boxMon, Nuzlocke_GetPlaceOfMap(mapHeaderID));
+    u32 place = Nuzlocke_GetPlaceOfMap(mapHeaderID);
+
+    if (BoxPokemon_GetValue(boxMon, MON_DATA_SPECIES, NULL) == SPECIES_SHAYMIN) {
+        place = PLACE_FLOWER_PARADISE;
+    }
+
+    TakeFromPlace(saveData, boxMon, place);
 }
 
 // An egg uses the place where it hatches, except the Manaphy egg, which

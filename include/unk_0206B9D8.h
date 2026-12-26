@@ -7,6 +7,7 @@
 #include "savedata.h"
 
 void sub_0206BBFC(FieldTask *param0, void **param1, u8 param2, u8 param3, u8 param4, u8 param5, u8 param6, u8 param7);
+void FieldTask_PickPokemonForBattle(FieldTask *task, void **partyMenuPtr, u8 count);
 void sub_0206BCE4(FieldTask *param0, u16 param1, u16 param2, u16 param3);
 void sub_0206BD88(FieldTask *param0, u16 param1, u16 param2);
 u16 sub_0206BDBC(SaveData *saveData);

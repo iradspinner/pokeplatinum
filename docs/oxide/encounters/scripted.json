@@ -233,6 +233,20 @@
       "note": "No legendary at all, Azelf included (Ian, 2026-09-27, relayed by the Overseer), until the difficulty is high enough that more legendary-tier encounters would not inflate box quality. Its third of the pool is drawn nowhere until then. Off since 2026-09-26."
     },
     {
+      "id": "flower_paradise_shaymin",
+      "label": "Route 224's stone tablet, Shaymin",
+      "kind": "gift",
+      "capture_area": "Flower Paradise",
+      "split": "Barry",
+      "order": 160,
+      "from": {"file": "scripts_route_224.s"},
+      "pick": "random",
+      "after": "TRAINER_RILEY_ROUTE_224",
+      "teaches": "MOVE_SEED_FLARE",
+      "simulate": false,
+      "note": "Ian, 2026-12-25: it joins at the stone tablet once the player and Marley have beaten Riley and Buck. It counts as Flower Paradise's capture (src/nuzlocke.c), so a wild catch on Route 224 doesn't make it a second one. Kept out of the box simulator: it lies behind three optional bosses."
+    },
+    {
       "id": "spear_pillar_dialga",
       "label": "Spear Pillar, Dialga",
       "kind": "static",

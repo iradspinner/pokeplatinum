@@ -467,7 +467,7 @@ for _stem, _why in (
 
 # The League's build (Ian's picks of 2026-12-22; docs/oxide/league-build.md):
 # Palmer, the fifth Frontier Brain, stands at Route 224's mouth and keeps the
-# rest of the route shut until the player is Champion, and Victory Road's
+# rest of the route shut until he is beaten, and Victory Road's
 # Collector leaves once Barry is beaten at the League's door.
 for _stem, _why in (
         ("scripts_route_224", "Palmer added with his fight, and a trigger that turns the player back"),
@@ -508,6 +508,13 @@ for _stem, _why in (("scripts_wayward_cave_1f", "Mira asks first, brings out Tea
     _why += " (Ian, 2026-12-25)"
     DIVERGED[_stem] = DIVERGED[_stem] + "; then " + _why if _stem in DIVERGED else _why
 
+# Marley to Shaymin (Ian, 2026-12-25; docs/oxide/marley-build.md).
+for _stem, _why in (("scripts_victory_road_1f_room_2", "Marley asks first, fights with six and gives a Mint"),
+                    ("scripts_route_224", "Palmer gives an Ability Patch and opens the road when beaten, and the scene at the "
+                                          "stone tablet, with three Pokemon each against Riley and Buck, ends with Shaymin")):
+    _why += " (Ian, 2026-12-25)"
+    DIVERGED[_stem] = DIVERGED[_stem] + "; then " + _why if _stem in DIVERGED else _why
+
 # The optional set fights leave with their split's badge unless they were
 # beaten first (Ian, 2026-12-25; docs/oxide/expiring-fights.md).
 for _stem, _why in (("scripts_game_corner", "Dahlia leaves at the Fen Badge"),
@@ -518,6 +525,20 @@ for _stem, _why in (("scripts_game_corner", "Dahlia leaves at the Fen Badge"),
                     ("scripts_fuego_ironworks_building", "Thorton leaves at the Mine Badge"),
                     ("scripts_pal_park_lobby", "Argenta leaves at the Mine Badge"),
                     ("scripts_restaurant", "the five meals end at the Beacon Badge")):
+    _why += " (Ian, 2026-12-25)"
+    DIVERGED[_stem] = DIVERGED[_stem] + "; then " + _why if _stem in DIVERGED else _why
+
+# Seven prizes went to trainers who are passing through and leave once their
+# split's boss is beaten (Ian, 2026-12-25; docs/oxide/expiring-fights.md).
+for _stem, _why in (("scripts_route_205_north", "Idol Dolly and the Eviolite"),
+                    ("scripts_init_route_205_north", "the entry that hides Dolly"),
+                    ("scripts_route_222", "the travelling circus, the Eject Button and the Red Card"),
+                    ("scripts_route_225", "Nima and Blaise, Aura Sphere and Outrage"),
+                    ("scripts_init_route_225", "the entry that hides Nima and Blaise"),
+                    ("scripts_route_228", "Scientist Janus and the Ability Patch"),
+                    ("scripts_route_229", "Jo and Hank and the Assault Vest"),
+                    ("scripts_init_route_229", "the entry that hides Jo and Hank"),
+                    ("scripts_sunyshore_city", "Gentleman Percy and the Weakness Policy")):
     _why += " (Ian, 2026-12-25)"
     DIVERGED[_stem] = DIVERGED[_stem] + "; then " + _why if _stem in DIVERGED else _why
 

@@ -631,7 +631,7 @@ for _stem in (
     "galactic_grunt_lake_verity_4", "galactic_grunt_mt_coronet_5f_1",
     "galactic_grunt_team_galactic_eterna_building_3f", "leader_candice_rematch",
     "leader_roark_rematch", "parasol_lady_alexa_rematch_2", "parasol_lady_alexa_rematch_3",
-    "riley_battleground", "ruin_maniac_bryan", "skier_andrea_rematch_1",
+    "ruin_maniac_bryan", "skier_andrea_rematch_1",
     "skier_andrea_rematch_2", "skier_edward", "veteran_brenden",
 ):
     # Beside any field already diverged (Stefan's and Meagan's Battle Zone levels).
@@ -1622,7 +1622,10 @@ for _i, _why in ((521, "Palmer's lines"),
 # and Boreas and Laverna remember the player on Iron Island.
 for _i, _why in ((272, "Mira warns of Team Galactic on the way out"),
                  (277, "Boreas and Laverna remember a player who led Mira out"),
-                 (477, "the scientist offers a choice of one evolution stone for Mira")):
+                 (477, "the scientist offers a choice of one evolution stone for Mira"),
+                 # Marley to Shaymin (docs/oxide/marley-build.md)
+                 (251, "Marley asks before the battle and gives a Mint"),
+                 (521, "Palmer's prize, and the scene at the stone tablet with Marley, Riley, Buck, Cheryl and Mira")):
     _why += " (Ian, 2026-12-25)"
     TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
                               if _i in TEXT_BANKS_SKIPPED else _why)
@@ -1635,7 +1638,10 @@ for _i, _why in ((147, "Dahlia says when her tour moves on"),
                  (402, "the waiter says when the meals end"),
                  (490, "Darach and the maids say when they stop"),
                  (492, "Darach took the Egg along"),
-                 (515, "Argenta says when she leaves")):
+                 (515, "Argenta says when she leaves"),
+                 # and the seven prizes of trainers who are passing through
+                 (162, "Percy's lines"), (473, "Dolly's and her cameraman's lines"), (517, "the circus's lines"),
+                 (522, "Nima's and Blaise's lines"), (527, "Janus's lines"), (531, "Jo's and Hank's lines")):
     _why += " (Ian, 2026-12-25)"
     TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
                               if _i in TEXT_BANKS_SKIPPED else _why)

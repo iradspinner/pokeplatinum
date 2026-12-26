@@ -27,7 +27,9 @@ running or changing the scorer.
 - **Mini-bosses**, where difficulty may spike: Ace Trainers, solo or in a pair,
   the named Galactic officers, and the gauntlet sections.
 - **Everything else is an ordinary trainer.** The partner fights of Riley,
-  Mira, Buck and Marley are not yet placed in a kind. Mira's own four are
+  Mira and Buck are not yet placed in a kind. Marley's fight in Victory Road
+  and the battle against Riley and Buck at Route 224's tablet are optional
+  bosses (Ian, 2026-12-25, `docs/oxide/marley-build.md`). Mira's own four are
   about level with the grunts, 27 to 29, but lead with a Pokemon that does
   little, so that the player does the work on the way out of Wayward Cave
   (Ian, 2026-12-25). The Battle Zone's fights

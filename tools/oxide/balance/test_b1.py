@@ -91,6 +91,8 @@ def check_fights_resolve(results):
                                 # door (Ian, 2026-11-02).
                                 or (f["key"] == "boreas_laverna_2"
                                     and ("Boreas" in n or "Laverna" in n))
+                                # The tablet battle on Route 224 (Ian, 2026-12-25).
+                                or (f["key"] == "riley_buck" and ("Riley" in n or "Buck" in n))
                                 or (f["key"].startswith("lucas_dawn")
                                     and ("Lucas" in n or "Dawn" in n)))
         # A hack whose override lists no trainers has no seat for that fight
@@ -262,6 +264,8 @@ REMOVED_BY_BASE |= {"artist_ismael", "beauty_harley", "school_kid_esteban", "pok
 REMOVED_BY_BASE |= {"arcade_star_dahlia_dummy", "castle_valet_darach_dummy",
                     "factory_head_thorton_dummy", "hall_matron_argenta_dummy",
                     "tower_tycoon_palmer_dummy"}
+# Battle Girl Nima and Dragon Tamer Blaise took her place on Route 225 (Ian, 2026-12-25).
+REMOVED_BY_BASE |= {"ace_trainer_deanna"}
 
 
 def check_split_map(results):

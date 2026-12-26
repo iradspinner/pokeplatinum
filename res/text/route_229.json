@@ -34,6 +34,66 @@
         "Rt. 229\n",
         "Resort Area"
       ]
+    },
+    {
+      "id": "Route229_Text_RodeoIntro",
+      "en_US": [
+        "Jo: Step right up! Step right up! Oh.\n",
+        "It’s only you.\r",
+        "Hank: Nobody buys rodeo tickets while\n",
+        "the sky’s split open.\r",
+        "When it closes, we’re back on the road.\r",
+        "Jo: Stay on for one ride and Dad’s own\n",
+        "Assault Vest is yours!\r",
+        "It’s the two of us at once, with three\n",
+        "Pokémon each. Ready to ride?"
+      ]
+    },
+    {
+      "id": "Route229_Text_RodeoDeclined",
+      "en_US": [
+        "Hank: No shame in that. We’ll be here\n",
+        "till that sky closes up."
+      ]
+    },
+    {
+      "id": "Route229_Text_RodeoNeedTwo",
+      "en_US": [
+        "Jo: You need two Pokémon on their feet\n",
+        "to ride against a pair!"
+      ]
+    },
+    {
+      "id": "Route229_Text_RodeoBegin",
+      "en_US": "Jo: Yee-haw! Open the gate!\r"
+    },
+    {
+      "id": "Route229_Text_RodeoWin",
+      "en_US": [
+        "Jo: You stayed on! You really stayed\n",
+        "on!\r"
+      ]
+    },
+    {
+      "id": "Route229_Text_RodeoGift",
+      "en_US": [
+        "Hank: Then the Assault Vest is yours.\n",
+        "It’s saved my ribs many a time.\r"
+      ]
+    },
+    {
+      "id": "Route229_Text_RodeoKeptPrize",
+      "en_US": [
+        "Hank: I’ve still got your Assault Vest\n",
+        "right here.\r"
+      ]
+    },
+    {
+      "id": "Route229_Text_RodeoGoodbye",
+      "en_US": [
+        "Jo: Come and see the show once we’re\n",
+        "back on the road!"
+      ]
     }
   ]
 }
