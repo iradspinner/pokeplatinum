@@ -209,7 +209,7 @@ class Road:
             for step, (dx, dz) in STEP.items():
                 stand = spot[0] - dx, spot[1] - dz
                 way = [] if stand == here else self.plan({stand})
-                for n in range(1, 13) if way is not None else ():
+                for n in range(1, 41) if way is not None else ():       # Stark Mountain has a long corridor
                     to = spot[0] + n * dx, spot[1] + n * dz
                     if not self.field.standable(to) or to in walls:
                         break
