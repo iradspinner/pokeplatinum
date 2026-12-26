@@ -89,6 +89,7 @@ LEAGUE = "the League"
 # and 2.7 (2026-12-25), so he plays at least as well as rehearsed does.
 PLAYERS = {"quick": (16, False), "careful": (160, False), "rehearsed": (160, True)}
 CAUGHT = 24                 # catches a six is picked from: the best on paper, and two for each enemy
+SAFE = 0.9                  # an optional fight less likely won than this is walked past
 TRIAL = 10                  # goes that say whether the last six will do
 CLEAN = 0.1                 # and the faints a go it may cost
 MEASURE = {"boss": 24, "ordinary": 12}
@@ -150,7 +151,8 @@ def fights():
     boss", "prize"), "row" (as plgoal3's rows), "single", "way" (of the two up
     Mt. Coronet), "section", "place"}] in the order a run meets them. A prize
     trainer stands before the first fight of its split that is as far along
-    the walk."""
+    the walk, and waits until the level cap is no more than a level below its
+    ace: nobody has to fight it earlier."""
     rows = {tuple(sorted(r["ids"])): r for r in goal.all_rows()}
     by_slug = {r["slug"]: r for r in goal.all_rows()}
     ox, known = data.oxide_trainers(), {c: s for _p, c, role, s in _roles() if role == "gauntlet"}
@@ -188,13 +190,29 @@ def fights():
             if ids()[c] in met:
                 continue
             f = ordinary(split, [c], "prize")
-            far = f["place"] if f["place"] is not None else math.inf
+            far, strong = f["place"] if f["place"] is not None else math.inf, _ace(f)
             at = next((i for i, g in enumerate(here) if goal.closes(g["row"]) or
-                       (g["place"] is not None and g["place"] >= far)), len(here))
+                       (g["place"] is not None and g["place"] >= far and _cap(here, i, split) >= strong - 1)), len(here))
             here.insert(at, f)
         out += here
     PLACES.update({f["slug"]: f["place"] for f in out if f["slug"] not in by_slug})
     return out
+
+
+def _ace(f):
+    return goal.ace(goal.trainers_of(f["row"]))
+
+
+def _cap(run, i, split, behind=False):
+    """The soft cap in force before run[i], one of this split's fights: the
+    level the next boss or named officer ahead is met at, and never less than
+    one behind it was. With `behind`, that floor alone."""
+    cap, at = pool.caps()[split], pool.split_index(split)
+    met = lambda g: goal.level(g["row"], goal.trainers_of(g["row"])[0])
+    bosses = [(j, g) for j, g in enumerate(run) if g["split"] == split and g["role"] in ("boss", "ordinary")
+              and g["row"]["kind"] not in ("ordinary", goal.ACE)]
+    floor = max([pool.caps()[pool.SPLITS[at - 1]] if at else 5] + [met(g) for j, g in bosses if j < i])
+    return floor if behind else max(floor, next((met(g) for j, g in bosses if j >= i), cap))
 
 
 # plgoal3 looks a fight up by its slug, in its own list. The trainers only a
@@ -211,22 +229,12 @@ goal.place = _place_of
 
 
 def level(n, trainer):
-    """The level a run stands at for fight n: plgoal3's for a boss, and for
-    anyone else the soft cap in force, which is the ace of the next boss ahead
-    that does not close the split, else the split's cap."""
+    """The level a run stands at for fight n: plgoal3's for a boss, but never
+    less than it had already, and the soft cap in force for anyone else."""
     f = fights()[n]
     if f["row"]["kind"] not in ("ordinary", goal.ACE):
-        return goal.level(f["row"], trainer)
-    split, cap = f["split"], pool.caps()[f["split"]]
-    i = pool.split_index(split)
-    floor = pool.caps()[pool.SPLITS[i - 1]] if i else 5
-    same = [(m, g) for m, g in enumerate(fights()) if g["split"] == split and g["role"] == "boss"]
-    ace = lambda g: goal.ace(goal.trainers_of(g["row"]))
-    floor = max([floor] + [ace(g) for m, g in same if m < n and not goal.closes(g["row"])])
-    ahead = next((g for m, g in same if m > n), None)
-    if ahead is None or goal.closes(ahead["row"]):
-        return cap
-    return min(max(ace(ahead), floor), cap)
+        return max(goal.level(f["row"], trainer), _cap(fights(), n, f["split"], behind=True))
+    return _cap(fights(), n, f["split"])
 
 
 @functools.lru_cache(maxsize=None)
@@ -405,7 +413,7 @@ def threaded(jobs_at_once):
 
 def paper_path(n):
     f = fights()[n]
-    return os.path.join(OUT, "paper", f"{n:03d}-{f['slug']}.pkl.gz")
+    return os.path.join(OUT, "paper", f"{f['slug']}-at-{level(n, goal.trainers_of(f['row'])[0])}.pkl.gz")
 
 
 def identity(got):
@@ -1132,12 +1140,14 @@ def play(name, numbers, player="careful", procs=None, only=None, stop=None, scor
         if single:
             got, took = play_leg(single, here, PLAYERS[player], procs)
             for r, (rows, areas, given) in zip(here, got):
-                for x in rows:
-                    x["side"] = side and not r.prizes
-                lines += rows
                 # An optional fight the run walks past is read all the same,
-                # and costs it nothing.
-                if side and not r.prizes:
+                # and costs it nothing. Its team can be looked up, so nobody
+                # takes one that is likely to be lost.
+                past = side and (not r.prizes or rows[0]["mean"]["won"] < SAFE)
+                for x in rows:
+                    x["side"] = past
+                lines += rows
+                if past:
                     continue
                 r.last = areas
                 bury(r, rows, given)
