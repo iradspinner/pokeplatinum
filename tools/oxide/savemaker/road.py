@@ -51,6 +51,40 @@ def heights(header):
     return out
 
 
+def above(field, ground, warps, here, high, doors):
+    """[(tile, height)] one step from a tile of that height, onto a door only
+    where it is one of `doors`: the game lets nobody step 20 units up or down."""
+    def kind(tile):
+        return (field.tiles.attr(tile) or ("",))[0]
+
+    near = list(field.steps(here))
+    near += [(here[0] + dx, here[1] + dz) for dx, dz in world.DIRS.values() if (here[0] + dx, here[1] + dz) in doors]
+    for there in near:
+        on = ground.get(there) or {high}
+        if abs(there[0] - here[0]) + abs(there[1] - here[1]) == 1 and there not in warps \
+                and "ROCK_CLIMB" not in kind(there) + kind(here):
+            on = {h for h in [min(on, key=lambda h: abs(h - high))] if abs(h - high) < 20}
+        yield from ((there, h) for h in on)
+
+
+def reach(field, start):
+    """The tiles that can be walked to from a tile, a bridge told from the
+    ground under it where the map has any; the model's own answer elsewhere."""
+    ground = heights(field.header) if "DISTORTION" not in field.header else {}
+    if not any(len(h) > 1 for h in ground.values()) or len(ground.get(start, ())) != 1:
+        return field.reach({start})
+    warps = {(w["x"], w["z"]) for w in world.events(field.header)["warp_events"]}
+    first = start, next(iter(ground[start]))
+    seen, line = {first}, [first]
+    while line:
+        for node in above(field, ground, warps, *line.pop(), warps):
+            if node not in seen:
+                seen.add(node)
+                if node[0] not in warps:        # a door leads off the map
+                    line.append(node)
+    return {tile for tile, _ in seen}
+
+
 class Road:
     def __init__(self, game, name, split):
         self.game, self.field = game, required.Field(name.upper(), split)
@@ -117,18 +151,10 @@ class Road:
                     node = came[node]
                 self.levels = [("high", node[1])] + self.levels[::-1]
                 return out[::-1]
-            near = list(self.field.steps(here))
-            near += [(here[0] + dx, here[1] + dz) for dx, dz in world.DIRS.values()
-                     if (here[0] + dx, here[1] + dz) in self.warps & goal]
-            for there in near:
-                on = ground.get(there) or {high}
-                if abs(there[0] - here[0]) + abs(there[1] - here[1]) == 1 and there not in self.warps \
-                        and "ROCK_CLIMB" not in self.kind(there) + self.kind(here):
-                    on = {h for h in [min(on, key=lambda h: abs(h - high))] if abs(h - high) < 20}
-                for h in on:
-                    if (there, h) not in came and (here, there, ("high", high)) not in self.shut:
-                        came[there, h] = node
-                        line.append((there, h))
+            for there, h in above(self.field, ground, self.warps, here, high, self.warps & goal):
+                if (there, h) not in came and (here, there, ("high", high)) not in self.shut:
+                    came[there, h] = node
+                    line.append((there, h))
         return None
 
     def plan(self, goal):

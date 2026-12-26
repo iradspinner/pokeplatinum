@@ -30,7 +30,7 @@ import time
 
 from tools.oxide.balance import required, splits, world
 from tools.oxide.encounters import savefile
-from tools.oxide.savemaker import layout, places, story
+from tools.oxide.savemaker import layout, places, road, story
 from tools.oxide.savemaker import save as writer
 from tools.oxide.savemaker.make import STRONG
 from tools.oxide.savemaker.play import STEP, Game, symbol
@@ -196,9 +196,14 @@ class Journey:
         return has | ({"bike"} if self.game.count("ITEM_BICYCLE") else set())
 
     def field(self, name):
-        """The field model of a map, with everybody the flags leave there."""
+        """The field model of a map, with everybody the flags leave there. On
+        the player's own map whoever has stepped aside, as the League's door
+        guard does, stands where they are; a trainer who walked up is put back,
+        for corked() to see."""
         field = required.Field(name, self.split, self.can)
-        field.objects = {(o["x"], o["z"]): o for o in world.events(name)["object_events"]
+        now = self.game.objects() if name == self.names[self.game.where()[0]] else {}
+        field.objects = {tuple(now[i][:2]) if i in now and o["trainer_type"] == "TRAINER_TYPE_NONE" else (o["x"], o["z"]): o
+                         for i, o in enumerate(world.events(name)["object_events"])
                          if not self.oracle.hidden(o) and "WANDER" not in o["movement_type"]
                          and required.OBSTACLES.get(o["graphics_id"], "none") not in self.can}
         return field
@@ -213,7 +218,7 @@ class Journey:
         field = self.field(name)
         key = name, tile, frozenset(field.objects), frozenset(self.can)
         if key not in self.reaches:
-            reach, out = field.reach({tile}), []
+            reach, out = road.reach(field, tile), []
             for i, w in enumerate(world.events(name)["warp_events"]):
                 there = w["dest_header_id"][len(HEADER):]
                 if (w["x"], w["z"]) in reach and there in self.names and there != "DYNAMIC":
@@ -248,6 +253,18 @@ class Journey:
         self.oracle.map = kept
         return out
 
+    @staticmethod
+    def house(name):
+        """Whether every door of a map leads back to one spot of one other map.
+        A cave floor may have all its doors on the floor above and be the way on."""
+        doors = world.events(name)["warp_events"]
+        if len({w["dest_header_id"] for w in doors}) != 1 or splits.headers()[name]["mapMatrixID"].endswith("_000"):
+            return False
+        above = doors[0]["dest_header_id"][len(HEADER):]
+        out = world.events(above)["warp_events"] if above in splits.headers() else []
+        spots = [(out[int(w["dest_warp_id"])]["x"], out[int(w["dest_warp_id"])]["z"]) for w in doors if int(w["dest_warp_id"]) < len(out)]
+        return all(abs(x - spots[0][0]) + abs(z - spots[0][1]) <= 3 for x, z in spots)
+
     def route(self, target):
         """The first leg of the shortest way to a map, or None."""
         here = self.game.where()
@@ -266,9 +283,8 @@ class Journey:
                 if spot is None:
                     doors = world.events(there)["warp_events"]
                     spot = (doors[0]["x"], doors[0]["z"]) if doors else (0, 0)
-                around = {w["dest_header_id"] for w in world.events(there)["warp_events"]}
-                if there != target and len(around) == 1 and not splits.headers()[there]["mapMatrixID"].endswith("_000"):
-                    continue                # a house leads nowhere else
+                if there != target and self.house(there):
+                    continue
                 n += 1
                 far = 0 if how[0] == "ride" else abs(tile[0] - spot[0]) + abs(tile[1] - spot[1]) if how[0] == "border" else \
                     abs(tile[0] - how[1][0]) + abs(tile[1] - how[1][1])
