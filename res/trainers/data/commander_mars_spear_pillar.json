@@ -108,7 +108,7 @@
             ],
             "iv_scale": 255,
             "nature": "NATURE_CAREFUL",
-            "ball_seal": 0,
+            "ball_seal": 35,
             "ability": 3,
             "gender": "female"
         }

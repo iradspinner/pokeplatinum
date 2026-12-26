@@ -74,7 +74,7 @@
             ],
             "iv_scale": 255,
             "nature": "NATURE_MODEST",
-            "ball_seal": 0,
+            "ball_seal": 30,
             "ability": 1,
             "gender": "male"
         }

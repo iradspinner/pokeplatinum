@@ -107,7 +107,7 @@
             ],
             "iv_scale": 255,
             "nature": "NATURE_NAUGHTY",
-            "ball_seal": 0,
+            "ball_seal": 43,
             "ability": 1,
             "gender": null
         }

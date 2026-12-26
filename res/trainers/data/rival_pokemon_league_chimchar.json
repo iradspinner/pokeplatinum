@@ -108,7 +108,7 @@
             ],
             "iv_scale": 255,
             "nature": "NATURE_RASH",
-            "ball_seal": 0,
+            "ball_seal": 30,
             "ability": 3,
             "gender": "male"
         }

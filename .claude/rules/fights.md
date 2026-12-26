@@ -92,6 +92,9 @@ running or changing the scorer.
   their own, 72 for Aaron, 73 for Bertha, 74 for Flint, 75 for Lucian and 78 for
   Cynthia, and only the ace is at it. Vary the other levels on purpose, and never
   default to all of them one below the ace.
+- **Each boss's ace comes out of a sealed ball, and no other Pokemon of theirs
+  does** (Ian, 2026-12-26). The seals suit the boss. When a boss's ace changes,
+  see that its seals in `tools/oxide/ace_seals.py` still fit, then run it.
 - A boss is redesigned in stages, each shown to Ian before the next: the
   evidence, the diagnosis, candidates from the whole Pokedex, the sets, the
   checks. From Candice on, build it too hard and soften it after the playtest.

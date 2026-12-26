@@ -110,7 +110,7 @@
             ],
             "iv_scale": 255,
             "nature": "NATURE_BRAVE",
-            "ball_seal": 0,
+            "ball_seal": 31,
             "ability": 2,
             "gender": "female"
         }

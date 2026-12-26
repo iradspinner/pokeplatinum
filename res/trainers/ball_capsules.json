@@ -875,41 +875,1321 @@
         "y": 93
       }
     ],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
-    [],
+    [
+      {
+        "id": "LINE_SEAL_B",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "STAR_SEAL_B",
+        "x": 155,
+        "y": 70
+      },
+      {
+        "id": "STAR_SEAL_B",
+        "x": 225,
+        "y": 70
+      },
+      {
+        "id": "FLORA_SEAL_F",
+        "x": 170,
+        "y": 35
+      },
+      {
+        "id": "FLORA_SEAL_F",
+        "x": 210,
+        "y": 35
+      },
+      {
+        "id": "FLORA_SEAL_F",
+        "x": 190,
+        "y": 120
+      },
+      {
+        "id": "PARTY_SEAL_C",
+        "x": 165,
+        "y": 105
+      },
+      {
+        "id": "PARTY_SEAL_C",
+        "x": 215,
+        "y": 105
+      }
+    ],
+    [
+      {
+        "id": "LINE_SEAL_B",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "STAR_SEAL_B",
+        "x": 155,
+        "y": 70
+      },
+      {
+        "id": "STAR_SEAL_B",
+        "x": 225,
+        "y": 70
+      },
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 170,
+        "y": 35
+      },
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 210,
+        "y": 35
+      },
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 190,
+        "y": 120
+      },
+      {
+        "id": "PARTY_SEAL_A",
+        "x": 165,
+        "y": 105
+      },
+      {
+        "id": "PARTY_SEAL_A",
+        "x": 215,
+        "y": 105
+      }
+    ],
+    [
+      {
+        "id": "LINE_SEAL_B",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "STAR_SEAL_B",
+        "x": 155,
+        "y": 70
+      },
+      {
+        "id": "STAR_SEAL_B",
+        "x": 225,
+        "y": 70
+      },
+      {
+        "id": "FOAMY_SEAL_B",
+        "x": 170,
+        "y": 35
+      },
+      {
+        "id": "FOAMY_SEAL_B",
+        "x": 210,
+        "y": 35
+      },
+      {
+        "id": "FOAMY_SEAL_B",
+        "x": 190,
+        "y": 120
+      },
+      {
+        "id": "PARTY_SEAL_B",
+        "x": 165,
+        "y": 105
+      },
+      {
+        "id": "PARTY_SEAL_B",
+        "x": 215,
+        "y": 105
+      }
+    ],
+    [
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "HEART_SEAL_F",
+        "x": 155,
+        "y": 70
+      },
+      {
+        "id": "HEART_SEAL_F",
+        "x": 225,
+        "y": 70
+      },
+      {
+        "id": "FLORA_SEAL_F",
+        "x": 170,
+        "y": 35
+      },
+      {
+        "id": "FLORA_SEAL_F",
+        "x": 210,
+        "y": 35
+      },
+      {
+        "id": "FLORA_SEAL_F",
+        "x": 190,
+        "y": 120
+      },
+      {
+        "id": "PARTY_SEAL_C",
+        "x": 165,
+        "y": 105
+      },
+      {
+        "id": "PARTY_SEAL_C",
+        "x": 215,
+        "y": 105
+      }
+    ],
+    [
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "HEART_SEAL_F",
+        "x": 155,
+        "y": 70
+      },
+      {
+        "id": "HEART_SEAL_F",
+        "x": 225,
+        "y": 70
+      },
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 170,
+        "y": 35
+      },
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 210,
+        "y": 35
+      },
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 190,
+        "y": 120
+      },
+      {
+        "id": "PARTY_SEAL_A",
+        "x": 165,
+        "y": 105
+      },
+      {
+        "id": "PARTY_SEAL_A",
+        "x": 215,
+        "y": 105
+      }
+    ],
+    [
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "HEART_SEAL_F",
+        "x": 155,
+        "y": 70
+      },
+      {
+        "id": "HEART_SEAL_F",
+        "x": 225,
+        "y": 70
+      },
+      {
+        "id": "FOAMY_SEAL_B",
+        "x": 170,
+        "y": 35
+      },
+      {
+        "id": "FOAMY_SEAL_B",
+        "x": 210,
+        "y": 35
+      },
+      {
+        "id": "FOAMY_SEAL_B",
+        "x": 190,
+        "y": 120
+      },
+      {
+        "id": "PARTY_SEAL_B",
+        "x": 165,
+        "y": 105
+      },
+      {
+        "id": "PARTY_SEAL_B",
+        "x": 215,
+        "y": 105
+      }
+    ],
+    [
+      {
+        "id": "BURST_SEAL",
+        "x": 190,
+        "y": 80
+      },
+      {
+        "id": "SMOKE_SEAL_D",
+        "x": 160,
+        "y": 90
+      },
+      {
+        "id": "SMOKE_SEAL_D",
+        "x": 220,
+        "y": 90
+      },
+      {
+        "id": "SMOKE_SEAL_B",
+        "x": 190,
+        "y": 40
+      },
+      {
+        "id": "LINE_SEAL_A",
+        "x": 155,
+        "y": 45
+      },
+      {
+        "id": "LINE_SEAL_A",
+        "x": 225,
+        "y": 45
+      }
+    ],
+    [
+      {
+        "id": "HEART_SEAL_D",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "HEART_SEAL_C",
+        "x": 160,
+        "y": 50
+      },
+      {
+        "id": "HEART_SEAL_C",
+        "x": 220,
+        "y": 50
+      },
+      {
+        "id": "HEART_SEAL_C",
+        "x": 190,
+        "y": 110
+      },
+      {
+        "id": "STAR_SEAL_C",
+        "x": 145,
+        "y": 85
+      },
+      {
+        "id": "STAR_SEAL_C",
+        "x": 235,
+        "y": 85
+      }
+    ],
+    [
+      {
+        "id": "FLORA_SEAL_A",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "FLORA_SEAL_C",
+        "x": 160,
+        "y": 70
+      },
+      {
+        "id": "FLORA_SEAL_C",
+        "x": 220,
+        "y": 70
+      },
+      {
+        "id": "FLORA_SEAL_B",
+        "x": 170,
+        "y": 30
+      },
+      {
+        "id": "FLORA_SEAL_B",
+        "x": 210,
+        "y": 30
+      },
+      {
+        "id": "PARTY_SEAL_C",
+        "x": 165,
+        "y": 110
+      },
+      {
+        "id": "PARTY_SEAL_C",
+        "x": 215,
+        "y": 110
+      },
+      {
+        "id": "PARTY_SEAL_C",
+        "x": 190,
+        "y": 120
+      }
+    ],
+    [
+      {
+        "id": "SMOKE_SEAL_B",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "SMOKE_SEAL_D",
+        "x": 160,
+        "y": 90
+      },
+      {
+        "id": "SMOKE_SEAL_D",
+        "x": 220,
+        "y": 90
+      },
+      {
+        "id": "FOAMY_SEAL_D",
+        "x": 190,
+        "y": 35
+      },
+      {
+        "id": "STAR_SEAL_C",
+        "x": 145,
+        "y": 60
+      },
+      {
+        "id": "STAR_SEAL_C",
+        "x": 235,
+        "y": 60
+      }
+    ],
+    [
+      {
+        "id": "SONG_SEAL_E",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 170,
+        "y": 45
+      },
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 210,
+        "y": 45
+      },
+      {
+        "id": "FIRE_SEAL_C",
+        "x": 150,
+        "y": 70
+      },
+      {
+        "id": "FIRE_SEAL_C",
+        "x": 230,
+        "y": 70
+      },
+      {
+        "id": "FIRE_SEAL_C",
+        "x": 190,
+        "y": 25
+      },
+      {
+        "id": "HEART_SEAL_C",
+        "x": 160,
+        "y": 105
+      },
+      {
+        "id": "HEART_SEAL_C",
+        "x": 220,
+        "y": 105
+      }
+    ],
+    [
+      {
+        "id": "HEART_SEAL_B",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "PARTY_SEAL_A",
+        "x": 160,
+        "y": 40
+      },
+      {
+        "id": "PARTY_SEAL_B",
+        "x": 220,
+        "y": 40
+      },
+      {
+        "id": "PARTY_SEAL_C",
+        "x": 145,
+        "y": 80
+      },
+      {
+        "id": "PARTY_SEAL_D",
+        "x": 235,
+        "y": 80
+      },
+      {
+        "id": "STAR_SEAL_A",
+        "x": 170,
+        "y": 110
+      },
+      {
+        "id": "STAR_SEAL_A",
+        "x": 210,
+        "y": 110
+      },
+      {
+        "id": "SONG_SEAL_D",
+        "x": 190,
+        "y": 25
+      }
+    ],
+    [
+      {
+        "id": "LINE_SEAL_A",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "LINE_SEAL_A",
+        "x": 190,
+        "y": 110
+      },
+      {
+        "id": "LINE_SEAL_B",
+        "x": 165,
+        "y": 50
+      },
+      {
+        "id": "LINE_SEAL_B",
+        "x": 215,
+        "y": 50
+      },
+      {
+        "id": "FIRE_SEAL_C",
+        "x": 150,
+        "y": 90
+      },
+      {
+        "id": "FIRE_SEAL_C",
+        "x": 230,
+        "y": 90
+      },
+      {
+        "id": "STAR_SEAL_A",
+        "x": 190,
+        "y": 25
+      }
+    ],
+    [
+      {
+        "id": "FIRE_SEAL_B",
+        "x": 190,
+        "y": 80
+      },
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 155,
+        "y": 90
+      },
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 225,
+        "y": 90
+      },
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 165,
+        "y": 40
+      },
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 215,
+        "y": 40
+      },
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 190,
+        "y": 20
+      }
+    ],
+    [
+      {
+        "id": "LIQUID_SEAL",
+        "x": 190,
+        "y": 80
+      },
+      {
+        "id": "LIQUID_SEAL",
+        "x": 155,
+        "y": 70
+      },
+      {
+        "id": "LIQUID_SEAL",
+        "x": 225,
+        "y": 70
+      },
+      {
+        "id": "FOAMY_SEAL_A",
+        "x": 190,
+        "y": 35
+      },
+      {
+        "id": "FOAMY_SEAL_A",
+        "x": 190,
+        "y": 115
+      },
+      {
+        "id": "STAR_SEAL_B",
+        "x": 160,
+        "y": 35
+      },
+      {
+        "id": "STAR_SEAL_B",
+        "x": 220,
+        "y": 35
+      }
+    ],
+    [
+      {
+        "id": "STAR_SEAL_D",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "STAR_SEAL_C",
+        "x": 160,
+        "y": 50
+      },
+      {
+        "id": "STAR_SEAL_C",
+        "x": 220,
+        "y": 50
+      },
+      {
+        "id": "STAR_SEAL_C",
+        "x": 190,
+        "y": 110
+      },
+      {
+        "id": "LINE_SEAL_D",
+        "x": 150,
+        "y": 90
+      },
+      {
+        "id": "LINE_SEAL_D",
+        "x": 230,
+        "y": 90
+      }
+    ],
+    [
+      {
+        "id": "STAR_SEAL_D",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 160,
+        "y": 50
+      },
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 220,
+        "y": 50
+      },
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 190,
+        "y": 110
+      },
+      {
+        "id": "LINE_SEAL_D",
+        "x": 145,
+        "y": 70
+      },
+      {
+        "id": "LINE_SEAL_D",
+        "x": 235,
+        "y": 70
+      },
+      {
+        "id": "STAR_SEAL_C",
+        "x": 190,
+        "y": 25
+      }
+    ],
+    [
+      {
+        "id": "BURST_SEAL",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "STAR_SEAL_D",
+        "x": 160,
+        "y": 50
+      },
+      {
+        "id": "STAR_SEAL_D",
+        "x": 220,
+        "y": 50
+      },
+      {
+        "id": "STAR_SEAL_D",
+        "x": 170,
+        "y": 105
+      },
+      {
+        "id": "STAR_SEAL_D",
+        "x": 210,
+        "y": 105
+      },
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 145,
+        "y": 70
+      },
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 235,
+        "y": 70
+      },
+      {
+        "id": "HEART_SEAL_A",
+        "x": 190,
+        "y": 20
+      }
+    ],
+    [
+      {
+        "id": "ELE_SEAL_B",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "ELE_SEAL_B",
+        "x": 155,
+        "y": 50
+      },
+      {
+        "id": "ELE_SEAL_B",
+        "x": 225,
+        "y": 50
+      },
+      {
+        "id": "SMOKE_SEAL_B",
+        "x": 160,
+        "y": 100
+      },
+      {
+        "id": "SMOKE_SEAL_B",
+        "x": 220,
+        "y": 100
+      },
+      {
+        "id": "LINE_SEAL_B",
+        "x": 190,
+        "y": 25
+      },
+      {
+        "id": "LINE_SEAL_C",
+        "x": 190,
+        "y": 115
+      }
+    ],
+    [
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 155,
+        "y": 50
+      },
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 225,
+        "y": 50
+      },
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 190,
+        "y": 115
+      },
+      {
+        "id": "LINE_SEAL_A",
+        "x": 160,
+        "y": 100
+      },
+      {
+        "id": "LINE_SEAL_A",
+        "x": 220,
+        "y": 100
+      },
+      {
+        "id": "PARTY_SEAL_D",
+        "x": 190,
+        "y": 25
+      }
+    ],
+    [
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 190,
+        "y": 85
+      },
+      {
+        "id": "BURST_SEAL",
+        "x": 190,
+        "y": 100
+      },
+      {
+        "id": "FIRE_SEAL_B",
+        "x": 190,
+        "y": 115
+      },
+      {
+        "id": "SMOKE_SEAL_A",
+        "x": 170,
+        "y": 90
+      },
+      {
+        "id": "SMOKE_SEAL_A",
+        "x": 210,
+        "y": 90
+      },
+      {
+        "id": "SMOKE_SEAL_C",
+        "x": 155,
+        "y": 115
+      },
+      {
+        "id": "SMOKE_SEAL_C",
+        "x": 225,
+        "y": 115
+      }
+    ],
+    [
+      {
+        "id": "SMOKE_SEAL_B",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 165,
+        "y": 80
+      },
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 215,
+        "y": 80
+      },
+      {
+        "id": "FLORA_SEAL_D",
+        "x": 155,
+        "y": 45
+      },
+      {
+        "id": "FLORA_SEAL_D",
+        "x": 225,
+        "y": 45
+      },
+      {
+        "id": "STAR_SEAL_C",
+        "x": 145,
+        "y": 90
+      },
+      {
+        "id": "STAR_SEAL_C",
+        "x": 235,
+        "y": 90
+      }
+    ],
+    [
+      {
+        "id": "FOAMY_SEAL_D",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "FOAMY_SEAL_D",
+        "x": 160,
+        "y": 90
+      },
+      {
+        "id": "FOAMY_SEAL_D",
+        "x": 220,
+        "y": 90
+      },
+      {
+        "id": "SMOKE_SEAL_B",
+        "x": 190,
+        "y": 40
+      },
+      {
+        "id": "STAR_SEAL_C",
+        "x": 145,
+        "y": 60
+      },
+      {
+        "id": "STAR_SEAL_C",
+        "x": 235,
+        "y": 60
+      }
+    ],
+    [
+      {
+        "id": "HEART_SEAL_A",
+        "x": 190,
+        "y": 85
+      },
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 155,
+        "y": 50
+      },
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 225,
+        "y": 50
+      },
+      {
+        "id": "SMOKE_SEAL_A",
+        "x": 190,
+        "y": 100
+      },
+      {
+        "id": "PARTY_SEAL_D",
+        "x": 190,
+        "y": 25
+      },
+      {
+        "id": "PARTY_SEAL_D",
+        "x": 165,
+        "y": 105
+      },
+      {
+        "id": "PARTY_SEAL_D",
+        "x": 215,
+        "y": 105
+      }
+    ],
+    [
+      {
+        "id": "ELE_SEAL_A",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "ELE_SEAL_A",
+        "x": 155,
+        "y": 55
+      },
+      {
+        "id": "ELE_SEAL_A",
+        "x": 225,
+        "y": 55
+      },
+      {
+        "id": "ELE_SEAL_C",
+        "x": 190,
+        "y": 40
+      },
+      {
+        "id": "ELE_SEAL_C",
+        "x": 165,
+        "y": 105
+      },
+      {
+        "id": "ELE_SEAL_C",
+        "x": 215,
+        "y": 105
+      },
+      {
+        "id": "LINE_SEAL_B",
+        "x": 170,
+        "y": 28
+      },
+      {
+        "id": "LINE_SEAL_B",
+        "x": 210,
+        "y": 28
+      }
+    ],
+    [
+      {
+        "id": "FIRE_SEAL_B",
+        "x": 190,
+        "y": 80
+      },
+      {
+        "id": "BURST_SEAL",
+        "x": 190,
+        "y": 50
+      },
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 155,
+        "y": 60
+      },
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 225,
+        "y": 60
+      },
+      {
+        "id": "FLORA_SEAL_E",
+        "x": 160,
+        "y": 105
+      },
+      {
+        "id": "FLORA_SEAL_E",
+        "x": 220,
+        "y": 105
+      }
+    ],
+    [
+      {
+        "id": "MYSTERY_SEAL",
+        "x": 190,
+        "y": 50
+      },
+      {
+        "id": "ELE_SEAL_B",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "ELE_SEAL_D",
+        "x": 155,
+        "y": 90
+      },
+      {
+        "id": "ELE_SEAL_D",
+        "x": 225,
+        "y": 90
+      },
+      {
+        "id": "SMOKE_SEAL_B",
+        "x": 190,
+        "y": 100
+      },
+      {
+        "id": "STAR_SEAL_C",
+        "x": 145,
+        "y": 60
+      },
+      {
+        "id": "STAR_SEAL_C",
+        "x": 235,
+        "y": 60
+      }
+    ],
+    [
+      {
+        "id": "FLORA_SEAL_B",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "FLORA_SEAL_B",
+        "x": 155,
+        "y": 50
+      },
+      {
+        "id": "FLORA_SEAL_B",
+        "x": 225,
+        "y": 50
+      },
+      {
+        "id": "FLORA_SEAL_A",
+        "x": 190,
+        "y": 115
+      },
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 160,
+        "y": 95
+      },
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 220,
+        "y": 95
+      }
+    ],
+    [
+      {
+        "id": "STAR_SEAL_B",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "STAR_SEAL_B",
+        "x": 155,
+        "y": 50
+      },
+      {
+        "id": "STAR_SEAL_B",
+        "x": 225,
+        "y": 50
+      },
+      {
+        "id": "STAR_SEAL_A",
+        "x": 165,
+        "y": 105
+      },
+      {
+        "id": "STAR_SEAL_A",
+        "x": 215,
+        "y": 105
+      },
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 190,
+        "y": 25
+      },
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 190,
+        "y": 115
+      }
+    ],
+    [
+      {
+        "id": "LINE_SEAL_D",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "LINE_SEAL_D",
+        "x": 170,
+        "y": 30
+      },
+      {
+        "id": "LINE_SEAL_D",
+        "x": 210,
+        "y": 30
+      },
+      {
+        "id": "FIRE_SEAL_C",
+        "x": 155,
+        "y": 70
+      },
+      {
+        "id": "FIRE_SEAL_C",
+        "x": 225,
+        "y": 70
+      },
+      {
+        "id": "FIRE_SEAL_C",
+        "x": 190,
+        "y": 110
+      }
+    ],
+    [
+      {
+        "id": "STAR_SEAL_F",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "STAR_SEAL_F",
+        "x": 155,
+        "y": 50
+      },
+      {
+        "id": "STAR_SEAL_F",
+        "x": 225,
+        "y": 50
+      },
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 160,
+        "y": 100
+      },
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 220,
+        "y": 100
+      },
+      {
+        "id": "SONG_SEAL_B",
+        "x": 190,
+        "y": 25
+      }
+    ],
+    [
+      {
+        "id": "HEART_SEAL_A",
+        "x": 190,
+        "y": 85
+      },
+      {
+        "id": "FLORA_SEAL_F",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "FLORA_SEAL_F",
+        "x": 155,
+        "y": 50
+      },
+      {
+        "id": "FLORA_SEAL_F",
+        "x": 225,
+        "y": 50
+      },
+      {
+        "id": "PARTY_SEAL_C",
+        "x": 190,
+        "y": 25
+      },
+      {
+        "id": "FOAMY_SEAL_D",
+        "x": 160,
+        "y": 100
+      },
+      {
+        "id": "FOAMY_SEAL_D",
+        "x": 220,
+        "y": 100
+      }
+    ],
+    [
+      {
+        "id": "SMOKE_SEAL_D",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "BURST_SEAL",
+        "x": 190,
+        "y": 100
+      },
+      {
+        "id": "LINE_SEAL_C",
+        "x": 160,
+        "y": 45
+      },
+      {
+        "id": "LINE_SEAL_C",
+        "x": 220,
+        "y": 45
+      },
+      {
+        "id": "SMOKE_SEAL_C",
+        "x": 155,
+        "y": 100
+      },
+      {
+        "id": "SMOKE_SEAL_C",
+        "x": 225,
+        "y": 100
+      },
+      {
+        "id": "SMOKE_SEAL_A",
+        "x": 190,
+        "y": 115
+      }
+    ],
+    [
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 190,
+        "y": 60
+      },
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 170,
+        "y": 105
+      },
+      {
+        "id": "FIRE_SEAL_A",
+        "x": 210,
+        "y": 105
+      },
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 160,
+        "y": 45
+      },
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 220,
+        "y": 45
+      },
+      {
+        "id": "FLORA_SEAL_D",
+        "x": 150,
+        "y": 85
+      },
+      {
+        "id": "FLORA_SEAL_D",
+        "x": 230,
+        "y": 85
+      },
+      {
+        "id": "SONG_SEAL_A",
+        "x": 190,
+        "y": 25
+      }
+    ],
+    [
+      {
+        "id": "STAR_SEAL_B",
+        "x": 190,
+        "y": 70
+      },
+      {
+        "id": "HEART_SEAL_D",
+        "x": 190,
+        "y": 100
+      },
+      {
+        "id": "STAR_SEAL_A",
+        "x": 155,
+        "y": 50
+      },
+      {
+        "id": "STAR_SEAL_A",
+        "x": 225,
+        "y": 50
+      },
+      {
+        "id": "SONG_SEAL_D",
+        "x": 145,
+        "y": 80
+      },
+      {
+        "id": "SONG_SEAL_D",
+        "x": 235,
+        "y": 80
+      },
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 190,
+        "y": 25
+      },
+      {
+        "id": "TWINKLE_SEAL",
+        "x": 190,
+        "y": 120
+      }
+    ],
     [],
     [],
     [],

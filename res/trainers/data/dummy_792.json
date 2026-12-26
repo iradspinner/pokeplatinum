@@ -21,7 +21,7 @@
                 "MOVE_TAUNT"
             ],
             "iv_scale": 110,
-            "ball_seal": 0
+            "ball_seal": 32
         }
     ],
     "messages": [

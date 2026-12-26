@@ -678,6 +678,11 @@ for _stem in ("elite_four_bertha", "elite_four_flint"):
 # builder writes on every save, so a save never edits this code. The same
 # shape as above, trainer file -> {field: why}: "party" leaves the whole party
 # alone, and "ai_flags" or "double_battle" that header field.
+# The bosses' aces come out of sealed balls (Ian, 2026-12-26; tools/oxide/ace_seals.py).
+# Every other boss's whole party is Oxide's already.
+for _stem in [f"rival_route_201_{_starter}" for _starter in ("piplup", "turtwig", "chimchar")] + [
+        f"dummy_{_i}" for _i in range(787, 793)]:
+    TRAINERS_DIVERGED.setdefault(_stem, {})["ball_seal"] = "the ace's Ball Seals (Ian, 2026-12-26)"
 TRAINERS_DIVERGED_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                       "trainers_diverged.json")
 try:
