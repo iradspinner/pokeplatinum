@@ -157,11 +157,12 @@ def scheduled():
 
 def unlanded(ref):
     """[(day, branch, commits ahead)] for pushed branches not in `ref`, less
-    ian-saves, which Ian's own OxiDex runs from and never lands."""
+    two that never land: ian-saves, which Ian's own OxiDex runs from, and
+    run-records, where it puts its count of the run's battles."""
     out = []
     for line in git("for-each-ref", "--format=%(committerdate:short) %(refname:short)", "refs/remotes/origin").splitlines():
         day, branch = line.split(" ", 1)
-        if branch in ("origin", "origin/HEAD", "origin/main", "origin/ian-saves", ref):
+        if branch in ("origin", "origin/HEAD", "origin/main", "origin/ian-saves", "origin/claude/run-records", ref):
             continue
         ahead = int(git("rev-list", "--count", f"{ref}..{branch}"))
         if ahead:

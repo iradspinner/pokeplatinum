@@ -54,6 +54,7 @@ from . import livegame
 from . import locations
 from . import model
 from . import pokedex
+from . import runrecords
 from . import savefile
 from . import savewatch
 from . import scripted
@@ -620,6 +621,7 @@ class Companion:
         self._hp = {}
         self._foes, self._fought = (None, None, ()), float("-inf")
         self.fights, self._fresh = fightcopies.Fights(), []
+        self.alarm = runrecords.Alarm()
 
     # -- the notes ------------------------------------------------------------------
 
@@ -905,7 +907,7 @@ class Companion:
                          if s in ("open", "passed") and f.get("optional") and f["split"] == split],
             "passed": [f["label"] for f, s in table if s == "passed" and not f.get("optional")],
             "won": sum(s == "won" for _f, s in table), "fights": len(table),
-            "place": None, "kept": self._kept(battle),
+            "place": None, "kept": self._kept(battle), "records": None,
             "box": [mon_view(m, dead) for m in sv.save["boxes"]],
             "faints": list(reversed(run["faints"])),
             "frags": self._frags(run, dead),
@@ -922,7 +924,18 @@ class Companion:
                 "trainers": trainers_view(sv, zone, header),
                 "checks": self._checks_here(zone, split)}
         out["notes"] = self._notes(run, battle, out["place"], split)
+        out["records"] = self.alarm.read(bool((battle or {}).get("trainer_ids")), out["kept"]["this"], self.fights.error)
         return out
+
+    def recorded(self):
+        """What runrecords counts from: this run's save, its notes, the
+        watched save, a battle's name, and whether the game runs."""
+        with self._lock:
+            if self.sv is None:
+                return None
+            run = self.run()
+            return (self.sv.save, {"started": run["started"], "battles": list(run["battles"])},
+                    savewatch.WATCHER.state["path"], self._names, self.source == "game")
 
     def _kept(self, battle):
         """What the page says of the box kept before each fight: nothing about
