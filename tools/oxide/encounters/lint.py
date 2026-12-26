@@ -126,7 +126,7 @@ ASPIRATIONAL = {"R3", "R5", "R11b", "R13",
 # The top rung, from Gardenia's split on (Ian, 2026-09-26). A repel manip
 # with a lead at a table's highest level meets only its top rung, and when
 # that rung was the two 1% slots the manip was a guaranteed prize, a
-# non-choice. So outside Roark's split, where repels are scarce, and the
+# non-choice. So outside Roark's split, which has one Repel, and the
 # post-game, the top rung is the last four slots (4, 4, 1, 1): the face on
 # both 4% slots and two other lines on the 1%s, so a manip meets the face 80%
 # of the time and each of the others 10%. The others need not be prizes; a

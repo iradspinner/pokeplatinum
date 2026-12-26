@@ -462,6 +462,13 @@ DIVERGED["events_canalave_city"] += "; then the quay sailor and his Chatot (Ian,
 
 DIVERGED["events_veilstone_store_4f"] = "the delivery man who tells of Rotom's TV (Ian, 2026-12-25)"
 
+# Repels are counted until Jupiter is beaten (Ian, 2026-12-26): three in all,
+# and no shop sells one.
+for _m, _why in (("eterna_city", "a Repel behind the gym"),
+                 ("route_205_south", "vanilla's Repel is back"),
+                 ("route_206", "a Star Piece in the Super Repel's ball")):
+    DIVERGED[f"events_{_m}"] += f"; then {_why} (Ian, 2026-12-26)"
+
 
 def render(record, existing, index):
     """One object event as the repo spells it, keeping the existing id."""

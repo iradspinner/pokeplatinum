@@ -108,8 +108,8 @@ DROPPED = "ITEM_NONE"
 # What a ball may give up to hold a TM with no place of its own: items a
 # mart sells, so nothing scarce leaves the game.
 CHEAP = {"ITEM_POTION", "ITEM_SUPER_POTION", "ITEM_POKE_BALL", "ITEM_GREAT_BALL", "ITEM_ANTIDOTE",
-         "ITEM_PARALYZE_HEAL", "ITEM_AWAKENING", "ITEM_BURN_HEAL", "ITEM_ICE_HEAL", "ITEM_REPEL",
-         "ITEM_SUPER_REPEL", "ITEM_ESCAPE_ROPE", "ITEM_X_ATTACK", "ITEM_X_DEFENSE", "ITEM_X_SPEED",
+         "ITEM_PARALYZE_HEAL", "ITEM_AWAKENING", "ITEM_BURN_HEAL", "ITEM_ICE_HEAL",
+         "ITEM_ESCAPE_ROPE", "ITEM_X_ATTACK", "ITEM_X_DEFENSE", "ITEM_X_SPEED",
          "ITEM_X_ACCURACY", "ITEM_X_SP_ATK", "ITEM_X_SP_DEF", "ITEM_GUARD_SPEC", "ITEM_DIRE_HIT", "ITEM_HONEY"}
 # The census's ways a trainer can be passed by: those may hold a reward.
 OPTIONAL = {"avoidable", "off the story path"}

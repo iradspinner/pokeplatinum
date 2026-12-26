@@ -13,8 +13,10 @@
     {
       "id": "SolaceonTownMart_Text_ConsiderSuperRepels",
       "en_US": [
-        "If you’re not totally happy with Repel,\n",
-        "consider moving up to a Super Repel."
+        "Looking for Repels? No shop has them.\r",
+        "Professor Rowan’s assistant has a\n",
+        "switch that does the same job, though,\f",
+        "and it never runs out."
       ]
     }
   ]

@@ -4,7 +4,7 @@
 
 Read-only. Plays a handful of seeded runs and checks each against the rules
 the simulator promises: one capture per area, the dupes clause over
-families, one repel before Gardenia's split, the deaths asked for, nothing
+families, the counted Repels before Jupiter, the deaths asked for, nothing
 from past the target split, and the same run again from the same seed.
 """
 import collections
@@ -41,6 +41,10 @@ def check_runs(results):
               for c in catches]
     results.append(("at most one repel manipulation in Roark's split",
                     all(n <= 1 for n in repels), ", ".join(map(str, repels))))
+    both = [sum(1 for e in c if rank[e["split"]] <= rank["Gardenia"]
+                and "repel" in (e.get("choice") or "")) for c in catches]
+    results.append(("at most three by the end of Gardenia's",
+                    all(n <= 3 for n in both), ", ".join(map(str, both))))
     results.append(("four deaths asked for, four dead",
                     all(r["dead"] == 4 for r in runs), ", ".join(str(r["dead"]) for r in runs)))
     results.append(("every catch is made in a split no later than the target",

@@ -23,6 +23,7 @@
 #define MAX_SPECIES 800
 #define MAX_FAMILIES 400
 #define SPLITS 12
+#define REPEL_SPLITS 2
 #define MARKS 4 /* the splits the pair counts are read at */
 
 /* TABLE_LAND is a grass table a steering player compares, with or without a
@@ -46,10 +47,14 @@ static int familyOf[MAX_SPECIES], starters[8], marks[MARKS];
 static double value[MAX_SPECIES], taste[MAX_SPECIES];
 static Place places[MAX_PLACES];
 
+/* Repels in hand by the end of Roark's split and of Gardenia's, simulate.py's
+   EARLY_REPELS. After them the player has the switch, which never runs out. */
+static const int earlyRepels[REPEL_SPLITS] = { 1, 3 };
+
 /* One run's state. */
 static char owned[MAX_FAMILIES];
 static double bestSix[6], helps[MAX_FAMILIES];
-static int hunted = -1, repelUsed, nCaught;
+static int hunted = -1, repelsUsed, nCaught;
 static int caught[MAX_PLACES + 1], caughtSplit[MAX_PLACES + 1], caughtPlace[MAX_PLACES + 1], caughtOption[MAX_PLACES + 1];
 
 static uint64_t rngA, rngB;
@@ -171,9 +176,9 @@ static void take(int species, int split, int place, int option)
 }
 
 /* The best option open by `now`, or with `later` the best that opens after it.
-   A Roark-split repel is the run's one early repel, so it needs earlyRepel and
-   is never waited for. */
-static double bestOption(const Place *p, int now, int earlyRepel, int later, int *which)
+   A repel needs repelAllowed, and one that opens while Repels are counted is
+   never waited for. */
+static double bestOption(const Place *p, int now, int repelAllowed, int later, int *which)
 {
     double best = 0;
 
@@ -185,7 +190,7 @@ static double bestOption(const Place *p, int now, int earlyRepel, int later, int
         if (o->kind == WALK || (o->split > now) != later) {
             continue;
         }
-        if (o->repel && o->split == 0 && (later || !earlyRepel)) {
+        if (o->repel && (later ? o->split < REPEL_SPLITS : !repelAllowed)) {
             continue;
         }
         s = score(o);
@@ -197,8 +202,8 @@ static double bestOption(const Place *p, int now, int earlyRepel, int later, int
     return best;
 }
 
-/* What the one early repel would add at this place. */
-static double repelGain(const Place *p)
+/* What an early repel would add at this place. */
+static double repelGain(const Place *p, int now)
 {
     double plain = 0, repel = 0;
 
@@ -206,7 +211,7 @@ static double repelGain(const Place *p)
         const Option *o = &p->option[i];
         double s;
 
-        if (o->kind == WALK || o->split > 0) {
+        if (o->kind == WALK || o->split > now) {
             continue;
         }
         s = score(o);
@@ -264,7 +269,7 @@ static void run(double steer, double noise)
 
     memset(owned, 0, sizeof(owned));
     memset(bestSix, 0, sizeof(bestSix));
-    nCaught = repelUsed = 0;
+    nCaught = repelsUsed = 0;
     for (int i = 0; i < nFamilies; i++) {
         personal[i] = noise > 0 ? noise * gauss() : 0;
     }
@@ -287,7 +292,7 @@ static void run(double steer, double noise)
         for (int again = 0; again < 2; again++) {
             for (int i = 0; i < nPlaces; i++) {
                 const Place *p = &places[i];
-                int option, later, earlyRepel = 0;
+                int option, later, repelAllowed = 1;
                 double best, bestLater;
 
                 if (due[i] != now || again != (p->split != now)) {
@@ -310,16 +315,22 @@ static void run(double steer, double noise)
                     }
                     continue;
                 }
-                if (now == 0 && !repelUsed) {
-                    double here = repelGain(p);
-                    earlyRepel = here > 0;
-                    for (int j = i + 1; earlyRepel && j < nPlaces; j++) {
-                        if (places[j].split == 0 && steers[j] && repelGain(&places[j]) > here) {
-                            earlyRepel = 0;
+                /* Counted Repels go where they add most among the split's
+                   places still to come: its own, then those waited on. */
+                if (now < REPEL_SPLITS) {
+                    int left = earlyRepels[now] - repelsUsed;
+                    double here = left > 0 ? repelGain(p, now) : 0;
+
+                    for (int j = 0; here > 0 && left > 0 && j < nPlaces; j++) {
+                        int waited = places[j].split != now;
+
+                        if (due[j] == now && steers[j] && (waited > again || (waited == again && j > i)) && repelGain(&places[j], now) > here) {
+                            left--;
                         }
                     }
+                    repelAllowed = here > 0 && left > 0;
                 }
-                best = bestOption(p, now, earlyRepel, 0, &option);
+                best = bestOption(p, now, repelAllowed, 0, &option);
                 bestLater = bestOption(p, now, 0, 1, &later);
                 /* simulate.py's DEFER_MARGIN; a hunt waits for any better odds. */
                 if (later >= 0 && bestLater > best * (hunted >= 0 ? 1.0001 : 1.05)) {
@@ -329,8 +340,8 @@ static void run(double steer, double noise)
                 if (option < 0) {
                     continue;
                 }
-                if (p->option[option].repel && p->option[option].split == 0) {
-                    repelUsed = 1;
+                if (p->option[option].repel && now < REPEL_SPLITS) {
+                    repelsUsed++;
                 }
                 take(roll(&p->option[option], 1), now, i, option);
             }

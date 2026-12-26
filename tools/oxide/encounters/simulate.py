@@ -17,7 +17,9 @@ The rules are Ian's:
 - any table in an area may be chosen: grass by time of day, surf and the
   rods once they arrive, the honey tree, and any scripted source there;
 - a repel manipulation picks the lead level and so the rung of a grass
-  table; before Gardenia's split only one is allowed in the whole run;
+  table; the game has one Repel in Roark's split and two more in
+  Gardenia's, then the switch that never runs out once Jupiter is beaten
+  (EARLY_REPELS);
 - gifts, trades, statics and eggs count as `scripted.json` places them;
   an egg is a capture of its own;
 - deaths hit a random living Pokemon at a random point of the run;
@@ -27,8 +29,8 @@ The rules are Ian's:
 The player is played greedily and adaptively: at each area, with the box as
 it stands, it takes the option whose expected gain to the box is highest,
 waits for a later option (surf, a rod, the honey tree) when that is worth
-more and still arrives in time, and spends the one early repel where it
-gains the most among the Roark-split areas still to come. When luck or a
+more and still arrives in time, and spends the early Repels where they
+gain the most among the split's areas still to come. When luck or a
 death pushes the box off the expected line, every later choice is made
 against the box it actually has.
 
@@ -69,6 +71,10 @@ BST_FLOOR, BST_CEIL = 250, 600
 TOP_SIX_WEIGHT = 0.25
 # A later option is waited for only when it beats the best one now by this.
 DEFER_MARGIN = 1.05
+# Repels in hand by the end of Roark's split, then of Gardenia's: Route 203's,
+# then Route 205's and Eterna City's (Ian, 2026-12-26). likelihood.c has the
+# same. The Old Chateau, which opens just before Jupiter, counts as after her.
+EARLY_REPELS = (1, 3)
 HONEY_FROM = scripted.HONEY_FROM  # Honey is sold in Floaroma, Gardenia's split
 HONEY_SLOTS = (0.40, 0.20, 0.20, 0.10, 0.05, 0.05)
 WATER_KINDS = ("surf", "old_rod", "good_rod", "super_rod")
@@ -542,7 +548,8 @@ def run(target, deaths=0, starter=None, seed=None, root=None, locks=None, start=
         now_rank = rank.get(start["split"], 0)
         areas = [a if rank.get(a["split"], 99) >= now_rank else dict(a, split=start["split"])
                  for a in areas]
-        repel_used = now_rank > 0
+        # Whoever starts later has spent what the splits before gave.
+        repels_used = EARLY_REPELS[min(now_rank, len(EARLY_REPELS)) - 1] if now_rank else 0
     else:
         starter = starter or rng.choice(ctx["starter_src"]["pool"])
         # The starter spends the capture of the place scripted.json names for
@@ -553,12 +560,11 @@ def run(target, deaths=0, starter=None, seed=None, root=None, locks=None, start=
         log.append({"area": where, "split": "Roark", "choice": "the starter",
                     "species": starter, "value": box.add(starter, where), "options": []})
         areas = [a for a in areas if a["name"] != where]
-        repel_used = False
+        repels_used = 0
 
     # Deaths land between captures, at random points of the run.
     n = len(areas)
     death_at = collections.Counter(rng.randrange(n + 1) for _ in range(max(0, deaths)))
-    roark = [a for a in areas if a["split"] == "Roark"]
     drawn = set()
     pending = list(areas)
     step = 0
@@ -573,17 +579,15 @@ def run(target, deaths=0, starter=None, seed=None, root=None, locks=None, start=
             log.append({"death": m["species"], "caught_at": m["area"], "when": when})
 
     def usable(opt, now_split):
-        if opt.repel is not None and rank.get(opt.split, 99) == 0 and repel_used:
-            return False
         return rank.get(opt.split, 99) <= rank.get(now_split, 99)
 
-    def repel_gain(a):
-        # What the one early repel would add at this area, with the box as
-        # it stands: the best repel option's gain over the best without.
+    def repel_gain(a, now_split):
+        # What an early Repel would add at this area, with the box as it
+        # stands: the best repel option's gain over the best without.
         plain = max((expected_gain(o, box, drawn) for o in a["options"]
-                     if o.repel is None and o.split == "Roark"), default=0.0)
+                     if o.repel is None and usable(o, now_split)), default=0.0)
         rep = max((expected_gain(o, box, drawn) for o in a["options"]
-                   if o.repel is not None and o.split == "Roark"), default=0.0)
+                   if o.repel is not None and usable(o, now_split)), default=0.0)
         return rep - plain
 
     def margin(best, other):
@@ -606,17 +610,19 @@ def run(target, deaths=0, starter=None, seed=None, root=None, locks=None, start=
             log.append(entry)
             continue
         opts = [o for o in a["options"] if usable(o, now)]
-        # The early repel goes where it gains most among the Roark areas
-        # still to come, judged again at each one.
-        if now == "Roark" and not repel_used:
-            here = repel_gain(a)
-            rest = [repel_gain(b) for b in roark if b in pending]
-            if rest and here < max(rest):
+        # While Repels are counted they go where they gain most among the
+        # split's areas still to come, judged again at each one.
+        counted = rank.get(now, 99) < len(EARLY_REPELS)
+        if counted:
+            left = EARLY_REPELS[rank[now]] - repels_used
+            here = repel_gain(a, now) if left > 0 else 0.0
+            if left <= 0 or left <= sum(1 for b in pending
+                                        if b["split"] == now and repel_gain(b, now) > here):
                 opts = [o for o in opts if o.repel is None]
         scored = sorted(((expected_gain(o, box, drawn), o) for o in opts),
                         key=lambda t: -t[0])
         later = [o for o in a["options"] if rank.get(o.split, 99) > rank.get(now, 99)
-                 and not (o.repel is not None and rank.get(o.split, 99) == 0)]
+                 and not (o.repel is not None and rank.get(o.split, 99) < len(EARLY_REPELS))]
         best_later = max(((expected_gain(o, box, drawn), o) for o in later),
                          key=lambda t: t[0], default=(0.0, None))
         best_now = scored[0] if scored else (0.0, None)
@@ -644,8 +650,8 @@ def run(target, deaths=0, starter=None, seed=None, root=None, locks=None, start=
         sp = _roll(opt, box, rng, drawn)
         if opt.kind == "legendary":
             drawn.add(sp)
-        if opt.repel is not None and rank.get(opt.split, 99) == 0:
-            repel_used = True
+        if opt.repel is not None and counted:
+            repels_used += 1
         if opt.requires:
             pay = box.payment(opt.requires)
             pay["alive"], pay["traded"] = False, True

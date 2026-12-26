@@ -434,6 +434,12 @@ scene("the Pocket PC heals", TOWN, "y wait*2 a wait down a wait*4 a wait*2", say
 scene("R opens the Pocket PC, unregistered", TOWN, "r wait*2 a wait down a wait*4 a wait*2", says=["Your Pokémon are now back to health!"],
       party="strong", bag={"ITEM_VS_SEEKER": 1})
 scene("R does nothing without the Pocket PC", TOWN, "r wait*2 !after down*2", never=["PC"], party="strong", bag={"ITEM_POTION": 1}, at=(300, 753))
+# Repels are counted until Jupiter: one on Route 203, one on Route 205, one in Eterna City, none in a shop.
+for _map, _save, _do in (("Route 205", ("roark", "route_205_south", 203, 600, "down"), "down*2 !ball a wait*2 a wait"),
+                         ("Eterna City", ("gardenia", "eterna_city", 312, 562, "down"), "@317,557 down !ball a wait*2 a wait")):
+    scene(f"a Repel in {_map}", _save, _do, says=["Repel"], gets={"ITEM_REPEL": 1}, party="strong")
+scene("no Repel in a mart", ("cynthia", "eterna_city_mart", 5, 5, "left"), "a wait*2 a wait*3 b wait*2 b wait*2 b wait*2",
+      says=["Escape Rope"], never=["Repel"], party="strong")
 scene("the Pocket PC fills the Rare Candies", TOWN, "y wait*2 a wait down*2 a wait*2 a wait", says=["Your Rare Candy stock was filled to 999."],
       gets={"ITEM_RARE_CANDY": 996}, **POCKET_PC)
 scene("a deposit in BOX 30", TOWN, "y wait*2 a wait a wait*2 a wait a wait*2 a wait a wait*2 l wait a wait*2 b wait down a wait*2 b wait*2 b wait*2 b wait*2",

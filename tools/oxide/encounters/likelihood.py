@@ -7,7 +7,7 @@ prints the families from most to least likely, working the figures out first
 if the tables changed since the last time (about a minute).
 
 It plays the box simulator's rules (simulate.py: one catch per place, the
-dupes clause over families, one repel before Gardenia's split) some hundreds of
+dupes clause over families, three Repels before Jupiter) some hundreds of
 thousands of times, in C (likelihood.c), for three players: one takes what
 comes, one steers half the time, one steers at every place. Each run draws its
 own tastes around values.json, so no one list of favourites decides the chart.

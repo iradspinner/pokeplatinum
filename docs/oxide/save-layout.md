@@ -544,6 +544,12 @@ nuzlocke record is number 84, inside the space the record already had. A save
 whose player beat one of those four in the Battleground, which needed the
 Champion's title, would count that fight as won.
 
+## Eterna City's Repel takes a spare flag (2026-12-26)
+
+Nothing moves. `FLAG_OBTAINED_ETERNA_CITY_REPEL` is flag 0x054A, and Route
+205's Repel has its old vanilla flag back. No script in the tree, vanilla or
+Oxide, read or wrote either.
+
 ## The never-used Pokemon's trainers take free slots (2026-12-24)
 
 Nothing moves. Nineteen new trainers use free trainer slots, whose defeated

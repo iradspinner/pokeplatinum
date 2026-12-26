@@ -21,10 +21,11 @@ RUNS, HUNTS, SECONDS = 60000, 400, 12
 
 class Small:
     """A world made by hand: `places` is [(split, [(kind, split, repel, {family:
-    share})])], each family one species worth the same, family 0 the starter."""
+    share})])], each family one species worth 50 unless `worth` says other, family
+    0 the starter."""
 
-    def __init__(self, n, places):
-        lines = [f"{n} {n} {len(places)} 1", "1 4 7 11"] + [f"{f} 50" for f in range(n)] + ["0"]
+    def __init__(self, n, places, worth={}):
+        lines = [f"{n} {n} {len(places)} 1", "1 4 7 11"] + [f"{f} {worth.get(f, 50)}" for f in range(n)] + ["0"]
         for split, options in places:
             lines.append(f"{split} {len(options)}")
             for kind, at, repel, shares in options:
@@ -74,6 +75,15 @@ def check_by_hand(results):
     results.append(("one repel at most in Roark's split",
                     share(counts[2], 2) + share(counts[2], 3) < 1.95,
                     f"{share(counts[2], 2):.2f} and {share(counts[2], 3):.2f}"))
+
+    # Four places, each with a good catch at 10% that a repel makes certain and
+    # a poor one of its own otherwise: every repel in hand is worth using.
+    for at, name, most in ((0, "one in Roark's split", 1), (1, "three by the end of Gardenia's", 3),
+                           (2, "no limit after it", 4)):
+        four = [(at, [(0, at, 0, {f: .1, f + 4: .9}), (0, at, 1, {f: 1.0})]) for f in (1, 2, 3, 4)]
+        counts, _ = L.play(Small(9, four, {f: 5 for f in (5, 6, 7, 8)}), RUNS, HUNTS)
+        got = sum(share(counts[2], f) for f in (1, 2, 3, 4))
+        results.append((f"repels: {name}", abs(got - (most + (4 - most) * .1)) < .1, f"{got:.2f} of 4"))
 
 
 def check_real(results):

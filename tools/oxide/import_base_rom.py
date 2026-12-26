@@ -1440,6 +1440,10 @@ TEXT_ENTRIES_DIVERGED[TEXT_BANK_ITEM_DESCRIPTIONS].update({
 # common scripts' bank (213), in a slot the base ROM left as garbage.
 TEXT_ENTRIES_DIVERGED.setdefault(213, {})[255] = (
     "Charon's code, in a slot the base ROM left unused")
+# No shop sells a Repel, and the two customers who spoke of buying them say so
+# (Ian, 2026-12-26): the marts of Jubilife and Solaceon.
+TEXT_ENTRIES_DIVERGED.setdefault(24, {})[2] = "no shop sells a Repel (Ian, 2026-12-26)"
+TEXT_ENTRIES_DIVERGED.setdefault(576, {})[1] = "no shop sells a Repel (Ian, 2026-12-26)"
 
 # Banks with an unchanged message count that this importer deliberately leaves
 # alone, with why.
