@@ -22,12 +22,16 @@
 #include "map_object.h"
 #include "map_object_move.h"
 #include "overworld_anim_manager.h"
+#include "party.h"
 #include "persisted_map_features_init.h"
 #include "player_avatar.h"
 #include "script_manager.h"
 #include "sys_task.h"
 #include "sys_task_manager.h"
+#include "system_flags.h"
 #include "trainer_types.h"
+#include "unk_02054884.h"
+#include "vars_flags.h"
 #include "unk_020655F4.h"
 
 typedef struct ApproachingTrainerTemplate {
@@ -81,7 +85,7 @@ static const DistanceFunc sGetMapObjDistToPlayerFuncs[] = {
 
 int (*const sApproachingTrainerTask[])(ApproachingTrainerData *);
 
-BOOL FieldSystem_CheckForTrainersWantingBattle(FieldSystem *fieldSystem, BOOL hasTwoAliveMons)
+BOOL FieldSystem_CheckForTrainersWantingBattle(FieldSystem *fieldSystem)
 {
     ApproachingTrainerTemplate trainer;
     MapObjectManager *mapObjMan = fieldSystem->mapObjMan;
@@ -90,6 +94,11 @@ BOOL FieldSystem_CheckForTrainersWantingBattle(FieldSystem *fieldSystem, BOOL ha
     if (!FindUndefeatedTrainerInSight(fieldSystem, mapObjMan, playerAvatar, NULL, &trainer)) {
         return FALSE;
     }
+
+    // Platinum Oxide: vanilla counted the party before it looked for a trainer,
+    // which decrypted every Pokemon in it at every step of the game.
+    BOOL hasTwoAliveMons = Party_HasTwoAliveMons(SaveData_GetParty(fieldSystem->saveData))
+        || SystemFlag_CheckHasPartner(SaveData_GetVarsFlags(fieldSystem->saveData)) == TRUE;
 
     if (!trainer.isDoubleBattle) {
         ApproachingTrainerTemplate trainerTwo;
