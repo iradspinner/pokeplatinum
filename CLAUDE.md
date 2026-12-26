@@ -149,6 +149,9 @@ facts; each skill's description says when to use it. Helpers' types are in
   player can have by a split or a place, and the whole game in play order.
 - `test_rulings.py` holds the data to Ian's rulings on every landing, and
   `weekly_check.py` gathers the weekly page's facts (`weekly-check`).
+- `test_faults.py` checks the game's files for faults that show without playing,
+  on every landing, and `nightly.py` plays what changed, in the cloud at night
+  (`docs/oxide/nightly-play.md`).
 - `live_watch.py` attaches to Ian's melonDS while he drives (`debug-live`).
 
 All are under `tools/oxide/`. The reference ROMs are pinned on the PC:

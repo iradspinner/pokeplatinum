@@ -17,8 +17,8 @@ Aim for half an hour of work and one page of reading.
 2. `python3 tools/oxide/weekly_check.py --since <the last check's day>` lists
    the open items that left the tracker with little trace, the values under
    `res/` that went back to an earlier one, the Scheduled entries, the
-   branches that never landed, how many rulings the data still breaks, and
-   every working rule with its reason and its end.
+   branches that never landed, how long the landings took, how many rulings the
+   data still breaks, and every working rule with its reason and its end.
 3. The project's memory (`project-check.md` says what the last check found and
    what Ian chose), and the project's threads since the last check: which
    stopped, waited or did work twice, and on what.
@@ -36,7 +36,7 @@ commit or the message that explains it, and keep only what nothing explains.
 - **Known breaks** (`tools/oxide/rulings_known.tsv`): fewer than last week or
   not, and any that this week's work should have fixed.
 - **Wasted time**: what held up work more than once this week, with the
-  minutes where a thread or a gate log gives them. Name the rule or the
+  minutes where a thread, a gate log or the landing times give them. Name the rule or the
   process behind it and what would replace it. An early rule that costs more
   than it gives goes to Ian as a choice; it is never dropped quietly.
 - **Rules that have run their course** (Ian, 2026-12-26): hold each working
