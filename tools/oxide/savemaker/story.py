@@ -33,13 +33,15 @@ OPS = {0: lambda c: c < 1, 1: lambda c: c == 1, 2: lambda c: c > 1,
 # The road through the story: each stop is the maps walked since the last one.
 # A map comes up again wherever the story sends the player back to it. In the
 # Distortion World the engine starts some scripts itself: map#5 runs script 5
-# there and nothing else, and +FLAG sets a flag that only the engine sets.
+# there and nothing else, and +FLAG sets a flag that only the engine sets, or
+# that is lost here because Sandgem's two scenes run on one visit instead of
+# before and after the lab (the counterpart leaves town at the end of the second).
 PATH = [
     ("roark",
      "twinleaf_town_player_house_2f twinleaf_town_player_house_1f twinleaf_town twinleaf_town_rival_house_1f "
      "twinleaf_town_rival_house_2f twinleaf_town route_201 verity_lakefront lake_verity_low_water route_201 "
      "twinleaf_town_player_house_1f route_201 sandgem_town sandgem_town_pokemon_research_lab sandgem_town "
-     "sandgem_town_pokecenter_1f sandgem_town_mart sandgem_town twinleaf_town_player_house_1f "
+     "+FLAG_HIDE_SANDGEM_TOWN_COUNTERPART sandgem_town_pokecenter_1f sandgem_town_mart sandgem_town twinleaf_town_player_house_1f "
      "twinleaf_town_rival_house_1f sandgem_town sandgem_town_pokemon_research_lab route_202 jubilife_city "
      "trainers_school jubilife_city poketch_co_1f jubilife_city route_203 oreburgh_gate_1f oreburgh_city "
      "oreburgh_city_gym oreburgh_city oreburgh_mine_b1f oreburgh_mine_b2f oreburgh_city oreburgh_city_gym "
