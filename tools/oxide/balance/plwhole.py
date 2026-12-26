@@ -648,6 +648,10 @@ def _options_job(at):
 
 # ---- a leg: playing it ----------------------------------------------------------------------------------------
 
+class Apart(Exception):
+    """Python and C have parted ways in a fight."""
+
+
 class Ledger:
     """What each member of a six did, added up over the goes it is shown."""
 
@@ -657,12 +661,27 @@ class Ledger:
         self.rows, self.off = [collections.Counter() for _ in team], 0
 
     def add(self, st, setup, boss_keys, flags, lead, row, seed, start=None):
+        """What each did in this go, added to the book. A go that Python plays
+        another way than C did is counted in `off` and left out."""
+        mine = [collections.Counter() for _ in self.rows]
+        try:
+            same = self.watch(mine, st, setup, boss_keys, flags, lead, row, seed, start)
+        except Apart:
+            same = False
+        if same:
+            for total, one in zip(self.rows, mine):
+                total.update(one)
+        else:
+            self.off += 1
+
+    @staticmethod
+    def watch(rows, st, setup, boss_keys, flags, lead, row, seed, start=None):
         """Play the fight `row` once more in Python on its own dice, watching:
         "in" goes it took part in, "turns" on the field, "damage" done as
         shares of an enemy's HP (its poison and hazards too), "took" the same
         of its own, "hits" it lived through, "pivots" it switched into and
         kept three quarters of its HP, and "sacked" goes it fell having done
-        nothing."""
+        nothing. False when it did not come out as it did in C."""
         rng = random.Random(seed)
         b = plplan.clone(start or plfast.opening(st, setup.team, boss_keys, flags, lead))
         b.dice, b.rng = pl.RunDice(rng), rng
@@ -675,62 +694,67 @@ class Ledger:
                 return bench[0] if bench else None
             if b_.p.cur().hp > 0 or (b_.b.alive() and b_.b.cur().hp <= 0):
                 return plfast.quick_replacement(b_)
-            name = log.pop(0)[2][len("in comes "):]
-            return next(i for i in bench if b_.p.mons[i].species == name)
+            name = log.pop(0)[2][len("in comes "):] if log else None
+            i = next((i for i in bench if b_.p.mons[i].species == name), None)
+            if i is None:
+                raise Apart
+            return i
         while b.turn < plfast.TURN_CAP and b.p.alive() and b.b.alive():
-            _t, who, what = log.pop(0)
+            _t, who, what = log.pop(0) if log else (0, None, None)
             at = b.p.active
-            assert who == b.p.cur().species
-            act = next(a for a in plplan.options(b)
-                       if (a[1].name if a[0] == "move" else "to " + b.p.mons[a[1]].species) == what)
+            act = next((a for a in plplan.options(b)
+                        if (a[1].name if a[0] == "move" else "to " + b.p.mons[a[1]].species) == what), None)
+            if act is None or who != b.p.cur().species:
+                raise Apart
             mine, foes = [m.hp for m in me], [m.hp for m in b.b.mons]
             ill, webs = [m.status for m in b.b.mons], hazards(b)
             foe = b.b.active
             with plfast.replacing(pick_):
                 plplan.real_turn(b, act, rng)
             seen.add(at)
-            self.rows[at]["turns"] += 1
+            rows[at]["turns"] += 1
             for j, (m, was) in enumerate(zip(b.b.mons, foes)):
                 if m.hp < was:
                     # What an enemy off the field, or one its status wears down
                     # while the player switches, loses is put to who caused it.
                     by = blame.get(j, at) if (act[0] != "move" or j != foe) else at
                     by = laid if j != foe and laid is not None else by
-                    self.rows[by]["damage"] += (was - m.hp) / m.maxhp
+                    rows[by]["damage"] += (was - m.hp) / m.maxhp
                     did[by] += 1
                     if m.hp <= 0:
-                        self.rows[by]["kills"] += 1
+                        rows[by]["kills"] += 1
                 if m.status and not ill[j]:
                     blame[j] = at
-                    self.rows[at]["status"] += 1
+                    rows[at]["status"] += 1
                     did[at] += 1
             if hazards(b) > webs:
                 laid = at
-                self.rows[at]["hazards"] += 1
+                rows[at]["hazards"] += 1
                 did[at] += 1
             for i, (m, was) in enumerate(zip(me, mine)):
                 if m.hp < was:
-                    self.rows[i]["took"] += (was - m.hp) / m.maxhp
-                    self.rows[i]["hits"] += m.hp > 0
+                    rows[i]["took"] += (was - m.hp) / m.maxhp
+                    rows[i]["hits"] += m.hp > 0
                 elif m.hp > was:
-                    self.rows[i]["healed"] += (m.hp - was) / m.maxhp
+                    rows[i]["healed"] += (m.hp - was) / m.maxhp
                 if was > 0 and m.hp <= 0:
                     seen.add(i)
-                    self.rows[i]["fell"] += 1
-                    self.rows[i]["sacked"] += not did[i]
+                    rows[i]["fell"] += 1
+                    rows[i]["sacked"] += not did[i]
             if act[0] == "switch":
                 i = act[1]
                 seen.add(i)
                 if me[i].hp > 0 and mine[i] - me[i].hp <= me[i].maxhp / 4:
-                    self.rows[i]["pivots"] += 1
+                    rows[i]["pivots"] += 1
                     did[i] += 1
         for i in seen:
-            self.rows[i]["in"] += 1
-        same = bool(b.p.alive() and not b.b.alive()) == row["won"] and b.turn == row["turns"] and \
+            rows[i]["in"] += 1
+        return bool(b.p.alive() and not b.b.alive()) == row["won"] and b.turn == row["turns"] and \
             sum(m.hp <= 0 for m in me) == row["deaths"]
-        self.off += not same
 
     def share(self, goes):
+        """A go's worth of it, out of this many shown."""
+        goes = max(1, goes - self.off)
         return [{k: round(r[k] / goes, 3) for k in self.KINDS if r[k]} for r in self.rows]
 
 
@@ -810,51 +834,61 @@ def _leg_job(at):
         setup, hints = best[0], {}
         tried = [[opt["rec"][back[k]]["area"] for k in s.team] for s in best[1:4]]
     took = {"pick": round(time.time() - t0, 2)}
-    team = list(setup.team)
-    areas = [opt["rec"][back[k]]["area"] for k in team]
-    out, up = [], [True] * len(team)
+    of_area = lambda k: opt["rec"][back[k]]["area"]
+    given = {}
+
+    def led(now):
+        """The six with the lead that comes out best in a few goes."""
+        rows, _h = pick._race_job((now, range(41_000, 41_006), {}))
+        return now._replace(lead=collections.Counter(r[3] for r in rows).most_common(1)[0][0])
+
+    def anew(st, dead):
+        """The best six on paper for this fight without the dead, once a run
+        is lost midway through a gauntlet and is played on."""
+        left = [i for i, k in enumerate(keys) if of_area(k) not in dead]
+        box = plteam.Slots(st, [keys[i] for i in left], opt["M"][left])
+        return led(make(tuple(box.top(1, 2 if len(box.slots) > 7 else 1)[0][1])))
+    out, dead = [], set()
     for step, n in enumerate(ns):
         f = fights()[n]
         if n != hard or step:
             st, boss_keys, flags = seat(n)
-        if step:
-            stay = [i for i, u in enumerate(up) if u]
-            if not stay:
-                break
-            now = make_again(st, setup, stay)
-            rows, _h = pick._race_job((now, range(41_000, 41_006), {}))
-            now = now._replace(lead=collections.Counter(r[3] for r in rows).most_common(1)[0][0])
-        else:
-            stay, now = list(range(len(team))), setup
-            if n != hard:
-                now = make_again(st, setup, stay)
-                rows, _h = pick._race_job((now, range(41_000, 41_006), {}))
-                now = now._replace(lead=collections.Counter(r[3] for r in rows).most_common(1)[0][0])
+        stay = [i for i, k in enumerate(setup.team) if of_area(k) not in dead]
+        if not stay:
+            break
+        now = setup if n == hard and not step else led(make_again(st, setup, stay))
         dice = int(plrun.luck(run.number, f["slug"], "fight") * 1_000_000)
         many, t1 = MEASURE["boss" if boss else "ordinary"], time.time()
         go, s = player(st, now, looks, rehearse and boss)
         took["ready"], t1 = round(time.time() - t1, 2), time.time()
         real, tries = go(dice), 1
         won = real["won"]
-        while not real["won"] and tries < TRIES:
-            real, tries = go(dice + 7919 * tries), tries + 1
         seeds = range(MEASURED + 100 * n, MEASURED + 100 * n + many)
         rows = [go(x) for x in seeds]
         took["play"], t1 = round(time.time() - t1, 2), time.time()
         book, once = Ledger(now.team), Ledger(now.team)
         for x, r in zip(seeds, rows):
             book.add(s, now, boss_keys, flags, now.lead or 0, r, x)
-        once.add(s, now, boss_keys, flags, now.lead or 0, real, dice + 7919 * (tries - 1))
+        once.add(s, now, boss_keys, flags, now.lead or 0, real, dice)
         took["watch"] = round(time.time() - t1, 2)
-        fell = [i for i, left in enumerate(real["left"]) if left[0] <= 0] if real["won"] else []
+        areas, turns = [of_area(k) for k in now.team], real["turns"]
+        again = now
+        if not won and step:
+            setup = again = anew(st, dead)
+            go, _s = player(st, again, looks, rehearse and boss)
+        for k in now.team + again.team:
+            given[of_area(k)] = (opt["rec"][back[k]]["path"], opt["rec"][back[k]]["evolved_with"])
+        while not real["won"] and tries < TRIES:
+            real, tries = go(dice + 7919 * tries), tries + 1
+        fell = [of_area(k) for k, left in zip(again.team, real["left"]) if left[0] <= 0] if real["won"] else []
         line = {"run": run.number, "fight": f["slug"], "n": n, "split": f["split"], "role": f["role"],
-                "level": st["pokemon"][now.team[0]]["level"], "alive": opt["alive"] - (len(team) - len(stay)),
-                "how": how if not step else "same", "lead": areas[stay[now.lead or 0]],
-                "six": [{"area": areas[i], "caught": st["pokemon"][k]["caught"], "is": st["pokemon"][k]["constant"],
+                "level": st["pokemon"][now.team[0]]["level"], "alive": opt["alive"] - len(dead),
+                "how": how if not step else "same", "lead": areas[now.lead or 0],
+                "six": [{"area": a, "caught": st["pokemon"][k]["caught"], "is": st["pokemon"][k]["constant"],
                          "moves": list(mv), "item": it, "ability": st["pokemon"][k]["ability"]}
-                        for i, k, mv, it in zip(stay, now.team, now.moves, now.held)],
-                "won": won, "tries": tries, "fell": [areas[stay[i]] for i in fell],
-                "to": [foe for _m, foe in real["faints"]], "turns": real["turns"],
+                        for a, k, mv, it in zip(areas, now.team, now.moves, now.held)],
+                "won": won, "tries": tries, "fell": fell,
+                "to": [foe for _m, foe in real["faints"]], "turns": turns,
                 "mean": summed(rows), "work": book.share(many), "did": once.share(1), "off": book.off + once.off,
                 "faints": dict(collections.Counter(f"{m}|{foe}" for r in rows for m, foe in r["faints"])),
                 "beats": opt["beats"] if not step else None, "others": tried if not step else None}
@@ -862,14 +896,12 @@ def _leg_job(at):
             t0 = time.time()
             line["without"] = without(st, now, slots, make)
             took["without"] = round(time.time() - t0, 2)
-        for i in fell:
-            up[stay[i]] = False
+        dead |= set(fell)
         line["took"], took = took, {}
         out.append(line)
         if not real["won"]:
             break                   # waved through: nothing here says who would have fallen
-    given = {a: (opt["rec"][back[k]]["path"], opt["rec"][back[k]]["evolved_with"]) for a, k in zip(areas, team)}
-    return out, areas, given
+    return out, [of_area(k) for k in setup.team], given
 
 
 def make_again(st, setup, stay):
