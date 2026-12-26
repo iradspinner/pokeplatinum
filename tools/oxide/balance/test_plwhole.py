@@ -225,6 +225,50 @@ def a_short_play():
               str([(x["planned"], x["how"], x["off"]) for x in hard]))
 
 
+def a_gauntlet():
+    """One six for the whole of it: picked with every fight in mind, and what
+    falls is out of the rest."""
+    met, real = [], {k: getattr(m, k) for m, k in ((w, "make_again"), (w.pick, "_shared_search"), (w.plfast, "opening"),
+                                                  (w.plfast, "best_lead"), (w.plfast, "read_one"))}
+    # Three fights: the first costs whoever stands first, the second is won only on even dice, the third is free.
+    w.make_again = lambda st, setup, stay: types.SimpleNamespace(team=[setup.team[i] for i in stay])
+    w.pick._shared_search = lambda st, now, seed: (st, None, (st, now.team))
+    w.plfast.opening = lambda s, team, keys, flags, i: i
+    w.plfast.best_lead = lambda search, starts, looks: 0
+
+    def read_one(search, start, seed):
+        n, team = search
+        met.append((n, tuple(team)))
+        return {"won": n != 2 or (seed - 101) % 2 == 0, "left": [(0 if n == 1 and i == 0 else 9,) for i in range(len(team))]}
+    w.plfast.read_one = read_one
+    try:
+        rows, _hints = w.through((types.SimpleNamespace(team=list("abcdef")), [10, 11], {}), [1, 2, 3], lambda n: (n, None, None))
+    finally:
+        for m, k in ((w, "make_again"), (w.pick, "_shared_search"), (w.plfast, "opening"), (w.plfast, "best_lead"), (w.plfast, "read_one")):
+            setattr(m, k, real[k])
+    check("a gauntlet is raced through all its fights, without those who fell, and ends where it is lost",
+          met == [(1, tuple("abcdef"))] * 2 + [(2, tuple("bcdef"))] * 2 + [(3, tuple("bcdef"))] and
+          [r[1:3] for r in rows] == [(True, 1), (False, 1)] and rows[0][0] > rows[1][0], str(rows))
+    ns = next([n for n in ns if w.fights()[n]["single"]] for leg, ns in w.legs() if leg == w.fights()[ns[0]]["section"])
+    slugs = [w.fights()[n]["slug"] for n in ns]
+    with tempfile.TemporaryDirectory() as tmp:
+        w.OUT, w.MEASURE["ordinary"] = tmp, 4
+        w.GAUNTLET = dict(w.RACE["ordinary"], top=4)
+        w.papers([1, 2], os.cpu_count(), slugs)
+        w.play("g", [1, 2], "careful", only=slugs)
+        with open(os.path.join(tmp, "g", "lines.jsonl")) as fh:
+            lines = [json.loads(x) for x in fh if not json.loads(x).get("judged")]
+        w._JOB["paper"] = {n: w.kept(n) for n in ns}
+        run = w.Run(1, True)
+        _k, _st, rows = w.on_paper(run, ns[-1], ns, False)
+        alone = [w.on_paper(run, n, [n], False)[2].shape[1] for n in ns]
+    check("its six is weighed on paper against every fight of it", rows.shape[1] == sum(alone), f"{alone}, {rows.shape[1]}")
+    six = lambda x: {m["area"] for m in x["six"]}
+    pairs = [(a, b) for a, b in zip(lines, lines[1:]) if a["run"] == b["run"]]
+    check("and the same six goes on, less the fallen", pairs and all(six(b) == six(a) - set(a["fell"]) for a, b in pairs),
+          f"{len(pairs)} times")
+
+
 if __name__ == "__main__":
     the_fights()
     the_catches()
@@ -234,5 +278,6 @@ if __name__ == "__main__":
     a_used_up_tm()
     a_better_player()
     a_short_play()
+    a_gauntlet()
     print(f"{sum(RESULTS)}/{len(RESULTS)} passed")
     sys.exit(0 if all(RESULTS) else 1)

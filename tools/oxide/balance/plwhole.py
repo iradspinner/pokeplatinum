@@ -41,8 +41,8 @@ the best sixes on paper race. A boss is always raced for, and a player who
 practises then tunes the six's moves, TMs, items and lead by play. That player
 also goes back to an ordinary fight that costs more than HARD, and plans it
 like a boss without spending a TM (play_leg). In a gauntlet and at the League
-nobody can swap, so one six is picked for the hardest fight of the section and
-keeps going.
+nobody can swap, so one six is picked for the whole section: its race runs
+through every fight of it, the fallen left out of the rest (through).
 
 The player is plfast's. PLAYERS holds how far it looks ahead and how often it
 practises each boss (plfastlearn) before it plays.
@@ -131,6 +131,8 @@ RACE = {"boss": dict(top=12, first=((4, 12), (10, 6)), new=((4, 8), (10, 4)), br
         "thorough": pick.RACE,
         "ordinary": dict(top=8, first=((4, 4), (12, 2)), new=(), breed=0, generations=0, last=((20, 1),), keep=2,
                          step=0)}
+GAUNTLET = dict(top=16, first=((2, 10), (6, 6)), new=((2, 6), (6, 3)), breed=10, generations=3, last=((24, 3),),
+                keep=5, step=3)
 LEAGUE_HOW = dict(race=dict(top=16, first=((2, 12), (6, 8)), new=((2, 8), (6, 4)), breed=12, generations=2, last=((24, 6),),
                             keep=6, step=3),
                   climb=dict(generations=4, breed=60, new=4, keep=3, tries=1, tune=(2, 4)), sixes=1, practices=4,
@@ -751,10 +753,10 @@ def in_reach(rec, plain, v, free):
 def on_paper(run, hard, ns, boss, read=None):
     """A run's box on paper for a leg: (keys, state, margins), a key for each
     way a catch can be brought. `hard` is the leg's hardest fight, which the
-    six is picked for and takes its moves from; at the League the paper of all
-    five counts. `read` gives a fight's paper."""
+    six takes its moves from; in a gauntlet and at the League the paper of
+    every fight counts. `read` gives a fight's paper."""
     read = read or _JOB["paper"].__getitem__
-    look = [hard] + ([n for n in ns if n != hard] if fights()[hard]["split"] == "League" else [])
+    look = [hard] + [n for n in ns if n != hard]
     papers = [read(n) for n in look]
     vs = [variant(fights()[n], run.starter)[1] for n in look]
     split, keys, st, rows = fights()[hard]["split"], [], {"pokemon": {}, "moves": {}, "pool": {}}, []
@@ -991,6 +993,39 @@ def player(st, setup, looks, practices=0, mine=None):
     return (lambda seed: plfast.read_one(search, start, seed, looks)), s
 
 
+def through(args, ns, seat):
+    """[(worth, won, deaths, lead)] of this six over a whole gauntlet on these
+    dice, for a race: a fallen member is out of the fights still to come, and
+    a lost fight ends it. `seat` readies a fight of it. The goes that come to
+    a fight with the same members standing are played together, since the
+    engine keeps one fight's answers at a time."""
+    setup, seeds, hints = args
+    everyone = tuple(range(len(setup.team)))
+    stay, done, first = {x: everyone for x in seeds}, collections.Counter(), {}
+    for i, n in enumerate(ns):
+        st, boss_keys, flags = seat(n)
+        together = collections.defaultdict(list)
+        for x in seeds:
+            if done[x] == i:
+                together[stay[x]].append(x)
+        for who, dice in together.items():
+            plplan.reset()
+            now = make_again(st, setup, who)
+            s, _start, search = pick._shared_search(st, now, seed=1)
+            starts = [plfast.opening(s, now.team, boss_keys, flags, k) for k in range(len(who))]
+            lead = plfast.best_lead(search, starts, pick.LEAD_LOOKS)
+            for x in dice:
+                first.setdefault(x, lead)
+                r = plfast.read_one(search, starts[lead], x + 101 * i)
+                stay[x] = tuple(k for k, left in zip(who, r["left"]) if left[0] > 0)
+                done[x] += r["won"]
+    rows = []
+    for x in seeds:
+        fell, won = len(everyone) - len(stay[x]), done[x] == len(ns)
+        rows.append((won + 0.2 * done[x] / len(ns) - 0.04 * fell, won, fell, first[x]))
+    return rows, hints
+
+
 def summed(rows):
     n = len(rows)
     return {"won": round(sum(r["won"] for r in rows) / n, 3), "faints": round(sum(r["deaths"] for r in rows) / n, 3),
@@ -1021,22 +1056,23 @@ def _leg_job(at):
     t0, how, tried, hints = time.time(), "kept", [], {}
     setup = trained = None
     last = [of[k] for k in opt["last"]]
-    goes = range(40_000, 40_000 + TRIAL)
+    goes, long = range(40_000, 40_000 + TRIAL), len(ns) > 1
+    job = (lambda x: through(x, ns, seat)) if long else pick._race_job
     if last:
         first = make(tuple(sorted(last, key=keys.index)))
-        rows, hints = pick._race_job((first, goes, {}))
+        rows, hints = job((first, goes, {}))
         faints = sum(r[2] for r in rows) / len(rows)
         if not keen and all(r[1] for r in rows) and faints <= CLEAN:
             setup = first._replace(lead=collections.Counter(r[3] for r in rows).most_common(1)[0][0])
     if setup is None:
         how, sixes = "raced", ([last] if last else []) + [[of[k] for k in s] for s in opt["sixes"]]
         full = boss and sixes_tried > 1
-        plan = RACE["thorough" if full else "planned" if boss and practices else "boss" if keen else "ordinary"]
+        plan = GAUNTLET if long else RACE["thorough" if full else "planned" if boss and practices else "boss" if keen else "ordinary"]
         best = pick.race(st, sixes, slots, moves, Here, seed=run.number, log=lambda *_a: None,
-                         how=dict(plan, top=plan["top"] + 1), make=make)
+                         how=dict(plan, top=plan["top"] + 1), make=make, job=job)
         setup, hints = best[0], {}
         tried = [[opt["rec"][back[k]]["area"] for k in s.team] for s in best[1:4]]
-        if keen and practices:
+        if keen and practices and not long:
             two = [pick.tune(st, s, Here, run.number + i, log=lambda *_a: None)[0]
                    for i, s in enumerate(best[:sixes_tried if boss else 1])]
             setup = two[0]
@@ -1050,6 +1086,7 @@ def _leg_job(at):
                     worth = sum(go(x)["worth"] for x in dice)
                     if best is None or worth > best:
                         best, trained, setup = worth, mine, s
+    st, boss_keys, flags = seat(hard)
     took = {"pick": round(time.time() - t0, 2)}
     # An ordinary fight worth planning gets the practice it always had.
     light = min(practices, PLAYERS["rehearsed"][1])
@@ -1233,8 +1270,8 @@ def _play_leg(ns, runs, looks, procs, planned, back):
         boss = any(fights()[n]["role"] in ("boss", "optional boss") for n in ns)
         size = lambda n: sum(m["level"] for m in goal.trainers_of(fights()[n]["row"])[0]["party"])
         hard = max(ns, key=size)
-        look, papers = ns if fights()[hard]["split"] == "League" else [hard], {}
-        for n in look:
+        papers = {}
+        for n in ns:
             papers[n] = kept(n)
         t0 = time.time()
         _JOB.update(paper=papers, runs=runs, hard=hard, ns=ns, boss=boss, planned=boss or planned, looks=looks)
@@ -1276,7 +1313,9 @@ def _play_leg(ns, runs, looks, procs, planned, back):
 def play_leg(ns, runs, looks, procs, planned=False):
     """[(a line a fight, the six's places, what they were given)] a run, and
     the seconds it took. A player who practises looks at a fight again, as at
-    a boss, where the first six it thought of loses more than it should."""
+    a boss, where the first six it thought of loses more than it should, and
+    plans a gauntlet from the start."""
+    planned = planned or len(ns) > 1 and looks[1] > 0
     ours, theirs = multiprocessing.get_context("fork").Pipe(False)
     p = multiprocessing.get_context("fork").Process(target=_play_leg, args=(ns, runs, looks, procs, planned, theirs))
     p.start()
