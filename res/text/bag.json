@@ -253,8 +253,6 @@
     {
       "id": "Bag_Text_TMHMContainedMove",
       "en_US": [
-        "It contained\n",
-        "{STRVAR_1 6, 0, 0}.\r",
         "Teach {STRVAR_1 6, 0, 0}\n",
         "to a Pokémon?"
       ]

@@ -425,9 +425,9 @@ scene("Skitty without Charm stays Skitty", TOWN, BAG + MEDICINE + "a wait a wait
       party_is={0: {"species": "SPECIES_SKITTY", "level": 27}}, bag={"ITEM_RARE_CANDY": 1}, level=26, party=[("SPECIES_SKITTY", ["MOVE_TACKLE"], None)])
 scene("Rare Candies past the cap", ("roark", "jubilife_city", 170, 750, "down"), BAG + MEDICINE + "a wait a wait*2 a wait*3 a wait*2 a wait*2 a wait*2 a wait*3 a wait*2 a wait*2",
       party_is={0: {"level": 28}}, bag={"ITEM_RARE_CANDY": 5}, level=26, party=["SPECIES_SNORLAX"])
-scene("a TM is used up", TOWN, BAG + MACHINES + "a wait a wait*2 a wait*2 a wait*2 a wait*3 a wait*2", gets={"ITEM_TM26": -1},
+scene("a TM is used up", TOWN, BAG + MACHINES + "a wait a wait*2 !teach a wait*3 a wait*2", gets={"ITEM_TM26": -1},
       party_is={0: {"moves+": "Earthquake"}}, bag={"ITEM_TM26": 2}, party=[("SPECIES_GEODUDE", ["MOVE_TACKLE"], None)])
-scene("the last copy of an HM is used up", TOWN, BAG + MACHINES + "a wait a wait*2 a wait*2 a wait*2 a wait*3 a wait*2", gets={"ITEM_HM04": -1},
+scene("the last copy of an HM is used up", TOWN, BAG + MACHINES + "a wait a wait*2 !teach a wait*3 a wait*2", gets={"ITEM_HM04": -1},
       party_is={0: {"moves+": "Strength"}}, bag={"ITEM_HM04": 1}, party=[("SPECIES_MACHOP", ["MOVE_TACKLE"], None)])
 scene("the Pocket PC heals", TOWN, "y wait*2 a wait down a wait*4 a wait*2", says=["Your Pokémon are now back to health!"],
       party_is={0: {"hp": (97, 97)}, 1: {"hp": (77, 77)}}, party=[("SPECIES_GARCHOMP", None, None, 20, 8), ("SPECIES_LUCARIO", None, None, 0)], **POCKET_PC)

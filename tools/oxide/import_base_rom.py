@@ -1444,6 +1444,8 @@ TEXT_ENTRIES_DIVERGED.setdefault(213, {})[255] = (
 # (Ian, 2026-12-26): the marts of Jubilife and Solaceon.
 TEXT_ENTRIES_DIVERGED.setdefault(24, {})[2] = "no shop sells a Repel (Ian, 2026-12-26)"
 TEXT_ENTRIES_DIVERGED.setdefault(576, {})[1] = "no shop sells a Repel (Ian, 2026-12-26)"
+# TEXT_BANK_BAG: using a TM asks its one question at once (Ian, 2026-12-26).
+TEXT_ENTRIES_DIVERGED.setdefault(7, {})[60] = "a TM asks in one box which move to teach (Ian, 2026-12-26)"
 
 # Banks with an unchanged message count that this importer deliberately leaves
 # alone, with why.

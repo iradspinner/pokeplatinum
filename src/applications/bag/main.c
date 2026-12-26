@@ -2151,48 +2151,30 @@ static int RunItemUseCallback(BagController *controller)
 static int TMHMUseTask(BagController *controller)
 {
     switch (controller->itemUseTaskState) {
+    // Platinum Oxide: one box asks "Teach (move) to a Pokemon?" at once, where
+    // vanilla first booted up the machine and then named the move.
     case 0: {
-        u16 move = Item_MoveForTMHM(controller->bagCtx->selectedItem);
+        String *string = MessageLoader_GetNewString(controller->bagStringsLoader, Bag_Text_TMHMContainedMove);
 
-        StringTemplate_SetMoveName(controller->strTemplate, 0, move);
+        StringTemplate_SetMoveName(controller->strTemplate, 0, Item_MoveForTMHM(controller->bagCtx->selectedItem));
+        StringTemplate_Format(controller->strTemplate, controller->stringBuffer, string);
+        String_Free(string);
 
-        if (Item_IsHMMove(move) == TRUE) {
-            MessageLoader_GetString(controller->bagStringsLoader, Bag_Text_BootedUpHM, controller->stringBuffer);
-        } else {
-            MessageLoader_GetString(controller->bagStringsLoader, Bag_Text_BootedUpTM, controller->stringBuffer);
-        }
-    }
         Window_FillTilemap(&controller->windows[BAG_UI_WINDOW_MSG_BOX_WIDE], 15);
         Window_DrawMessageBoxWithScrollCursor(&controller->windows[BAG_UI_WINDOW_MSG_BOX_WIDE], FALSE, BASE_TILE_MSG_BOX_FRAME, 12);
 
         controller->msgBoxPrinterID = BagUI_PrintStrBufferToWideMsgBox(controller);
         controller->itemUseTaskState = 1;
-        break;
+    } break;
     case 1:
-        if (Text_IsPrinterActive(controller->msgBoxPrinterID)) {
-            break;
-        }
-
-        if (JOY_NEW(PAD_BUTTON_A | PAD_BUTTON_B) || gSystem.touchPressed) {
-            String *string = MessageLoader_GetNewString(controller->bagStringsLoader, Bag_Text_TMHMContainedMove);
-
-            Window_FillTilemap(&controller->windows[BAG_UI_WINDOW_MSG_BOX_WIDE], 15);
-            StringTemplate_Format(controller->strTemplate, controller->stringBuffer, string);
-            String_Free(string);
-
-            controller->msgBoxPrinterID = BagUI_PrintStrBufferToWideMsgBox(controller);
-            controller->itemUseTaskState = 2;
-        }
-        break;
-    case 2:
         if (Text_IsPrinterActive(controller->msgBoxPrinterID) != FALSE) {
             break;
         }
 
         BagUI_ShowYesNoMenu(controller);
-        controller->itemUseTaskState = 3;
+        controller->itemUseTaskState = 2;
         break;
-    case 3: {
+    case 2: {
         u32 selected;
 
         if (CheckDialScroll_Menu(controller) == TRUE) {
