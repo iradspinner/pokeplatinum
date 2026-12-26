@@ -349,7 +349,7 @@ replace a slot:
 
 | Species | Method | Level | Conditions | Origin | On pick-list | Source |
 |---|---|---|---|---|---|---|
-| Spiritomb | static battle | 25 | put an Odd Keystone in the Hallowed Tower, then check the tower again (the script asks for a counter of 0 or more, so no Underground player is needed); once | vanilla | yes | `scripts_route_209.s` |
+| Spiritomb | static battle | 25 | put an Odd Keystone in the Hallowed Tower, then check the tower again (the script asks for a counter of 0 or more, so no Underground player is needed); once for each of the two Odd Keystones | vanilla | yes | `scripts_route_209.s` |
 
 ### Route 224
 

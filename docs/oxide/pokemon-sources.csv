@@ -41,7 +41,7 @@ Iron Ruins,scripts_iron_ruins.s,SPECIES_REGISTEEL,static battle,30,"the Iron Isl
 Newmoon Island,scripts_newmoon_island_forest.s,SPECIES_DARKRAI,static battle,50,"needs the Member Card for the Canalave sailor; in vanilla the Card was a Mystery Gift item, and here nothing gives it, so this is unreachable (Ian, 2026-12-25)",vanilla,yes
 Old Chateau,scripts_old_chateau_back_middle_west_room.s,SPECIES_ROTOM,static battle,35,"the TV in the Old Chateau, after Maylene's Cobble Badge, at night (20:00 to 04:00), once per day (FLAG_DAILY_BATTLED_OLD_CHATEAU_ROTOM)",base-rom,yes
 Rock Peak Ruins,scripts_rock_peak_ruins.s,SPECIES_REGIROCK,static battle,30,"the Route 228 Regi puzzle, post-game",vanilla,yes
-Route 209,scripts_route_209.s,SPECIES_SPIRITOMB,static battle,25,"put an Odd Keystone in the Hallowed Tower, then check the tower again (the script asks for a counter of 0 or more, so no Underground player is needed); once",vanilla,yes
+Route 209,scripts_route_209.s,SPECIES_SPIRITOMB,static battle,25,"put an Odd Keystone in the Hallowed Tower, then check the tower again (the script asks for a counter of 0 or more, so no Underground player is needed); once for each of the two Odd Keystones",vanilla,yes
 Snowpoint Temple,scripts_snowpoint_temple_b5f.s,SPECIES_REGIGIGAS,static battle,1,"at the bottom of Snowpoint Temple with Regirock, Regice and Registeel in the party; level 1",vanilla,yes
 Spear Pillar,scripts_spear_pillar_dialga.s,SPECIES_DIALGA,static battle,70,the story battle at the Spear Pillar,vanilla,yes
 Spear Pillar,scripts_spear_pillar_palkia.s,SPECIES_PALKIA,static battle,70,the story battle at the Spear Pillar,vanilla,yes
