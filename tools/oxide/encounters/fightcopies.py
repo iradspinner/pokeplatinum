@@ -38,7 +38,6 @@ import json
 import os
 import re
 
-from . import model
 from . import savecopies
 
 COPIES, RESULTS = "copies.jsonl", "results.jsonl"
@@ -46,10 +45,10 @@ NEW_FIGHT = 3               # readings outside a battle, a second each, before t
 
 
 def folder_for(save, save_path):
-    """This run's folder: beside the watched save, or in the repository's own
-    ignored folder while no save is set."""
+    """This run's folder: beside the watched save, or beside the OxiDex's
+    settings while no save is set."""
     at = os.path.dirname(os.path.abspath(save_path)) if save_path else \
-        os.environ.get("OXIDEX_FIGHTS") or os.path.join(model.repo_root(), "docs", "oxide", "encounters")
+        os.environ.get("OXIDEX_FIGHTS") or os.path.expanduser("~/.config/oxidex")
     return os.path.join(at, savecopies.FOLDER, f"{save['trainer_id']}-{save['secret_id']}", "fights")
 
 
