@@ -263,6 +263,15 @@ function teamPart(v) {
     <div class="six">${v.team.map(m => mon(m)).join("") || "No Pokémon yet."}</div>`);
 }
 
+// Whether the box from before a fight is safe, and never what was made of it:
+// that opens once the fight is over.
+function keptLine(v) {
+  const k = v.kept, inFight = v.battle && !v.battle.wild;
+  if (k.error) return `<p class="warnline">${esc(k.error)}</p>`;
+  if (!k.live) return `<p class="warnline">The game isn't being read live. Save in the game before each fight, or your box from before it is lost.</p>`;
+  return `<p class="dim">${!inFight ? "Your box is kept by itself as each fight starts." : k.this ? "Your box from before this fight is kept." : "Your box from before this fight isn't kept yet."}</p>`;
+}
+
 function fightPart(v) {
   const b = v.battle, f = b && !b.wild ? b : v.next;
   if (!f) return put("fight", `<h2>No mandatory fight is left.</h2>`);
@@ -280,7 +289,7 @@ function fightPart(v) {
   const rate = v.notes.find(n => n.what === "Last fight" && n.rated && !n.entry.rating);
   put("fight", `<div class="shead"><h2>${f === b ? "Fighting now" : "Next mandatory fight"}: ${esc(f.label)}</h2>
       <span class="dim">${esc(about)}</span>${rate ? `<a class="end" href="#notes">Rate ${esc(rate.label)}, the fight you just had</a>` : ""}</div>${b && b.wild ? `<p class="dim">In a wild battle: ${foes.map(x => `Lv ${x.level} ${esc(x.name)}`).join(", ")}</p>` : ""}
-    ${cards}
+    ${keptLine(v)}${cards}
     <div class="after"><span class="dim">Then</span>${v.after.map(x =>
       `<span class="pill ${x.kind === "boss" ? "boss" : ""}" title="${esc(x.place || "")}">${esc(x.label)} <span class="num dim">${x.ace}</span></span>`).join("") || "nothing"}
     ${v.optional.length ? `<span class="dim">Optional this split</span>${v.optional.map(x =>

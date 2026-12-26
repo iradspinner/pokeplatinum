@@ -3,7 +3,8 @@
     PYTHONPATH=. python3 -m tools.oxide.encounters.test_companion
 
 Every reading is test_savefile's save handed over as the game's, and the run
-file is a temporary one (OXIDEX_COMPANION), so nothing touches a real run.
+file is a temporary one (OXIDEX_COMPANION), as is the folder for the copies of
+each fight (OXIDEX_FIGHTS), so nothing touches a real run.
 The ratings and notes go to the same scratch folder (OXIDE_ALPHA_DIR).
 """
 import contextlib
@@ -92,6 +93,7 @@ def main():
     os.environ["OXIDEX_COMPANION"] = os.path.join(folder, "run.json")
     os.environ["OXIDEX_ITEMS"] = os.path.join(folder, "items.json")
     os.environ["OXIDE_ALPHA_DIR"] = folder
+    os.environ["OXIDEX_FIGHTS"] = folder
     ids = alpha._trainer_ids(ROOT)
 
     # The order file against the tree it is written from.

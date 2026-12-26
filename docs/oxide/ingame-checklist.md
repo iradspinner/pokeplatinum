@@ -45,6 +45,12 @@ many of his Pokemon it costs, is the alpha run's to say.
   you, and the Alpha tab shows the same rating and note on that boss's row.
   When this passes, the Alpha tab can leave the bar (the tracker's Scheduled
   list).
+- [ ] **OxiDex Live keeps your box before each fight** (2026-12-26). With the
+  page open: under the next fight it says "Your box is kept by itself as each
+  fight starts". In a trainer battle, a second or two in, it says "Your box
+  from before this fight is kept". Before the run counts on it, a thread opens
+  the copy of one such fight beside your save and finds the party and boxes as
+  they were.
 
 ## 2. The test kit ROM
 
