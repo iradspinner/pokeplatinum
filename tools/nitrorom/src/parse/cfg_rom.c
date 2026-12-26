@@ -60,6 +60,33 @@ static cfgresult cfg_rom_storagetype(rompacker *packer, string val, long line)
     return configok;
 }
 
+// Platinum Oxide: how fast the game reads its card, apart from the storage type.
+// PROM's wait before every 0x200 bytes is most of the time a read takes, and
+// MROM's faster timing is otherwise tied to ROMs of 64 MB and less. An emulator
+// keeps up with either. This comes after storage-type, which sets the same word.
+static cfgresult cfg_rom_readspeed(rompacker *packer, string val, long line)
+{
+    varsub(val, packer);
+    const strkeyval *match = &storagetypes[0];
+    for (; match->smatch.len > 0 && !strequ(val, match->smatch); match++);
+    if (match->smatch.len <= 0) {
+        configerr("expected either “MROM” or “PROM”, but found “%.*s”", fmtstring(val));
+    }
+
+    unsigned char *header = packer->header.source.buf;
+    putleword(header + OFS_HEADER_ROMCTRL_DEC, match->val == ST_MROM ? ROMCTRL_DEC_MROM : ROMCTRL_DEC_PROM);
+
+    if (packer->verbose) {
+        fprintf(
+            stderr,
+            "rompacker:configuration:rom: reading at the speed of %.*s\n",
+            fmtstring(val)
+        );
+    }
+
+    return configok;
+}
+
 static cfgresult cfg_rom_filltail(rompacker *packer, string val, long line)
 {
     varsub(val, packer);
@@ -121,6 +148,7 @@ static cfgresult cfg_rom_fillwith(rompacker *packer, string val, long line)
 // clang-format off
 static const keyvalueparser kvparsers[] = {
     { .key = string("storage-type"), .parser = cfg_rom_storagetype  },
+    { .key = string("read-speed"),   .parser = cfg_rom_readspeed    },
     { .key = string("fill-tail"),    .parser = cfg_rom_filltail     },
     { .key = string("fill-with"),    .parser = cfg_rom_fillwith     },
     { .key = stringZ,                .parser = NULL                 },
