@@ -75,7 +75,7 @@ found, what was done about it, and what was left alone and why.
 | 5 | Every enemy team on its own AI | no fault in the game |
 | 6 | Every species and form sent out, and the pictures of the 160 new ones looked at | Naclstack wears Bulbasaur's picture |
 | 7 | Every place a run can enter: its people, signs, finds and doors | no fault in the game |
-| 8 | One save from a new game to the Hall of Fame | RUN |
+| 8 | One save from a new game to the Hall of Fame | the Hall of Fame, every story fight won; it was set down past two puzzles, Galactic HQ's pads and doors and the ice out of Candice's gym, and both were then walked from the same save |
 | 9 | Every ruling held against the data | the finds and the held items above |
 | 10 | All the dialogue read beside its scripts, and the OxiDex against the ROM | the lines above; the OxiDex agrees |
 | 11 | The overnight reading of every boss | on Ian's PC, 2:30 am on 2026-12-26 |
