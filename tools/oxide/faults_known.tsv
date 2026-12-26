@@ -1,0 +1,58 @@
+# Faults test_faults.py already knows: rule, subject, why it still stands.
+useless-item	TRAINER_COLLECTOR_JAMAL NOCTOWL POWER_HERB	harmless; to fix in the patch after alpha 1 (found 2026-12-26)
+useless-item	TRAINER_DUMMY_109 HIPPOWDON SMOOTH_ROCK	harmless; to fix in the patch after alpha 1 (found 2026-12-26)
+names-missing	TRAINER_GALACTIC_GRUNT_LAKE_VALOR_3 MAGIKARP	a joke or a story, not his team
+names-missing	TRAINER_RUIN_MANIAC_KARL UNOWN	the ruins, not his team
+names-missing	TRAINER_FISHERMAN_ZACHARY MAGIKARP	a joke or a story, not his team
+names-missing	TRAINER_RUIN_MANIAC_GERALD ZUBAT	a joke about the cave
+names-missing	TRAINER_TUBER_HOLLY BUIZEL	the float, not her team
+tm-text	ITEM_HM03 6bd5840f	the move in other words
+tm-text	ITEM_TM10 520ec562	the move in other words
+tm-text	ITEM_TM69 40431269	the move in other words
+tm-text	ITEM_HM05 74da613a	the move in other words
+tm-text	ITEM_TM55 8398f7a3	the move in other words
+tm-text	ITEM_TM20 ef8e3c9f	the move in other words
+tm-text	ITEM_TM91 606d808b	the move in other words
+tm-text	ITEM_TM74 78f8a070	the move in other words
+tm-text	ITEM_TM81 b263bf6e	leaves out the high critical-hit ratio; to fix in the patch after alpha 1
+tm-text	ITEM_TM28 27f90d3e	the move in other words
+tm-text	ITEM_TM43 407079bf	the move in other words
+tm-text	ITEM_TM06 13c292e7	the move in other words
+tm-text	ITEM_TM23 c72eb226	the move in other words
+tm-text	ITEM_TM39 1659d445	the move in other words
+tm-text	ITEM_TM40 e48a90a9	the move in other words
+tm-text	ITEM_TM92 b7dafdc3	the move in other words
+tm-text	ITEM_TM71 4f21c5ef	the move in other words
+tm-text	ITEM_TM03 44833bc9	the move in other words
+tm-text	ITEM_TM36 0d17e88a	the move in other words
+tm-text	ITEM_TM50 0c6aea7b	the move in other words
+tm-text	ITEM_TM52 45916705	the move in other words
+tm-text	ITEM_TM84 92e575fd	the move in other words
+tm-text	ITEM_HM02 b437ea8d	the move in other words
+tm-text	ITEM_TM66 d0e937f8	the move in other words
+tm-text	ITEM_TM02 ead7eeb7	leaves out the high critical-hit ratio; to fix in the patch after alpha 1
+tm-text	ITEM_TM57 f8a9d213	the move in other words
+wide-line	unk_0345 pl_msg_00000345_00170 c4a30913	vanilla text, unchanged
+wide-line	battleground Battleground_Text_FantinaAskBattle2 f1ebf587	Palmer's line, cut at the box's edge; to fix in the patch after alpha 1
+wide-line	battleground Battleground_Text_FantinaIntro2 15a5ee2e	Palmer's line, cut at the box's edge; to fix in the patch after alpha 1
+wide-line	rowan_intro_tv_app RowanIntroTv_TextId 5abdbc70	vanilla text, on a screen of its own
+wide-line	unk_0332 pl_msg_00000332_00007 6b5bb77d	vanilla text, unchanged
+wide-line	unk_0653 pl_msg_00000653_00005 e421db60	vanilla text, the Wi-Fi Plaza, out of reach
+wide-line	unk_0653 pl_msg_00000653_00009 51d03cc6	vanilla text, the Wi-Fi Plaza, out of reach
+wide-line	unk_0653 pl_msg_00000653_00017 11c1345d	vanilla text, the Wi-Fi Plaza, out of reach
+wide-line	unk_0653 pl_msg_00000653_00021 ba189f1f	vanilla text, the Wi-Fi Plaza, out of reach
+wide-line	unk_0653 pl_msg_00000653_00023 2ab5066d	vanilla text, the Wi-Fi Plaza, out of reach
+wide-line	unk_0653 pl_msg_00000653_00027 6392d753	vanilla text, the Wi-Fi Plaza, out of reach
+wide-line	unk_0653 pl_msg_00000653_00028 b0b61e8a	vanilla text, the Wi-Fi Plaza, out of reach
+wide-line	ribbon_names RibbonDesc_Text_HoennChampion 09cb32cc	vanilla text, unchanged
+wide-line	ribbon_names RibbonDesc_Text_HoennChampion 81444742	vanilla text, unchanged
+wide-line	ribbon_names RibbonDesc_Text_HoennEffort 32bde043	vanilla text, unchanged
+wide-line	ribbon_names RibbonDesc_Text_PairAbility a1b8aedd	vanilla text, unchanged
+wide-line	ribbon_names RibbonDesc_Text_Downcast 6919efd8	vanilla text, unchanged
+wide-line	ribbon_names RibbonDesc_Text_History 9d248d0c	vanilla text, unchanged
+wide-line	ribbon_names RibbonDesc_Text_Legend a988e9d9	vanilla text, unchanged
+wide-line	unk_0010 pl_msg_00000010_00127 bfa55da1	vanilla text, unchanged
+wide-line	unk_0010 pl_msg_00000010_00277 26f72a77	vanilla text, unchanged
+wide-line	unk_0010 pl_msg_00000010_00290 fe6f4f05	vanilla text, unchanged
+wide-line	unk_0010 pl_msg_00000010_00296 fb38898a	vanilla text, unchanged
+wide-line	unk_0010 pl_msg_00000010_00301 7ab600ce	vanilla text, unchanged

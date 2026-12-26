@@ -87,6 +87,23 @@ done
 
 if [[ -z ${ENUMPROC:-} ]]; then echo "error: enumproc not specified!"; exit 1; fi
 
+# Platinum Oxide: the game reads a movement two bytes at a time, so one that
+# starts at an odd address never ends and the scene freezes. A text or a byte
+# placed before it does that, and `.balign 4, 0` in front of the label mends it.
+# Three scenes froze so for up to 90 days (Ian, 2026-12-26: stop the build).
+check_movements() {
+    local source="$1" object="$2" labels odd
+    labels=$(grep -oE '^[^@]*Apply[A-Za-z]*Movement[[:space:]][^@]*' "$source" | grep -oE '[A-Za-z_][A-Za-z0-9_]*[[:space:]]*$' | sort -u) || return 0
+    odd=$("$NM" "$object" | awk -v want="$labels" '
+        BEGIN { n = split(want, w, /[[:space:]]+/); for (i = 1; i <= n; i++) if (w[i] != "") use[w[i]] = 1 }
+        ($3 in use) && $1 ~ /[13579bdfBDF]$/ { printf " %s", $3 }')
+    if [[ -n "$odd" ]]; then
+        echo "error: $source: movement at an odd address, which freezes the scene:$odd. Put '.balign 4, 0' before it." >&2
+        return 1
+    fi
+}
+NM="${OBJCOPY%objcopy*}nm"
+
 for script_file in "${SCRIPT_FILES[@]}" ; do
     script_fname=${script_file##*/}
     script_noext=${script_fname%.*}
@@ -104,6 +121,7 @@ for script_file in "${SCRIPT_FILES[@]}" ; do
     $AS $MD -E -x assembler-with-cpp "${INCLUDE_ARGS[@]}" "$script_file" \
         | $ENUMPROC \
         | $AS -x assembler-with-cpp ${AS_FLAGS[@]+"${AS_FLAGS[@]}"} -o "$script_obj" -c -
+    if ! check_movements "$script_file" "$script_obj"; then rm -f "$script_obj" "$script_bin"; exit 1; fi
     $OBJCOPY -O binary --file-alignment 4 "$script_obj" "$script_bin"
     $LD "$script_obj" -o "$script_obj.dummy"
     rm "$script_obj" "$script_obj.dummy"

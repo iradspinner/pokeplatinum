@@ -24,6 +24,9 @@
 #      repo then prints the ROM's SHA-1, which should match the copy.
 #   5. Start the quick re-read of every boss (plwatch quick), if the landing
 #      can change a fight.
+#   6. Write how long the landing took on it, as a git note (refs/notes/landings),
+#      which the weekly check reads, so a gate that grows is seen early (Ian,
+#      2026-12-26). No commit changes, so the ROM keeps its name.
 # From 2026-09-23 to 2026-09-29 the build ran on GitHub, because the old CPU
 # could not build. The new CPU builds the same ROM byte for byte, and GitHub
 # Actions in the private repos are off for good (Ian, 2026-10-01).
@@ -98,7 +101,9 @@ fi
 HEAD_SHORT="$(git rev-parse --short=9 HEAD)"
 LOG="$(mktemp "${TMPDIR:-/tmp}/merge-branch-$HEAD_SHORT.XXXX.log")"
 say "building $HEAD_SHORT here and running the gate (log: $LOG)"
+GATE_START=$SECONDS
 bash tools/oxide/integrate.sh --verify-only "${SCOPE[@]}" >"$LOG" 2>&1 9>&-; GATE_RC=$?
+GATE_SECONDS=$((SECONDS - GATE_START))
 grep -E '^(FAIL|WARN)|^scope:|every count|^passed:|^failed:|^not needed:' "$LOG"
 [ $GATE_RC -eq 0 ] || die "the gate failed (log above); oxide is merged locally but not pushed"
 ROM="$HOME/oxide-playtest/pokeplatinum-oxide-$HEAD_SHORT.nds"
@@ -112,6 +117,15 @@ if [ $PUSH -eq 0 ]; then
 fi
 git push -q origin oxide || die "could not push oxide"
 say "pushed oxide at $(git rev-parse --short=9 HEAD)"
+
+# How long it took. Losing a note loses one line of the weekly page, so nothing
+# here can fail a landing that is already pushed.
+KIND="$(sed -n 's/^scope: \(everything but\|everything\|[0-9]* files changed\).*/\1/p' "$LOG" | head -n 1)"
+case "$KIND" in "everything but") KIND="game" ;; everything) KIND="full" ;; *) KIND="tools" ;; esac
+NOTE="landing: $SECONDS s, gate and build $GATE_SECONDS s, $(sed -n 's/^passed: *//p' "$LOG") checks, $KIND"
+git fetch -q origin +refs/notes/landings:refs/notes/landings 2>/dev/null
+git notes --ref=landings add -f -m "$NOTE" HEAD && git push -q origin refs/notes/landings \
+    && say "$NOTE" || say "the landing's time was not noted: $NOTE"
 
 # The bosses on what just landed, before against after, in the background
 # (Ian, 2026-12-24). It works in a worktree of its own, reads nothing when the
