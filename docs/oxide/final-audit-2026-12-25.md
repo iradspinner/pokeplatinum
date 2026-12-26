@@ -25,6 +25,8 @@ found, what was done about it, and what was left alone and why.
 | Five trainers named a Pokemon they no longer have | their lines |
 | Ten finds on Route 224 and four in Victory Road that the sweep of 2026-12-22 had left, both dragon orbs, and four weather rocks | removed; the rocks are Star Pieces |
 | Fourteen ordinary trainers' Pokemon with a held item that did nothing | an item that works, never two alike on a team |
+| Naclstack wore Bulbasaur's picture in battle, and its box icon was orange | its own pictures, sent by Ian; the icon takes Nacli's colours |
+| Spiritomb came out of Route 209's Hallowed Tower as soon as the Odd Keystone was in it, before Maylene | the tower's script: the stone still restores it, and nobody comes out (Ian's pick, 2026-12-26) |
 
 ## Left alone, by Ian's earlier word
 
@@ -34,6 +36,9 @@ found, what was done about it, and what was left alone and why.
 
 ## Left for after alpha 1
 
+- Whether, when and at what level Spiritomb comes out of the Hallowed Tower. Its
+  battle is still in Route 209's script, at `Route209_0220`, and
+  `test_step0.py`, `test_step2.py` and `availability-plan.json` hold it as shut.
 - Mr. Goods in Hearthome City still gives Underground goods, which nobody can use.
 - Praise for things that left: vitamins on the TV show Rate That Name Change, the
   Battle Tower and the Frontier (Black Belt Gregory, Ace Trainer Natasha), Focus
@@ -73,7 +78,7 @@ found, what was done about it, and what was left alone and why.
 | 3 | The battle kit's 277 checks, all 384 made-save checks, 45 road crossings | no fault in the game |
 | 4 | Every move, ability and held item, in single and double battles | no fault in the game |
 | 5 | Every enemy team on its own AI | no fault in the game |
-| 6 | Every species and form sent out, and the pictures of the 160 new ones looked at | Naclstack wears Bulbasaur's picture |
+| 6 | Every species and form sent out, and the pictures of the 160 new ones looked at | Naclstack wore Bulbasaur's picture |
 | 7 | Every place a run can enter: its people, signs, finds and doors | no fault in the game |
 | 8 | One save from a new game to the Hall of Fame | the Hall of Fame, every story fight won; it was set down past two puzzles, Galactic HQ's pads and doors and the ice out of Candice's gym, and both were then walked from the same save |
 | 9 | Every ruling held against the data | the finds and the held items above |
