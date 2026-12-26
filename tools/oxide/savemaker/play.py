@@ -367,13 +367,13 @@ class Game:
     def step(self, way, run=False):
         """One tile. False when something stood in the way or took over. The
         Cycling Road rolls down whoever lets go, so there the next step
-        follows at once."""
+        follows at once. The deepest snow holds a step for over a second."""
         from desmume.controls import Keys, keymask
         before, mask = self.where(), keymask(getattr(Keys, "KEY_" + way.upper()))
         mask |= keymask(Keys.KEY_B) if run else 0
         self.emu.input.keypad_add_key(mask)
         moved = False
-        for _ in range(12):
+        for _ in range(20):
             self.run(4)
             if self.where() != before:
                 moved = True
