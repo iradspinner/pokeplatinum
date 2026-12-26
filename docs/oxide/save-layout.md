@@ -267,9 +267,19 @@ Element 7's items broke that for three pockets, so they grew:
 
 | Pocket | Kinds of item | Was | Is |
 |---|---|---|---|
-| Items | 187 (the Ice Stone, 2026-09-28, and the Heavy-Duty Boots, 2026-12-24, took the two spare, so the next item needs a bigger pocket and a fresh start) | 165 | 187 |
+| Items | 187 (the Ice Stone, 2026-09-28, and the Heavy-Duty Boots, 2026-12-24, took the two spare; see below for why the next item still fits) | 165 | 187 |
 | Medicine | 61 | 40 | 63 |
 | Berries | 65 | 64 | 65 |
+
+A new kind of item for the Items pocket does not need a bigger pocket or a
+fresh start (counted on 2026-12-26). `Pocket_FindSlotToAddItem` puts an item
+in the first free slot, whatever its id, so the pocket is full only once one
+player owns 187 kinds. At most 166 can be had: 140 with a known source, and
+26 more that a script, a shop, a hidden spot or a wild Pokemon's held item so
+much as names. That leaves at least 21 slots free. The kinds nobody can get
+include the Choice items, the Focus Sash, the weather rocks and the Power
+items; trainers hold some of them, but cannot be stolen from. Giving the
+player one of these uses up one of the 21, as a new item does.
 
 The `Bag` struct is 184 bytes bigger (1,908 to 2,092). It is the fourth
 entry of `SAVE_BLOCK_ID_NORMAL`, so every entry after it moves, which is
