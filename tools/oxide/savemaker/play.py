@@ -350,12 +350,11 @@ class Game:
     def settle(self, frames=600):
         """Runs until the player is free, or gives up. True when free. A player
         stuck in Route 212's deep mud turns left and right to climb out of it."""
-        for _ in range(frames // 10):
+        for i in range(frames // 10):
             if self.free():
                 return True
             if self.in_mud():
-                self.press("left", after=4)
-                self.press("right", after=4)
+                self.press(("left", "right")[i % 2], hold=2, after=0)
             self.run(10)
         return self.free()
 
