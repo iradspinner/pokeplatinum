@@ -936,8 +936,8 @@ def _play_leg(ns, runs, looks, procs, back):
                 papers[n] = pickle.load(fh)
         t0 = time.time()
         _JOB.update(paper=papers, runs=runs, hard=hard, ns=ns, boss=boss, looks=looks)
-        with multiprocessing.get_context("fork").Pool(procs) as p:
-            opts = p.map(_options_job, range(len(runs)), chunksize=1)
+        with plplan.fork_pool(procs, plplan.ROOM) as p:
+            opts = p.map(_options_job, range(len(runs)))
         # The runs' members, each Pokemon with its four moves once.
         shared, records = {}, []
         for o in opts:
@@ -958,8 +958,8 @@ def _play_leg(ns, runs, looks, procs, back):
         for st, _t, _f in states.values():
             plengine.prepare(st)
         _JOB.update(options=opts, states=states)
-        with multiprocessing.get_context("fork").Pool(procs, maxtasksperchild=4) as p:
-            got = p.map(_leg_job, range(len(runs)), chunksize=1)
+        with plplan.fork_pool(procs, plplan.ROOM) as p:
+            got = p.map(_leg_job, range(len(runs)))
         back.send((got, {"options": round(t1 - t0, 1), "states": round(t2 - t1, 1), "play": round(time.time() - t2, 1),
                          "pokemon": len(records)}))
     except BaseException as e:          # shown in the parent, which stops there
@@ -1124,8 +1124,9 @@ def papers(numbers, procs, only=None, plain=False):
                     own = own._replace(gender=own.gender if gendered(own.species) else usual(own.species))
                     wanted.setdefault(identity(own), own)
         todo.append((n, wanted))
-    with multiprocessing.get_context("fork").Pool(procs, maxtasksperchild=1) as p:
-        for _ in p.imap_unordered(_paper_job, todo, chunksize=1):
+    # A worker is replaced after each fight: it holds the whole box's answers.
+    with plplan.fork_pool(procs, 1) as p:
+        for _ in p.imap(_paper_job, todo):
             pass
 
 
