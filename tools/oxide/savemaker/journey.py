@@ -354,7 +354,7 @@ class Journey:
         moved = {tuple(at[:2]): people[i]["id"] for i, at in self.game.objects().items()
                  if i < len(people) and people[i]["trainer_type"] != "TRAINER_TYPE_NONE"
                  and "WALK" not in people[i]["movement_type"] and at[:2] != (people[i]["x"], people[i]["z"])}
-        close = [t for t in moved if abs(t[0] - here[0]) + abs(t[1] - here[1]) == 1]
+        close = [t for t in moved if abs(t[0] - here[0]) + abs(t[1] - here[1]) <= 2]
         if not close or self.corks[name] > 1:
             return False
         for there, _, how in self.ways(name, here):
