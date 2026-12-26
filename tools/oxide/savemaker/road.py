@@ -297,13 +297,16 @@ class Road:
         """Walks to any tile of goal. True on arrival, or once a door or a
         border has led off the map from beside one."""
         self.tried = set()
-        goal, home, patience = set(goal), self.game.where()[0], 2
+        goal, home, patience, been = set(goal), self.game.where()[0], 2, collections.Counter()
         for _ in range(limit):
             if not self.game.free():
                 self.busy()
             here = self.game.where()
             if here[1:] in goal or here[0] != home:
                 return True
+            been[here] += 1
+            if been[here] > 20:
+                return False            # round and round, as on a gym's ice
             self.around()
             way = self.plan(goal)
             if way is None and (self.push(goal) or self.tread() or self.through()):
