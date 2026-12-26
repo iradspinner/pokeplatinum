@@ -258,13 +258,27 @@ class Game:
                                                      livegame.FACING[ram.get(at + livegame.OBJECT_FACING, "i") & 3])
         return out
 
-    def player(self, field):
-        """A word of the player's own map object."""
+    def person(self, local):
+        """Where somebody's map object is in memory, by their local id."""
         ram = self.ram()
         manager = ram.get(ram.get(symbol("sFieldSystem"), "I") + FIELD_OBJECTS, "I")
         first = ram.get(manager + MANAGER_OBJECTS, "I")
-        return next((ram.get(at + field, "I") for at in range(first, first + 80 * OBJECT_SIZE, OBJECT_SIZE)
-                     if ram.get(at, "I") & 1 and ram.get(at + OBJECT_ID, "I") == 255), None)
+        return next((at for at in range(first, first + 80 * OBJECT_SIZE, OBJECT_SIZE)
+                     if ram.get(at, "I") & 1 and ram.get(at + OBJECT_ID, "I") == local), None)
+
+    def player(self, field):
+        """A word of the player's own map object."""
+        at = self.person(255)
+        return at and self.ram().get(at + field, "I")
+
+    def lift(self, local):
+        """Puts the player on the same floor as somebody, where one tile has two."""
+        me, them, y = self.person(255), self.person(local), livegame.OBJECT_X + 4
+        memory = self.emu.memory.unsigned
+        for field in (y - 12, y, y + 12):           # MapObject.yPrev, .y and .pos.y
+            for i in range(4):
+                memory[me + field + i] = memory.read_byte(them + field + i)
+        self.run(10)
 
     def followers(self):
         """Local ids of partners walking behind the player, who step aside."""
