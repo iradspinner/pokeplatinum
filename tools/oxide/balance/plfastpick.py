@@ -5,8 +5,10 @@ candidate on the same dice as the others, and what wins more stays. The steps,
 each spread over a pool of workers:
 
 1. The race (race). The screen's top sixes play a few fights each, the weak
-   half drops out, and the strong ones breed by swapping one member, for a few
-   generations.
+   half drops out, and new ones are bred for ten generations. What every six
+   so far won says what each catch adds to a six (Learned): half of the new
+   ones are the catches that look best together, half are a strong six with
+   one catch swapped for a better-looking one.
 2. The tuning (tune), for the best few sixes. At positions the six really
    reaches, every other move each member could know is tried for a turn. The
    most promising sets, then the held items, then the lead, each play whole
@@ -42,7 +44,7 @@ import numpy as np
 from . import fightai, fightsim as fs, plfast, plfastlearn, plplan, plteam
 
 BATCH = 12                   # fights a job plays, whatever the number of workers
-RACE = dict(top=20, first=((4, 16), (10, 8)), new=((4, 10), (10, 6)), breed=20, generations=5,
+RACE = dict(top=20, first=((4, 16), (10, 8)), new=((4, 10), (10, 6)), breed=20, generations=10, learned=0.5,
             last=((48, 3), (80, 3)), keep=8, step=4)
 LEAD_LOOKS = 24              # looks spread over the openings to pick a race fight's lead
 SIXES = 2                    # the race's best, tuned and practised
@@ -57,6 +59,7 @@ PRACTICES = 8                # practice runs for each six
 JOINED = 4                   # and how many of them, the best, become one player
 REAL, UNLUCKY = 75, 25
 PROVED = 96                  # fights that tell the joined players and the shared one apart
+STAY = 0.01                  # what a new player must beat an earlier reading's by to take its place
 PROOF = 900_000              # the dice that tell practice runs apart start here, and the reading's own
 REAL_DICE, UNLUCKY_DICE = 3_000_000, 4_000_000
 
@@ -182,12 +185,63 @@ class _Racer:
         return collections.Counter(r[3] for r in self.rows).most_common(1)[0][0]
 
 
-def race(st, sixes, slots, moves, pool, seed=0, log=print, how=RACE, job=_race_job, make=None):
+class Learned:
+    """What each catch adds to a six, judged from every six the race has
+    played: a straight line through their worths, with one term for each catch
+    and one for the six's score on paper. A catch seen in few sixes stays
+    unsure, and guess() draws each catch's worth from what it could still be,
+    so an untried catch gets its turn and a poor one drops out."""
+    CATCH, PAPER = 0.10, 0.10        # how far a catch, or a good score on paper, may move a six's worth
+    FIGHT, MISFIT = 0.16, 0.004      # the spread of one fight's worth, and of a six about the line
+
+    def __init__(self, field, slots, seed):
+        self.field, self.slots, self.rng = field, slots, np.random.default_rng(seed)
+        self.at = {s: i for i, s in enumerate(slots.slots)}
+
+    def paper(self, slots):
+        return self.slots.best(slots)[0]
+
+    def learn(self):
+        """The line through the sixes played so far, and how unsure it is."""
+        teams = [t for t, r in self.field.items() if r.rows]
+        paper = np.array([self.paper([self.slots.slot_of[k] for k in t]) for t in teams])
+        self.mean, self.spread = paper.mean(), paper.std() + 1e-9
+        X = np.zeros((len(teams), len(self.at) + 2))
+        for row, t in zip(X, teams):
+            row[[self.at[self.slots.slot_of[k]] for k in t]] = 1
+        X[:, -2], X[:, -1] = (paper - self.mean) / self.spread, 1
+        sure = 1 / (self.FIGHT / np.array([len(self.field[t].rows) for t in teams]) + self.MISFIT)
+        prior = np.diag([self.CATCH ** -2] * len(self.at) + [self.PAPER ** -2, 1e-4])
+        cov = np.linalg.inv(X.T @ (X * sure[:, None]) + prior)
+        self.line, self.unsure = cov @ (X.T @ (sure * [self.field[t].worth() for t in teams])), np.linalg.cholesky(cov)
+
+    def guess(self):
+        """One draw of what each catch, and a good score on paper, could be worth."""
+        return self.line + self.unsure @ self.rng.standard_normal(len(self.line))
+
+    def ranked(self, guess):
+        """The catches, best first by this guess."""
+        return [self.slots.slots[i] for i in np.argsort(-guess[:len(self.at)], kind="stable")]
+
+    def sixes(self):
+        """Sixes of catches that look best together by one guess, best first."""
+        guess = self.guess()
+        good = self.ranked(guess)[:12]
+        adds = lambda six: sum(guess[self.at[s]] for s in six)
+        likely = sorted(itertools.combinations(good, min(6, len(good))), key=adds, reverse=True)[:16]
+        return sorted(likely, key=lambda six: adds(six) + guess[-2] * (self.paper(six) - self.mean) / self.spread, reverse=True)
+
+
+def race(st, sixes, slots, moves, pool, seed=0, log=print, how=RACE, job=_race_job, make=None, begin=()):
     """[the race's best sixes as Setups, best first]. `slots` (plteam.Slots)
     keeps a catch's versions from sharing a six, `moves` are the screen's four
-    for each member. A run of fights (plleague) hands in its own `job`, and
-    `make`, which readies a six for it."""
+    for each member. Where `how` has "learned", that share of a generation's
+    sixes are what the race has learned to expect most of (Learned), and the
+    swaps go by it too. `begin` holds Setups that run from the start as they
+    are: an earlier reading's six. A run of fights (plleague) hands in its own
+    `job`, and `make`, which readies a six for it."""
     rng, field = random.Random(seed), {}
+    learned = Learned(field, slots, seed) if how.get("learned") else None
     keys = slots.keys
     make = make or (lambda team: with_items(st, team, {k: moves[k] for k in team}))
     name = lambda k: plteam.member_name(st["pokemon"][k])
@@ -209,6 +263,8 @@ def race(st, sixes, slots, moves, pool, seed=0, log=print, how=RACE, job=_race_j
             racers = sorted(racers, key=lambda r: -r.worth())[:keep]
         return racers
 
+    for setup in begin:
+        field[setup.team] = _Racer(setup)
     for six in sixes[:how["top"]]:
         add(six)
     best = halve(list(field.values()), how["first"])
@@ -220,13 +276,31 @@ def race(st, sixes, slots, moves, pool, seed=0, log=print, how=RACE, job=_race_j
                 seen[k].append(r.worth())
         good = sorted(seen, key=lambda k: -np.mean(seen[k]))[:20]
         new = []
+        if learned:
+            learned.learn()
+            share = int(how["breed"] * how["learned"])
+            for _ in range(6 * share):
+                if len(new) >= share:
+                    break
+                six = next((t for t in map(slots.team, learned.sixes()) if t not in field
+                            and not plteam.overspent(st, [slots.cost[k] for k in t])), None)
+                if six:
+                    new.append(add(six))
         for _ in range(400):
             if len(new) >= how["breed"]:
                 break
             team = list(rng.choice(best[:6]).setup.team)
             out = rng.randrange(len(team))
-            into = rng.choice(slots.slots) if rng.random() < 0.6 else slots.slot_of[rng.choice(good)]
             rest = [slots.slot_of[k] for i, k in enumerate(team) if i != out]
+            if learned and rng.random() < 0.7:
+                had = {*rest, slots.slot_of[team[out]]}
+                into = next((s for s in learned.ranked(learned.guess()) if s not in had), None)
+                if into is None:
+                    break
+            elif learned or rng.random() < 0.6:
+                into = rng.choice(slots.slots)
+            else:
+                into = slots.slot_of[rng.choice(good)]
             if into in rest or into == slots.slot_of[team[out]]:
                 continue
             six = slots.team(rest + [into])
@@ -471,15 +545,26 @@ def _ability_changes(st, setup):
     return [c for c in out if not too_many(st, c)]
 
 
+def _stock(st, team):
+    """({type: booster}, {item: copies}) the run has for this six."""
+    stock = st.get("item_stock") or fs.player_items(st["split"])
+    boosters = fs.boosters_for(stock, [st["pokemon"][k] for k in team])
+    return boosters, dict({it: 1 for it in boosters.values()},
+                          **{it: stock.get(it, 0) for it in ("Leftovers", "Sitrus Berry", "Macho Brace")})
+
+
+def has_items(st, setup):
+    """Whether the run has every item this six holds."""
+    _boosters, count = _stock(st, setup.team)
+    return all(n <= count.get(it, 0) for it, n in collections.Counter(filter(None, setup.held)).items())
+
+
 def _item_changes(st, setup):
     """Every item the run has, on each member it could help: the booster of
     each type it attacks with, and the Leftovers, Sitrus Berry and Macho Brace.
     A copy another member holds is swapped with its own, and one a member
     evolved holding is gone."""
-    stock = st.get("item_stock") or fs.player_items(st["split"])
-    boosters = fs.boosters_for(stock, [st["pokemon"][k] for k in setup.team])
-    count = dict({it: 1 for it in boosters.values()},
-                 **{it: stock.get(it, 0) for it in ("Leftovers", "Sitrus Berry", "Macho Brace")})
+    boosters, count = _stock(st, setup.team)
     out = []
     for i, k in enumerate(setup.team):
         types = {fs.move(m).type for m in setup.moves[i] if fs.move(m).damaging()}
@@ -648,11 +733,16 @@ def _start(st, keys, boss_keys, flags, pools):
 
 
 def search(st, keys, boss_keys, flags, procs=None, out_dir=None, seed=0, sixes=None, log=print, race_how=None,
-           rounds=TUNE_ROUNDS, practice=None, keep=SIXES, in_c=True):
+           rounds=TUNE_ROUNDS, practice=None, keep=SIXES, in_c=True, last=None):
     """One fight on one box, start to finish: {"winner", "winner_keys",
     "moves", "items", "lead", "real", "unlucky", "rows", "tuned", "minutes"
-    ...}. `sixes` replaces the screen's top sixes. The fights are played in C
-    (plengine) unless `in_c` is off or this machine has no compiler."""
+    ...}. `sixes` replaces the screen's top sixes. `last` is an earlier
+    reading's player, with its "worth" then: its six races beside them, and it
+    stands against the new ones as it is, so a good six once found is never
+    lost and a fight that has not changed only reads better. Where it now
+    plays otherwise, the fight has changed, and its six is practised again
+    too. The fights are played in C (plengine) unless `in_c` is off or this
+    machine has no compiler."""
     from . import plengine                           # it reads this module
     t0 = time.time()
     quick = plengine.start() if in_c else plengine.stop()
@@ -669,31 +759,45 @@ def search(st, keys, boss_keys, flags, procs=None, out_dir=None, seed=0, sixes=N
     took = {"screen": time.time() - t0}
     with plplan.fork_pool(procs or plplan.pool_size()) as pool:
         t = time.time()
-        raced = race(st, [list(s) for s in sixes or top], slots, moves, pool, seed, log, race_how or RACE)
+        raced = race(st, [list(s) for s in sixes or top], slots, moves, pool, seed, log, race_how or RACE,
+                     begin=[last["setup"]] if last else [])
+        raced = [s for s in raced if not last or s.team != last["setup"].team][:keep]
         took["race"] = time.time() - t
         t = time.time()
         with ThreadPoolExecutor(keep) as each:
             tuned = list(each.map(lambda i: tune(st, raced[i], pool, i + 10 * seed, rounds, log),
-                                  range(min(keep, len(raced)))))
+                                  range(len(raced))))
         took["tuning"] = time.time() - t
     # The six are tuned side by side from threads, which only a Pool takes. A
     # practice leaves its worker large, so from here on the workers are ones
     # that are replaced, forked with no thread left beside them.
     with plplan.fork_pool(procs or plplan.pool_size(), room=plplan.ROOM) as pool:
-        t = time.time()
+        t, dice = time.time(), proof_dice()
+
+        def prove(runs):
+            proof = pool.map(_read_job, [(r, d, "real") for r in runs for d in dice])
+            for i, r in enumerate(runs):
+                r["worth"] = float(np.mean([x["worth"] for rows in proof[i * len(dice):(i + 1) * len(dice)] for x in rows]))
+        if last:
+            then, last = last.get("worth"), dict(last, rounds=[], seconds=0.0)
+            prove([last])
+            changed = then is None or abs(last["worth"] - then) > 0.001
+            log(f"  the last reading's player: worth {last['worth']:.3f}" + (f", {then} then" if changed else ", as then"))
+            if changed:
+                tuned.append((last["setup"], last["tuned"]))
         jobs = [(s, 100 * seed + i, 4 * BATCH, practice or {}) for s, _c in tuned for i in range(PRACTICES)]
         got = pool.map(_practice_job, jobs)
         runs = [joined(got[i:i + PRACTICES]) for i in range(0, len(got), PRACTICES)]
         runs += [{"setup": s, "weights": [], "hints": {}, "rounds": [], "seconds": 0.0} for s, _c in tuned]
-        dice = proof_dice()
-        proof = pool.map(_read_job, [(r, d, "real") for r in runs for d in dice])
-        for i, r in enumerate(runs):
-            r["worth"] = float(np.mean([x["worth"] for rows in proof[i * len(dice):(i + 1) * len(dice)] for x in rows]))
+        prove(runs)
+        for r in runs:
             log(f"  {'practised' if r['weights'] else 'shared player on'} {', '.join(name(k) for k in r['setup'].team)}: "
                 f"worth {r['worth']:.3f}, {r['seconds']:.0f} s of a core")
         took["practice"] = time.time() - t
-        player = max(runs, key=lambda r: r["worth"])
-        win, changes = next((s, c) for s, c in tuned if s == player["setup"])
+        player = max(runs, key=lambda r: r["worth"], default=last)      # a small box may hold no other six
+        if last and last["worth"] + STAY >= player["worth"]:
+            player = last
+        win, changes = player["setup"], last["tuned"] if player is last else next(c for s, c in tuned if s == player["setup"])
         t = time.time()
         rows = read_all(pool, player, REAL, REAL_DICE, "real")
         hard = read_all(pool, player, UNLUCKY, UNLUCKY_DICE, "unlucky")
@@ -709,6 +813,7 @@ def search(st, keys, boss_keys, flags, procs=None, out_dir=None, seed=0, sixes=N
             "moves": {name(k): list(m) for k, m in zip(win.team, win.moves)},
             "items": {name(k): it for k, it in zip(win.team, win.held) if it},
             "real": real, "unlucky": unlucky, "tuned": changes, "setup": win._asdict(),
+            "worth": round(player["worth"], 4), "kept": player is last,
             "each": {"real": by_fight(rows), "unlucky": by_fight(hard)},
             "rows": [(r["won"], r["deaths"], r["won"] and not r["deaths"], r["faints"]) for r in rows],
             "practice": [{"six": [name(k) for k in r["setup"].team], "practised": bool(r["weights"]),

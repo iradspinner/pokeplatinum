@@ -144,6 +144,7 @@ import random
 import subprocess
 import sys
 import time
+import zlib
 
 from . import plthreads  # noqa: F401  (one numpy thread per process, before anything loads numpy)
 from ..encounters import alpha, calc_trainers as encounter_items, model as encounter_model, pokedex
@@ -915,14 +916,60 @@ def setup(run, slug, seed, spares=True):
                 built=built, stock=stock)
 
 
-def read_box(run, slug, seed, procs, old=False, alone=False, in_c=True):
+def use(r):
+    """What tells this member from any other of its box, in a box rolled again."""
+    return {"area": r["area"], "caught": r["caught"], "hold": r.get("hold") or {}, "take": r.get("take") or {},
+            "swapped": bool(r.get("swapped"))}
+
+
+def is_use(r, u):
+    """Whether this member is that use of its catch. Runs from before the
+    Ability Capsules (2026-12-25) do not say whether its ability was swapped,
+    and none was."""
+    return use(r) == {"swapped": False, **{k: u[k] for k in use(r) if k in u}}
+
+
+def earlier(run, slug, seed, st, keys, recs, foes):
+    """The player an earlier run left for this fight on this box, for the
+    fast search to start from (plfastpick.search's `last`), where the box
+    still has every member with every move; else None. Where the run no longer
+    has its items, it holds what the scorer's own rule hands out. One search
+    does not always find a box's best six, nor one practice play it best."""
+    from . import plfastpick
+    at = box_dir(run, slug, seed)
+    if not os.path.exists(os.path.join(at, "result.json")):
+        return None
+    with open(os.path.join(at, "result.json")) as fh:
+        was = json.load(fh)
+    if was.get("how") != FAST or len(was["foes"]) != foes:
+        return None
+    player = plfastpick.load_player(os.path.join(at, "player.npz"))
+    setup = player["setup"]
+    # A member and its version with spare TMs are one use, told apart by label.
+    team = tuple(next((k for same in (True, False) for k, r in zip(keys, recs) if is_use(r, u)
+                       and (r["label"] == u["label"]) == same and set(four) <= set(st["moves"][k])), None)
+                 for u, four in zip(was["chosen"], setup.moves))
+    # A network knows its six by their order, which is the box's own.
+    if None in team or list(team) != sorted(set(team), key=keys.index):
+        return None
+    setup = setup._replace(team=team)
+    if not plfastpick.has_items(st, setup):
+        setup = plfastpick.with_items(st, team, dict(zip(team, setup.moves)), setup.lead)
+    if plfastpick.too_many(st, setup):
+        return None
+    worth = was["worth"] if "worth" in was else max(p["worth"] for p in was["practice"])
+    return dict(player, setup=setup, tuned=was["tuned"], worth=worth)
+
+
+def read_box(run, slug, seed, procs, old=False, alone=False, in_c=True, start=None):
     """One fight on one box: the team search and its winner's reading for a
     boss, the blind reading for an Ace Trainer; its result.json, whose
     "chosen" (the boss's six, uses) the seed's later fights are built from.
     The fast search (plfastpick) picks a boss's six and reads it, in C if
     `in_c`; with `old`, the team search and the play-out planner do. With
     `alone`, the box is built as if no earlier fight had been read, so that
-    two runs read the same box."""
+    two runs read the same box. `start` names an earlier run whose
+    player the fast search starts from (earlier)."""
     out_dir = box_dir(run, slug, seed)
     path = os.path.join(out_dir, "result.json")
     if os.path.exists(path):
@@ -951,8 +998,13 @@ def read_box(run, slug, seed, procs, old=False, alone=False, in_c=True):
         result.update(how="blind", real=real, unlucky=unlucky, faints_to=faints_to, fainted=fainted, chosen=[])
     elif not old:
         from . import plfastpick
-        got = plfastpick.search(st, keys, boss_keys, flags, procs=procs, out_dir=out_dir, seed=seed if seed != PLANNED else 0,
-                                in_c=in_c)
+        dice, last = seed if seed != PLANNED else 0, None
+        if start:                                    # a search of its own each night, not the last one's over again
+            dice += 10 * (zlib.crc32(run.encode()) % 20)
+            last = earlier(start, slug, seed, st, keys, recs, len(boss_keys))
+            if not last:
+                print(f"  {start} left no player this box can still field", flush=True)
+        got = plfastpick.search(st, keys, boss_keys, flags, procs=procs, out_dir=out_dir, seed=dice, in_c=in_c, last=last)
         win, rows = got["winner_keys"], got.pop("rows")
         got.pop("minutes")
         result.update(got, how=FAST, faints_to=plteam.losing_enemies(rows), fainted=plstudy.fainted(rows),
@@ -1118,7 +1170,8 @@ def forked(run, slug, seed, procs, how, log):
     def job():
         for fd in (1, 2):
             os.dup2(log.fileno(), fd)
-        read_box(run, slug, seed, procs, False, "--alone" in how, "--python" not in how)
+        start = how[how.index("--start") + 1] if "--start" in how else None
+        read_box(run, slug, seed, procs, False, "--alone" in how, "--python" not in how, start)
     proc = multiprocessing.get_context("fork").Process(target=job)
     proc.start()
     return proc
@@ -1132,7 +1185,7 @@ def run_all(run, todo, parallel, procs, how=()):
     on one that failed cannot be read and is left for the next run. In an old
     run a boss's later boxes also wait for its first, whose failure only
     costs them its networks. `how` is passed on to each job (--old, --alone,
-    --python, --tune)."""
+    --python, --tune, --start and its run)."""
     old = "--old" in how
     if any(r["kind"] != ACE and (r["how"] == OLD) != old for rs in results(run).values() for r in rs):
         raise SystemExit(f"run {run} holds readings by the {'fast' if old else 'old'} search, on another scale: "
@@ -1460,13 +1513,16 @@ def main(argv=None):
                    help="play in Python, some fifteen times slower: for when the C cannot be written")
     p.add_argument("--alone", action="store_true",
                    help="build each box as if no earlier fight had been read, so two runs read the same box")
+    p.add_argument("--start", metavar="RUN", help="an earlier run, whose six and player for each box the search starts from")
     p.add_argument("--commit", help="the commit read, for the store's source (default: the run's name)")
     a = p.parse_args(argv)
     if a.tune and not a.old:
         p.error("--tune goes with --old: the fast search tunes every six it reads")
+    if a.start and a.old:
+        p.error("--start goes with the fast search")
     plteam.TUNE = a.tune
     if a.one:
-        read_box(a.run, a.one[0], seed_of(a.one[1]), a.procs, a.old, a.alone, not a.python)
+        read_box(a.run, a.one[0], seed_of(a.one[1]), a.procs, a.old, a.alone, not a.python, a.start)
     elif a.box:
         dry(a.run, a.box[0], seed_of(a.box[1]), a.screen)
     elif a.list:
@@ -1482,7 +1538,9 @@ def main(argv=None):
     else:
         seeds = tuple(int(s) for s in a.boxes.split(","))
         todo = jobs(set(a.only.split(",")) if a.only else None, tuple(a.kinds.split(",")), seeds, a.planned)
-        run_all(a.run, todo, a.parallel, a.procs, ["--" + x for x in ("old", "alone", "python", "tune") if getattr(a, x)])
+        run_all(a.run, todo, a.parallel, a.procs,
+                ["--" + x for x in ("old", "alone", "python", "tune") if getattr(a, x)]
+                + (["--start", a.start] if a.start else []))
 
 
 if __name__ == "__main__":
