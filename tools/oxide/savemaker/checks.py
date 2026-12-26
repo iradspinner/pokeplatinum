@@ -232,7 +232,7 @@ def super_repel(game):
 
 # Where the start menu finds the bag, and what follows once an item or a
 # Pokemon is chosen. The save's bag holds the item first in its pocket.
-MENU = {"Pocket PC": ["y"], "Escape Rope": ["x", "down", "down", "a", "a", "a", "a"],
+MENU = {"Pocket PC": ["y"], "Pocket PC on R": ["r"], "Escape Rope": ["x", "down", "down", "a", "a", "a", "a"],
         "Dig": ["x", "down", "a", None, "a", "down", "a", "a"]}
 KIT = dict(bag={"ITEM_ESCAPE_ROPE": 3, "ITEM_VS_SEEKER": 1}, register="ITEM_VS_SEEKER",
            party=[("SPECIES_GARCHOMP", ["MOVE_DIG", "MOVE_TACKLE"], None)])

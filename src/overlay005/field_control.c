@@ -107,7 +107,7 @@ static void FieldInput_Clear(FieldInput *input)
     input->mapTransition = FALSE;
     input->movement = FALSE;
     input->dummy1 = FALSE;
-    input->dummy2 = FALSE;
+    input->pocketPC = FALSE;
     input->dummy3 = FALSE;
     input->dummy4 = FALSE;
     input->dummy5 = FALSE;
@@ -133,6 +133,10 @@ void FieldInput_Update(FieldInput *input, FieldSystem *fieldSystem, u16 pressedK
 
         if (pressedKeys & PAD_BUTTON_Y) {
             input->registeredItem = TRUE;
+        }
+
+        if (pressedKeys & PAD_BUTTON_R) {
+            input->pocketPC = TRUE;
         }
 
         if (pressedKeys & PAD_BUTTON_A) {
@@ -330,6 +334,10 @@ BOOL FieldInput_Process(const FieldInput *input, FieldSystem *fieldSystem)
     }
 
     if (input->registeredItem && sub_02069238(fieldSystem) == TRUE) {
+        return TRUE;
+    }
+
+    if (input->pocketPC && FieldSystem_UsePocketPC(fieldSystem) == TRUE) {
         return TRUE;
     }
 

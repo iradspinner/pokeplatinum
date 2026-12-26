@@ -431,6 +431,9 @@ scene("the last copy of an HM is used up", TOWN, BAG + MACHINES + "a wait a wait
       party_is={0: {"moves+": "Strength"}}, bag={"ITEM_HM04": 1}, party=[("SPECIES_MACHOP", ["MOVE_TACKLE"], None)])
 scene("the Pocket PC heals", TOWN, "y wait*2 a wait down a wait*4 a wait*2", says=["Your Pokémon are now back to health!"],
       party_is={0: {"hp": (97, 97)}, 1: {"hp": (77, 77)}}, party=[("SPECIES_GARCHOMP", None, None, 20, 8), ("SPECIES_LUCARIO", None, None, 0)], **POCKET_PC)
+scene("R opens the Pocket PC, unregistered", TOWN, "r wait*2 a wait down a wait*4 a wait*2", says=["Your Pokémon are now back to health!"],
+      party="strong", bag={"ITEM_VS_SEEKER": 1})
+scene("R does nothing without the Pocket PC", TOWN, "r wait*2 !after down*2", never=["PC"], party="strong", bag={"ITEM_POTION": 1}, at=(300, 753))
 scene("the Pocket PC fills the Rare Candies", TOWN, "y wait*2 a wait down*2 a wait*2 a wait", says=["Your Rare Candy stock was filled to 999."],
       gets={"ITEM_RARE_CANDY": 996}, **POCKET_PC)
 scene("a deposit in BOX 30", TOWN, "y wait*2 a wait a wait*2 a wait a wait*2 a wait a wait*2 l wait a wait*2 b wait down a wait*2 b wait*2 b wait*2 b wait*2",

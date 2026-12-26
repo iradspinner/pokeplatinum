@@ -9,6 +9,10 @@ menus (4e6209dab), the Rare Candy entry (a09cb6669), the Hidden Power APP
 `docs/oxide/ingame-checklist.md`, section 3. The survey below describes the
 base ROM, not Oxide.
 
+Since 2026-12-26 the R button opens it on the map too, without registering it, as
+Ian picked for the first patch after the alpha run. Y still uses whatever item is
+registered.
+
 ## How it works in the base ROM
 
 The base ROM changed two literals in arm9 and nothing else for this: the

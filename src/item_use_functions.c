@@ -110,6 +110,7 @@ static BOOL UseExplorerKitInField(ItemFieldUseContext *usageContext);
 static BOOL UsePokeRadarInField(ItemFieldUseContext *usageContext);
 static BOOL UseSprayDuckInField(ItemFieldUseContext *usageContext);
 static BOOL UseVsSeekerInField(ItemFieldUseContext *usageContext);
+static BOOL UseKeyItemOnMap(FieldSystem *fieldSystem, u16 item);
 static BOOL UseAzureFluteInField(ItemFieldUseContext *usageContext);
 static BOOL UseVsRecorderInField(ItemFieldUseContext *usageContext);
 static BOOL UseGracideaInField(ItemFieldUseContext *usageContext);
@@ -1049,12 +1050,29 @@ static void *OpenPartyMenuForGracidea(void *fieldSystem)
     return FieldSystem_OpenPartyMenu_SelectForItemUsage(fieldSystem, HEAP_ID_FIELD2, ITEM_GRACIDEA);
 }
 
+// Use the registered item (the Y button).
 BOOL sub_02069238(FieldSystem *fieldSystem)
+{
+    return UseKeyItemOnMap(fieldSystem, (u16)Bag_GetRegisteredItem(SaveData_GetBag(fieldSystem->saveData)));
+}
+
+// Platinum Oxide: the R button opens the Pocket PC, which sits on the Vs.
+// Seeker's item, without it being registered. Before the player has it, R does
+// nothing.
+BOOL FieldSystem_UsePocketPC(FieldSystem *fieldSystem)
+{
+    if (Bag_CanRemoveItem(SaveData_GetBag(fieldSystem->saveData), ITEM_VS_SEEKER, 1, HEAP_ID_FIELD2) == FALSE) {
+        return FALSE;
+    }
+
+    return UseKeyItemOnMap(fieldSystem, ITEM_VS_SEEKER);
+}
+
+static BOOL UseKeyItemOnMap(FieldSystem *fieldSystem, u16 item)
 {
     ItemFieldUseContext *usageContext;
     ItemFieldUseFunc useInField;
     ItemCheckUseFunc checkUse;
-    u16 item;
     u16 itemUseFuncIdx;
     BOOL usageResult;
 
@@ -1066,7 +1084,6 @@ BOOL sub_02069238(FieldSystem *fieldSystem)
         return FALSE;
     }
 
-    item = (u16)Bag_GetRegisteredItem(SaveData_GetBag(fieldSystem->saveData));
     itemUseFuncIdx = (u16)Item_LoadParam(item, ITEM_PARAM_FIELD_USE_FUNC, HEAP_ID_FIELD2);
     checkUse = (ItemCheckUseFunc)ItemUseFunction_Get(ITEM_FUNC_CHECK_CAN_USE, itemUseFuncIdx);
     useInField = (ItemFieldUseFunc)ItemUseFunction_Get(ITEM_FUNC_USE_IN_FIELD, itemUseFuncIdx);
