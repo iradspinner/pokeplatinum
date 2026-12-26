@@ -46,9 +46,9 @@ class Road:
         if "BRIDGE" not in kind:
             off = not up or self.kind(here) == "BRIDGE_START" or there in self.warps
             return False if off else None
-        return up if up or self.under(there) else None
+        return up if up or self.ground_under(there) else None
 
-    def under(self, tile):
+    def ground_under(self, tile):
         """Whether there is ground to walk on under this tile of a bridge: only
         where the way passes below it, so from the side of the bridge."""
         for dx, dz in STEP.values():
