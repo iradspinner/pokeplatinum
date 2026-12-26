@@ -243,6 +243,15 @@
         "Darach, the valet in the hall, keeps\n",
         "it for a Trainer who can beat him."
       ]
+    },
+    {
+      "id": "PokemonMansionOffice_Text_DarachTookEgg",
+      "en_US": [
+        "A maid here once found an Egg on the\n",
+        "beach.\r",
+        "No one won it from Darach, the valet,\n",
+        "so it went home with Lady Caitlin."
+      ]
     }
   ]
 }

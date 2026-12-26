@@ -29,7 +29,20 @@
     ScriptEntry GameCorner_Looker
     ScriptEntry GameCorner_Dahlia
     ScriptEntry GameCorner_SpinMachine
+    ScriptEntry GameCorner_OnTransition
     ScriptEntryEnd
+
+@ Platinum Oxide (Ian, 2026-12-25; docs/oxide/expiring-fights.md): Dahlia is
+@ gone once Crasher Wake is beaten, unless the player beat her first, when she
+@ stays with whatever she still owes. Her hide flag is a map-local one, which
+@ the game clears on every map change, so it costs the save nothing.
+GameCorner_OnTransition:
+    GoToIfDefeated TRAINER_DUMMY_007, GameCorner_OnTransition_End
+    CheckBadgeAcquired BADGE_ID_FEN, VAR_MAP_LOCAL_0x00
+    GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, GameCorner_OnTransition_End
+    SetFlag FLAG_MAP_LOCAL_0x01
+GameCorner_OnTransition_End:
+    End
 
 GameCorner_SlotMachine_0:
     SetVar LOCAL_VAR_SLOT_MACHINE_ID, 0

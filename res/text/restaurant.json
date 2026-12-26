@@ -25,6 +25,8 @@
         "raises the stat of its flavor.\r",
         "Which stat the Mint lowers is the\n",
         "chef’s secret.\r",
+        "This menu ends the day Sunyshore’s\n",
+        "Gym Leader is beaten.\r",
         "You may order one meal, and only one,\n",
         "ever. Please choose with care.\r"
       ]
@@ -127,8 +129,8 @@
     {
       "id": "Restaurant_Text_Decline",
       "en_US": [
-        "Take all the time you need.\n",
-        "A good meal is worth the wait."
+        "Take a little time to choose, but not\n",
+        "too long. This menu won’t last forever."
       ]
     },
     {
@@ -409,6 +411,28 @@
       "en_US": [
         "You were wonderful! I’ll be carrying\n",
         "trays in slow motion for a week."
+      ]
+    },
+    {
+      "id": "Restaurant_Text_MealsOver",
+      "en_US": [
+        "Our menu of five flavors has come\n",
+        "to its end, and our diners with it.\r"
+      ]
+    },
+    {
+      "id": "Restaurant_Text_SpecialStillServed",
+      "en_US": [
+        "The chef’s special is another matter.\r",
+        "Ask for it at the chef’s own table."
+      ]
+    },
+    {
+      "id": "Restaurant_Text_NothingLeft",
+      "en_US": [
+        "You had the chef’s special, so we have\n",
+        "nothing left to serve you.\r",
+        "You are welcome here all the same."
       ]
     }
   ]

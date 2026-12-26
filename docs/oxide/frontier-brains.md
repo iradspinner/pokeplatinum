@@ -34,6 +34,11 @@ Levels are placeholders until Ian sets them.
 Galarian Articuno replaces Sigilyph, which is not in the game (Ian,
 2026-09-27). Every species listed is in the game.
 
+## When each leaves
+
+Dahlia and Darach leave when Wake is beaten, Thorton and Argenta when Byron is,
+unless the player beat them first (Ian, 2026-12-25; `expiring-fights.md`).
+
 ## What each fight needs before it can be scripted
 
 - Dahlia: placed (`overseer-brains-placement`, 2026-10-31). She stands

@@ -10,6 +10,14 @@
 
 FuegoIronworksBuilding_OnTransition:
     SetFlag FLAG_FIRST_ARRIVAL_FUEGO_IRONWORKS
+    @ Platinum Oxide (Ian, 2026-12-25; docs/oxide/expiring-fights.md): Thorton
+    @ is gone once Byron is beaten, unless the player beat him first, since he
+    @ may still hold the rental. His hide flag is a map-local one.
+    GoToIfDefeated TRAINER_DUMMY_077, FuegoIronworksBuilding_OnTransition_End
+    CheckBadgeAcquired BADGE_ID_MINE, VAR_MAP_LOCAL_0x00
+    GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, FuegoIronworksBuilding_OnTransition_End
+    SetFlag FLAG_MAP_LOCAL_0x01
+FuegoIronworksBuilding_OnTransition_End:
     End
 
 FuegoIronworksBuilding_MrFuego:

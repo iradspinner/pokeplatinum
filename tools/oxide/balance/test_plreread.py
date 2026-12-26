@@ -100,12 +100,14 @@ def the_reading(old):
     [r] = rr.again([AT], 2, "never", quiet)
     check("a change that reaches the fight is seen, and which way", r["reached"] and "harder" in rr.table([r]))
     # Practised again, in a small way.
-    real = pick.practised
+    real, pool, rooms = pick.practised, plplan.fork_pool, []
     pick.PRACTICES, pick.practised = 2, lambda *a: real(*a[:-1], dict(rounds=1, fights=4, endgames=4))
+    plplan.fork_pool = lambda procs, room=None: rooms.append(room) or pool(procs, room)
     try:
         [r] = rr.again([AT], 2, "reached", quiet)
     finally:
-        pick.PRACTICES, pick.practised = 8, real
+        pick.PRACTICES, pick.practised, plplan.fork_pool = 8, real, pool
+    check("its workers are replaced once a practice has left them large", rooms == [plplan.ROOM], str(rooms))
     check("a boss it reaches practises again, and the best of the players reads it",
           r["practised"] and 0 <= r["player"]["worth"] <= 1 and len(r["each"]["real"]) == pick.REAL
           and tuple(r["player"]["setup"]) == tuple(pick.load_player(os.path.join(goal.box_dir(*AT), "player.npz"))["setup"]),

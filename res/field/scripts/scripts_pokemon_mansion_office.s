@@ -90,8 +90,16 @@ PokemonMansionOffice_Entry7:
     GoToIf 1, PokemonMansionOffice_0414
     @ Platinum Oxide (Ian, 2026-10-31): the maid no longer offers the egg.
     @ Darach gives it straight after his win in the hall
-    @ (scripts_pokemon_mansion.s), under the same flag; she points there.
+    @ (scripts_pokemon_mansion.s), under the same flag; she points there. If
+    @ he left unbeaten at the Fen Badge, the Egg went with him (2026-12-25).
+    GoToIfNotDefeated TRAINER_DUMMY_008, PokemonMansionOffice_DarachTookEgg
     Message 27
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+PokemonMansionOffice_DarachTookEgg:
+    Message 28
     WaitButton
     CloseMessage
     ReleaseAll

@@ -1428,6 +1428,11 @@ def pool_size(worker_mb=WORKER_MB, budget_mb=MEM_BUDGET_MB):
     return min(by_cores, by_memory)
 
 
+# MB a worker of a long run may hold of its own between jobs. A practice leaves
+# 500 to 1,700, which a process never gives back.
+ROOM = 300
+
+
 def fork_pool(procs, room=None):
     """A pool of forked workers. The prepared fight is frozen first, so the
     collector never touches its objects in a worker and they stay shared.
