@@ -380,6 +380,9 @@
                     850
                 ]
             }
+        },
+        "drawn": {
+            "height": 16
         }
     },
     "map_data_007": {
@@ -555,6 +558,9 @@
                     849
                 ]
             }
+        },
+        "drawn": {
+            "height": 16
         }
     },
     "map_data_016": {
@@ -762,6 +768,9 @@
                     766
                 ]
             }
+        },
+        "drawn": {
+            "height": 32
         }
     },
     "map_data_032": {
@@ -1025,6 +1034,9 @@
                     645
                 ]
             }
+        },
+        "drawn": {
+            "height": 80
         }
     },
     "map_data_072": {
@@ -1176,125 +1188,16 @@
                     660
                 ]
             }
+        },
+        "drawn": {
+            "height": 32
         }
     },
     "map_data_083": {
         "why": [
-            "Pastoria's lawn: wild encounters inside the town, so its only catch is not from the water (Ian, 2026-12-25)"
+            "Pastoria's lawn: wild encounters inside the town, so its only catch is not from the water; clear of the walkway, three rows in sight and a fourth behind the trees (Ian, 2026-12-25)"
         ],
         "tiles": {
-            "15,16": {
-                "from": "TILE_BEHAVIOR_NONE",
-                "to": "TILE_BEHAVIOR_TALL_GRASS",
-                "event_xz": [
-                    591,
-                    848
-                ]
-            },
-            "16,16": {
-                "from": "TILE_BEHAVIOR_NONE",
-                "to": "TILE_BEHAVIOR_TALL_GRASS",
-                "event_xz": [
-                    592,
-                    848
-                ]
-            },
-            "17,16": {
-                "from": "TILE_BEHAVIOR_NONE",
-                "to": "TILE_BEHAVIOR_TALL_GRASS",
-                "event_xz": [
-                    593,
-                    848
-                ]
-            },
-            "18,16": {
-                "from": "TILE_BEHAVIOR_NONE",
-                "to": "TILE_BEHAVIOR_TALL_GRASS",
-                "event_xz": [
-                    594,
-                    848
-                ]
-            },
-            "19,16": {
-                "from": "TILE_BEHAVIOR_NONE",
-                "to": "TILE_BEHAVIOR_TALL_GRASS",
-                "event_xz": [
-                    595,
-                    848
-                ]
-            },
-            "20,16": {
-                "from": "TILE_BEHAVIOR_NONE",
-                "to": "TILE_BEHAVIOR_TALL_GRASS",
-                "event_xz": [
-                    596,
-                    848
-                ]
-            },
-            "21,16": {
-                "from": "TILE_BEHAVIOR_NONE",
-                "to": "TILE_BEHAVIOR_TALL_GRASS",
-                "event_xz": [
-                    597,
-                    848
-                ]
-            },
-            "15,17": {
-                "from": "TILE_BEHAVIOR_NONE",
-                "to": "TILE_BEHAVIOR_TALL_GRASS",
-                "event_xz": [
-                    591,
-                    849
-                ]
-            },
-            "16,17": {
-                "from": "TILE_BEHAVIOR_NONE",
-                "to": "TILE_BEHAVIOR_TALL_GRASS",
-                "event_xz": [
-                    592,
-                    849
-                ]
-            },
-            "17,17": {
-                "from": "TILE_BEHAVIOR_NONE",
-                "to": "TILE_BEHAVIOR_TALL_GRASS",
-                "event_xz": [
-                    593,
-                    849
-                ]
-            },
-            "18,17": {
-                "from": "TILE_BEHAVIOR_NONE",
-                "to": "TILE_BEHAVIOR_TALL_GRASS",
-                "event_xz": [
-                    594,
-                    849
-                ]
-            },
-            "19,17": {
-                "from": "TILE_BEHAVIOR_NONE",
-                "to": "TILE_BEHAVIOR_TALL_GRASS",
-                "event_xz": [
-                    595,
-                    849
-                ]
-            },
-            "20,17": {
-                "from": "TILE_BEHAVIOR_NONE",
-                "to": "TILE_BEHAVIOR_TALL_GRASS",
-                "event_xz": [
-                    596,
-                    849
-                ]
-            },
-            "21,17": {
-                "from": "TILE_BEHAVIOR_NONE",
-                "to": "TILE_BEHAVIOR_TALL_GRASS",
-                "event_xz": [
-                    597,
-                    849
-                ]
-            },
             "15,18": {
                 "from": "TILE_BEHAVIOR_NONE",
                 "to": "TILE_BEHAVIOR_TALL_GRASS",
@@ -1519,6 +1422,9 @@
                     853
                 ]
             }
+        },
+        "drawn": {
+            "height": 16
         }
     },
     "map_data_096": {
@@ -1917,6 +1823,9 @@
                     583
                 ]
             }
+        },
+        "drawn": {
+            "height": 96
         }
     },
     "map_data_142": {
@@ -2068,6 +1977,9 @@
                     451
                 ]
             }
+        },
+        "drawn": {
+            "height": 16
         }
     },
     "map_data_432": {
@@ -2339,6 +2251,9 @@
                     29
                 ]
             }
+        },
+        "drawn": {
+            "height": 16
         }
     }
 }

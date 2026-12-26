@@ -13,6 +13,8 @@ All on 2026-12-22.
 
 ## How it works
 
+Since 2026-12-25 the five meals end when Volkner is beaten, and the chef's special stays (`expiring-fights.md`).
+
 It opens when Rowan hears the report after the Distortion World (`FLAG_HIDE_VALOR_LAKEFRONT_COLLECTOR`), the moment the road to Sunyshore opens, and keeps no hours. Before that the waiter turns the player out. The waiter takes the order for the meal, says which stat the dish raises and how high its team's levels go, and asks before the fight. Once one dish is won the other four are gone. The diners at each table hint at how their dish fights. Basil, at the corner table, offers the special. A full Bag costs nothing: the prize waits.
 
 Both Mints are drawn once, when the save starts (`VAR_UNUSED_0x40AF`, 1 to 80), so a reset does not change them. Dahlia takes one of all twenty, the restaurant one of its flavor's four. The spare flags are `FLAG_UNUSED_0x03CF` (Dahlia's Mint), `0x03D4` (a meal won), `0x03D5` (its Mint given) and `0x03D6` (the Leftovers given). The chef and his waitress are in free trainer slots 363 and 364. The scripts are `scripts_restaurant.s` and `scripts_game_corner.s`.

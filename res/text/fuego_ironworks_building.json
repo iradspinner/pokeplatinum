@@ -88,6 +88,8 @@
         "up after a ride on the moving floor.\r",
         "Beat me, and you can pick one of my\n",
         "Battle Factory rentals to keep.\r",
+        "But I’m off once somebody beats\n",
+        "Canalave’s Gym Leader.\r",
         "So, want to battle?"
       ]
     },
@@ -98,8 +100,8 @@
     {
       "id": "FuegoIronworksBuilding_Text_ThortonDeclined",
       "en_US": [
-        "Thorton: No? My rentals will wait.\n",
-        "Come back when you’re ready."
+        "Thorton: No? My rentals will wait,\n",
+        "but not past Canalave’s Gym Badge!"
       ]
     },
     {

@@ -39,10 +39,19 @@ PalParkLobby_OnTransition:
     @ partner double is won (the lobby's state 2). Her hide flag is a map-local
     @ one, which the game clears on every map change, so it costs the save
     @ nothing: it is set here, before the objects load, while the double is
-    @ still to come.
+    @ still to come. She is also gone once Byron is beaten, unless the player
+    @ beat her first (Ian, 2026-12-25; docs/oxide/expiring-fights.md).
     CallIfLt VAR_PAL_PARK_LOBBY_STATE, 2, PalParkLobby_HideArgenta
+    Call PalParkLobby_HideArgentaAfterByron
     GoToIfNe VAR_PAL_PARK_STATE, 0, PalParkLobby_SetWorkerPosAndDir
     End
+
+PalParkLobby_HideArgentaAfterByron:
+    GoToIfDefeated TRAINER_DUMMY_086, PalParkLobby_HideArgentaAfterByron_Return
+    CheckBadgeAcquired BADGE_ID_MINE, VAR_MAP_LOCAL_0x00
+    GoToIfEq VAR_MAP_LOCAL_0x00, TRUE, PalParkLobby_HideArgenta
+PalParkLobby_HideArgentaAfterByron_Return:
+    Return
 
 PalParkLobby_HideArgenta:
     SetFlag FLAG_MAP_LOCAL_0x01
@@ -545,8 +554,12 @@ PalParkLobby_GalacticDouble_Start:
     SetVar VAR_PAL_PARK_LOBBY_STATE, 2
     @ The double is won, so Argenta takes her place in the north gallery
     @ straight away, without waiting for the player to leave and come back.
+    @ After Byron it is too late for her, so she never comes.
+    CheckBadgeAcquired BADGE_ID_MINE, VAR_RESULT
+    GoToIfEq VAR_RESULT, TRUE, PalParkLobby_GalacticDouble_End
     ClearFlag FLAG_MAP_LOCAL_0x01
     AddObject LOCALID_HALL_MATRON_ARGENTA
+PalParkLobby_GalacticDouble_End:
     ReleaseAll
     End
 

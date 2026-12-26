@@ -31,6 +31,8 @@
         "Lady Celeste, will battle you.\r",
         "The first time you triumph over her,\n",
         "there will be a special gift.\r",
+        "We hold the challenge only until\n",
+        "Pastoria’s Gym Leader is beaten.\r",
         "And now...\r"
       ]
     },
@@ -214,6 +216,8 @@
         "Darach: Hold, please!\r",
         "I am Darach, valet to Lady Caitlin.\n",
         "My lady is a guest of Mr. Backlot.\r",
+        "We leave for home on the day\n",
+        "Pastoria’s Gym Leader is beaten.\r",
         "No one goes farther into the mansion\n",
         "without first defeating us.\r",
         "We battle together, two Pokémon at\n",
@@ -271,8 +275,8 @@
     {
       "id": "PokemonMansion_Text_DarachDeclined",
       "en_US": [
-        "Darach: Very well. We shall wait here\n",
-        "for you."
+        "Darach: Very well. We shall be here\n",
+        "until Pastoria’s Gym Leader falls."
       ]
     },
     {
@@ -294,6 +298,15 @@
       "en_US": [
         "Caitlin: That battle was refreshing.\n",
         "I may even stay awake a while."
+      ]
+    },
+    {
+      "id": "PokemonMansion_Text_KnockoutIsOver",
+      "en_US": [
+        "The 5-Maid Knockout Challenge is\n",
+        "over for the season, I’m afraid.\r",
+        "Lady Celeste went home the day\n",
+        "Pastoria’s Gym Leader was beaten."
       ]
     }
   ]

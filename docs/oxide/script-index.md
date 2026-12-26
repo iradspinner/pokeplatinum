@@ -18,8 +18,8 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 | Items given | 198 | 101 | 4 | 93 | 0 | 35 |
 | Item balls | 234 | 123 | 61 | 50 | 0 | 206 |
 | Hidden items | 112 | 104 | 0 | 8 | 0 | 158 |
-| Flags | 3190 | 2807 | 166 | 217 | 0 | 262 |
-| Variables | 1105 | 1051 | 20 | 34 | 0 | 63 |
+| Flags | 3197 | 2807 | 166 | 224 | 0 | 262 |
+| Variables | 1113 | 1053 | 20 | 40 | 0 | 61 |
 
 Events or init scripts that name a script number past the end of their map's script file; if one runs, the engine reads its script's address from beyond the file's table:
 
@@ -3112,33 +3112,33 @@ Gone from vanilla: TRAINER_GENTLEMAN_JEREMY (Jeremy, level 39, 5 Pokemon), sees 
 
 Eggs given:
 
-- an egg of SPECIES_MANAPHY. Added by Oxide (1e582785f). `scripts_pokemon_mansion.s:397`
+- an egg of SPECIES_MANAPHY. Added by Oxide (1e582785f). `scripts_pokemon_mansion.s:415`
 
 Trainer battles:
 
-- StartTrainerBattle: against TRAINER_MAID_BELINDA (Belinda, level 40, 1 Pokemon), by name. Vanilla. `scripts_pokemon_mansion.s:93`
-- StartTrainerBattle: against TRAINER_MAID_SOPHIE (Sophie, level 40, 1 Pokemon), by name. Vanilla. `scripts_pokemon_mansion.s:104`
-- StartTrainerBattle: against TRAINER_MAID_EMILY (Emily, level 41, 1 Pokemon), by name. Vanilla. `scripts_pokemon_mansion.s:115`
-- StartTrainerBattle: against TRAINER_MAID_ELENA (Elena, level 41, 1 Pokemon), by name. Vanilla. `scripts_pokemon_mansion.s:126`
-- StartTrainerBattle: against TRAINER_MAID_CLARE (Clare, level 42, 2 Pokemon), by name. Vanilla. `scripts_pokemon_mansion.s:143`
-- StartTrainerBattle: against TRAINER_LADY_CELESTE (Celeste, level 42, 2 Pokemon), by name. Added by Oxide (8eb934677). `scripts_pokemon_mansion.s:165`
-- StartTrainerBattle: against TRAINER_DUMMY_008 (Darach, level 44, 6 Pokemon), by name. Added by Oxide (1e582785f). `scripts_pokemon_mansion.s:352`
+- StartTrainerBattle: against TRAINER_MAID_BELINDA (Belinda, level 40, 1 Pokemon), by name. Vanilla. `scripts_pokemon_mansion.s:106`
+- StartTrainerBattle: against TRAINER_MAID_SOPHIE (Sophie, level 40, 1 Pokemon), by name. Vanilla. `scripts_pokemon_mansion.s:117`
+- StartTrainerBattle: against TRAINER_MAID_EMILY (Emily, level 41, 1 Pokemon), by name. Vanilla. `scripts_pokemon_mansion.s:128`
+- StartTrainerBattle: against TRAINER_MAID_ELENA (Elena, level 41, 1 Pokemon), by name. Vanilla. `scripts_pokemon_mansion.s:139`
+- StartTrainerBattle: against TRAINER_MAID_CLARE (Clare, level 42, 2 Pokemon), by name. Vanilla. `scripts_pokemon_mansion.s:156`
+- StartTrainerBattle: against TRAINER_LADY_CELESTE (Celeste, level 42, 2 Pokemon), by name. Added by Oxide (8eb934677). `scripts_pokemon_mansion.s:178`
+- StartTrainerBattle: against TRAINER_DUMMY_008 (Darach, level 44, 6 Pokemon), by name. Added by Oxide (1e582785f). `scripts_pokemon_mansion.s:370`
 
 Items given:
 
-- ITEM_ABILITY_CAPSULE x1. Added by Oxide (8eb934677). `scripts_pokemon_mansion.s:201`
+- ITEM_ABILITY_CAPSULE x1. Added by Oxide (8eb934677). `scripts_pokemon_mansion.s:219`
 
 Flags:
 
-- Set: FLAG_STARTED_FIVE_MAID_KNOCKOUT_CHALLENGE, FLAG_HIDE_POKEMON_MANSION_FIVE_MAID_KNOCKOUT_MAID, FLAG_HIDE_POKEMON_MANSION_FIVE_MAID_KNOCKOUT_BOSS, FLAG_UNUSED_0x03CC (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_008 (added, Oxide), FLAG_DEFEATED_TRAINER_LADY_CELESTE, FLAG_FIRST_ARRIVAL_POKEMON_MANSION, FLAG_UNK_0x0A65 (added, Oxide).
+- Set: FLAG_MAP_LOCAL_0x01 (added, Oxide), FLAG_STARTED_FIVE_MAID_KNOCKOUT_CHALLENGE, FLAG_HIDE_POKEMON_MANSION_FIVE_MAID_KNOCKOUT_MAID, FLAG_HIDE_POKEMON_MANSION_FIVE_MAID_KNOCKOUT_BOSS, FLAG_UNUSED_0x03CC (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_008 (added, Oxide), FLAG_DEFEATED_TRAINER_LADY_CELESTE, FLAG_FIRST_ARRIVAL_POKEMON_MANSION, FLAG_UNK_0x0A65 (added, Oxide).
 - Cleared: FLAG_HIDE_POKEMON_MANSION_FIVE_MAID_KNOCKOUT_MAID, FLAG_HIDE_POKEMON_MANSION_FIVE_MAID_KNOCKOUT_BOSS.
 - Checked: FLAG_STARTED_FIVE_MAID_KNOCKOUT_CHALLENGE, FLAG_UNUSED_0x03CC (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_008 (added, Oxide), FLAG_DEFEATED_TRAINER_LADY_CELESTE, FLAG_UNK_0x0A65 (added, Oxide).
-- Hide an object: FLAG_HIDE_POKEMON_MANSION_FIVE_MAID_KNOCKOUT_MAID, FLAG_HIDE_POKEMON_MANSION_FIVE_MAID_KNOCKOUT_BOSS.
+- Hide an object: FLAG_MAP_LOCAL_0x01 (added, Oxide), FLAG_HIDE_POKEMON_MANSION_FIVE_MAID_KNOCKOUT_MAID, FLAG_HIDE_POKEMON_MANSION_FIVE_MAID_KNOCKOUT_BOSS.
 
 Variables:
 
-- Set: VAR_OBJ_GFX_ID_0, VAR_POKEMON_MANSION_DARACH_STATE (added, Oxide).
-- Checked: VAR_POKEMON_MANSION_DARACH_STATE (added, Oxide).
+- Set: VAR_MAP_LOCAL_0x00 (added, Oxide), VAR_OBJ_GFX_ID_0, VAR_POKEMON_MANSION_DARACH_STATE (added, Oxide).
+- Checked: VAR_MAP_LOCAL_0x00 (added, Oxide), VAR_POKEMON_MANSION_DARACH_STATE (added, Oxide).
 
 Gone from vanilla: StartTrainerBattle: against TRAINER_RICH_BOY_LIAM (Liam, level 35, 1 Pokemon) if VAR_0x8006 (GetRandom) == 0, TRAINER_LADY_CELESTE (Celeste, level 42, 2 Pokemon) if VAR_0x8006 (GetRandom) == 1, set elsewhere if VAR_0x8005 (AddVar) == VAR_FIVE_MAID_KNOCKOUT_TURN_TARGET; FLAG_STARTED_FIVE_MAID_KNOCKOUT_CHALLENGE unset; defeated TRAINER_LADY_CELESTE no, through a variable; flag FLAG_DAILY_SET_FIVE_MAID_KNOCKOUT_TURN_TARGET (daily) (check); flag FLAG_DAILY_SET_FIVE_MAID_KNOCKOUT_TURN_TARGET (daily) (set); flag FLAG_DEFEATED_TRAINER_RICH_BOY_LIAM (clear); flag FLAG_DEFEATED_TRAINER_LADY_CELESTE (clear); flag FLAG_DEFEATED_TRAINER_RICH_BOY_LIAM (check); flag FLAG_DEFEATED_TRAINER_RICH_BOY_LIAM (set); variable VAR_FIVE_MAID_KNOCKOUT_TURN_TARGET (set); variable VAR_TOTAL_TURNS_LAST_BATTLE (set); variable VAR_TOTAL_TURNS_LAST_BATTLE (check); variable VAR_FIVE_MAID_KNOCKOUT_TURN_TARGET (check).
 
@@ -3174,7 +3174,7 @@ Flags:
 
 - Set: FLAG_SKIP_POKEMON_MANSION_OFFICE_BOOK_SEEN_MANAPHY_CHECK, FLAG_TALKED_TO_POKEMON_MANSION_OFFICE_OLD_MAN_NATIONAL_DEX, FLAG_HIDE_POKEMON_MANSION_OFFICE_POLICEMAN, FLAG_DAILY_ADDED_TROPHY_GARDEN_MON (daily).
 - Cleared: FLAG_HIDE_POKEMON_MANSION_OFFICE_POLICEMAN.
-- Checked: FLAG_SKIP_POKEMON_MANSION_OFFICE_BOOK_SEEN_MANAPHY_CHECK, FLAG_TALKED_TO_POKEMON_MANSION_OFFICE_OLD_MAN_NATIONAL_DEX, FLAG_UNK_0x0A65 (added, base ROM), FLAG_DAILY_ADDED_TROPHY_GARDEN_MON (daily).
+- Checked: FLAG_SKIP_POKEMON_MANSION_OFFICE_BOOK_SEEN_MANAPHY_CHECK, FLAG_TALKED_TO_POKEMON_MANSION_OFFICE_OLD_MAN_NATIONAL_DEX, FLAG_DEFEATED_TRAINER_DUMMY_008 (added, Oxide), FLAG_UNK_0x0A65 (added, base ROM), FLAG_DAILY_ADDED_TROPHY_GARDEN_MON (daily).
 - Hide an object: FLAG_HIDE_POKEMON_MANSION_OFFICE_POLICEMAN, FLAG_OBTAINED_POKEMON_MANSION_OFFICE_TM87.
 
 Variables:
@@ -3430,28 +3430,28 @@ Gone from vanilla: ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_FUEGO
 
 Pokemon given:
 
-- GivePokemon: SPECIES_EMPOLEON at level 40. Added by Oxide (2473fbc6a). `scripts_fuego_ironworks_building.s:244`
-- GivePokemon: SPECIES_TORTERRA at level 40. Added by Oxide (2473fbc6a). `scripts_fuego_ironworks_building.s:249`
-- GivePokemon: SPECIES_CINDERACE at level 40. Added by Oxide (2473fbc6a). `scripts_fuego_ironworks_building.s:254`
+- GivePokemon: SPECIES_EMPOLEON at level 40. Added by Oxide (2473fbc6a). `scripts_fuego_ironworks_building.s:252`
+- GivePokemon: SPECIES_TORTERRA at level 40. Added by Oxide (2473fbc6a). `scripts_fuego_ironworks_building.s:257`
+- GivePokemon: SPECIES_CINDERACE at level 40. Added by Oxide (2473fbc6a). `scripts_fuego_ironworks_building.s:262`
 
 Trainer battles:
 
 - TRAINER_WORKER_DILLAN (Dillan, level 46, 3 Pokemon), sees the player. Vanilla. `events_fuego_ironworks_building.json:79`
 - TRAINER_WORKER_HOLDEN (Holden, level 46, 4 Pokemon), sees the player. Vanilla. `events_fuego_ironworks_building.json:96`
 - TRAINER_WORKER_CONRAD (Conrad, level 46, 4 Pokemon), sees the player. Vanilla. `events_fuego_ironworks_building.json:113`
-- StartTrainerBattle: against TRAINER_DUMMY_077 (Thorton, level 47, 6 Pokemon), by name. Added by Oxide (93e04c7c6). `scripts_fuego_ironworks_building.s:148`
+- StartTrainerBattle: against TRAINER_DUMMY_077 (Thorton, level 47, 6 Pokemon), by name. Added by Oxide (93e04c7c6). `scripts_fuego_ironworks_building.s:156`
 
 Items given:
 
-- ITEM_STAR_PIECE x1. Vanilla. `scripts_fuego_ironworks_building.s:26`
-- ITEM_RED_SHARD x1. Vanilla. `scripts_fuego_ironworks_building.s:79`
-- ITEM_BLUE_SHARD x1. Vanilla. `scripts_fuego_ironworks_building.s:80`
-- ITEM_YELLOW_SHARD x1. Vanilla. `scripts_fuego_ironworks_building.s:81`
-- ITEM_GREEN_SHARD x1. Vanilla. `scripts_fuego_ironworks_building.s:82`
-- ITEM_RED_SHARD x1. Vanilla. `scripts_fuego_ironworks_building.s:104`
-- ITEM_BLUE_SHARD x1. Vanilla. `scripts_fuego_ironworks_building.s:105`
-- ITEM_YELLOW_SHARD x1. Vanilla. `scripts_fuego_ironworks_building.s:106`
-- ITEM_GREEN_SHARD x1. Vanilla. `scripts_fuego_ironworks_building.s:107`
+- ITEM_STAR_PIECE x1. Vanilla. `scripts_fuego_ironworks_building.s:34`
+- ITEM_RED_SHARD x1. Vanilla. `scripts_fuego_ironworks_building.s:87`
+- ITEM_BLUE_SHARD x1. Vanilla. `scripts_fuego_ironworks_building.s:88`
+- ITEM_YELLOW_SHARD x1. Vanilla. `scripts_fuego_ironworks_building.s:89`
+- ITEM_GREEN_SHARD x1. Vanilla. `scripts_fuego_ironworks_building.s:90`
+- ITEM_RED_SHARD x1. Vanilla. `scripts_fuego_ironworks_building.s:112`
+- ITEM_BLUE_SHARD x1. Vanilla. `scripts_fuego_ironworks_building.s:113`
+- ITEM_YELLOW_SHARD x1. Vanilla. `scripts_fuego_ironworks_building.s:114`
+- ITEM_GREEN_SHARD x1. Vanilla. `scripts_fuego_ironworks_building.s:115`
 
 Item balls:
 
@@ -3469,9 +3469,14 @@ Hidden items:
 
 Flags:
 
-- Set: FLAG_MR_FUEGO_ASKED_FOR_TRADE, FLAG_RECEIVED_FUEGO_IRONWORKS_BUILDING_STAR_PIECE, FLAG_UNUSED_0x054E (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_077 (added, Oxide), FLAG_FIRST_ARRIVAL_FUEGO_IRONWORKS.
+- Set: FLAG_MAP_LOCAL_0x01 (added, Oxide), FLAG_MR_FUEGO_ASKED_FOR_TRADE, FLAG_RECEIVED_FUEGO_IRONWORKS_BUILDING_STAR_PIECE, FLAG_UNUSED_0x054E (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_077 (added, Oxide), FLAG_FIRST_ARRIVAL_FUEGO_IRONWORKS.
 - Checked: FLAG_MR_FUEGO_ASKED_FOR_TRADE, FLAG_RECEIVED_FUEGO_IRONWORKS_BUILDING_STAR_PIECE, FLAG_UNUSED_0x054E (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_077 (added, Oxide).
-- Hide an object: FLAG_OBTAINED_FUEGO_IRONWORKS_BUILDING_TM35, FLAG_OBTAINED_FUEGO_IRONWORKS_BUILDING_ROCK_INCENSE, FLAG_OBTAINED_FUEGO_IRONWORKS_BUILDING_CALCIUM, FLAG_OBTAINED_FUEGO_IRONWORKS_BUILDING_BLUE_SHARD, FLAG_OBTAINED_FUEGO_IRONWORKS_BUILDING_RED_SHARD, FLAG_OBTAINED_FUEGO_IRONWORKS_BUILDING_GREEN_SHARD, FLAG_OBTAINED_FUEGO_IRONWORKS_BUILDING_YELLOW_SHARD.
+- Hide an object: FLAG_MAP_LOCAL_0x01 (added, Oxide), FLAG_OBTAINED_FUEGO_IRONWORKS_BUILDING_TM35, FLAG_OBTAINED_FUEGO_IRONWORKS_BUILDING_ROCK_INCENSE, FLAG_OBTAINED_FUEGO_IRONWORKS_BUILDING_CALCIUM, FLAG_OBTAINED_FUEGO_IRONWORKS_BUILDING_BLUE_SHARD, FLAG_OBTAINED_FUEGO_IRONWORKS_BUILDING_RED_SHARD, FLAG_OBTAINED_FUEGO_IRONWORKS_BUILDING_GREEN_SHARD, FLAG_OBTAINED_FUEGO_IRONWORKS_BUILDING_YELLOW_SHARD.
+
+Variables:
+
+- Set: VAR_MAP_LOCAL_0x00 (added, Oxide).
+- Checked: VAR_MAP_LOCAL_0x00 (added, Oxide).
 
 Gone from vanilla: ITEM_TM35 x1, one time, flag FLAG_OBTAINED_FUEGO_IRONWORKS_BUILDING_TM35; ITEM_CALCIUM x1, one time, flag FLAG_OBTAINED_FUEGO_IRONWORKS_BUILDING_CALCIUM; ITEM_FIRE_STONE x1, one time, flag FLAG_OBTAINED_FUEGO_IRONWORKS_BUILDING_FIRE_STONE; ITEM_PROTEIN x1, one time, flag FLAG_OBTAINED_HIDDEN_FUEGO_IRONWORKS_BUILDING_PROTEIN; flag FLAG_OBTAINED_FUEGO_IRONWORKS_BUILDING_FIRE_STONE (hides).
 
@@ -7116,22 +7121,22 @@ Scripts nothing reaches: script 1 `GalacticHQLaboratory_ScientistM` (line 10).
 Trainer battles:
 
 - TRAINER_GAME_CORNER_CHALLENGER (Rocco, level 37, 3 Pokemon), sees the player. Added by Oxide (483932033). `events_game_corner.json:250`
-- StartTrainerBattle: against TRAINER_DUMMY_007 (Dahlia, level 40, 6 Pokemon), by name. Added by Oxide (36da16866). `scripts_game_corner.s:332`
+- StartTrainerBattle: against TRAINER_DUMMY_007 (Dahlia, level 40, 6 Pokemon), by name. Added by Oxide (36da16866). `scripts_game_corner.s:345`
 
 Items given:
 
-- set by AddVar x1. Added by Oxide (db3d896ed). `scripts_game_corner.s:360`
+- set by AddVar x1. Added by Oxide (db3d896ed). `scripts_game_corner.s:373`
 
 Flags:
 
-- Set: FLAG_RECEIVED_GAME_CORNER_20_COINS_OLD_MAN, FLAG_RECEIVED_GAME_CORNER_50_COINS_FARMER, FLAG_UNUSED_0x03CF (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_007 (added, Oxide).
+- Set: FLAG_MAP_LOCAL_0x01 (added, Oxide), FLAG_RECEIVED_GAME_CORNER_20_COINS_OLD_MAN, FLAG_RECEIVED_GAME_CORNER_50_COINS_FARMER, FLAG_UNUSED_0x03CF (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_007 (added, Oxide).
 - Checked: FLAG_ARRESTED_CHARON_STARK_MOUNTAIN, FLAG_RECEIVED_GAME_CORNER_20_COINS_OLD_MAN, FLAG_RECEIVED_GAME_CORNER_50_COINS_FARMER, FLAG_UNUSED_0x03CF (added, Oxide), FLAG_DEFEATED_TRAINER_DUMMY_007 (added, Oxide).
-- Hide an object: FLAG_HIDE_GAME_CORNER_LOOKER.
+- Hide an object: FLAG_MAP_LOCAL_0x01 (added, Oxide), FLAG_HIDE_GAME_CORNER_LOOKER.
 
 Variables:
 
-- Set: VAR_UNUSED_0x40AF (added, Oxide).
-- Checked: VAR_CONSECUTIVE_BONUS_ROUND_WINS, VAR_UNUSED_0x40AF (added, Oxide).
+- Set: VAR_MAP_LOCAL_0x00 (added, Oxide), VAR_UNUSED_0x40AF (added, Oxide).
+- Checked: VAR_MAP_LOCAL_0x00 (added, Oxide), VAR_CONSECUTIVE_BONUS_ROUND_WINS, VAR_UNUSED_0x40AF (added, Oxide).
 
 Gone from vanilla: ITEM_TM64 x1; flag FLAG_RECEIVED_GAME_CORNER_TM64 (check); flag FLAG_SAVED_GAME_CORNER_TM64 (check); flag FLAG_RECEIVED_GAME_CORNER_TM64 (set); flag FLAG_SAVED_GAME_CORNER_TM64 (set).
 
@@ -7402,18 +7407,18 @@ Scripts nothing reaches: script 3 `PalPark_CoordEvent_CaughtAllPokemon` (line 51
 
 Trainer battles:
 
-- StartTagBattle: partner TRAINER_DUMMY_062 (Dawn, level 49, 6 Pokemon), by name; against TRAINER_DUMMY_009 (Officer Phobos, level 48, 5 Pokemon), by name; and TRAINER_DUMMY_050 (Officer Deimos, level 48, 5 Pokemon), by name. Added by Oxide (42b75a625). `scripts_pal_park_lobby.s:568`
-- StartTagBattle: partner TRAINER_DUMMY_063 (Dawn, level 49, 6 Pokemon), by name; against TRAINER_DUMMY_009 (Officer Phobos, level 48, 5 Pokemon), by name; and TRAINER_DUMMY_050 (Officer Deimos, level 48, 5 Pokemon), by name. Added by Oxide (42b75a625). `scripts_pal_park_lobby.s:572`
-- StartTagBattle: partner TRAINER_DUMMY_064 (Dawn, level 49, 6 Pokemon), by name; against TRAINER_DUMMY_009 (Officer Phobos, level 48, 5 Pokemon), by name; and TRAINER_DUMMY_050 (Officer Deimos, level 48, 5 Pokemon), by name. Added by Oxide (42b75a625). `scripts_pal_park_lobby.s:576`
-- StartTagBattle: partner TRAINER_DUMMY_051 (Lucas, level 49, 6 Pokemon), by name; against TRAINER_DUMMY_009 (Officer Phobos, level 48, 5 Pokemon), by name; and TRAINER_DUMMY_050 (Officer Deimos, level 48, 5 Pokemon), by name. Added by Oxide (42b75a625). `scripts_pal_park_lobby.s:583`
-- StartTagBattle: partner TRAINER_DUMMY_052 (Lucas, level 49, 6 Pokemon), by name; against TRAINER_DUMMY_009 (Officer Phobos, level 48, 5 Pokemon), by name; and TRAINER_DUMMY_050 (Officer Deimos, level 48, 5 Pokemon), by name. Added by Oxide (42b75a625). `scripts_pal_park_lobby.s:587`
-- StartTagBattle: partner TRAINER_DUMMY_054 (Lucas, level 49, 6 Pokemon), by name; against TRAINER_DUMMY_009 (Officer Phobos, level 48, 5 Pokemon), by name; and TRAINER_DUMMY_050 (Officer Deimos, level 48, 5 Pokemon), by name. Added by Oxide (42b75a625). `scripts_pal_park_lobby.s:591`
-- StartTrainerBattle: against TRAINER_DUMMY_086 (Argenta, level 50, 6 Pokemon), by name. Added by Oxide (15127c3be). `scripts_pal_park_lobby.s:682`
+- StartTagBattle: partner TRAINER_DUMMY_062 (Dawn, level 49, 6 Pokemon), by name; against TRAINER_DUMMY_009 (Officer Phobos, level 48, 5 Pokemon), by name; and TRAINER_DUMMY_050 (Officer Deimos, level 48, 5 Pokemon), by name. Added by Oxide (42b75a625). `scripts_pal_park_lobby.s:581`
+- StartTagBattle: partner TRAINER_DUMMY_063 (Dawn, level 49, 6 Pokemon), by name; against TRAINER_DUMMY_009 (Officer Phobos, level 48, 5 Pokemon), by name; and TRAINER_DUMMY_050 (Officer Deimos, level 48, 5 Pokemon), by name. Added by Oxide (42b75a625). `scripts_pal_park_lobby.s:585`
+- StartTagBattle: partner TRAINER_DUMMY_064 (Dawn, level 49, 6 Pokemon), by name; against TRAINER_DUMMY_009 (Officer Phobos, level 48, 5 Pokemon), by name; and TRAINER_DUMMY_050 (Officer Deimos, level 48, 5 Pokemon), by name. Added by Oxide (42b75a625). `scripts_pal_park_lobby.s:589`
+- StartTagBattle: partner TRAINER_DUMMY_051 (Lucas, level 49, 6 Pokemon), by name; against TRAINER_DUMMY_009 (Officer Phobos, level 48, 5 Pokemon), by name; and TRAINER_DUMMY_050 (Officer Deimos, level 48, 5 Pokemon), by name. Added by Oxide (42b75a625). `scripts_pal_park_lobby.s:596`
+- StartTagBattle: partner TRAINER_DUMMY_052 (Lucas, level 49, 6 Pokemon), by name; against TRAINER_DUMMY_009 (Officer Phobos, level 48, 5 Pokemon), by name; and TRAINER_DUMMY_050 (Officer Deimos, level 48, 5 Pokemon), by name. Added by Oxide (42b75a625). `scripts_pal_park_lobby.s:600`
+- StartTagBattle: partner TRAINER_DUMMY_054 (Lucas, level 49, 6 Pokemon), by name; against TRAINER_DUMMY_009 (Officer Phobos, level 48, 5 Pokemon), by name; and TRAINER_DUMMY_050 (Officer Deimos, level 48, 5 Pokemon), by name. Added by Oxide (42b75a625). `scripts_pal_park_lobby.s:604`
+- StartTrainerBattle: against TRAINER_DUMMY_086 (Argenta, level 50, 6 Pokemon), by name. Added by Oxide (15127c3be). `scripts_pal_park_lobby.s:695`
 
 Items given:
 
-- ITEM_BOTTLE_CAP x3. Added by Oxide (5b4f7d032). `scripts_pal_park_lobby.s:712`
-- one of 27, ITEM_CHERI_BERRY, ITEM_CHESTO_BERRY, ITEM_PECHA_BERRY, ITEM_RAWST_BERRY, ITEM_ASPEAR_BERRY, ITEM_LEPPA_BERRY, ITEM_ORAN_BERRY, ITEM_PERSIM_BERRY, ITEM_LUM_BERRY, ITEM_SITRUS_BERRY, ITEM_FIGY_BERRY, ITEM_WIKI_BERRY, ITEM_MAGO_BERRY, ITEM_AGUAV_BERRY, ITEM_IAPAPA_BERRY, ITEM_RAZZ_BERRY, ITEM_BLUK_BERRY, ITEM_NANAB_BERRY, ITEM_WEPEAR_BERRY, ITEM_PINAP_BERRY, ITEM_POMEG_BERRY, ITEM_KELPSY_BERRY, ITEM_QUALOT_BERRY, ITEM_HONDEW_BERRY, ITEM_GREPA_BERRY, ITEM_TAMATO_BERRY, set by GetRandom, chosen by VAR_0x8006 x1. Vanilla. `scripts_pal_park_lobby.s:946`
+- ITEM_BOTTLE_CAP x3. Added by Oxide (5b4f7d032). `scripts_pal_park_lobby.s:725`
+- one of 27, ITEM_CHERI_BERRY, ITEM_CHESTO_BERRY, ITEM_PECHA_BERRY, ITEM_RAWST_BERRY, ITEM_ASPEAR_BERRY, ITEM_LEPPA_BERRY, ITEM_ORAN_BERRY, ITEM_PERSIM_BERRY, ITEM_LUM_BERRY, ITEM_SITRUS_BERRY, ITEM_FIGY_BERRY, ITEM_WIKI_BERRY, ITEM_MAGO_BERRY, ITEM_AGUAV_BERRY, ITEM_IAPAPA_BERRY, ITEM_RAZZ_BERRY, ITEM_BLUK_BERRY, ITEM_NANAB_BERRY, ITEM_WEPEAR_BERRY, ITEM_PINAP_BERRY, ITEM_POMEG_BERRY, ITEM_KELPSY_BERRY, ITEM_QUALOT_BERRY, ITEM_HONDEW_BERRY, ITEM_GREPA_BERRY, ITEM_TAMATO_BERRY, set by GetRandom, chosen by VAR_0x8006 x1. Vanilla. `scripts_pal_park_lobby.s:959`
 
 Flags:
 
@@ -7427,7 +7432,7 @@ Variables:
 - Set: VAR_MAP_LOCAL_0x00, VAR_MAP_LOCAL_0x01 (added, Oxide), VAR_MAP_LOCAL_0x09, VAR_MAP_LOCAL_0x0A, VAR_OBJ_GFX_ID_0 (added, Oxide), VAR_PAL_PARK_LOBBY_STATE, VAR_CATCHING_SHOW_RECORD, VAR_PAL_PARK_STATE.
 - Checked: VAR_MAP_LOCAL_0x00, VAR_MAP_LOCAL_0x01 (added, Oxide), VAR_MAP_LOCAL_0x09, VAR_MAP_LOCAL_0x0A, VAR_PAL_PARK_LOBBY_STATE, VAR_CATCHING_SHOW_RECORD, VAR_PAL_PARK_STATE.
 
-Scripts nothing reaches: script 4 `PalParkLobby_Record_Unused` (line 322).
+Scripts nothing reaches: script 4 `PalParkLobby_Record_Unused` (line 331).
 
 ### Poffin House
 
@@ -7466,17 +7471,17 @@ Variables:
 
 Trainer battles:
 
-- StartTrainerBattle: against TRAINER_VETERAN_EMANUEL (Emanuel, level 66, 3 Pokemon), by name; and TRAINER_LASS_BLYTHE (Blythe, level 65, 3 Pokemon), by name. Vanilla. `scripts_restaurant.s:138`
-- StartTrainerBattle: against TRAINER_GENTLEMAN_LEONARDO (Leonardo, level 66, 3 Pokemon), by name; and TRAINER_SOCIALITE_REBECCA (Rebecca, level 65, 3 Pokemon), by name. Vanilla. `scripts_restaurant.s:151`
-- StartTrainerBattle: against TRAINER_RICH_BOY_ROMAN (Roman, level 65, 3 Pokemon), by name; and TRAINER_LADY_KYLIE (Kylie, level 66, 3 Pokemon), by name. Vanilla. `scripts_restaurant.s:164`
-- StartTrainerBattle: against TRAINER_COLLECTOR_EUGENE (Eugene, level 66, 3 Pokemon), by name; and TRAINER_AROMA_LADY_ALISON (Alison, level 66, 3 Pokemon), by name. Vanilla. `scripts_restaurant.s:177`
-- StartTrainerBattle: against TRAINER_SCIENTIST_EMILIO (Emilio, level 66, 3 Pokemon), by name; and TRAINER_BREEDER_KAYLEE (Kaylee, level 66, 3 Pokemon), by name. Vanilla. `scripts_restaurant.s:190`
-- StartTrainerBattle: against TRAINER_DUMMY_363 (Basil, level 69, 3 Pokemon), by name; and TRAINER_DUMMY_364 (Rosemary, level 68, 3 Pokemon), by name. Added by Oxide (4d6e86931). `scripts_restaurant.s:267`
+- StartTrainerBattle: against TRAINER_VETERAN_EMANUEL (Emanuel, level 66, 3 Pokemon), by name; and TRAINER_LASS_BLYTHE (Blythe, level 65, 3 Pokemon), by name. Vanilla. `scripts_restaurant.s:165`
+- StartTrainerBattle: against TRAINER_GENTLEMAN_LEONARDO (Leonardo, level 66, 3 Pokemon), by name; and TRAINER_SOCIALITE_REBECCA (Rebecca, level 65, 3 Pokemon), by name. Vanilla. `scripts_restaurant.s:178`
+- StartTrainerBattle: against TRAINER_RICH_BOY_ROMAN (Roman, level 65, 3 Pokemon), by name; and TRAINER_LADY_KYLIE (Kylie, level 66, 3 Pokemon), by name. Vanilla. `scripts_restaurant.s:191`
+- StartTrainerBattle: against TRAINER_COLLECTOR_EUGENE (Eugene, level 66, 3 Pokemon), by name; and TRAINER_AROMA_LADY_ALISON (Alison, level 66, 3 Pokemon), by name. Vanilla. `scripts_restaurant.s:204`
+- StartTrainerBattle: against TRAINER_SCIENTIST_EMILIO (Emilio, level 66, 3 Pokemon), by name; and TRAINER_BREEDER_KAYLEE (Kaylee, level 66, 3 Pokemon), by name. Vanilla. `scripts_restaurant.s:217`
+- StartTrainerBattle: against TRAINER_DUMMY_363 (Basil, level 69, 3 Pokemon), by name; and TRAINER_DUMMY_364 (Rosemary, level 68, 3 Pokemon), by name. Added by Oxide (4d6e86931). `scripts_restaurant.s:294`
 
 Items given:
 
-- ITEM_LONELY_MINT if VAR_UNUSED_0x40AF != 0; defeated TRAINER_VETERAN_EMANUEL yes, ITEM_BOLD_MINT if VAR_UNUSED_0x40AF != 0, ITEM_MODEST_MINT if VAR_UNUSED_0x40AF != 0; defeated TRAINER_GENTLEMAN_LEONARDO yes, ITEM_CALM_MINT if VAR_UNUSED_0x40AF != 0; defeated TRAINER_COLLECTOR_EUGENE yes, ITEM_TIMID_MINT if VAR_UNUSED_0x40AF != 0; defeated TRAINER_RICH_BOY_ROMAN yes, set by AddVar otherwise x1. Added by Oxide (4d6e86931). `scripts_restaurant.s:237`
-- ITEM_LEFTOVERS x1. Added by Oxide (4d6e86931). `scripts_restaurant.s:277`
+- ITEM_LONELY_MINT if VAR_UNUSED_0x40AF != 0; defeated TRAINER_VETERAN_EMANUEL yes, ITEM_BOLD_MINT if VAR_UNUSED_0x40AF != 0, ITEM_MODEST_MINT if VAR_UNUSED_0x40AF != 0; defeated TRAINER_GENTLEMAN_LEONARDO yes, ITEM_CALM_MINT if VAR_UNUSED_0x40AF != 0; defeated TRAINER_COLLECTOR_EUGENE yes, ITEM_TIMID_MINT if VAR_UNUSED_0x40AF != 0; defeated TRAINER_RICH_BOY_ROMAN yes, set by AddVar otherwise x1. Added by Oxide (4d6e86931). `scripts_restaurant.s:264`
+- ITEM_LEFTOVERS x1. Added by Oxide (4d6e86931). `scripts_restaurant.s:304`
 
 Flags:
 
@@ -7487,10 +7492,10 @@ Flags:
 
 Variables:
 
-- Set: VAR_UNUSED_0x40AF (added, Oxide), VAR_RESTAURANT_STATE.
-- Checked: VAR_UNUSED_0x40AF (added, Oxide), VAR_RESTAURANT_STATE.
+- Set: VAR_MAP_LOCAL_0x00, VAR_UNUSED_0x40AF (added, Oxide), VAR_RESTAURANT_STATE.
+- Checked: VAR_MAP_LOCAL_0x00, VAR_UNUSED_0x40AF (added, Oxide), VAR_RESTAURANT_STATE.
 
-Gone from vanilla: StartTrainerBattle: against TRAINER_ARTIST_ISMAEL (Ismael, level 28, 1 Pokemon), by name; and TRAINER_BEAUTY_HARLEY (Harley, level 26, 1 Pokemon), by name; StartTrainerBattle: against TRAINER_RICH_BOY_ROMAN (Roman, level 65, 3 Pokemon), by name; and TRAINER_LADY_KYLIE (Kylie, level 66, 3 Pokemon), by name; StartTrainerBattle: against TRAINER_GENTLEMAN_LEONARDO (Leonardo, level 66, 3 Pokemon), by name; and TRAINER_SOCIALITE_REBECCA (Rebecca, level 65, 3 Pokemon), by name; StartTrainerBattle: against TRAINER_COLLECTOR_EUGENE (Eugene, level 66, 3 Pokemon), by name; and TRAINER_AROMA_LADY_ALISON (Alison, level 66, 3 Pokemon), by name; StartTrainerBattle: against TRAINER_SCHOOL_KID_ESTEBAN (Esteban, level 26, 1 Pokemon), by name; and TRAINER_POKEFAN_MEREDITH (Meredith, level 26, 2 Pokemon), by name; StartTrainerBattle: against TRAINER_VETERAN_EMANUEL (Emanuel, level 66, 3 Pokemon), by name; and TRAINER_LASS_BLYTHE (Blythe, level 65, 3 Pokemon), by name; StartTrainerBattle: against TRAINER_CAMERAMAN_DARRYL (Darryl, level 26, 2 Pokemon), by name; and TRAINER_REPORTER_VALERIE (Valerie, level 26, 1 Pokemon), by name; StartTrainerBattle: against TRAINER_PI_KENDRICK (Kendrick, level 31, 1 Pokemon), by name; and TRAINER_BEAUTY_GABRIELLA (Gabriella, level 26, 1 Pokemon), by name; StartTrainerBattle: against TRAINER_SCIENTIST_EMILIO (Emilio, level 66, 3 Pokemon), by name; and TRAINER_BREEDER_KAYLEE (Kaylee, level 66, 3 Pokemon), by name; flag FLAG_DAILY_SET_RESTAURANT_TRAINERS (daily) (check); flag FLAG_HIDE_RESTAURANT_ISMAEL_HARLEY (set); flag FLAG_HIDE_RESTAURANT_ESTEBAN_MEREDITH (set); flag FLAG_HIDE_RESTAURANT_DARRYL_VALERIE (set); flag FLAG_DEFEATED_TRAINER_ARTIST_ISMAEL (clear); flag FLAG_DEFEATED_TRAINER_BEAUTY_HARLEY (clear); flag FLAG_DEFEATED_TRAINER_SCHOOL_KID_ESTEBAN (clear); flag FLAG_DEFEATED_TRAINER_POKEFAN_MEREDITH (clear); flag FLAG_DEFEATED_TRAINER_CAMERAMAN_DARRYL (clear); flag FLAG_DEFEATED_TRAINER_REPORTER_VALERIE (clear); flag FLAG_DEFEATED_TRAINER_PI_KENDRICK (clear); flag FLAG_DEFEATED_TRAINER_BEAUTY_GABRIELLA (clear); flag FLAG_DAILY_SET_RESTAURANT_TRAINERS (daily) (set); flag FLAG_HIDE_RESTAURANT_ISMAEL_HARLEY (check); flag FLAG_HIDE_RESTAURANT_ISMAEL_HARLEY (clear); flag FLAG_HIDE_RESTAURANT_ROMAN_KYLIE (check); flag FLAG_HIDE_RESTAURANT_LEONARDO_REBECCA (check); flag FLAG_HIDE_RESTAURANT_EUGENE_ALISON (check); flag FLAG_HIDE_RESTAURANT_ESTEBAN_MEREDITH (check); flag FLAG_HIDE_RESTAURANT_ESTEBAN_MEREDITH (clear); flag FLAG_HIDE_RESTAURANT_EMANUEL_BLYTHE (check); flag FLAG_HIDE_RESTAURANT_DARRYL_VALERIE (check); flag FLAG_HIDE_RESTAURANT_DARRYL_VALERIE (clear); flag FLAG_HIDE_RESTAURANT_KENDRICK_GABRIELLA (check); flag FLAG_HIDE_RESTAURANT_EMILIO_KAYLEE (check); flag FLAG_DEFEATED_TRAINER_ARTIST_ISMAEL (check); flag FLAG_DEFEATED_TRAINER_ARTIST_ISMAEL (set); flag FLAG_DEFEATED_TRAINER_BEAUTY_HARLEY (set); flag FLAG_DEFEATED_TRAINER_BEAUTY_HARLEY (check); flag FLAG_DEFEATED_TRAINER_SCHOOL_KID_ESTEBAN (check); flag FLAG_DEFEATED_TRAINER_SCHOOL_KID_ESTEBAN (set); flag FLAG_DEFEATED_TRAINER_POKEFAN_MEREDITH (set); flag FLAG_DEFEATED_TRAINER_POKEFAN_MEREDITH (check); flag FLAG_DEFEATED_TRAINER_CAMERAMAN_DARRYL (check); flag FLAG_DEFEATED_TRAINER_CAMERAMAN_DARRYL (set); flag FLAG_DEFEATED_TRAINER_REPORTER_VALERIE (set); flag FLAG_DEFEATED_TRAINER_REPORTER_VALERIE (check); flag FLAG_DEFEATED_TRAINER_PI_KENDRICK (check); flag FLAG_DEFEATED_TRAINER_PI_KENDRICK (set); flag FLAG_DEFEATED_TRAINER_BEAUTY_GABRIELLA (set); flag FLAG_DEFEATED_TRAINER_BEAUTY_GABRIELLA (check); flag FLAG_HIDE_RESTAURANT_DARRYL_VALERIE (hides); flag FLAG_HIDE_RESTAURANT_ISMAEL_HARLEY (hides); flag FLAG_HIDE_RESTAURANT_ESTEBAN_MEREDITH (hides); variable VAR_MAP_LOCAL_0x00 (set); variable VAR_MAP_LOCAL_0x00 (check); variable VAR_MAP_LOCAL_0x01 (set); variable VAR_MAP_LOCAL_0x0A (set); variable VAR_MAP_LOCAL_0x01 (check); variable VAR_MAP_LOCAL_0x0A (check); variable VAR_RESTAURANT_RANDOM_MESSAGE_ISMAEL_HARLEY (set); variable VAR_RESTAURANT_RANDOM_MESSAGE_ROMAN_KYLIE (set); variable VAR_RESTAURANT_RANDOM_MESSAGE_LEONARDO_REBECCA (set); variable VAR_RESTAURANT_RANDOM_MESSAGE_EUGENE_ALISON (set); variable VAR_RESTAURANT_RANDOM_MESSAGE_ESTEBAN_MEREDITH (set); variable VAR_RESTAURANT_RANDOM_MESSAGE_EMANUEL_BLYTHE (set); variable VAR_RESTAURANT_RANDOM_MESSAGE_DARRYL_VALERIE (set); variable VAR_RESTAURANT_RANDOM_MESSAGE_KENDRICK_GABRIELLA (set); variable VAR_RESTAURANT_RANDOM_MESSAGE_EMILIO_KAYLEE (set); variable VAR_RESTAURANT_RANDOM_MESSAGE_ISMAEL_HARLEY (check); variable VAR_RESTAURANT_RANDOM_MESSAGE_ROMAN_KYLIE (check); variable VAR_RESTAURANT_RANDOM_MESSAGE_LEONARDO_REBECCA (check); variable VAR_RESTAURANT_RANDOM_MESSAGE_EUGENE_ALISON (check); variable VAR_RESTAURANT_RANDOM_MESSAGE_ESTEBAN_MEREDITH (check); variable VAR_RESTAURANT_RANDOM_MESSAGE_EMANUEL_BLYTHE (check); variable VAR_RESTAURANT_RANDOM_MESSAGE_DARRYL_VALERIE (check); variable VAR_RESTAURANT_RANDOM_MESSAGE_KENDRICK_GABRIELLA (check); variable VAR_RESTAURANT_RANDOM_MESSAGE_EMILIO_KAYLEE (check).
+Gone from vanilla: StartTrainerBattle: against TRAINER_ARTIST_ISMAEL (Ismael, level 28, 1 Pokemon), by name; and TRAINER_BEAUTY_HARLEY (Harley, level 26, 1 Pokemon), by name; StartTrainerBattle: against TRAINER_RICH_BOY_ROMAN (Roman, level 65, 3 Pokemon), by name; and TRAINER_LADY_KYLIE (Kylie, level 66, 3 Pokemon), by name; StartTrainerBattle: against TRAINER_GENTLEMAN_LEONARDO (Leonardo, level 66, 3 Pokemon), by name; and TRAINER_SOCIALITE_REBECCA (Rebecca, level 65, 3 Pokemon), by name; StartTrainerBattle: against TRAINER_COLLECTOR_EUGENE (Eugene, level 66, 3 Pokemon), by name; and TRAINER_AROMA_LADY_ALISON (Alison, level 66, 3 Pokemon), by name; StartTrainerBattle: against TRAINER_SCHOOL_KID_ESTEBAN (Esteban, level 26, 1 Pokemon), by name; and TRAINER_POKEFAN_MEREDITH (Meredith, level 26, 2 Pokemon), by name; StartTrainerBattle: against TRAINER_VETERAN_EMANUEL (Emanuel, level 66, 3 Pokemon), by name; and TRAINER_LASS_BLYTHE (Blythe, level 65, 3 Pokemon), by name; StartTrainerBattle: against TRAINER_CAMERAMAN_DARRYL (Darryl, level 26, 2 Pokemon), by name; and TRAINER_REPORTER_VALERIE (Valerie, level 26, 1 Pokemon), by name; StartTrainerBattle: against TRAINER_PI_KENDRICK (Kendrick, level 31, 1 Pokemon), by name; and TRAINER_BEAUTY_GABRIELLA (Gabriella, level 26, 1 Pokemon), by name; StartTrainerBattle: against TRAINER_SCIENTIST_EMILIO (Emilio, level 66, 3 Pokemon), by name; and TRAINER_BREEDER_KAYLEE (Kaylee, level 66, 3 Pokemon), by name; flag FLAG_DAILY_SET_RESTAURANT_TRAINERS (daily) (check); flag FLAG_HIDE_RESTAURANT_ISMAEL_HARLEY (set); flag FLAG_HIDE_RESTAURANT_ESTEBAN_MEREDITH (set); flag FLAG_HIDE_RESTAURANT_DARRYL_VALERIE (set); flag FLAG_DEFEATED_TRAINER_ARTIST_ISMAEL (clear); flag FLAG_DEFEATED_TRAINER_BEAUTY_HARLEY (clear); flag FLAG_DEFEATED_TRAINER_SCHOOL_KID_ESTEBAN (clear); flag FLAG_DEFEATED_TRAINER_POKEFAN_MEREDITH (clear); flag FLAG_DEFEATED_TRAINER_CAMERAMAN_DARRYL (clear); flag FLAG_DEFEATED_TRAINER_REPORTER_VALERIE (clear); flag FLAG_DEFEATED_TRAINER_PI_KENDRICK (clear); flag FLAG_DEFEATED_TRAINER_BEAUTY_GABRIELLA (clear); flag FLAG_DAILY_SET_RESTAURANT_TRAINERS (daily) (set); flag FLAG_HIDE_RESTAURANT_ISMAEL_HARLEY (check); flag FLAG_HIDE_RESTAURANT_ISMAEL_HARLEY (clear); flag FLAG_HIDE_RESTAURANT_ROMAN_KYLIE (check); flag FLAG_HIDE_RESTAURANT_LEONARDO_REBECCA (check); flag FLAG_HIDE_RESTAURANT_EUGENE_ALISON (check); flag FLAG_HIDE_RESTAURANT_ESTEBAN_MEREDITH (check); flag FLAG_HIDE_RESTAURANT_ESTEBAN_MEREDITH (clear); flag FLAG_HIDE_RESTAURANT_EMANUEL_BLYTHE (check); flag FLAG_HIDE_RESTAURANT_DARRYL_VALERIE (check); flag FLAG_HIDE_RESTAURANT_DARRYL_VALERIE (clear); flag FLAG_HIDE_RESTAURANT_KENDRICK_GABRIELLA (check); flag FLAG_HIDE_RESTAURANT_EMILIO_KAYLEE (check); flag FLAG_DEFEATED_TRAINER_ARTIST_ISMAEL (check); flag FLAG_DEFEATED_TRAINER_ARTIST_ISMAEL (set); flag FLAG_DEFEATED_TRAINER_BEAUTY_HARLEY (set); flag FLAG_DEFEATED_TRAINER_BEAUTY_HARLEY (check); flag FLAG_DEFEATED_TRAINER_SCHOOL_KID_ESTEBAN (check); flag FLAG_DEFEATED_TRAINER_SCHOOL_KID_ESTEBAN (set); flag FLAG_DEFEATED_TRAINER_POKEFAN_MEREDITH (set); flag FLAG_DEFEATED_TRAINER_POKEFAN_MEREDITH (check); flag FLAG_DEFEATED_TRAINER_CAMERAMAN_DARRYL (check); flag FLAG_DEFEATED_TRAINER_CAMERAMAN_DARRYL (set); flag FLAG_DEFEATED_TRAINER_REPORTER_VALERIE (set); flag FLAG_DEFEATED_TRAINER_REPORTER_VALERIE (check); flag FLAG_DEFEATED_TRAINER_PI_KENDRICK (check); flag FLAG_DEFEATED_TRAINER_PI_KENDRICK (set); flag FLAG_DEFEATED_TRAINER_BEAUTY_GABRIELLA (set); flag FLAG_DEFEATED_TRAINER_BEAUTY_GABRIELLA (check); flag FLAG_HIDE_RESTAURANT_DARRYL_VALERIE (hides); flag FLAG_HIDE_RESTAURANT_ISMAEL_HARLEY (hides); flag FLAG_HIDE_RESTAURANT_ESTEBAN_MEREDITH (hides); variable VAR_MAP_LOCAL_0x01 (set); variable VAR_MAP_LOCAL_0x0A (set); variable VAR_MAP_LOCAL_0x01 (check); variable VAR_MAP_LOCAL_0x0A (check); variable VAR_RESTAURANT_RANDOM_MESSAGE_ISMAEL_HARLEY (set); variable VAR_RESTAURANT_RANDOM_MESSAGE_ROMAN_KYLIE (set); variable VAR_RESTAURANT_RANDOM_MESSAGE_LEONARDO_REBECCA (set); variable VAR_RESTAURANT_RANDOM_MESSAGE_EUGENE_ALISON (set); variable VAR_RESTAURANT_RANDOM_MESSAGE_ESTEBAN_MEREDITH (set); variable VAR_RESTAURANT_RANDOM_MESSAGE_EMANUEL_BLYTHE (set); variable VAR_RESTAURANT_RANDOM_MESSAGE_DARRYL_VALERIE (set); variable VAR_RESTAURANT_RANDOM_MESSAGE_KENDRICK_GABRIELLA (set); variable VAR_RESTAURANT_RANDOM_MESSAGE_EMILIO_KAYLEE (set); variable VAR_RESTAURANT_RANDOM_MESSAGE_ISMAEL_HARLEY (check); variable VAR_RESTAURANT_RANDOM_MESSAGE_ROMAN_KYLIE (check); variable VAR_RESTAURANT_RANDOM_MESSAGE_LEONARDO_REBECCA (check); variable VAR_RESTAURANT_RANDOM_MESSAGE_EUGENE_ALISON (check); variable VAR_RESTAURANT_RANDOM_MESSAGE_ESTEBAN_MEREDITH (check); variable VAR_RESTAURANT_RANDOM_MESSAGE_EMANUEL_BLYTHE (check); variable VAR_RESTAURANT_RANDOM_MESSAGE_DARRYL_VALERIE (check); variable VAR_RESTAURANT_RANDOM_MESSAGE_KENDRICK_GABRIELLA (check); variable VAR_RESTAURANT_RANDOM_MESSAGE_EMILIO_KAYLEE (check).
 
 ### Rotoms Room
 
@@ -7917,7 +7922,7 @@ Variables:
 
 Items given:
 
-- set elsewhere xset by GetSoldTMCopies. Added by Oxide (5030153cd). `scripts_veilstone_city_prize_exchange.s:44`
+- set elsewhere xset by GetSoldTMCopies. Added by Oxide (5030153cd). `scripts_veilstone_city_prize_exchange.s:50`
 
 Flags:
 

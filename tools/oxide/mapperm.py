@@ -5,7 +5,8 @@ Platinum Oxide project. Added 2026-09-27 for the tall grass that replaces the
 gift clowns (Ian's option A): a patch that already looks distinct, a lawn or
 a flower bed, is given the tall-grass behaviour, which alone makes wild
 encounters and the grass rustle happen there. The look of the ground is the
-terrain model's and is not touched.
+terrain model's: mapgrass.py draws the grass afterwards, and `set` refuses a
+map it has drawn on, since the two would no longer agree.
 
 A tile's behaviour is the low byte of its u16 in the 32 x 32 permission grid
 at the head of res/field/maps/data/map_data_NNN.bin; bit 15 is collision.
@@ -128,6 +129,8 @@ def set_(a):
             continue
         key = f"map_data_{n:03d}"
         entry = reg.setdefault(key, {"why": [], "tiles": {}})
+        if "drawn" in entry:
+            sys.exit(f"{key} has its grass drawn already; mapgrass.py says how to change it")
         tile = f"{lx},{lz}"
         was = entry["tiles"].get(tile, {}).get("from", names.get(v & 0xFF, v & 0xFF))
         entry["tiles"][tile] = {"from": was, "to": a.behaviour, "event_xz": [x, z]}

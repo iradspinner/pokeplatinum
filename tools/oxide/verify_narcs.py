@@ -350,8 +350,11 @@ def check_land_data(built, ref, nb, nr, reg=None):
     differ only at the tiles tools/oxide/land_data_diverged.json records (the
     registry mapperm.py writes), and there it must hold exactly the recorded
     behaviour with every other bit of the tile unchanged. Everything else in
-    the member (props, terrain model, heights) must be byte-identical."""
+    the member (props, terrain model, heights) must be byte-identical, unless
+    the registry says tall grass is drawn there: then mapgrass.py draws it on
+    the reference's member too, and the result must be the built one."""
     import json
+    import mapgrass
     path = "fielddata/land_data/land_data.narc"
     b = ndspy.narc.NARC(built.files[nb[path]]).files
     r = ndspy.narc.NARC(ref.files[nr[path]]).files
@@ -385,9 +388,15 @@ def check_land_data(built, ref, nb, nr, reg=None):
                 o = 16 + (lz * 32 + lx) * 2
                 v = struct.unpack_from("<H", expected, o)[0]
                 struct.pack_into("<H", expected, o, (v & 0xFF00) | behaviour[change["to"]])
+            if "drawn" in entry:
+                try:
+                    expected = mapgrass.lay_member(bytes(expected), entry)[0]
+                except ValueError as e:
+                    bad.append(f"{name}: no grass can be drawn on the reference's map, {e}")
+                    continue
         if bytes(expected) == bytes(b[i]):
             if entry:
-                intended.append(f"{name} ({len(entry['tiles'])} tiles)")
+                intended.append(f"{name} ({len(entry['tiles'])} tiles{', drawn' if 'drawn' in entry else ''})")
             continue
         bad.append(name + (" differs beyond its registered tiles" if entry else " differs"))
     if bad:

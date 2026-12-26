@@ -2,6 +2,8 @@
 
 Ian's design of 2026-10-31, built on `overseer-maid-knockout` as a draft for him to look at. The mansion is on Route 212 North in Wake's split (cap 44), and will sit behind Darach and Caitlin once their gate is built.
 
+**Since 2026-12-25** the challenge ends when Wake is beaten, for a player who has not won it (`expiring-fights.md`).
+
 **Outcome.** The knockout is now one clear and one prize. The five maids and then Lady Celeste fight back to back with no healing, and the win over Celeste gives the game's one Ability Capsule. After that the challenge is closed for good. Pastoria's Capsule ball is gone. Ian answered the five questions of the first draft on 2026-10-31, and every answer is applied. The six teams are below: four maids with one Pokemon each, Clare and Celeste with two, from 40 to 42. Nothing has been seen in game, and no fight has been scored.
 
 | Trainer | Idea | Pokemon | Lv | Item | Nature | Ability | Moves |

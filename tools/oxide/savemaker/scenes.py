@@ -162,21 +162,53 @@ scene("Argenta asks, battles and pays once", ("byron@canalave_city", "pal_park_l
       says=["I came to see the", "over so quickly", "Raise each one with care"], undo=["TRAINER_DUMMY_086", "FLAG_UNUSED_0x054D"])
 scene("Argenta says not today", ("byron@canalave_city", "pal_park_lobby", 3, 5, "left"), "left no",
       beats=[], says=["Not today?"], undo=["TRAINER_DUMMY_086", "FLAG_UNUSED_0x054D"])
-scene("Thorton asks, battles and gives a starter", ("volkner", "fuego_ironworks_building", 31, 20, "up"),
+scene("Thorton asks, battles and gives a starter", ("byron@iron_island", "fuego_ironworks_building", 31, 20, "up"),
       "&FACTORY_HEAD_THORTON &FACTORY_HEAD_THORTON", beats=["TRAINER_DUMMY_077"],
       says=["Beat me, and you can pick one", "So, the CINDERACE it is?"])
-scene("Thorton keeps the gift from a full party", ("volkner", "fuego_ironworks_building", 31, 20, "up"),
+scene("Thorton keeps the gift from a full party", ("byron@iron_island", "fuego_ironworks_building", 31, 20, "up"),
       "&FACTORY_HEAD_THORTON", says=["full"], party=[("SPECIES_MEWTWO", ["MOVE_ERUPTION", "MOVE_HEAT_WAVE", "MOVE_EARTH_POWER"],
       "ABILITY_MOLD_BREAKER")] * 6, level=100)
-scene("Dahlia's battle opens the prize counter and gives a Mint", ("volkner", "game_corner", 5, 10, "up"),
+scene("Dahlia's battle opens the prize counter and gives a Mint", ("wake@pastoria_city_gym", "game_corner", 5, 10, "up"),
       "&ARCADE_STAR_DAHLIA &ARCADE_STAR_DAHLIA", says=["The prize counter next door trades only", "Defense and Sp. Def stats are swapped"])
-scene("the prize counter points to Dahlia", ("volkner", "veilstone_city_prize_exchange", 4, 7, "up"), "&RECEPTIONIST+", says=["Dahlia"])
-scene("Darach stops you, battles and gives the egg", ("volkner", "pokemon_mansion", 33, 15, "up"),
+scene("the prize counter points to Dahlia", ("wake@pastoria_city_gym", "veilstone_city_prize_exchange", 4, 7, "up"), "&RECEPTIONIST+", says=["Dahlia"])
+scene("Darach stops you, battles and gives the egg", ("wake@pastoria_city_gym", "pokemon_mansion", 33, 15, "up"),
       "up play up*3 &MAID_TROPHY_GARDEN", beats=["TRAINER_DUMMY_008"], says=["Hold, please! I am Darach", "Egg"])
-scene("the maids' knockout", ("volkner", "pokemon_mansion", 3, 7, "left"), "&MAID_FAR_WEST &MAID_FAR_WEST",
+scene("the maids' knockout", ("wake@pastoria_city_gym", "pokemon_mansion", 3, 7, "left"), "&MAID_FAR_WEST &MAID_FAR_WEST",
       gets={"ITEM_ABILITY_CAPSULE": 1})
 scene("Rocco by the coins clerk", ("wake@route_214", "game_corner", 5, 10, "up"), "&ROUGHNECK_ROCCO &ROUGHNECK_ROCCO",
       beats=["TRAINER_GAME_CORNER_CHALLENGER"])
+
+# -- gone with their split (docs/oxide/expiring-fights.md): the badge takes them, unless they were beaten first --
+COUNTER = ("veilstone_city_prize_exchange", 4, 7, "up")
+LOOK = "@4,6 up a wait*3 a wait*3 b wait*3 b wait*3 b wait*2"      # A at the open menu would buy, so B backs out
+scene("Dahlia is gone after Wake", ("wake", "game_corner", 5, 10, "up"), "", absent=["ARCADE_STAR_DAHLIA"], there=["ROUGHNECK_ROCCO"])
+scene("Dahlia stays with her Mint if beaten first", ("wake", "game_corner", 5, 10, "up"), "&ARCADE_STAR_DAHLIA", says=["Your last spin, it waits for you!"], beats=[],
+      undo=[("TRAINER_DUMMY_007", 1)])
+scene("the prize counter opens without Dahlia after Wake", ("wake", *COUNTER), LOOK, says=["tour has moved on", "exchange"], never=["waits inside the Game Corner"])
+scene("the prize counter for a player who beat Dahlia", ("wake", *COUNTER), LOOK, says=["exchange"], never=["tour has moved on"], undo=[("TRAINER_DUMMY_007", 1)])
+scene("Darach is gone after Wake and the aisle is open", ("wake", "pokemon_mansion", 33, 15, "up"), "up*4", at=(33, 11), beats=[], absent=["DARACH", "CAITLIN"],
+      never=["Hold, please!"], there=["MAID_FAR_WEST"])
+scene("Darach stays with the Egg if beaten first", ("wake", "pokemon_mansion", 33, 15, "up"), "&DARACH", says=["I have kept the Egg for you."], beats=[],
+      undo=[("TRAINER_DUMMY_008", 1), ("VAR_POKEMON_MANSION_DARACH_STATE", 1)], party=["SPECIES_SNORLAX"])
+scene("the maids' knockout is over after Wake", ("wake", "pokemon_mansion", 3, 7, "left"), "&MAID_FAR_WEST", says=["over for the season"], beats=[], never=["Would you like to try?"])
+scene("the maids' Capsule waits past Wake", ("wake", "pokemon_mansion", 3, 7, "left"), "&MAID_FAR_WEST", says=["asked me to keep this"], beats=[], gets={"ITEM_ABILITY_CAPSULE": 1},
+      undo=[("TRAINER_LADY_CELESTE", 1)])
+scene("Thorton is gone after Byron", ("byron", "fuego_ironworks_building", 31, 20, "up"), "", absent=["FACTORY_HEAD_THORTON"], there=["MR_FUEGO"])
+scene("Thorton stays with the rental if beaten first", ("byron", "fuego_ironworks_building", 31, 20, "up"), "&FACTORY_HEAD_THORTON", says=["I kept your rental"], beats=[],
+      undo=[("TRAINER_DUMMY_077", 1)])
+scene("Argenta is gone after Byron", ("byron", "pal_park_lobby", 3, 5, "left"), "", absent=["HALL_MATRON_ARGENTA"], there=["POKEFAN_M"], undo=["TRAINER_DUMMY_086", "FLAG_UNUSED_0x054D"])
+scene("Argenta stays with her gift if beaten first", ("byron", "pal_park_lobby", 3, 5, "left"), "&HALL_MATRON_ARGENTA", says=["I kept my gift for you."], beats=[],
+      gets={"ITEM_BOTTLE_CAP": 3}, undo=[("TRAINER_DUMMY_086", 1), "FLAG_UNUSED_0x054D"])
+scene("Argenta never comes if the double waits for Byron", ("byron", "pal_park_lobby", 7, 18, "up"), "up play @2,5", absent=["HALL_MATRON_ARGENTA"],
+      undo=["TRAINER_DUMMY_086", "TRAINER_DUMMY_009", "TRAINER_DUMMY_050", ("VAR_PAL_PARK_LOBBY_STATE", 1)], party="strong")
+DINERS = ["GENTLEMAN_LEONARDO", "SOCIALITE_REBECCA", "RICH_BOY_ROMAN", "LADY_KYLIE", "COLLECTOR_EUGINE", "AROMA_LADY_ALISON", "VETERAN_EMANUEL", "LASS_BLYTHE",
+          "SCIENTIST_EMILIO", "BREEDER_KAYLEE"]
+scene("the meals end after Volkner", ("volkner", "restaurant", 9, 11, "up"), "&WAITER", says=["has come to its end", "special is another matter"], beats=[], absent=DINERS,
+      there=["CHEF_BASIL", "WAITRESS_ROSEMARY"])
+scene("the chef still cooks after Volkner", ("volkner", "restaurant", 5, 10, "down"), "&CHEF_BASIL &CHEF_BASIL", beats=["TRAINER_DUMMY_363", "TRAINER_DUMMY_364"], gets={"ITEM_LEFTOVERS": 1})
+scene("the waiter after Volkner and the special", ("volkner", "restaurant", 9, 11, "up"), "&WAITER", says=["You had the chef’s special"], never=["Ask for it at"], undo=[("FLAG_UNUSED_0x03D6", 1)])
+scene("the meal's Mint waits past Volkner", ("volkner", "restaurant", 9, 11, "up"), "&WAITER", beats=[], there=DINERS, absent=[],
+      gets={"ITEM_NAUGHTY_MINT": 1}, undo=[("VAR_UNUSED_0x40AF", 45), ("FLAG_UNUSED_0x03D4", 1), ("TRAINER_VETERAN_EMANUEL", 1)])
 
 # -- the Seven Stars ---------------------------------------------------------
 scene("the restaurant is closed before Rowan's report", ("spear pillar", "restaurant", 9, 11, "up"), "play",
@@ -464,7 +496,7 @@ for _how, _met, _words, _not in (("know the player from Wayward Cave", ("TRAINER
 # -- one save, one Mint: the draw is made at the start of the game (45: the third of a dish's four, Dahlia's fifth) --
 scene("the meal's Mint is the save's own", ("volkner@route_222", "restaurant", 9, 11, "up"), "&WAITER &WAITER", gets={"ITEM_NAUGHTY_MINT": 1},
       undo=[("VAR_UNUSED_0x40AF", 45)])
-scene("Dahlia's Mint is the save's own", ("volkner", "game_corner", 5, 10, "up"), "&ARCADE_STAR_DAHLIA &ARCADE_STAR_DAHLIA", gets={"ITEM_BOLD_MINT": 1},
+scene("Dahlia's Mint is the save's own", ("wake@pastoria_city_gym", "game_corner", 5, 10, "up"), "&ARCADE_STAR_DAHLIA &ARCADE_STAR_DAHLIA", gets={"ITEM_BOLD_MINT": 1},
       undo=[("VAR_UNUSED_0x40AF", 45)])
 
 # -- the way to Palmer: Marley's room, whose boulders are pushed by hand and whose last pair stands over the water --
@@ -541,7 +573,7 @@ scene("Dawn at Mt. Coronet's mouth", ("fantina@route_207", "route_207", 339, 713
 scene("Saturn at HQ", ("saturn 2@galactic_hq_control_room", "galactic_hq_control_room", 8, 12, "up"), "~SATURN",
       says=["Commander Saturn sent out UXIE!", "The dimensions became distorted!", "sent out WAILORD!", "sent out STAKATAKA!", "sent out RHYPERIOR!", "sent out DHELMISE!"], never=["The twisted dimensions"],
       party=bystander("SPECIES_SNORLAX", "BODY_SLAM", count=6), level=66)
-scene("Thorton's Trick Room never ends", ("volkner", "fuego_ironworks_building", 31, 20, "up"), "~FACTORY_HEAD_THORTON",
+scene("Thorton's Trick Room never ends", ("byron@iron_island", "fuego_ironworks_building", 31, 20, "up"), "~FACTORY_HEAD_THORTON",
       says=["The dimensions became distorted!", "SNORLAX used Trick Room!", "But it failed!", "Not making me happy at all, losing."], never=["The twisted dimensions"], party=bystander("SPECIES_SNORLAX", "TRICK_ROOM", "SPLASH", count=3), level=90)
 scene("Mars and Jupiter beside Barry", ("spear pillar@spear_pillar", "spear_pillar", 31, 33, "up"), "up linger",
       says=["Commander Mars sent out SLAKING! Commander Jupiter sent out WEEZING!", "sent out DRAGONITE!"], after={"loafing around": "WEEZING fainted!"}, party=bystander("SPECIES_SNORLAX", "BODY_SLAM", count=6), level=72,
