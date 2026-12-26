@@ -33,9 +33,11 @@ OPS = {0: lambda c: c < 1, 1: lambda c: c == 1, 2: lambda c: c > 1,
 # The road through the story: each stop is the maps walked since the last one.
 # A map comes up again wherever the story sends the player back to it. In the
 # Distortion World the engine starts some scripts itself: map#5 runs script 5
-# there and nothing else, and +FLAG sets a flag that only the engine sets, or
-# that is lost here because Sandgem's two scenes run on one visit instead of
-# before and after the lab (the counterpart leaves town at the end of the second).
+# there and nothing else. map#16@695,595 also says where that scene walks the
+# player to: Veilstone's warehouse scene asks for the tile and stops without
+# it. +FLAG sets a flag that only the engine sets, or that the replay misses:
+# Sandgem's two scenes run on one visit instead of before and after the lab,
+# and the counterpart leaves town at the end of the second.
 PATH = [
     ("roark",
      "twinleaf_town_player_house_2f twinleaf_town_player_house_1f twinleaf_town twinleaf_town_rival_house_1f "
@@ -60,7 +62,8 @@ PATH = [
      "hearthome_city_gym_entrance_room hearthome_city_gym_leader_room hearthome_city "),
     ("maylene",
      "route_209_gate_to_hearthome_city route_209 solaceon_town route_210_south route_215 veilstone_city "
-     "veilstone_city_gym veilstone_city veilstone_city_galactic_warehouse veilstone_city "),
+     "veilstone_city_gym veilstone_city#16@695,595 veilstone_city_galactic_warehouse veilstone_city "
+     "veilstone_city_galactic_warehouse veilstone_city "),
     ("wake",
      "veilstone_city veilstone_city_pokecenter_1f route_214_gate_to_veilstone_city route_214 valor_lakefront "
      "route_213 pastoria_city pastoria_city_gym pastoria_city "),
@@ -430,11 +433,13 @@ class World:
         if step.startswith("+"):
             self.flags.add(self.values[step[1:]])
             return
+        step, _, spot = step.partition("@")
         header, _, number = step.partition("#")
         header = "MAP_HEADER_" + header.upper()
         if number:
             if self.map != header:
                 self.arrive(header)
+            self.at = tuple(map(int, spot.split(","))) if spot else self.at
             self.run_id(int(number), header)
         else:
             self.visit(header)
@@ -477,7 +482,7 @@ def replay(stop, **player):
     world.run_id(9600, "MAP_HEADER_TWINLEAF_TOWN")
     for here, maps in PATH:
         for step in maps.split():
-            if here == name and step == place:
+            if here == name and place == (step.partition("#")[0] if "@" in step else step):
                 left -= 1
                 if not left:
                     return world
