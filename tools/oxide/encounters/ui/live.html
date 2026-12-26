@@ -9,6 +9,7 @@
 <script src="theme.js"></script>
 <script src="typechart.js" defer></script>
 <script src="aiflags.js"></script>
+<script src="weather.js"></script>
 <!-- The run companion (companion.py): the running game's team, the next
      mandatory fight, the place's items and encounters, and the run's box,
      knock-outs and battles. It asks /api/live once a second and redraws only
@@ -130,6 +131,7 @@ ul.items li.had .lb { color: var(--faint); text-decoration: line-through; }
 .flag .tip { display: none; position: absolute; top: 100%; left: 0; right: 0; max-width: 460px; z-index: 4; margin-top: 4px; padding: 8px 12px; font-size: 15.5px; line-height: 1.35;
   white-space: normal; background: var(--ground); border: 1px solid var(--place-ink); border-radius: 8px; box-shadow: 0 4px 14px var(--shadow); }
 .flag:is(:hover, :focus) .tip { display: block; }
+.flags .skies { margin-left: auto; }
 .trn { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; border-top: 1px solid var(--rule); padding: 3px 0; }
 .trn .team { margin-left: auto; display: flex; }
 .tag { font-size: 13px; border-radius: 4px; padding: 0 6px; background: var(--place-bg); color: var(--place-ink); }
@@ -240,7 +242,8 @@ body:not(.fit) .fitonly + button { border-left: 0; }
 .fit :is(#team, #fight) { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
 .fit .thead { display: flex; align-items: center; gap: 12px; height: 124px; flex: none; margin-bottom: 8px; }
 .fit .thead > div { min-width: 0; } .fit .thead h2 { font-size: 24px; line-height: 1.2; }
-.fit .thead p { margin: 0; } .fit .thead .flags { margin: 5px 0 0; }
+.fit .thead p { margin: 0; } .fit #fight .thead :is(h2, p) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fit .thead .flags { margin: 5px 0 0; } .fit .thead .sky { vertical-align: middle; }
 .fit #fight { position: relative; } .fit #fight .flags { position: static; }
 .fit #fight .tip { top: 138px; left: 12px; right: 12px; max-width: none; }
 .fit #fight .foe .tip { top: 168px; }
@@ -464,9 +467,9 @@ function rateLink(v) {
   return last && !(roomy.matches && inFight()) ? `<a class="end" href="#notes">Rate ${esc(last.label)}, the fight you just had</a>` : "";
 }
 // Nothing at all from a server older than the flags, until it restarts.
-const flags = on => !on ? "" : `<div class="flags">${on.map(f => `<span class="flag" tabindex="0" style="--f: var(--flag-${f.slice(8).toLowerCase().replaceAll("_", "-")})"><i>${
+const flags = (on, more = "") => !on ? more && `<div class="flags">${more}</div>` : `<div class="flags">${on.map(f => `<span class="flag" tabindex="0" style="--f: var(--flag-${f.slice(8).toLowerCase().replaceAll("_", "-")})"><i>${
   aiIcon(f)}</i>${AI_WORDS[f][0]}<span class="tip" role="tooltip"><b>${AI_WORDS[f][0]}.</b> ${esc(AI_WORDS[f][1])}</span></span>`).join("")
-  || `<span class="dim">No AI flags: every move is as likely as the next.</span>`}</div>`;
+  || `<span class="dim">No AI flags: every move is as likely as the next.</span>`}${more}</div>`;
 
 function fightPart(v) {
   const b = v.battle, f = b && !b.wild ? b : v.next, fit = roomy.matches, teams = f ? f.teams || [] : [];
@@ -483,6 +486,10 @@ function fightPart(v) {
       const out = on && foes.find(x => x.name === m.name && x.level === m.level);
       return mon(m, out ? "out" : "", out ? out.hp : null);
     }).join("")}</div></div>`).join("");
+  // What the fight opens in: before the place on the one-screen layout, whose heading is one height
+  // for every fight, and at the end of the flags' row on the others. Only a partner's Pokemon is
+  // named in the first, since the place and the trainer's own lead are on the screen already.
+  const sky = weatherOpens(f.weather).map(o => wxChip(o, fit && !o.partner)).join(""), air = sky && `<span class="skies">${sky}</span>`;
   const which = f.mixed ? "each place holds one of these two, and its digit says which" : f.hidden ? "one of these teams, hidden until it shows itself" : "";
   const about = on ? [`Turn ${b.turn ?? "?"}`, which].filter(Boolean).join(" · ") : [f.place, fit ? `up to level ${f.ace}` : `${plural(f.size, "Pokémon").replace("Pokémons", "Pokémon")}, up to level ${f.ace}`,
     f.double ? "a double battle" : "", which].filter(Boolean).join(" · ");
@@ -493,10 +500,10 @@ function fightPart(v) {
     ${v.optional.length ? `<span class="dim">Optional this split</span>${v.optional.map(x =>
       `<span class="pill">${esc(x.label)} <span class="num dim">${x.ace}</span></span>`).join("")}` : ""}</div>`;
   put("fight", fit ? `<div class="thead">${faces.map(x => `<span class="vs"><img alt="" src="/api/trainer-sprite/${esc(x)}"></span>`).join("")}
-      <div><h2>${on ? "Fighting" : "Next"}: ${esc(f.label)}</h2><p class="dim">${esc(about)}</p>${same ? flags(lit(teams[0])) : ""}</div></div>
+      <div><h2>${on ? "Fighting" : "Next"}: ${esc(f.label)}</h2><p class="dim">${sky} ${esc(about)}</p>${flags(same && lit(teams[0]))}</div></div>
       <div class="teams">${cards}</div>${after}`
     : `<div class="shead"><h2>${on ? "Fighting now" : "Next mandatory fight"}: ${esc(f.label)}</h2>
-      <span class="dim">${esc(about)}</span>${rate}</div>${b && b.wild ? `<p class="dim">${wildLine(b)}</p>` : ""}${same ? flags(lit(teams[0])) : ""}${keptLine(v)}${cards}${after}`);
+      <span class="dim">${esc(about)}</span>${rate}</div>${b && b.wild ? `<p class="dim">${wildLine(b)}</p>` : ""}${flags(same && lit(teams[0]), air)}${keptLine(v)}${cards}${after}`);
 }
 
 // A species that is always female has no male sheet. Any other picture that

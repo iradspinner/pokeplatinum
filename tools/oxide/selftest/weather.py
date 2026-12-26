@@ -41,7 +41,9 @@ LEAVES = {"U-turn", "Volt Switch", "Flip Turn", "Parting Shot", "Baton Pass", "T
 
 
 def up(field):
-    return {name for bits, name in FIELD.items() if field & bits}
+    """What stands on the field. A room that never ends keeps its counter's bits too."""
+    names = {name for bits, name in FIELD.items() if field & bits}
+    return {n for n in names if n.removesuffix(" that ends") not in names - {n}}
 
 
 def _weather_ids():

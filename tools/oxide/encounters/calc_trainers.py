@@ -193,9 +193,10 @@ def trainer_name(root, data, stem):
     return f"{cls} {data['name']}".strip()
 
 
-def build_trainer(root, stem, data=None):
+def build_trainer(root, stem, data=None, moves=None):
     """One trainer as a list of calculator sets, in party order, plus what
-    the calculator's set list needs to find them."""
+    the calculator's set list needs to find them. Asking for the moves table
+    looks at every move's file, so a caller with many trainers passes it."""
     t = _tables(root)
     if data is None:
         with open(os.path.join(root, "res", "trainers", "data", stem + ".json"),
@@ -204,7 +205,7 @@ def build_trainer(root, stem, data=None):
     trainer_id = t["ids"]["TRAINER_" + stem.upper()]
     class_id = t["class_ids"][data["class"]]
     female = t["class_genders"].get(data["class"]) == "GENDER_FEMALE"
-    moves_table = pokedex.moves(root)
+    moves_table = moves if moves is not None else pokedex.moves(root)
     party = data.get("party") or []
     has_moves = bool(party) and isinstance(party[0].get("moves"), list)
     has_items = bool(party) and isinstance(party[0].get("item"), str)

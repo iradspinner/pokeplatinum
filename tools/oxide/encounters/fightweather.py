@@ -23,8 +23,9 @@ None of them runs out. A weather move used later takes a place's or an
 ability's weather away for good, which `later` is for: the members and moves
 that can still change what the fight opened in.
 
-The player has no weather move and no weather ability (Ian's ruling, held by
-test_rulings.py), so what is listed here is all there is.
+The player has no weather move, and no weather ability but by an Ability Patch
+(Ian's ruling, held by test_rulings.py), so what is listed here is otherwise all
+there is.
 """
 import argparse
 import functools
@@ -87,7 +88,7 @@ def weather_abilities(root):
 @functools.lru_cache(maxsize=None)
 def weather_moves(root):
     """{move name: the weather or room it brings}."""
-    return {rec["name"]: MOVE_EFFECTS[rec["effect"]] for rec in pokedex.moves(root).values()
+    return {rec["name"]: MOVE_EFFECTS[rec["effect"]] for rec in _moves(root).values()
             if rec.get("effect") in MOVE_EFFECTS}
 
 
@@ -163,20 +164,29 @@ def _speed(root, member, built):
     return raw * 11 // 10 if built["nature"] in up else raw * 9 // 10 if built["nature"] in down else raw
 
 
+@functools.lru_cache(maxsize=None)
+def _moves(root):
+    """The moves by name and effect. Kept while the program runs: neither a
+    move's name nor its weather changes under a running server."""
+    return pokedex.moves(root)
+
+
 def _members(root, stem, data=None):
-    """[{who, ability, moves, speed}] in party order."""
+    """[{who, ability, moves, speed}] in party order. Speed only matters
+    between leads that bring a weather, so nobody else's is worked out."""
     data = data if data is not None else trainers.load(root, stem)
-    out = []
-    for m, (_name, s) in zip(data.get("party") or [], calc_trainers.build_trainer(root, stem, data)):
+    brings, out = weather_abilities(root), []
+    for m, (_name, s) in zip(data.get("party") or [], calc_trainers.build_trainer(root, stem, data, _moves(root))):
         out.append({"who": dex.display_name(m["species"]), "ability": s["ability"], "moves": s["moves"],
-                    "speed": _speed(root, m, s)})
+                    "speed": _speed(root, m, s) if s["ability"] in brings else None})
     return out
 
 
 def fight(root, stems, partner=None, maps=None, data=None):
     """What a fight against these trainers opens in.
 
-    {"opens": [{"kind", "name", "from": "fight" | "place" | "ability", "why"}],
+    {"opens": [{"kind", "name", "from": "fight" | "place" | "ability", "why"}], where
+              an ability's also says whether it is the player's partner's,
      "over":  the place's weather a lead's ability replaced, or None,
      "days":  a place whose weather follows the calendar (see `place`),
      "quiet": a lead whose Cloud Nine holds the weather's effects off, or None,
@@ -201,9 +211,10 @@ def fight(root, stems, partner=None, maps=None, data=None):
         d = d if d is not None else trainers.load(root, stem)
         out = 2 if foe and len(stems) == 1 and d.get("double_battle") else 1
         for n, m in enumerate(_members(root, stem, d)):
-            owner = calc_trainers.trainer_name(root, d, stem) if len(sides) > 1 else None
+            # The partner goes by name alone, as the tab's other words have them.
+            owner = None if len(sides) < 2 else calc_trainers.trainer_name(root, d, stem) if foe else d["name"]
             if n < out:
-                leads.append(dict(m, owner=owner))
+                leads.append(dict(m, owner=owner, foe=foe))
                 quiet = quiet or (m["who"] if m["ability"] in QUIET else None)
             elif m["ability"] in brings:
                 kind = brings[m["ability"]]
@@ -223,7 +234,7 @@ def fight(root, stems, partner=None, maps=None, data=None):
             continue        # already up for good: the ability says nothing
         if air and air["from"] == "place":
             over = air
-        air = {"kind": kind, "name": shown(kind), "from": "ability",
+        air = {"kind": kind, "name": shown(kind), "from": "ability", "partner": not m["foe"],
                "why": f"{m['owner'] + chr(39) + 's ' if m['owner'] else ''}{m['who']}, {m['ability']}"}
     if air:
         opens.append(air)
@@ -264,6 +275,17 @@ def _pairs_of():
         for stem in p["stems"]:
             out.setdefault(stem, []).append(p)
     return out
+
+
+def opening(root, stems):
+    """The weather of one fight against all of these trainers."""
+    if len(stems) == 1:
+        return ways(root, stems[0])[0]["weather"]
+    key = "+".join(sorted(stems))
+    if key in _pairs():
+        return pair(root, key)
+    maps = sorted({m for stem in stems for m in _maps(root, stem)})
+    return fight(root, list(stems), _partner(maps), maps)
 
 
 def ways(root, stem, data=None):
