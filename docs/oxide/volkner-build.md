@@ -45,6 +45,6 @@ The random player shows that the team works, and says nothing useful about how h
 ## Open, for Ian
 
 - Electivire is four attacks of four types, the shape he called out the same night as repeated across late teams. It is the ace and his approved sheet, so it stays unless he says otherwise.
-- The Fight Area tag's Volkner half brings Raichu, Rotom and Electivire again. It was built before this team and may want other Pokemon now.
+- The Fight Area tag's Volkner half brings Raichu, Rotom and Electivire again. It was built before this team; Ian called the repeats fair for now (2026-12-24).
 - Rich Boy Trey on Route 222 has had five Pokemon since the League build, so nothing is left to do there.
 - The player's best opening is two Earthquake users, which drop Lanturn on turn 1. An Air Balloon on Lanturn in place of Leftovers is the lever if that proves too easy.

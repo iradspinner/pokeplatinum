@@ -49,6 +49,7 @@ from . import model
 from . import pokedex
 from . import progression
 from . import areaitems
+from . import runrecords
 from . import savefile
 from . import saves
 from . import savewatch
@@ -1590,6 +1591,10 @@ def main(argv=None):
     savewatch.WATCHER.start()
     # The run companion reads the running game once a second.
     companion.COMPANION.start()
+    # Whether the run was recorded, counted once a minute. Only Ian's own copy,
+    # on the usual port, sends the count to its branch.
+    if a.port == PORT:
+        runrecords.Keeper(companion.COMPANION.recorded).start()
     with httpd:
         print(f"Platinum OxiDex on http://{HOST}:{a.port}")
         print(f"editing {model.ENC_DIR} in {model.repo_root()}")

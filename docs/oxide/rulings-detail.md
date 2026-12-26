@@ -81,7 +81,7 @@ An ordinary trainer is read blind: each simulated fight draws a random six
 from the stronger half of the box, never one held below the cap (Ian,
 2026-10-04; under the soft caps of 2026-10-29 the box for a mid-split
 ordinary fight follows the line described below, once Ian approves the
-method). Targets (Ian, 2026-10-04): an ordinary trainer is won cleanly
+method). Targets (estimates; Ian, 2026-10-04): an ordinary trainer is won cleanly
 80 to 85 percent of the time (replacing the provisional 70 to 80); no boss
 reads above 95 percent won, save the Galactic officers, whose fights may
 read close to 100 percent won so long as their death rate is not trivial,
@@ -90,13 +90,12 @@ and which read no harder than their commander, Hesperid likely excepted
 difficulty spikes or drops with how
 important it is, and Oxide's hardest bosses top out around the easiest of
 Kaizo's read on the same box (about 80 percent won). These targets are a perfect player's and no longer gate a fight (Ian, 2026-11-02): the scorer is a ceiling, a boss need only be clearly harder than before, the playtest decides, a reading is asked for only when a fight looks trivial (under about one faint a fight), and the scorer's lines serve after a fight to show what the line could have been. It need not be perfect, only roughly linear, so that fights compare with each other, and a fair guide to how hard a fight is for a player to plan (Ian, 2026-12-22). The numbers order
-fights rather than measure them absolutely, and Oxide is not meant to be
-beaten on a first run. A trainer that trends a little hard, or reads as an
+fights rather than measure them absolutely. A trainer that trends a little hard, or reads as an
 outlier, is fine while it approximates its band (Ian, 2026-10-06).
 Cyrus 3, the biggest boss but Cynthia, may read harder than the rest
 (Ian, 2026-10-06: "if any fight can be excused for being too hard, the
 biggest boss fight of the game (save Cynthia) surely has that claim").
-Any boss may carry two or three legendaries where its team needs them,
+Any boss may carry two or three legendaries (estimate) where its team needs them,
 Ultra Beasts and mythicals counted with them (Ian, 2026-11-03, lifting
 the limit of one before Cyrus 3 set on 2026-10-06: "This was before we
 started running into issue pumping up the difficulty, and I consider ultra
@@ -120,8 +119,8 @@ Boss levels spike by importance (Ian, 2026-10-06): gym leaders, rivals,
 Cyrus and the League keep their aces at the cap, while officers and the
 other mini-bosses sit a few levels under it and earn their difficulty
 from sharper sets. Concretely (Ian, 2026-10-07): an officer's or
-mini-boss's ace sits a few (2 to 4) under the cap (the four Ian named at 3
-under: Saturn 1 and Mars 2 at 53, Saturn 2 at 57, Lucas and Dawn 3 at 68), and the Elite Four's aces rise from 72 to
+mini-boss's ace sits a few levels under the cap, about 2 to 4 (estimate; Ian said
+"a few" and named four at 3 under: Saturn 1 and Mars 2 at 53, Saturn 2 at 57, Lucas and Dawn 3 at 68), and the Elite Four's aces rise from 72 to
 78 (Aaron 72, Bertha 73, Flint 74, Lucian 75, Cynthia 78) under the
 engine's single League cap of 78. A mid-split boss is read with the
 player's box at its ace's level, extending the interim soft caps. Cyrus 3 is today's team raised to the cap's levels.
@@ -139,11 +138,11 @@ get honour caps of their own, at least Barry 2, Mars 1, Jupiter 1, Lucas and
 Dawn 2 and Cyrus 1 (Byron's split), with more Galactic bosses later, and a
 mini-boss's ace sits at its own cap, as a leader's does. The caps Ian has
 set: Mars 1 20, Jupiter 1 29, Lucas and Dawn 2 31, Barry 3 36, and Tyche
-and Hermes at Veilstone 41. A mini-boss's team takes Mars 1's shape: the
-ace at the cap, one member right below it, the rest two or three below
-(Ian, 2026-10-29). Ordinary trainers'
+and Hermes at Veilstone 41. Levels inside a team are a balancing factor, varied
+on purpose (Ian, 2026-12-23). Mars 1's shape is one example: the ace at the cap,
+one member right below it, the rest two or three below (Ian, 2026-10-29). Ordinary trainers'
 levels climb in play order through a split, never reaching the cap in force
-and very rarely one under it, with harder movesets at lower levels than before:
+and very rarely one under it (estimate), with harder movesets at lower levels than before:
 more interesting building choices over raw stat checks. The climb is applied
 split by split as each split's trainers are worked, from Fantina's and
 Maylene's, then Gardenia's; Roark's split was left out at first, since low
@@ -154,7 +153,7 @@ the cap less the experience still to come in the split, not the sum of what
 came before (Ian: "subtracting the trainer xp from your maximum and riding
 that line"); the scorer and the cheap checks change to that once Ian approves
 the method. Bosses are still read with the box at the cap, since the player
-can candy up right before one. The engine change comes before alpha 1.
+can candy up right before one.
 Across
 the spread of boxes it reports which encounters its sixes always take and
 which they never take, since both mark encounter balance to work on (Ian,
@@ -299,15 +298,15 @@ the boss's trade (Ian, 2026-10-06). No level-1 Focus Sash and Endeavor sets.
 No overlevelled optional trainers. Every Pokemon on an enemy team holds
 its own item and has its own nature, with no repeats within the team
 (Ian, 2026-10-12). Oxide adds some double battles. An
-ordinary trainer carries 3 to 5 Pokemon (6 is fine from Gardenia's split
-on), team sizes vary from fight to fight, and ordinary trainers are
+ordinary trainer carries 3 to 5 Pokemon (estimate; 6 is fine from Gardenia's
+split on), team sizes vary from fight to fight, and ordinary trainers are
 genuinely dangerous: two-Pokemon teams are too trivial (Ian, 2026-10-04).
 Trainers may use TM and tutor moves freely (Ian, 2026-10-04). A move cut
 from the TM list for the player's sake stays in the trainer palette of
 every species that learned it by TM before the TM pass, as egg moves do,
 and from Cyrus 3's split (Galactic) on a trainer's move need not be legal
 for the species at all: late teams are "basically no holds barred" (Ian,
-2026-10-07; the Overseer set the line at that split). A move on a team Ian
+2026-10-07; Claude set the line at that split). A move on a team Ian
 builds that its species cannot have at that level goes on the egg list of
 the line's first stage, without asking him, and a level-up list never
 moves for it, since that would change what the player gets (Ian,

@@ -12,7 +12,11 @@ nothing. For the days since --since it prints:
   - scheduled: every entry of the tracker's Scheduled list, since the gate
     flags only those with a date;
   - branches: pushed branches with work that never landed, and their age;
-  - known breaks: how many rulings the data still breaks (test_rulings.py).
+  - landings: how long each took, from the notes merge-branch.sh leaves, with
+    the middle time of each kind this period and the one before it;
+  - known breaks: how many rulings the data still breaks (test_rulings.py);
+  - rules: every working rule with its reason and what would end it, so the
+    page can name one that has run its course (Ian, 2026-12-26).
 
     python3 tools/oxide/weekly_check.py                     # the last 7 days
     python3 tools/oxide/weekly_check.py --since 2026-12-17
@@ -27,6 +31,7 @@ import glob
 import json
 import os
 import re
+import statistics
 import subprocess
 import sys
 
@@ -157,16 +162,50 @@ def scheduled():
 
 def unlanded(ref):
     """[(day, branch, commits ahead)] for pushed branches not in `ref`, less
-    ian-saves, which Ian's own OxiDex runs from and never lands."""
+    two that never land: ian-saves, which Ian's own OxiDex runs from, and
+    run-records, where it puts its count of the run's battles."""
     out = []
     for line in git("for-each-ref", "--format=%(committerdate:short) %(refname:short)", "refs/remotes/origin").splitlines():
         day, branch = line.split(" ", 1)
-        if branch in ("origin", "origin/HEAD", "origin/main", "origin/ian-saves", ref):
+        if branch in ("origin", "origin/HEAD", "origin/main", "origin/ian-saves", "origin/claude/run-records", ref):
             continue
         ahead = int(git("rev-list", "--count", f"{ref}..{branch}"))
         if ahead:
             out.append((day, branch, ahead))
     return sorted(out)
+
+
+def landings(ref):
+    """[(day, commit, kind, seconds)] oldest first, from refs/notes/landings."""
+    subprocess.run(["git", "-C", ROOT, "fetch", "-q", "origin", "+refs/notes/landings:refs/notes/landings"], capture_output=True)
+    out = []
+    for block in git("log", "--first-parent", "--reverse", "--notes=refs/notes/landings", "--format=%h %cs%x09%N%x00", ref).split("\0"):
+        m = re.match(r"\s*(\w+) (\S+)\tlanding: (\d+) s.*, (\w+)\s*$", block)
+        if m:
+            out.append((m[2], m[1], m[4], int(m[3])))
+    return out
+
+
+def rules():
+    """[(file, rule, why, ends)] for the working rules: each bullet under a
+    heading of CLAUDE.md or the standing rulings that opens in bold or gives a
+    reason or an end. A rule that gives no reason, or no end, has None there."""
+    out = []
+    for path in ("CLAUDE.md", ".claude/rules/standing-rulings.md"):
+        with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+            body = f.read().partition("\n## ")[2]
+        for item in re.findall(r"^- (.*(?:\n  .*)*)", body, re.M):
+            item = " ".join(item.split())
+            why = re.search(r"\bWhy: (.*?)(?= Ends | Look |$)", item)
+            ends = re.search(r"\b((?:Ends|Look (?:at|again)) .*)$", item)
+            if item.startswith("**"):
+                name = item[2:].split("**")[0].rstrip(".,:")
+            elif why or ends:
+                name = " ".join(item.split()[:12])
+            else:
+                continue
+            out.append((path, name, why and why.group(1), ends and ends.group(1)))
+    return out
 
 
 def main(argv=None):
@@ -194,11 +233,23 @@ def main(argv=None):
     print(f"\n== branches: {len(rows)} with work that is not on {args.ref} ==")
     for day, branch, ahead in rows:
         print(f"  {day} {branch}, {ahead} commits")
+    rows = landings(args.ref)
+    now, earlier = [r for r in rows if r[0] >= args.since], [r for r in rows if r[0] < args.since]
+    print(f"\n== landings: {len(now)} timed since {args.since} ==")
+    for day, commit, kind, seconds in now:
+        print(f"  {day} {commit} {kind}: {seconds / 60:.1f} minutes")
+    for kind in sorted({r[2] for r in now}):
+        took = [statistics.median([s for _, _, k, s in part if k == kind] or [0]) / 60 for part in (now, earlier)]
+        print(f"  {kind}, the middle one: {took[0]:.1f} minutes" + (f", {took[1]:.1f} before" if took[1] else ""))
     with open(os.path.join(ROOT, "tools/oxide/rulings_known.tsv"), encoding="utf-8") as f:
         known = collections.Counter(ln.split("\t")[0] for ln in f if ln.strip() and not ln.startswith("#"))
     print(f"\n== known breaks of Ian's rulings: {sum(known.values())} ==")
     for rule, n in known.items():
         print(f"  {rule}: {n}")
+    rows = rules()
+    print(f"\n== rules: {len(rows)}; does each reason still hold, and has an end come? ==")
+    for path, rule, why, ends in rows:
+        print(f"  {path}, {rule}\n    why: {why or 'NOT GIVEN'}\n    end: {ends or 'on Ian\'s word'}")
     return 0
 
 

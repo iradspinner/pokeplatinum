@@ -223,7 +223,7 @@ _PASSING = (
     ("Janus", "SCIENTIST_JANUS", "route_228", (782, 330), "stark", "cyrus 3", ("150",), ("ITEM_ABILITY_PATCH",), "0x0976",
      ("You didn’t see me", "Once Cyrus is finished", "DRIFBLIM", "never"), "Then walk on", "I still have the"),
     ("Nima and Blaise", "BATTLE_GIRL_NIMA", "route_225", (637, 337), "stark", "cyrus 3", ("151", "152"), ("ITEM_TM21", "ITEM_TM70"), "0x0095",
-     ("Breathe in. Breathe out.", "IF it mends!", "CHIMECHO", "MEGANIUM", "TAKE", "number 1 of 6"), "Another day, then", "kept your two TMs"),
+     ("Breathe in. Breathe out.", "IF it calms!", "CHIMECHO", "MEGANIUM", "TAKE", "number 1 of 6"), "Another day, then", "kept your two TMs"),
     ("Percy", "GENTLEMAN_PERCY", "sunyshore_city", (857, 787), "volkner@sunyshore_city_gym_room_1", "volkner", ("149",), ("ITEM_WEAKNESS_POLICY",), "0x02CE",
      ("door-to-door insurance", "until the lights", "TORTERRA", "No forms and no fees"), "Do sleep on it", "signed and sealed"),
 )
