@@ -370,6 +370,11 @@ class Game:
         task = field and ram.get(field + livegame.FS_TASK, "I")
         return bool(task) and ram.get(task + 4, "I") & ~1 == symbol("FieldTask_StuckInDeepMud", r"\.text")
 
+    def gears(self):
+        """Which of their four turns the gears of Sunyshore's gym stand at: the
+        first word a map keeps of itself, just before the rival's name."""
+        return self.emu.memory.unsigned.read_long(self._at(writer.MISC, layout.offsets()["MiscSaveBlock.rivalName"] - 32))
+
     def step(self, way, run=False):
         """One tile. False when something stood in the way or took over. The
         Cycling Road rolls down whoever lets go, so there the next step

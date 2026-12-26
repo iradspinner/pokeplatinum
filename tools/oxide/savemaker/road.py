@@ -10,12 +10,16 @@ import functools
 import heapq
 import itertools
 import os
+import re
 import struct
 
 from tools.oxide import maprender
 from tools.oxide.balance import required, world
 from tools.oxide.savemaker.play import STEP
 
+# What stands in a way until it is dealt with, and what that takes: Team
+# Galactic's doors open to an A press with their key in the bag.
+OPENS = dict(required.OBSTACLES, OBJ_EVENT_GFX_GALACTIC_HQ_DOOR="galactic_key")
 OTHER = {"up": "down", "down": "up", "left": "right", "right": "left"}
 
 
@@ -49,6 +53,30 @@ def heights(header):
                     if min(z1, z2) <= z <= max(z1, z2) and ny:
                         out[col * 32 + tx, row * 32 + tz].add(round(-(nx * x / 4096 + nz * z / 4096 + constants[d][0]) / ny))
     return out
+
+
+@functools.lru_cache(None)
+def gears(room):
+    """What the gears of a room of Sunyshore's gym shut at each of their four
+    turns, [{tile}], and what a step on each button adds to the turn."""
+    with open(os.path.join(maprender.ROOT, "src/overlay008/gym_features.c")) as f:
+        code = f.read()
+    regions = re.search(rf"sSunyshoreRoom{room}CollisionRegions\[\d+\] = \{{(.*?)\n\}};", code, re.S).group(1)
+    regions = [tuple(map(int, re.findall(r"= (\d+)", line))) for line in regions.strip().splitlines()]
+    shut = []
+    for turn in range(4):
+        numbers = re.search(rf"sSunyshoreRoom{room}State{turn}Collisions\[\] = \{{(.*?)\}}", code, re.S).group(1)
+        shut.append({(x + i, z + j) for x, z, w, h in (regions[int(n)] for n in re.findall(r"\d+", numbers)) for i in range(w) for j in range(h)})
+    name = f"sunyshore_city_gym_room_{room}"
+    with open(os.path.join(maprender.ROOT, f"res/field/scripts/scripts_{name}.s")) as f:
+        script = f.read()
+    entries = re.findall(r"ScriptEntry (\w+)", script)
+    kinds = {"0": 1, "NORMAL": 1, "1": 3, "REVERSE": 3, "2": 2, "DOUBLE": 2}
+    buttons = {}
+    for e in world.events(name.upper())["coord_events"]:
+        kind = re.search(rf"^{entries[e['script'] - 1]}:\s+PressSunyshoreGymButton (?:SUNYSHORE_GYM_BUTTON_)?(\w+)", script, re.M).group(1)
+        buttons[e["x"], e["z"]] = kinds[kind]
+    return shut, buttons
 
 
 def above(field, ground, warps, here, high, doors):
@@ -99,7 +127,7 @@ class Road:
 
     def around(self):
         """Puts everybody where they are now into the model."""
-        graphics = {(o["x"], o["z"]): required.OBSTACLES.get(o["graphics_id"]) for o in self.events["object_events"]}
+        graphics = {(o["x"], o["z"]): OPENS.get(o["graphics_id"]) for o in self.events["object_events"]}
         partners = self.game.followers()
         # The game refuses to climb or surf with somebody walking behind.
         can = self.field.can = set(self.able) - ({"rock_climb", "surf"} if partners else set())
@@ -157,10 +185,36 @@ class Road:
                     line.append((there, h))
         return None
 
+    def turns(self, goal):
+        """The same as plan(), over the gears of Sunyshore's gym, which every
+        button on the way turns."""
+        shut, buttons = gears(int(self.field.header[-1]))
+        first = self.game.where()[1:], self.game.gears()
+        came, line = {first: None}, collections.deque([first])
+        while line:
+            node = line.popleft()
+            here, turn = node
+            if here in goal and here != first[0]:
+                out = []
+                while came[node]:
+                    out.append(node[0])
+                    node = came[node]
+                self.levels = [False] * (len(out) + 1)
+                return out[::-1]
+            near = [(here[0] + dx, here[1] + dz) for dx, dz in STEP.values()]
+            for there in [t for t in near if t in self.warps & goal] + list(self.field.steps(here)):
+                node_on = there, (turn + buttons.get(there, 0)) % 4
+                if there not in shut[turn] and node_on not in came and (here, there, False) not in self.shut:
+                    came[node_on] = node
+                    line.append(node_on)
+        return None
+
     def plan(self, goal):
         """The tiles from here to the nearest tile of goal, or None. Found on
         the tile of a bridge and not walked there, the player is taken to
         stand on it, and once every way off is shut, under it."""
+        if "SUNYSHORE_CITY_GYM_ROOM" in self.field.header:
+            return self.turns(goal)
         way = self.climbs(goal)
         if way is not None:
             return way
