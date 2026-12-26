@@ -13,7 +13,7 @@
             "species": "SPECIES_CLAYDOL",
             "form": 0,
             "level": 62,
-            "item": "ITEM_LEFTOVERS",
+            "item": "ITEM_COLBUR_BERRY",
             "moves": [
                 "MOVE_EARTH_POWER",
                 "MOVE_PSYCHIC",
@@ -21,7 +21,7 @@
                 "MOVE_STEALTH_ROCK"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_MODEST",
+            "nature": "NATURE_QUIET",
             "ball_seal": 0,
             "ability": 0,
             "gender": null
@@ -89,7 +89,7 @@
                 "MOVE_FIRE_PUNCH"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_ADAMANT",
+            "nature": "NATURE_BRAVE",
             "ball_seal": 0,
             "ability": 1,
             "gender": "female"

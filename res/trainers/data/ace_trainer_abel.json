@@ -21,7 +21,7 @@
                 "MOVE_LIGHT_SCREEN"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_TIMID",
+            "nature": "NATURE_NAIVE",
             "ball_seal": 0,
             "ability": 2,
             "gender": "male"

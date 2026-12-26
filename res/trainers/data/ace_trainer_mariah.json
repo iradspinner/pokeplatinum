@@ -55,7 +55,7 @@
                 "MOVE_WILL_O_WISP"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_ADAMANT",
+            "nature": "NATURE_BRAVE",
             "ball_seal": 0,
             "ability": 1,
             "gender": "female"

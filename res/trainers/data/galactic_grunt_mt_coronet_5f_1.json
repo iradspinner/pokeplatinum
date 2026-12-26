@@ -17,7 +17,7 @@
             "species": "SPECIES_ABOMASNOW",
             "form": 0,
             "level": 58,
-            "item": "ITEM_ICY_ROCK",
+            "item": "ITEM_OCCA_BERRY",
             "moves": [
                 "MOVE_BLIZZARD",
                 "MOVE_WOOD_HAMMER",
@@ -25,7 +25,7 @@
                 "MOVE_ICE_SHARD"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_MODEST",
+            "nature": "NATURE_RASH",
             "ball_seal": 0,
             "ability": 3,
             "gender": "female"
@@ -42,7 +42,7 @@
                 "MOVE_SLACK_OFF"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_MODEST",
+            "nature": "NATURE_QUIET",
             "ball_seal": 0,
             "ability": 1,
             "gender": "female"
@@ -85,7 +85,7 @@
             "species": "SPECIES_CELEBI",
             "form": 0,
             "level": 59,
-            "item": "ITEM_LEFTOVERS",
+            "item": "ITEM_LUM_BERRY",
             "moves": [
                 "MOVE_ENERGY_BALL",
                 "MOVE_PSYCHIC",
@@ -93,7 +93,7 @@
                 "MOVE_RECOVER"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_MODEST",
+            "nature": "NATURE_MILD",
             "ball_seal": 0,
             "ability": 0,
             "gender": null
@@ -110,7 +110,7 @@
                 "MOVE_SWORDS_DANCE"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_ADAMANT",
+            "nature": "NATURE_LONELY",
             "ball_seal": 0,
             "ability": 1,
             "gender": "female"

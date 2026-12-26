@@ -385,7 +385,7 @@ def rare_items(t):
             yield f"{item} in {where}", "Mints come only from Dahlia, the restaurant's meal and Marley"
         if item == "ITEM_BOTTLE_CAP" and where not in CAP_PLACES:
             yield f"{item} in {where}", "Bottle Caps come only from Argenta"
-    # Ace Trainer Jose and Palmer each give an Ability Patch, and Route 207's scientist
+    # Scientist Janus and Palmer each give an Ability Patch, and Route 207's scientist
     # offers any one stone for saving Mira (Ian, 2026-12-25).
     for item, also in (("ITEM_ABILITY_PATCH", "scripts_route_224"), ("ITEM_ICE_STONE", "scripts_route_207")):
         places = sorted({w for i, w in t.items() if i == item} - {also})
