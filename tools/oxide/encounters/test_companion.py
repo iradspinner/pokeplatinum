@@ -27,6 +27,7 @@ from . import model
 from . import savefile as S
 from . import server
 from . import test_savefile as T
+from . import trainers
 from .test_battlelog import with_log
 from ..balance import required
 
@@ -140,6 +141,8 @@ def main():
     ahead = C.fight_view(cyrus, {})
     check("Cyrus 3 shows both hidden teams, as one single battle against six",
           len(ahead["teams"]) == 2 and ahead["hidden"] and not ahead["double"] and ahead["size"] == 6)
+    check("a team carries its trainer's AI flags",
+          all(t["ai"] and set(t["ai"]) <= set(trainers.ai_flags(C._root())) for t in ahead["teams"]))
     minds = ids["TRAINER_GALACTIC_BOSS_CYRUS_DISTORTION_WORLD_MINDS"]
     seen = [[t["stem"].endswith("_minds") for t in C._in_fight(fight([minds], [], f"SPECIES_{x}"), {})["teams"]]
             for x in ("DUSKNOIR", "GYARADOS", "PALKIA", "GYARADOS")]

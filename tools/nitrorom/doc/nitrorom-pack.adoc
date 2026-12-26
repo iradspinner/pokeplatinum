@@ -196,6 +196,11 @@ the ROM-file and the hardware.
     little-endian order: a value of `0x051E` represents “MROM”, while a value of
     `0x0D7E` represents “PROM”.
 
+`read-speed` -> `string`, allowed values: “MROM”, “PROM”::
+    Platinum Oxide's own key. The card timing the running game reads with, where
+    it should differ from the one that `storage-type` implies; the size limit
+    stays that of the storage type. It must come after `storage-type`.
+
 `fill-tail` -> `boolean`::
     If set to a truthy-value, then the output ROM-file should be filled to its
     maximum capacity with the configured padding value (see “fill-with”). The

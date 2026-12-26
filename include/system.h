@@ -71,6 +71,7 @@ void SetDummyVBlankIntr(void);
 void SetVBlankCallback(Callback cb, void *data);
 void DisableHBlank(void);
 BOOL SetHBlankCallback(Callback cb, void *data);
+void SetHBlankWanted(Callback cb, BOOL wanted);
 void InitSystem(void);
 void InitVRAM(void);
 void *ReadFileToHeap(enum HeapID heapID, const char *filename);

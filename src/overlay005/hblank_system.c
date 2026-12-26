@@ -12,6 +12,18 @@ static void HBlankSystem_HBlankCallback(void *param);
 static void HBlankTask_DummyCallback(HBlankTask *task, void *param);
 static HBlankTask *HBlankSystem_GetAvailableTask(HBlankSystem *hBlankSystem);
 
+// Platinum Oxide: the system that is started, or NULL.
+static HBlankSystem *sStarted;
+
+// Platinum Oxide: the interrupt runs only while a task needs it. Vanilla left it
+// on through the whole overworld (SetHBlankWanted, src/system.c).
+static void UpdateInterrupt(void)
+{
+    if (sStarted != NULL) {
+        SetHBlankWanted(HBlankSystem_HBlankCallback, sStarted->tasks[0].used || sStarted->tasks[1].used);
+    }
+}
+
 HBlankSystem *HBlankSystem_New(enum HeapID heapID)
 {
     HBlankSystem *hBlankSystem = Heap_Alloc(heapID, sizeof(HBlankSystem));
@@ -40,6 +52,8 @@ void HBlankSystem_Start(HBlankSystem *hBlankSystem)
     GF_ASSERT(result == TRUE);
 
     hBlankSystem->active = TRUE;
+    sStarted = hBlankSystem;
+    UpdateInterrupt();
 }
 
 void HBlankSystem_Stop(HBlankSystem *hBlankSystem)
@@ -48,6 +62,7 @@ void HBlankSystem_Stop(HBlankSystem *hBlankSystem)
     GF_ASSERT(result == TRUE);
 
     hBlankSystem->active = FALSE;
+    sStarted = NULL;
 }
 
 HBlankTask *HBlankSystem_StartTask(HBlankSystem *hBlankSystem, HBlankCallback callback, void *param)
@@ -59,6 +74,7 @@ HBlankTask *HBlankSystem_StartTask(HBlankSystem *hBlankSystem, HBlankCallback ca
         task->param = param;
         task->callback = callback;
         task->used = TRUE;
+        UpdateInterrupt();
     }
 
     return task;
@@ -67,6 +83,7 @@ HBlankTask *HBlankSystem_StartTask(HBlankSystem *hBlankSystem, HBlankCallback ca
 void HBlankTask_Delete(HBlankTask *task)
 {
     HBlankTask_Init(task);
+    UpdateInterrupt();
 }
 
 // Platinum Oxide: whether a battle's opening wipe, or another effect that bends
