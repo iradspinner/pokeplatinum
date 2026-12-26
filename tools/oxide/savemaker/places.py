@@ -83,6 +83,10 @@ def places():
     return out
 
 
+# Somebody who lets nobody by until beaten, and is taken as beaten: Palmer on Route 224, and his Ability Patch.
+PAST = {"route_224": (("TRAINER_DUMMY_125", 1), ("FLAG_UNK_0x0A71", 1))}
+
+
 class Visit:
     """One place, over as many saves as it has parts that do not join up."""
 
@@ -123,8 +127,10 @@ class Visit:
                     out.append((tile, way))
                     break
         if field.tiles.overworld:
-            edge = [t for t in field.tiles if field.standable(t) and field.tiles.owner((t[0] + 1, t[1])) != field.tiles.owner(t)
-                    or field.standable(t) and field.tiles.owner((t[0], t[1] + 1)) != field.tiles.owner(t)]
+            edge = [t for t in field.tiles if field.standable(t) and any(
+                field.tiles.owner((t[0] + dx, t[1] + dz)) != field.tiles.owner(t) for dx, dz in STEP.values())]
+            # A made save cannot start on the water.
+            edge = [t for t in edge if field.tiles.attr(t)[0] not in required.WATER]
             out += [(t, "down") for t in edge[::max(1, len(edge) // 6)]]
         if not out:                 # no door of its own: anywhere the model can stand
             out = [(t, "down") for t in field.tiles if field.standable(t)][:1]
@@ -173,7 +179,7 @@ class Visit:
 
     def game(self, tile, way):
         """The game with the player on this tile, from a made save of its own."""
-        data = make(self.stop, self.name, *tile, face=way, party="strong", money=900000)[0]
+        data = make(self.stop, self.name, *tile, face=way, party="strong", money=900000, undo=PAST.get(self.name, ()))[0]
         if self.played:
             self.played.load(data)
         else:

@@ -93,6 +93,7 @@ class Game:
     def __init__(self, data):
         os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
         os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
+        os.environ.setdefault("SDL_ASSERT", "always_ignore")    # SDL counts to 255 loads, then asks what to do (selftest/engine.py)
         from desmume.emulator import DeSmuME
         self.lay, self.shots, self.snaps, self.heard, self._ram_at = savefile._vars_layout(), [], {}, [], None
         self.fought, self.parties, self.sent, self.hurt = [], {}, 0, None
@@ -270,6 +271,11 @@ class Game:
         """A word of the player's own map object."""
         at = self.person(255)
         return at and self.ram().get(at + field, "I")
+
+    def height(self):
+        """How high the player stands, in the units of the land data."""
+        at = self.person(255)
+        return self.ram().get(at + livegame.OBJECT_X + 16, "i") / 4096 if at else 0
 
     def lift(self, local):
         """Puts the player on the same floor as somebody, where one tile has two."""

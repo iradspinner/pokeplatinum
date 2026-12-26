@@ -6,13 +6,83 @@ after every battle or scene, around everybody where they stand now. So "she
 cannot be passed" and "the way is open afterwards" are both seen, not worked out.
 """
 import collections
+import functools
 import heapq
 import itertools
+import os
+import struct
 
+from tools.oxide import maprender
 from tools.oxide.balance import required, world
 from tools.oxide.savemaker.play import STEP
 
 OTHER = {"up": "down", "down": "up", "left": "right", "right": "left"}
+
+
+@functools.lru_cache(None)
+def heights(header):
+    """{tile: how high its ground lies}, from the plates of the map's own land
+    data (src/overlay005/bdhc.c). A tile with a bridge over it has two."""
+    out = collections.defaultdict(set)
+    chunks, _ = maprender.chunks_of("MAP_HEADER_" + header, maprender.header_fields("MAP_HEADER_" + header))
+    for row, col, number in chunks:
+        with open(os.path.join(maprender.ROOT, f"res/field/maps/data/map_data_{number:03}.bin"), "rb") as f:
+            data = f.read()
+        at = 16 + sum(struct.unpack_from("<3I", data, 0))
+        if data[at:at + 4] != b"BDHC":
+            continue
+        counts, at = struct.unpack_from("<4H", data, at + 4), at + 16
+        parts = []
+        for count, shape in zip(counts, ("<2i", "<3i", "<i", "<4H")):       # points, normals, constants, plates
+            size = struct.calcsize(shape)
+            parts.append([struct.unpack_from(shape, data, at + i * size) for i in range(count)])
+            at += count * size
+        points, normals, constants, plates = parts
+        for a, b, n, d in plates:
+            (x1, z1), (x2, z2), (nx, ny, nz) = points[a], points[b], normals[n]
+            for tx in range(maprender.CHUNK):
+                x = ((tx - 16) * 16 + 8) * 4096
+                if not min(x1, x2) <= x <= max(x1, x2):
+                    continue
+                for tz in range(maprender.CHUNK):
+                    z = ((tz - 16) * 16 + 8) * 4096
+                    if min(z1, z2) <= z <= max(z1, z2) and ny:
+                        out[col * 32 + tx, row * 32 + tz].add(round(-(nx * x / 4096 + nz * z / 4096 + constants[d][0]) / ny))
+    return out
+
+
+def above(field, ground, warps, here, high, doors):
+    """[(tile, height)] one step from a tile of that height, onto a door only
+    where it is one of `doors`: the game lets nobody step 20 units up or down."""
+    def kind(tile):
+        return (field.tiles.attr(tile) or ("",))[0]
+
+    near = list(field.steps(here))
+    near += [(here[0] + dx, here[1] + dz) for dx, dz in world.DIRS.values() if (here[0] + dx, here[1] + dz) in doors]
+    for there in near:
+        on = ground.get(there) or {high}
+        if abs(there[0] - here[0]) + abs(there[1] - here[1]) == 1 and there not in warps \
+                and "ROCK_CLIMB" not in kind(there) + kind(here):
+            on = {h for h in [min(on, key=lambda h: abs(h - high))] if abs(h - high) < 20}
+        yield from ((there, h) for h in on)
+
+
+def reach(field, start):
+    """The tiles that can be walked to from a tile, a bridge told from the
+    ground under it where the map has any; the model's own answer elsewhere."""
+    ground = heights(field.header) if "DISTORTION" not in field.header else {}
+    if not any(len(h) > 1 for h in ground.values()) or len(ground.get(start, ())) != 1:
+        return field.reach({start})
+    warps = {(w["x"], w["z"]) for w in world.events(field.header)["warp_events"]}
+    first = start, next(iter(ground[start]))
+    seen, line = {first}, [first]
+    while line:
+        for node in above(field, ground, warps, *line.pop(), warps):
+            if node not in seen:
+                seen.add(node)
+                if node[0] not in warps:        # a door leads off the map
+                    line.append(node)
+    return {tile for tile, _ in seen}
 
 
 class Road:
@@ -61,10 +131,39 @@ class Road:
                 return True
         return False
 
+    def climbs(self, goal):
+        """The same as plan(), told a bridge from the ground under it by how
+        high they lie: the game lets nobody step 20 units up or down."""
+        ground = heights(self.field.header) if "DISTORTION" not in self.field.header else {}
+        start = self.game.where()[1:]
+        if len(ground.get(start, ())) < 1 or not any(len(h) > 1 for h in ground.values()):
+            return None
+        first = start, min(ground[start], key=lambda h: abs(h - self.game.height()))
+        came, line = {first: None}, collections.deque([first])
+        while line:
+            node = line.popleft()
+            here, high = node
+            if here in goal and here != start:
+                out, self.levels = [], []
+                while came[node]:
+                    out.append(node[0])
+                    self.levels.append(("high", node[1]))
+                    node = came[node]
+                self.levels = [("high", node[1])] + self.levels[::-1]
+                return out[::-1]
+            for there, h in above(self.field, ground, self.warps, here, high, self.warps & goal):
+                if (there, h) not in came and (here, there, ("high", high)) not in self.shut:
+                    came[there, h] = node
+                    line.append((there, h))
+        return None
+
     def plan(self, goal):
         """The tiles from here to the nearest tile of goal, or None. Found on
         the tile of a bridge and not walked there, the player is taken to
         stand on it, and once every way off is shut, under it."""
+        way = self.climbs(goal)
+        if way is not None:
+            return way
         start = self.game.where()[1:]
         for up in (True, False) if "BRIDGE" in self.kind(start) and self.under != start else (False,):
             self.levels = []
@@ -290,6 +389,8 @@ class Road:
                 self.travel(doors)          # the last push only walked off the mat
             if self.game.where()[0] != home:
                 break
+            if self.game.where()[1:] not in doors:
+                return False                    # pushing here would leave by the door just come in by
             self.game.step(way)
             self.game.run(60)
             self.game.listen()                  # a door that refuses says why
