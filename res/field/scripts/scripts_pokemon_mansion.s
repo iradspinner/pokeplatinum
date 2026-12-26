@@ -18,6 +18,16 @@ PokemonMansion_OnTransition:
     SetFlag FLAG_FIRST_ARRIVAL_POKEMON_MANSION
     SetFlag FLAG_HIDE_POKEMON_MANSION_FIVE_MAID_KNOCKOUT_MAID
     SetFlag FLAG_HIDE_POKEMON_MANSION_FIVE_MAID_KNOCKOUT_BOSS
+    @ Platinum Oxide (Ian, 2026-12-25; docs/oxide/expiring-fights.md): Darach
+    @ and Caitlin are gone once Crasher Wake is beaten, and the mansion is open
+    @ without them. Only the Egg is lost. If they were beaten first they stay,
+    @ since Darach may still hold it. Their hide flag is a map-local one.
+    GoToIfDefeated TRAINER_DUMMY_008, PokemonMansion_OnTransition_End
+    CheckBadgeAcquired BADGE_ID_FEN, VAR_MAP_LOCAL_0x00
+    GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, PokemonMansion_OnTransition_End
+    SetFlag FLAG_MAP_LOCAL_0x01
+    SetVar VAR_POKEMON_MANSION_DARACH_STATE, 1
+PokemonMansion_OnTransition_End:
     End
 
 PokemonMansion_MaidOffice:
@@ -49,6 +59,9 @@ PokemonMansion_MaidWest:
     LockAll
     FacePlayer
     GoToIfDefeated TRAINER_LADY_CELESTE, PokemonMansion_ChallengeCleared
+    @ The knockout too ends at the Fen Badge (Ian, 2026-12-25).
+    CheckBadgeAcquired BADGE_ID_FEN, VAR_RESULT
+    GoToIfEq VAR_RESULT, TRUE, PokemonMansion_ChallengeIsOver
     GetPlayerDir VAR_RESULT
     GoToIfEq VAR_RESULT, DIR_NORTH, PokemonMansion_GetInPositionNorth
     GoToIfEq VAR_RESULT, DIR_SOUTH, PokemonMansion_GetInPositionSouth
@@ -192,6 +205,11 @@ PokemonMansion_ChallengeCleared:
     Message PokemonMansion_Text_KeptYourGift
     Call PokemonMansion_GivePrize
     GoTo PokemonMansion_ChallengeClosed
+    End
+
+PokemonMansion_ChallengeIsOver:
+    Message PokemonMansion_Text_KnockoutIsOver
+    GoTo PokemonMansion_MaidChallengeEnd
     End
 
 PokemonMansion_GivePrize:

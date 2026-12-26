@@ -542,6 +542,25 @@ def check_gated_gifts(results):
                     f"Stark Mountain {stark}; first held in {early[0] if early else None}"))
 
 
+def check_badge_names(results):
+    """A badge check dates from the gym that gives that badge, whether the
+    script names it or writes its id. Each gym's own GiveBadge line is the
+    evidence: Veilstone gives 2, Pastoria 3 and Hearthome 4."""
+    from . import gates
+    gyms = {"oreburgh_city_gym": "Roark", "eterna_city_gym": "Gardenia", "veilstone_city_gym": "Maylene",
+            "pastoria_city_gym": "Wake", "hearthome_city_gym_leader_room": "Fantina", "canalave_city_gym": "Byron",
+            "snowpoint_city_gym": "Candice", "sunyshore_city_gym_room_3": "Volkner"}
+    wrong = []
+    for stem, gym in gyms.items():
+        with open(os.path.join(data.ROOT, "res", "field", "scripts", f"scripts_{stem}.s")) as f:
+            given = re.search(r"^\s*GiveBadge\s+(\S+)", f.read(), re.M)
+        name = gates._badge(given.group(1)) if given else None
+        if gates.BADGE_GYMS.get(name) != gym or gates._badge(name or "") != name:
+            wrong.append((gym, given and given.group(1), name))
+    results.append(("a badge check dates from the gym that gives the badge", not wrong,
+                    str(wrong) if wrong else f"{len(gyms)} gyms, by name and by id"))
+
+
 def check_prize_counter_dahlia(results):
     """The Game Corner prize counter opens only once Dahlia is beaten, and
     Ian ruled (2026-10-31) that her win counts from Wake's split. Its TMs
@@ -616,7 +635,8 @@ def main():
                   check_league_after_volkner, check_roark, check_megas_folded,
                   check_milestones_resolve,
                   check_split_map, check_split_overrides, check_items_and_marts, check_tm_sources,
-                  check_weather, check_yearly_weather, check_item_reach, check_gated_gifts, check_wild_held_items, check_prize_counter_dahlia, check_testkit):
+                  check_weather, check_yearly_weather, check_item_reach, check_gated_gifts, check_wild_held_items,
+                  check_badge_names, check_prize_counter_dahlia, check_testkit):
         check(results)
     width = max(len(label) for label, _, _ in results)
     failed = 0

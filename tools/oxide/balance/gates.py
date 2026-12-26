@@ -75,8 +75,11 @@ POST_GAME_COMMANDS = {"GetNationalDexEnabled": 0, "CheckGameCompleted": 0,
                       "CheckNationalDex": 0, "CheckNationalDexCompleted": 0,
                       "GetLeagueVictories": 0, "GetSetNationalDexEnabled": 1}
 
-# Each badge id's gym (CheckBadgeAcquired's operand is the id, 0 for Coal).
-BADGE_GYMS = ["Roark", "Gardenia", "Fantina", "Maylene", "Wake", "Byron", "Candice", "Volkner"]
+# Each badge's gym, by the badge's name in generated/badges.txt. The ids keep
+# Diamond and Pearl's gym order, so Fantina's Relic Badge is 4, after Wake's.
+BADGE_GYMS = {"BADGE_ID_COAL": "Roark", "BADGE_ID_FOREST": "Gardenia", "BADGE_ID_COBBLE": "Maylene",
+              "BADGE_ID_FEN": "Wake", "BADGE_ID_RELIC": "Fantina", "BADGE_ID_MINE": "Byron",
+              "BADGE_ID_ICICLE": "Candice", "BADGE_ID_BEACON": "Volkner"}
 
 # A trainer whose win counts from a later split than the one its battle can
 # first be reached in: {trainer constant: split name}.
@@ -108,6 +111,24 @@ def _number(token):
         return int(token, 0)
     except ValueError:
         return None
+
+
+@functools.lru_cache(maxsize=None)
+def _badge_names():
+    """The badge names in id order, one a line in generated/badges.txt."""
+    with open(os.path.join(data.ROOT, "generated", "badges.txt")) as f:
+        return f.read().split()
+
+
+def _badge(token):
+    """A badge operand's name, whether the script writes the name or the id;
+    None for anything else."""
+    names = _badge_names()
+    token = token.strip()
+    if token in names:
+        return token
+    n = _number(token)
+    return names[n] if n is not None and 0 <= n < len(names) else None
 
 
 def _key(token):
@@ -216,7 +237,7 @@ class Script:
                 op = self._branch(args[2], cmd.startswith("Call"),
                                   ("var", _key(args[0]), _number(args[1])), code, made)
             elif cmd == "GoToIfBadgeAcquired" and len(args) >= 2:
-                made = {**made, _key("VAR_RESULT"): ("badge", _number(args[0]))}
+                made = {**made, _key("VAR_RESULT"): ("badge", _badge(args[0]))}
                 op = self._branch(args[1], False, ("var", _key("VAR_RESULT"), 1), 1, made)
             elif cmd in ("GoToIfNotDefeated", "CallIfNotDefeated") and len(args) >= 2:
                 # The jump is the not-beaten path and needs nothing; falling
@@ -232,7 +253,7 @@ class Script:
             elif cmd == "CheckItem" and len(args) >= 3:
                 made = {**made, _key(args[2]): ("item", args[0])}
             elif cmd == "CheckBadgeAcquired" and len(args) >= 2:
-                made = {**made, _key(args[1]): ("badge", _number(args[0]))}
+                made = {**made, _key(args[1]): ("badge", _badge(args[0]))}
             elif cmd in POST_GAME_COMMANDS and len(args) > POST_GAME_COMMANDS[cmd]:
                 made = {**made, _key(args[POST_GAME_COMMANDS[cmd]]): ("post",)}
             elif cmd == "SetFlag" and args:
@@ -295,7 +316,7 @@ class Script:
 def _requirement(compare, code, made):
     """What taking a branch needs: None for nothing, ("never",) for a branch
     the script cannot take, ("post",), ("flag", key, wanted set or clear),
-    ("var", key, code, value), ("item", constant) or ("badge", id)."""
+    ("var", key, code, value), ("item", constant) or ("badge", name)."""
     if compare is None or code not in _TEST:
         return None
     if compare[0] == "flag":
@@ -443,7 +464,7 @@ def requirement_split(req):
         # The badge is won as its gym's split closes, and the census counts
         # what is held by a split's end (a gym's TM is its own split's), so
         # a badge check holds from the gym's own split.
-        gym = BADGE_GYMS[req[1]] if 0 <= req[1] < len(BADGE_GYMS) else None
+        gym = BADGE_GYMS.get(req[1])
         return SPLITS.index(gym) if gym else 0
     if kind == "defeated":
         return _trainer_win_split(req[1])

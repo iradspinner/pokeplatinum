@@ -55,6 +55,10 @@ All stay under Ian's bar of even odds for the strongest lines.
 - A visitor must know an attack at the lowest level its slot gives. Tangela has
   none before level 19, so it is in no rod slot below that. The check is
   `test_learnrewrite`, which runs only on the PC.
+- Pastoria's, the Resort Area's and the League's patches have drawn tall grass
+  (Ian, 2026-12-25), Pastoria's cut back the same evening to
+  the lawn below the walkway: three rows in sight and a fourth behind the trees. Sunyshore's has none: the grass picture has a lawn behind
+  it. To move a drawn patch, see the head of `tools/oxide/mapgrass.py`.
 - Sunyshore's beach has a cave floor's tile behaviour, because sand never rolls
   for a wild Pokemon. `SetBackgroundAndTerrain` turns it back into sand for the
   battle. No battle backdrop shows a beach, so it has a route's.

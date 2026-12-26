@@ -405,6 +405,15 @@ for _m in ("route_202", "route_203", "oreburgh_mine_b1f", "oreburgh_mine_b2f", "
 DIVERGED["events_wayward_cave_1f"] += (
     "; then Team Galactic's four pairs on the way out with Mira (Ian, 2026-12-25)")
 
+# The optional set fights leave with their split's badge unless they were
+# beaten first (Ian, 2026-12-25; docs/oxide/expiring-fights.md).
+for _m, _why in (("game_corner", "Dahlia has a map-local hide flag"),
+                 ("pokemon_mansion", "Darach and Caitlin have a map-local hide flag"),
+                 ("fuego_ironworks_building", "Thorton has a map-local hide flag")):
+    _why += " (Ian, 2026-12-25)"
+    DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; then " + _why
+                                if f"events_{_m}" in DIVERGED else _why)
+
 # What the base ROM added for after the League is gone, since the game ends at
 # the Hall of Fame, and so are its training maids, its healing Happinies and
 # the candy clown (Ian, 2026-12-25). Where someone stood in the middle of a
