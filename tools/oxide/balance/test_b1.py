@@ -262,6 +262,8 @@ REMOVED_BY_BASE |= {"artist_ismael", "beauty_harley", "school_kid_esteban", "pok
 REMOVED_BY_BASE |= {"arcade_star_dahlia_dummy", "castle_valet_darach_dummy",
                     "factory_head_thorton_dummy", "hall_matron_argenta_dummy",
                     "tower_tycoon_palmer_dummy"}
+# Battle Girl Nima and Dragon Tamer Blaise took her place on Route 225 (Ian, 2026-12-25).
+REMOVED_BY_BASE |= {"ace_trainer_deanna"}
 
 
 def check_split_map(results):
