@@ -83,7 +83,7 @@ Working scope table. Status values: `wanted`, `maybe`, `out`, `undecided`.
 | Experience formula | out | Platinum's flat Gen 4 formula stays; the base ROM's trainer curve was tuned against it |
 | Learnset format | wanted | Widened to (u16 level, u16 move). Forced: Platinum packs both into one u16 and caps the move id at 511, and there are 924 moves |
 | Quality-of-life toggles | mixed | In: always-set battle mode, single-use items restored after battle, always national dex, script-driven level caps (soft since 2026-10-29: the cap no longer stops experience, and the player honours it; `rulings-detail.md`), a lowered friendship evolution threshold (superseded by the replacement of the friendship evolutions in Phase 5, per the tracker), fast text. 60 fps outside battle was dropped on 2026-09-29, a double-speed hack that crashed, and rebuilt at normal speed on 2026-12-24 (`src/field_smooth.c`). Out: transparent textboxes, capture experience, critical capture, static HP bar, and wild double battles (dropped by Ian, 2026-09-29). **A faster HP bar replaces the static-bar toggle** and is a base-ROM carry-over, not a new feature |
-| Followers | deferred | Out of Phase 4. The species port's overworld sprite import should still cover every species so it stays possible |
+| Followers | small version after alpha 1 (Ian, 2026-12-26) | The tracker's Scheduled list has it. Out of Phase 4. The species port's overworld sprite import should still cover every species so it stays possible |
 | Physical/special split | n/a | Platinum already has it |
 
 Content that rides along with the engine (Ian, 2026-09-15). This is the minimum; more may be added later.
