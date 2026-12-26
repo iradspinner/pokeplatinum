@@ -10,16 +10,16 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 
 | Kind | Entries | Vanilla | Added from the base ROM | Added by Oxide | Added, unclear | Gone from vanilla |
 |---|---:|---:|---:|---:|---:|---:|
-| Pokemon given | 11 | 3 | 2 | 5 | 1 | 1 |
+| Pokemon given | 11 | 3 | 2 | 6 | 0 | 1 |
 | Eggs given | 3 | 1 | 0 | 2 | 0 | 1 |
 | Trades | 5 | 4 | 0 | 1 | 0 | 0 |
 | Static and legendary battles | 16 | 14 | 0 | 2 | 0 | 3 |
-| Trainer battles | 586 | 491 | 17 | 76 | 2 | 30 |
-| Items given | 201 | 101 | 4 | 93 | 3 | 35 |
+| Trainer battles | 586 | 491 | 17 | 78 | 0 | 30 |
+| Items given | 201 | 101 | 4 | 96 | 0 | 35 |
 | Item balls | 234 | 123 | 61 | 50 | 0 | 206 |
 | Hidden items | 112 | 104 | 0 | 8 | 0 | 158 |
-| Flags | 3238 | 2807 | 165 | 252 | 14 | 262 |
-| Variables | 1115 | 1047 | 19 | 46 | 3 | 67 |
+| Flags | 3238 | 2807 | 165 | 266 | 0 | 262 |
+| Variables | 1115 | 1047 | 19 | 49 | 0 | 67 |
 
 Events or init scripts that name a script number past the end of their map's script file; if one runs, the engine reads its script's address from beyond the file's table:
 
@@ -5658,11 +5658,11 @@ Trainer battles:
 - TRAINER_DRAGON_TAMER_JOE (Joe, level 70, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:269`
 - TRAINER_BLACK_BELT_WILLIE (Willie, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:284`
 - TRAINER_VETERAN_BRENDEN (Brenden, level 70, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:299`
-- StartTrainerBattle: against TRAINER_MARLEY_VICTORY_ROAD_OPPONENT (Marley, level 70, 6 Pokemon), by name. Added, origin unclear. `scripts_victory_road_1f_room_2.s:205`
+- StartTrainerBattle: against TRAINER_MARLEY_VICTORY_ROAD_OPPONENT (Marley, level 70, 6 Pokemon), by name. Added by Oxide (0718b5485). `scripts_victory_road_1f_room_2.s:205`
 
 Items given:
 
-- set by AddVar x1. Added, origin unclear. `scripts_victory_road_1f_room_2.s:227`
+- set by AddVar x1. Added by Oxide (0718b5485). `scripts_victory_road_1f_room_2.s:227`
 
 Item balls:
 
@@ -5679,14 +5679,14 @@ Hidden items:
 
 Flags:
 
-- Set: FLAG_TALKED_TO_VICTORY_ROAD_1F_ROOM_2_MARLEY, FLAG_TRAVELED_WITH_MARLEY, FLAG_DEFEATED_TRAINER_MARLEY_VICTORY_ROAD_OPPONENT (added, unclear), FLAG_UNK_0x0A71 (added, base ROM), FLAG_RECEIVED_VICTORY_ROAD_MARLEY_MINT (added, unclear).
-- Checked: FLAG_TALKED_TO_VICTORY_ROAD_1F_ROOM_2_MARLEY, FLAG_TRAVELED_WITH_MARLEY, FLAG_UNK_0x0A71 (added, unclear), FLAG_RECEIVED_VICTORY_ROAD_MARLEY_MINT (added, unclear).
+- Set: FLAG_TALKED_TO_VICTORY_ROAD_1F_ROOM_2_MARLEY, FLAG_TRAVELED_WITH_MARLEY, FLAG_DEFEATED_TRAINER_MARLEY_VICTORY_ROAD_OPPONENT (added, Oxide), FLAG_UNK_0x0A71 (added, base ROM), FLAG_RECEIVED_VICTORY_ROAD_MARLEY_MINT (added, Oxide).
+- Checked: FLAG_TALKED_TO_VICTORY_ROAD_1F_ROOM_2_MARLEY, FLAG_TRAVELED_WITH_MARLEY, FLAG_UNK_0x0A71 (added, Oxide), FLAG_RECEIVED_VICTORY_ROAD_MARLEY_MINT (added, Oxide).
 - Hide an object: FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_4, FLAG_MAP_LOCAL_HIDE_OBSTACLE_5, FLAG_MAP_LOCAL_HIDE_OBSTACLE_6, FLAG_MAP_LOCAL_HIDE_OBSTACLE_7, FLAG_MAP_LOCAL_HIDE_OBSTACLE_8, FLAG_MAP_LOCAL_HIDE_OBSTACLE_9, FLAG_MAP_LOCAL_HIDE_OBSTACLE_10, FLAG_HIDE_VICTORY_ROAD_1F_ROOM_2_MARLEY, FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_FULL_RESTORE, FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_DUSK_STONE, FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_NUGGET.
 
 Variables:
 
-- Set: VAR_MAP_LOCAL_0x05 (added, unclear), VAR_PARTNER_TRAINER_ID, VAR_VICTORY_ROAD_1F_ROOM_2_FOLLOWER_MARLEY_STATE.
-- Checked: VAR_MAP_LOCAL_0x05 (added, unclear), VAR_VICTORY_ROAD_1F_ROOM_2_FOLLOWER_MARLEY_STATE.
+- Set: VAR_MAP_LOCAL_0x05 (added, Oxide), VAR_PARTNER_TRAINER_ID, VAR_VICTORY_ROAD_1F_ROOM_2_FOLLOWER_MARLEY_STATE.
+- Checked: VAR_MAP_LOCAL_0x05 (added, Oxide), VAR_VICTORY_ROAD_1F_ROOM_2_FOLLOWER_MARLEY_STATE.
 
 Gone from vanilla: ITEM_LEFTOVERS x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_LEFTOVERS; ITEM_HP_UP x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_HP_UP; flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_LEFTOVERS (hides).
 
@@ -5696,7 +5696,7 @@ Gone from vanilla: ITEM_LEFTOVERS x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_
 
 Pokemon given:
 
-- GivePokemon: SPECIES_SHAYMIN at level 71. Added, origin unclear. `scripts_route_224.s:378`
+- GivePokemon: SPECIES_SHAYMIN at level 71. Added by Oxide (0718b5485). `scripts_route_224.s:378`
 
 Trainer battles:
 
@@ -5709,12 +5709,12 @@ Trainer battles:
 - TRAINER_RUIN_MANIAC_LARRY (Larry, level 68, 4 Pokemon), sees the player. Vanilla. `events_route_224.json:277`
 - TRAINER_DRAGON_TAMER_HAYDEN (Hayden, level 69, 5 Pokemon), sees the player. Vanilla. `events_route_224.json:292`
 - StartTrainerBattle: against TRAINER_DUMMY_125 (Palmer, level 71, 6 Pokemon), by name. Added by Oxide (ce0209758). `scripts_route_224.s:96`
-- StartPickedTagBattle: partner TRAINER_MARLEY_ROUTE_224 (Marley, level 70, 3 Pokemon), by name; against TRAINER_RILEY_ROUTE_224 (Riley, level 69, 3 Pokemon), by name; and TRAINER_BUCK_ROUTE_224 (Buck, level 69, 3 Pokemon), by name. Added, origin unclear. `scripts_route_224.s:272`
+- StartPickedTagBattle: partner TRAINER_MARLEY_ROUTE_224 (Marley, level 70, 3 Pokemon), by name; against TRAINER_RILEY_ROUTE_224 (Riley, level 69, 3 Pokemon), by name; and TRAINER_BUCK_ROUTE_224 (Buck, level 69, 3 Pokemon), by name. Added by Oxide (0718b5485). `scripts_route_224.s:272`
 
 Items given:
 
-- ITEM_ABILITY_PATCH x1. Added, origin unclear. `scripts_route_224.s:123`
-- ITEM_GRACIDEA x1. Added, origin unclear. `scripts_route_224.s:388`
+- ITEM_ABILITY_PATCH x1. Added by Oxide (0718b5485). `scripts_route_224.s:123`
+- ITEM_GRACIDEA x1. Added by Oxide (0718b5485). `scripts_route_224.s:388`
 
 Item balls:
 
@@ -5737,14 +5737,14 @@ Hidden items:
 
 Flags:
 
-- Set: FLAG_CAUGHT_SHAYMIN (added, unclear), FLAG_WROTE_ON_ROUTE_224_TABLET, FLAG_HIDE_ROUTE_224_MIRA, FLAG_HIDE_ROUTE_224_SHAYMIN, FLAG_HIDE_ROUTE_224_MARLEY, FLAG_DEFEATED_TRAINER_DUMMY_125 (added, Oxide), FLAG_DEFEATED_TRAINER_RILEY_ROUTE_224 (added, unclear), FLAG_DEFEATED_TRAINER_BUCK_ROUTE_224 (added, unclear), FLAG_UNK_0x0A77 (added, base ROM), FLAG_RECEIVED_PALMER_ABILITY_PATCH (added, unclear).
-- Cleared: FLAG_HIDE_ROUTE_224_MIRA, FLAG_HIDE_ROUTE_224_SHAYMIN (added, unclear), FLAG_HIDE_ROUTE_224_MARLEY.
-- Checked: FLAG_TRAVELED_WITH_MIRA (added, unclear), FLAG_CAUGHT_SHAYMIN (added, unclear), FLAG_WROTE_ON_ROUTE_224_TABLET, FLAG_DEFEATED_TRAINER_DUMMY_125 (added, unclear), FLAG_DEFEATED_TRAINER_RILEY_ROUTE_224 (added, unclear), FLAG_UNK_0x0A77 (added, base ROM), FLAG_RECEIVED_PALMER_ABILITY_PATCH (added, unclear).
+- Set: FLAG_CAUGHT_SHAYMIN (added, Oxide), FLAG_WROTE_ON_ROUTE_224_TABLET, FLAG_HIDE_ROUTE_224_MIRA, FLAG_HIDE_ROUTE_224_SHAYMIN, FLAG_HIDE_ROUTE_224_MARLEY, FLAG_DEFEATED_TRAINER_DUMMY_125 (added, Oxide), FLAG_DEFEATED_TRAINER_RILEY_ROUTE_224 (added, Oxide), FLAG_DEFEATED_TRAINER_BUCK_ROUTE_224 (added, Oxide), FLAG_UNK_0x0A77 (added, base ROM), FLAG_RECEIVED_PALMER_ABILITY_PATCH (added, Oxide).
+- Cleared: FLAG_HIDE_ROUTE_224_MIRA, FLAG_HIDE_ROUTE_224_SHAYMIN (added, Oxide), FLAG_HIDE_ROUTE_224_MARLEY.
+- Checked: FLAG_TRAVELED_WITH_MIRA (added, Oxide), FLAG_CAUGHT_SHAYMIN (added, Oxide), FLAG_WROTE_ON_ROUTE_224_TABLET, FLAG_DEFEATED_TRAINER_DUMMY_125 (added, Oxide), FLAG_DEFEATED_TRAINER_RILEY_ROUTE_224 (added, Oxide), FLAG_UNK_0x0A77 (added, base ROM), FLAG_RECEIVED_PALMER_ABILITY_PATCH (added, Oxide).
 - Hide an object: FLAG_HIDE_ROUTE_224_MIRA, FLAG_HIDE_ROUTE_224_SHAYMIN, FLAG_HIDE_ROUTE_224_MARLEY, FLAG_OBTAINED_ROUTE_224_RAZOR_CLAW, FLAG_OBTAINED_ROUTE_224_RARE_CANDY, FLAG_OBTAINED_ROUTE_224_DESTINY_KNOT, FLAG_OBTAINED_ROUTE_224_UPGRADE, FLAG_OBTAINED_ROUTE_224_REPEAT_BALL, FLAG_OBTAINED_ROUTE_224_PP_MAX, FLAG_OBTAINED_ROUTE_224_ULTRA_BALL, FLAG_HIDE_TELEPORT_ABRA (added, Oxide).
 
 Variables:
 
-- Set: VAR_MAP_LOCAL_0x01 (added, unclear), VAR_ROUTE_224_STATE.
+- Set: VAR_MAP_LOCAL_0x01 (added, Oxide), VAR_ROUTE_224_STATE.
 - Checked: VAR_MAP_LOCAL_0x01 (added, Oxide), VAR_ROUTE_224_STATE.
 
 Gone from vanilla: ITEM_ZINC x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_ZINC; variable VAR_SHAYMIN_EVENT_STATE (check); variable VAR_MAP_LOCAL_0x00 (set); variable VAR_MAP_LOCAL_0x00 (check); variable VAR_ROUTE_224_PROF_OAK_STATE (check); variable VAR_SHAYMIN_EVENT_STATE (set); variable VAR_ROUTE_224_PROF_OAK_STATE (set).

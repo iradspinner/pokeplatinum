@@ -91,6 +91,8 @@ def check_fights_resolve(results):
                                 # door (Ian, 2026-11-02).
                                 or (f["key"] == "boreas_laverna_2"
                                     and ("Boreas" in n or "Laverna" in n))
+                                # The tablet battle on Route 224 (Ian, 2026-12-25).
+                                or (f["key"] == "riley_buck" and ("Riley" in n or "Buck" in n))
                                 or (f["key"].startswith("lucas_dawn")
                                     and ("Lucas" in n or "Dawn" in n)))
         # A hack whose override lists no trainers has no seat for that fight
