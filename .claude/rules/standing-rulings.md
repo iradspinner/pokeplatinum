@@ -74,8 +74,9 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
   stopping everything once left him to run a file copy by hand at 1:46 am.
 - **In the cloud, play a battle change yourself** with the self-playing test kit
   (`docs/oxide/self-test.md`), and a story, event or item change from a made save
-  (`docs/oxide/save-maker.md`). **On Ian's PC, never start an emulator**: he runs
-  melonDS, and a thread may attach to it (`debug-live`). What neither can show
+  (`docs/oxide/save-maker.md`), and run no other emulator. **On Ian's PC, never
+  start one at all**: he runs melonDS, and a thread may attach to it
+  (`debug-live`). What neither can show
   goes into `docs/oxide/ingame-checklist.md`. Why: ROMs had shipped with battles
   that could not be trusted, and a session once spent its whole budget trying to
   run its own melonDS.

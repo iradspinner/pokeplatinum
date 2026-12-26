@@ -28,7 +28,7 @@ never drop the rule yourself (Ian, 2026-12-26).
 - **Work on a branch cut from `oxide`**, in a worktree when another session may
   be using the checkout, and never commit to `main`. Why: `main` is the
   untouched game, read with `git show main:<path>` wherever vanilla data is
-  needed, since `res/` holds Oxide's. Ends if the encounter tests read it from
+  needed, since `res/` holds Oxide's. Ends if vanilla data is read from
   elsewhere.
 - **Verify every data change** by rebuilding (`make rom`) and, where a reference
   exists, comparing the rebuilt NARC with `tools/oxide/verify_narcs.py`. Why: a
@@ -42,9 +42,9 @@ never drop the rule yourself (Ian, 2026-12-26).
   ROM can't be rebuilt (design doc, section 2). Ends when nothing is checked
   against them.
 - **Leave a file that differs from the base ROM on purpose**, `scripts_common`
-  first among them. The `bulk_*` tools keep the list. Why: regenerating
-  one of them would bring back a freeze when a Repel is used. Ends when the
-  `bulk_*` tools are retired.
+  first among them. The `bulk_*` tools keep the list. Why:
+  regenerating one of them would bring back a freeze when a Repel is used. Ends
+  when the `bulk_*` tools are retired.
 - **Say when something is unknown, then open the file.** The ROM's bytes are the
   truth over what DSPRE shows. Why: DSPRE misreads widened fields, and a guess
   about the ROM gets taken for a fact.
@@ -61,8 +61,9 @@ never drop the rule yourself (Ian, 2026-12-26).
   thread looks for the reason behind a change.
 - **A commit that changes the game says how it changes difficulty**, in one line:
   "Difficulty: not material" or "Difficulty: material, <fights>" (the standing
-  rulings say what counts). Any other commit leaves the line out. Why: it decides
-  which fights are read again. Ends once no fight is being tuned.
+  rulings say what counts). Any other commit leaves the line out. Why: fights
+  were once re-read over changes that moved none. Ends once no fight is being
+  tuned.
 - **Update the tracker when open work changed**, in the same branch. A finished
   block moves word for word to the archive. Why: the tracker is the one place
   that says what is left, and it is read at every start.
