@@ -145,6 +145,8 @@ facts; each skill's description says when to use it. Helpers' types are in
   against the base ROM; their `--dry-run` is the check. `mapdiff.py` and
   `checkmap.py` work one map at a time.
 - `encounters/` is the encounter tool, the Platinum OxiDex (OxiDex for short).
+  Its `testtrainer.py` prints the team Ian has on the Test Trainer, the one to
+  read when he says to look at what it has now (`docs/oxide/line-tester.md`).
   Its `gameorder.py` answers who uses a Pokemon, a move or an item, what the
   player can have by a split or a place, and the whole game in play order.
 - `test_rulings.py` holds the data to Ian's rulings on every landing, and

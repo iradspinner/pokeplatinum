@@ -268,19 +268,21 @@ def _git(*args, given=None, env=None):
     return done.stdout.strip()
 
 
-def send(body):
+def send(body, branch=BRANCH, file=FILE, message="The run's records, counted (runrecords.py)", day=None):
     """Puts the count on its branch, on top of the last one, touching no
-    checkout: the commit is made from the file alone, and dated by its day."""
-    midnight = json.loads(body)["day"] + "T00:00:00+0000"
+    checkout: the commit is made from the file alone, and dated by its day.
+    The Test Trainer's team goes to a branch of its own the same way
+    (testtrainer.py)."""
+    midnight = (day or json.loads(body)["day"]) + "T00:00:00+0000"
     who = {f"GIT_{role}_{key}": value for role in ("AUTHOR", "COMMITTER")
            for key, value in (("NAME", "OxiDex"), ("EMAIL", "oxidex@localhost"), ("DATE", midnight))}
-    tip = _git("ls-remote", "origin", f"refs/heads/{BRANCH}").split("\t")[0]
+    tip = _git("ls-remote", "origin", f"refs/heads/{branch}").split("\t")[0]
     if tip:
         _git("fetch", "-q", "--depth=1", "origin", tip)
     blob = _git("hash-object", "-w", "--stdin", given=body)
-    tree = _git("mktree", given=f"100644 blob {blob}\t{FILE}\n")
-    commit = _git("commit-tree", tree, *(("-p", tip) if tip else ()), "-m", "The run's records, counted (runrecords.py)", env=who)
-    _git("push", "-q", "origin", f"{commit}:refs/heads/{BRANCH}")
+    tree = _git("mktree", given=f"100644 blob {blob}\t{file}\n")
+    commit = _git("commit-tree", tree, *(("-p", tip) if tip else ()), "-m", message, env=who)
+    _git("push", "-q", "origin", f"{commit}:refs/heads/{branch}")
 
 
 class Keeper:

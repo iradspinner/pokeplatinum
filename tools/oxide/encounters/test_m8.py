@@ -11,6 +11,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 
 from . import dex
 from . import model
@@ -1169,43 +1170,34 @@ def check_trainer_sets(results):
 
     blob = calc_export.build()
     sets = blob["formatted_sets"]
-    members = 0
-    for f in os.listdir(os.path.join(root, "res", "trainers", "data")):
-        if not f.startswith("dummy"):
-            with open(os.path.join(root, "res", "trainers", "data", f), encoding="utf-8") as fh:
-                members += len(__import__("json").load(fh).get("party") or [])
+    from . import alpha, calc_export, trainers
+    # Every trainer the player can fight (trainers.fought), and the Test
+    # Trainer: no rematch, and no empty slot.
+    members = sum(len(trainers.load(root, stem).get("party") or [])
+                  for stem in [*trainers.fought(root), ct.TEST_STEM])
     names = {n for by in sets.values() for n in by}
     parse = re.compile(r"\(Lvl\s+-?\d+\s+([^)]+)\)")
-    # Roark's first fight and his rematch are two names, each with its own
-    # level, whatever team his files hold (the Kaizo comb rewrote them on
-    # 2026-10-07).
     first = {n for n in names if re.fullmatch(r"Lvl \d+ Leader Roark", n)}
-    again = {n for n in names if re.fullmatch(r"Lvl \d+ Leader Roark Rematch", n)}
-    results.append(("every party member of every trainer is a set, under a name "
-                    "the calculator can parse",
+    results.append(("every party member of every trainer the player can fight is a set, under a name "
+                    "the calculator can parse, and no rematch is",
                     sum(len(v) for v in sets.values()) == members
                     and set(sets) <= set(blob["poks"])
                     and all(parse.search(f"X ({n})") for n in names)
-                    and len(first) == 1 and len(again) == 1
-                    and next(iter(first)).split()[1] != next(iter(again)).split()[1],
+                    and len(first) == 1 and not [n for n in names if "Rematch" in n],
                     f"{sum(len(v) for v in sets.values())} sets for {members} members"))
     # His ace's set carries what his file gives it: the level, the IVs from
     # the IV scale, the item, the first move and the AI flags as bits.
-    from . import alpha, calc_export, trainers
     flag_bits = trainers.detail(root, "leader_roark")["all_ai_flags"]
     bits = lambda flags: sum(1 << flag_bits.index(f) for f in flags)
     ace = trainers.load(root, "leader_roark")["party"][-1]
     roark = sets[dex.display_name(ace["species"])][next(iter(first))]
-    rematch_file = trainers.load(root, "leader_roark_rematch")
-    rematch = next(s for sp, by in sets.items() for n, s in by.items() if n in again)
     results.append(("a set carries the level, IVs, item, moves and AI flags the "
                     "game gives it",
                     roark["level"] == ace["level"]
                     and roark["item"] == alpha._item_records(root)[ace["item"]][0]
                     and roark["ivs"]["sp"] == ace["iv_scale"] * 31 // 255
                     and roark["moves"][0] == calc_export.move_keys(root)[ace["moves"][0]]
-                    and roark["ai"] == bits(trainers.load(root, "leader_roark")["ai_flags"])
-                    and rematch["ai"] == bits(rematch_file["ai_flags"]),
+                    and roark["ai"] == bits(trainers.load(root, "leader_roark")["ai_flags"]),
                     f"{dex.display_name(ace['species'])} {roark['nature']} {roark['ability']}"))
     # A held item the calculator has no name for is dropped from the set.
     # Today that is only Rare Candy, which does nothing in battle.
@@ -1228,12 +1220,8 @@ def check_trainer_sets(results):
     from . import calc_trainers as ctr
     names_of = calc_export.form_folders_inverse()
     wanted, missing = 0, []
-    for f in sorted(os.listdir(os.path.join(root, "res", "trainers", "data"))):
-        if f.startswith("dummy"):
-            continue            # the export leaves the dummy slots out, as the count above does
-        with open(os.path.join(root, "res", "trainers", "data", f), encoding="utf-8") as fh:
-            party = _json.load(fh).get("party") or []
-        for m in party:
+    for f in sorted(trainers.fought(root)):
+        for m in trainers.load(root, f).get("party") or []:
             name = names_of.get((m["species"], ctr.FORM_FOLDERS.get((m["species"], m.get("form") or 0))))
             if name:
                 wanted += 1
@@ -1429,6 +1417,8 @@ def check_calc_tidy(results):
 
 def main():
     results = []
+    scratch = tempfile.TemporaryDirectory()          # never the Test Trainer Ian has
+    os.environ["OXIDEX_TEST_TRAINER"] = os.path.join(scratch.name, "test-trainer.json")
     for check in (check_species, check_delta, check_chart, check_moves_and_sprites,
                   check_captures, check_endpoints, check_canon, check_page,
                   check_weather_flag, check_qa_findings, check_moves_view, check_calculator,

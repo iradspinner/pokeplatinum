@@ -158,6 +158,129 @@ def check_read(results, root):
     results.append(("a stem is a file name, never a path", refused, ""))
 
 
+def check_listed(results, root):
+    """Only trainers the player can battle before the Hall of Fame come up in
+    a search (Ian, 2026-12-26, who looked up Byron and found his rematch), and
+    the calculator offers the same ones."""
+    from ..balance import data as bdata
+    from . import alpha
+    rows = trainers.listed(root)
+    here = {r["stem"] for r in rows}
+    results.append(("the list has one Byron, no rematch, nobody without a split, and no team the player never battles",
+                    [r["stem"] for r in rows if "byron" in r["label"].lower()] == ["leader_byron"]
+                    and not [s for s in here if "rematch" in s] and all(r["split"] in trainers.split_order() for r in rows)
+                    and not here & {"camper_drew", "picnicker_cheyenne", "beauty_lindsay", "dummy_051", "dummy_208"},
+                    f"{len(rows)} of {len(trainers.stems(root))} files"))
+    bosses = {c[len("TRAINER_"):].lower() for f in bdata.fights()["fights"] for c in f["trainers"]}
+    alphas = {r["trainer_id"][len("TRAINER_"):].lower() for r in alpha.ordinary(root) if r["split"] != "Post"}
+    pairs = {s for p in trainers.pair_rows(root) for s in p["stems"]}
+    results.append(("it holds every story boss, every trainer of the Alpha tab and both sides of every pair",
+                    bosses | alphas | pairs <= here, f"missing {sorted((bosses | alphas | pairs) - here)[:3]}"))
+    ids = calc_trainers._tables(root)["ids"]
+    offered = {}
+    for by in calc_trainers.all_sets(root).values():
+        for name, s in by.items():
+            offered.setdefault(s["tr_id"], set()).add(name.split(" Slot")[0])
+    results.append(("the calculator offers the same trainers and the Test Trainer, each under one name of its own",
+                    set(offered) == {ids["TRAINER_" + s.upper()] for s in here} | {calc_trainers.TEST_ID}
+                    and all(len(n) == 1 for n in offered.values())
+                    and len({n for names in offered.values() for n in names}) == len(offered), f"{len(offered)} trainers"))
+    pal = trainers.pair_detail(root, "dummy_009+dummy_050")
+    results.append(("the partner a script names is on the page of the pair they help against (Pal Park)",
+                    {t["stem"] for t in pal["partner_teams"]}
+                    == {f"dummy_{n:03}" for n in (51, 52, 54, 62, 63, 64)}, ""))
+
+
+def check_test_trainer(results, root):
+    """The Test Trainer (testtrainer.py), through the server: a copy fights as
+    its trainer does, an edit is kept unless it has an error, and nothing
+    reaches the tree, which main's own check holds."""
+    from . import testtrainer
+    TEST = testtrainer.STEM
+    keys = ("level", "nature", "ability", "gender", "item", "moves", "ivs", "ai")
+    differ = []
+    for stem in sorted(trainers.fought(root)):
+        game = calc_trainers.build_trainer(root, stem)
+        copy = calc_trainers.build_trainer(root, TEST, testtrainer._team_of(root, stem))
+        if [(n, [s.get(k) for k in keys]) for n, s in game] != [(n, [s.get(k) for k in keys]) for n, s in copy]:
+            differ.append(stem)
+    results.append(("a team copied to the Test Trainer is the one the game fields, for every trainer",
+                    not differ, f"differ: {differ[:3]}"))
+    httpd = server.Server(("127.0.0.1", 0), server.Handler)
+    port = httpd.server_address[1]
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+
+    def ask(**body):
+        conn = http.client.HTTPConnection("127.0.0.1", port, timeout=120)
+        conn.request("POST", "/api/test-trainer", json.dumps(body), {"Content-Type": "application/json"})
+        resp = conn.getresponse()
+        out = json.loads(resp.read().decode("utf-8"))
+        conn.close()
+        return resp.status, out
+    try:
+        first = get(port, "/api/trainers")[1]["test"]
+        copied = ask(do="copy", stem="leader_byron")[1]["detail"]
+        team = json.loads(json.dumps(copied["data"]))
+        team["party"][0]["species"] = "SPECIES_METAGROSS"
+        kept = ask(do="keep", data=team)[1]
+        bad = json.loads(json.dumps(team))
+        bad["party"][0]["level"] = 101
+        refused = ask(do="keep", data=bad)[1]
+        held = get(port, f"/api/trainer/{TEST}")[1]
+        placed = ask(do="place", stem="leader_volkner")[1]
+        nobody = ask(do="copy", stem="leader_byron_rematch")[0]     # refused
+        back = ask(do="back")[1]["detail"]
+    finally:
+        httpd.shutdown()
+        httpd.server_close()
+    results.append(("it starts as Roark's team, and a copy brings the team, the place and its cap",
+                    first["test"]["place"] == "leader_roark" and copied["test"]["place"] == "leader_byron"
+                    and copied["cap"] == trainers.caps()["Byron"]
+                    and [m["species"] for m in copied["data"]["party"]]
+                    == [m["species"] for m in trainers.load(root, "leader_byron")["party"]], ""))
+    results.append(("an edit is kept at once and the calculator's sets follow; one with an error leaves the last good team",
+                    kept["kept"] and "Metagross" in kept["sets"] and not refused["kept"] and refused["findings"]
+                    and held["data"]["party"][0]["species"] == "SPECIES_METAGROSS"
+                    and held["data"]["party"][0]["level"] <= 100, ""))
+    results.append(("another place changes the split and keeps the team, which reads as text; a rematch is no place; "
+                    "the team before the copy comes back",
+                    placed["detail"]["split"] == "Volkner" and "Metagross" in placed["text"]
+                    and "Leader Volkner" in placed["text"] and nobody == 400
+                    and back["test"]["place"] == "leader_roark", str(nobody)))
+
+
+def check_sending(results, root):
+    """The Test Trainer's team on its way to its branch: once it has been left
+    alone, once, and readable from there."""
+    from . import testtrainer as X
+    testtrainer_file, sent = X.path(), []
+    X.stand_in(root, "leader_roark")
+    clock = [os.path.getmtime(testtrainer_file)]
+    keeper = X.Keeper(sent.append, clock=lambda: clock[0])
+    early = keeper.look()
+    clock[0] += X.STILL_SECONDS
+    went, again = keeper.look(), keeper.look()
+    results.append(("a team left alone for a minute is sent, once",
+                    not early and went and not again and len(sent) == 1, f"{len(sent)} sent"))
+    with tempfile.TemporaryDirectory() as tmp:
+        far, near = os.path.join(tmp, "far.git"), os.path.join(tmp, "near")
+        subprocess.run(["git", "init", "-q", "--bare", far], check=True)
+        subprocess.run(["git", "init", "-q", near], check=True)
+        subprocess.run(["git", "-C", near, "remote", "add", "origin", far], check=True)
+        real, model.repo_root = model.repo_root, lambda: near
+        try:
+            none = X.fetched()
+            X.send(sent[0])
+            X.send(sent[0])
+            got = X.fetched()
+        finally:
+            model.repo_root = real
+        commits = subprocess.run(["git", "-C", far, "rev-list", "--count", X.BRANCH], capture_output=True, text=True).stdout.strip()
+    results.append(("a cloud thread reads it back from its branch, and the same team is not sent twice",
+                    none is None and X.public(got) == sent[0] and commits == "1"
+                    and "in the place of Leader Roark" in X.text(root, got), f"{commits} commit"))
+
+
 def check_move_lists(results, root):
     from . import learnsets
     bidoof = learnsets.lists(root, "SPECIES_BIDOOF", 0, 10)
@@ -763,9 +886,14 @@ def check_routes(results):
 def main():
     results = []
     root = model.repo_root()
+    scratch = tempfile.TemporaryDirectory()          # never the Test Trainer Ian has
+    os.environ["OXIDEX_TEST_TRAINER"] = os.path.join(scratch.name, "test-trainer.json")
     before = subprocess.run(["git", "status", "--porcelain"], cwd=root,
                             capture_output=True, text=True).stdout
     check_read(results, root)
+    check_listed(results, root)
+    check_test_trainer(results, root)
+    check_sending(results, root)
     check_difficulty(results, root)
     check_ratings(results, root)
     check_move_lists(results, root)

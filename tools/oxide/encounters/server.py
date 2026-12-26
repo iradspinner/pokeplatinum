@@ -55,6 +55,7 @@ from . import saves
 from . import savewatch
 from . import scripted
 from . import simulate
+from . import testtrainer
 from . import trainers
 
 HOST, PORT = "127.0.0.1", 8765
@@ -1260,10 +1261,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if parts[1] == "dex":
                 return self._send(dex_list() if len(parts) < 3
                                   else dex_detail(parts[2]))
-            # The Trainers tab (build plan item 28): every trainer with its
-            # split and cap, and one trainer's team as the game builds it.
+            # The Trainers tab (build plan item 28): every trainer the player
+            # can fight, with its split and cap, and one trainer's team as the
+            # game builds it.
             if parts[1] == "trainers":
-                return self._send({"rows": trainers.summary(), "splits": trainers.split_order(),
+                return self._send({"rows": trainers.listed(),
+                                   "test": trainers.detail(model.repo_root(), testtrainer.STEM), "splits": trainers.split_order(),
                                    "caps": trainers.caps(),
                                    # Two trainers fought as one double (balance/pairs.py).
                                    "pairs": trainers.pair_rows(),
@@ -1494,6 +1497,30 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                     return self._send({"error": str(exc), "findings": exc.findings}, 409)
                 return self._send({"changed": out, "detail": trainers.pair_detail(root, key)})
 
+            # The Test Trainer (testtrainer.py): its team is kept after every
+            # edit without an error; a copy, a new place and a copy taken
+            # back are asked for by name.
+            if parts == ["api", "test-trainer"]:
+                root, what, stem = model.repo_root(), body.get("do"), body.get("stem")
+                if what == "keep":
+                    try:
+                        findings, kept = testtrainer.save(root, body.get("data") or {}), True
+                    except trainers.SaveRefused as exc:
+                        findings, kept = exc.findings, False
+                    shown = trainers.preview(root, testtrainer.STEM, body.get("data") or {})["detail"]
+                    return self._send({"detail": shown, "findings": findings, "kept": kept,
+                                       "sets": calc_trainers.test_sets(root)})
+                if what == "copy":
+                    testtrainer.copy(root, stem)
+                elif what == "place":
+                    testtrainer.stand_in(root, stem)
+                elif what == "back":
+                    testtrainer.take_back(root)
+                elif what != "text":
+                    return self._send({"error": f"unknown request {what}"}, 404)
+                return self._send({"detail": trainers.detail(root, testtrainer.STEM), "text": testtrainer.text(root),
+                                   "sets": calc_trainers.test_sets(root)})
+
             if len(parts) >= 3 and parts[0] == "api" and parts[1] == "trainer":
                 root, stem, data = model.repo_root(), parts[2], body.get("data")
                 if not isinstance(data, dict):
@@ -1592,9 +1619,11 @@ def main(argv=None):
     # The run companion reads the running game once a second.
     companion.COMPANION.start()
     # Whether the run was recorded, counted once a minute. Only Ian's own copy,
-    # on the usual port, sends the count to its branch.
+    # on the usual port, sends the count to its branch, and the Test
+    # Trainer's team to its own.
     if a.port == PORT:
         runrecords.Keeper(companion.COMPANION.recorded).start()
+        testtrainer.Keeper().start()
     with httpd:
         print(f"Platinum OxiDex on http://{HOST}:{a.port}")
         print(f"editing {model.ENC_DIR} in {model.repo_root()}")

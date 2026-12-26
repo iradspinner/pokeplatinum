@@ -1342,7 +1342,7 @@ def trainer_rows(moves):
                 m["built"]["ability"], [index[k] for k in known if k in index]])
         return [label, SPLITS.index(split), sum(1 << bits[f] for f in d["ai_flags"]), int(d["double_battle"]), party]
 
-    summary = [t for t in trainers.summary(ROOT) if t["split"] in SPLITS]
+    summary = [t for t in trainers.listed(ROOT) if t["split"] in SPLITS]
     summary.sort(key=lambda t: (SPLITS.index(t["split"]), t["top"]))
     # Two trainers met together fight as a double too.
     paired = {s for p in trainers.pair_rows(ROOT) if p["split"] in SPLITS for s in p["stems"]}

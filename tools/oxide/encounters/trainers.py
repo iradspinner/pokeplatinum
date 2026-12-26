@@ -73,7 +73,11 @@ def stems(root):
 
 
 def load(root, stem):
-    """The trainer's file as JSON. A stem is a file name, never a path."""
+    """The trainer's file as JSON. A stem is a file name, never a path. The
+    Test Trainer's is outside the tree (testtrainer.py)."""
+    if stem == calc_trainers.TEST_STEM:
+        from . import testtrainer
+        return testtrainer.state(root)["data"]
     if not stem or "/" in stem or "\\" in stem or stem.startswith("."):
         raise KeyError(stem)
     with open(path_of(root, stem), encoding="utf-8") as f:
@@ -120,9 +124,31 @@ def split_order():
     return list(pool.SPLITS)
 
 
+@functools.lru_cache(maxsize=1)
+def fought(root):
+    """The stems of the trainers the player can battle before the Hall of
+    Fame, mandatory and optional: the story bosses and every ordinary trainer
+    the Alpha tab lists, so the two tabs agree. The rest of the 928 files are
+    rematches (the Vs. Seeker is gone, and the game ends at the Hall of Fame),
+    empty slots, trainers who only fight beside the player, and the Pokemon
+    Center's visitors, hidden for alpha 1. Ian asked for them to be out of
+    every search on 2026-12-26."""
+    from . import alpha
+    with open(os.path.join(root, alpha.FIGHTS), encoding="utf-8") as f:
+        constants = {c for x in json.load(f)["fights"] for c in x["trainers"]}
+    constants |= {r["trainer_id"] for r in alpha.ordinary(root) if r["split"] != "Post"}
+    return frozenset(c[len("TRAINER_"):].lower() for c in constants) & frozenset(stems(root))
+
+
+def listed(root=None):
+    """summary's rows for the trainers a search offers: those who are fought."""
+    root = root or model.repo_root()
+    return [r for r in summary(root) if r["stem"] in fought(root)]
+
+
 def summary(root=None):
-    """One row per trainer for the list, rebuilt when a trainer file changes,
-    each with its stored difficulty (or None) for the list to sort by."""
+    """One row per trainer file, rebuilt when a trainer file changes, each
+    with its stored difficulty (or None) for the list to sort by."""
     root = root or model.repo_root()
     hard = stored_difficulty(root)
     rated = ratings(root)
@@ -207,7 +233,7 @@ def _ratings(root, path, _mtime, stamp):
     from ..balance import pldifficulty
     with open(path, encoding="utf-8") as f:
         kept = json.load(f)
-    split = {r["stem"]: r["split"] for r in _summary(root, stamp)}
+    split = {r["stem"]: r["split"] for r in _summary(root, stamp) if r["stem"] in fought(root)}
     split.update({p["key"]: p["split"] or split.get(p["stems"][0]) for p in pair_entries()})
     out, by_split = {}, {}
     for key, r in kept["fights"].items():
@@ -439,7 +465,11 @@ def detail(root, stem, data=None):
     moves = pokedex.moves(root)
     built = calc_trainers.build_trainer(root, stem, data)
     party = data.get("party") or []
-    split = split_map(root).get(stem)
+    test = None
+    if stem == calc_trainers.TEST_STEM:
+        from . import testtrainer
+        test = testtrainer.facts(root)
+    split = split_map(root).get(test["place"] if test else stem)
     members = []
     for m, (showdown, s) in zip(party, built):
         rec = pokedex.load(root, m["species"]) or {}
@@ -463,7 +493,7 @@ def detail(root, stem, data=None):
             "abilities": _ability_options(root, m["species"], m.get("form")),
             "iv": m["iv_scale"] * calc_trainers.MAX_IV // calc_trainers.MAX_IV_SCALE,
             "built": {"nature": s["nature"], "ability": s["ability"], "gender": s["gender"],
-                      "moves": s["moves"], "item": s.get("item"),
+                      "moves": s["moves"], "item": s.get("item"), "personality": s["personality"],
                       "default_moves": not isinstance(file_moves, list)},
             "move_names": [(moves.get(mv) or {}).get("name", mv)
                            for mv in (file_moves or []) if mv and mv != "MOVE_NONE"],
@@ -484,6 +514,8 @@ def detail(root, stem, data=None):
         "members": members,
         "all_ai_flags": ai_flags(root, data.get("ai_flags") or []),
         "ability_choices": ABILITY_CHOICES,
+        # The Test Trainer only: whom it stands in for (testtrainer.facts).
+        "test": test,
     }
 
 
