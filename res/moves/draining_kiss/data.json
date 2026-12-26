@@ -3,9 +3,9 @@
     "description": [
         "An energy-stealing\n",
         "kiss. The user’s HP is\n",
-        "restored by half the\n",
-        "damage taken by the\n",
-        "target."
+        "restored by most of\n",
+        "the damage taken by\n",
+        "the target."
     ],
     "class": "CLASS_SPECIAL",
     "type": "TYPE_FAIRY",

@@ -36,9 +36,7 @@
         "Having the Mine Badge enables you to\n",
         "use the hidden move Strength anytime\f",
         "outside of battle.\r",
-        "And you now have six Gym Badges.\r",
-        "That means all Pokémon up to Lv. 70\n",
-        "will obey you without question.\r",
+        "And you now have six Gym Badges!\r",
         "Here!\n",
         "Take this, too!\r"
       ]
@@ -150,7 +148,7 @@
     },
     {
       "id": "CanalaveCityGym_Text_14",
-      "en_US": "Talk to the other Abra !"
+      "en_US": "Talk to the other Abra!"
     },
     {
       "id": "CanalaveCityGym_Text_15",
@@ -162,7 +160,7 @@
     },
     {
       "id": "CanalaveCityGym_Text_17",
-      "en_US": "Go back at the entrance?"
+      "en_US": "Go back to the entrance?"
     },
     {
       "id": "CanalaveCityGym_Text_18",
