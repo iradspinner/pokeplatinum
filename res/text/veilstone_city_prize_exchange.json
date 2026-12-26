@@ -123,6 +123,13 @@
         "She’s the Arcade Star, and she waits\n",
         "inside the Game Corner next door."
       ]
+    },
+    {
+      "id": "VeilstoneCityPrizeExchange_Text_DahliaMovedOn",
+      "en_US": [
+        "Dahlia’s tour has moved on, so the\n",
+        "prizes are open to everyone now.\r"
+      ]
     }
   ]
 }

@@ -260,6 +260,8 @@
         "Hi! I am Dahlia, the Arcade Star!\r",
         "The prize counter next door trades\n",
         "only with a Trainer who beats me!\r",
+        "But my tour moves on the day\n",
+        "Pastoria’s Gym Leader is beaten.\r",
         "So! Will you play with me?"
       ]
     },
@@ -280,8 +282,8 @@
     {
       "id": "GameCorner_Text_DahliaDeclined",
       "en_US": [
-        "No? Then the prizes, they wait too!\n",
-        "Come back when you feel lucky."
+        "No? Come back when you feel lucky.\n",
+        "But a star, she does not wait forever!"
       ]
     },
     {

@@ -1627,6 +1627,19 @@ for _i, _why in ((272, "Mira warns of Team Galactic on the way out"),
     TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
                               if _i in TEXT_BANKS_SKIPPED else _why)
 
+# The optional set fights leave with their split's badge (Ian, 2026-12-25;
+# docs/oxide/expiring-fights.md).
+for _i, _why in ((147, "Dahlia says when her tour moves on"),
+                 (156, "the counter opens without Dahlia"),
+                 (229, "Thorton says when he leaves"),
+                 (402, "the waiter says when the meals end"),
+                 (490, "Darach and the maids say when they stop"),
+                 (492, "Darach took the Egg along"),
+                 (515, "Argenta says when she leaves")):
+    _why += " (Ian, 2026-12-25)"
+    TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
+                              if _i in TEXT_BANKS_SKIPPED else _why)
+
 
 def text_bank_names():
     return [l.strip() for l in open(os.path.join(ROOT, "generated", "text_banks.txt")) if l.strip()]
