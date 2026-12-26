@@ -50,8 +50,8 @@ Where each line comes from is in `docs/oxide/rulings-detail.md`, "Abilities".
   have and the player may not: Drizzle on Pelipper, Drought on Torkoal, Protean
   on Greninja. No gift, egg, trade, static or wild Pokemon gives the player a
   hidden ability, whatever the ability is.
-- **The one way through is an Ability Patch.** The game has two, from Ace
-  Trainer Jose and from Palmer (Ian, 2026-12-25). The player may spend one on
+- **The one way through is an Ability Patch.** The game has two, from
+  Scientist Janus and from Palmer (Ian, 2026-12-25). The player may spend one on
   any Pokemon, a starter's Libero or a weather ability included.
   An Ability Capsule only swaps the two regular abilities.
 - **A hidden ability becomes a regular one only when Ian approves it for that
