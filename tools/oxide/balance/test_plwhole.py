@@ -166,6 +166,13 @@ def a_short_play():
         with open(os.path.join(tmp, "p", "lines.jsonl")) as fh:
             x = json.loads(fh.read())
         check("one who practises a boss is watched playing the same fight too", x["planned"] and x["won"] and not x["off"], str(x["mean"]))
+        w.HARD = -1                 # so that a plain trainer counts as a hard one
+        w.play("h", [1, 2], "rehearsed", only=only[:1])
+        with open(os.path.join(tmp, "h", "lines.jsonl")) as fh:
+            hard = [json.loads(x) for x in fh]
+        check("an ordinary fight that hurts is gone back to and planned like a boss, once",
+              [x["run"] for x in hard] == [1, 2] and all(x["planned"] and x["how"] == "raced" and not x["off"] for x in hard),
+              str([(x["planned"], x["how"], x["off"]) for x in hard]))
 
 
 if __name__ == "__main__":

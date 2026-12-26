@@ -38,9 +38,11 @@ What a run may use:
 How it picks (choose): the six of the last fight stays if it wins this one
 clean on a short trial, since nobody rebuilds a team for a Youngster. If not,
 the best sixes on paper race. A boss is always raced for, and a player who
-practises then tunes the six's moves, TMs, items and lead by play. In a
-gauntlet and at the League nobody can swap, so one six is picked for the
-hardest fight of the section and keeps going.
+practises then tunes the six's moves, TMs, items and lead by play. That player
+also goes back to an ordinary fight that costs more than HARD, and plans it
+like a boss without spending a TM (play_leg). In a gauntlet and at the League
+nobody can swap, so one six is picked for the hardest fight of the section and
+keeps going.
 
 The player is plfast's. PLAYERS holds how far it looks ahead and how often it
 practises each boss (plfastlearn) before it plays.
@@ -108,7 +110,11 @@ LEAGUE = "the League"
 PLAYERS = {"quick": (16, 0), "careful": (160, 0), "rehearsed": (160, 2)}
 CAUGHT = 24                 # catches a six is picked from: the best on paper, and two for each enemy
 SAFE, WORTH = 0.9, 1.0      # an optional fight less likely won than this, or that costs more faints, is walked past
-HARD = 0.25                 # an ordinary fight that costs more faints a go than this is planned like a boss
+# An ordinary fight that costs more faints a go than this is planned like a
+# boss. On the scorer's boxes that took Edwin from 0.60 to 0.07 on the boxes he
+# hurt and Somnu at the windworks from 1.67 to 1.58, and it gives nothing once
+# a box is nearly empty (2026-12-26).
+HARD = 0.25
 PRICES = 3, 8, 15           # the deaths that buy the first, the second and the third comeback spin
 TRIAL = 10                  # goes that say whether the last six will do
 CLEAN = 0.1                 # and the faints a go it may cost
@@ -750,9 +756,12 @@ def on_paper(run, hard, ns, boss, read=None):
     return keys, st, np.array(rows, float)
 
 
-def options(run, hard, ns, boss):
+def options(run, hard, ns, boss, planned=None):
     """What a run could bring to a leg: its members with their records and
-    moves, the best sixes on paper, and the last six it brought."""
+    moves, the best sixes on paper, and the last six it brought. A fight that
+    is `planned` like a boss is given a boss's choice of members and moves,
+    though TMs are spent on bosses alone."""
+    planned = boss if planned is None else planned
     keys, st, M = on_paper(run, hard, ns, boss)
     slots = plteam.Slots(st, keys, M)
     U = slots.upper()
@@ -764,7 +773,7 @@ def options(run, hard, ns, boss):
     keep = [k for k in keys if k in set(keep) | set(had)]
     at = {k: i for i, k in enumerate(keys)}
     slots = plteam.Slots(st, keep, M[[at[k] for k in keep]])
-    how = RACE["planned" if boss else "ordinary"]
+    how = RACE["planned" if planned else "ordinary"]
     sixes = [list(t) for _s, t in slots.top(how["top"], 2 if len(slots.slots) > 7 else 1)]
     last = slots.team([next(k for k in keep if st["pokemon"][k]["area"] == a) for a in run.last
                        if any(st["pokemon"][k]["area"] == a for k in keep)]) if run.last else ()
@@ -772,7 +781,7 @@ def options(run, hard, ns, boss):
     for k, row in zip(keys, M):
         a = st["pokemon"][k]["area"]
         beats[a] = max(beats[a], int((row[:len(row) // 2] > 0).sum()))
-    need = set(keep) if boss else {k for s in sixes for k in s} | set(last)
+    need = set(keep) if planned else {k for s in sixes for k in s} | set(last)
     keep = [k for k in keep if k in need]
     # A run with fewer than six left, or a last six with a gap, is filled from
     # the sixes on paper.
@@ -782,13 +791,14 @@ def options(run, hard, ns, boss):
                 last = tuple(last) + (k,)
         last = slots.team(last)
     return {"run": run.number, "keys": keep, "rec": {k: st["pokemon"][k] for k in keep},
-            "moves": {k: st["moves"][k] for k in keep}, "pool": {k: st["pool" if boss else "moves"][k] for k in keep}, "M": M[[at[k] for k in keep]], "copies": st["copies"],
+            "moves": {k: st["moves"][k] for k in keep}, "pool": {k: st["pool" if planned else "moves"][k] for k in keep},
+            "M": M[[at[k] for k in keep]], "copies": st["copies"],
             "sixes": sixes, "last": list(last), "beats": beats, "alive": len(beats)}
 
 
 def _options_job(at):
     r = _JOB["runs"][at]
-    return options(r, _JOB["hard"], _JOB["ns"], _JOB["boss"])
+    return options(r, _JOB["hard"], _JOB["ns"], _JOB["boss"], _JOB["planned"])
 
 
 # ---- a leg: playing it ----------------------------------------------------------------------------------------
@@ -953,7 +963,7 @@ def summed(rows):
 def _leg_job(at):
     """One run through the leg."""
     opt, run = _JOB["options"][at], _JOB["runs"][at]
-    ns, hard, boss, (looks, practices) = _JOB["ns"], _JOB["hard"], _JOB["boss"], _JOB["looks"]
+    ns, hard, boss, keen, (looks, practices) = _JOB["ns"], _JOB["hard"], _JOB["boss"], _JOB["planned"], _JOB["looks"]
     plplan.reset()
     of = opt["of"]                               # its keys in the leg's shared states
     back = {v: k for k, v in of.items()}
@@ -978,16 +988,16 @@ def _leg_job(at):
         first = make(tuple(sorted(last, key=keys.index)))
         rows, hints = pick._race_job((first, goes, {}))
         faints = sum(r[2] for r in rows) / len(rows)
-        if not boss and all(r[1] for r in rows) and faints <= CLEAN:
+        if not keen and all(r[1] for r in rows) and faints <= CLEAN:
             setup = first._replace(lead=collections.Counter(r[3] for r in rows).most_common(1)[0][0])
     if setup is None:
         how, sixes = "raced", ([last] if last else []) + [[of[k] for k in s] for s in opt["sixes"]]
-        plan = RACE["planned" if boss and practices else "boss" if boss else "ordinary"]
+        plan = RACE["planned" if boss and practices else "boss" if keen else "ordinary"]
         best = pick.race(st, sixes, slots, moves, Here, seed=run.number, log=lambda *_a: None,
                          how=dict(plan, top=plan["top"] + 1), make=make)
         setup, hints = best[0], {}
         tried = [[opt["rec"][back[k]]["area"] for k in s.team] for s in best[1:4]]
-        if boss and practices:
+        if keen and practices:
             setup, _changes = pick.tune(st, setup, Here, run.number, log=lambda *_a: None)
     took = {"pick": round(time.time() - t0, 2)}
     of_area = lambda k: opt["rec"][back[k]]["area"]
@@ -1015,9 +1025,9 @@ def _leg_job(at):
         now = setup if n == hard and not step else led(make_again(st, setup, stay))
         dice = int(plrun.luck(run.number, f["slug"], "fight") * 1_000_000)
         many, t1 = MEASURE["boss" if boss else "ordinary"], time.time()
-        go, s = player(st, now, looks, practices if boss else 0)
-        planned = bool(practices) and (boss or sum(go(x)["deaths"] for x in range(43_000, 43_000 + TRIAL)) > HARD * TRIAL)
-        if planned and not boss:
+        go, s = player(st, now, looks, practices if keen else 0)
+        planned = bool(practices) and (keen or sum(go(x)["deaths"] for x in range(43_000, 43_000 + TRIAL)) > HARD * TRIAL)
+        if planned and not keen:
             go, s = player(st, now, looks, practices)
         took["ready"], t1 = round(time.time() - t1, 2), time.time()
         real, tries = go(dice), 1
@@ -1121,7 +1131,7 @@ def leg_states(ns, records):
     return out
 
 
-def _play_leg(ns, runs, looks, procs, back):
+def _play_leg(ns, runs, looks, procs, planned, back):
     """A leg for every run, in a process of its own, so that all it took is
     given back when it ends."""
     try:
@@ -1132,7 +1142,7 @@ def _play_leg(ns, runs, looks, procs, back):
         for n in look:
             papers[n] = kept(n)
         t0 = time.time()
-        _JOB.update(paper=papers, runs=runs, hard=hard, ns=ns, boss=boss, looks=looks)
+        _JOB.update(paper=papers, runs=runs, hard=hard, ns=ns, boss=boss, planned=boss or planned, looks=looks)
         with plplan.fork_pool(procs, plplan.ROOM) as p:
             opts = p.map(_options_job, range(len(runs)))
         # The runs' members, each Pokemon with its four moves once, and with
@@ -1168,15 +1178,24 @@ def _play_leg(ns, runs, looks, procs, back):
         raise
 
 
-def play_leg(ns, runs, looks, procs):
+def play_leg(ns, runs, looks, procs, planned=False):
+    """[(a line a fight, the six's places, what they were given)] a run, and
+    the seconds it took. A player who practises looks at a fight again, as at
+    a boss, where the first six it thought of loses more than it should."""
     ours, theirs = multiprocessing.get_context("fork").Pipe(False)
-    p = multiprocessing.get_context("fork").Process(target=_play_leg, args=(ns, runs, looks, procs, theirs))
+    p = multiprocessing.get_context("fork").Process(target=_play_leg, args=(ns, runs, looks, procs, planned, theirs))
     p.start()
     theirs.close()
     got, took = ours.recv()
     p.join()
     if isinstance(got, Exception):
         raise SystemExit(took)
+    hard = [i for i, (rows, _a, _g) in enumerate(got) if any(x["planned"] for x in rows)]
+    if hard and not planned and not any(fights()[n]["role"] in ("boss", "optional boss") for n in ns):
+        again, more = play_leg(ns, [runs[i] for i in hard], looks, procs, True)
+        for i, x in zip(hard, again):
+            got[i] = x
+        took = {k: round(took[k] + more[k], 1) for k in took}
     return got, took
 
 
