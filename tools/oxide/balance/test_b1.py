@@ -515,7 +515,11 @@ def check_wild_held_items(results):
 # least three times before the cause was fixed.
 GATED_GIFTS = [
     ("OREBURGH_MINE_B1F", "ITEM_FLAME_PLATE", "Post", "Hiker hidden until the Arceus event"),
-    ("IRON_ISLAND_HOUSE", "ITEM_METAL_COAT", "Post", "Byron shown once the National Dex is had"),
+    ("IRON_ISLAND_HOUSE", "ITEM_METAL_COAT", "Byron",
+     "Byron, shown with the National Dex, which Rowan's lab gives at the start (2026-12-25)"),
+    ("ROUTE_205_NORTH", "ITEM_EVIOLITE", "Gardenia", "the giver stands there until Byron's split ends"),
+    ("ROUTE_218_GATE_TO_JUBILIFE_CITY", "ITEM_OLD_ROD", "Roark", "the gate opens from Jubilife; the route needs Surf"),
+    ("HEARTHOME_CITY_DP_GYM_LEADER_ROOM", "ITEM_TM65", None, "Diamond and Pearl's gym, which no door leads into"),
     ("ETERNA_CITY_SOUTH_HOUSE", "ITEM_UPGRADE", "Post",
      "Prof. Oak, after the Hall of Fame (Ian, 2026-10-31); Pal Park, which shows him, is Byron's"),
     ("ROUTE_210_SOUTH", "ITEM_OLD_CHARM", "Wake", "Cynthia asks for the SecretPotion"),

@@ -50,6 +50,23 @@ _NOT_STORY = re.compile(r"UNK|UNUSED|DUMMY|OBJ_GFX|ALT_MUSIC|TALKED|OBTAINED|REC
                         r"PARTNER_TRAINER|^VAR_(RESULT|0x)|^\d")
 
 
+@functools.lru_cache(maxsize=None)
+def owned():
+    """pool.species_by_split() with learncheck's split corrections, which pool
+    leaves out so that the scorer's stored numbers do not move: Cynthia's
+    Togepi egg comes after Jupiter in Eterna, so in Fantina's split."""
+    from ..balance import learncheck
+    out = {split: dict(have) for split, have in pool.species_by_split().items()}
+    for (egg, how, _place), late in learncheck.SPLIT_FIXES.items():
+        first = min((pool.split_index(s) for s, _level, h in pool.catches()[egg] if h != how), default=len(SPLITS))
+        line = {egg} | {sp for sp, before in pool.pre_evolutions().items() if egg in before}
+        for split in SPLITS[:min(first, pool.split_index(late))]:
+            for sp in line - set(pool.caught()):
+                out[split].pop(sp, None)
+            out[split].pop(egg, None)
+    return out
+
+
 def _same(text):
     """A name reduced to its letters and digits, so "stealth rock",
     "Stealth Rock" and MOVE_STEALTH_ROCK can be compared."""
@@ -204,7 +221,7 @@ def who(root, name):
            "mandatory": sum(u["required"] for u in uses),
            "splits": {s: [sum(u["split"] == s for u in uses), n] for s, n in fought.items()}}
     if kind == "Pokemon":
-        out["first"] = next((s for s in SPLITS if constant in pool.species_by_split()[s]), None)
+        out["first"] = next((s for s in SPLITS if constant in owned()[s]), None)
     elif kind == "item":
         out["first"] = _item_splits().get(constant)
     return out
@@ -237,7 +254,7 @@ def have(root, point, split=None):
     named = next((s for s in SPLITS if _same(s) == want), None)
     if named and not split:
         return {"point": f"the end of {named}'s split", "split": named, "cap": pool.caps()[named],
-                "species": set(pool.species_by_split()[named]),
+                "species": set(owned()[named]),
                 "items": {i for i, s in _item_splits().items() if pool.split_index(s) <= pool.split_index(named)}}
     rows = places(root)
     at = next((n for n, (s, z) in enumerate(rows)
@@ -246,7 +263,7 @@ def have(root, point, split=None):
         return None
     here = rows[at][0]
     before = SPLITS[SPLITS.index(here) - 1] if here != SPLITS[0] else None
-    species = set(pool.species_by_split()[before]) if before else set()
+    species = set(owned()[before]) if before else set()
     first = _item_splits()
     items = {i for i, s in first.items() if before and pool.split_index(s) <= pool.split_index(before)}
     for s, z in rows[:at + 1]:
@@ -262,9 +279,9 @@ def have(root, point, split=None):
         # An item behind a field move the player lacks waits for its split.
         items |= {i for i in found if i in first and pool.split_index(first[i]) <= pool.split_index(here)}
     # So does a Pokemon that needs a rod or Surf.
-    owned = pool.species_by_split()[here]
+    theirs = owned()[here]
     return {"point": f"the end of {rows[at][1]['zone']}, in {here}'s split", "split": here,
-            "cap": pool.caps()[here], "species": {s for s in _grown(species, items, here) if s in owned},
+            "cap": pool.caps()[here], "species": {s for s in _grown(species, items, here) if s in theirs},
             "items": items}
 
 
