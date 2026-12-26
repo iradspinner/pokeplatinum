@@ -109,7 +109,7 @@ static void BoxAppMan_LogInAction(BoxApplicationManager *boxAppMan, u32 *state);
 static void BoxAppMan_ReturnToBoxFade1Action(BoxApplicationManager *boxAppMan, u32 *state);
 static inline BOOL BoxAppMan_RegisterBoxTouchActionOrTryTouchCompareButton(BoxApplicationManager *boxAppMan);
 static int BoxAppMan_CursorInBoxInputHandler(BoxApplicationManager *boxAppMan);
-static BOOL BoxAppMan_IsPreviewedMonHoldingMailOrHasBallCapsule(BoxApplicationManager *boxAppMan, int *destMessageID);
+static BOOL BoxAppMan_IsPreviewedMonHoldingMail(BoxApplicationManager *boxAppMan, int *destMessageID);
 static int BoxAppMan_CursorInPartyInputHandler(BoxApplicationManager *boxAppMan);
 static int BoxAppMan_CursorOnHeaderInputHandler(BoxApplicationManager *boxAppMan);
 static int BoxAppMan_CursorOnCloseInputHandler(BoxApplicationManager *boxAppMan);
@@ -484,15 +484,15 @@ static int BoxAppMan_CursorInBoxInputHandler(BoxApplicationManager *boxAppMan)
     return 0;
 }
 
-static BOOL BoxAppMan_IsPreviewedMonHoldingMailOrHasBallCapsule(BoxApplicationManager *boxAppMan, int *destMessageID)
+// Platinum Oxide: vanilla also refused a Pokemon with a Ball Capsule here, and
+// when it was released. A capsule comes off only at a Pokemon Center's PC, so a
+// Pokemon that fell on a route kept its place in the party (Ian, 2026-12-26). The
+// capsule is kept in the party half of the Pokemon, which a box doesn't store, so
+// it comes off by itself, and its design stays in the Seal Case.
+static BOOL BoxAppMan_IsPreviewedMonHoldingMail(BoxApplicationManager *boxAppMan, int *destMessageID)
 {
     if (Item_IsMail(BoxApp_GetPreviewedMonHeldItem(&boxAppMan->boxApp))) {
         *destMessageID = BoxText_RemoveMail;
-        return TRUE;
-    }
-
-    if (BoxApp_GetPreviewedMonValue(&boxAppMan->boxApp, MON_DATA_BALL_CAPSULE_ID, NULL)) {
-        *destMessageID = BoxText_DetachBallCapsule;
         return TRUE;
     }
 
@@ -563,7 +563,7 @@ static int BoxAppMan_CursorInPartyInputHandler(BoxApplicationManager *boxAppMan)
         } else {
             int messageID;
 
-            if (BoxApp_GetPreviewMonSource(&boxAppMan->boxApp) != PREVIEW_MON_UNDER_CURSOR && BoxAppMan_IsPreviewedMonHoldingMailOrHasBallCapsule(boxAppMan, &messageID)) {
+            if (BoxApp_GetPreviewMonSource(&boxAppMan->boxApp) != PREVIEW_MON_UNDER_CURSOR && BoxAppMan_IsPreviewedMonHoldingMail(boxAppMan, &messageID)) {
                 Sound_PlayEffect(SEQ_SE_DP_BOX03_sseq);
                 BoxApp_SetBoxMessage(&boxAppMan->boxApp, messageID);
                 BoxGraphics_TaskHandler(boxAppMan->unk_114, FUNC_BoxGraphics_DisplayBoxMessage);
@@ -2002,7 +2002,7 @@ static void BoxAppMan_StoreMonAction(BoxApplicationManager *boxAppMan, u32 *stat
         } else {
             int boxMessageID;
 
-            if (BoxAppMan_IsPreviewedMonHoldingMailOrHasBallCapsule(boxAppMan, &boxMessageID)) {
+            if (BoxAppMan_IsPreviewedMonHoldingMail(boxAppMan, &boxMessageID)) {
                 Sound_PlayEffect(SEQ_SE_DP_BOX03_sseq);
                 BoxApp_SetBoxMessage(&boxAppMan->boxApp, boxMessageID);
                 BoxGraphics_TaskHandler(boxAppMan->unk_114, FUNC_ov19_021D6EC0);
@@ -2138,11 +2138,6 @@ static BOOL BoxAppMan_CheckReleaseMonValid(BoxApplicationManager *boxAppMan, int
 
     if (Item_IsMail(BoxApp_GetPreviewedMonHeldItem(&boxAppMan->boxApp))) {
         *destBoxMessageID = BoxText_RemoveMail;
-        return FALSE;
-    }
-
-    if (BoxApp_GetPreviewedMonValue(&boxAppMan->boxApp, MON_DATA_BALL_CAPSULE_ID, NULL)) {
-        *destBoxMessageID = BoxText_DetachBallCapsule;
         return FALSE;
     }
 
