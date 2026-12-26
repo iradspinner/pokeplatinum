@@ -5414,6 +5414,15 @@
     .short \destVar
     .endm
 
+    /* Platinum Oxide: gives the letter Seals that spell the name of the
+       Pokemon in \partySlot, one for each letter, ! and ?, and sets \destVar
+       to how many were given. A Seal the player holds 99 of is not given. */
+    .macro GiveNameSeals partySlot, destVar
+    .short SCRCMD_GIVENAMESEALS
+    .short \partySlot
+    .short \destVar
+    .endm
+
 #ifdef OXIDE_TESTKIT
     /* Platinum Oxide test kit only (make testkit): puts the Pokemon in
        \partySlot into \form. Rotom takes the game's own form change, which

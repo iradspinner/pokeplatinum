@@ -1,4 +1,5 @@
 #include "macros/scrcmd.inc"
+#include "constants/ball_capsule.h"
 #include "res/text/bank/solaceon_town_east_house.h"
 
 
@@ -12,60 +13,56 @@ SolaceonTownEastHouse_NinjaBoy:
     LockAll
     FacePlayer
     GoToIfUnset FLAG_RECEIVED_SOLACEON_TOWN_EAST_HOUSE_SEAL_CASE, SolaceonTownEastHouse_YouDontHaveASealCase
-    CallIfUnset FLAG_MAP_LOCAL_0x01, SolaceonTownEastHouse_SetVarFormNone
-    CheckPartyHasSpecies VAR_RESULT, SPECIES_UNOWN
-    GoToIfEq VAR_RESULT, TRUE, SolaceonTownEastHouse_CheckUnownForm
-    Message SolaceonTownEastHouse_Text_GiveUnownForSeals
-    WaitButton
+    Message SolaceonTownEastHouse_Text_ShowMeAPokemon
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, SolaceonTownEastHouse_ComeBackToSpell
     CloseMessage
-    ReleaseAll
-    End
-
-SolaceonTownEastHouse_CheckUnownForm:
-    FindPartySlotWithSpecies VAR_0x8004, SPECIES_UNOWN
-    GetPartyMonForm VAR_0x8004, VAR_0x8006
-    GoToIfEq VAR_MAP_LOCAL_0x00, VAR_0x8006, SolaceonTownEastHouse_IllGiveSealsForUnown
-    GoTo SolaceonTownEastHouse_TryGiveSealsForUnownForm
-
-SolaceonTownEastHouse_TryGiveSealsForUnownForm:
-    SetVar VAR_0x8007, 50
-    AddVar VAR_0x8007, VAR_0x8006
-    CountSealOccurence VAR_0x8007, VAR_RESULT
-    GoToIfEq VAR_RESULT, 99, SolaceonTownEastHouse_IllGiveSealsForUnown
-    BufferPartyMonSpecies 0, VAR_0x8004
-    Message SolaceonTownEastHouse_Text_PokemonLooksLikeMySeals
-    SetVar VAR_0x8000, 10
-    CountSealOccurence VAR_0x8007, VAR_RESULT
-    GoToIfLe VAR_RESULT, 89, SolaceonTownEastHouse_GiveSealsForUnownForm
-    SubVar VAR_RESULT, 89
-    SubVar VAR_0x8000, VAR_RESULT
-SolaceonTownEastHouse_GiveSealsForUnownForm:
-    GiveOrTakeSeal VAR_0x8007, VAR_0x8000
-    SetVar VAR_MAP_LOCAL_0x00, VAR_0x8006
-    SetFlag FLAG_MAP_LOCAL_0x01
-    GoToIfEq VAR_0x8000, 1, SolaceonTownEastHouse_BufferSealNameSingular
-    BufferBallSealNamePlural 0, VAR_0x8007
-    GoTo SolaceonTownEastHouse_TheSealsWerePutAway
-
-SolaceonTownEastHouse_BufferSealNameSingular:
-    BufferBallSealName 0, VAR_0x8007
-SolaceonTownEastHouse_TheSealsWerePutAway:
+    FadeScreenOut
+    WaitFadeScreen
+    SelectMoveTutorPokemon
+    GetSelectedPartySlot VAR_0x8004
+    ReturnToField
+    FadeScreenIn
+    WaitFadeScreen
+    GoToIfEq VAR_0x8004, PARTY_SLOT_NONE, SolaceonTownEastHouse_ComeBackToSpell
+    GetPartyMonSpecies VAR_0x8004, VAR_RESULT
+    GoToIfEq VAR_RESULT, SPECIES_NONE, SolaceonTownEastHouse_EggHasNoName
+    GiveNameSeals VAR_0x8004, VAR_0x8005
+    GoToIfEq VAR_0x8005, 0, SolaceonTownEastHouse_NoSealsForThatName
+    BufferPartyMonNickname 0, VAR_0x8004
+    Message SolaceonTownEastHouse_Text_LetMeFindTheLetters
     Message SolaceonTownEastHouse_Text_TheSealsWerePutAway
+    CallIfGt VAR_0x8005, SEALS_PER_CAPSULE, SolaceonTownEastHouse_LongName
     WaitButton
     CloseMessage
     ReleaseAll
     End
 
-SolaceonTownEastHouse_IllGiveSealsForUnown:
-    Message SolaceonTownEastHouse_Text_GiveUnownForSeals
+SolaceonTownEastHouse_LongName:
     WaitButton
-    CloseMessage
-    ReleaseAll
-    End
-
-SolaceonTownEastHouse_SetVarFormNone:
-    SetVar VAR_MAP_LOCAL_0x00, -1
+    Message SolaceonTownEastHouse_Text_LongName
     Return
+
+SolaceonTownEastHouse_ComeBackToSpell:
+    Message SolaceonTownEastHouse_Text_ComeBackToSpell
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SolaceonTownEastHouse_EggHasNoName:
+    Message SolaceonTownEastHouse_Text_EggHasNoName
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+SolaceonTownEastHouse_NoSealsForThatName:
+    Message SolaceonTownEastHouse_Text_NoSealsForThatName
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
 
 SolaceonTownEastHouse_YouDontHaveASealCase:
     Message SolaceonTownEastHouse_Text_TalkToMyMom

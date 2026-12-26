@@ -2,30 +2,30 @@
   "key": 62503,
   "messages": [
     {
-      "id": "SolaceonTownEastHouse_Text_GiveUnownForSeals",
+      "id": "SolaceonTownEastHouse_Text_ShowMeAPokemon",
       "en_US": [
-        "The Pokémon in this town’s ruins look\n",
+        "The writing in this town’s ruins looks\n",
         "like some kind of strange alphabet.\r",
-        "I think they’re really neat.\n",
-        "I’m too small to catch them, though.\r",
-        "Instead, I play with Seals to try\n",
-        "reading those weird letters.\r",
-        "If you can give me Pokémon that look\n",
-        "like letters, I’ll give you some Seals."
+        "I think it’s really neat, so I collect\n",
+        "Seals that look like letters.\r",
+        "Show me a Pokémon, and I’ll give you\n",
+        "the Seals that spell its name!\r",
+        "Do you want to show me one?"
       ]
     },
     {
-      "id": "SolaceonTownEastHouse_Text_PokemonLooksLikeMySeals",
+      "id": "SolaceonTownEastHouse_Text_LetMeFindTheLetters",
       "en_US": [
-        "Oh, that {STRVAR_1 0, 0, 0} looks just like\n",
-        "my Seals!\r",
-        "I’ll give you a bunch of Seals that\n",
-        "look like it.\r"
+        "{STRVAR_1 1, 0, 0}... What a great name!\r",
+        "Let me find the letters...\r"
       ]
     },
     {
-      "id": "SolaceonTownEastHouse_Text_Dummy2",
-      "garbage": 47
+      "id": "SolaceonTownEastHouse_Text_ComeBackToSpell",
+      "en_US": [
+        "Come back if there’s a name you want\n",
+        "to spell!"
+      ]
     },
     {
       "id": "SolaceonTownEastHouse_Text_TalkToMyMom",
@@ -38,8 +38,8 @@
     {
       "id": "SolaceonTownEastHouse_Text_TheSealsWerePutAway",
       "en_US": [
-        "The {STRVAR_1 10, 0, 0} were\n",
-        "put away in the Seal Case."
+        "The letter Seals were put away\n",
+        "in the Seal Case."
       ]
     },
     {
@@ -72,6 +72,27 @@
         "on a Poké Ball.\r",
         "You can see the results when you use\n",
         "that Pokémon in battle."
+      ]
+    },
+    {
+      "id": "SolaceonTownEastHouse_Text_LongName",
+      "en_US": [
+        "That was a long one! A Ball Capsule\n",
+        "only has room for eight Seals."
+      ]
+    },
+    {
+      "id": "SolaceonTownEastHouse_Text_EggHasNoName",
+      "en_US": [
+        "That’s an Egg! It doesn’t have a name\n",
+        "to spell yet."
+      ]
+    },
+    {
+      "id": "SolaceonTownEastHouse_Text_NoSealsForThatName",
+      "en_US": [
+        "I don’t have any Seals left for that\n",
+        "name. Show me another one!"
       ]
     }
   ]

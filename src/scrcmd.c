@@ -7,6 +7,7 @@
 #include "constants/accessories.h"
 #include "constants/battle.h"
 #include "constants/battle_frontier.h"
+#include "constants/charcode.h"
 #include "constants/daycare.h"
 #include "constants/field/dynamic_map_features.h"
 #include "constants/field/window.h"
@@ -24,6 +25,7 @@
 #include "generated/object_events_gfx.h"
 #include "generated/pokemon_contest_ranks.h"
 #include "generated/save_types.h"
+#include "generated/seals.h"
 #include "generated/signpost_commands.h"
 
 #include "struct_decls/map_object.h"
@@ -356,6 +358,7 @@ static BOOL ScrCmd_GetMovementType(ScriptContext *ctx);
 static BOOL ScrCmd_Unused_06E(ScriptContext *ctx);
 static BOOL ScrCmd_CountSealOccurence(ScriptContext *ctx);
 static BOOL ScrCmd_GiveOrTakeSeal(ScriptContext *ctx);
+static BOOL ScrCmd_GiveNameSeals(ScriptContext *ctx);
 static BOOL ScrCmd_GetPartyMonForm(ScriptContext *ctx);
 static BOOL ScrCmd_GetRematchTrainerID(ScriptContext *ctx);
 static BOOL ScrCmd_GetOverworldWeather(ScriptContext *ctx);
@@ -2591,6 +2594,55 @@ static BOOL ScrCmd_GiveOrTakeSeal(ScriptContext *ctx)
     u16 quantity = ScriptContext_GetVar(ctx);
 
     GiveOrTakeSeal(SaveData_GetSealCase(ctx->fieldSystem->saveData), sealId, quantity);
+    return FALSE;
+}
+
+// The letter Seal for a character of a name, or 0 where there is none.
+static int GetLetterSeal(charcode_t c)
+{
+    if (c >= CHAR_A && c <= CHAR_Z) {
+        return A_SEAL + (c - CHAR_A);
+    }
+
+    if (c >= CHAR_a && c <= CHAR_z) {
+        return A_SEAL + (c - CHAR_a);
+    }
+
+    switch (c) {
+    case CHAR_EXCLAMATION:
+        return SHOCK_SEAL;
+    case CHAR_QUESTION:
+        return MYSTERY_SEAL;
+    }
+
+    return 0;
+}
+
+// Platinum Oxide: vanilla gave the letter Seals for Unown, and Oxide has none to
+// catch, so they spell a Pokemon's name instead (Ian, 2026-12-26).
+static BOOL ScrCmd_GiveNameSeals(ScriptContext *ctx)
+{
+    u16 partySlot = ScriptContext_GetVar(ctx);
+    u16 *destVar = ScriptContext_GetVarPointer(ctx);
+    SealCase *sealCase = SaveData_GetSealCase(ctx->fieldSystem->saveData);
+    Pokemon *mon = Party_GetPokemonBySlotIndex(SaveData_GetParty(ctx->fieldSystem->saveData), partySlot);
+    String *string = String_Init(SPECIES_NAME_LEN + 1, HEAP_ID_FIELD3);
+    charcode_t name[SPECIES_NAME_LEN + 1];
+
+    Pokemon_GetValue(mon, MON_DATA_NICKNAME_STRING, string);
+    String_ToChars(string, name, NELEMS(name));
+    String_Free(string);
+
+    *destVar = 0;
+
+    for (int i = 0; name[i] != CHAR_EOS; i++) {
+        int seal = GetLetterSeal(name[i]);
+
+        if (seal != 0 && GiveOrTakeSeal(sealCase, seal, 1)) {
+            (*destVar)++;
+        }
+    }
+
     return FALSE;
 }
 

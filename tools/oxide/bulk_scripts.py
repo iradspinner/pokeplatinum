@@ -431,6 +431,11 @@ for _stem, _why in (
 DIVERGED["scripts_veilstone_city_northeast_house"] += (
     "; then the man's Elekid gift was removed too (Ian, 2026-11-02)")
 
+# The letter Seals (Ian, 2026-12-26): the boy in Solaceon's east house gave them
+# for Unown, which nothing in Oxide has, so he spells a Pokemon's name instead.
+DIVERGED["scripts_solaceon_town_east_house"] = (
+    "the boy gives the letter Seals that spell a Pokemon's name, not for Unown (Ian, 2026-12-26)")
+
 # The nuzlocke rules (Ian, 2026-12-23; docs/oxide/nuzlocke-rules.md): whoever
 # gives the first Poke Balls explains them and asks whether to show them, and
 # the PC's Misc. menu can change the answer.
