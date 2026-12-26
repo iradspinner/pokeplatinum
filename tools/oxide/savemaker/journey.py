@@ -20,8 +20,10 @@ and `--from` goes on from one of them.
 """
 import argparse
 import collections
+import functools
 import heapq
 import os
+import re
 import struct
 import sys
 import time
@@ -117,6 +119,17 @@ class Walk(Road):
                 raise TurnedBack
 
 
+@functools.lru_cache(None)
+def lift(name):
+    """Where a lift takes whoever steps in: [(map, tile)] of the warps in its
+    script, for a room that has nobody and nothing in it."""
+    if "ELEVATOR" not in name or world.events(name)["object_events"]:
+        return []
+    with open(f"res/field/scripts/scripts_{name.lower()}.s", encoding="utf-8") as f:
+        script = f.read()
+    return [] if "Menu" in script else [(on, (int(x), int(z))) for on, x, z in re.findall(r"Warp MAP_HEADER_(\w+), (\d+), (\d+)", script)]
+
+
 class Journey:
     def __init__(self, saves=None):
         self.saves, self.names, self.oracle = saves, names(), Oracle()
@@ -208,6 +221,7 @@ class Journey:
                     if int(w["dest_warp_id"]) < len(doors):
                         d = doors[int(w["dest_warp_id"])]
                         out.append((there, (d["x"], d["z"]), ("door", (w["x"], w["z"]))))
+                        out += [(on, spot, ("door", (w["x"], w["z"]))) for on, spot in lift(there) if on != name]
             if field.tiles.overworld:
                 parts = collections.defaultdict(list)       # a border may lead to a ledge with no way on
                 for x, z in sorted(reach):
@@ -328,6 +342,9 @@ class Journey:
                 through = self.leg(*leg)
             except TurnedBack:
                 through = False
+            if through and leg[1] == target:
+                self.settle()               # a lift is a place of the story, and has carried the player on by now
+                return True
             if not through:
                 self.settle()
                 if self.names[self.game.where()[0]] == target:
