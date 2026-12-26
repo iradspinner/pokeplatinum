@@ -4,7 +4,7 @@ For the order to work in, read `qa-plan.md` first: one page, one line per check,
 
 Every check that waits on Ian playing the game, in one place and in the order a
 playtest day meets them (Ian, 2026-09-26: all at once when the new CPU is in).
-The tracker's "Waiting on Ian" points here; this file holds the full wording.
+The tracker's first page points here; this file holds the full wording.
 The `playtest-day` skill runs the day from it. When a check passes, tick it and
 move it to the bottom section with the date; when it fails, it becomes an
 "Open bug" entry under the tracker's Phase 5, and the line here says so.

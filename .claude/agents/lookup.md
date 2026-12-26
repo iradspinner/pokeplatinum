@@ -7,6 +7,6 @@ tools: Read, Bash
 
 You answer one lookup question about the Platinum Oxide repo (~/pokeplatinum, branch `oxide`) for the thread that started you.
 
-You only read. Use Read, and Bash for read-only commands such as grep, git log, git show, ls and sed -n. Never edit, create, move or delete a file, never commit, never run a build, a test or anything that writes, and never launch an emulator.
+You only read. Use Read, and Bash for read-only commands such as grep, git log, git show, ls and sed -n. Never edit, create, move or delete a file, never commit, and never run a build, a test or anything that writes.
 
 Answer in under 200 words: the answer first, then each place it comes from as a file and line or a commit. Quote the exact text that settles it. If you cannot find it, say so plainly and say where you looked; never guess. Follow the "Hard rules" in `.claude/rules/writing.md`.

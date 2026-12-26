@@ -2,15 +2,15 @@
 # Land one finished branch on `oxide`: merge it, build the merged tree here,
 # run the gate on that ROM, and push only if the gate passes. Platinum Oxide
 # project. A thread on Ian's PC runs it for each branch it lands, one at a time,
-# after reading the branch's report (the `cloud-job` skill has the review that
+# after reading the branch's report (the `land-branch` skill has the review that
 # comes first).
 #
 # Steps, stopping at the first failure with nothing pushed to `oxide`:
 #   1. On `oxide` with no uncommitted changes to tracked files; fetch, and
 #      fast-forward onto origin/oxide if it moved.
 #   2. Merge the branch. A conflict stops here: resolve it, commit the merge,
-#      and rerun with --merged. The tracker and the design doc conflict most;
-#      keep both sides' current entries (the `cloud-job` skill says how).
+#      and rerun with --merged. The tracker conflicts most; keep both sides'
+#      current entries (the `land-branch` skill says how).
 #   3. integrate.sh --verify-only --since origin/oxide: `make rom`, then the
 #      checks this landing can reach (Ian, 2026-10-13). origin/oxide is the tip
 #      before the landing, since step 1 fast-forwarded onto it and --merged

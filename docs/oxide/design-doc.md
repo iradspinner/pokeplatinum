@@ -1,6 +1,6 @@
 # Platinum Oxide: Hardlove Gold engine-expansion integration into Pokemon Platinum
 
-Design document, v0.67 (2026-12-21). This file is written for Claude to work from. Read it in full at the start of every session, then the tracker's first page, then act. Facts and rules live here; status lives in the tracker, the one home of open work since 2026-10-13, and the former status homes (`encounter-tool-build-plan.md`, `balance-plan.md`, `trainer-scoring-handoff.md`) are reference.
+Design document, v0.68 (2026-12-26). This file is written for Claude to work from. Read it before work on the engine, the base or donor ROM, or the project's scope; other work doesn't need it (Ian, 2026-12-26). Facts live here, the working rules in `CLAUDE.md` and `.claude/rules/`, and status in the tracker, the one home of open work since 2026-10-13, and the former status homes (`encounter-tool-build-plan.md`, `balance-plan.md`, `trainer-scoring-handoff.md`) are reference.
 
 ## 1. What this project is
 
@@ -8,7 +8,7 @@ Port the engine-expansion elements of Hardlove Gold (a HeartGold hack, v0.6.9) i
 
 Two reasons, in Ian's words: to find out whether it can be done at all, and to work inside a game he knows far better than HeartGold.
 
-This is a hobby project. No QA gate, no release schedule. The bar is "works in an emulator and Ian is happy with it."
+This is a hobby project. The bar is "works in an emulator and Ian is happy with it."
 
 ## 2. Ground truth
 
@@ -31,7 +31,7 @@ Everything in this folder is a copy. Ian has confirmed (2026-09-15) that any fil
 
 Since approach C (section 4) the source of truth is the repo `iradspinner/pokeplatinum`, branch `oxide`, checked out at `~/pokeplatinum` in WSL2. The working folder is reference input (the ROMs and their extractions). The docs were mirrored there until 2026-12-21, when Ian retired the mirror.
 
-**Files outside the repo that the tools need**: `~/roms/base.nds` (the base ROM) and `~/roms/hardlove.nds` (the donor), copies of the ROMs in the working folder; and `~/roms/vanilla.nds`, a byte-exact Rev 1 build made once from `main` (SHA-1 0862ec35, the retail ROM's), which a build of `main` reproduces. Also `~/hg-engine`, a sparse 30MB clone of the reference implementation (`data/battle_scripts`, `src`, `include`, `armips/data`), added 2026-09-22 for element 4's effect scripts: `convert_battle_scripts.py` exits without it (or `HG_ENGINE` pointing at another checkout), so re-clone it if it goes. And `~/roms/balance-refs/` (2026-09-22), the balance track's reference data: the reference hacks' calculator data and Ian's Run & Bun sheet, with a `MANIFEST.txt` of SHA-256 sums, read by the balance track's `test_b1`. If the base ROM or the donor goes missing, copy it again from the working folder on the G: drive (the paths are above); the balance data's sources are in the balance plan's "Reference data" section.
+**Files outside the repo that the tools need**: `~/roms/base.nds` (the base ROM) and `~/roms/hardlove.nds` (the donor), copies of the ROMs in the working folder; and `~/roms/vanilla.nds`, a byte-exact Rev 1 build made once from `main` (SHA-1 0862ec35, the retail ROM's), which a build of `main` reproduces. Also `~/hg-engine`, a sparse 30MB clone of the reference implementation (`data/battle_scripts`, `src`, `include`, `armips/data`), added 2026-09-22 for element 4's effect scripts: `convert_battle_scripts.py` exits without it (or `HG_ENGINE` pointing at another checkout), so re-clone it if it goes. And `~/roms/balance-refs/` (2026-09-22), the balance track's reference data: the reference hacks' calculator data and Ian's Run & Bun sheet, with a `MANIFEST.txt` of SHA-256 sums, read by the balance track's `test_b1`. The base ROMs are never deleted, moved or overwritten: the two in the working folder, and their dated pins `~/roms/base-2026-08-31.nds` and `~/roms/base-2026-08-11.nds`. `~/roms/base.nds` is the pin every verify tool reads, and it changes only when Ian changes the base ROM, as he did on 2026-09-26: the old pin is kept under its date first, and the swap lands with the carry-over against the new one, so no gate compares `oxide` against a base it has not been carried over from. If the base ROM or the donor goes missing, copy it again from the working folder on the G: drive (the paths are above); the balance data's sources are in the balance plan's "Reference data" section.
 
 ### Size of the gap, by the numbers
 
@@ -107,20 +107,7 @@ The facts that carried the decision, kept here because they still shape Phase 4:
 
 ## 5. Working rules for Claude
 
-These are standing instructions. Follow them every session.
-
-1. Work on branch `oxide`. Never commit to `main`; `main` tracks upstream pret and is the vanilla reference (`git show main:<path>`).
-2. Everything in the working folder is a copy and may be modified, the Hardlove ROM and its extraction included. Still, keep the donor recognizably the donor: if an experiment changes it, say so and note it in the findings log, so a later comparison against it is not silently comparing against an altered file. Nothing outside the working folder is touched by this project.
-3. Never delete, move, or overwrite a base ROM in the working folder (the current one, `Platinum Oxide base ROM 2026-08-31 (from Example ROM Test.nds).nds`, and the earlier `Platinum Unlocked - Challenge - Adjusted v1.1.nds`) or the dated pins `~/roms/base-2026-08-31.nds` and `~/roms/base-2026-08-11.nds`. `~/roms/base.nds` is the pin every verify tool reads, and it changes only when Ian changes the base ROM, as he did on 2026-09-26: the old pin is kept under its date first, and the swap lands with the carry-over against the new one, so no gate compares `oxide` against a base it has not been carried over from. The pinned `~/roms/vanilla.nds` is the vanilla reference for `import_base_rom.py --vanilla` and `verify_narcs.py --ref`; don't rebuild it per session.
-4. Raw bytes are the source of truth. DSPRE's interpretation of a record, especially abilities and anything with a widened field, may be wrong for expanded data. Several base-ROM differences turned out to be DSPRE re-saves rather than edits; the tracker records the evidence for each.
-5. Every data change is verified by rebuilding (`make rom`) and comparing the result against the reference ROM with the tools in `tools/oxide/`. Never rebuild a file's contents from a tool result that might be truncated. Read the file, modify, write. Edit `res/` JSON through `jsonstyle.py` or by hand in the same style; never reformat whole files.
-6. New files live in the repo: scripts in `tools/oxide/`, notes and generated tables in `docs/oxide/`. Nothing is written to the working folder.
-7. When something is unknown, say it is unknown. Do not fill the gap with an assumption about what the ROM contains; open the file.
-8. Ian's writing rules are in `.claude/rules/writing.md`, which every session loads. Follow them.
-9. Ask up front when a task branches on something only Ian can answer. He would rather be asked than watch a wrong guess get built.
-10. Update the tracker at the end of every session. Update this document when a fact in section 2 changes or a decision in section 3 or 4 is made, and bump the version and date at the top.
-11. One home for open work, the tracker (Ian, 2026-10-13). It holds open work only, finished blocks moving verbatim to `docs/oxide/tracker-archive.md`; the former status homes (`encounter-tool-build-plan.md`, `balance-plan.md` and the scoring track's docs) are reference, for how their tools work and why, and no session owns files. A fact is written in one place and pointed at from the others. Ian runs the project from its project chat, which plans and keeps track (Ian, 2026-12-21). Each piece of work has its own thread and branch, and a thread on Ian's PC lands it on `oxide` with `tools/oxide/merge-branch.sh`, which pushes only when the gate passes.
-12. Do not "improve" a carried-over map, script or table while a faithful carry-over is being verified; `checkmap.py` and the bulk tools compare against the base ROM. Cleanups are backlog items done afterwards as their own commits, so the faithful copy and the improvement are separable in the history.
+They are in `CLAUDE.md` and `.claude/rules/`, which every session loads, each with why it exists and what would end it. This section's own list was folded into them on 2026-12-26; the old wording is in git history (v0.67). Update this document when a fact in section 2 changes or a decision in section 3 or 4 is made, and bump the version and date at the top.
 
 ## 6. Session protocol
 

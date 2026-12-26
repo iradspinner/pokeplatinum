@@ -15,10 +15,13 @@ Not everything Ian says is a ruling, and the rule files mark the difference
 When recording something new he says, decide which of the three it is, and ask
 him if it could be a ruling or an estimate.
 
-Each ruling is a standing instruction, stated as it holds today. Rulings about one
-subject load on their own when a matching file is opened with the Read tool.
-Reading a file with `cat` or `sed`, or designing before any file is open, does
-not load them, so read the right one first:
+Each ruling is stated as it holds today, with why it exists and what would end
+it. Where no end is given, only Ian's word ends it. When a reason no longer
+holds, tell him in the project chat, and follow the rule until he answers.
+
+Rulings about one subject load on their own when a matching file is opened with
+the Read tool. Reading a file with `cat` or `sed`, or designing before any file
+is open, does not load them, so read the right one first:
 
 | Before work on | Read |
 |---|---|
@@ -33,112 +36,121 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
 
 - **Ian runs the project from its project chat**, which plans and keeps track.
   Each piece of work has its own thread and branch. `docs/oxide/tracker.md` is
-  the one home of open work, and no session owns files; a commit says what
-  changed and why. If Ian starts several long tracks in parallel, ask him
-  whether file ownership comes back.
+  the one home of open work, and no session owns files. Why: open work was once
+  spread over several docs.
 - **Landings run on Ian's PC**, in `~/pokeplatinum` inside WSL, one at a time,
-  as do the full gate, the base-ROM checks and the scorer's readings. A cloud
-  thread pushes its branch and a thread on the PC lands it. One yes from Ian for
-  a piece of work, given anywhere in the project, lands it once the checks pass
-  (Ian, 2026-12-24). His PC no longer asks, so never land without that yes. Its
-  permission check still refused one landing that removes content, so for a
-  removal ask him at once to type "land it once the checks pass" in the landing
-  thread (2026-12-25).
+  as do the full gate, the base-ROM checks and the scorer's readings. Why: the
+  ROMs they compare against are only there. Ends if a cloud thread is given
+  them.
+- **One yes from Ian lands a piece of work** once the checks pass, wherever in
+  the project he gave it (Ian, 2026-12-24). His PC no longer asks, so never land
+  without that yes. For a landing that removes content, ask him at once to type
+  "land it once the checks pass" in the landing thread, since his PC refused one.
+  Why: every thread builds on `oxide`, and he plays what is on it.
+- **A commit that only writes down Ian's ruling needs no second yes** and goes in
+  with that day's next landing (Ian, 2026-12-26). His own words are the yes, so
+  the commit cites them, and one that also changes the game or a tool still asks.
+  Why: the rule files trailed his rulings by two days, and new threads read both
+  versions.
 - **Threads run on Opus 5.6 at high effort** (Ian, 2026-12-24). Medium is only
   for plainly menial work, such as a landing, a count or a lookup. Any QA, any
   tidying of code and any judgement of whether something matters runs at xhigh,
-  as does work where high has failed.
+  as does work where high has failed. Why: medium threads drifted into design
+  work. Ends with the next model, when he picks again.
 - **Helpers run as one of the types in `.claude/agents`**, never the
   general-purpose one: `big-review` (xhigh) for a docs pass, a QA pass or a
   risky merge, `worker` for the engine, the AI, the simulator and game data,
   `routine` for mechanical, fully specified jobs, `lookup` for read-only
-  lookups. Any other effort for a helper needs Ian's yes for that job.
-- **`/code-review ultra`** runs only when Ian asks for it.
+  lookups. Any other effort for a helper needs Ian's yes for that job. Why:
+  general-purpose helpers had grown to 82 percent of all usage. Look at the types
+  again with the next model.
+- **`/code-review ultra`** runs only when Ian asks for it. Why: it costs extra.
 - **Ian's user settings** (`~/.claude/settings.json`) are his to edit. Hand him
-  the exact change.
-- **When the permission check refuses an action a task needs**, stop the task
-  and tell Ian what was refused and why it was needed. Never work around it. A
-  cloud session he started by hand says so in its branch's last commit.
-- **Never launch an emulator, with one exception.** Ian runs melonDS and drives
-  it. A thread on the PC may attach over the GDB stub (`debug-live`). The
-  exception: a cloud thread may run the server-side emulator, for battles with
-  the self-playing test kit (Ian, 2026-12-22; `docs/oxide/self-test.md`), and
-  for story, event and item checks from made saves (Ian, 2026-12-24;
-  `docs/oxide/save-maker.md`). What neither can show goes into
-  `docs/oxide/ingame-checklist.md`.
-- **No GitHub Actions, for good**, in any of Ian's repos. Every ROM is built
-  locally and goes to Ian as soon as the local gate passes. A build that looks
-  wrong is rebuilt clean.
+  the exact change. Why: they decide what may run without asking him.
+- **When a permission check refuses something, stop that step**, not the whole
+  task. Ask the project chat for Ian's own words on it, finish what does not
+  need it, and if it is still refused, tell him what was refused and why it was
+  needed. Never work around it. Why: the refusal protects his machine, but
+  stopping everything once left him to run a file copy by hand at 1:46 am.
+- **In the cloud, play a battle change yourself** with the self-playing test kit
+  (`docs/oxide/self-test.md`), and a story, event or item change from a made save
+  (`docs/oxide/save-maker.md`). **On Ian's PC, never start an emulator**: he runs
+  melonDS, and a thread may attach to it (`debug-live`). What neither can show
+  goes into `docs/oxide/ingame-checklist.md`. Why: ROMs had shipped with battles
+  that could not be trusted, and a session once spent its whole budget trying to
+  run its own melonDS.
+- **No GitHub Actions**, in any of Ian's repos. Every ROM is built locally and
+  goes to Ian as soon as the local gate passes; one that looks wrong is rebuilt
+  clean. Why: the free minutes ran out, and his PC builds in about a minute.
 - **An instruction to act later** (on a day, or once something happens) lives
   only in the tracker's Scheduled list, with why it exists and what would make
   it unneeded. Check that reason against today's state before acting, and ask
   Ian if it no longer holds. A change to a premise updates every entry resting
-  on it in the same commit. `deferred_check.py` enforces the form.
+  on it in the same commit. `deferred_check.py` enforces the form. Why: a bare
+  date once had two builds switched back on after their reason had gone.
 - **A fix to a bug that vanilla Platinum has** is its own commit, with "VANILLA
-  FIX" in the subject, and is reported to Ian apart from Oxide's own bugs.
+  FIX" in the subject. Why: Ian wants to hear of them apart from Oxide's own.
 - **A change that moves what the save stores** costs Ian a fresh start, never a
   save converter. Tell him before the landing which ROM starts the new game,
-  and keep the OxiDex's save reader in step (`save-change`).
+  and keep the OxiDex's save reader in step (`save-change`). Why: he chose it
+  over building a converter.
 
 ## Working with Ian
 
-- **Frame work as checks.** Before an open-ended request, restate it as a short
-  list of pass/fail checks: how each is verified, which pass today, and what he
-  must decide. Prompt him to reword the request into that form. Run the cheap
-  checks first, and claim nothing as done, fixed or passing without the output
-  in hand.
-- **Reports are artifact pages, as long as they need to be** (Ian, 2026-12-24,
-  ending the one-page limit), easy to take in and graphical where that helps. A
-  report opens with the outcome and what Ian decides or does. A choice goes on a
-  card directly under it.
+- **Claim nothing as done, fixed or passing without the output in hand**, and run
+  the cheap checks first. Why: he acts on what a thread says.
+- **Reports are artifact pages, as long as they need to be** (Ian, 2026-12-24),
+  easy to take in and graphical where that helps. A report opens with the
+  outcome and what Ian decides or does. A choice goes on a card directly under
+  it. Why: he reads them on his phone.
 - **A doc Ian is pointed at gets a clickable link** that opens it rendered,
-  never a bare path (`doc-links`).
+  never a bare path (`doc-links`). Why: he reads it beside the chat.
 - **A question carries its own context**: the work it comes from, the numbers,
   and what each answer causes, with no shorthand. Offer two to four options,
   the recommended one first. Link the thing itself whenever Ian is to look at
-  something, and give a new ROM its own short message.
+  something, and give a new ROM its own short message. Why: the card may be all
+  he reads.
 - **Judge each case; make no hard rules.** Each Pokemon, team and fight is
-  judged on its own, because fixed rules flatten the differences between them.
-  A question to Ian never offers a count or a cap as an option, and a problem
-  he reports is fixed as data with common sense. It becomes a standing rule, a
-  generator rule or a gate check only if he asks for one.
+  judged on its own. A question to Ian never offers a count or a cap as an
+  option, and a problem he reports is fixed as data with common sense. It
+  becomes a standing rule, a generator rule or a gate check only if he asks for
+  one. Why: fixed rules flatten the differences between them.
 
 ## Every change to the game
 
 - **Judge each change for its effect on difficulty, by judgement** (Ian: "this
-  should dictate every single decision on every single agent"). Every landing
-  commit says, in one line, "Difficulty: not material" or "Difficulty:
+  should dictate every single decision on every single agent"). A commit that
+  changes the game says, in one line, "Difficulty: not material" or "Difficulty:
   material, <fights>". Material means a change to a boss's core, or to the
   player's core counterpiece to it (`docs/oxide/boss-shapes.md`); a change to a
   one-off Pokemon, a starter's level 5 moves or a TM's location is not. A
   change that is not material stales nothing and sets off no re-read. A
   material one marks only the fights it names. Scores never block a landing.
-  The rule exists because Roark's split was re-read more than 65 times.
-- **The game ends at the Hall of Fame** (Ian, 2026-12-25). Once the player has
-  beaten the League, the only way to play again is to start over, so whatever
-  can only be reached after it is out of scope. A leftover of that kind is
-  removed without asking him about it.
+  Why: Roark's split was re-read more than 65 times over changes that did not
+  matter.
+- **The game ends at the Hall of Fame** (Ian, 2026-12-25). Whatever can only be
+  reached after it is out of scope, and a leftover of that kind is removed
+  without asking him about it. Why: once the League is beaten, the only way to
+  play again is to start over.
 - **During Ian's alpha run the ROM is fixed.** A crash, a softlock or a damaged
   save is fixed at once, on a ROM that still loads his save. Balance and design
   notes wait for one patch after the run (tracker, "The first full run"). The
   scorer changes over a wrong forecast only once the run has ended, and only if
-  its total deaths fall outside the forecast's range (Ian, 2026-12-26).
+  its total deaths fall outside the forecast's range (Ian, 2026-12-26). Why: a
+  run measures one game. Ends with the run.
 - **The Battle Frontier is out of scope** (Ian, 2026-12-22), with every currency
   tied to it, such as Battle Points. Nobody changes it, and whatever it gives
   counts as unobtainable: no item, TM or Pokemon is placed, priced, scored or
   called available because the Frontier has it. The Frontier Brains Ian placed
-  elsewhere as optional bosses are not part of this.
+  elsewhere as optional bosses are not part of this. Why: a run never reaches
+  it.
 - **Teams are designed by judgement with cheap checks**, and the playtest is
   the real measure of difficulty. The scorer reads every boss after a landing
   that can change one, and other fights when Ian names them or they look clearly
   off. The simulator, its AI and the scorer change only with Ian's approval of
-  each fix (`fights.md` has what is already approved).
+  each fix (`fights.md` has what is already approved). Why: a reading took hours,
+  and each fix to the scorer put the last one in doubt. Look again once the alpha
+  run has tested its forecast.
 - **A loss of any kind ends the run**, so every fight is designed as a first
   and only attempt. The one exception is the first battle with Barry on Route
-  201.
-- **Every Pokemon should have an important niche** at the point the player has
-  it, while some lines stay stronger than others.
-- **Kaizo data is translated twice**: into the modern moves, abilities and
-  items Kaizo would have used, and down to Oxide's easier difficulty. A brief
-  that hands over Kaizo data names both, with a check for the first, which is
-  the one tools have skipped.
+  201. Why: it is Ian's rule for the whole game.
