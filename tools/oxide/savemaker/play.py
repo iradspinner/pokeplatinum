@@ -39,10 +39,10 @@ OTHER_WAY = {"up": "down", "down": "up", "left": "right", "right": "left"}
 
 
 @functools.lru_cache(maxsize=None)
-def symbol(name):
-    """Where this build keeps a variable, from the linker's map."""
+def symbol(name, section=r"\.bss"):
+    """Where this build keeps a variable or a function, from the linker's map."""
     with open(os.path.join(save_budget.BUILD, "main.nef.xMAP"), encoding="latin-1") as f:
-        return int(re.search(rf"^\s*([0-9A-F]{{8}}) \S+ \.bss\s+{name}\b", f.read(), re.M).group(1), 16)
+        return int(re.search(rf"^\s*([0-9A-F]{{8}}) \S+ {section}\s+{name}\b", f.read(), re.M).group(1), 16)
 
 
 @functools.lru_cache(maxsize=1)
@@ -348,12 +348,22 @@ class Game:
         self.emu.memory.unsigned[self._at(writer.ENCOUNTERS, layout.offsets()["SpecialEncounter.repelSteps"])] = steps
 
     def settle(self, frames=600):
-        """Runs until the player is free, or gives up. True when free."""
+        """Runs until the player is free, or gives up. True when free. A player
+        stuck in Route 212's deep mud turns left and right to climb out of it."""
         for _ in range(frames // 10):
             if self.free():
                 return True
+            if self.in_mud():
+                self.press("left", after=4)
+                self.press("right", after=4)
             self.run(10)
         return self.free()
+
+    def in_mud(self):
+        ram = self.ram()
+        field = ram.get(symbol("sFieldSystem"), "I")
+        task = field and ram.get(field + livegame.FS_TASK, "I")
+        return bool(task) and ram.get(task + 4, "I") & ~1 == symbol("FieldTask_StuckInDeepMud", r"\.text")
 
     def step(self, way, run=False):
         """One tile. False when something stood in the way or took over."""
