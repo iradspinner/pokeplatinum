@@ -84,6 +84,10 @@
     {
       "id": "MainMenuOptions_Text_WiiMessageSettings",
       "en_US": "Wii MESSAGE SETTINGS"
+    },
+    {
+      "id": "MainMenuOptions_Text_OxideVersion",
+      "en_US": "Oxide Alpha 1.1"
     }
   ]
 }

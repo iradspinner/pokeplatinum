@@ -102,6 +102,7 @@ picture("the trade with Mindy", ("candice", "snowpoint_city_west_house", 5, 6, "
 
 
 picture("the title", PLACE, "", meet="title")
+picture("the Continue screen", PLACE, "", meet="continue")
 picture("names in the party", PLACE, PARTY + "!party a wait*2 a wait*4 !summary", party=["SPECIES_ALOLAN_NINETALES", "SPECIES_GALARIAN_WEEZING"])
 picture("names in the dex", PLACE, "x wait a wait*4 !list a wait*4 !page", party=["SPECIES_ALOLAN_NINETALES", "SPECIES_GALARIAN_WEEZING"])
 # Species names of 11 letters, a letter more than the stored name (src/pokemon.c, UsesSpeciesName)
@@ -205,6 +206,13 @@ def take(name, folder):
                 for n in range(8):
                     game.run(100)
                     game.emu.screenshot().convert("RGB").save(os.path.join(folder, f"the_title__{n}.png"))
+                return name, []
+            if meet == "continue":
+                for key in ("start", "a", "start"):
+                    game.run(300)
+                    game.press(key)
+                game.run(300)
+                game.emu.screenshot().convert("RGB").save(os.path.join(folder, "the_Continue_screen.png"))
                 return name, []
             game.boot()
             if meet and not wild.find(game, *meet, start=start):

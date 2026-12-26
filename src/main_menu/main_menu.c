@@ -739,6 +739,9 @@ static BOOL RenderContinueOption(MainMenuAppData *appData, enum MainMenuOption o
         String_Free(string);
     }
 
+    // Platinum Oxide: which patch this ROM is, beside the word "Continue".
+    PrintRightAlignedWithMargin(window->window, msgLoader, strTemplate, textColor, MainMenuOptions_Text_OxideVersion, TEXT_LINES(0));
+
     StringTemplate_SetPlayerName(strTemplate, 0, appData->trainerInfo);
     PrintRightAlignedWithMargin(window->window, msgLoader, strTemplate, textColor, MainMenuOptions_Text_PlayerName, TEXT_LINES(1));
 

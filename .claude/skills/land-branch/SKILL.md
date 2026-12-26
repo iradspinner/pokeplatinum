@@ -29,6 +29,11 @@ asks.
    judgement, and put one line in the landing's report: "Difficulty: not
    material" or "Difficulty: material, <fights>". Stale scores never hold a
    landing (Ian, 2026-10-07).
+   When the landing completes a patch Ian plays from, its last commit raises
+   the version on the Continue screen (`MainMenuOptions_Text_OxideVersion` in
+   `res/text/main_menu_options.json`): "Oxide Alpha 1.1" is the first patch
+   after alpha 1. It is set by hand, because a number the build made up would
+   make two builds of the same tree differ.
 1. Read the branch's report and diff, and check each claim the merge depends on
    or that you will repeat to Ian. On a cloud engine branch that is the spare
    bits and padding it used, the differences it registered, and anything touched
