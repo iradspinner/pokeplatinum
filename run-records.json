@@ -1,0 +1,18 @@
+{
+ "day": "2026-12-26",
+ "line": "The one battle was recorded.",
+ "counts": {
+  "before": 0,
+  "battles": 1,
+  "box": 1,
+  "late_box": 0,
+  "turns": 1,
+  "recorded": 1,
+  "missed": 0,
+  "lost": {
+   "box": 0,
+   "turns": 0
+  },
+  "save_copied": true
+ }
+}
