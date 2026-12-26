@@ -1,0 +1,116 @@
+"""Checks of the whole runs (plwhole.py): that a run meets the game's fights in
+order with what it can have by then, spends its stones and TMs once, buries
+what falls, and goes on where it stopped. About a minute.
+
+    PYTHONPATH=. python3 -m tools.oxide.balance.test_plwhole
+"""
+import json
+import os
+import sys
+import tempfile
+
+from . import plgoal3 as goal, plrun, plwhole as w, pool
+
+RESULTS = []
+
+
+def check(name, ok, detail=""):
+    RESULTS.append(bool(ok))
+    print(f"{'ok  ' if ok else 'FAIL'} {name}{f': {detail}' if detail else ''}")
+
+
+def the_fights():
+    fights = w.fights()
+    with open(w.ORDER) as fh:
+        order = [f for s in json.load(fh)["splits"] for f in s["fights"]]
+    told = [f["boss"] for f in order if "boss" in f and f["boss"] != w.FREE]
+    check("every boss of the run order is met, in that order, but for the first Barry",
+          [f["slug"] for f in fights if f["role"] in ("boss", "optional boss")] == told, f"{len(told)} bosses")
+    mandatory = [sorted(w.ids()[c] for c in f["trainers"]) for f in order if "trainers" in f]
+    check("and every trainer it names", [sorted(f["row"]["ids"]) for f in fights if f["role"] == "ordinary"] == mandatory,
+          f"{len(mandatory)} fights")
+    legs = dict(w.legs())
+    check("the League is one stretch of five", [fights[n]["slug"] for n in legs[w.LEAGUE]]
+          == ["aaron", "bertha", "flint", "lucian", "cynthia"])
+    sections = [name for name, ns in w.legs() if name == fights[ns[0]]["section"]]
+    check("no gauntlet section is split in two", len(sections) == len(set(sections)), f"{len(sections)} sections")
+    levels = [w.level(n, goal.trainers_of(f["row"])[0]) for n, f in enumerate(fights)]
+    over = [f["slug"] for f, lvl in zip(fights, levels) if f["role"] == "ordinary" and lvl > pool.caps()[f["split"]]]
+    check("nobody fights an ordinary trainer over the split's cap", not over, str(over[:3]))
+
+
+def the_catches():
+    wrong, lost = [], []
+    for run in range(1, 21):
+        mine = w.catches(run)
+        for c in mine:
+            seen = [w.has(c, n) for n in range(len(w.fights()))]
+            if seen != sorted(seen) or not seen[-1]:
+                lost.append((run, c.area))
+        areas = [c.area for c in mine]
+        wrong += [run] * (len(areas) != len(set(areas)))
+    check("a catch, once made, stays made, and all are made by the League", not lost, str(lost[:3]))
+    check("one catch a place", not wrong)
+    kept = plrun.visits(5)
+    bare = [w.catches(run, True) for run in range(1, 21)]
+    check("a game without Ian's favourites gives none of them, and the game with them is as it was",
+          not [c for run in bare for c in run if plrun.line(c.species) in w.favourites()] and plrun.visits(5) == kept
+          and any(plrun.line(c.species) in w.favourites() for c in w.catches(5)),
+          f"{sum(map(len, bare)) / 20:.0f} catches a run")
+    a, b = (w.Run(7, False) for _ in range(2))
+    check("a run rolls the same twice", a.catches == b.catches)
+
+
+def what_is_spent():
+    run = w.Run(1, False)
+    area, other = list(run.catches)[:2]
+    one = next(it for it, n in goal.copies("Wake").items() if it.startswith("ITEM_TM") and n == 1)
+    rec = {"path": ["A", "B"], "by_machine": {"Some Move": one}, "evolved_with": [], "scarce": True}
+    first = run.allowed(area, rec, "Wake", True)
+    w.bury(run, [], {area: (rec["path"], [one])})
+    check("a TM the run has once goes to one Pokemon, and stays with it",
+          first == {one: 1} and run.allowed(other, rec, "Wake", True) is None and run.allowed(area, rec, "Wake", True) == {})
+    check("no TM is spent on an ordinary fight", w.Run(1, False).allowed(area, rec, "Wake", False) is None)
+    check("a line that has gone one way cannot go another, or back",
+          run.allowed(area, dict(rec, path=["A", "C"]), "Wake", True) is None
+          and run.allowed(area, dict(rec, path=["A"]), "Wake", True) is None
+          and run.allowed(area, dict(rec, path=["A", "B", "D"]), "Wake", True) == {})
+
+
+def a_short_play():
+    only = ["dummy_238", "barry_2"]
+    with tempfile.TemporaryDirectory() as tmp:
+        w.OUT = tmp
+        w.MEASURE.update(boss=6, ordinary=4)
+        w.RACE["boss"] = dict(w.RACE["ordinary"])
+        w.WITHOUT = 2
+        w.papers([1, 2, 3], os.cpu_count(), only)
+        legs = [i for i, (_l, ns) in enumerate(w.legs()) if w.fights()[ns[0]]["slug"] in only]
+        w.play("t", [1, 2, 3], "careful", only=only, stop=legs[0] + 1)
+        w.play("t", [], "careful", only=only)
+        with open(os.path.join(tmp, "t", "lines.jsonl")) as fh:
+            lines = [json.loads(x) for x in fh]
+        with open(os.path.join(tmp, "t", "state.json")) as fh:
+            state = {r["number"]: r for r in json.load(fh)["runs"]}
+        check("a play that stopped goes on with the next fight",
+              [(x["fight"], x["run"]) for x in lines] == [(f, r) for f in only for r in (1, 2, 3)])
+        check("a fight watched is the fight that was played", not sum(x["off"] for x in lines))
+        fell = {r: [a for x in lines if x["run"] == r for a in x["fell"]] for r in (1, 2, 3)}
+        check("what falls is dead, and nothing else is", all(sorted(state[r]["dead"]) == sorted(fell[r]) for r in fell), str(fell))
+        again = [a for x in lines if x["fight"] == only[1] for a in (m["area"] for m in x["six"])
+                 if a in [b for y in lines if y["run"] == x["run"] and y["fight"] == only[0] for b in y["fell"]]]
+        check("and never fights again", not again)
+        x = next(x for x in lines if x["fight"] == "barry_2")
+        done = sum(m.get("damage", 0) for m in x["work"])
+        check("the work of a six adds up to the team it beat",
+              abs(done - len(goal.trainers_of(next(f for f in w.fights() if f["slug"] == "barry_2")["row"])[0]["party"])) < 1.5,
+              f"{done:.2f} enemies' worth of damage a fight")
+
+
+if __name__ == "__main__":
+    the_fights()
+    the_catches()
+    what_is_spent()
+    a_short_play()
+    print(f"{sum(RESULTS)}/{len(RESULTS)} passed")
+    sys.exit(0 if all(RESULTS) else 1)
