@@ -347,6 +347,9 @@ class Game:
         """No wild battles below the lead's level for that many steps."""
         self.emu.memory.unsigned[self._at(writer.ENCOUNTERS, layout.offsets()["SpecialEncounter.repelSteps"])] = steps
 
+    def repel_left(self):
+        return self.emu.memory.unsigned[self._at(writer.ENCOUNTERS, layout.offsets()["SpecialEncounter.repelSteps"])]
+
     def settle(self, frames=600):
         """Runs until the player is free, or gives up. True when free. A player
         stuck in Route 212's deep mud turns left and right to climb out of it."""

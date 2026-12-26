@@ -262,7 +262,8 @@ scene("the chef's special", ("volkner@route_222", "restaurant", 5, 10, "down"), 
 # -- the story ---------------------------------------------------------------
 scene("Saturn's button names the way on", ("saturn 2@galactic_hq_control_room", "galactic_hq_control_room", 8, 12, "up"),
       "&SATURN @8,6 up talk", beats=["TRAINER_COMMANDER_SATURN_GALACTIC_HQ"],
-      says=["Stark Mountain. Mars and Jupiter went along", "There’s a ferry from Snowpoint City"])
+      says=["Stark Mountain. Mars and Jupiter went along", "There’s a ferry from Snowpoint City"], absent=["SATURN", "CHARON"])
+scene("nobody of Team Galactic stays on Mt. Coronet", ("volkner", "mt_coronet_6f", 10, 13, "down"), "wait", absent=["GALACTIC_GRUNT", "OBJECT_2"])
 scene("Barry on Route 209", ("maylene@route_209_gate_to_hearthome_city", "route_209_gate_to_hearthome_city", 3, 7, "right"),
       "right*2 play right*3", beats=["TRAINER_RIVAL_ROUTE_209_TURTWIG"], says=["sent out STARAPTOR", "sent out SERPERIOR"])
 scene("Tyche and Hermes in Veilstone", ("maylene@veilstone_city/2", "veilstone_city", 700, 597, "left"), "play &COUNTERPART play",
@@ -397,6 +398,8 @@ scene("the Ability Capsule on HQ's 3F", ("saturn 2@galactic_hq_4f", "galactic_hq
 # -- Rotom waits for Maylene and the night (Ian, 2026-12-25) -----------------
 scene("the delivery man before Maylene", ("maylene@veilstone_city", "veilstone_store_4f", 11, 12, "up"), "talk",
       says=["oddest job was a TV set"], never=["switches itself on"])
+scene("the fourth floor sells nothing", ("wake", "veilstone_store_4f", 5, 5, "left"), "&CASHIER_F+ &CASHIER_M+",
+      says=["only on display"])
 scene("the delivery man after Maylene", ("maylene", "veilstone_store_4f", 11, 12, "up"), "talk", says=["switches itself on"])
 
 # The menus. A bag's one item stands first in its pocket, and the Pocket PC is on Y.

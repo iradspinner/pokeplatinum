@@ -222,6 +222,14 @@ def repel(game):
     return ask(game, "Would you like to use another one?") + [(f"one Repel is used, {game.count('ITEM_REPEL')} left", game.count("ITEM_REPEL") == 4)]
 
 
+@check("another Super Repel lasts its 200 steps", ("gardenia", "route_204_south", 174, 748, "up"), party="strong", bag={"ITEM_SUPER_REPEL": 5})
+def super_repel(game):
+    game.repel(1)
+    game.walk(("down", 2))
+    game.talk()
+    return [(f"200 steps, seen {game.repel_left()}", game.repel_left() == 200)]
+
+
 # Where the start menu finds the bag, and what follows once an item or a
 # Pokemon is chosen. The save's bag holds the item first in its pocket.
 MENU = {"Pocket PC": ["y"], "Escape Rope": ["x", "down", "down", "a", "a", "a", "a"],
