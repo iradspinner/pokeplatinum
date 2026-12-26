@@ -76,7 +76,9 @@ Where each line comes from is in `docs/oxide/rulings-detail.md`, "Abilities".
   Scale, and each use competes with the whole box. Level-1 lists matter as the
   relearner's menu and the legal palette for trainer teams.
 - **A level-up list may take any working move that fits the line.** Later
-  games' lists are inspiration, never pick lists.
+  games' lists are inspiration, never pick lists. Kaizo's are translated twice:
+  into the modern moves Kaizo would have used, and down to Oxide's easier
+  difficulty.
 - A move meant only for trainers never lands in a wild catch's four. A strong
   move below a line's catch level moves to or after it. Two branches of one
   line are close in worth where the player chooses between them. Eevee's
@@ -103,8 +105,8 @@ Where each line comes from is in `docs/oxide/rulings-detail.md`, "Abilities".
   differences between lines is a defect.
 - Egg lists serve only as the trainers' palette, since a nuzlocke has no
   breeding.
-- Every Pokemon should have an important niche when the player has it. Garchomp
-  outvalues Furret, but only one of them can carry Gardenia's split; Mamoswine
+- Every Pokemon should have an important niche when the player has it, while some
+  lines stay stronger than others. Garchomp outvalues Furret, but only one of them can carry Gardenia's split; Mamoswine
   outvalues Aggron late, yet Aggron is one of the best physical walls.
 - No Dragon Rage on Charmander in Roark's split. Koffing and Ponyta branch by
   Moon Stone, and each Galarian form learns a Fairy move on evolving.

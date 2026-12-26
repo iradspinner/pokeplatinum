@@ -39,8 +39,8 @@ running or changing the scorer.
 
 - Difficulty sits at about 6/10 of Platinum Kaizo (estimate). Bosses keep Kaizo's
   structure at reduced lethality. An ordinary trainer carries one idea, is
-  genuinely dangerous, and has 3 to 5 Pokemon, sizes varying: up to 6 from
-  Gardenia's split on, fewer on Route 202.
+  genuinely dangerous, and has 3 to 5 Pokemon (estimate), sizes varying: up to 6
+  from Gardenia's split on, fewer on Route 202.
 - Every team in the finished ROM is set by hand. No trainer keeps default
   moves, so default movesets carry no weight in any argument.
 - Every enemy Pokemon holds its own item and has its own nature, with no
@@ -57,8 +57,9 @@ running or changing the scorer.
 - Choice items are nearly gone from trainers. A Choice-locked boss is weaker in
   play than its score, because the player chooses the lock and switches to
   something immune. Trainers keep their weather.
-- Trainers may use TM and tutor moves freely, and from Cyrus 3's split on any
-  move. A move Ian puts on a team that its species cannot have at that level
+- Trainers may use TM and tutor moves freely, and late teams any move at all
+  (Ian: "basically no holds barred"). Claude drew the line for "late" at Cyrus
+  3's split. A move Ian puts on a team that its species cannot have at that level
   goes on the egg list of the line's first stage without asking him. A level-up
   list never moves for it.
 - AI flags are chosen on purpose for each team, from what they do
@@ -68,8 +69,8 @@ running or changing the scorer.
 - The AI's mark against Knock Off into a Pokemon that holds nothing is an
   intentional gap (Ian, 2026-12-25): a player may bring no item on purpose to
   turn a matchup round. Never fix it.
-- Any boss may carry two or three legendaries, Ultra Beasts and mythicals
-  counted with them. Each is weighed by its base stat total and role like any
+- Any boss may carry two or three legendaries (estimate), Ultra Beasts and
+  mythicals counted with them. Each is weighed by its base stat total and role like any
   other member.
 - The named Galactic fights are mostly anything goes, so long as each is fun
   and thematic.
@@ -87,12 +88,18 @@ running or changing the scorer.
   boss's type** (Ian, 2026-12-25). Tell him if that is unworkable.
 - **The ace stands in the sixth slot on every boss team** (Ian, 2026-12-25, a
   rule of thumb so the docs line up). It is the boss's iconic Pokemon, need not
-  be the crux, and need not come out last. In the Elite Four it alone is at the cap. Vary the other levels on purpose, and
-  never default to all of them one below the ace.
+  be the crux, and need not come out last. In the League each member has a cap of
+  their own, 72 for Aaron, 73 for Bertha, 74 for Flint, 75 for Lucian and 78 for
+  Cynthia, and only the ace is at it. Vary the other levels on purpose, and never
+  default to all of them one below the ace.
 - A boss is redesigned in stages, each shown to Ian before the next: the
   evidence, the diagnosis, candidates from the whole Pokedex, the sets, the
   checks. From Candice on, build it too hard and soften it after the playtest.
 - A team Ian designed or has seen changes only through a question to him.
+- **Kaizo data is translated twice**: into the modern moves, abilities and items
+  Kaizo would have used, and down to Oxide's easier difficulty. A brief that
+  hands over Kaizo data names both, with a check for the first. Why: copied teams
+  were once scaled down and kept Generation 4's moves.
 - A team report shows every Pokemon's level, item, ability, nature and four
   moves. A check page lists each box's catches and the six that played.
 - The restaurant holds six late optional doubles, the five meals (of which a run
@@ -114,8 +121,8 @@ running or changing the scorer.
   at most, barring Ian's explicit permission.
 - **Attrition lives in gauntlets.** The Pocket PC heals and works everywhere
   else, so a proposal that rests on route attrition belongs in a gauntlet. A
-  gauntlet is 2 to 5 mandatory trainers on the easier side of average, counted
-  without optional ones. Bag items may heal between its fights; the danger is
+  gauntlet is 2 to 5 mandatory trainers (estimate) on the easier side of average,
+  counted without optional ones. Bag items may heal between its fights; the danger is
   deaths snowballing. Bosses and the named Galactic officers stay outside, with
   gauntlets leading up to them. The one exception is the League (Ian,
   2026-12-22): one six for the Elite Four and Cynthia, fixed at Aaron's door,
@@ -133,12 +140,12 @@ running or changing the scorer.
   fight it went over in, then is boxed until a later cap covers it, and inside
   a gauntlet section it sits out the rest. The OxiDex flags over-cap party
   members, the game shows nothing, and the Day Care is not considered.
-- Leaders, rivals, Cyrus and the League keep their aces at the cap. Officers
-  and other mini-bosses sit 2 to 4 under it, unless they have an honour cap of
-  their own, in which case the ace sits at that. The Elite Four's aces run from
-  72 to 78.
+- Leaders, rivals, Cyrus and the League keep their aces at the cap, and each
+  League member's cap is their own (above). Officers and other mini-bosses sit a
+  few levels under it, about 2 to 4 (estimate), unless they have an honour cap of
+  their own, in which case the ace sits at that.
 - Ordinary trainers climb in level through a split, never reaching the cap and
-  very rarely one under it, with harder sets at lower levels, split by split as
+  very rarely one under it (estimate), with harder sets at lower levels, split by split as
   each is worked. Once Ian approves the scorer's method, the box for a
   mid-split ordinary fight rides the line of the cap less the split's
   experience still to come.
@@ -162,7 +169,7 @@ running or changing the scorer.
   judgement decides. These checks underrate status and stall teams in long
   fights, so give those a margin, or a spot check when a box looks thin.
 - The fast search of 2026-12-24 reads a boss in about a minute on his PC, and
-  the whole game in about an hour. So each landing that can change a fight gets a
+  the whole game in about 39 minutes. So each landing that can change a fight gets a
   quick re-read of every boss with the same sixes, and the night after one the
   whole game is read with new ones (Ian, 2026-12-24). Any other fight is read
   only when he names it, or when it looks clearly off or trivial (under about one

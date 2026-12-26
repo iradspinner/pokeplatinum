@@ -163,15 +163,18 @@ FIXED_ACES = {"aaron": 72, "bertha": 73, "flint": 74, "lucian": 75, "cynthia": 7
               # docs/oxide/galactic-build.md).
               "mars_3": 61, "jupiter_2": 61, "tyche_hermes_2": 61,
               **{f["key"]: f["honour_cap"] for f in data.fights()["fights"] if "honour_cap" in f}}
+# His feel for a mini-boss's ace is 2 to 4 under the cap (an estimate, Ian,
+# 2026-12-26), so one outside it is named and fails nothing. At or over the
+# cap still fails.
 MINI_BOSS_UNDER = range(2, 5)
 
 
 def check_sheet_levels(results):
     """Oxide's boss aces keep Ian's boss-level ruling: each fight named
-    above, at its split's cap, 2 to 4 under it, or at its fixed ace."""
+    above, at its split's cap, a few levels under it, or at its fixed ace."""
     from . import pool
     caps = pool.caps()
-    off, seen, waiting = [], 0, []
+    off, seen, waiting, noted = [], 0, [], []
     for fight in data.fights()["fights"]:
         key = fight["key"]
         cap = caps.get(fight["split"])
@@ -180,8 +183,10 @@ def check_sheet_levels(results):
         seen += 1
         ace = max(m["level"] for t in data.fight_trainers("oxide", fight) for m in t["party"])
         if key in UNDER_CAP:
-            if cap - ace not in MINI_BOSS_UNDER:
-                off.append(f"{key} {ace}, {cap - ace} under the cap of {cap}")
+            if ace >= cap:
+                off.append(f"{key} {ace}, not under the cap of {cap}")
+            elif cap - ace not in MINI_BOSS_UNDER:
+                noted.append(f"{key} {ace}, {cap - ace} under the cap of {cap}")
         elif ace != (cap if key in AT_CAP else FIXED_ACES[key]):
             if AWAITING_REDESIGN.get(key) == ace:
                 waiting.append(f"{key} {ace}, cap {FIXED_ACES[key]}")
@@ -189,7 +194,8 @@ def check_sheet_levels(results):
             off.append(f"{key} {ace} vs {cap if key in AT_CAP else FIXED_ACES[key]}")
     results.append(("oxide's boss aces keep Ian's boss-level ruling", not off,
                     "; ".join(off) if off else f"{seen} fights"
-                    + (f"; awaiting redesign: {', '.join(waiting)}" if waiting else "")))
+                    + (f"; awaiting redesign: {', '.join(waiting)}" if waiting else "")
+                    + (f"; outside his feel of 2 to 4 under: {', '.join(noted)}" if noted else "")))
 
 
 def check_league_after_volkner(results):
