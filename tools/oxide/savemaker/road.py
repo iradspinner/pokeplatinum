@@ -290,6 +290,8 @@ class Road:
                 self.travel(doors)          # the last push only walked off the mat
             if self.game.where()[0] != home:
                 break
+            if self.game.where()[1:] not in doors:
+                return False                    # pushing here would leave by the door just come in by
             self.game.step(way)
             self.game.run(60)
             self.game.listen()                  # a door that refuses says why
