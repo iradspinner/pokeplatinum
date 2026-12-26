@@ -704,6 +704,9 @@ class Ledger:
             at = b.p.active
             act = next((a for a in plplan.options(b)
                         if (a[1].name if a[0] == "move" else "to " + b.p.mons[a[1]].species) == what), None)
+            # A plan made turns before may heal a Pokemon that is full by now,
+            # which the planner itself no longer lists.
+            act = act or next((("move", m) for m in b.p.cur().moves if m.name == what), None)
             if act is None or who != b.p.cur().species:
                 raise Apart
             mine, foes = [m.hp for m in me], [m.hp for m in b.b.mons]
