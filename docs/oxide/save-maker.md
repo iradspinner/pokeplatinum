@@ -16,6 +16,7 @@ python3 -m tools.oxide.savemaker.journey --saves /tmp/journey   # one save from 
 python3 -m tools.oxide.savemaker.walls                      # trainers who could seal the road, no emulator
 python3 -m tools.oxide.savemaker.pictures /tmp/pics [name]  # the screens a person should look at
 python3 -m tools.oxide.savemaker.smooth [name]              # the smoothed overworld against the plain one, 1 minute
+python3 -m tools.oxide.savemaker.speed [--work] [name]      # how much of its time each place uses; two builds are compared with OXIDE_BUILD
 ```
 
 Name the checks a change can reach instead of playing them all. A run reads the

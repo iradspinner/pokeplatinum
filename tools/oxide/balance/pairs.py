@@ -187,7 +187,11 @@ def scripted():
             before = text[:m.start()].splitlines()
             if command in ("StartTagBattle", "StartPickedTagBattle"):
                 foes = tokens[1:3]
-                partners = _partner_stems(_token_ids(tokens[0], text))
+                # A partner named outright is one whatever its file is called
+                # (Lucas and Dawn in Pal Park are in dummy_ files); the
+                # variable is reused for other things, so there the name decides.
+                named = splits._trainer_id(tokens[0])
+                partners = [_stem(ox[named]["constant"])] if named in ox else _partner_stems(_token_ids(tokens[0], text))
                 how = "tag"
             elif command == "StartTrainerBattle" and len(tokens) > 1 and tokens[1] not in ("0", ""):
                 foes = tokens[:2]

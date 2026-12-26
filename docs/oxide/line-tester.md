@@ -102,6 +102,20 @@ The line's file records `blind` in its setup beside every turn's action and chec
 
 Any trainer the readings can parse (`plscore.parse_fight`), with the variant that follows the player's starter. The trainer's file may come from any branch, read with `git show`, so a draft such as the Galactic study branch's can be tested before it lands; everything else comes from the current tree.
 
+### The Test Trainer
+
+The first row of the Trainers tab is a trainer who is not in the game (Ian, 2026-12-26), whose team is there to try an idea on. Its page is any trainer's sheet without a Save: every edit is kept at once unless it has an error. It takes the place of a trainer of the game, picked by name, and that gives it a split, a cap, weather and a box. Any other trainer's page has a button that copies its team there, and one press brings back the team a copy replaced.
+
+The calculator lists it as "Test Trainer", an open calculator follows each edit, and its Fight button works against it. The Battle tab has a Test Trainer button beside "As the game is now", for the boss or Ace Trainer on the screen. A battle keeps the team it began with, so a saved line replays after the team has changed; Fight again with "Test Trainer" takes the team as it is now. A double battle is not played.
+
+The team is in `test-trainer.json` beside the OxiDex's settings on Ian's PC (`~/.config/oxidex/`), never in the tree. When Ian says to look at it, run
+
+```
+python3 -m tools.oxide.encounters.testtrainer
+```
+
+which prints the team, its place, cap and AI flags, or its file with `--json`. In the cloud it reads the branch `claude/test-trainer`, where Ian's own copy of the OxiDex sends the team once it has been left alone for a minute.
+
 ## Not in version 1
 
 - The planner's advice and a line win rate. Ian chose battle only on 2026-10-14; ask him before adding either. The pieces exist: `Planner.decide` took 5.5 seconds in the measurement below, and its `last_parts` holds each option's chance of losing and expected faints.
