@@ -271,6 +271,11 @@ class Game:
         at = self.person(255)
         return at and self.ram().get(at + field, "I")
 
+    def height(self):
+        """How high the player stands, in the units of the land data."""
+        at = self.person(255)
+        return self.ram().get(at + livegame.OBJECT_X + 16, "i") / 4096 if at else 0
+
     def lift(self, local):
         """Puts the player on the same floor as somebody, where one tile has two."""
         me, them, y = self.person(255), self.person(local), livegame.OBJECT_X + 4
