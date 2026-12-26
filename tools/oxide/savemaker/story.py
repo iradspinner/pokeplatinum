@@ -33,13 +33,17 @@ OPS = {0: lambda c: c < 1, 1: lambda c: c == 1, 2: lambda c: c > 1,
 # The road through the story: each stop is the maps walked since the last one.
 # A map comes up again wherever the story sends the player back to it. In the
 # Distortion World the engine starts some scripts itself: map#5 runs script 5
-# there and nothing else, and +FLAG sets a flag that only the engine sets.
+# there and nothing else. map#16@695,595 also says where that scene walks the
+# player to: Veilstone's warehouse scene asks for the tile and stops without
+# it. +FLAG sets a flag that only the engine sets, or that the replay misses:
+# Sandgem's two scenes run on one visit instead of before and after the lab,
+# and the counterpart leaves town at the end of the second.
 PATH = [
     ("roark",
      "twinleaf_town_player_house_2f twinleaf_town_player_house_1f twinleaf_town twinleaf_town_rival_house_1f "
      "twinleaf_town_rival_house_2f twinleaf_town route_201 verity_lakefront lake_verity_low_water route_201 "
      "twinleaf_town_player_house_1f route_201 sandgem_town sandgem_town_pokemon_research_lab sandgem_town "
-     "sandgem_town_pokecenter_1f sandgem_town_mart sandgem_town twinleaf_town_player_house_1f "
+     "+FLAG_HIDE_SANDGEM_TOWN_COUNTERPART sandgem_town_pokecenter_1f sandgem_town_mart sandgem_town twinleaf_town_player_house_1f "
      "twinleaf_town_rival_house_1f sandgem_town sandgem_town_pokemon_research_lab route_202 jubilife_city "
      "trainers_school jubilife_city poketch_co_1f jubilife_city route_203 oreburgh_gate_1f oreburgh_city "
      "oreburgh_city_gym oreburgh_city oreburgh_mine_b1f oreburgh_mine_b2f oreburgh_city oreburgh_city_gym "
@@ -58,7 +62,8 @@ PATH = [
      "hearthome_city_gym_entrance_room hearthome_city_gym_leader_room hearthome_city "),
     ("maylene",
      "route_209_gate_to_hearthome_city route_209 solaceon_town route_210_south route_215 veilstone_city "
-     "veilstone_city_gym veilstone_city veilstone_city_galactic_warehouse veilstone_city "),
+     "veilstone_city_gym veilstone_city#16@695,595 veilstone_city_galactic_warehouse veilstone_city "
+     "veilstone_city_galactic_warehouse veilstone_city "),
     ("wake",
      "veilstone_city veilstone_city_pokecenter_1f route_214_gate_to_veilstone_city route_214 valor_lakefront "
      "route_213 pastoria_city pastoria_city_gym pastoria_city "),
@@ -122,7 +127,7 @@ class World:
     def __init__(self, gender=0, starter="SPECIES_TURTWIG"):
         self.index = scriptindex.Index(scriptindex.Tree())
         self.values = self.index.consts.values
-        for name in ("badges", "poketch_apps", "accessories", "genders", "backdrops", "time_of_day"):
+        for name in ("badges", "poketch_apps", "accessories", "genders", "backdrops", "time_of_day", "hidden_locations"):
             self.values.update(scriptindex.metang(self.index.tree.read(f"generated/{name}.txt")))
         self.values.update({"MENU_YES": 0, "MENU_NO": 1, "DIR_NORTH": 0, "DIR_SOUTH": 1, "DIR_WEST": 2, "DIR_EAST": 3,
                             "MAX_PARTY_SIZE": 6, "BATTLE_RESULT_WIN": 1, "BATTLE_RESULT_LOSE": 2, "BATTLE_RESULT_DRAW": 3,
@@ -311,6 +316,10 @@ class World:
         elif c == "RaiseLevelCap":
             cap = self.values["VAR_LEVEL_CAP_SPLIT"]
             self.vars[cap] = max(self.vars[cap], v(next(iter(a))))
+        elif c in ("SetHiddenLocation", "EnableHiddenLocation"):    # a path stays under the trees until its variable holds its number
+            with open("src/system_vars.c", encoding="utf-8") as f:
+                numbers = re.findall(r"\[HIDDEN_LOCATION_\w+\] = (\w+)", f.read())
+            self.vars[self.values["VAR_HIDDEN_LOCATION_FULL_MOON_ISLAND"] + v("hiddenLocation")] = int(numbers[v("hiddenLocation")], 16)
         elif c == "GiveBadge":
             self.badges.add(v("badgeID"))
         elif c == "CheckBadgeAcquired":
@@ -428,11 +437,13 @@ class World:
         if step.startswith("+"):
             self.flags.add(self.values[step[1:]])
             return
+        step, _, spot = step.partition("@")
         header, _, number = step.partition("#")
         header = "MAP_HEADER_" + header.upper()
         if number:
             if self.map != header:
                 self.arrive(header)
+            self.at = tuple(map(int, spot.split(","))) if spot else self.at
             self.run_id(int(number), header)
         else:
             self.visit(header)
@@ -475,7 +486,7 @@ def replay(stop, **player):
     world.run_id(9600, "MAP_HEADER_TWINLEAF_TOWN")
     for here, maps in PATH:
         for step in maps.split():
-            if here == name and step == place:
+            if here == name and place == (step.partition("#")[0] if "@" in step else step):
                 left -= 1
                 if not left:
                     return world

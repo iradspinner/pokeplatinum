@@ -234,7 +234,9 @@ static void SelfTest_AddMon(Party *party, const SelfTestMon *def)
         }
     }
 
-    Pokemon_InitWith(mon, def->species, def->level, def->ivs, TRUE, personality, OTID_NOT_SHINY, 0);
+    // A trainer ID equal to the personality's halves combined makes it shiny.
+    Pokemon_InitWith(mon, def->species, def->level, def->ivs, TRUE, personality,
+        def->shiny ? OTID_SET : OTID_NOT_SHINY, (personality >> 16) ^ (personality & 0xFFFF));
 
     if (def->form) {
         u8 form = def->form;

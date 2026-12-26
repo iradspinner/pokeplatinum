@@ -75,6 +75,10 @@ MAP_SPLITS = {
     # 2026-12-22; docs/oxide/restaurant.md), so its fights and the chef's
     # Leftovers come with Volkner's split, though the door is Wake's.
     "RESTAURANT": "Volkner",
+    # The gate between Jubilife City and Route 218 opens from the Jubilife
+    # side on the first visit, and its Fisherman gives the Old Rod there. The
+    # route behind it keeps Byron's split, since crossing it takes Surf.
+    "ROUTE_218_GATE_TO_JUBILIFE_CITY": "Roark",
 }
 
 # Where the player first arrives, for location names with no wild table of

@@ -186,8 +186,8 @@
     {
       "id": "OreburghCity_Text_TMsSingleUseHMsOverAndOver",
       "en_US": [
-        "TMs are single use only, but HMs\n",
-        "can be used over and over.\r",
+        "TMs are single use only, and so are\n",
+        "HMs. Teach one, and it’s gone.\r",
         "It’s tricky trying to decide which\n",
         "Pokémon should learn what moves."
       ]

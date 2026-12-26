@@ -13,7 +13,7 @@
             "species": "SPECIES_POLITOED",
             "form": 0,
             "level": 63,
-            "item": "ITEM_DAMP_ROCK",
+            "item": "ITEM_MYSTIC_WATER",
             "moves": [
                 "MOVE_HYPNOSIS",
                 "MOVE_SCALD",

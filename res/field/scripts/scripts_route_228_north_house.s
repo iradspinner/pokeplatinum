@@ -87,6 +87,7 @@ Route228NorthHouse_CheckFinalStageStarter:
     GoToIfEq VAR_0x8001, SPECIES_TYPHLOSION, Route228NorthHouse_SetVarFireStarter
     GoToIfEq VAR_0x8001, SPECIES_BLAZIKEN, Route228NorthHouse_SetVarFireStarter
     GoToIfEq VAR_0x8001, SPECIES_INFERNAPE, Route228NorthHouse_SetVarFireStarter
+    GoToIfEq VAR_0x8001, SPECIES_CINDERACE, Route228NorthHouse_SetVarFireStarter
     GoToIfEq VAR_0x8001, SPECIES_BLASTOISE, Route228NorthHouse_SetVarWaterStarter
     GoToIfEq VAR_0x8001, SPECIES_FERALIGATR, Route228NorthHouse_SetVarWaterStarter
     GoToIfEq VAR_0x8001, SPECIES_SWAMPERT, Route228NorthHouse_SetVarWaterStarter

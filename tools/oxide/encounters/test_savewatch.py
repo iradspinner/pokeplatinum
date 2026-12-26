@@ -115,6 +115,33 @@ def main():
                     "reports why", snap["save"] is not None and snap["seq"] == 1
                     and "normal block" in (snap["error"] or ""), snap["error"] or ""))
 
+    # The run's copies: two files a step, the first save of it and the last.
+    here = os.path.join(tmp, "run")
+    os.makedirs(here)
+    path = os.path.join(here, "run.sav")
+    w = W.Watcher()
+    w.set_path(path)
+    saves = [T.make_save([], {}, split=split, badges=badges, money=money)
+             for split, badges, money in ((2, 3, 1), (2, 3, 2), (3, 7, 3), (3, 7, 4), (3, 7, 5))]
+    for i, one in enumerate(saves):
+        write(path, one)
+        os.utime(path, (1000 + i, 1000 + i))
+        w.check()
+    kept = {}
+    for at, _dirs, files in os.walk(os.path.join(here, "save-copies")):
+        kept.update({f: open(os.path.join(at, f), "rb").read() for f in files})
+    results.append(("each step of a run, a split with its badges, keeps its first save and its last, "
+                    "and the save itself is left alone",
+                    kept == {"02-Fantina-2-badges-first.sav": saves[0], "02-Fantina-2-badges-latest.sav": saves[1],
+                             "03-Maylene-3-badges-first.sav": saves[2], "03-Maylene-3-badges-latest.sav": saves[4]}
+                    and open(path, "rb").read() == saves[4], ", ".join(sorted(kept))))
+    shutil.rmtree(os.path.join(here, "save-copies"))
+    write(os.path.join(here, "save-copies"), b"a file where the folder should be")
+    write(path, saves[0])
+    w.check()
+    results.append(("a copy that cannot be made is reported, and the save is read all the same",
+                    w.state["seq"] == 6 and "not copied" in (w.state["error"] or ""), w.state["error"] or ""))
+
     # The routes, on a live server, with the path in the temporary settings.
     path = os.path.join(tmp, "route.sav")
     write(path, party_save(6))

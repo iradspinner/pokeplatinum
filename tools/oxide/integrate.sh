@@ -586,7 +586,7 @@ fi
 # ~/oxide-trials/three-gym-run, so it runs only where that folder is;
 # test_plgoal3 reads ~/oxide-trials too and stays out.
 if "$PY" -c "import numpy" 2>/dev/null; then
-    for t in test_difficulty test_weather_moves test_fightsim test_fightai test_plfeat test_plplan test_pltune test_plfast test_plrun test_plleague test_plreread test_plwatch test_plengine; do
+    for t in test_difficulty test_weather_moves test_fightsim test_fightai test_plfeat test_plplan test_pltune test_plfast test_plrun test_plleague test_plreread test_plwatch test_plengine test_plwhole; do
         CHECK_EXPECT="passed" check "scorer $t" "$PY" -m "tools.oxide.balance.$t"
     done
     if [ -d "$HOME/oxide-trials/three-gym-run" ]; then
@@ -596,7 +596,7 @@ if "$PY" -c "import numpy" 2>/dev/null; then
     fi
 else
     CHECK_EXPECT="passed" check "scorer test_difficulty" "$PY" -m tools.oxide.balance.test_difficulty
-    numpy_suites=(test_weather_moves test_fightsim test_fightai test_plfeat test_plplan test_pltune test_plfast test_plrun test_plleague test_plreread test_plengine test_plfixes)
+    numpy_suites=(test_weather_moves test_fightsim test_fightai test_plfeat test_plplan test_pltune test_plfast test_plrun test_plleague test_plreread test_plengine test_plfixes test_plwhole)
     if needed_any $(printf 'tools/oxide/balance/%s.py ' "${numpy_suites[@]}"); then
         warn "scorer tests skipped, numpy missing: ${numpy_suites[*]}"
     fi

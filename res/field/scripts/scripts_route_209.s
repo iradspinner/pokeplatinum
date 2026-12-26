@@ -108,9 +108,8 @@ Route209_Entry8:
     CallCommonScript 2000
     End
 Route209_016F:
-    GetSpiritombCounter VAR_0x800C
-    CompareVarToValue VAR_0x800C, 0
-    GoToIf 4, Route209_0220
+    @ Nobody comes out of the Hallowed Tower in alpha 1 (Ian, 2026-12-26). The
+    @ base ROM let Spiritomb out at once; its battle waits at Route209_0220.
     GoTo Route209_0252
 Route209_0186:
     Message 1

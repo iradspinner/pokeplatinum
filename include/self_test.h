@@ -52,7 +52,7 @@ typedef struct SelfTestMon {
     u8 ivs;
     u8 nature;
     u8 gender; // 0xFF for any
-    u8 unused;
+    u8 shiny;
     u16 hp; // 0 for full
     u16 unused2;
     u32 status;

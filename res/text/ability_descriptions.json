@@ -85,8 +85,8 @@
     {
       "id": "pl_msg_00000612_00012",
       "en_US": [
-        "Prevents the Pokémon\n",
-        "from becoming infatuated."
+        "Blocks infatuation, Taunt\n",
+        "and Intimidate."
       ]
     },
     {
@@ -141,8 +141,8 @@
     {
       "id": "pl_msg_00000612_00020",
       "en_US": [
-        "Prevents the Pokémon\n",
-        "from becoming confused."
+        "Blocks confusion\n",
+        "and Intimidate."
       ]
     },
     {
@@ -218,8 +218,8 @@
     {
       "id": "pl_msg_00000612_00031",
       "en_US": [
-        "The Pokémon draws in all\n",
-        "Electric-type moves."
+        "Draws in Electric moves,\n",
+        "which raise its Sp. Atk."
       ]
     },
     {
@@ -246,8 +246,8 @@
     {
       "id": "pl_msg_00000612_00035",
       "en_US": [
-        "Raises the likelihood of\n",
-        "meeting wild Pokémon."
+        "No loss of accuracy, and\n",
+        "more wild Pokémon appear."
       ]
     },
     {
@@ -274,8 +274,8 @@
     {
       "id": "pl_msg_00000612_00039",
       "en_US": [
-        "The Pokémon is protected\n",
-        "from flinching."
+        "Blocks flinching\n",
+        "and Intimidate."
       ]
     },
     {
@@ -799,8 +799,8 @@
     {
       "id": "pl_msg_00000612_00114",
       "en_US": [
-        "The Pokémon draws in all\n",
-        "Water-type moves."
+        "Draws in Water moves,\n",
+        "which raise its Sp. Atk."
       ]
     },
     {
@@ -2095,7 +2095,7 @@
       "id": "pl_msg_00000612_00299",
       "en_US": [
         "Upon entry, restores\n",
-        "an allies HP."
+        "an ally’s HP."
       ]
     },
     {

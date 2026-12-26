@@ -4,8 +4,8 @@
   "article": "a",
   "description": [
     "The foe is attacked with a powerful\n",
-    "beam. The user must rest on the next\n",
-    "turn to regain its energy."
+    "beam. The user is also hurt by half\n",
+    "the damage it deals."
   ],
   "icon": {
     "sprite": "tm_NCGR",

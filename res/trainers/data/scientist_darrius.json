@@ -13,7 +13,7 @@
             "species": "SPECIES_CLEFABLE",
             "form": 0,
             "level": 55,
-            "item": "ITEM_LIGHT_CLAY",
+            "item": "ITEM_LEFTOVERS",
             "moves": [
                 "MOVE_GRAVITY",
                 "MOVE_SING",
