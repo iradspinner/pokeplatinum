@@ -449,9 +449,10 @@ def trade_checks(by):
     or across a seed's fights."""
     out, name = [], lambda c: c.species[len("SPECIES_"):].title()
     given = {s: [(name(c), name(c.gives), c.gives.area) for c in g.run_of(s) if c.gives] for s in g.SEEDS}
-    want = {1: [("Suicune", "Snover", "Mt. Coronet North")], 2: [("Meloetta", "Finneon", "Route 218")],
-            3: [("Meloetta", "Finneon", "Canalave City")]}
-    out.append(("box 1 is offered Suicune for its Snover, boxes 2 and 3 Meloetta for their Finneon", given == want, str(given)))
+    chatot = ("Chatot", "Tentacool", "Route 219")       # Canalave's, since the water tables of 2026-12-25
+    want = {1: [chatot, ("Suicune", "Snover", "Mt. Coronet North")], 2: [chatot, ("Meloetta", "Finneon", "Route 218")],
+            3: [chatot]}
+    out.append(("each box is offered the trades it holds the Pokemon for: Chatot, Suicune, Meloetta", given == want, str(given)))
 
     whole = g.roll("League", 2)
     g.pboxes.TRADES = False
@@ -460,7 +461,7 @@ def trade_checks(by):
     finally:
         g.pboxes.TRADES = True
     out.append(("with the trades off the box is the one from before, the rest of it untouched",
-                plain == tuple(c for c in whole if not c.gives) and len(whole) == len(plain) + 1, f"{len(plain)} catches"))
+                plain == tuple(c for c in whole if not c.gives) and len(whole) == len(plain) + 2, f"{len(plain)} catches"))
 
     f = by["cynthia"]
     caught = [c for c in whole if c.area in ("Route 218", "Route 226", "Route 201")]

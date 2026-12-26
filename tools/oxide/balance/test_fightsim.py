@@ -6885,10 +6885,12 @@ def check_sure(results):
     that asks for a catch."""
     sure = fs.sure_catches()
     want = {"SPECIES_TURTWIG", "SPECIES_PIPLUP", "SPECIES_SCORBUNNY", "SPECIES_EEVEE", "SPECIES_TOGEPI",
-            "SPECIES_VULLABY", "SPECIES_POPPLIO", "SPECIES_ROTOM"}
+            "SPECIES_VULLABY", "SPECIES_POPPLIO"}
     # The Veilstone Elekid left this set when its gift was removed (Ian,
     # 2026-11-02): the game no longer has it, so it is in no list at all.
-    not_sure = {"SPECIES_RIOLU", "SPECIES_GLAMEOW", "SPECIES_SUICUNE"}
+    # Rotom left it when it was held back to Maylene's badge (Ian, 2026-12-25):
+    # the Old Chateau is one capture, and a ghost caught there first spends it.
+    not_sure = {"SPECIES_RIOLU", "SPECIES_GLAMEOW", "SPECIES_SUICUNE", "SPECIES_ROTOM"}
     ok = want <= set(sure) and not (not_sure & set(sure))
     results.append(("the sure Pokemon are the ones every run has", ok,
                     f"{len(sure)} sure; missing {sorted(want - set(sure))}; wrongly in "

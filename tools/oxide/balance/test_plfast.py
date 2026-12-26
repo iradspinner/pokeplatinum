@@ -209,6 +209,27 @@ def the_choice(st, team, boss_keys, flags):
           and pick.too_many(s, one._replace(moves=(("Toxic",), ("Toxic",)))))
 
 
+def a_whole_reading(st, team, boss_keys, flags):
+    """The search from its screen to its numbers, in a small way."""
+    names = "PRACTICES REAL UNLUCKY PROVED PROBE_FIGHTS POSITIONS CHANGES FINALS".split()
+    kept, pool, rooms = {n: getattr(pick, n) for n in names}, plplan.fork_pool, []
+    for n, small in zip(names, (2, 6, 2, 6, 2, 4, 2, 1)):
+        setattr(pick, n, small)
+    plplan.fork_pool = lambda procs, room=None: rooms.append(room) or pool(procs, room)
+    how = dict(pick.RACE, top=1, first=((2, 1),), new=((2, 1),), breed=1, generations=1, last=((2, 1),), keep=1)
+    try:
+        got = [pick.search(st, list(team), boss_keys, flags, procs=n, log=lambda *_a: None, race_how=how, rounds=1, keep=1,
+                           practice=dict(rounds=1, fights=2, endgames=2)) for n in (1, 3)]
+    finally:
+        plplan.fork_pool = pool
+        for n, v in kept.items():
+            setattr(pick, n, v)
+    same = "winner_keys moves items lead real unlucky each tm_prices".split()
+    check("a whole reading does not depend on the number of workers", [got[0][k] for k in same] == [got[1][k] for k in same]
+          and len(got[0]["each"]["real"]) == 6, f"{got[0]['real']['won']:.0%} won")
+    check("its workers are replaced once a practice has left them large", rooms == [None, plplan.ROOM] * 2, str(rooms))
+
+
 def switched_over():
     """The fast search reads the bosses, and the old one's numbers stay apart
     from its own (Ian, 2026-12-24)."""
@@ -243,6 +264,7 @@ def main():
     the_lessons()
     practice(*f)
     the_choice(*f)
+    a_whole_reading(*f)
     switched_over()
     print(f"\n{sum(RESULTS)}/{len(RESULTS)} passed")
     return 0 if all(RESULTS) else 1

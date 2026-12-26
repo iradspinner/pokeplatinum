@@ -429,7 +429,9 @@ battle.
 The player plans for the fight (Ian, 2026-09-27). The pool is the strongest
 third of the split's side at the cap, plus what every run has by the split:
 the starter, the gifts and eggs every run is handed, the trades that ask for
-nothing, and the static battles, each as far as it evolves. A team holds
+nothing, and the static battles (not Rotom, since a ghost caught first uses up
+the Old Chateau's one capture; Ian, 2026-12-25), each as far as it evolves. A
+team holds
 one Pokemon of each family and one starter. Candidate sixes are tried in a
 pre-pass, and the best becomes the team; three candidates in four are drawn
 at random, and the fourth leans toward the Pokemon that beat most of the
