@@ -167,8 +167,9 @@ def main():
         model.repo_root = root
     check("it reaches its branch, each on top of the last", git("show", f"{R.BRANCH}:{R.FILE}", at=far) == json.dumps({"day": "2026-12-22", "n": 2})
           and git("rev-list", "--count", R.BRANCH, at=far) == "2")
-    check("a commit carries its day's midnight and no name of his", set(git("log", "--format=%an %ae %cn %ce %aI %cI", R.BRANCH, at=far).splitlines())
-          == {"OxiDex oxidex@localhost OxiDex oxidex@localhost " + " ".join([f"2026-12-2{n}T00:00:00+00:00"] * 2) for n in (1, 2)})
+    # Older versions of git print UTC as +00:00, newer ones as Z.
+    check("a commit carries its day's midnight and no name of his", set(git("log", "--format=%an %ae %cn %ce %aI %cI", R.BRANCH, at=far).replace("+00:00", "Z").splitlines())
+          == {"OxiDex oxidex@localhost OxiDex oxidex@localhost " + " ".join([f"2026-12-2{n}T00:00:00Z"] * 2) for n in (1, 2)})
     check("and leaves the checkout alone", os.listdir(near) == [".git"])
 
     W.WATCHER.state["path"] = None
