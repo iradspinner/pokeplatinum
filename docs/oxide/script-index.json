@@ -3778,7 +3778,7 @@
     "hidden_items": [
      {"count": 1, "daily": false, "event": "bg_events", "file": "events_eterna_city", "flag": 732, "flag_name": "FLAG_OBTAINED_HIDDEN_ETERNA_CITY_DRACO_PLATE", "item": "ITEM_DRACO_PLATE", "item_id": 311, "line": 4, "origin": "vanilla", "reached": true},
      {"count": 1, "daily": false, "event": "bg_events", "file": "events_eterna_city", "flag": 733, "flag_name": "FLAG_OBTAINED_HIDDEN_ROUTE_211_WEST_GREAT_BALL", "item": "ITEM_GREAT_BALL", "item_id": 3, "line": 20, "origin": "vanilla", "reached": true},
-     {"commit": "3bdf7f18f", "count": 1, "daily": false, "event": "bg_events", "file": "events_eterna_city", "flag": 958, "flag_name": "FLAG_OBTAINED_HIDDEN_ETERNA_CITY_MOON_STONE", "item": "ITEM_STAR_PIECE", "item_id": 91, "line": 28, "origin": "added", "reached": true, "replaces": "ITEM_MOON_STONE x1, one time, flag FLAG_OBTAINED_HIDDEN_ETERNA_CITY_MOON_STONE", "source": "Oxide"}
+     {"commit": "1df25a82b", "count": 1, "daily": false, "event": "bg_events", "file": "events_eterna_city", "flag": 958, "flag_name": "FLAG_OBTAINED_HIDDEN_ETERNA_CITY_MOON_STONE", "item": "ITEM_STAR_PIECE", "item_id": 91, "line": 28, "origin": "added", "reached": true, "replaces": "ITEM_MOON_STONE x1, one time, flag FLAG_OBTAINED_HIDDEN_ETERNA_CITY_MOON_STONE", "source": "Oxide"}
     ],
     "item_balls": [
      {"commit": "03a50f7fd", "count": 2, "daily": false, "event": "object_events", "file": "events_eterna_city", "flag": 1038, "flag_name": "FLAG_OBTAINED_ETERNA_CITY_TM46", "item": "ITEM_TM83", "item_id": 410, "line": 359, "origin": "added", "reached": true, "replaces": "ITEM_TM46 x1, one time, flag FLAG_OBTAINED_ETERNA_CITY_TM46", "source": "base ROM"}
@@ -7701,7 +7701,7 @@
      {"at": ["events_mt_coronet_1f_south:69"], "daily": false, "flag": 1061, "name": "FLAG_OBTAINED_MT_CORONET_1F_SOUTH_DAWN_STONE", "op": "hides", "origin": "vanilla", "reached": true}
     ],
     "item_balls": [
-     {"commit": "3bdf7f18f", "count": 1, "daily": false, "event": "object_events", "file": "events_mt_coronet_1f_south", "flag": 1061, "flag_name": "FLAG_OBTAINED_MT_CORONET_1F_SOUTH_DAWN_STONE", "item": "ITEM_KASIB_BERRY", "item_id": 196, "line": 70, "origin": "added", "reached": true, "replaces": "ITEM_DAWN_STONE x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_SOUTH_DAWN_STONE", "source": "Oxide"}
+     {"commit": "1df25a82b", "count": 1, "daily": false, "event": "object_events", "file": "events_mt_coronet_1f_south", "flag": 1061, "flag_name": "FLAG_OBTAINED_MT_CORONET_1F_SOUTH_DAWN_STONE", "item": "ITEM_KASIB_BERRY", "item_id": 196, "line": 70, "origin": "added", "reached": true, "replaces": "ITEM_DAWN_STONE x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_SOUTH_DAWN_STONE", "source": "Oxide"}
     ],
     "trainers": [
      {"commit": "8f24a0060", "event": "object_events", "file": "events_mt_coronet_1f_south", "how": "sees the player", "line": 100, "origin": "added", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DUMMY_254", "value": 254, "when": ""}]}], "source": "Oxide"},
@@ -8141,7 +8141,7 @@
     ],
     "hidden_items": [
      {"count": 1, "daily": false, "event": "bg_events", "file": "events_mt_coronet_1f_north_room_1", "flag": 795, "flag_name": "FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_NORTH_ROOM_1_RED_SHARD", "item": "ITEM_RED_SHARD", "item_id": 72, "line": 4, "origin": "vanilla", "reached": true},
-     {"commit": "3bdf7f18f", "count": 1, "daily": false, "event": "bg_events", "file": "events_mt_coronet_1f_north_room_1", "flag": 796, "flag_name": "FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_NORTH_ROOM_1_STAR_PIECE", "item": "ITEM_MOON_STONE", "item_id": 81, "line": 12, "origin": "added", "reached": true, "replaces": "ITEM_STAR_PIECE x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_NORTH_ROOM_1_STAR_PIECE", "source": "Oxide"},
+     {"commit": "1df25a82b", "count": 1, "daily": false, "event": "bg_events", "file": "events_mt_coronet_1f_north_room_1", "flag": 796, "flag_name": "FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_NORTH_ROOM_1_STAR_PIECE", "item": "ITEM_MOON_STONE", "item_id": 81, "line": 12, "origin": "added", "reached": true, "replaces": "ITEM_STAR_PIECE x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_NORTH_ROOM_1_STAR_PIECE", "source": "Oxide"},
      {"commit": "be5a05bed", "count": 1, "daily": false, "event": "bg_events", "file": "events_mt_coronet_1f_north_room_1", "flag": 794, "flag_name": "FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_NORTH_ROOM_1_STARDUST", "item": "ITEM_STAR_PIECE", "item_id": 91, "line": 20, "origin": "added", "reached": true, "replaces": "ITEM_STARDUST x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_1F_NORTH_ROOM_1_STARDUST", "source": "Oxide"}
     ],
     "item_balls": [
@@ -11592,7 +11592,7 @@
      {"at": ["scripts_valor_lakefront:494"], "daily": false, "flag": 605, "name": "FLAG_HIDE_VALOR_LAKEFRONT_BEAUTY", "op": "set", "origin": "vanilla", "reached": true}
     ],
     "hidden_items": [
-     {"commit": "3bdf7f18f", "count": 1, "daily": false, "event": "bg_events", "file": "events_valor_lakefront", "flag": 761, "flag_name": "FLAG_OBTAINED_HIDDEN_VALOR_LAKEFRONT_SUN_STONE", "item": "ITEM_PP_UP", "item_id": 51, "line": 4, "origin": "added", "reached": true, "replaces": "ITEM_SUN_STONE x1, one time, flag FLAG_OBTAINED_HIDDEN_VALOR_LAKEFRONT_SUN_STONE", "source": "Oxide"},
+     {"commit": "1df25a82b", "count": 1, "daily": false, "event": "bg_events", "file": "events_valor_lakefront", "flag": 761, "flag_name": "FLAG_OBTAINED_HIDDEN_VALOR_LAKEFRONT_SUN_STONE", "item": "ITEM_PP_UP", "item_id": 51, "line": 4, "origin": "added", "reached": true, "replaces": "ITEM_SUN_STONE x1, one time, flag FLAG_OBTAINED_HIDDEN_VALOR_LAKEFRONT_SUN_STONE", "source": "Oxide"},
      {"count": 1, "daily": false, "event": "bg_events", "file": "events_valor_lakefront", "flag": 737, "flag_name": "FLAG_OBTAINED_HIDDEN_VALOR_LAKEFRONT_PP_UP", "item": "ITEM_PP_UP", "item_id": 51, "line": 12, "origin": "vanilla", "reached": true}
     ],
     "item_balls": [
@@ -12714,7 +12714,7 @@
      {"at": ["events_route_209_lost_tower_3f:282"], "daily": false, "flag": 1107, "name": "FLAG_OBTAINED_ROUTE_209_LOST_TOWER_3F_REVIVE", "op": "hides", "origin": "vanilla", "reached": true}
     ],
     "item_balls": [
-     {"commit": "3bdf7f18f", "count": 1, "daily": false, "event": "object_events", "file": "events_route_209_lost_tower_3f", "flag": 1107, "flag_name": "FLAG_OBTAINED_ROUTE_209_LOST_TOWER_3F_REVIVE", "item": "ITEM_DAWN_STONE", "item_id": 109, "line": 283, "origin": "added", "reached": true, "replaces": "ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_TOWER_3F_REVIVE", "source": "Oxide"}
+     {"commit": "1df25a82b", "count": 1, "daily": false, "event": "object_events", "file": "events_route_209_lost_tower_3f", "flag": 1107, "flag_name": "FLAG_OBTAINED_ROUTE_209_LOST_TOWER_3F_REVIVE", "item": "ITEM_DAWN_STONE", "item_id": 109, "line": 283, "origin": "added", "reached": true, "replaces": "ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_ROUTE_209_LOST_TOWER_3F_REVIVE", "source": "Oxide"}
     ],
     "trainers": [
      {"event": "object_events", "file": "events_route_209_lost_tower_3f", "how": "sees the player", "line": 298, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_POKEFAN_LEONARD", "value": 530, "when": ""}]}]},
@@ -13457,9 +13457,9 @@
      {"commit": "9cf282b53", "count": 1, "daily": false, "event": "object_events", "file": "events_route_213", "flag": 1090, "flag_name": "FLAG_OBTAINED_ROUTE_213_TM40", "item": "ITEM_SITRUS_BERRY", "item_id": 158, "line": 392, "origin": "added", "reached": true, "replaces": "ITEM_TM40 x1, one time, flag FLAG_OBTAINED_ROUTE_213_TM40", "source": "base ROM"},
      {"count": 1, "daily": false, "event": "object_events", "file": "events_route_213", "flag": 1091, "flag_name": "FLAG_OBTAINED_ROUTE_213_YELLOW_SHARD", "item": "ITEM_YELLOW_SHARD", "item_id": 74, "line": 407, "origin": "vanilla", "reached": true},
      {"commit": "be5a05bed", "count": 1, "daily": false, "event": "object_events", "file": "events_route_213", "flag": 1092, "flag_name": "FLAG_OBTAINED_ROUTE_213_MAX_REVIVE", "item": "ITEM_LIECHI_BERRY", "item_id": 201, "line": 422, "origin": "added", "reached": true, "replaces": "ITEM_MAX_REVIVE x1, one time, flag FLAG_OBTAINED_ROUTE_213_MAX_REVIVE", "source": "Oxide"},
-     {"commit": "3bdf7f18f", "count": 1, "daily": false, "event": "object_events", "file": "events_route_213", "flag": 1093, "flag_name": "FLAG_OBTAINED_ROUTE_213_WATER_STONE", "item": "ITEM_PP_UP", "item_id": 51, "line": 437, "origin": "added", "reached": true, "replaces": "ITEM_WATER_STONE x1, one time, flag FLAG_OBTAINED_ROUTE_213_WATER_STONE", "source": "Oxide"},
+     {"commit": "1df25a82b", "count": 1, "daily": false, "event": "object_events", "file": "events_route_213", "flag": 1093, "flag_name": "FLAG_OBTAINED_ROUTE_213_WATER_STONE", "item": "ITEM_PP_UP", "item_id": 51, "line": 437, "origin": "added", "reached": true, "replaces": "ITEM_WATER_STONE x1, one time, flag FLAG_OBTAINED_ROUTE_213_WATER_STONE", "source": "Oxide"},
      {"commit": "9cf282b53", "count": 1, "daily": false, "event": "object_events", "file": "events_route_213", "flag": 1089, "flag_name": "FLAG_OBTAINED_ROUTE_213_TM05", "item": "ITEM_LUM_BERRY", "item_id": 157, "line": 452, "origin": "added", "reached": true, "replaces": "ITEM_TM05 x1, one time, flag FLAG_OBTAINED_ROUTE_213_TM05", "source": "base ROM"},
-     {"commit": "3bdf7f18f", "count": 1, "daily": false, "event": "object_events", "file": "events_route_213", "flag": 1094, "flag_name": "FLAG_OBTAINED_ROUTE_213_PP_UP", "item": "ITEM_WATER_STONE", "item_id": 84, "line": 467, "origin": "added", "reached": true, "replaces": "ITEM_PP_UP x1, one time, flag FLAG_OBTAINED_ROUTE_213_PP_UP", "source": "Oxide"}
+     {"commit": "1df25a82b", "count": 1, "daily": false, "event": "object_events", "file": "events_route_213", "flag": 1094, "flag_name": "FLAG_OBTAINED_ROUTE_213_PP_UP", "item": "ITEM_WATER_STONE", "item_id": 84, "line": 467, "origin": "added", "reached": true, "replaces": "ITEM_PP_UP x1, one time, flag FLAG_OBTAINED_ROUTE_213_PP_UP", "source": "Oxide"}
     ],
     "trainers": [
      {"event": "object_events", "file": "events_route_213", "how": "sees the player", "line": 35, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_SWIMMER_SHELTIN", "value": 103, "when": ""}]}]},
@@ -15381,7 +15381,7 @@
      {"at": ["scripts_solaceon_town:192"], "commit": "81d02e28e", "daily": false, "flag": 2692, "name": "FLAG_UNK_0x0A84", "op": "set", "origin": "added", "reached": true, "source": "base ROM"}
     ],
     "item_balls": [
-     {"commit": "3bdf7f18f", "count": 1, "daily": false, "event": "object_events", "file": "events_solaceon_town", "flag": 1284, "flag_name": "FLAG_OBTAINED_SOLACEON_TOWN_PP_UP", "item": "ITEM_SUN_STONE", "item_id": 80, "line": 296, "origin": "added", "reached": true, "replaces": "ITEM_PP_UP x1, one time, flag FLAG_OBTAINED_SOLACEON_TOWN_PP_UP", "source": "Oxide"}
+     {"commit": "1df25a82b", "count": 1, "daily": false, "event": "object_events", "file": "events_solaceon_town", "flag": 1284, "flag_name": "FLAG_OBTAINED_SOLACEON_TOWN_PP_UP", "item": "ITEM_SUN_STONE", "item_id": 80, "line": 296, "origin": "added", "reached": true, "replaces": "ITEM_PP_UP x1, one time, flag FLAG_OBTAINED_SOLACEON_TOWN_PP_UP", "source": "Oxide"}
     ],
     "vars": [
      {"at": ["scripts_solaceon_town:110"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
