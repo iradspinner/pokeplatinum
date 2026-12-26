@@ -207,7 +207,8 @@ class Road:
         """Off this map by one of the doors. A mat needs a push the right way."""
         home = self.game.where()[0]
         self.travel(doors)
-        for way in ("down", "up", "left", "right"):
+        mat = self.kind(self.game.where()[1:]).rpartition("_")[2]       # WARP_WEST and the like say which way
+        for way in sorted(("down", "up", "left", "right"), key=lambda w: w != {"WEST": "left", "EAST": "right", "NORTH": "up"}.get(mat)):
             if self.game.where()[0] == home and self.game.where()[1:] not in doors:
                 self.travel(doors)          # the last push only walked off the mat
             if self.game.where()[0] != home:
