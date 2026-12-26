@@ -405,8 +405,22 @@ def catches(run, plain=False):
     return out
 
 
+@functools.lru_cache(maxsize=None)
+def prizes_of():
+    """{place: the fight whose winner is handed that place's Pokemon}:
+    Darach's egg and Thorton's rental."""
+    with open(os.path.join(data.ROOT, "generated", "trainers.txt")) as fh:
+        ids = {name.strip(): i for i, name in enumerate(fh)}
+    with open(os.path.join(data.ROOT, "docs", "oxide", "encounters", "scripted.json")) as fh:
+        after = {s["id"]: ids[s["after"]] for s in json.load(fh)["sources"] if s.get("after") and s.get("simulate", True)}
+    fight = {i: n for n, f in enumerate(fights()) for i in f["row"]["ids"]}
+    return {a["name"]: fight[after[s]] for a in plrun.world()[0]["areas"] for s in a.get("sources") or [] if s in after}
+
+
 def has(got, n):
     """Whether a run has made this catch by fight n."""
+    if got.area in prizes_of():
+        return n > prizes_of()[got.area]
     split = fights()[n]["split"]
     if got.split is None or got.split != split:
         return got.split is None or pool.split_index(got.split) < pool.split_index(split)
@@ -571,25 +585,26 @@ class Run:
     """One run as it goes: who is dead, what each catch has been given, the
     last six, the fight it was lost at, and the comeback spins it has used
     ([place, its new species, the fight it came after, the one that fell]).
-    `keeps` is the share of the simulated player's losses it takes (let_off)."""
+    `keeps` is the share of the simulated player's losses it takes (let_off),
+    `past` the fights it has walked past."""
 
     def __init__(self, number, prizes, plain=False, keeps=1.0):
         self.number, self.prizes, self.plain, self.keeps = number, prizes, plain, keeps
         self.catches = {c.area: c for c in catches(number, plain)}
         self.starter = next(iter(self.catches.values())).species
         self.dead, self.gone, self.paths, self.tms, self.last, self.lost = {}, set(), {}, {}, [], None
-        self.fallen, self.spins = 0, []
+        self.fallen, self.spins, self.past = 0, [], set()
 
     def state(self):
         return {"number": self.number, "prizes": self.prizes, "plain": self.plain, "dead": self.dead, "gone": sorted(self.gone),
                 "paths": self.paths, "tms": self.tms, "last": self.last, "lost": self.lost,
-                "fallen": self.fallen, "spins": self.spins, "keeps": self.keeps}
+                "fallen": self.fallen, "spins": self.spins, "keeps": self.keeps, "past": sorted(self.past)}
 
     @classmethod
     def of(cls, s):
         r = cls(s["number"], s["prizes"], s.get("plain", False), s.get("keeps", 1.0))
         r.dead, r.gone, r.paths, r.tms = s["dead"], set(s["gone"]), s["paths"], s["tms"]
-        r.last, r.lost, r.fallen, r.spins = s["last"], s["lost"], s["fallen"], s["spins"]
+        r.last, r.lost, r.fallen, r.spins, r.past = s["last"], s["lost"], s["fallen"], s["spins"], set(s.get("past", []))
         for area, sp, *_ in r.spins:
             r.catches[area] = r.prize(area, sp)
         return r
@@ -616,7 +631,7 @@ class Run:
         while len(self.spins) < len(PRICES) and self.fallen >= PRICES[len(self.spins)]:
             k, now = len(self.spins), pool.split_index(fights()[n]["split"])
             ctx = plrun.world()[0]
-            known = {plrun.line(c.species) for c in self.catches.values() if has(c, n)} | {plrun.line(s[3]) for s in self.spins}
+            known = {plrun.line(c.species) for c in self.catches.values() if self.has(c, n)} | {plrun.line(s[3]) for s in self.spins}
             if self.plain:
                 known |= favourites()
             for area in sorted(self.dead, key=lambda a: plrun.luck(self.number, a, k, "reel")):
@@ -642,13 +657,18 @@ class Run:
             if area in self.tms:
                 self.tms[f"{area}, fallen {k}"] = self.tms.pop(area)
 
+    def has(self, c, n):
+        """Whether this run holds a catch by fight n: a Pokemon handed over by
+        a beaten trainer never comes to a run that walked past the fight."""
+        return has(c, n) and prizes_of().get(c.area) not in self.past
+
     def living(self, n):
         """[(area, catch)] the run can field at fight n. A trade counts once
         the place is reached, if the Pokemon it costs still lives; without it
         the place's own catch was what the run took."""
         out = []
         for a, c in self.catches.items():
-            if a in self.dead or a in self.gone or not has(c, n):
+            if a in self.dead or a in self.gone or not self.has(c, n):
                 continue
             out.append((a, c))
         return out
@@ -657,7 +677,7 @@ class Run:
         """Trades due by fight n: the Pokemon handed over leaves the box. One
         that fell before the trade leaves the run the place's own catch."""
         for a, c in list(self.catches.items()):
-            if c.cost and has(c, n) and c.cost not in self.gone:
+            if c.cost and self.has(c, n) and c.cost not in self.gone:
                 if c.cost in self.dead:
                     tag = f"whole / {self.number} / {a}"
                     sex = fs.rolled_gender(c.own, tag)
@@ -1409,6 +1429,7 @@ def play(name, numbers, player="careful", procs=None, only=None, stop=None, scor
                     x["side"] = past
                 lines += rows
                 if past:
+                    r.past.add(ns[0])
                     continue
                 r.last = areas
                 bury(r, rows, given)
@@ -1418,7 +1439,9 @@ def play(name, numbers, player="careful", procs=None, only=None, stop=None, scor
                     x = judged(n, r, player)
                     x["side"] = passes(r, fights()[n], x["mean"], gyms)
                     lines.append(x)
-                    if not x["side"]:
+                    if x["side"]:
+                        r.past.add(n)
+                    else:
                         bury(r, [x], {})
         for r in here:
             r.spin(ns[-1])

@@ -75,6 +75,21 @@ def the_catches():
     check("a run rolls the same twice", a.catches == b.catches)
 
 
+def a_trainers_gift():
+    """Darach's egg and Thorton's rental, to a run that beat them and to one
+    that walked past."""
+    held = lambda run, n: {a for a, _c in run.living(n)}
+    ran, wrong = w.Run(1, True), []
+    for area, n in w.prizes_of().items():
+        wrong += [area] * (area in held(ran, n) or area not in held(ran, n + 1))
+        ran.past.add(n)
+        ran = w.Run.of(json.loads(json.dumps(ran.state())))
+        wrong += [area] * (area in held(ran, len(w.fights()) - 1))
+    check("a Pokemon a trainer hands over comes after that fight, and never to a run that walked past it",
+          not wrong and {a: w.fights()[n]["slug"] for a, n in w.prizes_of().items()}
+          == {"Pokémon Mansion": "darach", "Ironworks Hall": "thorton"}, str(wrong))
+
+
 def the_spins():
     wrong, spun = [], 0
     n = next(n for n, f in enumerate(w.fights()) if f["slug"] == "wake")
@@ -213,6 +228,7 @@ def a_short_play():
 if __name__ == "__main__":
     the_fights()
     the_catches()
+    a_trainers_gift()
     the_spins()
     what_is_spent()
     a_used_up_tm()
