@@ -85,6 +85,30 @@ BOOL SetHBlankCallback(Callback cb, void *data)
     }
 }
 
+// Platinum Oxide: turns the interrupt off and on without forgetting whose it is.
+// It fires 263 times a refresh, and each time the main loop also wakes from its
+// wait for the refresh, looks, and sleeps again. In the overworld that was about
+// a third of the processor's work, nearly always for nothing (2026-12-26). Safe
+// to call from an interrupt.
+void SetHBlankWanted(Callback cb, BOOL wanted)
+{
+    if (gSystem.hblankCallback == NULL || gSystem.hblankCallback != cb) {
+        return;
+    }
+
+    OSIntrMode saved = OS_DisableInterrupts();
+
+    if (wanted) {
+        OS_SetIrqFunction(OS_IE_H_BLANK, HBlankIntr);
+        OS_EnableIrqMask(OS_IE_H_BLANK);
+    } else {
+        OS_DisableIrqMask(OS_IE_H_BLANK);
+    }
+
+    GX_HBlankIntr(wanted);
+    OS_RestoreInterrupts(saved);
+}
+
 static void HBlankIntr(void)
 {
     if (gSystem.hblankCallback) {
