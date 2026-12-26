@@ -105,10 +105,6 @@ class Walk(Road):
         super().__init__(game, name, split)
         self.able, self.field.can, self.sent = frozenset(can), set(can), collections.Counter()
 
-    def ride(self, want):
-        """The gates of the Cycling Road let nobody through on foot."""
-        super().ride(want or "CYCLING_ROAD" in self.field.header and "bike" in self.able)
-
     def busy(self):
         if self.game.in_mud():
             self.game.settle()

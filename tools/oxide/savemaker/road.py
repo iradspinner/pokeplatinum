@@ -87,7 +87,11 @@ class Road:
         return self.game.talk(12)
 
     def ride(self, want):
-        """On or off the bicycle, which Y is set to."""
+        """On or off the bicycle, which Y is set to. Nobody gets off it on the
+        Cycling Road, whose gates let nobody through on foot."""
+        if self.game.flag("FLAG_ON_CYCLING_ROAD"):
+            return
+        want = want or "CYCLING_ROAD" in self.field.header and "bike" in self.able
         if want != (self.game.cycling() is not None) and self.game.free():
             self.game.press("y", after=60)
             self.game.settle()
