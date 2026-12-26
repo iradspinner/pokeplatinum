@@ -1190,3 +1190,10 @@ The first two are fixed on `claude/project-thread-ycu4a8`, each with a test that
 
 - 2026-12-24, closed: a run over the tree as it stands now writes nothing, the tool finds its hooks beside Charon's digits, and its own test covers both. It read:
 - [x] **`place_rewards.py apply` is not safe to run twice** (found 2026-12-24): it gives Galactic HQ 3F's Ability Capsule ball a new script entry on every run, a copy of the one it already has, because Victory Road's capsule shares that entry. Harmless in the game, but restore `events_galactic_hq_3f.json` and `scripts_visible_items.s` after a run until it is fixed.
+
+## Finished on 2026-12-25 (the small team faults)
+
+Closed by [team-tidy-2026-12-25.md](team-tidy-2026-12-25.md), on Ian's card. They read:
+- [x] Six placed teams still give two members the same held item, against the no-repeats ruling (Ian, 2026-10-12; 48 when first counted, recounted 2026-12-23, Volkner's and Pokefan Meredith's fixed by 2026-12-24): Mt. Coronet 5F's two officers, Ace Trainers Saul, Deanna and Moira, and Cynthia, whose team Ian designs. Twelve more are rematch or unused files. Fixed as each team is next touched.
+- [x] **Teams that `test_rulings.py` found unfinished** (2026-12-24; `tools/oxide/rulings_known.tsv` lists what is left): Ruin Maniac Ronald and Collector Jamal (Route 214) lack natures, and Poke Kid Janet lacks a nature and items. 30 placed teams repeat a nature, six of them Ian's own.
+- [x] Twelve held items do nothing under permanent ability weather (Ian, 2026-11-02): ten are swapped for working items now, the list to him first on `overseer-weather-rocks`; Flint's Heat Rock is gone with his Torkoal, and Moira's Abomasnow's Icy Rock (Mt. Coronet 5F) was missed by the pass of 2026-12-22. Two more found on 2026-12-24: Veteran Brenden's Hippowdon (Victory Road 1F, a Smooth Rock) and Buck's Torkoal, the player's partner at Stark Mountain (a Heat Rock).

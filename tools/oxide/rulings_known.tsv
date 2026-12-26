@@ -1,36 +1,10 @@
 # Breaks of Ian's rulings that test_rulings.py already knows: rule, subject, why it still stands.
 trainer-items	TRAINER_ACE_TRAINER_DEANNA	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-items	TRAINER_ACE_TRAINER_MOIRA	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-items	TRAINER_ACE_TRAINER_SAUL	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-items	TRAINER_GALACTIC_GRUNT_MT_CORONET_5F_1	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-items	TRAINER_GALACTIC_GRUNT_MT_CORONET_5F_2	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_ACE_TRAINER_ABEL	stood when the check was written on 2026-12-24; fix when the team is next touched
 trainer-natures	TRAINER_ACE_TRAINER_DEANNA	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_ACE_TRAINER_HENRY	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_ACE_TRAINER_JASMIN	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_ACE_TRAINER_JOSE	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_ACE_TRAINER_KEENAN	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_ACE_TRAINER_MARIAH	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_ACE_TRAINER_MEAGAN	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_ACE_TRAINER_MIKAYLA	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_ACE_TRAINER_MOIRA	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_ACE_TRAINER_MONIQUE	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_ACE_TRAINER_OMAR	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_ACE_TRAINER_QUINN	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_ACE_TRAINER_SANDRA	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_ACE_TRAINER_SAUL	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_ACE_TRAINER_SKYLAR	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_ACE_TRAINER_STEFAN	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_ACE_TRAINER_SYDNEY	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_DUMMY_834	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_GALACTIC_GRUNT_MT_CORONET_5F_1	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_GALACTIC_GRUNT_MT_CORONET_5F_2	stood when the check was written on 2026-12-24; fix when the team is next touched
-trainer-natures	TRAINER_GALACTIC_GRUNT_MT_CORONET_6F	stood when the check was written on 2026-12-24; fix when the team is next touched
 trainer-by-hand	TRAINER_ACE_TRAINER_JAMIE	after the League or unused, not in the first run
 trainer-by-hand	TRAINER_ACE_TRAINER_RUBEN	after the League or unused, not in the first run
 trainer-by-hand	TRAINER_BLACK_BELT_CARL	after the League or unused, not in the first run
 trainer-by-hand	TRAINER_CAMPER_DREW	a room the player cannot enter
-trainer-by-hand	TRAINER_COLLECTOR_JAMAL	stood when the check was written on 2026-12-24; fix when the team is next touched
 trainer-by-hand	TRAINER_DRAGON_TAMER_HAYDEN	after the League or unused, not in the first run
 trainer-by-hand	TRAINER_DUMMY_787	one starter at level 5 or so, left at its default
 trainer-by-hand	TRAINER_DUMMY_788	one starter at level 5 or so, left at its default
@@ -39,12 +13,10 @@ trainer-by-hand	TRAINER_DUMMY_790	one starter at level 5 or so, left at its defa
 trainer-by-hand	TRAINER_DUMMY_791	one starter at level 5 or so, left at its default
 trainer-by-hand	TRAINER_DUMMY_792	one starter at level 5 or so, left at its default
 trainer-by-hand	TRAINER_PICNICKER_CHEYENNE	a room the player cannot enter
-trainer-by-hand	TRAINER_POKE_KID_JANET	stood when the check was written on 2026-12-24; fix when the team is next touched
 trainer-by-hand	TRAINER_PSYCHIC_BRITTNEY	after the League or unused, not in the first run
 trainer-by-hand	TRAINER_PSYCHIC_MAXWELL	after the League or unused, not in the first run
 trainer-by-hand	TRAINER_RIVAL_ROUTE_201_CHIMCHAR	one starter at level 5 or so, left at its default
 trainer-by-hand	TRAINER_RIVAL_ROUTE_201_PIPLUP	one starter at level 5 or so, left at its default
 trainer-by-hand	TRAINER_RIVAL_ROUTE_201_TURTWIG	one starter at level 5 or so, left at its default
 trainer-by-hand	TRAINER_RUIN_MANIAC_LARRY	after the League or unused, not in the first run
-trainer-by-hand	TRAINER_RUIN_MANIAC_RONALD	stood when the check was written on 2026-12-24; fix when the team is next touched
 trainer-by-hand	TRAINER_VETERAN_ARMANDO	after the League or unused, not in the first run

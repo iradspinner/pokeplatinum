@@ -72,7 +72,7 @@
                 "MOVE_EARTHQUAKE"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_JOLLY",
+            "nature": "NATURE_NAIVE",
             "ball_seal": 0,
             "ability": 1,
             "gender": "male"
