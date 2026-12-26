@@ -19,7 +19,10 @@ fares against each enemy, and which four moves it would know (paper). It takes
 most of the time a six costs to pick, and it holds for every later --play on
 the same game. --play takes the runs through the game side by side, one leg at
 a time (leg), so that what a fight needs is worked out once for all of them. A
-play stopped midway goes on where it stopped.
+play stopped midway goes on where it stopped, and --again SLUG takes it back
+to that fight, for when a team has changed since. The paper of a changed team
+has to be deleted by hand, and all of it when a Pokemon, a move or a place
+changed.
 
 What a run may use:
 
@@ -1034,12 +1037,33 @@ def as_the_scorer(run, n):
     run.last = []
 
 
+def back_to(name, slug):
+    """Take a play back to the leg this fight is in, as the runs stood
+    there."""
+    at = next(i for i, (_leg, ns) in enumerate(legs()) if slug in [fights()[n]["slug"] for n in ns])
+    out = os.path.join(OUT, name)
+    with open(os.path.join(out, "states", f"{at:03d}.json")) as fh:
+        state = fh.read()
+    path = os.path.join(out, "lines.jsonl")
+    with open(path) as fh:
+        kept = [x for x in fh if json.loads(x)["n"] < legs()[at][1][0]]
+    write(path, "".join(kept))
+    write(os.path.join(out, "state.json"), state)
+
+
+def write(path, text):
+    with open(path + ".part", "w") as fh:
+        fh.write(text)
+    os.replace(path + ".part", path)
+
+
 def play(name, numbers, player="careful", procs=None, only=None, stop=None, scorers=False, plain=False):
     """Take these runs through the game: OUT/name/lines.jsonl, a line a run
-    and fight, and state.json, from which a stopped play goes on."""
+    and fight, state.json, from which a stopped play goes on, and in states/
+    how the runs stood before each leg."""
     procs = procs or os.cpu_count()
     out = os.path.join(OUT, name)
-    os.makedirs(out, exist_ok=True)
+    os.makedirs(os.path.join(out, "states"), exist_ok=True)
     saved = os.path.join(out, "state.json")
     if os.path.exists(saved):
         with open(saved) as fh:
@@ -1057,6 +1081,7 @@ def play(name, numbers, player="careful", procs=None, only=None, stop=None, scor
             continue
         if stop is not None and i >= stop:
             break
+        write(os.path.join(out, "states", f"{i:03d}.json"), json.dumps({"leg": i, "runs": [r.state() for r in runs]}))
         f, lines = fights()[ns[0]], []
         side = f["role"] in ("prize", "optional boss")
         way = lambda r: f["way"] is None or (f["way"] == "the tunnel") == (plrun.luck(r.number, "way up") < 0.5)
@@ -1090,9 +1115,7 @@ def play(name, numbers, player="careful", procs=None, only=None, stop=None, scor
         with open(os.path.join(out, "lines.jsonl"), "a") as fh:
             for x in lines:
                 fh.write(json.dumps(x, separators=(",", ":")) + "\n")
-        with open(saved + ".part", "w") as fh:
-            json.dump({"leg": i + 1, "player": player, "runs": [r.state() for r in runs]}, fh)
-        os.replace(saved + ".part", saved)
+        write(saved, json.dumps({"leg": i + 1, "runs": [r.state() for r in runs]}))
         real = [x for x in lines if not x.get("judged")]
         mean = lambda k: sum(x["mean"][k] for x in real) / max(1, len(real))
         print(f"{i:3d} {f['split']:9s} {leg[:44]:44s} "
@@ -1143,6 +1166,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--paper", action="store_true", help="work the fights out on paper for these runs")
     ap.add_argument("--play", metavar="NAME", help="take the runs through the game")
+    ap.add_argument("--again", metavar="SLUG", help="with --play: go back to this fight first")
     ap.add_argument("--runs", type=span, default=span("1-40"), help="which runs, as 1-40 or 658,3437")
     ap.add_argument("--player", choices=sorted(PLAYERS), default="careful")
     ap.add_argument("--procs", type=int, default=os.cpu_count())
@@ -1159,6 +1183,8 @@ def main(argv=None):
                              level(n, goal.trainers_of(fights()[n]["row"])[0])) for n in ns])
     if args.paper:
         papers(args.runs, args.procs, args.only, args.without_favourites)
+    if args.play and args.again:
+        back_to(args.play, args.again)
     if args.play:
         play(args.play, args.runs, args.player, args.procs, args.only, args.legs, args.as_the_scorer,
              args.without_favourites)

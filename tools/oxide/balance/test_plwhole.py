@@ -97,6 +97,13 @@ def a_short_play():
         check("a fight watched is the fight that was played", not sum(x["off"] for x in lines))
         fell = {r: [a for x in lines if x["run"] == r for a in x["fell"]] for r in (1, 2, 3)}
         check("what falls is dead, and nothing else is", all(sorted(state[r]["dead"]) == sorted(fell[r]) for r in fell), str(fell))
+        w.back_to("t", only[1])
+        w.play("t", [], "careful", only=only)
+        with open(os.path.join(tmp, "t", "lines.jsonl")) as fh:
+            twice = [json.loads(x) for x in fh]
+        same = [k for k in lines[0] if k != "took"]
+        check("a play taken back to a fight plays it the same again",
+              [[x[k] for k in same] for x in twice] == [[x[k] for k in same] for x in lines])
         again = [a for x in lines if x["fight"] == only[1] for a in (m["area"] for m in x["six"])
                  if a in [b for y in lines if y["run"] == x["run"] and y["fight"] == only[0] for b in y["fell"]]]
         check("and never fights again", not again)
