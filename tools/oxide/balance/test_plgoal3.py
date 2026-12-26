@@ -710,7 +710,39 @@ def search_checks():
         got, best_ok = str(e), False
     out.append(("a catch's versions share one slot: seven catches, one held version, make seven sixes",
                 got == (7, (6, 7), 5) and best_ok, str(got)))
+    out.append(quick_versions())
     return out
+
+
+def quick_versions():
+    """A six's best versions are found all at once, and are those a weighing
+    of the combinations one by one finds: the fewest items over what the run
+    has, then the best score, then the first drawn up. One by one, the
+    screen of a big box took nine minutes (Cynthia, 2026-12-25)."""
+    dice, wrong, seen = np.random.default_rng(7), 0, 0
+    for trial in range(40):
+        size, ks, mons = int(dice.integers(1, 7)), [], {}
+        for c in range(size):
+            for v in range(int(dice.integers(1, 5))):
+                ks.append(f"p{len(ks)}")
+                mons[ks[-1]] = {"catch": f"c{c}", "held": v > 0, "species": "Bidoof",
+                                "evolved_with": [it for it in ("STONE", "CAPSULE", "TM") if dice.random() < 0.3]}
+        st = {"pokemon": mons, "copies": {"STONE": 1, "CAPSULE": 0, "TM": 2} if trial % 4 else None}
+        m = np.round(dice.normal(size=(len(ks), 5)) * 2) / 2
+        sl = pt.Slots(st, ks, m)
+        plain = lambda six: (-pt.overspent(st, [pt.spends(st, k) for k in six]),
+                             float(pt.score_rows(m[[ks.index(k) for k in six]])))
+        want = max(itertools.product(*(sl.cands[s] for s in sl.slots)), key=plain)      # the first of the best
+        really, asked = pt.overspent, []
+        pt.overspent = lambda *a: asked.append(a) or really(*a)
+        try:
+            score, six = sl.best(sl.slots)
+        finally:
+            pt.overspent = really
+        wrong += (score, six) != (plain(want)[1], tuple(sorted(want, key=ks.index)))
+        seen += len(asked)
+    return ("a six's best versions are weighed all at once, and are the ones a weighing one by one finds",
+            not wrong and not seen, f"{wrong} of 40 differ; {seen} combinations weighed one by one")
 
 
 def playoff_checks():

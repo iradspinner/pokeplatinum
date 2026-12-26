@@ -402,7 +402,15 @@ class Slots:
         self.on_time = {s: next((k for k in v if not st["pokemon"][k].get("held")), v[0])
                         for s, v in self.versions.items()}
         self.cands = {s: self._undominated(v, self.on_time[s]) for s, v in self.versions.items()}
-        self._best = {}
+        self._best, self._halves = {}, {}
+        # What each member takes of the items a six could ask too much of.
+        have = st.get("copies")
+        items = sorted({it for c in self.cost.values() for it in c}) if have is not None else []
+        items = [it for it in items if have.get(it, 0) <
+                 sum(sorted((max(self.cost[k][it] for k in v) for v in self.cands.values()), reverse=True)[:6])]
+        self.scarce = np.array([[self.cost[k][it] for it in items] for k in self.keys], dtype=int)
+        self.scarce.shape = len(self.keys), len(items)
+        self.have = np.array([have.get(it, 0) for it in items] if items else [], dtype=int)
 
     @classmethod
     def of_state(cls, st, keys, boss_keys):
@@ -453,14 +461,7 @@ class Slots:
             rows = lambda team: self.M[[self.pos[k] for k in team]]
             over = lambda team: overspent(self.st, [self.cost[k] for k in team])
             if math.prod(len(o) for o in opts) <= BEST_CAP:
-                combos = list(itertools.product(*opts))
-                if any(self.cost[k] for o in opts for k in o):
-                    short = [over(c) for c in combos]
-                    least = min(short)
-                    combos = [c for c, n in zip(combos, short) if n == least]
-                scores = score_rows(self.M[np.array([[self.pos[k] for k in c] for c in combos])])
-                j = int(np.argmax(scores))
-                got = (float(scores[j]), combos[j])
+                got = self._best_of_all(slots)
             else:
                 team = [o[0] for o in opts]
                 got = (float(score_rows(rows(team))), tuple(team))
@@ -476,6 +477,36 @@ class Slots:
                                 got, left, better = (sc, tuple(trial)), n, True
             self._best[slots] = (got[0], tuple(sorted(got[1], key=self.pos.get)))
         return self._best[slots]
+
+    def _best_of_all(self, slots):
+        """best, with every combination of versions weighed at once. The
+        combinations of the first half of the catches and of the second are
+        each drawn up once and kept, since the sixes of a screen share most
+        of them: a six's best two answers to an enemy are among its halves'
+        best two."""
+        half = max(1, len(slots) // 2)
+        one, best1, second1, takes1 = self._half(slots[:half])
+        two, best2, second2, takes2 = self._half(slots[half:])
+        best1, second1, takes1 = best1[:, None], second1[:, None], takes1[:, None]
+        best = np.maximum(best1, best2)
+        second = np.maximum(np.minimum(best1, best2), np.maximum(second1, second2))
+        scores = score_two(best, second if len(slots) > 1 else np.zeros_like(best)).ravel()
+        if self.have.size:
+            short = np.maximum(takes1 + takes2 - self.have, 0).sum(-1).ravel()
+            scores = np.where(short == short.min(), scores, -np.inf)
+        j = int(np.argmax(scores))
+        return float(scores[j]), tuple(self.keys[i] for i in (*one[j // len(two)], *two[j % len(two)]))
+
+    def _half(self, slots):
+        """(the members of each combination of these catches' versions, its
+        best margin on each enemy, its second best, what it takes of each
+        scarce item)."""
+        if slots not in self._halves:
+            at = np.array(list(itertools.product(*([self.pos[k] for k in self.cands[s]] for s in slots))), dtype=int)
+            none = np.full((len(at), 2, self.M.shape[1]), -np.inf)
+            ranked = np.sort(np.concatenate([none, self.M[at]], axis=1), axis=1)
+            self._halves[slots] = (at.tolist(), ranked[:, -1], ranked[:, -2], self.scarce[at].sum(axis=1))
+        return self._halves[slots]
 
     def top(self, n=20, apart=2):
         """The screen's top sixes, [(score, six)] best first, each six of
@@ -799,6 +830,11 @@ def score_rows(R, depth=0.3, hole=2.0):
     top = np.sort(R, axis=-2)
     best = top[..., -1, :]
     second = top[..., -2, :] if R.shape[-2] > 1 else np.zeros_like(best)
+    return score_two(best, second, depth, hole)
+
+
+def score_two(best, second, depth=0.3, hole=2.0):
+    """score_rows from each six's best and second best margin on each enemy."""
     return (np.clip(best, -3, 3) + depth * np.clip(second, 0, 3)).sum(-1) - hole * (best <= 0).sum(-1)
 
 

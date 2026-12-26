@@ -931,7 +931,7 @@ def read_box(run, slug, seed, procs, old=False, alone=False, in_c=True):
     os.makedirs(out_dir, exist_ok=True)
     t0 = time.time()
     if not old:
-        calc.remember()
+        calc.remember(side=procs)
     s = setup("none" if alone else run, slug, seed)
     f, whole, key, v, trainer, lvl, stock = s["f"], s["whole"], s["key"], s["v"], s["trainer"], s["lvl"], s["stock"]
     split, recs = f["split"], s["built"]["records"]
