@@ -966,8 +966,8 @@ def main():
     rows = g.fights()
     bosses = [f for f in rows if f["kind"] != g.ACE]
     aces = [f for f in rows if f["kind"] == g.ACE]
-    results.append(("goal 3 reads its 85 single battles: 44 bosses and 41 Ace Trainers",
-                    (len(bosses), len(aces)) == (44, 41), f"{len(bosses)} bosses, {len(aces)} Ace Trainers"))
+    results.append(("goal 3 reads its 84 single battles: 44 bosses and 40 Ace Trainers",
+                    (len(bosses), len(aces)) == (44, 40), f"{len(bosses)} bosses, {len(aces)} Ace Trainers"))
 
     # The team each starter meets: Barry's slots by the player's starter
     # (Scorbunny meets the _CHIMCHAR slot), Lucas and Dawn's by the

@@ -84,7 +84,9 @@ from . import required as R
 # 121 on 2026-12-24: the nineteen new trainers for the Pokemon no trainer used
 # (docs/oxide/unused-pokemon.md), with Oreburgh Mine B1F, Ravaged Path and
 # Mt. Coronet 1F's south half added to the crossings to read four of them.
-TOTALS = {"required": 121, "avoidable": 117, "never reached": 12}
+# 116 avoidable since 2026-12-25: Ace Trainer Deanna left Route 225 for Nima and
+# Blaise, who ask first (docs/oxide/expiring-fights.md).
+TOTALS = {"required": 121, "avoidable": 116, "never reached": 12}
 
 # Their free slots.
 NEW = {f"TRAINER_DUMMY_{n}" for n in (169, 238, 239, 241, 252, 253, 254, 255, 321, 375, 385, 402,
