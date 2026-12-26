@@ -45,7 +45,18 @@ class Road:
         if "BRIDGE" not in kind:
             off = not up or self.kind(here) == "BRIDGE_START" or there in self.warps
             return False if off else None
-        return up
+        return up if up or self.under(there) else None
+
+    def under(self, tile):
+        """Whether there is ground to walk on under this tile of a bridge: only
+        where the way passes below it, so from the side of the bridge."""
+        for dx, dz in STEP.values():
+            x, z = tile
+            while "BRIDGE" in self.kind((x, z)) and self.kind((x, z)) != "BRIDGE_START":
+                x, z = x + dx, z + dz
+            if self.kind((x, z)) != "BRIDGE_START" and self.field.standable((x, z)):
+                return True
+        return False
 
     def plan(self, goal):
         """The tiles from here to the nearest tile of goal, or None."""
