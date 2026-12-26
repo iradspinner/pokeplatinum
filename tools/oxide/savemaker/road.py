@@ -6,6 +6,8 @@ after every battle or scene, around everybody where they stand now. So "she
 cannot be passed" and "the way is open afterwards" are both seen, not worked out.
 """
 import collections
+import heapq
+import itertools
 
 from tools.oxide.balance import required, world
 from tools.oxide.savemaker.play import STEP
@@ -216,16 +218,19 @@ class Road:
                     if opens(to, (to[0] - dx, to[1] - dz)):
                         found.append((n, len(way), step, stand, boulders[spot]))
                         break
-        if not found:
+        if not found and not (found := self.several(goal, boulders, bare)):
             return False
         times, _, step, stand, who = min(found)
         if self.game.where()[1:] != stand and not self.travel({stand}, limit=60):
             return False
         self.ride(False)
-        self.game.step(step)            # it is in the way, so this only turns
-        if self.game.free():
-            self.use()                  # asked once a map, and nothing after that
         first, stuck = self.game.objects()[who][:2], 0
+        self.game.step(step)            # it is in the way, so this only turns, or pushes once Strength was used here
+        self.game.run(60)
+        if self.game.objects()[who][:2] != first:
+            times -= 1
+        elif self.game.free():
+            self.use()                  # asked once a map, and nothing after that
         while stuck < 3 and times:
             was = self.game.objects()[who][:2]
             self.game.repel()
@@ -240,6 +245,40 @@ class Road:
                 stuck, times = 0, times - 1
         self.around()
         return self.game.objects()[who][:2] != first
+
+    def several(self, goal, boulders, bare, tries=1500):
+        """The first pushes, as push() lists them, where more than one boulder
+        has to move or none is alone in the way: fewest boulders moved first,
+        then fewest pushes."""
+        walls, steps = self.field.objects, [(name, dx, dz) for name, (dx, dz) in STEP.items()]
+        start, count = tuple(sorted((who, spot) for spot, who in boulders.items())), itertools.count()
+        line, seen = [(0, 0, next(count), start, self.game.where()[1:], ())], set()
+        try:
+            while line and tries:
+                _, pushes, _, state, here, done = heapq.heappop(line)
+                spots = {spot: who for who, spot in state}
+                self.field.objects = {**bare, **spots}
+                room = self.field.reach({here})
+                if (state, min(room)) in seen:
+                    continue
+                seen.add((state, min(room)))
+                tries -= 1
+                if not goal.isdisjoint(room):
+                    if not done:
+                        break               # the boulders were never in the way
+                    who, stand, step = done[0]
+                    times = next((n for n, (w, _, d) in enumerate(done) if (w, d) != (who, step)), len(done))
+                    return [(times, 0, step, stand, who)]
+                for (x, z), who in spots.items():
+                    for step, dx, dz in steps:
+                        stand, to = (x - dx, z - dz), (x + dx, z + dz)
+                        if stand in room and self.field.standable(to) and to not in self.field.objects:
+                            moved = tuple((w, to if w == who else spot) for w, spot in state)
+                            heapq.heappush(line, (len({w for w, a in moved if (w, a) not in start}), pushes + 1,
+                                                  next(count), moved, (x, z), (*done, (who, stand, step))))
+        finally:
+            self.field.objects = walls
+        return []
 
     def leave(self, doors):
         """Off this map by one of the doors. A mat needs a push the right way."""
