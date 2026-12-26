@@ -70,9 +70,9 @@ def places():
 
 
 def pokemon(species, level, trainer, slot=0, moves=None, item=None, ability=None, pp=None, hp=None, status=0, met=None,
-            nickname=None, fallen=False, pv=None, egg=False):
+            nickname=None, fallen=False, pv=None, egg=False, ivs=(20,) * 6):
     """One party Pokemon, healthy unless given `hp` and `status`: 20 in every
-    IV, a neutral nature, the last four moves its species learns by its level.
+    IV unless given `ivs` (HP, Attack, Defense, Speed, then the specials), a neutral nature, the last four moves its species learns by its level.
     `met` is a location's number, and counts as that place's catch. `fallen`
     gives it the nuzlocke mark; the first BOX_RECORD bytes are the same Pokemon
     in a box. `pv` is its personality; an `egg` hatches after 256 steps or so."""
@@ -93,11 +93,11 @@ def pokemon(species, level, trainer, slot=0, moves=None, item=None, ability=None
               "GENDER_RATIO_FEMALE_75": 191, "GENDER_RATIO_FEMALE_12_5": 31}.get(ratio, 0)
     gender = 2 if ratio == "GENDER_RATIO_NO_GENDER" else int((pv & 0xFF) < female)
     exp = t["exp"][data["exp_rate"].replace("EXP_RATE_", "").lower()][level]
-    ivs = sum(20 << (5 * i) for i in range(6)) | (nickname is not None) << 31 | egg << 30
+    iv_bits = sum(iv << (5 * i) for i, iv in enumerate(ivs)) | (nickname is not None) << 31 | egg << 30
     held = t["items"].index(item) if item else 0
     a = struct.pack("<HHII", t["species"].index(species), held, trainer["id"], exp) + bytes([0 if egg else 120, hidden, 0, ENGLISH]) + bytes(12)
     a += struct.pack("<I", fallen << FALLEN_BIT)
-    b = (struct.pack("<4H4B4BI", *ids, *pp, 0, 0, 0, 0, ivs) + bytes(4) + bytes([gender << 1, 0])
+    b = (struct.pack("<4H4B4BI", *ids, *pp, 0, 0, 0, 0, iv_bits) + bytes(4) + bytes([gender << 1, 0])
          + struct.pack("<HHH", ability, 0, met or trainer["met"]))
     place = places().get(t["places"][met], 0) if met else 0
     met = met or trainer["met"]
@@ -111,8 +111,9 @@ def pokemon(species, level, trainer, slot=0, moves=None, item=None, ability=None
     plain = b"".join(blocks)
     checksum = sum(struct.unpack("<64H", plain)) & 0xFFFF
     base = data["base_stats"]
-    stat = lambda k: (2 * base[k] + 20) * level // 100 + 5
-    most = 1 if species == "SPECIES_SHEDINJA" else (2 * base["hp"] + 20) * level // 100 + level + 10
+    iv = dict(zip(("hp", "attack", "defense", "speed", "special_attack", "special_defense"), ivs))
+    stat = lambda k: (2 * base[k] + iv[k]) * level // 100 + 5
+    most = 1 if species == "SPECIES_SHEDINJA" else (2 * base["hp"] + iv["hp"]) * level // 100 + level + 10
     party = struct.pack("<IBBHHHHHHH", status, level, 0, most if hp is None else hp, most, stat("attack"), stat("defense"), stat("speed"),
                         stat("special_attack"), stat("special_defense"))
     party += bytes(savefile.PARTY_RECORD - savefile.BOX_RECORD - len(party))
