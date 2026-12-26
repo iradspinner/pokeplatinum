@@ -13,10 +13,16 @@ The count is made from files, so it needs no fixed hour and nothing left on
 overnight. The OxiDex makes it while it is open, and whatever was fought with
 it closed is counted when it next starts, from the battle log in the save. The
 morning report runs in the cloud, where these files are out of reach, so the
-count (numbers, dates and the names of fights not kept) goes to a branch of its
-own, claude/run-records, as run-records.json. It is sent once the game has
-closed, or every quarter of an hour of play, and only when it has changed. A
-send that fails is tried again. The report reads `at` to say how old it is.
+count goes to a branch of its own, claude/run-records, as run-records.json. It
+is sent once the game has closed, or after an hour of play, and only when it has
+changed. A send that fails is tried again. The report reads `day` to say how old
+it is.
+
+The repo is public, so `public` builds what is sent from numbers and a day
+alone: no trainer's name, no hour of play, nothing of the box or the fights, and
+the commit carries the day's midnight and no name of his. Which fights were not
+kept, and when they were, stays in the file on his PC, which the command below
+prints.
 
     python3 -m tools.oxide.encounters.runrecords      # the last count, as text
 
@@ -47,7 +53,7 @@ RECORDER = "record.py"
 OPENING = 6                 # seconds a battle may run before the lack of a copy counts
 FRESH = 20                  # a recording written to this lately is being written now
 NEAR = 90                   # seconds between a battle's end in the log and its recording's last write
-LOOK_SECONDS, SEND_SECONDS, RETRY_SECONDS = 60, 15 * 60, 10 * 60
+LOOK_SECONDS, SEND_SECONDS, RETRY_SECONDS = 60, 60 * 60, 10 * 60
 MISSED_SHOWN = 10
 
 
@@ -190,8 +196,9 @@ def facts(save, run, path, names):
     return out
 
 
-def line(f):
-    """The count in a sentence or two."""
+def line(f, named=True):
+    """The count in a sentence or two, with the fights not kept by name or,
+    for the public file, by number."""
     n, said = f["battles"], []
     if not n:
         said.append("No trainer battle to record yet.")
@@ -201,7 +208,10 @@ def line(f):
                     else "The one battle was not recorded whole.")
         if f["recorded"] < n:
             said.append(f"The battle recorder's files match {f['recorded']} of them.")
-    if f["missed"]:
+    if f["missed"] and not named:
+        lost = _lost(f)
+        said.append(f"Not whole: {len(f['missed'])} (" + ", ".join(f"no {w} for {k}" for w, k in lost.items() if k) + "). Their names are on the PC.")
+    elif f["missed"]:
         shown = f["missed"][-MISSED_SHOWN:]
         said.append("Not whole: " + "; ".join(f"{m['who']} (no {' or '.join(m['what'])})" for m in shown)
                     + (f"; and {len(f['missed']) - len(shown)} earlier" if len(f["missed"]) > len(shown) else "") + ".")
@@ -215,6 +225,19 @@ def line(f):
     elif not s["copied"]:
         said.append("The last save has no copy.")
     return " ".join(said)
+
+
+def _lost(f):
+    return {w: sum(w in m["what"] for m in f["missed"]) for w in ("box", "turns")}
+
+
+def public(f, now):
+    """What is sent, and all of it. Each value is picked by name, so a new fact
+    stays on the PC until someone adds it here."""
+    save = f["save"]
+    return {"day": f"{datetime.datetime.fromtimestamp(now):%Y-%m-%d}", "line": line(f, named=False),
+            "counts": {**{k: f[k] for k in ("before", "battles", "box", "late_box", "turns", "recorded")},
+                       "missed": len(f["missed"]), "lost": _lost(f), "save_copied": bool(save and save["copied"])}}
 
 
 # -- keeping and sending it ----------------------------------------------------------------
@@ -237,9 +260,9 @@ def _store(row):
     os.replace(path + ".tmp", path)
 
 
-def _git(*args, given=None):
+def _git(*args, given=None, env=None):
     done = subprocess.run(["git", "-C", model.repo_root(), *args], input=given, capture_output=True, text=True,
-                          timeout=60, env=dict(os.environ, GIT_TERMINAL_PROMPT="0"))
+                          timeout=60, env=dict(os.environ, GIT_TERMINAL_PROMPT="0", **(env or {})))
     if done.returncode:
         raise OSError((done.stderr.strip().splitlines() or [f"git {args[0]} failed"])[-1])
     return done.stdout.strip()
@@ -247,13 +270,16 @@ def _git(*args, given=None):
 
 def send(body):
     """Puts the count on its branch, on top of the last one, touching no
-    checkout: the commit is made from the file alone."""
+    checkout: the commit is made from the file alone, and dated by its day."""
+    midnight = json.loads(body)["day"] + "T00:00:00+0000"
+    who = {f"GIT_{role}_{key}": value for role in ("AUTHOR", "COMMITTER")
+           for key, value in (("NAME", "OxiDex"), ("EMAIL", "oxidex@localhost"), ("DATE", midnight))}
     tip = _git("ls-remote", "origin", f"refs/heads/{BRANCH}").split("\t")[0]
     if tip:
         _git("fetch", "-q", "--depth=1", "origin", tip)
     blob = _git("hash-object", "-w", "--stdin", given=body)
     tree = _git("mktree", given=f"100644 blob {blob}\t{FILE}\n")
-    commit = _git("commit-tree", tree, *(("-p", tip) if tip else ()), "-m", "The run's records, counted (runrecords.py)")
+    commit = _git("commit-tree", tree, *(("-p", tip) if tip else ()), "-m", "The run's records, counted (runrecords.py)", env=who)
     _git("push", "-q", "origin", f"{commit}:refs/heads/{BRANCH}")
 
 
@@ -277,11 +303,12 @@ class Keeper:
                "facts": count, "sent": kept.get("sent"), "error": kept.get("error")}
         done = False
         due = SEND_SECONDS if playing else RETRY_SECONDS if row["error"] else 0
-        if count["battles"] and row["sent"] != count and now - self._tried >= due:
+        out = public(count, now)
+        if count["battles"] and row["sent"] != out["counts"] and now - self._tried >= due:
             self._tried = now
             try:
-                self._send(json.dumps({k: row[k] for k in ("at", "line", "facts")}, indent=1, ensure_ascii=False) + "\n")
-                row.update(sent=count, error=None)
+                self._send(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+                row.update(sent=out["counts"], error=None)
                 done = True
             except (OSError, subprocess.SubprocessError) as exc:
                 row["error"] = str(exc)

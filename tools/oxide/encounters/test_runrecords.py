@@ -6,6 +6,7 @@ Every file goes to a temporary folder, and the sends to a repository there.
 """
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -125,7 +126,18 @@ def main():
             raise OSError("no network")
         sent.append(json.loads(body))
     keeper = R.Keeper(lambda: (*g.c.recorded()[:4], playing[0]), sender, clock=lambda: clock[0])
-    check("the first count is sent", keeper.look() and sent[0]["facts"]["battles"] == 3)
+    check("the first count is sent", keeper.look() and sent[0]["counts"]["battles"] == 3)
+    # The repo is public: numbers and a day only (Ian's side of it stays on his PC).
+    f, body = count(), json.dumps(sent[0])
+    who = {word for m in f["missed"] for word in re.findall(r"[A-Za-z]{3,}", m["who"])}
+    check("what is sent names no trainer", f["missed"] and who and not any(w.lower() in body.lower() for w in who))
+    check("and gives no hour of play", re.fullmatch(r"\d{4}-\d\d-\d\d", sent[0]["day"]) and not re.search(r"\d\d:\d\d|T\d\d", body))
+    check("it holds a day, a sentence and counts, and nothing else", set(sent[0]) == {"day", "line", "counts"} and all(
+        isinstance(v, int) or k == "lost" and all(isinstance(n, int) for n in v.values()) for k, v in sent[0]["counts"].items()))
+    lost = [sum(w in m["what"] for m in f["missed"]) for w in ("box", "turns")]
+    check("its sentence says how many were not whole", sum(lost) and f"Not whole: {len(f['missed'])} (" in sent[0]["line"]
+          and all(f"no {w} for {k}" in sent[0]["line"] for w, k in zip(("box", "turns"), lost) if k))
+    check("the names stay in the file on this machine", all(w in R.load()["line"] for w in who))
     check("and not again while nothing changes", not keeper.look())
     g.show(save(up, log=[record(roark), record(joey, 3), record(joey, 4), record(roark, 5)]))
     clock[0] += 60
@@ -149,12 +161,14 @@ def main():
     git("remote", "add", "origin", far, at=near)
     root, model.repo_root = model.repo_root, lambda: near
     try:
-        R.send("one\n")
-        R.send("two\n")
+        for n in (1, 2):
+            R.send(json.dumps({"day": f"2026-12-2{n}", "n": n}))
     finally:
         model.repo_root = root
-    check("it reaches its branch, each on top of the last", git("show", f"{R.BRANCH}:{R.FILE}", at=far) == "two"
+    check("it reaches its branch, each on top of the last", git("show", f"{R.BRANCH}:{R.FILE}", at=far) == json.dumps({"day": "2026-12-22", "n": 2})
           and git("rev-list", "--count", R.BRANCH, at=far) == "2")
+    check("a commit carries its day's midnight and no name of his", set(git("log", "--format=%an %ae %cn %ce %aI %cI", R.BRANCH, at=far).splitlines())
+          == {"OxiDex oxidex@localhost OxiDex oxidex@localhost " + " ".join([f"2026-12-2{n}T00:00:00+00:00"] * 2) for n in (1, 2)})
     check("and leaves the checkout alone", os.listdir(near) == [".git"])
 
     W.WATCHER.state["path"] = None
