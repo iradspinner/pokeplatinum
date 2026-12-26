@@ -526,6 +526,10 @@ CHECK_EXPECT="passed" check "level caps: engine table, fights.json and closing s
 # Ian's standing rulings against the game's data (Ian, 2026-12-24): exact
 # numbers, bans and things that exist once. About a second.
 CHECK_EXPECT="rulings passed" check "Ian's rulings hold in the game's data" "$PY" tools/oxide/test_rulings.py
+# A battle script longer than its buffer writes over the lead Pokemon's data in
+# battle, and the game says nothing (Ian, 2026-12-25: at every landing).
+# Reads the lengths off the build, in about a second.
+CHECK_EXPECT="passed" check "battle scripts fit the memory they load into" "$PY" tools/oxide/check_battle_scripts.py
 # The nuzlocke rules the game shows: its tables against the encounter and
 # balance data they come from, then src/nuzlocke.c run rule by rule.
 CHECK_EXPECT="match" check "nuzlocke tables match their data" "$PY" tools/oxide/nuzlocke_tables.py --check
@@ -582,7 +586,7 @@ fi
 # ~/oxide-trials/three-gym-run, so it runs only where that folder is;
 # test_plgoal3 reads ~/oxide-trials too and stays out.
 if "$PY" -c "import numpy" 2>/dev/null; then
-    for t in test_difficulty test_weather_moves test_fightsim test_fightai test_plfeat test_plplan test_pltune test_plfast test_plleague test_plreread test_plwatch test_plengine; do
+    for t in test_difficulty test_weather_moves test_fightsim test_fightai test_plfeat test_plplan test_pltune test_plfast test_plrun test_plleague test_plreread test_plwatch test_plengine; do
         CHECK_EXPECT="passed" check "scorer $t" "$PY" -m "tools.oxide.balance.$t"
     done
     if [ -d "$HOME/oxide-trials/three-gym-run" ]; then
@@ -592,7 +596,7 @@ if "$PY" -c "import numpy" 2>/dev/null; then
     fi
 else
     CHECK_EXPECT="passed" check "scorer test_difficulty" "$PY" -m tools.oxide.balance.test_difficulty
-    numpy_suites=(test_weather_moves test_fightsim test_fightai test_plfeat test_plplan test_pltune test_plfast test_plleague test_plreread test_plengine test_plfixes)
+    numpy_suites=(test_weather_moves test_fightsim test_fightai test_plfeat test_plplan test_pltune test_plfast test_plrun test_plleague test_plreread test_plengine test_plfixes)
     if needed_any $(printf 'tools/oxide/balance/%s.py ' "${numpy_suites[@]}"); then
         warn "scorer tests skipped, numpy missing: ${numpy_suites[*]}"
     fi

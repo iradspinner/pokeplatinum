@@ -21,7 +21,7 @@
                 "MOVE_SCREECH"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_MODEST",
+            "nature": "NATURE_RASH",
             "ball_seal": 0,
             "ability": 1,
             "gender": "male"

@@ -73,10 +73,9 @@ the tables, which already place Frosmoth from Candice's split on, and it
 means the one early Snom (Coronet 1F south, 1%) stays a Snom until Route 217.
 
 Espeon and Umbreon by stone depend on where the stones are. Both now have
-fixed finds beside the Underground's digging, hidden items kept from vanilla
-(the Sun Stone at Valor Lakefront; the Moon Stone in Eterna City and outside
-Mt. Coronet's north side; `script-index.md`), and the tracker says how late
-each is reached. Eevee keeps eight of its nine evolution slots, as now.
+fixed finds: the Sun Stone in Solaceon Town, and the Moon Stone hidden in Mt.
+Coronet's north cave on 1F, with another outside Mt. Coronet's north side (Ian,
+2026-12-25; `script-index.md`). Eevee keeps eight of its nine evolution slots, as now.
 
 Luvdisc to Alomomola is Oxide's own evolution, not canon's or Hardlove's.
 Level 30 leaves it where the tables and the simulator already have it.
