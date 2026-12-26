@@ -125,6 +125,31 @@ def a_used_up_tm():
           w.in_reach(full, plain, 0, lambda it: True) is full and w.in_reach(full, plain, 0, lambda it: False) is None)
 
 
+def a_better_player():
+    keeps = sorted(r.keeps for r in w.rolled(range(1, 17), least=.5))
+    check("runs told to lose from half to all of it are spread evenly between",
+          keeps[0] >= .5 and keeps[-1] < 1 and max(b - a for a, b in zip(keeps, keeps[1:])) < .06, f"{keeps}")
+    check("and lose all of it unless told", {r.keeps for r in w.rolled(range(1, 5))} == {1.0})
+    places, died, lost = ["a", "b", "c", "d", "e", "f"], 0, 0
+    many = w.rolled(range(1, 401), least=.5)
+    for r in many:
+        r.keeps = .5
+        x = {"fight": "test", "won": False, "tries": 3, "six": [{"area": a} for a in places], "fell": ["b", "d"], "to": ["X", "Y"],
+             "spread": {0: 12, 2: 6, "lost": 6}, "mean": {"won": .75, "faints": 2.0, "clean": .5}, "faints": {"B|X": 10},
+             "work": [{"fell": .4} for _ in places], "did": [{"fell": 1.0} if a in "bd" else {} for a in places],
+             "without": [None, {"faints": 1.0, "won": .2}]}
+        w.let_off(r, x, ["d", "b"], True)
+        died, lost = died + len(x["fell"]), lost + (not x["won"])
+        left = [a for a, d in zip(places, x["did"]) if d]
+        if not (set(x["fell"]) == set(left) and x["to"] == [k for a, k in (("d", "X"), ("b", "Y")) if a in left]):
+            check("each faint let off is taken out everywhere", False, str(x))
+    check("one who keeps half loses half: the faints, and the lost fights", abs(died / 800 - .5) < .06 and abs(lost / 400 - .5) < .08,
+          f"{died} of 800, {lost} of 400")
+    check("and so do the averages, over as many goes", abs(sum(x["spread"].values()) - 24) < .01 and x["spread"]["lost"] == 3
+          and x["mean"]["won"] == .875 and x["mean"]["faints"] == 1 and x["work"][0]["fell"] == .2 and x["without"][1]["faints"] == .5,
+          f"{x['spread']} {x['mean']}")
+
+
 def a_short_play():
     only = ["dummy_238", "barry_2"]
     with tempfile.TemporaryDirectory() as tmp:
@@ -191,6 +216,7 @@ if __name__ == "__main__":
     the_spins()
     what_is_spent()
     a_used_up_tm()
+    a_better_player()
     a_short_play()
     print(f"{sum(RESULTS)}/{len(RESULTS)} passed")
     sys.exit(0 if all(RESULTS) else 1)

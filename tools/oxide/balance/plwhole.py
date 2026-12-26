@@ -570,10 +570,11 @@ def plscore_variants(key, st, trainers):
 class Run:
     """One run as it goes: who is dead, what each catch has been given, the
     last six, the fight it was lost at, and the comeback spins it has used
-    ([place, its new species, the fight it came after, the one that fell])."""
+    ([place, its new species, the fight it came after, the one that fell]).
+    `keeps` is the share of the simulated player's losses it takes (let_off)."""
 
-    def __init__(self, number, prizes, plain=False):
-        self.number, self.prizes, self.plain = number, prizes, plain
+    def __init__(self, number, prizes, plain=False, keeps=1.0):
+        self.number, self.prizes, self.plain, self.keeps = number, prizes, plain, keeps
         self.catches = {c.area: c for c in catches(number, plain)}
         self.starter = next(iter(self.catches.values())).species
         self.dead, self.gone, self.paths, self.tms, self.last, self.lost = {}, set(), {}, {}, [], None
@@ -582,11 +583,11 @@ class Run:
     def state(self):
         return {"number": self.number, "prizes": self.prizes, "plain": self.plain, "dead": self.dead, "gone": sorted(self.gone),
                 "paths": self.paths, "tms": self.tms, "last": self.last, "lost": self.lost,
-                "fallen": self.fallen, "spins": self.spins}
+                "fallen": self.fallen, "spins": self.spins, "keeps": self.keeps}
 
     @classmethod
     def of(cls, s):
-        r = cls(s["number"], s["prizes"], s.get("plain", False))
+        r = cls(s["number"], s["prizes"], s.get("plain", False), s.get("keeps", 1.0))
         r.dead, r.gone, r.paths, r.tms = s["dead"], set(s["gone"]), s["paths"], s["tms"]
         r.last, r.lost, r.fallen, r.spins = s["last"], s["lost"], s["fallen"], s["spins"]
         for area, sp, *_ in r.spins:
@@ -1103,12 +1104,53 @@ def _leg_job(at):
             settled = dict(moves, **{k: list(m) for k, m in zip(now.team, now.moves)})
             line["without"] = without(st, now, slots, lambda team: pick.with_items(st, team, {k: settled[k] for k in team}))
             took["without"] = round(time.time() - t0, 2)
-        dead |= set(fell)
+        if run.keeps < 1:
+            who = {plteam.species_name(st["pokemon"][k]["constant"]): of_area(k) for k in again.team}
+            let_off(run, line, [who.get(m) for m, _foe in real["faints"]], real["won"])
+        dead |= set(line["fell"])
         line["took"], took = took, {}
         out.append(line)
         if not real["won"]:
             break                   # waved through: nothing here says who would have fallen
     return out, [of_area(k) for k in setup.team], given
+
+
+def let_off(run, line, order, won):
+    """Turn a fight's line into a better player's, who loses run.keeps of what
+    the simulated one loses. In the go that counts, each faint stands with
+    that chance, and so does the loss of a fight that was `won` in the end;
+    the averages come down by the same share. `order` is the place each faint
+    of that go came from.
+
+    Ian's four blind wins cost 4 Pokemon where the simulated player loses
+    about 7: too few fights to say more than that he loses between half and
+    all of what it does (2026-12-26)."""
+    keep = run.keeps
+    stands = lambda *what: plrun.luck(run.number, line["fight"], *what) < keep
+    if won and not line["won"] and not stands("the loss"):
+        line["won"], line["tries"] = True, 1
+    spared = [a for a in line["fell"] if not stands(a, "falls")]
+    line.update(keeps=keep, spared=spared, fell=[a for a in line["fell"] if a not in spared],
+                to=[foe for foe, a in zip(line["to"], order) if a not in spared])
+    many, spread = sum(line["spread"].values()), collections.Counter()
+    for k, goes in line["spread"].items():
+        # A loss that does not stand is a win that costs what it may.
+        fell, goes = (len(line["six"]) - 1, goes * (1 - keep)) if k == "lost" else (k, goes)
+        for left in range(fell + 1):
+            spread[left] += goes * math.comb(fell, left) * keep ** left * (1 - keep) ** (fell - left)
+    lost = line["spread"].get("lost", 0) * keep
+    line["spread"] = {k: round(v, 3) for k, v in [*sorted(spread.items()), ("lost", lost)] if v >= .0005}
+    mean = line["mean"]
+    mean.update(won=round(1 - (1 - mean["won"]) * keep, 3), faints=round(mean["faints"] * keep, 3), clean=round(spread[0] / many, 3))
+    line["faints"] = {k: round(v * keep, 2) for k, v in line["faints"].items()}
+    for at, work, did in zip([m["area"] for m in line["six"]], line["work"], line["did"]):
+        if "fell" in work:
+            work["fell"] = round(work["fell"] * keep, 3)
+        if at in spared:
+            did.pop("fell", None)
+    for x in line.get("without") or []:
+        if x:
+            x.update(faints=round(x["faints"] * keep, 2), won=round(x["won"] * keep, 2))
 
 
 def make_again(st, setup, stay):
@@ -1237,7 +1279,7 @@ def judged(n, run, player="careful"):
     each costs fightsim's own simple player ([faints a go, share lost]), and
     SIMPLE brings that to this player. Who falls is drawn from the last six."""
     f = fights()[n]
-    mean, risk = [a * b for a, b in zip(_doubles()[f["slug"]], SIMPLE[player])]
+    mean, risk = [a * b * run.keeps for a, b in zip(_doubles()[f["slug"]], SIMPLE[player])]
     left, x, many = [a for a in run.last if a not in run.dead], plrun.luck(run.number, f["slug"], "faints"), 0
     p = total = math.exp(-mean)
     while total < x and many < max(0, len(left) - 1):
@@ -1257,9 +1299,12 @@ def _doubles():
 
 # ---- the whole of it --------------------------------------------------------------------------------------------
 
-def rolled(numbers, plain=False):
-    """[Run], half of them taking the optional fights as they come."""
-    return [Run(x, plrun.luck(x, "prizes") < 0.5, plain) for x in numbers]
+def rolled(numbers, plain=False, least=1.0):
+    """[Run], half of them taking the optional fights as they come. Each takes
+    its own share of the simulated player's losses, from `least` to all of
+    them, spread evenly over any count of runs."""
+    keeps = lambda x: round(least + (1 - least) * (x * 0.6180339887 % 1), 3)
+    return [Run(x, plrun.luck(x, "prizes") < 0.5, plain, keeps(x)) for x in numbers]
 
 
 def costly(mean):
@@ -1318,7 +1363,7 @@ def passes(run, f, mean, gyms):
     return f["role"] in ("prize", "optional boss") and (not run.prizes or costly(mean))
 
 
-def play(name, numbers, player="careful", procs=None, only=None, stop=None, scorers=False, plain=False, gyms="way"):
+def play(name, numbers, player="careful", procs=None, only=None, stop=None, scorers=False, plain=False, gyms="way", least=1.0):
     """Take these runs through the game: OUT/name/lines.jsonl, a line a run
     and fight, state.json, from which a stopped play goes on, and in states/
     how the runs stood before each leg."""
@@ -1331,7 +1376,7 @@ def play(name, numbers, player="careful", procs=None, only=None, stop=None, scor
             s = json.load(fh)
         runs, at = [Run.of(r) for r in s["runs"]], s["leg"]
     else:
-        runs, at = rolled(numbers, plain), 0
+        runs, at = rolled(numbers, plain, least), 0
     if not plengine.start():
         raise SystemExit("this machine has no C compiler, and the fights in Python would take days")
     threaded(procs)
@@ -1517,6 +1562,8 @@ def main(argv=None):
     ap.add_argument("--as-the-scorer", action="store_true", help="the deaths plrun rolls, not the run's own")
     ap.add_argument("--without-favourites", action="store_true", help="a game that holds none of Ian's favourites")
     ap.add_argument("--gyms", choices=("way", "cheap", "all"), default="way", help="the gym trainers a run fights (passes)")
+    ap.add_argument("--least", type=float, default=1.0, metavar="SHARE",
+                    help="each run loses its own share of what the simulated player does, from this to all of it")
     ap.add_argument("--legs", type=int, help="stop after this many legs")
     ap.add_argument("--list", action="store_true", help="print the legs in order")
     args = ap.parse_args(argv)
@@ -1533,7 +1580,7 @@ def main(argv=None):
         league(args.league, args.runs, args.procs)
     if args.play:
         play(args.play, args.runs, args.player, args.procs, args.only, args.legs, args.as_the_scorer,
-             args.without_favourites, args.gyms)
+             args.without_favourites, args.gyms, args.least)
 
 
 if __name__ == "__main__":
