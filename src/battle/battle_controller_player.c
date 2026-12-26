@@ -4482,13 +4482,19 @@ static void BattleControllerPlayer_UpdateMoveBuffers(BattleSystem *battleSys, Ba
 {
     u8 itemEffect = Battler_HeldItemEffect(battleCtx, battleCtx->attacker);
 
-    if ((battleCtx->battleStatusMask & SYSCTL_FIRST_OF_MULTI_TURN)
-        || (battleCtx->battleStatusMask2 & SYSCTL_ATTACK_MESSAGE_SHOWN)) {
+    // VANILLA FIX: once U-turn, Volt Switch or Flip Turn has switched its user
+    // out, the attacker here is the Pokemon that came in, which has not moved.
+    // Vanilla recorded the move as its own, so Encore and Disable could catch
+    // it, and a Choice item could lock it, on a move only the other one used.
+    BOOL userSwitchedOut = (battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) != 0;
+
+    if (userSwitchedOut == FALSE
+        && ((battleCtx->battleStatusMask & SYSCTL_FIRST_OF_MULTI_TURN)
+            || (battleCtx->battleStatusMask2 & SYSCTL_ATTACK_MESSAGE_SHOWN))) {
         if (itemEffect == HOLD_EFFECT_CHOICE_ATK
             || itemEffect == HOLD_EFFECT_CHOICE_SPEED
             || itemEffect == HOLD_EFFECT_CHOICE_SPATK) {
             if (battleCtx->moveTemp != MOVE_STRUGGLE
-                && (battleCtx->moveTemp != MOVE_U_TURN || (battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE) == FALSE)
                 && (battleCtx->moveTemp != MOVE_BATON_PASS || (battleCtx->battleStatusMask2 & SYSCTL_MOVE_SUCCEEDED) == FALSE)) {
                 ATTACKING_MON.moveEffectsData.choiceLockedMove = battleCtx->moveTemp;
             }
@@ -4499,21 +4505,19 @@ static void BattleControllerPlayer_UpdateMoveBuffers(BattleSystem *battleSys, Ba
 
     if ((battleCtx->battleStatusMask & SYSCTL_REUSE_LAST_MOVE) == FALSE) {
         if (battleCtx->battleStatusMask2 & SYSCTL_ATTACK_MESSAGE_SHOWN) {
-            battleCtx->moveProtect[battleCtx->attacker] = battleCtx->moveCur;
             battleCtx->movePrev = battleCtx->moveTemp;
         } else {
-            battleCtx->moveProtect[battleCtx->attacker] = MOVE_NONE;
             battleCtx->movePrev = MOVE_NONE;
         }
 
-        if (battleCtx->battleStatusMask2 & SYSCTL_MOVE_SUCCEEDED) {
-            battleCtx->movePrevByBattler[battleCtx->attacker] = battleCtx->moveTemp;
-        } else {
-            battleCtx->movePrevByBattler[battleCtx->attacker] = MOVE_NONE;
+        if (userSwitchedOut == FALSE) {
+            battleCtx->moveProtect[battleCtx->attacker] = battleCtx->battleStatusMask2 & SYSCTL_ATTACK_MESSAGE_SHOWN ? battleCtx->moveCur : MOVE_NONE;
+            battleCtx->movePrevByBattler[battleCtx->attacker] = battleCtx->battleStatusMask2 & SYSCTL_MOVE_SUCCEEDED ? battleCtx->moveTemp : MOVE_NONE;
         }
     }
 
-    if (battleCtx->battleStatusMask2 & SYSCTL_ATTACK_MESSAGE_SHOWN) {
+    if (userSwitchedOut == FALSE
+        && (battleCtx->battleStatusMask2 & SYSCTL_ATTACK_MESSAGE_SHOWN)) {
         battleCtx->moveSketched[battleCtx->attacker] = battleCtx->moveTemp;
     }
 

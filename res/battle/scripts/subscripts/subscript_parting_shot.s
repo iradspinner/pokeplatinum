@@ -32,6 +32,8 @@ _switch:
     HealthBoxSlideOut BTLSCR_ATTACKER
     Wait
     UpdateVarFromVar OPCODE_SET, BTLVAR_SWITCHED_MON, BTLVAR_ATTACKER
+    // As after U-turn: the move is not the incoming Pokemon's own.
+    UpdateVar OPCODE_FLAG_ON, BTLVAR_BATTLE_CTX_STATUS_2, SYSCTL_UTURN_ACTIVE
     GoToSubscript BATTLE_SUBSCRIPT_SHOW_PARTY_LIST
 
 _lowest:
