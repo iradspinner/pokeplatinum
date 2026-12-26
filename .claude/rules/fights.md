@@ -80,6 +80,15 @@ running or changing the scorer.
 - A team's mix of types and covers is judged member by member, with no hard
   rules unless Ian asks for one.
 
+- **A boss starts from its crux** (Ian, 2026-12-25): the one to three problems
+  the player has to solve, with the six built backwards from them and not from a
+  theme. Bring Ian two or three directions to pick from before any full team.
+- **On a boss team with a type, a Pokemon of another type carries a move of the
+  boss's type** (Ian, 2026-12-25). Tell him if that is unworkable.
+- **The ace stands in the sixth slot on every boss team** (Ian, 2026-12-25). It
+  is the boss's iconic Pokemon, need not be the crux, and need not come out last.
+  In the Elite Four it alone is at the cap. Vary the other levels on purpose, and
+  never default to all of them one below the ace.
 - A boss is redesigned in stages, each shown to Ian before the next: the
   evidence, the diagnosis, candidates from the whole Pokedex, the sets, the
   checks. From Candice on, build it too hard and soften it after the playtest.
@@ -134,6 +143,14 @@ running or changing the scorer.
   mid-split ordinary fight rides the line of the cap less the split's
   experience still to come.
 
+## What a whole run should cost
+
+- A good first run loses about 50 Pokemon by the credits, about 40 to bosses and
+  10 to ordinary trainers, and a careful player's run reaches the credits about
+  one time in four (Ian, 2026-12-23). Losses rise toward the Galactic fights.
+- Deaths in the League do not count toward that. Only winning it does (Ian,
+  2026-12-24).
+
 ## Checking a fight
 
 - Check a team change by the speed tiers against the boxes' likely answers, the
@@ -156,7 +173,8 @@ running or changing the scorer.
   A boss gets a six the scorer chooses over a spread of goal 3's boxes, and an
   ordinary trainer is read blind from the box's stronger half.
 - Targets, for a perfect player: an ordinary trainer won cleanly 80 to 85
-  percent of the time; no boss above 95 percent won, the hardest near 80. The
+  percent of the time (easier now: his 10 deaths to ordinary trainers over a run
+  come to about one loss in twelve fights); no boss above 95 percent won, the hardest near 80. The
   Galactic officers may near 100 while their death rate is not trivial, and
   none reads harder than its commander, Hesperid likely excepted. These no
   longer gate a fight: the scorer knows the AI exactly and plays the best six,

@@ -25,10 +25,14 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
   as do the full gate, the base-ROM checks and the scorer's readings. A cloud
   thread pushes its branch and a thread on the PC lands it. One yes from Ian for
   a piece of work, given anywhere in the project, lands it once the checks pass
-  (Ian, 2026-12-24). His PC no longer asks, so never land without that yes.
-- **Threads run on Opus 5.6 at medium effort**, at high for design work (such
-  as a boss's team), engine work and save-format work, and at xhigh only when
-  medium or high has failed (Ian, 2026-12-22).
+  (Ian, 2026-12-24). His PC no longer asks, so never land without that yes. Its
+  permission check still refused one landing that removes content, so for a
+  removal ask him at once to type "land it once the checks pass" in the landing
+  thread (2026-12-25).
+- **Threads run on Opus 5.6 at high effort** (Ian, 2026-12-24). Medium is only
+  for plainly menial work, such as a landing, a count or a lookup. Any QA, any
+  tidying of code and any judgement of whether something matters runs at xhigh,
+  as does work where high has failed.
 - **Helpers run as one of the types in `.claude/agents`**, never the
   general-purpose one: `big-review` (xhigh) for a docs pass, a QA pass or a
   risky merge, `worker` for the engine, the AI, the simulator and game data,
@@ -68,9 +72,10 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
   must decide. Prompt him to reword the request into that form. Run the cheap
   checks first, and claim nothing as done, fixed or passing without the output
   in hand.
-- **Reports are one page.** A report, reading, study or plan opens with the
-  outcome, what Ian decides or does, the next steps, and how long each takes.
-  Detail goes below or in a reference doc, which he does not read in full.
+- **Reports are artifact pages, as long as they need to be** (Ian, 2026-12-24,
+  ending the one-page limit), easy to take in and graphical where that helps. A
+  report opens with the outcome and what Ian decides or does. A choice goes on a
+  card directly under it.
 - **A doc Ian is pointed at gets a clickable link** that opens it rendered,
   never a bare path (`doc-links`).
 - **A question carries its own context**: the work it comes from, the numbers,
@@ -98,6 +103,11 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
   beaten the League, the only way to play again is to start over, so whatever
   can only be reached after it is out of scope. A leftover of that kind is
   removed without asking him about it.
+- **During Ian's alpha run the ROM is fixed.** A crash, a softlock or a damaged
+  save is fixed at once, on a ROM that still loads his save. Balance and design
+  notes wait for one patch after the run (tracker, "The first full run"). The
+  scorer changes over a wrong forecast only once the run has ended, and only if
+  its total deaths fall outside the forecast's range (Ian, 2026-12-26).
 - **The Battle Frontier is out of scope** (Ian, 2026-12-22), with every currency
   tied to it, such as Battle Points. Nobody changes it, and whatever it gives
   counts as unobtainable: no item, TM or Pokemon is placed, priced, scored or
