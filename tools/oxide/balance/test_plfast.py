@@ -209,6 +209,43 @@ def the_choice(st, team, boss_keys, flags):
           and pick.too_many(s, one._replace(moves=(("Toxic",), ("Toxic",)))))
 
 
+class Catches:
+    """Thirty catches, each worth something to a six that only its fights
+    show: on paper the poor ones look best."""
+    keys = slots = [f"c{i}" for i in range(30)]
+    slot_of, cost = {k: k for k in keys}, {k: {} for k in keys}
+    adds = {k: 0.08 * ((7 * i) % 30) / 29 for i, k in enumerate(keys)}
+
+    def best(self, slots):
+        six = tuple(sorted(set(slots), key=self.keys.index))
+        return -sum(self.adds[k] for k in six), six
+
+    def team(self, slots):
+        return self.best(slots)[1]
+
+
+def the_race():
+    """The race for a six, on fights that are one throw of the dice each."""
+    c = Catches()
+    st = {"pokemon": {k: {"species": k} for k in c.keys}}
+    worth = lambda team: 0.3 + sum(c.adds[k] for k in team)
+    lost = lambda team, seed: random.Random(f"{team} {seed}").random() >= worth(team)
+    job = lambda a: ([(0.0, False, 6, 0) if lost(a[0].team, s) else (1.0, True, 0, 0) for s in a[1]], a[2])
+    here = type("Here", (), {"imap": staticmethod(map)})
+    make = lambda team: pick.Setup(team, ((),) * 6, (None,) * 6, 0)
+    poor = sorted(c.keys, key=c.adds.get)
+    first = [poor[i:i + 5] + [poor[-1 - i]] for i in range(12)]
+    run = lambda seed, how: pick.race(st, first, c, None, here, seed, lambda *_a: None, how, job, make)[0].team
+    old = {k: v for k, v in dict(pick.RACE, generations=5).items() if k != "learned"}
+    most = worth(poor[-6:])
+    short = [most - np.mean([worth(run(seed, how)) for seed in range(12)]) for how in (pick.RACE, old)]
+    check("the race learns which catches win, where paper has it wrong", short[0] < 0.1 and short[0] < 0.65 * short[1],
+          f"{short[0]:.3f} short of the best six, {short[1]:.3f} without learning")
+    check("and the same dice give the same six", run(1, pick.RACE) == run(1, pick.RACE))
+    check("a race that does not ask for it breeds as it did before", run(1, old) == ("c10", "c19", "c20", "c23", "c24", "c25"),
+          str(run(1, old)))
+
+
 def a_whole_reading(st, team, boss_keys, flags):
     """The search from its screen to its numbers, in a small way."""
     names = "PRACTICES REAL UNLUCKY PROVED PROBE_FIGHTS POSITIONS CHANGES FINALS".split()
@@ -217,9 +254,15 @@ def a_whole_reading(st, team, boss_keys, flags):
         setattr(pick, n, small)
     plplan.fork_pool = lambda procs, room=None: rooms.append(room) or pool(procs, room)
     how = dict(pick.RACE, top=1, first=((2, 1),), new=((2, 1),), breed=1, generations=1, last=((2, 1),), keep=1)
+    told = []
+    small = lambda n=3, **more: pick.search(st, list(team), boss_keys, flags, procs=n, log=told.append, race_how=how, rounds=1,
+                                            keep=1, practice=dict(rounds=1, fights=2, endgames=2), **more)
     try:
-        got = [pick.search(st, list(team), boss_keys, flags, procs=n, log=lambda *_a: None, race_how=how, rounds=1, keep=1,
-                           practice=dict(rounds=1, fights=2, endgames=2)) for n in (1, 3)]
+        with tempfile.TemporaryDirectory() as tmp:
+            got = [small(1), small(out_dir=tmp)]
+            last = dict(pick.load_player(os.path.join(tmp, "player.npz")), tuned=["then"], worth=got[1]["worth"])
+        told.clear()
+        again = [(small(seed=1, last=x), " ".join(told), told.clear())[:2] for x in (last, dict(last, worth=0.1))]
     finally:
         plplan.fork_pool = pool
         for n, v in kept.items():
@@ -227,7 +270,13 @@ def a_whole_reading(st, team, boss_keys, flags):
     same = "winner_keys moves items lead real unlucky each tm_prices".split()
     check("a whole reading does not depend on the number of workers", [got[0][k] for k in same] == [got[1][k] for k in same]
           and len(got[0]["each"]["real"]) == 6, f"{got[0]['real']['won']:.0%} won")
-    check("its workers are replaced once a practice has left them large", rooms == [None, plplan.ROOM] * 2, str(rooms))
+    check("its workers are replaced once a practice has left them large", rooms == [None, plplan.ROOM] * 4, str(rooms))
+    kept = [k for k in same if k != "tm_prices"]
+    (a, said), (b, warned) = again
+    check("the last reading's player stands as it is, on a fight that has not changed, and reads the same",
+          a["kept"] and a["tuned"] == ["then"] and [a[k] for k in kept] == [got[1][k] for k in kept] and "as then" in said, said[:160])
+    check("and where it plays otherwise than it did, its six is practised again too",
+          "0.1 then" in warned and len(b["practice"]) == len(a["practice"]) + 2, f"{len(a['practice'])}, {len(b['practice'])}")
 
 
 def switched_over():
@@ -264,6 +313,7 @@ def main():
     the_lessons()
     practice(*f)
     the_choice(*f)
+    the_race()
     a_whole_reading(*f)
     switched_over()
     print(f"\n{sum(RESULTS)}/{len(RESULTS)} passed")

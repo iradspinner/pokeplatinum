@@ -711,6 +711,7 @@ def search_checks():
     out.append(("a catch's versions share one slot: seven catches, one held version, make seven sixes",
                 got == (7, (6, 7), 5) and best_ok, str(got)))
     out.append(quick_versions())
+    out.append(earlier_player())
     return out
 
 
@@ -743,6 +744,40 @@ def quick_versions():
         seen += len(asked)
     return ("a six's best versions are weighed all at once, and are the ones a weighing one by one finds",
             not wrong and not seen, f"{wrong} of 40 differ; {seen} combinations weighed one by one")
+
+
+def earlier_player():
+    """A search starts from the player the last run left for the box, its six
+    found again in the box as it is now, where the box and the run's items
+    still allow it."""
+    from . import plfastpick as pick
+    rec = lambda area, label, **more: dict({"area": area, "label": label, "caught": "SPECIES_X", "hold": {}, "take": {},
+                                            "swapped": False, "evolved_with": [], "by_machine": {"Toxic": "ITEM_TM06"}}, **more)
+    recs = [rec("Route 203", "B"), rec("Route 202", "A"), rec("Route 202", "A held", hold={"SPECIES_X": 40}),
+            rec("Route 203", "B (spare TMs)")]
+    keys = [f"p{i}" for i in range(4)]
+    st = {"pokemon": dict(zip(keys, recs)), "moves": {k: ["Tackle", "Toxic", "Roost"] for k in keys},
+          "copies": {"ITEM_TM06": 1}, "item_stock": {"boosters": {}, "Leftovers": 1, "Sitrus Berry": 0, "Macho Brace": 0}}
+    six = pick.Setup(("p7", "p9"), (("Tackle",), ("Toxic", "Roost")), (None, "Leftovers"), 1)
+    was = {"how": g.FAST, "chosen": [dict(g.use(r), label=r["label"]) for r in recs[2:]], "foes": ["a", "b"], "tuned": [], "worth": 0.9, "practice": []}
+    no_tm, no_roost = dict(st, copies={"ITEM_TM06": 0}), dict(st, moves=dict(st["moves"], p0=["Toxic"], p3=["Toxic"]))
+    with tempfile.TemporaryDirectory() as tmp:
+        keep, g.OUT = g.OUT, tmp
+        try:
+            for run, r in (("last", was), ("old", dict(was, how=g.OLD))):
+                at = g.box_dir(run, "wake", 1)
+                os.makedirs(at)
+                pick.save_player(os.path.join(at, "player.npz"), {"setup": six, "weights": [], "hints": {}})
+                with open(os.path.join(at, "result.json"), "w") as fh:
+                    json.dump(r, fh)
+            got = g.earlier("last", "wake", 1, st, keys, recs, 2)
+            none = [g.earlier(run, "wake", seed, s, keys, recs, foes) for run, seed, s, foes in
+                    (("last", 2, st, 2), ("last", 1, no_tm, 2), ("last", 1, no_roost, 2), ("last", 1, st, 3), ("old", 1, st, 2))]
+        finally:
+            g.OUT = keep
+    return ("a search starts from the last run's player, and from none the box can't field any more",
+            got["setup"] == six._replace(team=("p2", "p3")) and got["worth"] == 0.9 and none == [None] * 5,
+            f"{got['setup'].team}, {none}")
 
 
 def playoff_checks():

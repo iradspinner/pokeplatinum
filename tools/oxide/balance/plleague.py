@@ -48,6 +48,7 @@ from . import plthreads  # noqa: F401  (one numpy thread per process, before num
 import numpy as np
 
 from . import calc, fightsim as fs, pldifficulty, plfast, plfastlearn, plfastpick as pick, plgoal3 as goal, plplan, plteam
+from .plgoal3 import is_use, use
 
 NAME = "The League, all five with one six"
 SLUGS = ("aaron", "bertha", "flint", "lucian", "cynthia")
@@ -171,19 +172,6 @@ def screen(fights, keys):
         if not plteam.overspent(st, [slots.cost[k] for k in six]) and all(len(set(six) - set(t)) >= 2 for t in tops):
             tops.append(six)
     return [list(six) for six in tops[:RACE["top"]]], slots, moves
-
-
-def use(r):
-    """What tells this member from any other of its box, in a box rolled again."""
-    return {"area": r["area"], "caught": r["caught"], "hold": r.get("hold") or {}, "take": r.get("take") or {},
-            "swapped": bool(r.get("swapped"))}
-
-
-def is_use(r, u):
-    """Whether this member is that use of its catch. Runs from before the
-    Ability Capsules (2026-12-25) do not say whether its ability was swapped,
-    and none was."""
-    return use(r) == {"swapped": False, **{k: u[k] for k in use(r) if k in u}}
 
 
 def proven(run, seed, x):
