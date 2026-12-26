@@ -508,6 +508,19 @@ for _stem, _why in (("scripts_wayward_cave_1f", "Mira asks first, brings out Tea
     _why += " (Ian, 2026-12-25)"
     DIVERGED[_stem] = DIVERGED[_stem] + "; then " + _why if _stem in DIVERGED else _why
 
+# The optional set fights leave with their split's badge unless they were
+# beaten first (Ian, 2026-12-25; docs/oxide/expiring-fights.md).
+for _stem, _why in (("scripts_game_corner", "Dahlia leaves at the Fen Badge"),
+                    ("scripts_init_game_corner", "the entry that hides Dahlia"),
+                    ("scripts_veilstone_city_prize_exchange", "the counter opens at the Fen Badge without Dahlia"),
+                    ("scripts_pokemon_mansion", "Darach, Caitlin and the maids' knockout end at the Fen Badge"),
+                    ("scripts_pokemon_mansion_office", "the maid says Darach took the Egg along"),
+                    ("scripts_fuego_ironworks_building", "Thorton leaves at the Mine Badge"),
+                    ("scripts_pal_park_lobby", "Argenta leaves at the Mine Badge"),
+                    ("scripts_restaurant", "the five meals end at the Beacon Badge")):
+    _why += " (Ian, 2026-12-25)"
+    DIVERGED[_stem] = DIVERGED[_stem] + "; then " + _why if _stem in DIVERGED else _why
+
 # What the base ROM added for after the League is gone, since the game ends at
 # the Hall of Fame, and so are its training maids, its healing Happinies and
 # the candy clown (Ian, 2026-12-25).

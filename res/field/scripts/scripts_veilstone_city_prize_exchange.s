@@ -14,8 +14,14 @@ VeilstoneCityPrizeExchange_Receptionist:
     FacePlayer
     @ Platinum Oxide (Ian, 2026-09-27): the prizes open only once the player
     @ has beaten Dahlia, the Arcade Star, inside the Game Corner. The slots,
-    @ the coins clerk and the other two here are not gated.
-    GoToIfNotDefeated TRAINER_DUMMY_007, VeilstoneCityPrizeExchange_BeatDahliaFirst
+    @ the coins clerk and the other two here are not gated. She leaves at the
+    @ Fen Badge, and an unbeaten Dahlia no longer keeps the counter shut then
+    @ (Ian, 2026-12-25): only her Mint is lost.
+    GoToIfDefeated TRAINER_DUMMY_007, VeilstoneCityPrizeExchange_OpenCounter
+    CheckBadgeAcquired BADGE_ID_FEN, VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, VeilstoneCityPrizeExchange_BeatDahliaFirst
+    Message VeilstoneCityPrizeExchange_Text_DahliaMovedOn
+VeilstoneCityPrizeExchange_OpenCounter:
     GetGameCornerPrizeCount VAR_MAP_LOCAL_0x01
     Message VeilstoneCityPrizeExchange_Text_ExchangeCoinsForPrizes
     ShowCoins 21, 1

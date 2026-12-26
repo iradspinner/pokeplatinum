@@ -723,6 +723,8 @@
         "visit from faraway regions.\r",
         "But a Trainer who raises Pokémon\n",
         "with care is a finer sight still.\r",
+        "I go home once Canalave’s Gym\n",
+        "Leader has been beaten.\r",
         "Win against me, and I have a gift\n",
         "for you. Shall we battle?"
       ]
@@ -737,8 +739,8 @@
     {
       "id": "PalParkLobby_Text_ArgentaDeclined",
       "en_US": [
-        "Argenta: Not today? Then I’ll wait\n",
-        "here. Do come back, dear."
+        "Argenta: Not today? I’ll be here until\n",
+        "Canalave’s Leader is beaten, dear."
       ]
     },
     {

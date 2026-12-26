@@ -44,7 +44,20 @@ Restaurant_OnTransition:
     ClearFlag FLAG_HIDE_RESTAURANT_EMILIO_KAYLEE
     ClearFlag FLAG_HIDE_RESTAURANT_KENDRICK_GABRIELLA
     SetVar VAR_RESTAURANT_STATE, 0
-    GoToIfUnset FLAG_UNUSED_0x03D4, Restaurant_ClearOldBattles
+    GoToIfUnset FLAG_UNUSED_0x03D4, Restaurant_NoMealYet
+    End
+
+@ The five meals end once Volkner is beaten (Ian, 2026-12-25;
+@ docs/oxide/expiring-fights.md): their diners are gone, unless a meal was won,
+@ and only the chef and his waitress stay, since the special has no deadline.
+Restaurant_NoMealYet:
+    CheckBadgeAcquired BADGE_ID_BEACON, VAR_MAP_LOCAL_0x00
+    GoToIfEq VAR_MAP_LOCAL_0x00, FALSE, Restaurant_ClearOldBattles
+    SetFlag FLAG_HIDE_RESTAURANT_ROMAN_KYLIE
+    SetFlag FLAG_HIDE_RESTAURANT_LEONARDO_REBECCA
+    SetFlag FLAG_HIDE_RESTAURANT_EUGENE_ALISON
+    SetFlag FLAG_HIDE_RESTAURANT_EMANUEL_BLYTHE
+    SetFlag FLAG_HIDE_RESTAURANT_EMILIO_KAYLEE
     End
 
 @ An older save may have beaten these ten when they were ordinary diners.
@@ -92,6 +105,8 @@ Restaurant_Waiter:
     FacePlayer
     GoToIfSet FLAG_UNUSED_0x03D5, Restaurant_Waiter_AfterMeal
     GoToIfSet FLAG_UNUSED_0x03D4, Restaurant_Waiter_KeptMint
+    CheckBadgeAcquired BADGE_ID_BEACON, VAR_RESULT
+    GoToIfEq VAR_RESULT, TRUE, Restaurant_Waiter_MealsOver
     Message Restaurant_Text_Welcome
     CountAliveMonsExcept VAR_RESULT, 6
     GoToIfLt VAR_RESULT, 2, Restaurant_Waiter_NeedTwoPokemon
@@ -111,6 +126,18 @@ Restaurant_Waiter_Menu:
     GoToIfEq VAR_RESULT, 3, Restaurant_OrderBitter
     GoToIfEq VAR_RESULT, 4, Restaurant_OrderSour
     Message Restaurant_Text_Decline
+    GoTo Restaurant_EndTalk
+    End
+
+Restaurant_Waiter_MealsOver:
+    Message Restaurant_Text_MealsOver
+    GoToIfSet FLAG_UNUSED_0x03D6, Restaurant_Waiter_NothingLeft
+    Message Restaurant_Text_SpecialStillServed
+    GoTo Restaurant_EndTalk
+    End
+
+Restaurant_Waiter_NothingLeft:
+    Message Restaurant_Text_NothingLeft
     GoTo Restaurant_EndTalk
     End
 

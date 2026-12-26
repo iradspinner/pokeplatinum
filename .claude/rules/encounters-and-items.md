@@ -74,6 +74,11 @@ Ian's standing rulings, as they hold today.
   every run's Pokemon the same: one random Mint from Dahlia, one from the
   restaurant's meal, and three Bottle Caps from Argenta. No Gold Bottle Cap is
   obtainable. Placing another needs Ian's word.
+- **An optional fight with a strong prize leaves with its split's Leader** (Ian,
+  2026-12-25) where he has named it: Dahlia, Darach and the maids at Wake,
+  Thorton and Argenta at Byron, the restaurant's meals at Volkner, Mira at
+  Fantina. It says so in advance, and one beaten in time stays
+  (`docs/oxide/expiring-fights.md`).
 - A trainer's reward, held item or TM, is given automatically straight after
   the win, not on talking to the trainer again.
 - The Game Corner sells its gated TMs and what else it sold before, with no
