@@ -125,6 +125,10 @@ td.k { font: 600 19px var(--mono); color: var(--act); }
 .bt { border-top: 1px solid var(--rule); padding: 8px 0; }
 .bt p { margin: 2px 0; font-size: 15px; }
 .res { font-weight: 700; } .res.lost { color: var(--error); }
+/* Whether the fight is being recorded (runrecords.py): over everything, on both views. */
+#alarm { position: sticky; top: 0; z-index: 6; padding: 12px 16px; font-size: 20px; font-weight: 700; text-align: center;
+  color: var(--ground); background: var(--error); }
+#alarm.amber { background: var(--warn); font-size: 16px; padding: 6px 16px; }
 #empty { padding: 60px 20px; text-align: center; font-size: 18px; }
 
 /* Ratings and notes: one row a fight, a gauntlet section or the place. */
@@ -161,6 +165,7 @@ details.more > summary { cursor: pointer; }
 </style>
 </head>
 <body>
+<div id="alarm" role="alert" hidden></div>
 <header>
   <div class="title">Oxi<b>Dex</b> Live</div>
   <!-- Two sub-tabs, with the place and the caps in view on both (Ian, 2026-12-22). -->
@@ -452,8 +457,20 @@ function runPart(v) {
   }
 }
 
+// The bar over the page while something that cannot be had back is being lost.
+// The tab's title says it too, for when the page is behind the game.
+function alarm(level, text) {
+  const el = $("#alarm");
+  if (el.textContent !== (text || "")) el.textContent = text || "";
+  el.className = level || "";
+  el.hidden = !level;
+  document.title = level === "red" ? "NOT RECORDING, OxiDex Live" : "OxiDex Live";
+}
+
 function draw(v) {
   V = v;
+  const r = v.records || {};
+  alarm(r.level, r.text);
   const state = $("#state");
   state.className = "state " + (v.error ? "bad" : v.source || "");
   state.textContent = v.error ? "Reading failed: " + v.error : v.source === "game" ? "Live" : v.source === "closed"
@@ -472,6 +489,7 @@ async function poll() {
   } catch (e) {
     $("#state").className = "state bad";
     $("#state").textContent = "The OxiDex is not answering: " + e.message;
+    alarm("red", "The OxiDex is not answering, so it is keeping nothing. Start it again before your next fight.");
   }
   setTimeout(poll, 1000);
 }

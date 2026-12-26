@@ -527,6 +527,10 @@ CHECK_EXPECT="passed" check "level caps: engine table, fights.json and closing s
 # Ian's standing rulings against the game's data (Ian, 2026-12-24): exact
 # numbers, bans and things that exist once. About a second.
 CHECK_EXPECT="rulings passed" check "Ian's rulings hold in the game's data" "$PY" tools/oxide/test_rulings.py
+# Faults the data shows without playing it (Ian, 2026-12-26): held items that
+# do nothing, trainers naming Pokemon they lack, stale TM text, shared
+# pictures, short palettes and lines too wide for their box. Three seconds.
+CHECK_EXPECT="rules passed" check "no new fault that shows in the game's data" "$PY" tools/oxide/test_faults.py
 # A battle script longer than its buffer writes over the lead Pokemon's data in
 # battle, and the game says nothing (Ian, 2026-12-25: at every landing).
 # Reads the lengths off the build, in about a second.

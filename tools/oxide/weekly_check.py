@@ -12,6 +12,8 @@ nothing. For the days since --since it prints:
   - scheduled: every entry of the tracker's Scheduled list, since the gate
     flags only those with a date;
   - branches: pushed branches with work that never landed, and their age;
+  - landings: how long each took, from the notes merge-branch.sh leaves, with
+    the middle time of each kind this period and the one before it;
   - known breaks: how many rulings the data still breaks (test_rulings.py);
   - rules: every working rule with its reason and what would end it, so the
     page can name one that has run its course (Ian, 2026-12-26).
@@ -29,6 +31,7 @@ import glob
 import json
 import os
 import re
+import statistics
 import subprocess
 import sys
 
@@ -159,16 +162,28 @@ def scheduled():
 
 def unlanded(ref):
     """[(day, branch, commits ahead)] for pushed branches not in `ref`, less
-    ian-saves, which Ian's own OxiDex runs from and never lands."""
+    two that never land: ian-saves, which Ian's own OxiDex runs from, and
+    run-records, where it puts its count of the run's battles."""
     out = []
     for line in git("for-each-ref", "--format=%(committerdate:short) %(refname:short)", "refs/remotes/origin").splitlines():
         day, branch = line.split(" ", 1)
-        if branch in ("origin", "origin/HEAD", "origin/main", "origin/ian-saves", ref):
+        if branch in ("origin", "origin/HEAD", "origin/main", "origin/ian-saves", "origin/claude/run-records", ref):
             continue
         ahead = int(git("rev-list", "--count", f"{ref}..{branch}"))
         if ahead:
             out.append((day, branch, ahead))
     return sorted(out)
+
+
+def landings(ref):
+    """[(day, commit, kind, seconds)] oldest first, from refs/notes/landings."""
+    subprocess.run(["git", "-C", ROOT, "fetch", "-q", "origin", "+refs/notes/landings:refs/notes/landings"], capture_output=True)
+    out = []
+    for block in git("log", "--first-parent", "--reverse", "--notes=refs/notes/landings", "--format=%h %cs%x09%N%x00", ref).split("\0"):
+        m = re.match(r"\s*(\w+) (\S+)\tlanding: (\d+) s.*, (\w+)\s*$", block)
+        if m:
+            out.append((m[2], m[1], m[4], int(m[3])))
+    return out
 
 
 def rules():
@@ -218,6 +233,14 @@ def main(argv=None):
     print(f"\n== branches: {len(rows)} with work that is not on {args.ref} ==")
     for day, branch, ahead in rows:
         print(f"  {day} {branch}, {ahead} commits")
+    rows = landings(args.ref)
+    now, earlier = [r for r in rows if r[0] >= args.since], [r for r in rows if r[0] < args.since]
+    print(f"\n== landings: {len(now)} timed since {args.since} ==")
+    for day, commit, kind, seconds in now:
+        print(f"  {day} {commit} {kind}: {seconds / 60:.1f} minutes")
+    for kind in sorted({r[2] for r in now}):
+        took = [statistics.median([s for _, _, k, s in part if k == kind] or [0]) / 60 for part in (now, earlier)]
+        print(f"  {kind}, the middle one: {took[0]:.1f} minutes" + (f", {took[1]:.1f} before" if took[1] else ""))
     with open(os.path.join(ROOT, "tools/oxide/rulings_known.tsv"), encoding="utf-8") as f:
         known = collections.Counter(ln.split("\t")[0] for ln in f if ln.strip() and not ln.startswith("#"))
     print(f"\n== known breaks of Ian's rulings: {sum(known.values())} ==")
