@@ -5226,6 +5226,15 @@ BOOL BattleSystem_TriggerAbilityOnHit(BattleSystem *battleSys, BattleContext *ba
         return result;
     }
 
+    // Oxide: a pivot move runs this from its own subscript, before its user
+    // switches out. A second run, once the user has left or has fainted on
+    // the way, set Weak Armor and Rattled off twice, and let Poison Touch act
+    // for the Pokemon that came in.
+    if ((battleCtx->battleStatusMask2 & SYSCTL_UTURN_ACTIVE)
+        || (CURRENT_MOVE_DATA.effect == BATTLE_EFFECT_SWITCH_HIT && ATTACKING_MON.curHP == 0)) {
+        return result;
+    }
+
     if (Battler_SubstituteWasHit(battleCtx, battleCtx->defender) == TRUE) {
         return result;
     }
