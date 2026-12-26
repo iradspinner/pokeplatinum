@@ -216,8 +216,10 @@ def main():
         if any(ox[t]["battle_type"] == "Doubles" for t in trs):
             row.flag("double battle (its data's flag)", "double")
         for h in row.maps:
-            if h in partners:
-                p = ox.get(partners[h], {}).get("name", partners[h])
+            p = ox.get(partners.get(h), {}).get("name", partners.get(h))
+            # A partner's own fight comes before they join the player, as
+            # Marley's does, so it is a single.
+            if h in partners and p not in [ox[t]["name"] for t in trs]:
                 row.flag(f"tag battle beside {p} ({h}'s partner)", "double")
         for o in sorted(set(optional)):
             row.flag(o)
