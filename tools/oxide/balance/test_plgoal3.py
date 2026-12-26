@@ -981,8 +981,11 @@ def main():
     rows = g.fights()
     bosses = [f for f in rows if f["kind"] != g.ACE]
     aces = [f for f in rows if f["kind"] == g.ACE]
-    results.append(("goal 3 reads its 87 single battles: 45 bosses and 42 Ace Trainers",
-                    (len(bosses), len(aces)) == (45, 42), f"{len(bosses)} bosses, {len(aces)} Ace Trainers"))
+    results.append(("goal 3 reads its 88 single battles: 46 bosses and 42 Ace Trainers",
+                    (len(bosses), len(aces)) == (46, 42), f"{len(bosses)} bosses, {len(aces)} Ace Trainers"))
+    both = {f["slug"]: f["single"] for f in g.all_rows() if f["slug"] in ("marley", "riley_buck")}
+    results.append(("Marley's own fight is one of them, and the battle beside Marley is not",
+                    both == {"marley": True, "riley_buck": False}, str(both)))
 
     # The team each starter meets: Barry's slots by the player's starter
     # (Scorbunny meets the _CHIMCHAR slot), Lucas and Dawn's by the
@@ -1005,8 +1008,8 @@ def main():
         lvl, cap = g.level(f, t), pool.caps()[f["split"]]
         if g.closes(f):
             want = fs.fight_cap(f["split"], f["story"])
-        elif f["slug"] in ("mars_3", "jupiter_2", "dummy_834", "charon") or f["slug"].startswith("galactic_grunt_mt_coronet"):
-            # No cap of their own (Ian, 2026-12-22; Charon since 2026-12-24).
+        elif f["slug"] in ("mars_3", "jupiter_2", "dummy_834", "charon", "marley") or f["slug"].startswith("galactic_grunt_mt_coronet"):
+            # No cap of their own (Ian, 2026-12-22; Charon since 2026-12-24, Marley since the 25th).
             want = cap
         elif f["kind"] != g.ACE:
             want = min(g.ace([t]), cap)
@@ -1015,7 +1018,7 @@ def main():
         if (want is not None and lvl != want) or lvl > cap:
             bad.append(f"{f['slug']} {lvl} (want {want}, cap {cap})")
     results.append(("closing fights at the cap, the Elite Four at their aces, other bosses at their ace, "
-                    "Mars 3, Jupiter 2, Mt. Coronet's officers and Charon at the cap",
+                    "Mars 3, Jupiter 2, Mt. Coronet's officers, Charon and Marley at the cap",
                     not bad, "; ".join(bad[:5]) or f"{len(rows)} fights"))
     e4 = {k: g.level(by[k], g.met(by[k], "SPECIES_TURTWIG")[2]) for k in ("aaron", "lucian", "cynthia")}
     results.append(("the Elite Four's levels are their aces", e4 == {"aaron": 72, "lucian": 75, "cynthia": 78},
