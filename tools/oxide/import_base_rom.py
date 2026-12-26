@@ -1671,6 +1671,10 @@ for _i, _why in ((50, "the original's obedience rule left out"),
     TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
                               if _i in TEXT_BANKS_SKIPPED else _why)
 
+TEXT_ENTRIES_DIVERGED[TEXT_BANK_ABILITY_DESCRIPTIONS].update({
+    entry: "its description says what the ability also does in Oxide (Ian, 2026-12-25)"
+    for entry in (12, 20, 31, 35, 39, 114)})  # Oblivious, Own Tempo, Lightning Rod, Illuminate, Inner Focus, Storm Drain
+
 
 def text_bank_names():
     return [l.strip() for l in open(os.path.join(ROOT, "generated", "text_banks.txt")) if l.strip()]
