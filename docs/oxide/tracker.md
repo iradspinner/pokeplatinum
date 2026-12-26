@@ -64,6 +64,7 @@ Items the old status homes and plans held that this tracker lacked or held only 
 - Repeated items and natures, blank teams and the last three dead weather rocks: fixed on 2026-12-25 ([team-tidy-2026-12-25.md](team-tidy-2026-12-25.md)); the entries are in the archive.
 - [ ] **After alpha 1: what the final audit left** (Ian, 2026-12-25): lines that praise things Oxide took out, Amity Square without Scorbunny, the trainer AI's Encore on a Pokemon that has not moved, and small slips in the tools. The list is in [final-audit-2026-12-25.md](final-audit-2026-12-25.md).
 - [ ] **After alpha 1: six small faults the landing check found** (2026-12-26), each a row marked so in `tools/oxide/faults_known.tsv`: two held items that do nothing (Collector Jamal's Noctowl, Hiker Gunnar's Hippowdon), two TM texts and Palmer's two cut lines. Delete each row with its fix.
+- [ ] **When ordinary trainers are next redrafted**, spread the Pokemon better (Ian, 2026-12-25, no action now): fewer Lucario, Milotic, Togekiss, Garchomp, Dragonite, Tyranitar and Wailord, more Beautifly, Bellossom, Meganium, Arboliva, Delcatty and Alolan Ninetales. The counts are in the project's memory, `species-spread.md`.
 
 **Trainers and bosses**
 - [ ] **Soft level caps** (Ian, 2026-10-29; the standing rulings and `rulings-detail.md` hold the whole ruling). Its pieces:
