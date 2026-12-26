@@ -7,6 +7,7 @@ Every battle starts from the same savestate, so none can affect the next.
 """
 import os
 import re
+import signal
 import struct
 import sys
 from pathlib import Path
@@ -107,7 +108,10 @@ class Result:
     def __init__(self, raw, state, timed_out):
         self.state, self.timed_out = state, timed_out
         self.events, self.final_party = [], []
-        self._decode(raw)
+        try:
+            self._decode(raw)
+        except struct.error:
+            pass    # the log was taken while the game was still writing its last event, so that one is left out
 
     def _decode(self, raw):
         at = 0
@@ -246,6 +250,10 @@ class Runner:
     def __init__(self, build=BUILD, workdir="/tmp"):
         os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
         os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
+        # Every state the emulator loads counts as one more user of the sound,
+        # and its library stops the program at 255 of them. A sweep loads more
+        # than that, and a player that dies takes its battle with it.
+        os.environ.setdefault("SDL_ASSERT", "always_ignore")
         from desmume.emulator import DeSmuME
 
         xmap = (Path(build) / "main.nef.xMAP").read_text(errors="replace")
@@ -254,6 +262,9 @@ class Runner:
         self._translate()
         self.emu.set_savetype(5)
         self.emu.open(str(Path(build) / "pokeplatinum.us.nds"))
+        # The emulator's screen library catches the stop signal, so a sweep
+        # could wait for ever on a player it had already told to stop.
+        signal.signal(signal.SIGTERM, signal.SIG_DFL)
         self.emu.volume_set(0)
         for frame in range(3000):
             self.emu.cycle(False)
