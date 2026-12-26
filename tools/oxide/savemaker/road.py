@@ -19,7 +19,8 @@ class Road:
         self.events = world.events(name.upper())
         self.warps = {(w["x"], w["z"]) for w in self.events["warp_events"]}
         self.able = frozenset(self.field.can)
-        self.shut = set()           # (tile, way) that would not let us pass
+        self.shut = set()           # (tile, next tile, on a bridge or not) that would not let us pass
+        self.under = None           # the tile of a bridge the player is known to stand under
         self.used = set()           # doors of gates already walked through
         self.trod = []           # spots that answer a step, already tried
         self.fights, self.scenes = [], 0
@@ -48,9 +49,14 @@ class Road:
         return up
 
     def plan(self, goal):
-        """The tiles from here to the nearest tile of goal, or None."""
+        """The tiles from here to the nearest tile of goal, or None. Found on
+        the tile of a bridge and not walked there, the player is taken to
+        stand on it, and once every way off is shut, under it."""
         start = self.game.where()[1:]
-        for up in (True, False) if "BRIDGE" in self.kind(start) else (False,):
+        for up in (True, False) if "BRIDGE" in self.kind(start) and self.under != start else (False,):
+            self.levels = []
+            if not up and "BRIDGE" in self.kind(start) and self.under != start:
+                self.under, self.shut = start, {s for s in self.shut if not s[2]}
             came, line = {(start, up): None}, collections.deque([(start, up)])
             while line:
                 node = line.popleft()
@@ -59,14 +65,16 @@ class Road:
                     out = []
                     while came[node]:
                         out.append(node[0])
+                        self.levels.append(node[1])
                         node = came[node]
+                    self.levels = [node[1]] + self.levels[::-1]
                     return out[::-1]
                 near = list(self.field.steps(here))
                 near += [(here[0] + dx, here[1] + dz) for dx, dz in world.DIRS.values()
                          if (here[0] + dx, here[1] + dz) in self.warps & goal]
                 for there in near:
                     level = self.level(here, up, there)
-                    if level is not None and (there, level) not in came and (here, there) not in self.shut:
+                    if level is not None and (there, level) not in came and (here, there, up) not in self.shut:
                         came[there, level] = node
                         line.append((there, level))
         return None
@@ -267,8 +275,8 @@ class Road:
                 continue
             if way is None:
                 return False
-            for there in way:
-                at = self.game.where()[1:]
+            for n, there in enumerate(way):
+                at, up = self.game.where()[1:], self.levels[n]
                 step = next(w for w, (dx, dz) in STEP.items() if (there[0] - at[0]) * dx + (there[1] - at[1]) * dz > 0
                             and (dx == 0) == (there[0] == at[0]))
                 self.game.repel()
@@ -276,15 +284,17 @@ class Road:
                 far = abs(there[0] - at[0]) + abs(there[1] - at[1]) > 2         # over a ramp
                 if far or kind.startswith("BIKE_SLOPE") and step == "up":
                     if not self.climb(step, there):
-                        self.shut.add((at, there))
+                        self.shut.add((at, there, up))
                     break
                 self.ride(kind in required.BIKE and not kind.startswith("BIKE_SLOPE"))
                 if self.game.step(step, run=True):
+                    if self.game.where()[1:] == there and not self.levels[n + 1]:
+                        self.under = there
                     if not self.game.free() or self.game.where()[1:] != there:
                         break
                     continue
                 if self.game.free() and (not self.use() or (at, there) in self.tried):
-                    self.shut.add((at, there))          # nothing to use, or it was used and the way is still shut
+                    self.shut.add((at, there, up))          # nothing to use, or it was used and the way is still shut
                 self.tried.add((at, there))
                 break
         return False
