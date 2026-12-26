@@ -1558,7 +1558,7 @@ Common_1EE1:
     ReleaseAll
     Return
 Common_1F05:
-    SetRepelSteps 150
+    SetRepelSteps 200
     RemoveItem ITEM_SUPER_REPEL, 1, SCRIPT_LOCAL_VARS_START
     BufferPlayerName 0
     BufferItemName 1, ITEM_SUPER_REPEL

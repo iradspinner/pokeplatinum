@@ -110,23 +110,13 @@ VeilstoneStore4F_DeliveryManTVTurnsItselfOn:
     End
 
 VeilstoneStore4F_TopDecorVendor:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Common_VendorGreeting
-    CloseMessageWithoutErasing
-    PokeMartDecor MART_DECOR_ID_VEILSTONE_4F_UP
-    ReleaseAll
+    @ The Underground is closed in Oxide (Ian, 2026-09-27), and these goods
+    @ only go into a Secret Base, so nothing on this floor is sold.
+    NPCMessage VeilstoneStore4F_Text_OnlyOnDisplay
     End
 
 VeilstoneStore4F_BottomDecorVendor:
-    PlaySE SE_CONFIRM_sseq_3
-    LockAll
-    FacePlayer
-    Common_VendorGreeting
-    CloseMessageWithoutErasing
-    PokeMartDecor MART_DECOR_ID_VEILSTONE_4F_DOWN
-    ReleaseAll
+    NPCMessage VeilstoneStore4F_Text_OnlyOnDisplay
     End
 
 VeilstoneStore4F_Directory:
