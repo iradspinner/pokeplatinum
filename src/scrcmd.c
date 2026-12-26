@@ -449,6 +449,7 @@ static BOOL ScrCmd_RaiseLevelCap(ScriptContext *ctx);
 static BOOL ScrCmd_GauntletStepOnLine(ScriptContext *ctx);
 static BOOL ScrCmd_GauntletIsOpen(ScriptContext *ctx);
 static BOOL ScrCmd_GetHiddenTeam(ScriptContext *ctx);
+static BOOL ScrCmd_GetSaveRoll(ScriptContext *ctx);
 static BOOL ScrCmd_GetCharonDigit(ScriptContext *ctx);
 static BOOL ScrCmd_HealLivingParty(ScriptContext *ctx);
 static BOOL ScrCmd_SetNuzlockeRules(ScriptContext *ctx);
@@ -7199,6 +7200,19 @@ static BOOL ScrCmd_GetHiddenTeam(ScriptContext *ctx)
     const TrainerInfo *trainerInfo = SaveData_GetTrainerInfo(ctx->fieldSystem->saveData);
 
     *destVar = (TrainerInfo_ID(trainerInfo) >> 16) & 1;
+    return FALSE;
+}
+
+// Platinum Oxide: a number from 0 to count - 1 that a save keeps, so a reset before a
+// random gift gives the same one again (Marley's Mint). It reads the same hidden half of
+// the ID, stirred first so that it says nothing about which hidden team the save meets.
+static BOOL ScrCmd_GetSaveRoll(ScriptContext *ctx)
+{
+    u16 count = ScriptContext_GetVar(ctx);
+    u16 *destVar = ScriptContext_GetVarPointer(ctx);
+    u32 hidden = TrainerInfo_ID(SaveData_GetTrainerInfo(ctx->fieldSystem->saveData)) >> 16;
+
+    *destVar = ((hidden * LCRNG_MULTIPLIER + LCRNG_INCREMENT) >> 16) % count;
     return FALSE;
 }
 

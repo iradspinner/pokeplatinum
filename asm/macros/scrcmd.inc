@@ -5381,6 +5381,39 @@
     .short \destVar
     .endm
 
+    /* Platinum Oxide: opens the Battle Frontier's picking screen for a story
+       battle of three Pokemon each, or fewer if fewer can fight. Read the
+       answer with GetPickedPokemon once it closes. */
+    .macro PickPokemonForBattle
+    .short SCRCMD_PICKPOKEMONFORBATTLE
+    .endm
+
+    /* Platinum Oxide: sets \destVar to the Pokemon just picked, for
+       StartPickedTagBattle, or to 0 if the player cancelled. */
+    .macro GetPickedPokemon destVar
+    .short SCRCMD_GETPICKEDPOKEMON
+    .short \destVar
+    .endm
+
+    /* Platinum Oxide: StartTagBattle with only the Pokemon in \picks on the
+       player's side. The others stay out, and the party is whole again
+       afterwards. */
+    .macro StartPickedTagBattle partnerTrainer, enemyTrainer1, enemyTrainer2, picks
+    .short SCRCMD_STARTPICKEDTAGBATTLE
+    .short \partnerTrainer
+    .short \enemyTrainer1
+    .short \enemyTrainer2
+    .short \picks
+    .endm
+
+    /* Platinum Oxide: sets \destVar to a number from 0 to \count - 1 that is
+       fixed when the save is started, as GetHiddenTeam's is. */
+    .macro GetSaveRoll count, destVar
+    .short SCRCMD_GETSAVEROLL
+    .short \count
+    .short \destVar
+    .endm
+
 #ifdef OXIDE_TESTKIT
     /* Platinum Oxide test kit only (make testkit): puts the Pokemon in
        \partySlot into \form. Rotom takes the game's own form change, which
