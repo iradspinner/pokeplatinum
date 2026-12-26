@@ -1440,10 +1440,13 @@ def catch_up(runs, at, procs):
     legs to come, a fight to a process."""
     every = [[c for a, c in r.catches.items() if a not in r.dead and a not in r.gone] for r in runs]
     single = lambda leg: [n for n in leg[1] if fights()[n]["single"]]
-    short = lambda n: {i: c for i, c in wants(every, n).items() if i not in (kept(n) if os.path.exists(paper_path(n)) else {})}
+
+    def short(n):
+        have = kept(n) if os.path.exists(paper_path(n)) else {}
+        return {i: c for i, c in wants(every, n).items() if i not in have}
     if not any(short(n) for n in single(legs()[at])):
         return
-    todo = [(n, short(n)) for leg in legs()[at:] for n in single(leg)][:3 * procs]
+    todo = [(n, short(n)) for n in [n for leg in legs()[at:] for n in single(leg)][:3 * procs]]
     with plplan.fork_pool(procs, 1) as p:
         for _ in p.imap(_paper_job, [x for x in todo if x[1]]):
             pass
