@@ -9,7 +9,7 @@ All on 2026-12-22.
 - The restaurant, whose door is on Valor Lakefront, stays closed until the Galactic story is over. It then offers a one-time meal fight for a Mint, and a chef's special: a very hard double at about level 66 to 67, hard even right before the Elite Four. His later word that day set it at 68 to 69, with no honour cap.
 - One meal for the whole run. There are five dishes, one a flavor, each with its own team. The Mint is random within its flavor: the player knows which stat goes up, not which goes down.
 - The chef's special is "Slow food", and its prize is the Leftovers. The ball that held them in Victory Road is gone.
-- Mints and Bottle Caps come from optional bosses only: one random Mint from Dahlia, one from the meal, and three Bottle Caps from Argenta. Every other one left the game, because they make every run's Pokemon the same.
+- Mints and Bottle Caps come from optional bosses only: one random Mint from Dahlia, one from the meal, and three Bottle Caps from Argenta (and since 2026-12-25 one that raises Speed from Marley). Every other one left the game, because they make every run's Pokemon the same.
 
 ## How it works
 

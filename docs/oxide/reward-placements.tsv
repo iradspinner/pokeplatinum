@@ -155,7 +155,7 @@ ITEM_TM27	1	trainer	Galactic	MAP_HEADER_ROUTE_225			TRAINER_ACE_TRAINER_QUINN		R
 ITEM_TM70	1	trainer	Galactic	MAP_HEADER_ROUTE_225			TRAINER_ACE_TRAINER_DEANNA		Outrage, strong since the rework (140, one turn, half as recoil): one copy, a second reward from Ace Trainer Deanna in Galactic's split, the first its power allows (Ian, 2026-10-07)
 ITEM_TM86	2	trainer	Galactic	MAP_HEADER_ROUTE_226			TRAINER_BIRD_KEEPER_GENEVA		Grass Knot, utility; an optional trainer late in the game; reading 2.8
 ITEM_TM87	1	trainer	Galactic	MAP_HEADER_ROUTE_227			TRAINER_ACE_TRAINER_MIKAYLA		Swagger, strong; an optional trainer late in the game; reading 2.7
-ITEM_ABILITY_PATCH	1	trainer	Galactic	MAP_HEADER_ROUTE_228			TRAINER_ACE_TRAINER_JOSE		the game's one Ability Patch, a second reward from a six-Pokemon optional fight (Ian, 2026-10-13: in the Battle Zone)
+ITEM_ABILITY_PATCH	1	trainer	Galactic	MAP_HEADER_ROUTE_228			TRAINER_ACE_TRAINER_JOSE		the first of the game's two Ability Patches, Palmer giving the other (Ian, 2026-12-25), a second reward from a six-Pokemon optional fight (Ian, 2026-10-13: in the Battle Zone)
 ITEM_TM64	1	trainer	Galactic	MAP_HEADER_ROUTE_228			TRAINER_ACE_TRAINER_JOSE		Play Rough, strong; an optional trainer late in the game; reading 3.2
 ITEM_TM60	2	trainer	Galactic	MAP_HEADER_ROUTE_229			TRAINER_RANGER_DESHAWN		Drain Punch, utility; an optional trainer late in the game; reading 2.9
 ITEM_TM92	2	trainer	Galactic	MAP_HEADER_ROUTE_229			TRAINER_ACE_TRAINER_DANA		Trick Room, utility; an optional trainer late in the game; reading 2.7

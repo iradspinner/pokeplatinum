@@ -469,7 +469,7 @@ Each is optional (the census reads it as avoidable or off the story path) and gi
 | Metronome | Candice | Galactic Grunt | Lake Valor Drained | 2.3 |
 | Ring Target | Candice | Ace Trainer Blake | Route 216 | 2.4 |
 | Ability Shield | Candice | Skier Lexie | Route 217 | 2.4 |
-| Ability Patch | Galactic | Ace Trainer Jose | Route 228 | the game's one Ability Patch, a second reward from a six-Pokemon optional fight (Ian, 2026-10-13: in the Battle Zone) |
+| Ability Patch | Galactic | Ace Trainer Jose | Route 228 | the first of the game's two Ability Patches, Palmer giving the other (Ian, 2026-12-25), a second reward from a six-Pokemon optional fight (Ian, 2026-10-13: in the Battle Zone) |
 | Flame Orb | Volkner | Rich Boy Trey | Route 222 | held item, for his Luxray's line, which has Guts (Ian, 2026-12-22: late game) |
 | Pixie Plate | Volkner | Beauty Nicola | Route 222 | 2.3 |
 | Toxic Orb | Barry | Veteran Clayton | Victory Road 2F | held item, for his Lickilicky's line, which has Poison Heal (Ian, 2026-12-22: late game) |

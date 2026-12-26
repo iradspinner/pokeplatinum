@@ -250,7 +250,7 @@ The rules are in `.claude/rules/moves-and-learnsets.md`; this is where they come
 | Date | What | Source |
 |---|---|---|
 | 2026-09-20 | A third slot for every species, the Ability Patch as the player's route to it, and a script flag that lets chosen encounters roll it. A species with one ability stays single, and the 228 duplicated second slots wait for a larger ability pass | Recorded: `phase4-engine-change-answers.md`, answer 5 |
-| 2026-09-26 | The player never sets, changes or ends weather. Exactly one Ability Patch exists, and it may give a weather ability. Drizzle on Pelipper and Drought on Torkoal are for trainers' Pokemon only | Recorded: `staples-survey.md`, answers 6 and 9 |
+| 2026-09-26 | The player never sets, changes or ends weather. Exactly one Ability Patch exists (two since 2026-12-25, when Ian gave Palmer the second), and it may give a weather ability. Drizzle on Pelipper and Drought on Torkoal are for trainers' Pokemon only | Recorded: `staples-survey.md`, answers 6 and 9 |
 | 2026-09-27 | Those two go in the hidden slot, and no gift, egg or scripted battle may hand them out | Recorded: `tracker-archive.md`, "Pelipper's hidden ability" |
 | 2026-09-29 | Weather abilities in obtainable lines' regular slots move to the hidden slot, so trainers keep their weather teams | Recorded: `archive/standing-rulings-2026-12-21.md` |
 | 2026-09-29 | The buff review: keep a useful vanilla ability beside the new one, and junk left in a regular slot is an oversight. Named hidden abilities became regular ones (Sylveon's Pixilate, Talonflame's Gale Wings, Toucannon's Sheer Force) | Recorded: `tracker-archive.md`, "The blind buff review's findings", and commit a81aaf623 |

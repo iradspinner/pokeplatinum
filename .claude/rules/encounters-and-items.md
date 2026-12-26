@@ -72,7 +72,8 @@ Ian's standing rulings, as they hold today.
   split.
 - **Mints and Bottle Caps come from optional bosses only**, because they make
   every run's Pokemon the same: one random Mint from Dahlia, one from the
-  restaurant's meal, and three Bottle Caps from Argenta. No Gold Bottle Cap is
+  restaurant's meal, one that raises Speed from Marley (Ian, 2026-12-25), and
+  three Bottle Caps from Argenta. No Gold Bottle Cap is
   obtainable. Placing another needs Ian's word.
 - A trainer's reward, held item or TM, is given automatically straight after
   the win, not on talking to the trainer again.

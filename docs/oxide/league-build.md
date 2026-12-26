@@ -10,7 +10,7 @@ So the teams of Volkner, Aaron, Bertha, Flint and Lucian wait for Ian and are un
 
 What waits for another day, by his choice:
 
-- Palmer's sets, which are a first draft for his six, and his prize. He gives nothing today.
+- Palmer's sets, which are a first draft for his six, which he may still change. His prize is an Ability Patch (Ian, 2026-12-25).
 - The tag's two halves use ideas he may want for his own Volkner and Flint: electric Pokemon that boost and hit, and a sun team. If he does, his fights win and the tag changes.
 
 ## One six for the whole League
@@ -99,7 +99,7 @@ Three moves differ from the plan. Greninja has Spikes, since Barry's own team ha
 
 He stands at the mouth of Route 224, the last optional boss before the Elite Four, cap 71. Once Barry is beaten in the League's Pokemon Center, he says where his father is, and the Collector who blocks the side door in Victory Road 1F is gone. Behind the door are three rooms, with Marley as the player's partner and fourteen Trainers in the middle one, and then the route.
 
-Palmer asks before the fight, as the other Frontier Brains do. Until the player is Champion he turns them back at the two-tile neck just north of him, so the rest of the route, its eight Trainers, its grass and the stone tablet stay after the game. Neither the neck nor the door needs a new flag in the save. The three rooms' wild Pokemon now count in Barry's split, as part of Victory Road's one catch.
+Palmer asks before the fight, as the other Frontier Brains do. Until he is beaten he turns the player back at the two-tile neck just north of him. Beaten, he gives an Ability Patch and the road to the stone tablet opens (Ian, 2026-12-25, [marley-build.md](marley-build.md); before that it stayed shut until the player was Champion). Neither the neck nor the door needs a new flag in the save. The three rooms' wild Pokemon now count in Barry's split, as part of Victory Road's one catch.
 
 | Pokemon | Lv | Item | Ability | Nature | Moves |
 |---|---:|---|---|---|---|
@@ -227,4 +227,4 @@ Ace Trainers Omar, Henry, Mariah and Sydney keep their teams, but Mariah's Duskn
 | Black Belt Eddie | Breloom 70 (Focus Sash, Technician): Spore, Mach Punch, Bullet Seed, Rock Tomb; Annihilape 70 (Leftovers, Defiant): Rage Fist, Drain Punch, Bulk Up, Rock Slide; Infernape 70 (Life Orb, Iron Fist): Fake Out, Close Combat, Fire Punch, Mach Punch |
 | Veteran Terrell | Parasect 69 (Occa Berry, Dry Skin): Spore, Leech Life, Seed Bomb, Knock Off; Magmortar 70 (Expert Belt, Flame Body): Heat Wave, Thunderbolt, Focus Blast, Psychic; Rhyperior 70 (Passho Berry, Solid Rock): Hammer Arm, Rock Slide, Ice Punch, Megahorn |
 
-Marley: Weavile 69 (Expert Belt): Fake Out, Ice Punch, Knock Off, Brick Break; Starmie 69 (Life Orb): Surf, Psychic, Thunderbolt, Ice Beam; Arcanine 70 (Sitrus Berry): Extreme Speed, Flare Blitz, Crunch, Wild Charge
+Marley fights the player first, with a team of six (Ian, 2026-12-25, [marley-build.md](marley-build.md)). As the partner Marley has: Weavile 69 (Expert Belt): Fake Out, Ice Punch, Knock Off, Brick Break; Starmie 69 (Life Orb): Surf, Psychic, Thunderbolt, Ice Beam; Arcanine 70 (Sitrus Berry): Extreme Speed, Flare Blitz, Crunch, Wild Charge
