@@ -38,7 +38,6 @@ from . import analysis as A
 from . import calc_export
 from . import calc_trainers
 from . import canon
-from . import coverage
 from . import companion
 from . import dex
 from . import docview
@@ -1584,8 +1583,6 @@ def main(argv=None):
     # The pair finder takes a few seconds the first time; doing it now, on
     # the side, keeps the first trainer list quick.
     threading.Thread(target=trainers.warm, daemon=True).start()
-    # So are the coverage tables' scopes, one per split (coverage.py).
-    threading.Thread(target=coverage.warm, daemon=True).start()
     # The Tables tab's items walk the whole map, about half a minute.
     threading.Thread(target=areaitems.warm, daemon=True).start()
     threading.Thread(target=AI_LOOKUP.warm, daemon=True).start()
