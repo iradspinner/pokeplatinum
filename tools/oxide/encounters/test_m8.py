@@ -48,7 +48,7 @@ def check_species(results):
 
     results.append(("evolutions carry their method and level",
                     pokedex.load(root, "SPECIES_LITTEN")["evolutions"]
-                    == [{"method": "LEVEL", "level": 16, "item": None,
+                    == [{"method": "LEVEL", "level": 16, "item": None, "move": None,
                          "into": "SPECIES_TORRACAT", "partner": None, "form": False}], ""))
     # The result is the last species an entry names: Mantyke's party method
     # names Remoraid first, which the tool read as its evolution until
@@ -60,6 +60,12 @@ def check_species(results):
                     and any(e["partner"] == "SPECIES_REMORAID" for e in mantyke)
                     and dex.line_of(root, "SPECIES_REMORAID") != dex.line_of(root, "SPECIES_MANTYKE"),
                     str(mantyke)))
+    # The page names the move an evolution asks for, and every way in: until
+    # 2026-12-25 Tangrowth read "knowing a set move" and its level was left out.
+    tangela = pokedex.load(root, "SPECIES_TANGELA")["evolutions"]
+    results.append(("an evolution by a known move names it, beside the line's other way in",
+                    sorted((e["level"] or 0, e["move"]) for e in tangela) == [(0, "ANCIENT_POWER"), (35, None)],
+                    str(tangela)))
     # Feebas's Beauty of 170 is a condition, not a level; until 2026-09-27
     # every EVO_LEVEL number read as a level, and Milotic as reached at 170.
     feebas = pokedex.load(root, "SPECIES_FEEBAS")["evolutions"]
