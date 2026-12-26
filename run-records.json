@@ -1,6 +1,6 @@
 {
  "day": "2026-12-26",
- "line": "The one battle was recorded.",
+ "line": "The one battle was recorded. The last save has no copy.",
  "counts": {
   "before": 0,
   "battles": 1,
@@ -13,6 +13,6 @@
    "box": 0,
    "turns": 0
   },
-  "save_copied": true
+  "save_copied": false
  }
 }
