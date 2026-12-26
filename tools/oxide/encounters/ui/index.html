@@ -10,6 +10,7 @@
 <script src="theme.js"></script>
 <script src="typechart.js" defer></script>
 <script src="aiflags.js"></script>
+<script src="weather.js"></script>
 <style>
 /* A cold instrument, not a dashboard. Every colour comes from theme.css, where
    each hue has one meaning: teal is probability mass, pink is place, gold is
@@ -381,6 +382,7 @@ tr.got .spname { font-weight: 600; }
 .trrow .nm { grid-column: 1 / -1; overflow-wrap: anywhere; font-weight: 600; }
 .trrow .nm .ver { display: block; font-weight: 400; font-size: 14px; color: var(--dim); }
 .trrow .party { grid-column: 1 / -1; display: flex; }
+.trrow .skies { grid-column: 1 / -1; margin: 2px 0; } .trrow .sky { font-size: 13px; padding: 0 7px 0 4px; } .trrow .sky svg { width: 14px; height: 14px; }
 .trrow .trscore { color: var(--act); font-family: var(--mono); display: inline-block;
   min-width: 2.4em; text-align: right; }
 /* A score whose team has changed since reads faint and struck through. */
@@ -2974,6 +2976,7 @@ function testRow() {
       <span><span class="tag test" title="Not in the game: a team of your own to try an idea on">yours</span>
         <span class="num sub" title="The team's highest level, and the split's level cap">${
           Math.max(0, ...party.map(m => m.level || 0))}${d.cap ? " / " + d.cap : ""}</span></span>
+      ${rowWeather({ weather: (d.weather || [])[0] })}
       <span class="party">${party.map(m => icon(m.species)).join("")}</span></div>`;
 }
 
@@ -3159,6 +3162,11 @@ function pairHow(p) {
 }
 
 
+const rowWeather = r => {
+  const chips = weatherChips(r.weather, true);
+  return chips && `<span class="skies">${chips}</span>`;
+};
+
 function trainerRow(r, sub) {
   return `
     <div class="trrow${sub ? " sub" : ""}${r.stem === TRSEL && !TRPAIR ? " on" : ""}" data-tr="${r.stem}">
@@ -3167,6 +3175,7 @@ function trainerRow(r, sub) {
         r.version ? `<span class="ver" title="Which version of the fight this is">${esc(r.version)}</span>` : ""}</span>
       <span>${sub ? "" : splitTag(r.split)} <span class="num sub" title="The team's highest level, and the split's level cap">${
         r.top}${r.cap ? " / " + r.cap : ""}</span>${rateNum(r)}</span>
+      ${rowWeather(r)}
       <span class="party">${r.party.map(m => icon(m.species)).join("")}</span>
     </div>`;
 }
@@ -3181,6 +3190,7 @@ function pairRow(p) {
       <span><span class="tag" title="${esc(pairHow(p))}">double</span>${pairPartners(p)
         ? ` <span class="tag partner" title="${esc(pairPartners(p))} fights beside you, so it is two teams against two">with ${esc(pairPartners(p))}</span>` : ""} ${splitTag(p.split)} <span class="num sub" title="The higher of the two teams' highest levels, and the split's level cap">${
         p.top}${p.cap ? " / " + p.cap : ""}</span>${rateNum(p)}</span>
+      ${rowWeather(p)}
       <span class="party">${p.parties.map(party => party.map(m => icon(m.species)).join("")).join(
         '<span class="pairgap" title="and"></span>')}</span>
     </div>${open ? p.members.map(m => trainerRow(m, true)).join("") : ""}`;
@@ -3373,6 +3383,7 @@ async function runPreview() {
         if (p) onSide(i, Object.assign(p.detail ? { detail: p.detail } : {},
                                       { findings: p.findings }));
       });
+      if (out.weather) TRPAIR.info.weather = out.weather;
       drawTrainer();
       return;
     } else {
@@ -3726,6 +3737,7 @@ function drawPair() {
       info.maps.length ? ", " + esc(info.maps.map(mapName).join(", ")) : ""}. Save writes both teams,
       or neither if either has an error. Click into a team to work on it.</p>
     ${partnerLines(info.partner_teams || [])}
+    ${weatherLine(info.weather)}
     ${sheets.join("")}
     ${TR_TAIL}`;
   restoreMenus(menus);
@@ -3733,6 +3745,13 @@ function drawPair() {
   drawTrainerRight();
   if (focus && /^tr\d-/.test(focus) && document.getElementById(focus))
     document.getElementById(focus).focus();
+}
+
+// One line for a trainer met one way, or whose fights all open alike; else one
+// for each way of meeting them.
+function trainerWeather(ways) {
+  const lines = ways.map(w => weatherLine(w)), one = new Set(lines).size === 1;
+  return one ? lines[0] : ways.map(w => weatherLine(w, w.beside.length ? `with ${w.beside.join(" and ")}` : "alone")).join("");
 }
 
 function drawTrainer() {
@@ -3750,6 +3769,7 @@ function drawTrainer() {
       : "Not placed in a split, so it has no level cap."}${TREDIT.double_battle ? ""
       : ` ${TR_FIGHT}`}
       ${TRAINERS.rows.some(r => r.stem === d.stem) ? `<button data-totest title="Its team goes to the Test Trainer, where you can change it without touching the game">Try changes on the Test Trainer</button>` : ""}</p>`}
+    ${trainerWeather(d.weather || [])}
     ${findingsList()}
     <div class="sheet">${sheetHtml()}</div>
     ${TR_TAIL}`;

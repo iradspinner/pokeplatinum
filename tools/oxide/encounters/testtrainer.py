@@ -28,6 +28,7 @@ import time
 
 from . import alpha
 from . import calc_trainers
+from . import fightweather
 from . import model
 from . import runrecords
 from . import savewatch
@@ -140,7 +141,8 @@ def text(root, kept=None):
     flags = ", ".join(f[len("AI_FLAG_"):].replace("_", " ").capitalize() for f in data.get("ai_flags") or []) or "none"
     out = [f"Test Trainer, in the place of {place['label']}" + (f" ({place['version']})" if place["version"] else "")
            + f": {place['split']}'s split, cap {place['cap']}, {'double' if data.get('double_battle') else 'single'} battle",
-           f"AI flags: {flags}"]
+           f"AI flags: {flags}",
+           f"Opens in: {fightweather.text(fightweather.trainer(root, STEM, data, kept['place'])) or 'no weather or room'}"]
     for m, (species, s) in zip(data["party"], calc_trainers.build_trainer(root, STEM, data)):
         out.append(f"{species} {s['level']} @ {alpha.item_label(root, m['item']) if s.get('item') else 'nothing'}, {s['ability']}, {s['nature']}, "
                    f"IVs {s['ivs']['hp']}: {', '.join(s['moves'])}")

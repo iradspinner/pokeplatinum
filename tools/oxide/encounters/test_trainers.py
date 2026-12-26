@@ -228,6 +228,8 @@ def check_test_trainer(results, root):
         refused = ask(do="keep", data=bad)[1]
         held = get(port, f"/api/trainer/{TEST}")[1]
         placed = ask(do="place", stem="leader_volkner")[1]
+        rainy = ask(do="place", stem="leader_wake")[1]
+        tricky = ask(do="place", stem="commander_saturn_galactic_hq")[1]["detail"]
         nobody = ask(do="copy", stem="leader_byron_rematch")[0]     # refused
         back = ask(do="back")[1]["detail"]
     finally:
@@ -247,6 +249,9 @@ def check_test_trainer(results, root):
                     placed["detail"]["split"] == "Volkner" and "Metagross" in placed["text"]
                     and "Leader Volkner" in placed["text"] and nobody == 400
                     and back["test"]["place"] == "leader_roark", str(nobody)))
+    opens = [[o["kind"] for w in d["weather"] for o in w["opens"]] for d in (rainy["detail"], tricky)]
+    results.append(("it opens in the weather and the room of the trainer it stands in for, and its text says so",
+                    opens == [["Rain"], ["Trick Room"]] and "Opens in: Rain" in rainy["text"], str(opens)))
 
 
 def check_sending(results, root):

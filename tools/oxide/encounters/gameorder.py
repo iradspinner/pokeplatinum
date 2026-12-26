@@ -115,7 +115,8 @@ def trainers(root):
                 teams.append([dict(m, moves=s["moves"], ability=s["ability"])
                               for m, (_name, s) in zip(version["team"], sets)])
             out.append({"split": split, "place": place["zone"], "key": t["key"], "name": t["name"],
-                        "kind": t["kind"], "required": t["required"], "teams": teams})
+                        "kind": t["kind"], "required": t["required"], "teams": teams,
+                        "constants": [v["constant"] for v in t["teams"]]})
     return out
 
 
@@ -130,6 +131,7 @@ def mandatory_fights(root):
         fought = [rows[k] for k in ([x["boss"]] if "boss" in x else x["trainers"]) if k in rows]
         if fought:
             out.append({"split": x["split"], "place": fought[0]["place"], "kind": fought[0]["kind"],
+                        "constants": [c for t in fought for c in t["constants"]],
                         "name": " and ".join(t["name"] for t in fought), "either": x.get("either")})
     return out
 
@@ -216,7 +218,7 @@ def who(root, name):
         for team in t["teams"]:
             members += [m for m in team if matches(m) and m not in members]
         if members:
-            uses.append({**{k: t[k] for k in ("split", "place", "name", "kind", "required")}, "members": members})
+            uses.append({**{k: t[k] for k in ("split", "place", "name", "kind", "required", "constants")}, "members": members})
     out = {"kind": kind, "name": shown, "uses": uses, "trainers": sum(fought.values()),
            "mandatory": sum(u["required"] for u in uses),
            "splits": {s: [sum(u["split"] == s for u in uses), n] for s, n in fought.items()}}
@@ -292,6 +294,14 @@ def _need(t):
         else "mandatory" if t["required"] else "optional"
 
 
+def _weather(root, constants):
+    """", opens in Rain (Route 215)" for a fight that opens in a weather or a
+    room, "" for the rest."""
+    from . import fightweather      # it reads this module's play order
+    words = fightweather.line(root, [alpha._stem(c) for c in constants])
+    return f", opens in {words}" if words else ""
+
+
 def print_who(root, got):
     n, total = len(got["uses"]), got["trainers"]
     print(f"{got['name']} ({got['kind']}): {n} of {total} trainers ({n / total:.1%}), {got['mandatory']} mandatory.")
@@ -303,7 +313,7 @@ def print_who(root, got):
             continue
         print(f"\n{split}: {used} of {fought}")
         for u in (u for u in got["uses"] if u["split"] == split):
-            print(f"  {u['place']}: {u['name']} ({_need(u)})")
+            print(f"  {u['place']}: {u['name']} ({_need(u)}{_weather(root, u['constants'])})")
             for m in u["members"]:
                 item = f" @ {alpha.item_label(root, m['item'])}" if m["item"] not in (None, "ITEM_NONE") else ""
                 print(f"      {m['label']} {m['level']}{item}, {m['ability']}: {', '.join(m['moves'])}")
@@ -339,12 +349,12 @@ def print_list(root, only=None):
             print("Mandatory fights, in order:")
         for n, f in enumerate(mine, 1):
             either = " (one of two ways through)" if f["either"] else ""
-            print(f"  {n:2}. {f['name']}, {f['place']}{' (boss)' if f['kind'] == 'boss' else ''}{either}")
+            print(f"  {n:2}. {f['name']}, {f['place']}{' (boss)' if f['kind'] == 'boss' else ''}{either}{_weather(root, f['constants'])}")
         for s, z in places(root):
             if s != split:
                 continue
             print(f"\n  {z['zone']}")
-            lines = [("Trainers", [f"{t['name']} ({_need(t)})" for t in _trainers_in(z)]),
+            lines = [("Trainers", [f"{t['name']} ({_need(t)}{_weather(root, [v['constant'] for v in t['teams']])})" for t in _trainers_in(z)]),
                      ("Items", [p["label"] for p in z["pickups"] if p["item"]]),
                      ("Given", [g["label"] for g in z["gifts"] if g["item"]]),
                      ("Prizes", [r["label"] for t in _trainers_in(z) for r in t["rewards"]]),

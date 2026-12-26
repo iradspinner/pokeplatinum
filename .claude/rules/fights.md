@@ -37,6 +37,10 @@ running or changing the scorer.
 
 ## Designing a team
 
+- Buck's Torkoal, the partner's lead in Stark Mountain's second room, puts every
+  fight there in harsh sun, over Ace Trainer Stefan's sandstorm. Leave it as it
+  is (Ian, 2026-12-26). Why: Buck's sun is part of his own team, and Stefan's
+  fight is optional.
 - Difficulty sits at about 6/10 of Platinum Kaizo (estimate). Bosses keep Kaizo's
   structure at reduced lethality. An ordinary trainer carries one idea, is
   genuinely dangerous, and has 3 to 5 Pokemon (estimate), sizes varying: up to 6
