@@ -8,6 +8,7 @@ import json
 import os
 import sys
 import tempfile
+import types
 
 from . import plgoal3 as goal, plrun, plwhole as w, pool
 
@@ -40,6 +41,16 @@ def the_fights():
     early = [f["slug"] for f, lvl in zip(fights, levels)
              if f["role"] == "prize" and lvl < min(w._ace(f) + 2, pool.caps()[f["split"]])]
     check("a prize trainer waits until the level cap is over its ace", not early, str(early[:3]))
+    gyms = {s: [f for f in fights if f["role"] == "gym" and f["split"] == s] for s in pool.SPLITS}
+    check("a gym's trainers stand right before their Leader", all(
+        fights[fights.index(g[-1]) + 1]["slug"] == s.lower() for s, g in gyms.items() if g), {s: len(g) for s, g in gyms.items() if g})
+    check("and every one that is said to be in the way is in a gym",
+          {f["slug"] for f in fights if f.get("in_the_way")} == {c[len("TRAINER_"):].lower() for c in w.IN_THE_WAY})
+    run, easy, hard = types.SimpleNamespace(prizes=True), {"won": 1, "faints": 0}, {"won": 0.5, "faints": 3}
+    way, off = {"role": "gym", "in_the_way": True}, {"role": "gym", "in_the_way": False}
+    check("nobody walks past one in the way, however hard", not any(w.passes(run, way, hard, g) for g in ("way", "cheap", "all")))
+    check("the others are left alone unless asked for", [w.passes(run, off, m, g) for g in ("way", "cheap", "all") for m in (easy, hard)]
+          == [True, True, False, True, False, False])
 
 
 def the_catches():

@@ -81,6 +81,19 @@ ROLES = os.path.join(data.ROOT, "docs", "oxide", "trainer-roles.tsv")
 TRAVELLERS = {"TRAINER_DUMMY_155": "Gardenia", "TRAINER_DUMMY_150": "Galactic", "TRAINER_DUMMY_149": "Volkner",
               "TRAINER_DUMMY_158": "Volkner", "TRAINER_DUMMY_165": "Volkner"}
 FREE = "barry_1"            # a loss there costs nothing
+# Gym trainers stand in no list of story fights (Ian left them out of the count
+# of mandatory ones, 2026-10-29). The roles table has all but Eterna's three,
+# whom the flower clock makes the player beat.
+ETERNA_GYM = ("TRAINER_LASS_CAROLINE", "TRAINER_AROMA_LADY_JENNA", "TRAINER_AROMA_LADY_ANGELA")
+# Those no way through the gym avoids. Found by walking each gym as the engine
+# does, with its moving parts, slopes and lines of sight (2026-12-25). One who
+# turns about can be slipped past while looking away, so counts as avoided.
+IN_THE_WAY = {*ETERNA_GYM, "TRAINER_BLACK_BELT_RAFAEL",
+              "TRAINER_TUBER_JACKY", "TRAINER_SAILOR_DAMIAN", "TRAINER_TUBER_CAITLYN", "TRAINER_SAILOR_SAMSON",
+              "TRAINER_BLACK_BELT_DAVID", "TRAINER_BLACK_BELT_RICKY", "TRAINER_WORKER_GERARDO",
+              "TRAINER_ACE_TRAINER_CESAR", "TRAINER_ACE_TRAINER_BREANNA",
+              "TRAINER_SCHOOL_KID_TIERA", "TRAINER_SCHOOL_KID_FORREST", "TRAINER_GUITARIST_JERRY",
+              "TRAINER_ACE_TRAINER_DESTINY", "TRAINER_GUITARIST_PRESTON", "TRAINER_ACE_TRAINER_ZACHERY"}
 LEAGUE = "the League"
 
 # How far the player looks ahead at each decision, and whether it has practised
@@ -139,6 +152,19 @@ def where(split, constants):
     return min(at) if at else (goal.START if known else None)
 
 
+@functools.lru_cache(maxsize=None)
+def gym(split):
+    """The constants of the trainers in this split's gym. Platinum keeps the
+    maps of Diamond's Hearthome Gym, which no door leads to."""
+    out = list(ETERNA_GYM) if split == "Gardenia" else []
+    with open(ROLES) as fh:
+        for line in fh:
+            r = line.split("\t")
+            if r[0] == split and "_GYM" in r[3] and "_DP_GYM" not in r[3]:
+                out.append(r[1])
+    return out
+
+
 def _roles():
     """[(split, constant, role, section)] of the trainers who guard a prize
     or stand in a gauntlet."""
@@ -154,11 +180,12 @@ def _roles():
 @functools.lru_cache(maxsize=None)
 def fights():
     """[{"slug", "name", "split", "role" ("boss", "ordinary", "optional
-    boss", "prize"), "row" (as plgoal3's rows), "single", "way" (of the two up
+    boss", "prize", "gym"), "row" (as plgoal3's rows), "single", "way" (of the two up
     Mt. Coronet), "section", "place"}] in the order a run meets them. A prize
     trainer stands before the first fight of its split that is as far along
     the walk, and waits until the level cap is two levels over its ace, or as
-    high as the split lets it go: nobody has to fight it earlier."""
+    high as the split lets it go: nobody has to fight it earlier. The gym's
+    trainers ("gym") stand right before their Leader."""
     rows = {tuple(sorted(r["ids"])): r for r in goal.all_rows()}
     by_slug = {r["slug"]: r for r in goal.all_rows()}
     ox, known = data.oxide_trainers(), {c: s for _p, c, role, s in _roles() if role == "gauntlet"}
@@ -200,6 +227,8 @@ def fights():
             at = next((i for i, g in enumerate(here) if goal.closes(g["row"]) or
                        (g["place"] is not None and g["place"] >= far and _cap(here, i, split) >= min(strong + 2, pool.caps()[split]))), len(here))
             here.insert(at, f)
+        door = next((i for i, f in enumerate(here) if f["slug"] == split.lower()), len(here))
+        here[door:door] = [dict(ordinary(split, [c], "gym"), in_the_way=c in IN_THE_WAY) for c in gym(split)]
         out += here
     PLACES.update({f["slug"]: f["place"] for f in out if f["slug"] not in by_slug})
     return out
@@ -1182,7 +1211,17 @@ def write(path, text):
     os.replace(path + ".part", path)
 
 
-def play(name, numbers, player="careful", procs=None, only=None, stop=None, scorers=False, plain=False):
+def passes(run, f, mean, gyms):
+    """Whether a run walks past this fight, which on average goes as `mean`:
+    one that is optional, and that it does not care for or finds too costly. A
+    gym's trainers are fought as `gyms` says: "all" of them, those in the
+    "way" alone, or the "cheap" ones too."""
+    if f["role"] == "gym":
+        return not f["in_the_way"] and (gyms == "way" or (gyms == "cheap" and costly(mean)))
+    return f["role"] in ("prize", "optional boss") and (not run.prizes or costly(mean))
+
+
+def play(name, numbers, player="careful", procs=None, only=None, stop=None, scorers=False, plain=False, gyms="way"):
     """Take these runs through the game: OUT/name/lines.jsonl, a line a run
     and fight, state.json, from which a stopped play goes on, and in states/
     how the runs stood before each leg."""
@@ -1208,7 +1247,6 @@ def play(name, numbers, player="careful", procs=None, only=None, stop=None, scor
             break
         write(os.path.join(out, "states", f"{i:03d}.json"), json.dumps({"leg": i, "runs": [r.state() for r in runs]}))
         f, lines = fights()[ns[0]], []
-        side = f["role"] in ("prize", "optional boss")
         way = lambda r: f["way"] is None or (f["way"] == "the tunnel") == (plrun.luck(r.number, "way up") < 0.5)
         here = [r for r in runs if way(r)]
         for r in here:
@@ -1224,7 +1262,7 @@ def play(name, numbers, player="careful", procs=None, only=None, stop=None, scor
                 # An optional fight the run walks past is read all the same,
                 # and costs it nothing. Its team can be looked up, so nobody
                 # takes one that is likely to be lost.
-                past = side and (not r.prizes or costly(rows[0]["mean"]))
+                past = passes(r, f, rows[0]["mean"], gyms)
                 for x in rows:
                     x["side"] = past
                 lines += rows
@@ -1236,7 +1274,7 @@ def play(name, numbers, player="careful", procs=None, only=None, stop=None, scor
             if not fights()[n]["single"]:
                 for r in here:
                     x = judged(n, r, player)
-                    x["side"] = side and (not r.prizes or costly(x["mean"]))
+                    x["side"] = passes(r, fights()[n], x["mean"], gyms)
                     lines.append(x)
                     if not x["side"]:
                         bury(r, [x], {})
@@ -1378,6 +1416,7 @@ def main(argv=None):
     ap.add_argument("--only", type=lambda s: s.split(","), help="these fights alone, by slug")
     ap.add_argument("--as-the-scorer", action="store_true", help="the deaths plrun rolls, not the run's own")
     ap.add_argument("--without-favourites", action="store_true", help="a game that holds none of Ian's favourites")
+    ap.add_argument("--gyms", choices=("way", "cheap", "all"), default="way", help="the gym trainers a run fights (passes)")
     ap.add_argument("--legs", type=int, help="stop after this many legs")
     ap.add_argument("--list", action="store_true", help="print the legs in order")
     args = ap.parse_args(argv)
@@ -1394,7 +1433,7 @@ def main(argv=None):
         league(args.league, args.runs, args.procs)
     if args.play:
         play(args.play, args.runs, args.player, args.procs, args.only, args.legs, args.as_the_scorer,
-             args.without_favourites)
+             args.without_favourites, args.gyms)
 
 
 if __name__ == "__main__":
