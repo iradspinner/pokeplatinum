@@ -7,6 +7,7 @@ Every save here is built byte by byte in a temporary folder (test_savefile's
 builder), and the path setting goes to a temporary file through
 OXIDEX_SETTINGS, so the test touches neither Ian's save nor his settings.
 """
+import gzip
 import hashlib
 import http.client
 import json
@@ -127,9 +128,16 @@ def main():
         write(path, one)
         os.utime(path, (1000 + i, 1000 + i))
         w.check()
-    kept = {}
+    kept, every = {}, []
     for at, _dirs, files in os.walk(os.path.join(here, "save-copies")):
-        kept.update({f: open(os.path.join(at, f), "rb").read() for f in files})
+        if os.path.basename(at) == "every":
+            every = [gzip.open(os.path.join(at, f), "rb").read() for f in sorted(files)]
+        else:
+            kept.update({f: open(os.path.join(at, f), "rb").read() for f in files})
+    W.savecopies.keep(saves[4], S.parse(saves[4], path), path)
+    again = sum(len(files) for at, _dirs, files in os.walk(here) if os.path.basename(at) == "every")
+    results.append(("every save is kept packed as well, in the order written, and one read twice only once",
+                    every == saves and again == len(saves), f"{len(every)}, {again}"))
     results.append(("each step of a run, a split with its badges, keeps its first save and its last, "
                     "and the save itself is left alone",
                     kept == {"02-Fantina-2-badges-first.sav": saves[0], "02-Fantina-2-badges-latest.sav": saves[1],

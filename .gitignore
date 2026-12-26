@@ -133,6 +133,8 @@ docs/oxide/encounters/items-picked.json
 # The run companion's notes: each run's faints, claims and battles
 docs/oxide/encounters/companion-run.json
 docs/oxide/encounters/companion-run.json.tmp
+# The box before each fight, while no save is set to keep it beside
+docs/oxide/encounters/save-copies/
 # The alpha checklist's notes for the current run, and runs set aside; the
 # export, alpha-notes.json and .md, is what reaches the repo.
 docs/oxide/encounters/alpha-feedback*.json
