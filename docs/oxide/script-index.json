@@ -20,170 +20,150 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_battles:1292"], "commit": "2f5fc736c", "daily": false, "flag": 111, "name": "FLAG_UNUSED_0x006F", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1303"], "commit": "2f5fc736c", "daily": false, "flag": 148, "name": "FLAG_UNUSED_0x0094", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1314"], "commit": "2f5fc736c", "daily": false, "flag": 149, "name": "FLAG_UNUSED_0x0095", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1333"], "commit": "2f5fc736c", "daily": false, "flag": 150, "name": "FLAG_UNUSED_0x0096", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1352"], "commit": "2f5fc736c", "daily": false, "flag": 164, "name": "FLAG_UNUSED_0x00A4", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1363"], "commit": "2f5fc736c", "daily": false, "flag": 174, "name": "FLAG_UNUSED_0x00AE", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1374"], "commit": "2f5fc736c", "daily": false, "flag": 212, "name": "FLAG_UNUSED_0x00D4", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1385"], "commit": "2f5fc736c", "daily": false, "flag": 236, "name": "FLAG_UNUSED_0x00EC", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1396"], "commit": "2f5fc736c", "daily": false, "flag": 257, "name": "FLAG_UNUSED_0x0101", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1407"], "commit": "2f5fc736c", "daily": false, "flag": 276, "name": "FLAG_UNUSED_0x0114", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1418"], "commit": "2f5fc736c", "daily": false, "flag": 290, "name": "FLAG_UNUSED_0x0122", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1429"], "commit": "2f5fc736c", "daily": false, "flag": 351, "name": "FLAG_UNUSED_0x015F", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1440"], "commit": "2f5fc736c", "daily": false, "flag": 355, "name": "FLAG_UNUSED_0x0163", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1451"], "commit": "2f5fc736c", "daily": false, "flag": 359, "name": "FLAG_UNUSED_0x0167", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1462"], "commit": "2f5fc736c", "daily": false, "flag": 360, "name": "FLAG_UNUSED_0x0168", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1473"], "commit": "2f5fc736c", "daily": false, "flag": 361, "name": "FLAG_UNUSED_0x0169", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1484"], "commit": "2f5fc736c", "daily": false, "flag": 362, "name": "FLAG_UNUSED_0x016A", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1495"], "commit": "2f5fc736c", "daily": false, "flag": 363, "name": "FLAG_UNUSED_0x016B", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1506"], "commit": "2f5fc736c", "daily": false, "flag": 364, "name": "FLAG_UNUSED_0x016C", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1517"], "commit": "2f5fc736c", "daily": false, "flag": 365, "name": "FLAG_UNUSED_0x016D", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1528"], "commit": "2f5fc736c", "daily": false, "flag": 366, "name": "FLAG_UNUSED_0x016E", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1539"], "commit": "2f5fc736c", "daily": false, "flag": 367, "name": "FLAG_UNUSED_0x016F", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1550"], "commit": "2f5fc736c", "daily": false, "flag": 368, "name": "FLAG_UNUSED_0x0170", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1561"], "commit": "2f5fc736c", "daily": false, "flag": 369, "name": "FLAG_UNUSED_0x0171", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1572"], "commit": "2f5fc736c", "daily": false, "flag": 391, "name": "FLAG_UNUSED_0x0187", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1583"], "commit": "2f5fc736c", "daily": false, "flag": 403, "name": "FLAG_UNUSED_0x0193", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1602"], "commit": "2f5fc736c", "daily": false, "flag": 452, "name": "FLAG_UNUSED_0x01C4", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1613"], "commit": "2f5fc736c", "daily": false, "flag": 454, "name": "FLAG_UNUSED_0x01C6", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1624"], "commit": "2f5fc736c", "daily": false, "flag": 462, "name": "FLAG_UNUSED_0x01CE", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1646"], "commit": "2f5fc736c", "daily": false, "flag": 463, "name": "FLAG_UNUSED_0x01CF", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1657"], "commit": "2f5fc736c", "daily": false, "flag": 464, "name": "FLAG_UNUSED_0x01D0", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1635"], "commit": "1ecd6aa1f", "daily": false, "flag": 543, "name": "FLAG_UNUSED_0x021F", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1668"], "commit": "2f5fc736c", "daily": false, "flag": 574, "name": "FLAG_UNUSED_0x023E", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1690"], "commit": "2f5fc736c", "daily": false, "flag": 717, "name": "FLAG_UNUSED_0x02CD", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1701"], "commit": "2f5fc736c", "daily": false, "flag": 718, "name": "FLAG_UNUSED_0x02CE", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1712"], "commit": "2f5fc736c", "daily": false, "flag": 719, "name": "FLAG_UNUSED_0x02CF", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1723"], "commit": "2f5fc736c", "daily": false, "flag": 720, "name": "FLAG_UNUSED_0x02D0", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1734"], "commit": "2f5fc736c", "daily": false, "flag": 721, "name": "FLAG_UNUSED_0x02D1", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1756"], "commit": "2f5fc736c", "daily": false, "flag": 722, "name": "FLAG_UNUSED_0x02D2", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1767"], "commit": "2f5fc736c", "daily": false, "flag": 723, "name": "FLAG_UNUSED_0x02D3", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1789"], "commit": "2f5fc736c", "daily": false, "flag": 724, "name": "FLAG_UNUSED_0x02D4", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1811"], "commit": "2f5fc736c", "daily": false, "flag": 725, "name": "FLAG_UNUSED_0x02D5", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1822"], "commit": "2f5fc736c", "daily": false, "flag": 726, "name": "FLAG_UNUSED_0x02D6", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1833"], "commit": "2f5fc736c", "daily": false, "flag": 727, "name": "FLAG_UNUSED_0x02D7", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1855"], "commit": "2f5fc736c", "daily": false, "flag": 728, "name": "FLAG_UNUSED_0x02D8", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1888"], "commit": "2f5fc736c", "daily": false, "flag": 729, "name": "FLAG_UNUSED_0x02D9", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1866"], "commit": "e51370ca6", "daily": false, "flag": 976, "name": "FLAG_UNUSED_0x03D0", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1877"], "commit": "e51370ca6", "daily": false, "flag": 977, "name": "FLAG_UNUSED_0x03D1", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1679"], "commit": "c4654599d", "daily": false, "flag": 978, "name": "FLAG_UNUSED_0x03D2", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1844"], "commit": "c4654599d", "daily": false, "flag": 979, "name": "FLAG_UNUSED_0x03D3", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1745"], "commit": "31047b702", "daily": false, "flag": 983, "name": "FLAG_UNUSED_0x03D7", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1778"], "commit": "31047b702", "daily": false, "flag": 984, "name": "FLAG_UNUSED_0x03D8", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1800"], "commit": "31047b702", "daily": false, "flag": 985, "name": "FLAG_UNUSED_0x03D9", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1297"], "commit": "2f5fc736c", "daily": false, "flag": 111, "name": "FLAG_UNUSED_0x006F", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1308"], "commit": "2f5fc736c", "daily": false, "flag": 148, "name": "FLAG_UNUSED_0x0094", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1327"], "commit": "2f5fc736c", "daily": false, "flag": 149, "name": "FLAG_UNUSED_0x0095", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1346"], "commit": "2f5fc736c", "daily": false, "flag": 150, "name": "FLAG_UNUSED_0x0096", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1357"], "commit": "2f5fc736c", "daily": false, "flag": 164, "name": "FLAG_UNUSED_0x00A4", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1368"], "commit": "2f5fc736c", "daily": false, "flag": 174, "name": "FLAG_UNUSED_0x00AE", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1379"], "commit": "2f5fc736c", "daily": false, "flag": 212, "name": "FLAG_UNUSED_0x00D4", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1390"], "commit": "2f5fc736c", "daily": false, "flag": 236, "name": "FLAG_UNUSED_0x00EC", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1401"], "commit": "2f5fc736c", "daily": false, "flag": 257, "name": "FLAG_UNUSED_0x0101", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1412"], "commit": "2f5fc736c", "daily": false, "flag": 276, "name": "FLAG_UNUSED_0x0114", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1423"], "commit": "2f5fc736c", "daily": false, "flag": 290, "name": "FLAG_UNUSED_0x0122", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1434"], "commit": "2f5fc736c", "daily": false, "flag": 351, "name": "FLAG_UNUSED_0x015F", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1445"], "commit": "2f5fc736c", "daily": false, "flag": 355, "name": "FLAG_UNUSED_0x0163", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1456"], "commit": "2f5fc736c", "daily": false, "flag": 359, "name": "FLAG_UNUSED_0x0167", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1467"], "commit": "2f5fc736c", "daily": false, "flag": 360, "name": "FLAG_UNUSED_0x0168", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1478"], "commit": "2f5fc736c", "daily": false, "flag": 361, "name": "FLAG_UNUSED_0x0169", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1489"], "commit": "2f5fc736c", "daily": false, "flag": 362, "name": "FLAG_UNUSED_0x016A", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1500"], "commit": "2f5fc736c", "daily": false, "flag": 363, "name": "FLAG_UNUSED_0x016B", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1511"], "commit": "2f5fc736c", "daily": false, "flag": 364, "name": "FLAG_UNUSED_0x016C", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1522"], "commit": "2f5fc736c", "daily": false, "flag": 365, "name": "FLAG_UNUSED_0x016D", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1533"], "commit": "2f5fc736c", "daily": false, "flag": 366, "name": "FLAG_UNUSED_0x016E", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1544"], "commit": "2f5fc736c", "daily": false, "flag": 367, "name": "FLAG_UNUSED_0x016F", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1555"], "commit": "2f5fc736c", "daily": false, "flag": 368, "name": "FLAG_UNUSED_0x0170", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1566"], "commit": "2f5fc736c", "daily": false, "flag": 369, "name": "FLAG_UNUSED_0x0171", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1577"], "commit": "2f5fc736c", "daily": false, "flag": 391, "name": "FLAG_UNUSED_0x0187", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1596"], "commit": "2f5fc736c", "daily": false, "flag": 403, "name": "FLAG_UNUSED_0x0193", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1607"], "commit": "2f5fc736c", "daily": false, "flag": 452, "name": "FLAG_UNUSED_0x01C4", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1618"], "commit": "2f5fc736c", "daily": false, "flag": 454, "name": "FLAG_UNUSED_0x01C6", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1629"], "commit": "2f5fc736c", "daily": false, "flag": 462, "name": "FLAG_UNUSED_0x01CE", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1651"], "commit": "2f5fc736c", "daily": false, "flag": 463, "name": "FLAG_UNUSED_0x01CF", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1662"], "commit": "2f5fc736c", "daily": false, "flag": 464, "name": "FLAG_UNUSED_0x01D0", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1640"], "commit": "1ecd6aa1f", "daily": false, "flag": 543, "name": "FLAG_UNUSED_0x021F", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1673"], "commit": "2f5fc736c", "daily": false, "flag": 574, "name": "FLAG_UNUSED_0x023E", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1695"], "commit": "2f5fc736c", "daily": false, "flag": 717, "name": "FLAG_UNUSED_0x02CD", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1706"], "commit": "2f5fc736c", "daily": false, "flag": 718, "name": "FLAG_UNUSED_0x02CE", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1717"], "commit": "2f5fc736c", "daily": false, "flag": 719, "name": "FLAG_UNUSED_0x02CF", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1728"], "commit": "2f5fc736c", "daily": false, "flag": 720, "name": "FLAG_UNUSED_0x02D0", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1739"], "commit": "2f5fc736c", "daily": false, "flag": 721, "name": "FLAG_UNUSED_0x02D1", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1761"], "commit": "2f5fc736c", "daily": false, "flag": 722, "name": "FLAG_UNUSED_0x02D2", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1772"], "commit": "2f5fc736c", "daily": false, "flag": 723, "name": "FLAG_UNUSED_0x02D3", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1794"], "commit": "2f5fc736c", "daily": false, "flag": 724, "name": "FLAG_UNUSED_0x02D4", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1816"], "commit": "2f5fc736c", "daily": false, "flag": 725, "name": "FLAG_UNUSED_0x02D5", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1827"], "commit": "2f5fc736c", "daily": false, "flag": 726, "name": "FLAG_UNUSED_0x02D6", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1838"], "commit": "2f5fc736c", "daily": false, "flag": 727, "name": "FLAG_UNUSED_0x02D7", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1860"], "commit": "2f5fc736c", "daily": false, "flag": 728, "name": "FLAG_UNUSED_0x02D8", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1893"], "commit": "2f5fc736c", "daily": false, "flag": 729, "name": "FLAG_UNUSED_0x02D9", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1871"], "commit": "e51370ca6", "daily": false, "flag": 976, "name": "FLAG_UNUSED_0x03D0", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1882"], "commit": "e51370ca6", "daily": false, "flag": 977, "name": "FLAG_UNUSED_0x03D1", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1684"], "commit": "c4654599d", "daily": false, "flag": 978, "name": "FLAG_UNUSED_0x03D2", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1849"], "commit": "c4654599d", "daily": false, "flag": 979, "name": "FLAG_UNUSED_0x03D3", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1750"], "commit": "31047b702", "daily": false, "flag": 983, "name": "FLAG_UNUSED_0x03D7", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1783"], "commit": "31047b702", "daily": false, "flag": 984, "name": "FLAG_UNUSED_0x03D8", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_battles:1805"], "commit": "31047b702", "daily": false, "flag": 985, "name": "FLAG_UNUSED_0x03D9", "op": "set", "origin": "added", "reached": true, "source": "Oxide"}
+     {"at": ["scripts_battles:1285"], "commit": "2f5fc736c", "daily": false, "flag": 111, "name": "FLAG_UNUSED_0x006F", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1296"], "commit": "2f5fc736c", "daily": false, "flag": 148, "name": "FLAG_UNUSED_0x0094", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1307"], "commit": "2f5fc736c", "daily": false, "flag": 150, "name": "FLAG_UNUSED_0x0096", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1318"], "commit": "2f5fc736c", "daily": false, "flag": 164, "name": "FLAG_UNUSED_0x00A4", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1329"], "commit": "2f5fc736c", "daily": false, "flag": 174, "name": "FLAG_UNUSED_0x00AE", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1340"], "commit": "2f5fc736c", "daily": false, "flag": 212, "name": "FLAG_UNUSED_0x00D4", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1351"], "commit": "2f5fc736c", "daily": false, "flag": 236, "name": "FLAG_UNUSED_0x00EC", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1362"], "commit": "2f5fc736c", "daily": false, "flag": 257, "name": "FLAG_UNUSED_0x0101", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1373"], "commit": "2f5fc736c", "daily": false, "flag": 276, "name": "FLAG_UNUSED_0x0114", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1384"], "commit": "2f5fc736c", "daily": false, "flag": 290, "name": "FLAG_UNUSED_0x0122", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1395"], "commit": "2f5fc736c", "daily": false, "flag": 351, "name": "FLAG_UNUSED_0x015F", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1406"], "commit": "2f5fc736c", "daily": false, "flag": 359, "name": "FLAG_UNUSED_0x0167", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1417"], "commit": "2f5fc736c", "daily": false, "flag": 360, "name": "FLAG_UNUSED_0x0168", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1428"], "commit": "2f5fc736c", "daily": false, "flag": 361, "name": "FLAG_UNUSED_0x0169", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1439"], "commit": "2f5fc736c", "daily": false, "flag": 362, "name": "FLAG_UNUSED_0x016A", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1450"], "commit": "2f5fc736c", "daily": false, "flag": 363, "name": "FLAG_UNUSED_0x016B", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1461"], "commit": "2f5fc736c", "daily": false, "flag": 364, "name": "FLAG_UNUSED_0x016C", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1472"], "commit": "2f5fc736c", "daily": false, "flag": 365, "name": "FLAG_UNUSED_0x016D", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1483"], "commit": "2f5fc736c", "daily": false, "flag": 366, "name": "FLAG_UNUSED_0x016E", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1494"], "commit": "2f5fc736c", "daily": false, "flag": 367, "name": "FLAG_UNUSED_0x016F", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1505"], "commit": "2f5fc736c", "daily": false, "flag": 368, "name": "FLAG_UNUSED_0x0170", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1516"], "commit": "2f5fc736c", "daily": false, "flag": 369, "name": "FLAG_UNUSED_0x0171", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1527"], "commit": "2f5fc736c", "daily": false, "flag": 391, "name": "FLAG_UNUSED_0x0187", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1538"], "commit": "2f5fc736c", "daily": false, "flag": 403, "name": "FLAG_UNUSED_0x0193", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1557"], "commit": "2f5fc736c", "daily": false, "flag": 452, "name": "FLAG_UNUSED_0x01C4", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1568"], "commit": "2f5fc736c", "daily": false, "flag": 454, "name": "FLAG_UNUSED_0x01C6", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1579"], "commit": "2f5fc736c", "daily": false, "flag": 462, "name": "FLAG_UNUSED_0x01CE", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1601"], "commit": "2f5fc736c", "daily": false, "flag": 463, "name": "FLAG_UNUSED_0x01CF", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1612"], "commit": "2f5fc736c", "daily": false, "flag": 464, "name": "FLAG_UNUSED_0x01D0", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1590"], "commit": "1ecd6aa1f", "daily": false, "flag": 543, "name": "FLAG_UNUSED_0x021F", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1623"], "commit": "2f5fc736c", "daily": false, "flag": 574, "name": "FLAG_UNUSED_0x023E", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1645"], "commit": "2f5fc736c", "daily": false, "flag": 717, "name": "FLAG_UNUSED_0x02CD", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1656"], "commit": "2f5fc736c", "daily": false, "flag": 719, "name": "FLAG_UNUSED_0x02CF", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1667"], "commit": "2f5fc736c", "daily": false, "flag": 720, "name": "FLAG_UNUSED_0x02D0", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1678"], "commit": "2f5fc736c", "daily": false, "flag": 721, "name": "FLAG_UNUSED_0x02D1", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1700"], "commit": "2f5fc736c", "daily": false, "flag": 722, "name": "FLAG_UNUSED_0x02D2", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1711"], "commit": "2f5fc736c", "daily": false, "flag": 723, "name": "FLAG_UNUSED_0x02D3", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1733"], "commit": "2f5fc736c", "daily": false, "flag": 724, "name": "FLAG_UNUSED_0x02D4", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1755"], "commit": "2f5fc736c", "daily": false, "flag": 725, "name": "FLAG_UNUSED_0x02D5", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1777"], "commit": "2f5fc736c", "daily": false, "flag": 728, "name": "FLAG_UNUSED_0x02D8", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1788"], "commit": "e51370ca6", "daily": false, "flag": 976, "name": "FLAG_UNUSED_0x03D0", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1799"], "commit": "e51370ca6", "daily": false, "flag": 977, "name": "FLAG_UNUSED_0x03D1", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1634"], "commit": "c4654599d", "daily": false, "flag": 978, "name": "FLAG_UNUSED_0x03D2", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1766"], "commit": "c4654599d", "daily": false, "flag": 979, "name": "FLAG_UNUSED_0x03D3", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1689"], "commit": "31047b702", "daily": false, "flag": 983, "name": "FLAG_UNUSED_0x03D7", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1722"], "commit": "31047b702", "daily": false, "flag": 984, "name": "FLAG_UNUSED_0x03D8", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1744"], "commit": "31047b702", "daily": false, "flag": 985, "name": "FLAG_UNUSED_0x03D9", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1290"], "commit": "2f5fc736c", "daily": false, "flag": 111, "name": "FLAG_UNUSED_0x006F", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1301"], "commit": "2f5fc736c", "daily": false, "flag": 148, "name": "FLAG_UNUSED_0x0094", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1312"], "commit": "2f5fc736c", "daily": false, "flag": 150, "name": "FLAG_UNUSED_0x0096", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1323"], "commit": "2f5fc736c", "daily": false, "flag": 164, "name": "FLAG_UNUSED_0x00A4", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1334"], "commit": "2f5fc736c", "daily": false, "flag": 174, "name": "FLAG_UNUSED_0x00AE", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1345"], "commit": "2f5fc736c", "daily": false, "flag": 212, "name": "FLAG_UNUSED_0x00D4", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1356"], "commit": "2f5fc736c", "daily": false, "flag": 236, "name": "FLAG_UNUSED_0x00EC", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1367"], "commit": "2f5fc736c", "daily": false, "flag": 257, "name": "FLAG_UNUSED_0x0101", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1378"], "commit": "2f5fc736c", "daily": false, "flag": 276, "name": "FLAG_UNUSED_0x0114", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1389"], "commit": "2f5fc736c", "daily": false, "flag": 290, "name": "FLAG_UNUSED_0x0122", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1400"], "commit": "2f5fc736c", "daily": false, "flag": 351, "name": "FLAG_UNUSED_0x015F", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1411"], "commit": "2f5fc736c", "daily": false, "flag": 359, "name": "FLAG_UNUSED_0x0167", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1422"], "commit": "2f5fc736c", "daily": false, "flag": 360, "name": "FLAG_UNUSED_0x0168", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1433"], "commit": "2f5fc736c", "daily": false, "flag": 361, "name": "FLAG_UNUSED_0x0169", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1444"], "commit": "2f5fc736c", "daily": false, "flag": 362, "name": "FLAG_UNUSED_0x016A", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1455"], "commit": "2f5fc736c", "daily": false, "flag": 363, "name": "FLAG_UNUSED_0x016B", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1466"], "commit": "2f5fc736c", "daily": false, "flag": 364, "name": "FLAG_UNUSED_0x016C", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1477"], "commit": "2f5fc736c", "daily": false, "flag": 365, "name": "FLAG_UNUSED_0x016D", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1488"], "commit": "2f5fc736c", "daily": false, "flag": 366, "name": "FLAG_UNUSED_0x016E", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1499"], "commit": "2f5fc736c", "daily": false, "flag": 367, "name": "FLAG_UNUSED_0x016F", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1510"], "commit": "2f5fc736c", "daily": false, "flag": 368, "name": "FLAG_UNUSED_0x0170", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1521"], "commit": "2f5fc736c", "daily": false, "flag": 369, "name": "FLAG_UNUSED_0x0171", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1532"], "commit": "2f5fc736c", "daily": false, "flag": 391, "name": "FLAG_UNUSED_0x0187", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1551"], "commit": "2f5fc736c", "daily": false, "flag": 403, "name": "FLAG_UNUSED_0x0193", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1562"], "commit": "2f5fc736c", "daily": false, "flag": 452, "name": "FLAG_UNUSED_0x01C4", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1573"], "commit": "2f5fc736c", "daily": false, "flag": 454, "name": "FLAG_UNUSED_0x01C6", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1584"], "commit": "2f5fc736c", "daily": false, "flag": 462, "name": "FLAG_UNUSED_0x01CE", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1606"], "commit": "2f5fc736c", "daily": false, "flag": 463, "name": "FLAG_UNUSED_0x01CF", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1617"], "commit": "2f5fc736c", "daily": false, "flag": 464, "name": "FLAG_UNUSED_0x01D0", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1595"], "commit": "1ecd6aa1f", "daily": false, "flag": 543, "name": "FLAG_UNUSED_0x021F", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1628"], "commit": "2f5fc736c", "daily": false, "flag": 574, "name": "FLAG_UNUSED_0x023E", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1650"], "commit": "2f5fc736c", "daily": false, "flag": 717, "name": "FLAG_UNUSED_0x02CD", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1661"], "commit": "2f5fc736c", "daily": false, "flag": 719, "name": "FLAG_UNUSED_0x02CF", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1672"], "commit": "2f5fc736c", "daily": false, "flag": 720, "name": "FLAG_UNUSED_0x02D0", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1683"], "commit": "2f5fc736c", "daily": false, "flag": 721, "name": "FLAG_UNUSED_0x02D1", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1705"], "commit": "2f5fc736c", "daily": false, "flag": 722, "name": "FLAG_UNUSED_0x02D2", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1716"], "commit": "2f5fc736c", "daily": false, "flag": 723, "name": "FLAG_UNUSED_0x02D3", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1738"], "commit": "2f5fc736c", "daily": false, "flag": 724, "name": "FLAG_UNUSED_0x02D4", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1760"], "commit": "2f5fc736c", "daily": false, "flag": 725, "name": "FLAG_UNUSED_0x02D5", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1782"], "commit": "2f5fc736c", "daily": false, "flag": 728, "name": "FLAG_UNUSED_0x02D8", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1793"], "commit": "e51370ca6", "daily": false, "flag": 976, "name": "FLAG_UNUSED_0x03D0", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1804"], "commit": "e51370ca6", "daily": false, "flag": 977, "name": "FLAG_UNUSED_0x03D1", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1639"], "commit": "c4654599d", "daily": false, "flag": 978, "name": "FLAG_UNUSED_0x03D2", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1771"], "commit": "c4654599d", "daily": false, "flag": 979, "name": "FLAG_UNUSED_0x03D3", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1694"], "commit": "31047b702", "daily": false, "flag": 983, "name": "FLAG_UNUSED_0x03D7", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1727"], "commit": "31047b702", "daily": false, "flag": 984, "name": "FLAG_UNUSED_0x03D8", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_battles:1749"], "commit": "31047b702", "daily": false, "flag": 985, "name": "FLAG_UNUSED_0x03D9", "op": "set", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "items": [
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_RING_TARGET", "value": 121, "when": ""}], "line": 1296, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM92", "value": 419, "when": ""}], "line": 1307, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "b77848cce", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM21", "value": 348, "when": ""}], "line": 1323, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "b77848cce", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM70", "value": 397, "when": ""}], "line": 1326, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "dc8db120e", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_ABILITY_PATCH", "value": 134, "when": ""}], "line": 1342, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "dc8db120e", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM64", "value": 391, "when": ""}], "line": 1345, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM87", "value": 414, "when": ""}], "line": 1356, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM27", "value": 354, "when": ""}], "line": 1367, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_AIR_BALLOON", "value": 114, "when": ""}], "line": 1378, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_PIXIE_PLATE", "value": 132, "when": ""}], "line": 1389, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_CELL_BATTERY", "value": 124, "when": ""}], "line": 1400, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM86", "value": 413, "when": ""}], "line": 1411, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_ROCKY_HELMET", "value": 115, "when": ""}], "line": 1422, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_SAFETY_GOGGLES", "value": 118, "when": ""}], "line": 1433, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_EVIOLITE", "value": 113, "when": ""}], "line": 1444, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_ABSORB_BULB", "value": 123, "when": ""}], "line": 1455, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_FAIRY_FEATHER", "value": 131, "when": ""}], "line": 1466, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM62", "value": 389, "when": ""}], "line": 1477, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM34", "value": 361, "when": ""}], "line": 1488, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_BINDING_BAND", "value": 122, "when": ""}], "line": 1499, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_CLEAR_AMULET", "value": 126, "when": ""}], "line": 1510, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_WIDE_LENS", "value": 265, "when": ""}], "line": 1521, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_COVERT_CLOAK", "value": 125, "when": ""}], "line": 1532, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM88", "value": 415, "when": ""}], "line": 1543, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_METRONOME", "value": 277, "when": ""}], "line": 1554, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM32", "value": 359, "when": ""}], "line": 1565, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM66", "value": 393, "when": ""}], "line": 1576, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "b77848cce", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM03", "value": 330, "when": ""}], "line": 1592, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "b77848cce", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM28", "value": 355, "when": ""}], "line": 1595, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_SILK_SCARF", "value": 251, "when": ""}], "line": 1606, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM40", "value": 367, "when": ""}], "line": 1617, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM10", "value": 337, "when": ""}], "line": 1628, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "1ecd6aa1f", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM72", "value": 399, "when": ""}], "line": 1639, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM57", "value": 384, "when": ""}], "line": 1650, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_LOADED_DICE", "value": 128, "when": ""}], "line": 1661, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM60", "value": 387, "when": ""}], "line": 1672, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "c4654599d", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_FLAME_ORB", "value": 273, "when": ""}], "line": 1683, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM22", "value": 349, "when": ""}], "line": 1694, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_WEAKNESS_POLICY", "value": 117, "when": ""}], "line": 1705, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_ABILITY_SHIELD", "value": 130, "when": ""}], "line": 1716, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_ZOOM_LENS", "value": 276, "when": ""}], "line": 1727, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM54", "value": 381, "when": ""}], "line": 1738, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "31047b702", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_DRAGON_SCALE", "value": 235, "when": ""}], "line": 1749, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_MIRROR_HERB", "value": 127, "when": ""}], "line": 1760, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM36", "value": 363, "when": ""}], "line": 1771, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "31047b702", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_DEEPSEASCALE", "value": 227, "when": ""}], "line": 1782, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_HM07", "value": 426, "when": ""}], "line": 1793, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "31047b702", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_DEEPSEATOOTH", "value": 226, "when": ""}], "line": 1804, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM48", "value": 375, "when": ""}], "line": 1815, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_RED_CARD", "value": 119, "when": ""}], "line": 1826, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_EJECT_BUTTON", "value": 120, "when": ""}], "line": 1837, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "c4654599d", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TOXIC_ORB", "value": 272, "when": ""}], "line": 1848, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_PUNCHING_GLOVE", "value": 129, "when": ""}], "line": 1859, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "e51370ca6", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_FOCUS_BAND", "value": 230, "when": ""}], "line": 1870, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "e51370ca6", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_BRIGHTPOWDER", "value": 213, "when": ""}], "line": 1881, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_ASSAULT_VEST", "value": 116, "when": ""}], "line": 1892, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"}
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_RING_TARGET", "value": 121, "when": ""}], "line": 1289, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM92", "value": 419, "when": ""}], "line": 1300, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM64", "value": 391, "when": ""}], "line": 1311, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM87", "value": 414, "when": ""}], "line": 1322, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM27", "value": 354, "when": ""}], "line": 1333, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_AIR_BALLOON", "value": 114, "when": ""}], "line": 1344, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_PIXIE_PLATE", "value": 132, "when": ""}], "line": 1355, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_CELL_BATTERY", "value": 124, "when": ""}], "line": 1366, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM86", "value": 413, "when": ""}], "line": 1377, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_ROCKY_HELMET", "value": 115, "when": ""}], "line": 1388, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_SAFETY_GOGGLES", "value": 118, "when": ""}], "line": 1399, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_ABSORB_BULB", "value": 123, "when": ""}], "line": 1410, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_FAIRY_FEATHER", "value": 131, "when": ""}], "line": 1421, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM62", "value": 389, "when": ""}], "line": 1432, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM34", "value": 361, "when": ""}], "line": 1443, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_BINDING_BAND", "value": 122, "when": ""}], "line": 1454, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_CLEAR_AMULET", "value": 126, "when": ""}], "line": 1465, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_WIDE_LENS", "value": 265, "when": ""}], "line": 1476, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_COVERT_CLOAK", "value": 125, "when": ""}], "line": 1487, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM88", "value": 415, "when": ""}], "line": 1498, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_METRONOME", "value": 277, "when": ""}], "line": 1509, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM32", "value": 359, "when": ""}], "line": 1520, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM66", "value": 393, "when": ""}], "line": 1531, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "b77848cce", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM03", "value": 330, "when": ""}], "line": 1547, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "b77848cce", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM28", "value": 355, "when": ""}], "line": 1550, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_SILK_SCARF", "value": 251, "when": ""}], "line": 1561, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM40", "value": 367, "when": ""}], "line": 1572, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM10", "value": 337, "when": ""}], "line": 1583, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "1ecd6aa1f", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM72", "value": 399, "when": ""}], "line": 1594, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM57", "value": 384, "when": ""}], "line": 1605, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_LOADED_DICE", "value": 128, "when": ""}], "line": 1616, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM60", "value": 387, "when": ""}], "line": 1627, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "c4654599d", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_FLAME_ORB", "value": 273, "when": ""}], "line": 1638, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM22", "value": 349, "when": ""}], "line": 1649, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_ABILITY_SHIELD", "value": 130, "when": ""}], "line": 1660, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_ZOOM_LENS", "value": 276, "when": ""}], "line": 1671, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM54", "value": 381, "when": ""}], "line": 1682, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "31047b702", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_DRAGON_SCALE", "value": 235, "when": ""}], "line": 1693, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_MIRROR_HERB", "value": 127, "when": ""}], "line": 1704, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM36", "value": 363, "when": ""}], "line": 1715, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "31047b702", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_DEEPSEASCALE", "value": 227, "when": ""}], "line": 1726, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_HM07", "value": 426, "when": ""}], "line": 1737, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "31047b702", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_DEEPSEATOOTH", "value": 226, "when": ""}], "line": 1748, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM48", "value": 375, "when": ""}], "line": 1759, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "c4654599d", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TOXIC_ORB", "value": 272, "when": ""}], "line": 1770, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_PUNCHING_GLOVE", "value": 129, "when": ""}], "line": 1781, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "e51370ca6", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_FOCUS_BAND", "value": 230, "when": ""}], "line": 1792, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "e51370ca6", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_battles", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_BRIGHTPOWDER", "value": 213, "when": ""}], "line": 1803, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "trainers": [
      {"command": "StartTrainerBattle", "file": "scripts_battles", "how": "StartTrainerBattle", "line": 1016, "origin": "vanilla", "reached": true, "slots": [{"mode": "variable", "role": "enemyTrainer1", "values": [{"by": [], "name": "set by GetApproachingTrainerID", "value": null, "when": ""}]}]},
@@ -659,7 +639,7 @@
      {"at": ["scripts_init_new_game:66"], "daily": false, "flag": 573, "name": "FLAG_HIDE_HEARTHOME_CITY_BUNEARY", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_init_new_game:63"], "daily": false, "flag": 578, "name": "FLAG_HIDE_ETERNA_CITY_SOUTH_HOUSE_PROF_OAK", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_init_new_game:111"], "daily": false, "flag": 589, "name": "FLAG_HIDE_IRON_ISLAND_HOUSE_BYRON", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_init_new_game:113"], "daily": false, "flag": 594, "name": "FLAG_HIDE_ROUTE_224_PROF_OAK", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_init_new_game:113"], "daily": false, "flag": 594, "name": "FLAG_HIDE_ROUTE_224_MIRA", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_init_new_game:74"], "daily": false, "flag": 595, "name": "FLAG_HIDE_GALACTIC_HQ_HALL_CYRUS", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_init_new_game:126"], "daily": false, "flag": 597, "name": "FLAG_HIDE_SUNYSHORE_CITY_RIVAL", "op": "set", "origin": "vanilla", "reached": true},
      {"at": ["scripts_init_new_game:102"], "daily": false, "flag": 598, "name": "FLAG_HIDE_SNOWPOINT_CITY_CYNTHIA", "op": "set", "origin": "vanilla", "reached": true},
@@ -5969,22 +5949,28 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_sunyshore_city:114"], "daily": false, "flag": 154, "name": "FLAG_RECEIVED_SUNYSHORE_CITY_HM07", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_sunyshore_city:197"], "daily": false, "flag": 354, "name": "FLAG_VOLKNER_RETURNED_TO_GYM", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_sunyshore_city:224"], "commit": "81d02e28e", "daily": false, "flag": 2680, "name": "FLAG_UNK_0x0A78", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_sunyshore_city:226"], "commit": "81d02e28e", "daily": false, "flag": 2685, "name": "FLAG_UNK_0x0A7D", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_sunyshore_city:216"], "commit": "81d02e28e", "daily": false, "flag": 2686, "name": "FLAG_UNK_0x0A7E", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_sunyshore_city:222"], "commit": "81d02e28e", "daily": false, "flag": 2690, "name": "FLAG_UNK_0x0A82", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_sunyshore_city:220"], "commit": "81d02e28e", "daily": false, "flag": 2691, "name": "FLAG_UNK_0x0A83", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_sunyshore_city:410"], "daily": false, "flag": 569, "name": "FLAG_HIDE_SUNYSHORE_CITY_FLINT", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_sunyshore_city:95"], "daily": false, "flag": 597, "name": "FLAG_HIDE_SUNYSHORE_CITY_RIVAL", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_sunyshore_city:116"], "daily": false, "flag": 154, "name": "FLAG_RECEIVED_SUNYSHORE_CITY_HM07", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_sunyshore_city:199"], "daily": false, "flag": 354, "name": "FLAG_VOLKNER_RETURNED_TO_GYM", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_sunyshore_city:600", "scripts_sunyshore_city:621", "scripts_sunyshore_city:628"], "commit": "c3b5cd136", "daily": false, "flag": 718, "name": "FLAG_UNUSED_0x02CE", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_sunyshore_city:599", "scripts_sunyshore_city:610"], "commit": "c3b5cd136", "daily": false, "flag": 1509, "name": "FLAG_DEFEATED_TRAINER_DUMMY_149", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_sunyshore_city:227"], "commit": "81d02e28e", "daily": false, "flag": 2680, "name": "FLAG_UNK_0x0A78", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_sunyshore_city:229"], "commit": "81d02e28e", "daily": false, "flag": 2685, "name": "FLAG_UNK_0x0A7D", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_sunyshore_city:219"], "commit": "81d02e28e", "daily": false, "flag": 2686, "name": "FLAG_UNK_0x0A7E", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_sunyshore_city:225"], "commit": "81d02e28e", "daily": false, "flag": 2690, "name": "FLAG_UNK_0x0A82", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_sunyshore_city:223"], "commit": "81d02e28e", "daily": false, "flag": 2691, "name": "FLAG_UNK_0x0A83", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_sunyshore_city:413"], "daily": false, "flag": 569, "name": "FLAG_HIDE_SUNYSHORE_CITY_FLINT", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_sunyshore_city:97"], "daily": false, "flag": 597, "name": "FLAG_HIDE_SUNYSHORE_CITY_RIVAL", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["events_sunyshore_city:348"], "commit": "c3b5cd136", "daily": false, "flag": 1, "name": "FLAG_MAP_LOCAL_0x01", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["events_sunyshore_city:288"], "daily": false, "flag": 569, "name": "FLAG_HIDE_SUNYSHORE_CITY_FLINT", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_sunyshore_city:318"], "daily": false, "flag": 597, "name": "FLAG_HIDE_SUNYSHORE_CITY_RIVAL", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_sunyshore_city:273"], "daily": false, "flag": 1191, "name": "FLAG_OBTAINED_SUNYSHORE_CITY_THUNDERSTONE", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_sunyshore_city:333"], "commit": "894256fe2", "daily": false, "flag": 2668, "name": "FLAG_HIDE_TELEPORT_ABRA", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_sunyshore_city:560"], "daily": false, "flag": 154, "name": "FLAG_RECEIVED_SUNYSHORE_CITY_HM07", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_sunyshore_city:318"], "daily": false, "flag": 409, "name": "FLAG_HIDE_SANDGEM_TOWN_LAB_COUNTERPART", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_sunyshore_city:328"], "commit": "81d02e28e", "daily": false, "flag": 2686, "name": "FLAG_UNK_0x0A7E", "op": "set", "origin": "added", "reached": true, "source": "base ROM"}
+     {"at": ["scripts_sunyshore_city:602"], "commit": "c3b5cd136", "daily": false, "flag": 1, "name": "FLAG_MAP_LOCAL_0x01", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_sunyshore_city:563"], "daily": false, "flag": 154, "name": "FLAG_RECEIVED_SUNYSHORE_CITY_HM07", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_sunyshore_city:321"], "daily": false, "flag": 409, "name": "FLAG_HIDE_SANDGEM_TOWN_LAB_COUNTERPART", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_sunyshore_city:638"], "commit": "c3b5cd136", "daily": false, "flag": 718, "name": "FLAG_UNUSED_0x02CE", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_sunyshore_city:619"], "commit": "c3b5cd136", "daily": false, "flag": 1509, "name": "FLAG_DEFEATED_TRAINER_DUMMY_149", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_sunyshore_city:331"], "commit": "81d02e28e", "daily": false, "flag": 2686, "name": "FLAG_UNK_0x0A7E", "op": "set", "origin": "added", "reached": true, "source": "base ROM"}
     ],
     "hidden_items": [
      {"count": 1, "daily": false, "event": "bg_events", "file": "events_sunyshore_city", "flag": 840, "flag_name": "FLAG_OBTAINED_HIDDEN_SUNYSHORE_CITY_ZAP_PLATE", "item": "ITEM_ZAP_PLATE", "item_id": 300, "line": 4, "origin": "vanilla", "reached": true}
@@ -5993,13 +5979,19 @@
      {"count": 1, "daily": false, "event": "object_events", "file": "events_sunyshore_city", "flag": 1191, "flag_name": "FLAG_OBTAINED_SUNYSHORE_CITY_THUNDERSTONE", "item": "ITEM_THUNDERSTONE", "item_id": 83, "line": 274, "origin": "vanilla", "reached": true}
     ],
     "items": [
-     {"command": "CallCommonScript", "commit": "2f5fc736c", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_sunyshore_city", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM19", "value": 346, "when": ""}], "line": 559, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"}
+     {"command": "CallCommonScript", "commit": "2f5fc736c", "count": [{"by": [], "name": "2", "value": 2, "when": ""}], "file": "scripts_sunyshore_city", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM19", "value": 346, "when": ""}], "line": 562, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "c3b5cd136", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_sunyshore_city", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_WEAKNESS_POLICY", "value": 117, "when": ""}], "line": 637, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"}
+    ],
+    "trainers": [
+     {"command": "StartTrainerBattle", "commit": "c3b5cd136", "file": "scripts_sunyshore_city", "how": "StartTrainerBattle", "line": 616, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_149", "value": 149, "when": ""}]}], "source": "Oxide"}
     ],
     "vars": [
-     {"at": ["events_sunyshore_city:439", "scripts_init_sunyshore_city:9", "scripts_sunyshore_city:209"], "name": "VAR_SUNYSHORE_CITY_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16510},
-     {"at": ["scripts_sunyshore_city:205", "scripts_sunyshore_city:207"], "name": "VAR_SANDGEM_TOWN_LAB_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16550},
-     {"at": ["scripts_sunyshore_city:412", "scripts_sunyshore_city:470"], "name": "VAR_SUNYSHORE_CITY_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16510},
-     {"at": ["scripts_sunyshore_city:319"], "name": "VAR_SANDGEM_TOWN_LAB_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16550}
+     {"at": ["scripts_sunyshore_city:598"], "commit": "c3b5cd136", "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "added", "reached": true, "source": "Oxide", "var": 16384},
+     {"at": ["events_sunyshore_city:454", "scripts_init_sunyshore_city:9", "scripts_sunyshore_city:212"], "name": "VAR_SUNYSHORE_CITY_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16510},
+     {"at": ["scripts_sunyshore_city:208", "scripts_sunyshore_city:210"], "name": "VAR_SANDGEM_TOWN_LAB_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16550},
+     {"at": ["scripts_sunyshore_city:597"], "commit": "c3b5cd136", "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "added", "reached": true, "source": "Oxide", "var": 16384},
+     {"at": ["scripts_sunyshore_city:415", "scripts_sunyshore_city:473"], "name": "VAR_SUNYSHORE_CITY_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16510},
+     {"at": ["scripts_sunyshore_city:322"], "name": "VAR_SANDGEM_TOWN_LAB_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16550}
     ]
    },
    "events": "events_sunyshore_city",
@@ -6023,12 +6015,12 @@
    "unreached": [
     {
      "label": "SunyshoreCity_Entry1",
-     "line": 37,
+     "line": 39,
      "number": 2
     },
     {
      "label": "SunyshoreCity_Entry16",
-     "line": 170,
+     "line": 172,
      "number": 17
     }
    ]
@@ -8649,9 +8641,10 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_victory_road_1f_room_2:154", "scripts_victory_road_1f_room_2:156"], "daily": false, "flag": 223, "name": "FLAG_TALKED_TO_VICTORY_ROAD_1F_ROOM_2_MARLEY", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_victory_road_1f_room_2:76"], "daily": false, "flag": 230, "name": "FLAG_TRAVELED_WITH_MARLEY", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_victory_road_1f_room_2:152"], "commit": "81d02e28e", "daily": false, "flag": 2673, "name": "FLAG_UNK_0x0A71", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_victory_road_1f_room_2:160", "scripts_victory_road_1f_room_2:162"], "daily": false, "flag": 223, "name": "FLAG_TALKED_TO_VICTORY_ROAD_1F_ROOM_2_MARLEY", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_victory_road_1f_room_2:77"], "daily": false, "flag": 230, "name": "FLAG_TRAVELED_WITH_MARLEY", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_victory_road_1f_room_2:157"], "commit": "0718b5485", "daily": false, "flag": 2673, "name": "FLAG_UNK_0x0A71", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_victory_road_1f_room_2:159"], "commit": "0718b5485", "daily": false, "flag": 2708, "name": "FLAG_RECEIVED_VICTORY_ROAD_MARLEY_MINT", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["events_victory_road_1f_room_2:313"], "daily": false, "flag": 32, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_1", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_victory_road_1f_room_2:328"], "daily": false, "flag": 33, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_2", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_victory_road_1f_room_2:343"], "daily": false, "flag": 34, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_3", "op": "hides", "origin": "vanilla", "reached": true},
@@ -8666,9 +8659,11 @@
      {"at": ["events_victory_road_1f_room_2:57"], "daily": false, "flag": 1205, "name": "FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_FULL_RESTORE", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_victory_road_1f_room_2:72"], "daily": false, "flag": 1206, "name": "FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_DUSK_STONE", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_victory_road_1f_room_2:42"], "daily": false, "flag": 1207, "name": "FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_NUGGET", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_victory_road_1f_room_2:162"], "daily": false, "flag": 223, "name": "FLAG_TALKED_TO_VICTORY_ROAD_1F_ROOM_2_MARLEY", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_victory_road_1f_room_2:177"], "daily": false, "flag": 230, "name": "FLAG_TRAVELED_WITH_MARLEY", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_victory_road_1f_room_2:195"], "commit": "81d02e28e", "daily": false, "flag": 2673, "name": "FLAG_UNK_0x0A71", "op": "set", "origin": "added", "reached": true, "source": "base ROM"}
+     {"at": ["scripts_victory_road_1f_room_2:168"], "daily": false, "flag": 223, "name": "FLAG_TALKED_TO_VICTORY_ROAD_1F_ROOM_2_MARLEY", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_victory_road_1f_room_2:183"], "daily": false, "flag": 230, "name": "FLAG_TRAVELED_WITH_MARLEY", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_victory_road_1f_room_2:208"], "commit": "0718b5485", "daily": false, "flag": 2223, "name": "FLAG_DEFEATED_TRAINER_MARLEY_VICTORY_ROAD_OPPONENT", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_victory_road_1f_room_2:209"], "commit": "81d02e28e", "daily": false, "flag": 2673, "name": "FLAG_UNK_0x0A71", "op": "set", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_victory_road_1f_room_2:228"], "commit": "0718b5485", "daily": false, "flag": 2708, "name": "FLAG_RECEIVED_VICTORY_ROAD_MARLEY_MINT", "op": "set", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "hidden_items": [
      {"count": 1, "daily": false, "event": "bg_events", "file": "events_victory_road_1f_room_2", "flag": 853, "flag_name": "FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_HEART_SCALE", "item": "ITEM_HEART_SCALE", "item_id": 93, "line": 4, "origin": "vanilla", "reached": true},
@@ -8680,6 +8675,9 @@
      {"count": 1, "daily": false, "event": "object_events", "file": "events_victory_road_1f_room_2", "flag": 1207, "flag_name": "FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_NUGGET", "item": "ITEM_NUGGET", "item_id": 92, "line": 43, "origin": "vanilla", "reached": true},
      {"count": 1, "daily": false, "event": "object_events", "file": "events_victory_road_1f_room_2", "flag": 1205, "flag_name": "FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_FULL_RESTORE", "item": "ITEM_FULL_RESTORE", "item_id": 23, "line": 58, "origin": "vanilla", "reached": true},
      {"count": 1, "daily": false, "event": "object_events", "file": "events_victory_road_1f_room_2", "flag": 1206, "flag_name": "FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_DUSK_STONE", "item": "ITEM_DUSK_STONE", "item_id": 108, "line": 73, "origin": "vanilla", "reached": true}
+    ],
+    "items": [
+     {"command": "Common_GiveItemQuantity", "commit": "0718b5485", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_victory_road_1f_room_2", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "set by AddVar", "value": null, "when": ""}], "line": 227, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "trainers": [
      {"event": "object_events", "file": "events_victory_road_1f_room_2", "how": "sees the player", "line": 104, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_MICAH", "value": 389, "when": ""}]}]},
@@ -8696,12 +8694,14 @@
      {"event": "object_events", "file": "events_victory_road_1f_room_2", "how": "sees the player", "line": 269, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DRAGON_TAMER_JOE", "value": 386, "when": ""}]}]},
      {"event": "object_events", "file": "events_victory_road_1f_room_2", "how": "sees the player", "line": 284, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_BLACK_BELT_WILLIE", "value": 447, "when": ""}]}]},
      {"event": "object_events", "file": "events_victory_road_1f_room_2", "how": "sees the player", "line": 299, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_VETERAN_BRENDEN", "value": 500, "when": ""}]}]},
-     {"command": "StartTrainerBattle", "commit": "81d02e28e", "file": "scripts_victory_road_1f_room_2", "how": "StartTrainerBattle", "line": 191, "origin": "added", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_MARLEY_VICTORY_ROAD", "value": 610, "when": ""}]}], "source": "base ROM"}
+     {"command": "StartTrainerBattle", "commit": "0718b5485", "file": "scripts_victory_road_1f_room_2", "how": "StartTrainerBattle", "line": 205, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_MARLEY_VICTORY_ROAD_OPPONENT", "value": 863, "when": ""}]}], "source": "Oxide"}
     ],
     "vars": [
+     {"at": ["scripts_victory_road_1f_room_2:194"], "commit": "0718b5485", "name": "VAR_MAP_LOCAL_0x05", "op": "check", "origin": "added", "reached": true, "source": "Oxide", "var": 16389},
      {"at": ["events_victory_road_1f_room_2:482", "events_victory_road_1f_room_2:492", "events_victory_road_1f_room_2:502"], "name": "VAR_VICTORY_ROAD_1F_ROOM_2_FOLLOWER_MARLEY_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16528},
-     {"at": ["scripts_victory_road_1f_room_2:167"], "name": "VAR_PARTNER_TRAINER_ID", "op": "set", "origin": "vanilla", "reached": true, "var": 16447},
-     {"at": ["scripts_victory_road_1f_room_2:39", "scripts_victory_road_1f_room_2:148", "scripts_victory_road_1f_room_2:163", "scripts_victory_road_1f_room_2:178"], "name": "VAR_VICTORY_ROAD_1F_ROOM_2_FOLLOWER_MARLEY_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16528}
+     {"at": ["scripts_victory_road_1f_room_2:240"], "commit": "0718b5485", "name": "VAR_MAP_LOCAL_0x05", "op": "set", "origin": "added", "reached": true, "source": "Oxide", "var": 16389},
+     {"at": ["scripts_victory_road_1f_room_2:173"], "name": "VAR_PARTNER_TRAINER_ID", "op": "set", "origin": "vanilla", "reached": true, "var": 16447},
+     {"at": ["scripts_victory_road_1f_room_2:40", "scripts_victory_road_1f_room_2:149", "scripts_victory_road_1f_room_2:169", "scripts_victory_road_1f_room_2:184"], "name": "VAR_VICTORY_ROAD_1F_ROOM_2_FOLLOWER_MARLEY_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16528}
     ]
    },
    "events": "events_victory_road_1f_room_2",
@@ -9710,8 +9710,8 @@
    "location": "Flower Paradise",
    "missing": [],
    "scripts": "scripts_flower_paradise",
-   "split": null,
-   "split_basis": null,
+   "split": "Barry",
+   "split_basis": "its location name",
    "title": "Flower Paradise",
    "undecoded": {},
    "unreached": []
@@ -12224,10 +12224,24 @@
   {
    "entries": {
     "flags": [
-     {"at": ["events_route_205_north:142"], "daily": false, "flag": 65, "name": "FLAG_UNK_0x0041", "op": "hides", "origin": "vanilla", "reached": true}
+     {"at": ["scripts_route_205_north:34", "scripts_route_205_north:55", "scripts_route_205_north:62"], "commit": "c3b5cd136", "daily": false, "flag": 355, "name": "FLAG_UNUSED_0x0163", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_205_north:33", "scripts_route_205_north:44", "scripts_route_205_north:104"], "commit": "c3b5cd136", "daily": false, "flag": 1515, "name": "FLAG_DEFEATED_TRAINER_DUMMY_155", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["events_route_205_north:159", "events_route_205_north:174"], "commit": "c3b5cd136", "daily": false, "flag": 1, "name": "FLAG_MAP_LOCAL_0x01", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["events_route_205_north:142"], "daily": false, "flag": 65, "name": "FLAG_UNK_0x0041", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_205_north:36"], "commit": "c3b5cd136", "daily": false, "flag": 1, "name": "FLAG_MAP_LOCAL_0x01", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_205_north:72"], "commit": "c3b5cd136", "daily": false, "flag": 355, "name": "FLAG_UNUSED_0x0163", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_205_north:53"], "commit": "c3b5cd136", "daily": false, "flag": 1515, "name": "FLAG_DEFEATED_TRAINER_DUMMY_155", "op": "set", "origin": "added", "reached": true, "source": "Oxide"}
+    ],
+    "items": [
+     {"command": "Common_GiveItemQuantity", "commit": "c3b5cd136", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_205_north", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_EVIOLITE", "value": 113, "when": ""}], "line": 71, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "trainers": [
-     {"event": "object_events", "file": "events_route_205_north", "how": "sees the player", "line": 10, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_FISHERMAN_ZACHARY", "value": 24, "when": ""}]}]}
+     {"event": "object_events", "file": "events_route_205_north", "how": "sees the player", "line": 10, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_FISHERMAN_ZACHARY", "value": 24, "when": ""}]}]},
+     {"command": "StartTrainerBattle", "commit": "c3b5cd136", "file": "scripts_route_205_north", "how": "StartTrainerBattle", "line": 50, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_155", "value": 155, "when": ""}]}], "source": "Oxide"}
+    ],
+    "vars": [
+     {"at": ["scripts_route_205_north:32"], "commit": "c3b5cd136", "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "added", "reached": true, "source": "Oxide", "var": 16384},
+     {"at": ["scripts_route_205_north:31"], "commit": "c3b5cd136", "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "added", "reached": true, "source": "Oxide", "var": 16384}
     ]
    },
    "events": "events_route_205_north",
@@ -14240,9 +14254,14 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_route_222:35"], "daily": false, "flag": 206, "name": "FLAG_RECEIVED_ROUTE_222_TM56", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_222:22"], "daily": false, "flag": 618, "name": "FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS_NO_BATTLE", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_222:27"], "daily": false, "flag": 619, "name": "FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_222:39"], "daily": false, "flag": 206, "name": "FLAG_RECEIVED_ROUTE_222_TM56", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_222:98", "scripts_route_222:177"], "commit": "c3b5cd136", "daily": false, "flag": 726, "name": "FLAG_UNUSED_0x02D6", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_222:96", "scripts_route_222:119", "scripts_route_222:128"], "commit": "c3b5cd136", "daily": false, "flag": 727, "name": "FLAG_UNUSED_0x02D7", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_222:95", "scripts_route_222:108", "scripts_route_222:159"], "commit": "c3b5cd136", "daily": false, "flag": 1518, "name": "FLAG_DEFEATED_TRAINER_DUMMY_158", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_222:97", "scripts_route_222:129", "scripts_route_222:158"], "commit": "c3b5cd136", "daily": false, "flag": 1525, "name": "FLAG_DEFEATED_TRAINER_DUMMY_165", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_222:26"], "daily": false, "flag": 618, "name": "FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS_NO_BATTLE", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_222:31"], "daily": false, "flag": 619, "name": "FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["events_route_222:522", "events_route_222:537"], "commit": "c3b5cd136", "daily": false, "flag": 1, "name": "FLAG_MAP_LOCAL_0x01", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["events_route_222:301"], "daily": false, "flag": 32, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_1", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_222:316"], "daily": false, "flag": 33, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_2", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_222:331"], "daily": false, "flag": 34, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_3", "op": "hides", "origin": "vanilla", "reached": true},
@@ -14250,9 +14269,14 @@
      {"at": ["events_route_222:170"], "daily": false, "flag": 619, "name": "FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_222:346"], "daily": false, "flag": 1190, "name": "FLAG_OBTAINED_ROUTE_222_FULL_RESTORE", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_222:507"], "daily": false, "flag": 1315, "name": "FLAG_OBTAINED_ROUTE_222_PP_UP", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_222:41"], "daily": false, "flag": 206, "name": "FLAG_RECEIVED_ROUTE_222_TM56", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_222:28"], "daily": false, "flag": 618, "name": "FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS_NO_BATTLE", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_222:23"], "daily": false, "flag": 619, "name": "FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS", "op": "set", "origin": "vanilla", "reached": true}
+     {"at": ["scripts_route_222:100"], "commit": "c3b5cd136", "daily": false, "flag": 1, "name": "FLAG_MAP_LOCAL_0x01", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_222:45"], "daily": false, "flag": 206, "name": "FLAG_RECEIVED_ROUTE_222_TM56", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_222:32"], "daily": false, "flag": 618, "name": "FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS_NO_BATTLE", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_222:27"], "daily": false, "flag": 619, "name": "FLAG_HIDE_ROUTE_222_POLICEMAN_THOMAS", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_222:188"], "commit": "c3b5cd136", "daily": false, "flag": 726, "name": "FLAG_UNUSED_0x02D6", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_222:145"], "commit": "c3b5cd136", "daily": false, "flag": 727, "name": "FLAG_UNUSED_0x02D7", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_222:117"], "commit": "c3b5cd136", "daily": false, "flag": 1518, "name": "FLAG_DEFEATED_TRAINER_DUMMY_158", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_222:174"], "commit": "c3b5cd136", "daily": false, "flag": 1525, "name": "FLAG_DEFEATED_TRAINER_DUMMY_165", "op": "set", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "hidden_items": [
      {"count": 1, "daily": false, "event": "bg_events", "file": "events_route_222", "flag": 839, "flag_name": "FLAG_OBTAINED_HIDDEN_ROUTE_222_FULL_RESTORE", "item": "ITEM_FULL_RESTORE", "item_id": 23, "line": 4, "origin": "vanilla", "reached": true},
@@ -14265,7 +14289,9 @@
      {"count": 1, "daily": false, "event": "object_events", "file": "events_route_222", "flag": 1315, "flag_name": "FLAG_OBTAINED_ROUTE_222_PP_UP", "item": "ITEM_PP_UP", "item_id": 51, "line": 508, "origin": "vanilla", "reached": true}
     ],
     "items": [
-     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_222", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM08", "value": 335, "when": ""}], "line": 40, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"}
+     {"command": "Common_GiveItemQuantity", "commit": "2f5fc736c", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_222", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM08", "value": 335, "when": ""}], "line": 44, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "c3b5cd136", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_222", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_EJECT_BUTTON", "value": 120, "when": ""}], "line": 144, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "c3b5cd136", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_222", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_RED_CARD", "value": 119, "when": ""}], "line": 187, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "trainers": [
      {"event": "object_events", "file": "events_route_222", "how": "sees the player", "line": 43, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_FISHERMAN_BRETT", "value": 172, "when": ""}]}]},
@@ -14278,11 +14304,13 @@
      {"event": "object_events", "file": "events_route_222", "how": "sees the player", "line": 154, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_SAILOR_LUTHER", "value": 180, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_222", "how": "sees the player", "line": 171, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_POLICEMAN_THOMAS", "value": 333, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_222", "how": "sees the player", "line": 189, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_TUBER_HOLLY", "value": 361, "when": ""}]}]},
-     {"event": "object_events", "file": "events_route_222", "how": "sees the player", "line": 206, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_SAILOR_MARC", "value": 337, "when": ""}]}]}
+     {"event": "object_events", "file": "events_route_222", "how": "sees the player", "line": 206, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_SAILOR_MARC", "value": 337, "when": ""}]}]},
+     {"command": "StartTrainerBattle", "commit": "c3b5cd136", "file": "scripts_route_222", "how": "StartTrainerBattle", "line": 114, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_158", "value": 158, "when": ""}]}], "source": "Oxide"},
+     {"command": "StartTrainerBattle", "commit": "c3b5cd136", "file": "scripts_route_222", "how": "StartTrainerBattle", "line": 171, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_165", "value": 165, "when": ""}]}], "source": "Oxide"}
     ],
     "vars": [
-     {"at": ["scripts_route_222:17", "scripts_route_222:18"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
-     {"at": ["scripts_route_222:16"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384}
+     {"at": ["scripts_route_222:21", "scripts_route_222:22", "scripts_route_222:94"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
+     {"at": ["scripts_route_222:20", "scripts_route_222:93"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384}
     ]
    },
    "events": "events_route_222",
@@ -14384,15 +14412,19 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_route_224:28", "scripts_route_224:42", "scripts_route_224:51", "scripts_route_224:59", "scripts_route_224:130"], "daily": false, "flag": 301, "name": "FLAG_WROTE_ON_ROUTE_224_TABLET", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_224:165"], "commit": "ce0209758", "daily": false, "flag": 1485, "name": "FLAG_DEFEATED_TRAINER_DUMMY_125", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_route_224:25", "scripts_route_224:181"], "commit": "ce0209758", "daily": false, "flag": 2404, "name": "FLAG_GAME_COMPLETED", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_route_224:143"], "commit": "81d02e28e", "daily": false, "flag": 2679, "name": "FLAG_UNK_0x0A77", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_route_224:39"], "daily": false, "flag": 594, "name": "FLAG_HIDE_ROUTE_224_PROF_OAK", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_224:117"], "daily": false, "flag": 714, "name": "FLAG_HIDE_ROUTE_224_MARLEY", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["events_route_224:111"], "daily": false, "flag": 594, "name": "FLAG_HIDE_ROUTE_224_PROF_OAK", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_224:54", "scripts_route_224:106", "scripts_route_224:340"], "commit": "0718b5485", "daily": false, "flag": 228, "name": "FLAG_TRAVELED_WITH_MIRA", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_224:44"], "commit": "0718b5485", "daily": false, "flag": 291, "name": "FLAG_CAUGHT_SHAYMIN", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_224:35", "scripts_route_224:181", "scripts_route_224:297"], "daily": false, "flag": 301, "name": "FLAG_WROTE_ON_ROUTE_224_TABLET", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_224:34", "scripts_route_224:90"], "commit": "0718b5485", "daily": false, "flag": 1485, "name": "FLAG_DEFEATED_TRAINER_DUMMY_125", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_224:182", "scripts_route_224:202", "scripts_route_224:238", "scripts_route_224:247", "scripts_route_224:298"], "commit": "0718b5485", "daily": false, "flag": 2221, "name": "FLAG_DEFEATED_TRAINER_RILEY_ROUTE_224", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_224:72"], "commit": "81d02e28e", "daily": false, "flag": 2679, "name": "FLAG_UNK_0x0A77", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_route_224:117"], "commit": "0718b5485", "daily": false, "flag": 2709, "name": "FLAG_RECEIVED_PALMER_ABILITY_PATCH", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_224:58"], "daily": false, "flag": 594, "name": "FLAG_HIDE_ROUTE_224_MIRA", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_224:45", "scripts_route_224:332"], "commit": "0718b5485", "daily": false, "flag": 604, "name": "FLAG_HIDE_ROUTE_224_SHAYMIN", "op": "clear", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_224:52"], "daily": false, "flag": 714, "name": "FLAG_HIDE_ROUTE_224_MARLEY", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["events_route_224:111"], "daily": false, "flag": 594, "name": "FLAG_HIDE_ROUTE_224_MIRA", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_224:306"], "daily": false, "flag": 604, "name": "FLAG_HIDE_ROUTE_224_SHAYMIN", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_route_224:381"], "daily": false, "flag": 714, "name": "FLAG_HIDE_ROUTE_224_MARLEY", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_route_224:381", "events_route_224:427", "events_route_224:442", "events_route_224:457"], "daily": false, "flag": 714, "name": "FLAG_HIDE_ROUTE_224_MARLEY", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_224:66"], "daily": false, "flag": 1208, "name": "FLAG_OBTAINED_ROUTE_224_RAZOR_CLAW", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_224:81"], "daily": false, "flag": 1209, "name": "FLAG_OBTAINED_ROUTE_224_RARE_CANDY", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_224:96"], "daily": false, "flag": 1210, "name": "FLAG_OBTAINED_ROUTE_224_DESTINY_KNOT", "op": "hides", "origin": "vanilla", "reached": true},
@@ -14401,12 +14433,16 @@
      {"at": ["events_route_224:336"], "daily": false, "flag": 1319, "name": "FLAG_OBTAINED_ROUTE_224_PP_MAX", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_224:351"], "daily": false, "flag": 1320, "name": "FLAG_OBTAINED_ROUTE_224_ULTRA_BALL", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_224:396"], "commit": "894256fe2", "daily": false, "flag": 2668, "name": "FLAG_HIDE_TELEPORT_ABRA", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_route_224:109", "scripts_route_224:297", "scripts_route_224:410"], "daily": false, "flag": 301, "name": "FLAG_WROTE_ON_ROUTE_224_TABLET", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_224:110", "scripts_route_224:298", "scripts_route_224:411"], "daily": false, "flag": 594, "name": "FLAG_HIDE_ROUTE_224_PROF_OAK", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_224:323"], "daily": false, "flag": 604, "name": "FLAG_HIDE_ROUTE_224_SHAYMIN", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_224:111", "scripts_route_224:299", "scripts_route_224:412"], "daily": false, "flag": 714, "name": "FLAG_HIDE_ROUTE_224_MARLEY", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_224:174"], "commit": "ce0209758", "daily": false, "flag": 1485, "name": "FLAG_DEFEATED_TRAINER_DUMMY_125", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_route_224:467"], "commit": "81d02e28e", "daily": false, "flag": 2679, "name": "FLAG_UNK_0x0A77", "op": "set", "origin": "added", "reached": true, "source": "base ROM"}
+     {"at": ["scripts_route_224:381"], "commit": "0718b5485", "daily": false, "flag": 291, "name": "FLAG_CAUGHT_SHAYMIN", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_224:325"], "daily": false, "flag": 301, "name": "FLAG_WROTE_ON_ROUTE_224_TABLET", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_224:32"], "daily": false, "flag": 594, "name": "FLAG_HIDE_ROUTE_224_MIRA", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_224:33", "scripts_route_224:382"], "daily": false, "flag": 604, "name": "FLAG_HIDE_ROUTE_224_SHAYMIN", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_224:31"], "daily": false, "flag": 714, "name": "FLAG_HIDE_ROUTE_224_MARLEY", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_224:99"], "commit": "ce0209758", "daily": false, "flag": 1485, "name": "FLAG_DEFEATED_TRAINER_DUMMY_125", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_224:275"], "commit": "0718b5485", "daily": false, "flag": 2221, "name": "FLAG_DEFEATED_TRAINER_RILEY_ROUTE_224", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_224:276"], "commit": "0718b5485", "daily": false, "flag": 2222, "name": "FLAG_DEFEATED_TRAINER_BUCK_ROUTE_224", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_224:422"], "commit": "81d02e28e", "daily": false, "flag": 2679, "name": "FLAG_UNK_0x0A77", "op": "set", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_route_224:124"], "commit": "0718b5485", "daily": false, "flag": 2709, "name": "FLAG_RECEIVED_PALMER_ABILITY_PATCH", "op": "set", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "hidden_items": [
      {"count": 1, "daily": false, "event": "bg_events", "file": "events_route_224", "flag": 854, "flag_name": "FLAG_OBTAINED_HIDDEN_ROUTE_224_RARE_CANDY", "item": "ITEM_RARE_CANDY", "item_id": 50, "line": 4, "origin": "vanilla", "reached": true},
@@ -14425,6 +14461,13 @@
      {"count": 1, "daily": false, "event": "object_events", "file": "events_route_224", "flag": 1320, "flag_name": "FLAG_OBTAINED_ROUTE_224_ULTRA_BALL", "item": "ITEM_ULTRA_BALL", "item_id": 2, "line": 352, "origin": "vanilla", "reached": true},
      {"count": 1, "daily": false, "event": "object_events", "file": "events_route_224", "flag": 1317, "flag_name": "FLAG_OBTAINED_ROUTE_224_UPGRADE", "item": "ITEM_UPGRADE", "item_id": 252, "line": 367, "origin": "vanilla", "reached": true}
     ],
+    "items": [
+     {"command": "Common_GiveItemQuantity", "commit": "0718b5485", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_224", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_ABILITY_PATCH", "value": 134, "when": ""}], "line": 123, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "0718b5485", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_224", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_GRACIDEA", "value": 466, "when": ""}], "line": 388, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"}
+    ],
+    "pokemon": [
+     {"command": "GivePokemon", "commit": "0718b5485", "file": "scripts_route_224", "how": "GivePokemon", "item": [], "level": [{"name": "71", "value": 71, "when": ""}], "line": 378, "mode": "name", "origin": "added", "reached": true, "source": "Oxide", "species": [{"name": "SPECIES_SHAYMIN", "value": 492, "when": ""}]}
+    ],
     "trainers": [
      {"event": "object_events", "file": "events_route_224", "how": "sees the player", "line": 187, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_RUBEN", "value": 282, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_224", "how": "sees the player", "line": 202, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_PSYCHIC_MAXWELL", "value": 288, "when": ""}]}]},
@@ -14434,26 +14477,28 @@
      {"event": "object_events", "file": "events_route_224", "how": "sees the player", "line": 262, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_JAMIE", "value": 286, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_224", "how": "sees the player", "line": 277, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_RUIN_MANIAC_LARRY", "value": 305, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_224", "how": "sees the player", "line": 292, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DRAGON_TAMER_HAYDEN", "value": 277, "when": ""}]}]},
-     {"command": "StartTrainerBattle", "commit": "ce0209758", "file": "scripts_route_224", "how": "StartTrainerBattle", "line": 171, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_125", "value": 125, "when": ""}]}], "source": "Oxide"}
+     {"command": "StartTrainerBattle", "commit": "ce0209758", "file": "scripts_route_224", "how": "StartTrainerBattle", "line": 96, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_125", "value": 125, "when": ""}]}], "source": "Oxide"},
+     {"command": "StartPickedTagBattle", "commit": "0718b5485", "file": "scripts_route_224", "how": "StartPickedTagBattle", "line": 272, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "partnerTrainer", "values": [{"name": "TRAINER_MARLEY_ROUTE_224", "value": 865, "when": ""}]}, {"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_RILEY_ROUTE_224", "value": 861, "when": ""}]}, {"mode": "name", "role": "enemyTrainer2", "values": [{"name": "TRAINER_BUCK_ROUTE_224", "value": 862, "when": ""}]}], "source": "Oxide"}
     ],
     "vars": [
-     {"at": ["scripts_route_224:31", "scripts_route_224:34", "scripts_route_224:37"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
-     {"at": ["events_route_224:450"], "commit": "ce0209758", "name": "VAR_MAP_LOCAL_0x01", "op": "check", "origin": "added", "reached": true, "source": "Oxide", "var": 16385},
-     {"at": ["scripts_route_224:26", "scripts_route_224:101", "scripts_route_224:103", "scripts_route_224:289", "scripts_route_224:291", "scripts_route_224:315", "scripts_route_224:402", "scripts_route_224:404"], "name": "VAR_SHAYMIN_EVENT_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16471},
-     {"at": ["events_route_224:440"], "name": "VAR_ROUTE_224_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16517},
-     {"at": ["scripts_route_224:44"], "name": "VAR_ROUTE_224_PROF_OAK_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16525},
-     {"at": ["scripts_route_224:92", "scripts_route_224:98", "scripts_route_224:280", "scripts_route_224:286", "scripts_route_224:393", "scripts_route_224:399"], "commit": "81d02e28e", "name": "32767", "op": "check", "origin": "added", "reached": true, "source": "base ROM", "var": 32767},
-     {"at": ["scripts_route_224:30", "scripts_route_224:33", "scripts_route_224:36"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384},
-     {"at": ["scripts_route_224:152"], "commit": "ce0209758", "name": "VAR_MAP_LOCAL_0x01", "op": "set", "origin": "added", "reached": true, "source": "Oxide", "var": 16385},
-     {"at": ["scripts_route_224:219", "scripts_route_224:458"], "name": "VAR_SHAYMIN_EVENT_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16471},
-     {"at": ["scripts_route_224:220", "scripts_route_224:459"], "name": "VAR_ROUTE_224_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16517},
-     {"at": ["scripts_route_224:64", "scripts_route_224:112", "scripts_route_224:300", "scripts_route_224:413"], "name": "VAR_ROUTE_224_PROF_OAK_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16525}
+     {"at": ["events_route_224:495"], "commit": "ce0209758", "name": "VAR_MAP_LOCAL_0x01", "op": "check", "origin": "added", "reached": true, "source": "Oxide", "var": 16385},
+     {"at": ["events_route_224:485", "scripts_route_224:53"], "name": "VAR_ROUTE_224_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16517},
+     {"at": ["scripts_route_224:40", "scripts_route_224:100"], "commit": "0718b5485", "name": "VAR_MAP_LOCAL_0x01", "op": "set", "origin": "added", "reached": true, "source": "Oxide", "var": 16385},
+     {"at": ["scripts_route_224:62", "scripts_route_224:167"], "name": "VAR_ROUTE_224_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16517}
     ]
    },
    "events": "events_route_224",
    "gone_from_vanilla": {
     "hidden_items": [
      {"count": 1, "daily": false, "event": "bg_events", "file": "events_route_224", "flag": 901, "flag_name": "FLAG_OBTAINED_HIDDEN_ROUTE_224_ZINC", "item": "ITEM_ZINC", "item_id": 52, "line": 44, "reached": true}
+    ],
+    "vars": [
+     {"at": ["scripts_route_224:20"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": null, "reached": true, "var": 16384},
+     {"at": ["scripts_route_224:17"], "name": "VAR_SHAYMIN_EVENT_STATE", "op": "check", "origin": null, "reached": true, "var": 16471},
+     {"at": ["scripts_route_224:33"], "name": "VAR_ROUTE_224_PROF_OAK_STATE", "op": "check", "origin": null, "reached": true, "var": 16525},
+     {"at": ["scripts_route_224:19"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": null, "reached": true, "var": 16384},
+     {"at": ["scripts_route_224:46"], "name": "VAR_SHAYMIN_EVENT_STATE", "op": "set", "origin": null, "reached": true, "var": 16471},
+     {"at": ["scripts_route_224:74"], "name": "VAR_ROUTE_224_PROF_OAK_STATE", "op": "set", "origin": null, "reached": true, "var": 16525}
     ]
    },
    "header": "MAP_HEADER_ROUTE_224",
@@ -14461,38 +14506,47 @@
    "location": "Route 224",
    "missing": [],
    "scripts": "scripts_route_224",
-   "split": "Post",
+   "split": "Barry",
    "split_basis": "its encounter table",
    "title": "Route 224",
-   "undecoded": {
-    "commands with no name": 1
-   },
+   "undecoded": {},
    "unreached": []
   },
   {
    "entries": {
     "flags": [
+     {"at": ["scripts_route_225:30", "scripts_route_225:65", "scripts_route_225:72"], "commit": "c3b5cd136", "daily": false, "flag": 149, "name": "FLAG_UNUSED_0x0095", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_225:29", "scripts_route_225:51"], "commit": "c3b5cd136", "daily": false, "flag": 1511, "name": "FLAG_DEFEATED_TRAINER_DUMMY_151", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["events_route_225:347", "events_route_225:459"], "commit": "c3b5cd136", "daily": false, "flag": 1, "name": "FLAG_MAP_LOCAL_0x01", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["events_route_225:171"], "daily": false, "flag": 32, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_1", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_225:186"], "daily": false, "flag": 33, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_2", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_225:201"], "daily": false, "flag": 34, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_3", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_225:216"], "daily": false, "flag": 35, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_4", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_225:231"], "daily": false, "flag": 36, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_5", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_225:246"], "daily": false, "flag": 37, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_6", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_route_225:416"], "daily": false, "flag": 38, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_7", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_route_225:431"], "daily": false, "flag": 39, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_8", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_route_225:365"], "daily": false, "flag": 450, "name": "FLAG_HIDE_TEAM_GALACTIC_ETERNA_BUILDING_1F_GRUNT_M_LOOKER", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_route_225:414"], "daily": false, "flag": 38, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_7", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_route_225:429"], "daily": false, "flag": 39, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_8", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["events_route_225:363"], "daily": false, "flag": 450, "name": "FLAG_HIDE_TEAM_GALACTIC_ETERNA_BUILDING_1F_GRUNT_M_LOOKER", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_225:43"], "daily": false, "flag": 1212, "name": "FLAG_OBTAINED_ROUTE_225_RAZOR_FANG", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_225:58"], "daily": false, "flag": 1215, "name": "FLAG_OBTAINED_ROUTE_225_LAX_INCENSE", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_225:73"], "daily": false, "flag": 1216, "name": "FLAG_OBTAINED_ROUTE_225_DUBIOUS_DISC", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_225:156"], "daily": false, "flag": 1218, "name": "FLAG_OBTAINED_ROUTE_225_REVIVE", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_route_225:446"], "daily": false, "flag": 1321, "name": "FLAG_OBTAINED_ROUTE_225_GREEN_SHARD", "op": "hides", "origin": "vanilla", "reached": true}
+     {"at": ["events_route_225:444"], "daily": false, "flag": 1321, "name": "FLAG_OBTAINED_ROUTE_225_GREEN_SHARD", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_225:32"], "commit": "c3b5cd136", "daily": false, "flag": 1, "name": "FLAG_MAP_LOCAL_0x01", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_225:90"], "commit": "c3b5cd136", "daily": false, "flag": 149, "name": "FLAG_UNUSED_0x0095", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_225:62"], "commit": "c3b5cd136", "daily": false, "flag": 1511, "name": "FLAG_DEFEATED_TRAINER_DUMMY_151", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_225:63"], "commit": "c3b5cd136", "daily": false, "flag": 1512, "name": "FLAG_DEFEATED_TRAINER_DUMMY_152", "op": "set", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "item_balls": [
      {"count": 1, "daily": false, "event": "object_events", "file": "events_route_225", "flag": 1212, "flag_name": "FLAG_OBTAINED_ROUTE_225_RAZOR_FANG", "item": "ITEM_RAZOR_FANG", "item_id": 327, "line": 44, "origin": "vanilla", "reached": true},
      {"count": 1, "daily": false, "event": "object_events", "file": "events_route_225", "flag": 1215, "flag_name": "FLAG_OBTAINED_ROUTE_225_LAX_INCENSE", "item": "ITEM_LAX_INCENSE", "item_id": 255, "line": 59, "origin": "vanilla", "reached": true},
      {"count": 1, "daily": false, "event": "object_events", "file": "events_route_225", "flag": 1216, "flag_name": "FLAG_OBTAINED_ROUTE_225_DUBIOUS_DISC", "item": "ITEM_DUBIOUS_DISC", "item_id": 324, "line": 74, "origin": "vanilla", "reached": true},
      {"commit": "be5a05bed", "count": 1, "daily": false, "event": "object_events", "file": "events_route_225", "flag": 1218, "flag_name": "FLAG_OBTAINED_ROUTE_225_REVIVE", "item": "ITEM_CHOPLE_BERRY", "item_id": 189, "line": 157, "origin": "added", "reached": true, "replaces": "ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_ROUTE_225_REVIVE", "source": "Oxide"},
-     {"count": 1, "daily": false, "event": "object_events", "file": "events_route_225", "flag": 1321, "flag_name": "FLAG_OBTAINED_ROUTE_225_GREEN_SHARD", "item": "ITEM_GREEN_SHARD", "item_id": 75, "line": 447, "origin": "vanilla", "reached": true}
+     {"count": 1, "daily": false, "event": "object_events", "file": "events_route_225", "flag": 1321, "flag_name": "FLAG_OBTAINED_ROUTE_225_GREEN_SHARD", "item": "ITEM_GREEN_SHARD", "item_id": 75, "line": 445, "origin": "vanilla", "reached": true}
+    ],
+    "items": [
+     {"command": "Common_GiveItemQuantity", "commit": "c3b5cd136", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_225", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM21", "value": 348, "when": ""}], "line": 86, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"},
+     {"command": "Common_GiveItemQuantity", "commit": "c3b5cd136", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_225", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_TM70", "value": 397, "when": ""}], "line": 89, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "trainers": [
      {"event": "object_events", "file": "events_route_225", "how": "sees the player", "line": 262, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_RODOLFO", "value": 563, "when": ""}]}]},
@@ -14500,9 +14554,12 @@
      {"event": "object_events", "file": "events_route_225", "how": "sees the player", "line": 297, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_BIRD_KEEPER_AUDREY", "value": 554, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_225", "how": "sees the player", "line": 314, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_PSYCHIC_DAISY", "value": 585, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_225", "how": "sees the player", "line": 331, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DRAGON_TAMER_GEOFFREY", "value": 557, "when": ""}]}]},
-     {"event": "object_events", "file": "events_route_225", "how": "sees the player", "line": 348, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_DEANNA", "value": 573, "when": ""}]}]},
-     {"event": "object_events", "file": "events_route_225", "how": "sees the player", "line": 383, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_RANGER_DWAYNE", "value": 593, "when": ""}]}]},
-     {"event": "object_events", "file": "events_route_225", "how": "sees the player", "line": 400, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_QUINN", "value": 567, "when": ""}]}]}
+     {"event": "object_events", "file": "events_route_225", "how": "sees the player", "line": 381, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_RANGER_DWAYNE", "value": 593, "when": ""}]}]},
+     {"event": "object_events", "file": "events_route_225", "how": "sees the player", "line": 398, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_QUINN", "value": 567, "when": ""}]}]},
+     {"command": "StartTrainerBattle", "commit": "c3b5cd136", "file": "scripts_route_225", "how": "StartTrainerBattle", "line": 59, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_151", "value": 151, "when": ""}]}, {"mode": "name", "role": "enemyTrainer2", "values": [{"name": "TRAINER_DUMMY_152", "value": 152, "when": ""}]}], "source": "Oxide"}
+    ],
+    "vars": [
+     {"at": ["scripts_route_225:28"], "commit": "c3b5cd136", "name": "VAR_DISTORTION_WORLD_PROGRESS", "op": "check", "origin": "added", "reached": true, "source": "Oxide", "var": 16469}
     ]
    },
    "events": "events_route_225",
@@ -14523,6 +14580,9 @@
      {"count": 1, "daily": false, "event": "object_events", "file": "events_route_225", "flag": 1214, "flag_name": "FLAG_OBTAINED_ROUTE_225_HP_UP", "item": "ITEM_HP_UP", "item_id": 45, "line": 107, "reached": true},
      {"count": 1, "daily": false, "event": "object_events", "file": "events_route_225", "flag": 1217, "flag_name": "FLAG_OBTAINED_ROUTE_225_DAWN_STONE", "item": "ITEM_DAWN_STONE", "item_id": 109, "line": 152, "reached": true},
      {"count": 1, "daily": false, "event": "object_events", "file": "events_route_225", "flag": 1218, "flag_name": "FLAG_OBTAINED_ROUTE_225_REVIVE", "item": "ITEM_REVIVE", "item_id": 28, "line": 235, "reached": true}
+    ],
+    "trainers": [
+     {"event": "object_events", "file": "events_route_225", "how": "sees the player", "line": 426, "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_DEANNA", "value": 573, "when": ""}]}]}
     ]
    },
    "header": "MAP_HEADER_ROUTE_225",
@@ -14594,7 +14654,10 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_route_228:32", "scripts_route_228:42"], "commit": "81d02e28e", "daily": false, "flag": 350, "name": "FLAG_GALACTIC_LEFT_LAKE_VALOR", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_route_228:35", "scripts_route_228:45"], "commit": "81d02e28e", "daily": false, "flag": 350, "name": "FLAG_GALACTIC_LEFT_LAKE_VALOR", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_route_228:70", "scripts_route_228:81"], "commit": "c3b5cd136", "daily": false, "flag": 1510, "name": "FLAG_DEFEATED_TRAINER_DUMMY_150", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_228:71", "scripts_route_228:92", "scripts_route_228:99"], "commit": "c3b5cd136", "daily": false, "flag": 2422, "name": "FLAG_UNUSED_0x0976", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["events_route_228:439"], "commit": "c3b5cd136", "daily": false, "flag": 1, "name": "FLAG_MAP_LOCAL_0x01", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["events_route_228:64"], "daily": false, "flag": 32, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_1", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_228:79"], "daily": false, "flag": 33, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_2", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_228:94"], "daily": false, "flag": 34, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_3", "op": "hides", "origin": "vanilla", "reached": true},
@@ -14603,7 +14666,10 @@
      {"at": ["events_route_228:139"], "daily": false, "flag": 1239, "name": "FLAG_OBTAINED_ROUTE_228_IRON", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_228:154"], "daily": false, "flag": 1240, "name": "FLAG_OBTAINED_ROUTE_228_SHINY_STONE", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_228:169"], "daily": false, "flag": 1241, "name": "FLAG_OBTAINED_ROUTE_228_SHED_SHELL", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["events_route_228:184"], "daily": false, "flag": 1242, "name": "FLAG_OBTAINED_ROUTE_228_TM37", "op": "hides", "origin": "vanilla", "reached": true}
+     {"at": ["events_route_228:184"], "daily": false, "flag": 1242, "name": "FLAG_OBTAINED_ROUTE_228_TM37", "op": "hides", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_228:73"], "commit": "c3b5cd136", "daily": false, "flag": 1, "name": "FLAG_MAP_LOCAL_0x01", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_228:90"], "commit": "c3b5cd136", "daily": false, "flag": 1510, "name": "FLAG_DEFEATED_TRAINER_DUMMY_150", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_228:109"], "commit": "c3b5cd136", "daily": false, "flag": 2422, "name": "FLAG_UNUSED_0x0976", "op": "set", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "hidden_items": [
      {"count": 1, "daily": false, "event": "bg_events", "file": "events_route_228", "flag": 874, "flag_name": "FLAG_OBTAINED_HIDDEN_ROUTE_228_FULL_RESTORE", "item": "ITEM_FULL_RESTORE", "item_id": 23, "line": 4, "origin": "vanilla", "reached": true},
@@ -14617,6 +14683,9 @@
      {"count": 1, "daily": false, "event": "object_events", "file": "events_route_228", "flag": 1241, "flag_name": "FLAG_OBTAINED_ROUTE_228_SHED_SHELL", "item": "ITEM_SHED_SHELL", "item_id": 295, "line": 170, "origin": "vanilla", "reached": true},
      {"commit": "03a50f7fd", "count": 1, "daily": false, "event": "object_events", "file": "events_route_228", "flag": 1242, "flag_name": "FLAG_OBTAINED_ROUTE_228_TM37", "item": "ITEM_TM38", "item_id": 365, "line": 185, "origin": "added", "reached": true, "replaces": "ITEM_TM37 x1, one time, flag FLAG_OBTAINED_ROUTE_228_TM37", "source": "base ROM"}
     ],
+    "items": [
+     {"command": "Common_GiveItemQuantity", "commit": "c3b5cd136", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_228", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_ABILITY_PATCH", "value": 134, "when": ""}], "line": 108, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"}
+    ],
     "trainers": [
      {"event": "object_events", "file": "events_route_228", "how": "sees the player", "line": 260, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_JOSE", "value": 565, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_228", "how": "sees the player", "line": 275, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_MOIRA", "value": 574, "when": ""}]}]},
@@ -14625,15 +14694,17 @@
      {"event": "object_events", "file": "events_route_228", "how": "sees the player", "line": 320, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_DRAGON_TAMER_KEEGAN", "value": 559, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_228", "how": "sees the player", "line": 335, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_PSYCHIC_CORBIN", "value": 583, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_228", "how": "sees the player", "line": 350, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_MEAGAN", "value": 577, "when": ""}]}]},
-     {"event": "object_events", "file": "events_route_228", "how": "sees the player", "line": 365, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_BLACK_BELT_DAVON", "value": 587, "when": ""}]}]}
+     {"event": "object_events", "file": "events_route_228", "how": "sees the player", "line": 365, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_BLACK_BELT_DAVON", "value": 587, "when": ""}]}]},
+     {"command": "StartTrainerBattle", "commit": "c3b5cd136", "file": "scripts_route_228", "how": "StartTrainerBattle", "line": 87, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_150", "value": 150, "when": ""}]}], "source": "Oxide"}
     ],
     "vars": [
-     {"at": ["scripts_route_228:34", "scripts_route_228:44"], "name": "VAR_MAP_LOCAL_0x01", "op": "check", "origin": "vanilla", "reached": true, "var": 16385},
-     {"at": ["scripts_route_228:36", "scripts_route_228:46"], "commit": "81d02e28e", "name": "VAR_MAP_LOCAL_0x02", "op": "check", "origin": "added", "reached": true, "source": "base ROM", "var": 16386},
-     {"at": ["scripts_route_228:28"], "name": "VAR_ROCK_PEAK_RUINS_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16491},
-     {"at": ["scripts_route_228:30", "scripts_route_228:40"], "name": "VAR_MAP_LOCAL_0x01", "op": "set", "origin": "vanilla", "reached": true, "var": 16385},
-     {"at": ["scripts_route_228:31", "scripts_route_228:41"], "commit": "81d02e28e", "name": "VAR_MAP_LOCAL_0x02", "op": "set", "origin": "added", "reached": true, "source": "base ROM", "var": 16386},
-     {"at": ["scripts_route_228:50"], "name": "VAR_ROCK_PEAK_RUINS_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16491}
+     {"at": ["scripts_route_228:37", "scripts_route_228:47"], "name": "VAR_MAP_LOCAL_0x01", "op": "check", "origin": "vanilla", "reached": true, "var": 16385},
+     {"at": ["scripts_route_228:39", "scripts_route_228:49"], "commit": "81d02e28e", "name": "VAR_MAP_LOCAL_0x02", "op": "check", "origin": "added", "reached": true, "source": "base ROM", "var": 16386},
+     {"at": ["scripts_route_228:69"], "commit": "c3b5cd136", "name": "VAR_DISTORTION_WORLD_PROGRESS", "op": "check", "origin": "added", "reached": true, "source": "Oxide", "var": 16469},
+     {"at": ["scripts_route_228:31"], "name": "VAR_ROCK_PEAK_RUINS_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16491},
+     {"at": ["scripts_route_228:33", "scripts_route_228:43"], "name": "VAR_MAP_LOCAL_0x01", "op": "set", "origin": "vanilla", "reached": true, "var": 16385},
+     {"at": ["scripts_route_228:34", "scripts_route_228:44"], "commit": "81d02e28e", "name": "VAR_MAP_LOCAL_0x02", "op": "set", "origin": "added", "reached": true, "source": "base ROM", "var": 16386},
+     {"at": ["scripts_route_228:53"], "name": "VAR_ROCK_PEAK_RUINS_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16491}
     ]
    },
    "events": "events_route_228",
@@ -14662,7 +14733,10 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_route_229:13"], "daily": false, "flag": 218, "name": "FLAG_RECEIVED_ROUTE_229_NUGGET", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_229:16"], "daily": false, "flag": 218, "name": "FLAG_RECEIVED_ROUTE_229_NUGGET", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_229:57", "scripts_route_229:92", "scripts_route_229:99"], "commit": "c3b5cd136", "daily": false, "flag": 729, "name": "FLAG_UNUSED_0x02D9", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_229:56", "scripts_route_229:78"], "commit": "c3b5cd136", "daily": false, "flag": 1516, "name": "FLAG_DEFEATED_TRAINER_DUMMY_156", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["events_route_229:315", "events_route_229:330"], "commit": "c3b5cd136", "daily": false, "flag": 1, "name": "FLAG_MAP_LOCAL_0x01", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
      {"at": ["events_route_229:71"], "daily": false, "flag": 32, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_1", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_229:56"], "daily": false, "flag": 33, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_2", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_229:9"], "daily": false, "flag": 34, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_3", "op": "hides", "origin": "vanilla", "reached": true},
@@ -14672,7 +14746,11 @@
      {"at": ["events_route_229:116"], "daily": false, "flag": 1243, "name": "FLAG_OBTAINED_ROUTE_229_REAPER_CLOTH", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_229:146"], "daily": false, "flag": 1244, "name": "FLAG_OBTAINED_ROUTE_229_PROTEIN", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_229:131"], "daily": false, "flag": 1245, "name": "FLAG_OBTAINED_ROUTE_229_FULL_RESTORE", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_229:19"], "daily": false, "flag": 218, "name": "FLAG_RECEIVED_ROUTE_229_NUGGET", "op": "set", "origin": "vanilla", "reached": true}
+     {"at": ["scripts_route_229:59"], "commit": "c3b5cd136", "daily": false, "flag": 1, "name": "FLAG_MAP_LOCAL_0x01", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_229:22"], "daily": false, "flag": 218, "name": "FLAG_RECEIVED_ROUTE_229_NUGGET", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_229:109"], "commit": "c3b5cd136", "daily": false, "flag": 729, "name": "FLAG_UNUSED_0x02D9", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_229:89"], "commit": "c3b5cd136", "daily": false, "flag": 1516, "name": "FLAG_DEFEATED_TRAINER_DUMMY_156", "op": "set", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_route_229:90"], "commit": "c3b5cd136", "daily": false, "flag": 1517, "name": "FLAG_DEFEATED_TRAINER_DUMMY_157", "op": "set", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "item_balls": [
      {"count": 1, "daily": false, "event": "object_events", "file": "events_route_229", "flag": 1243, "flag_name": "FLAG_OBTAINED_ROUTE_229_REAPER_CLOTH", "item": "ITEM_REAPER_CLOTH", "item_id": 325, "line": 117, "origin": "vanilla", "reached": true},
@@ -14680,14 +14758,19 @@
      {"commit": "be5a05bed", "count": 1, "daily": false, "event": "object_events", "file": "events_route_229", "flag": 1244, "flag_name": "FLAG_OBTAINED_ROUTE_229_PROTEIN", "item": "ITEM_ROSELI_BERRY", "item_id": 468, "line": 147, "origin": "added", "reached": true, "replaces": "ITEM_PROTEIN x1, one time, flag FLAG_OBTAINED_ROUTE_229_PROTEIN", "source": "Oxide"}
     ],
     "items": [
-     {"command": "Common_GiveItemQuantity", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_229", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_NUGGET", "value": 92, "when": ""}], "line": 18, "mode": "variable", "origin": "vanilla", "reached": true},
-     {"command": "Common_GiveItemQuantity", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_229", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_NUGGET", "value": 92, "when": ""}], "line": 24, "mode": "variable", "origin": "vanilla", "reached": true}
+     {"command": "Common_GiveItemQuantity", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_229", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_NUGGET", "value": 92, "when": ""}], "line": 21, "mode": "variable", "origin": "vanilla", "reached": true},
+     {"command": "Common_GiveItemQuantity", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_229", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_NUGGET", "value": 92, "when": ""}], "line": 27, "mode": "variable", "origin": "vanilla", "reached": true},
+     {"command": "Common_GiveItemQuantity", "commit": "c3b5cd136", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_229", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_ASSAULT_VEST", "value": 116, "when": ""}], "line": 108, "mode": "variable", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "trainers": [
      {"event": "object_events", "file": "events_route_229", "how": "sees the player", "line": 230, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_RANGER_DESHAWN", "value": 592, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_229", "how": "sees the player", "line": 247, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_FELIX", "value": 566, "when": ""}]}]},
      {"event": "object_events", "file": "events_route_229", "how": "sees the player", "line": 264, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_DANA", "value": 575, "when": ""}]}]},
-     {"event": "object_events", "file": "events_route_229", "how": "sees the player", "line": 281, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_SANDRA", "value": 578, "when": ""}]}]}
+     {"event": "object_events", "file": "events_route_229", "how": "sees the player", "line": 281, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_ACE_TRAINER_SANDRA", "value": 578, "when": ""}]}]},
+     {"command": "StartTrainerBattle", "commit": "c3b5cd136", "file": "scripts_route_229", "how": "StartTrainerBattle", "line": 86, "origin": "added", "reached": true, "slots": [{"mode": "name", "role": "enemyTrainer1", "values": [{"name": "TRAINER_DUMMY_156", "value": 156, "when": ""}]}, {"mode": "name", "role": "enemyTrainer2", "values": [{"name": "TRAINER_DUMMY_157", "value": 157, "when": ""}]}], "source": "Oxide"}
+    ],
+    "vars": [
+     {"at": ["scripts_route_229:55"], "commit": "c3b5cd136", "name": "VAR_DISTORTION_WORLD_PROGRESS", "op": "check", "origin": "added", "reached": true, "source": "Oxide", "var": 16469}
     ]
    },
    "events": "events_route_229",
@@ -19712,10 +19795,10 @@
    "vanilla": 1
   },
   "flags": {
-   "Oxide": 224,
-   "base ROM": 166,
+   "Oxide": 266,
+   "base ROM": 165,
    "gone": 262,
-   "total": 3197,
+   "total": 3238,
    "vanilla": 2807
   },
   "hidden_items": {
@@ -19732,17 +19815,17 @@
    "vanilla": 123
   },
   "items": {
-   "Oxide": 93,
+   "Oxide": 96,
    "base ROM": 4,
    "gone": 35,
-   "total": 198,
+   "total": 201,
    "vanilla": 101
   },
   "pokemon": {
-   "Oxide": 5,
+   "Oxide": 6,
    "base ROM": 2,
    "gone": 1,
-   "total": 10,
+   "total": 11,
    "vanilla": 3
   },
   "statics": {
@@ -19758,18 +19841,18 @@
    "vanilla": 4
   },
   "trainers": {
-   "Oxide": 69,
-   "base ROM": 18,
-   "gone": 29,
-   "total": 579,
-   "vanilla": 492
+   "Oxide": 78,
+   "base ROM": 17,
+   "gone": 30,
+   "total": 586,
+   "vanilla": 491
   },
   "vars": {
-   "Oxide": 40,
-   "base ROM": 20,
-   "gone": 61,
-   "total": 1113,
-   "vanilla": 1053
+   "Oxide": 49,
+   "base ROM": 19,
+   "gone": 67,
+   "total": 1115,
+   "vanilla": 1047
   }
  }
 }

@@ -515,6 +515,25 @@ trainer slots 198, 199, 200, 411, 413, 424, 429 and 511. The scientist's stone
 uses `FLAG_UNK_0x0A8C`, which has marked his thanks since the base ROM, so a
 save whose player had his thanks already gets no stone.
 
+## The travelling prize trainers take a spare flag and nine free slots (2026-12-25)
+
+Nothing moves. Janus's Ability Patch uses `FLAG_UNUSED_0x0976`, which no script,
+vanilla or Oxide, read or wrote. The other prizes keep the flags they had. The
+nine trainers take the free slots 149 to 152, 155 to 158 and 165, whose defeated
+flags are already in the save (`expiring-fights.md`). A save that won the Patch
+from Jose before this can win a second one from Janus.
+
+## Marley to Shaymin takes two spare flags and four free slots (2026-12-25)
+
+Nothing moves. `FLAG_RECEIVED_VICTORY_ROAD_MARLEY_MINT` is flag 0x0A94 and
+`FLAG_RECEIVED_PALMER_ABILITY_PATCH` is 0x0A95, which no script, vanilla or
+Oxide, read or wrote. Marley's own team, Riley, Buck and Marley at the tablet
+take trainer slots 864, 862, 863 and 866, which the Battleground's partners had.
+Route 224's hidden Prof. Oak flag now hides Mira there. Shaymin's place in the
+nuzlocke record is number 84, inside the space the record already had. A save
+whose player beat one of those four in the Battleground, which needed the
+Champion's title, would count that fight as won.
+
 ## The never-used Pokemon's trainers take free slots (2026-12-24)
 
 Nothing moves. Nineteen new trainers use free trainer slots, whose defeated

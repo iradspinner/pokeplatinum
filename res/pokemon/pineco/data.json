@@ -89,7 +89,8 @@
             "MOVE_DOUBLE_EDGE",
             "MOVE_TOXIC_SPIKES",
             "MOVE_SELFDESTRUCT",
-            "MOVE_EXPLOSION"
+            "MOVE_EXPLOSION",
+            "MOVE_VOLT_SWITCH"
         ]
     },
     "evolutions": [

@@ -129,8 +129,9 @@ to read it.
   enforces the three-line top rung.
 - Mt. Coronet is five captures, not one: North, South, B1F with North Room 2,
   the Peak climb and the Mountainside, named by the sidecar's `capture_area`.
-  Only Victory Road's 1F, 2F and B1F come before the Champion; its three side
-  rooms lead to Route 224 and are post-game.
+  Victory Road's three side rooms lead to Route 224, whose road Palmer opens
+  when beaten, so they and Route 224 are optional places in Barry's split
+  (Ian, 2026-12-25).
 - Roark's split holds only starter-adjacent lines, lines with a scripted
   source, and 4% or 1% tails. Ravaged Path is in Roark's split.
 - Each starter line stays wild with one home and at most one neighbour

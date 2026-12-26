@@ -88,7 +88,7 @@ NEVER_OWNED = {"kyogre", "groudon", "rayquaza"}
 MINT = re.compile(r"ITEM_\w+_MINT$")
 NEVER_ITEMS = re.compile(r"ITEM_(LIFE_ORB|CHOICE_(BAND|SCARF|SPECS)|FOCUS_SASH|GOLD_BOTTLE_CAP|"
                          r"HP_UP|PROTEIN|IRON|CALCIUM|ZINC|CARBOS)$")
-MINT_PLACES = {"scripts_restaurant", "scripts_game_corner"}
+MINT_PLACES = {"scripts_restaurant", "scripts_game_corner", "scripts_victory_road_1f_room_2"}
 CAP_PLACES = {"scripts_pal_park_lobby"}
 
 
@@ -382,14 +382,15 @@ def banned_items(t):
 def rare_items(t):
     for item, where in sorted(set(t.items())):
         if MINT.match(item) and where not in MINT_PLACES:
-            yield f"{item} in {where}", "Mints come only from Dahlia and the restaurant's meal"
+            yield f"{item} in {where}", "Mints come only from Dahlia, the restaurant's meal and Marley"
         if item == "ITEM_BOTTLE_CAP" and where not in CAP_PLACES:
             yield f"{item} in {where}", "Bottle Caps come only from Argenta"
-    for item in ("ITEM_ABILITY_PATCH", "ITEM_ICE_STONE"):
-        # Route 207's scientist offers any one stone for saving Mira (Ian, 2026-12-25).
-        places = sorted({w for i, w in t.items() if i == item} - {"scripts_route_207"})
+    # Ace Trainer Jose and Palmer each give an Ability Patch, and Route 207's scientist
+    # offers any one stone for saving Mira (Ian, 2026-12-25).
+    for item, also in (("ITEM_ABILITY_PATCH", "scripts_route_224"), ("ITEM_ICE_STONE", "scripts_route_207")):
+        places = sorted({w for i, w in t.items() if i == item} - {also})
         if len(places) != 1:
-            yield item, f"should be in one place, is in {places}"
+            yield item, f"should be in one place besides {also}, is in {places}"
 
 
 RULES = [

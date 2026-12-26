@@ -14,6 +14,69 @@
         "Rt. 225\n",
         "Survival Area"
       ]
+    },
+    {
+      "id": "Route225_Text_NimaBlaiseIntro",
+      "en_US": [
+        "Nima: Breathe in. Breathe out.\r",
+        "Blaise: HOW? The sky’s torn OPEN!\r",
+        "Nima: Our Pokémon can’t rest, so we\n",
+        "stay. When that sky mends, we go home.\r",
+        "Blaise: IF it mends!\r",
+        "Nima: Beat us both and we’ll give you\n",
+        "Aura Sphere and Outrage, one TM each.\r",
+        "Blaise: The calm AND the storm, both at\n",
+        "once! Do you dare?"
+      ]
+    },
+    {
+      "id": "Route225_Text_NimaBlaiseDeclined",
+      "en_US": [
+        "Nima: Another day, then. We are here\n",
+        "until the sky mends."
+      ]
+    },
+    {
+      "id": "Route225_Text_NimaBlaiseNeedTwo",
+      "en_US": [
+        "Nima: There are two of us. Come back\n",
+        "with two Pokémon that can battle."
+      ]
+    },
+    {
+      "id": "Route225_Text_NimaBlaiseBegin",
+      "en_US": "Blaise: HERE COMES THE STORM!\r"
+    },
+    {
+      "id": "Route225_Text_NimaBlaiseWin",
+      "en_US": [
+        "Nima: A still mind and a strong heart.\n",
+        "That was well fought.\r"
+      ]
+    },
+    {
+      "id": "Route225_Text_NimaBlaiseGift",
+      "en_US": [
+        "Blaise: Aura Sphere! Outrage! TAKE\n",
+        "THEM BOTH!\r"
+      ]
+    },
+    {
+      "id": "Route225_Text_NimaBlaiseKeptPrize",
+      "en_US": "Nima: We kept your two TMs safe.\r"
+    },
+    {
+      "id": "Route225_Text_NimaBlaiseCharonsCode",
+      "en_US": [
+        "Nima: Team Galactic’s Charon dropped\n",
+        "this slip of paper. It reads:\r",
+        "“My code, number {STRVAR_1 50, 0, 0} of 6: {STRVAR_1 50, 1, 0}. It opens\n",
+        "place {STRVAR_1 50, 0, 0} in my team.”\r"
+      ]
+    },
+    {
+      "id": "Route225_Text_NimaBlaiseGoodbye",
+      "en_US": "Nima: Go well, and remember to breathe."
     }
   ]
 }

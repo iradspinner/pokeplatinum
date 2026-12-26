@@ -481,7 +481,7 @@ def _stub_effects(root, names, stamp):
 # The abilities that set or cancel weather. The player never sets, changes or
 # ends weather in Oxide, so no Pokemon the player can obtain may have one in a
 # regular slot (Ian, 2026-09-26, staples survey). The hidden slot is allowed,
-# since the game's one Ability Patch is the intended way to reach it. The
+# since an Ability Patch is the intended way to reach it. The
 # main track's ability pass removes them; until then the tool flags them.
 WEATHER_ABILITIES = ("DRIZZLE", "DROUGHT", "SAND_STREAM", "SNOW_WARNING", "SAND_SPIT",
                      "CLOUD_NINE", "AIR_LOCK", "PRIMORDIAL_SEA", "DESOLATE_LAND",

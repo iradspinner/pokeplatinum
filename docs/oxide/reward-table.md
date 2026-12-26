@@ -233,7 +233,7 @@ The TMs whose split or source changed from the first draft:
 | HM07 | Waterfall | Volkner, gift | Galactic, reward trainer |
 | TM01 | Hydro Pump | Galactic, gift | Galactic, ball |
 | TM14 | Blizzard | HQ, ball | Galactic, ball |
-| TM21 | Aura Sphere | HQ, ball | Galactic, reward trainer |
+| TM21 | Aura Sphere | HQ, ball | Galactic, gift, Nima and Blaise |
 | TM25 | Thunder | HQ, ball | Galactic, gift |
 | TM27 | Return | HQ, ball | Galactic, reward trainer |
 | TM36 | Sludge Bomb | HQ, ball | Galactic, reward trainer |
@@ -241,7 +241,7 @@ The TMs whose split or source changed from the first draft:
 | TM58 | Triple Axel | Volkner, gift | Galactic, ball |
 | TM60 | Drain Punch | Maylene, gift | Galactic, reward trainer |
 | TM64 | Play Rough | Candice, ball | Galactic, reward trainer |
-| TM70 | Outrage | Barry, ball | Galactic, reward trainer |
+| TM70 | Outrage | Barry, ball | Galactic, gift, Nima and Blaise |
 | TM75 | Meteor Beam | Barry, ball | Galactic, ball |
 | TM86 | Grass Knot | Gardenia, gift | Galactic, reward trainer |
 | TM87 | Swagger | Wake, ball | Galactic, reward trainer |
@@ -339,7 +339,7 @@ One row per TM, by the split it first comes in. A number past 92 is new; a numbe
 | HM07 | Waterfall | Water | Physical | 80 | 100 | strong | 1 | Galactic | reward trainer |
 | TM01 | Hydro Pump | Water | Special | 110 | 80 | strong | 1 | Galactic | ball, Stark Mountain Room 2 |
 | TM14 | Blizzard | Ice | Special | 110 | 70 | strong | 1 | Galactic | ball, Route 226 |
-| TM21 | Aura Sphere | Fighting | Special | 80 | sure | strong | 1 | Galactic | reward trainer |
+| TM21 | Aura Sphere | Fighting | Special | 80 | sure | strong | 1 | Galactic | gift, Nima and Blaise |
 | TM25 | Thunder | Electric | Special | 110 | 70 | strong | 1 | Galactic | gift, Survival Area South House |
 | TM27 | Return | Normal | Physical | varies | 100 | strong | 1 | Galactic | reward trainer |
 | TM36 | Sludge Bomb | Poison | Special | 90 | 100 | strong | 1 | Galactic | reward trainer |
@@ -348,7 +348,7 @@ One row per TM, by the split it first comes in. A number past 92 is new; a numbe
 | TM58 | Triple Axel | Ice | Physical | 20 | 90 | strong | 1 | Galactic | ball, Mt Coronet 2F |
 | TM60 | Drain Punch | Fighting | Physical | 75 | 100 | utility | 2 | Galactic | reward trainer |
 | TM64 | Play Rough | Fairy | Physical | 90 | 100 | strong | 1 | Galactic | reward trainer |
-| TM70 | Outrage | Dragon | Physical | 140 | 100 | strong | 1 | Galactic | reward trainer |
+| TM70 | Outrage | Dragon | Physical | 140 | 100 | strong | 1 | Galactic | gift, Nima and Blaise |
 | TM75 | Meteor Beam | Rock | Special | 120 | 100 | strong | 1 | Galactic | ball, Mt Coronet 2F |
 | TM86 | Grass Knot | Grass | Special | varies | 100 | utility | 2 | Galactic | reward trainer |
 | TM87 | Swagger | Normal | Status | - | 90 | strong | 1 | Galactic | reward trainer |
@@ -447,7 +447,6 @@ Each is optional (the census reads it as avoidable or off the story path) and gi
 | Focus Band | Roark | Worker Colin | Oreburgh Mine B2F | 2.3 |
 | Brightpowder | Roark | Youngster Dallas | Route 203 | 2.3 |
 | Absorb Bulb | Gardenia | Bug Catcher Phillip | Eterna Forest | 2.3 |
-| Eviolite | Gardenia | Bug Catcher Donald | Eterna Forest | 2.3 |
 | Cell Battery | Gardenia | Bird Keeper Alexandra | Route 211 West | 2.3 |
 | Binding Band | Fantina | Cyclist Kayla | Route 206 | 2.3 |
 | Fairy Feather | Fantina | Camper Anthony | Route 207 | 2.3 |
@@ -455,21 +454,16 @@ Each is optional (the census reads it as avoidable or off the story path) and gi
 | Air Balloon | Fantina | Artist William | Route 208 | 2.3 |
 | Rocky Helmet | Fantina | Black Belt Kyle | Route 208 | 2.3 |
 | Punching Glove | Maylene | Waitress Kati | Cafe | 2.3 |
-| Assault Vest | Maylene | Young Couple Ty & Sue | Route 209 | 2.5 |
 | Silk Scarf | Maylene | Jogger Raul | Route 209 | 2.3 |
 | Safety Goggles | Maylene | Pkmn Breeder Kahlil | Route 210 South | 2.4 |
-| Weakness Policy | Wake | Scientist Shaun | Route 212 South | 3.2 |
 | Wide Lens | Wake | Fisherman Josh | Route 212 South | 3.4 |
 | Covert Cloak | Wake | Fisherman Kenneth | Route 213 | 3.2 |
-| Eject Button | Byron | Tuber Trenton | Route 219 | 2.9 |
-| Red Card | Byron | Tuber Mariel | Route 219 | 2.8 |
 | Mirror Herb | Byron | Swimmer♀ Jessica | Route 220 | 2.7 |
 | Zoom Lens | Byron | Swimmer♂ Adrian | Route 220 | 2.7 |
 | Clear Amulet | Byron | Fisherman Cory | Route 221 | 2.7 |
 | Metronome | Candice | Galactic Grunt | Lake Valor Drained | 2.3 |
 | Ring Target | Candice | Ace Trainer Blake | Route 216 | 2.4 |
 | Ability Shield | Candice | Skier Lexie | Route 217 | 2.4 |
-| Ability Patch | Galactic | Ace Trainer Jose | Route 228 | the game's one Ability Patch, a second reward from a six-Pokemon optional fight (Ian, 2026-10-13: in the Battle Zone) |
 | Flame Orb | Volkner | Rich Boy Trey | Route 222 | held item, for his Luxray's line, which has Guts (Ian, 2026-12-22: late game) |
 | Pixie Plate | Volkner | Beauty Nicola | Route 222 | 2.3 |
 | Toxic Orb | Barry | Veteran Clayton | Victory Road 2F | held item, for his Lickilicky's line, which has Poison Heal (Ian, 2026-12-22: late game) |
@@ -485,9 +479,7 @@ Each is optional (the census reads it as avoidable or off the story path) and gi
 | TM22 SolarBeam | Maylene | Ruin Maniac Calvin | Route 215 | 2.3 |
 | TM40 Aerial Ace | Maylene | Jogger Scott | Route 215 | 2.3 |
 | TM72 Avalanche | Wake | Lady Melissa | Route 212 North | 2.3 |
-| TM21 Aura Sphere | Galactic | Ace Trainer Deanna | Route 225 | 3.2 |
 | TM27 Return | Galactic | Ace Trainer Quinn | Route 225 | 3.2 |
-| TM70 Outrage | Galactic | Ace Trainer Deanna | Route 225 | Outrage, strong since the rework (140, one turn, half as recoil): one copy, a second reward from Ace Trainer Deanna in Galactic's split, the first its power allows (Ian, 2026-10-07) |
 | TM86 Grass Knot | Galactic | Bird Keeper Geneva | Route 226 | 2.8 |
 | TM87 Swagger | Galactic | Ace Trainer Mikayla | Route 227 | 2.7 |
 | TM64 Play Rough | Galactic | Ace Trainer Jose | Route 228 | 3.2 |
@@ -496,6 +488,8 @@ Each is optional (the census reads it as avoidable or off the story path) and gi
 | TM36 Sludge Bomb | Galactic | Swimmer♀ Mallory | Route 230 | 3.1 |
 | TM48 Iron Defense | Volkner | Tuber Holly | Route 222 | 2.3 |
 | TM54 False Swipe | Barry | Swimmer♀ Crystal | Route 223 | 2.6 |
+
+Eight prizes went to trainers who are passing through and leave once their split's boss is beaten (Ian, 2026-12-25; [expiring-fights.md](expiring-fights.md)): the Eviolite, the Assault Vest, the Ability Patch, TM21 Aura Sphere with TM70 Outrage, the Weakness Policy, the Eject Button and the Red Card. Their own scripts give them, so the placement table lists each as a gift.
 
 ## The gauntlets
 

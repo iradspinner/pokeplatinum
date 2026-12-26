@@ -868,6 +868,10 @@ ScriptCommand(SCRCMD_GIVENUZLOCKEPRIZE,                                    ScrCm
 ScriptCommand(SCRCMD_COUNTNUZLOCKEFALLEN,                                  ScrCmd_CountNuzlockeFallen)
 ScriptCommand(SCRCMD_BUFFERNUZLOCKEGRAVE,                                  ScrCmd_BufferNuzlockeGrave)
 ScriptCommand(SCRCMD_GETCHARONDIGIT,                                       ScrCmd_GetCharonDigit)
+ScriptCommand(SCRCMD_PICKPOKEMONFORBATTLE,                                 ScrCmd_PickPokemonForBattle)
+ScriptCommand(SCRCMD_GETPICKEDPOKEMON,                                     ScrCmd_GetPickedPokemon)
+ScriptCommand(SCRCMD_STARTPICKEDTAGBATTLE,                                 ScrCmd_StartPickedTagBattle)
+ScriptCommand(SCRCMD_GETSAVEROLL,                                          ScrCmd_GetSaveRoll)
 
 #ifdef OXIDE_TESTKIT
 // The test kit's own commands, built only by `make testkit` (docs/oxide/test-kit.md).
