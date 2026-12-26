@@ -35,6 +35,31 @@ static void SaveData_CardSave_Error(s32 lockID, int errorID);
 static void SaveDataExtra_SaveKey(SaveData *saveData, int extraSaveID, u32 *returnKey, u32 *oldKey, u8 *keyFlag);
 static void SaveDataExtra_SetSaveKey(SaveData *saveData, int extraSaveID, u32 newKey, u32 oldKey, u8 keyFlag);
 
+// The start of the SDK's own card state (NitroSDK, card_common.h, which is not
+// among its public headers), as far as the save chip's timings.
+typedef struct CardCommandSpec {
+    u32 result;
+    u32 type;
+    u32 id;
+    u32 src;
+    u32 dst;
+    u32 len;
+    struct {
+        u32 total_size;
+        u32 sect_size;
+        u32 subsect_size;
+        u32 page_size;
+        u32 addr_width;
+        u32 program_page;
+        u32 write_page;
+        u32 write_page_total;
+    } spec;
+} CardCommandSpec;
+
+extern struct {
+    CardCommandSpec *cmd;
+} cardi_common;
+
 static SaveData *sSaveDataPtr = NULL;
 static BOOL sSaveComplete;
 
@@ -1236,6 +1261,15 @@ BOOL SaveData_CardBackupType(void)
         result = CARD_BACKUP_TYPE_FLASH_2MBITS;
     } else {
         result = CARD_BACKUP_TYPE_NOT_USE;
+    }
+
+    // Platinum Oxide: after each page the SDK sleeps a fixed 25 ms and only then
+    // asks the save chip whether it is done, though it is done far sooner. With
+    // no fixed sleep it asks straight away, and again every 5 ms, for the same
+    // 300 ms at most. What is written, and the read back that checks it, are
+    // unchanged.
+    if (result != CARD_BACKUP_TYPE_NOT_USE) {
+        cardi_common.cmd->spec.write_page = 0;
     }
 
     CARD_UnlockBackup(lockID);
