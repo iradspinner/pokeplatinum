@@ -23,7 +23,7 @@
                 "MOVE_STOCKPILE"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_TIMID",
+            "nature": "NATURE_HASTY",
             "ball_seal": 0,
             "ability": 1,
             "gender": "female"

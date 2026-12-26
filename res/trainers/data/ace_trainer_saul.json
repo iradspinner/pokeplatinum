@@ -21,7 +21,7 @@
                 "MOVE_ZEN_HEADBUTT"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_JOLLY",
+            "nature": "NATURE_HASTY",
             "ball_seal": 0,
             "ability": 1,
             "gender": "male"
@@ -30,7 +30,7 @@
             "species": "SPECIES_MILTANK",
             "form": 0,
             "level": 62,
-            "item": "ITEM_LEFTOVERS",
+            "item": "ITEM_SITRUS_BERRY",
             "moves": [
                 "MOVE_BODY_SLAM",
                 "MOVE_EARTHQUAKE",

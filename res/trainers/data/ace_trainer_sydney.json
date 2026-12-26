@@ -38,7 +38,7 @@
                 "MOVE_MOONLIGHT"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_BOLD",
+            "nature": "NATURE_CALM",
             "ball_seal": 0,
             "ability": 1,
             "gender": "female"

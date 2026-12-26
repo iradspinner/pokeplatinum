@@ -151,7 +151,7 @@ and how ordinary trainers climb through a split.
 
 - `encounters-and-items.md` has the rulings on held items and stones.
 - Bottle Caps work at any level; where they and Mints come from is ruled in
-  `encounters-and-items.md`. Two Ability Patches exist, Jose's and Palmer's. Prices are set when shops are stocked.
+  `encounters-and-items.md`. Two Ability Patches exist, Janus's and Palmer's. Prices are set when shops are stocked.
 
 ## TMs, tutors and egg lists
 

@@ -38,7 +38,7 @@
                 "MOVE_LEECH_SEED"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_ADAMANT",
+            "nature": "NATURE_BRAVE",
             "ball_seal": 0,
             "ability": 2,
             "gender": "male"
