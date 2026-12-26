@@ -188,21 +188,26 @@ body:not(.fit) .fitonly + button { border-left: 0; }
 .fit #items { grid-area: items; } .fit #wild { grid-area: wild; } .fit #checks { grid-area: checks; }
 .fit #foes { grid-area: foes; } .fit #notes { grid-area: notes; }
 /* The encounters and trainers take the height they need, and the panel under them the rest. */
-.fit[data-show="all"] main { grid-template: "team team team" auto "fight fight fight" auto "items wild foes" minmax(0, max-content)
-  "items side side" minmax(230px, 1fr) / minmax(0, 27fr) minmax(0, 43fr) minmax(0, 30fr); }
-.fit[data-show="all"] main:has(#foes[hidden]) { grid-template-areas: "team team team" "fight fight fight" "items wild wild" "items side side"; }
-.fit[data-show="all"] main:has(#wild[hidden]) { grid-template-areas: "team team team" "fight fight fight" "items foes foes" "items side side"; }
-.fit[data-show="all"] main:has(#wild[hidden]):has(#foes[hidden]) { grid-template-areas: "team team team" "fight fight fight" "items side side" "items side side"; }
-.fit[data-show="run"] main { grid-template: "team team team" auto "fight fight fight" auto "side foes notes" minmax(200px, 1fr)
-  / minmax(0, 40fr) minmax(0, 24fr) minmax(0, 36fr); }
-.fit[data-show="run"] main:has(#foes[hidden]) { grid-template-areas: "team team team" "fight fight fight" "side side notes"; }
-.fit[data-show="place"] main { grid-template: "items wild checks" minmax(0, 1fr) / minmax(0, 2fr) minmax(0, 3fr) minmax(0, 2fr); }
-.fit[data-show="place"] main:has(#wild[hidden]) { grid-template-areas: "items checks checks"; }
+.fit[data-show="all"] main { grid-template: "team team team" auto "fight fight fight" auto "foes wild items" minmax(0, max-content)
+  "side side items" minmax(230px, 1fr) / minmax(0, 30fr) minmax(0, 43fr) minmax(0, 27fr); }
+.fit[data-show="all"] main:has(#foes[hidden]) { grid-template-areas: "team team team" "fight fight fight" "side wild items" "side wild items"; }
+.fit[data-show="all"] main:has(#wild[hidden]) { grid-template-areas: "team team team" "fight fight fight" "side foes items" "side foes items"; }
+.fit[data-show="all"] main:has(#wild[hidden]):has(#foes[hidden]) { grid-template-areas: "team team team" "fight fight fight" "side side items" "side side items"; }
+.fit[data-show="run"] main { grid-template: "team team team" auto "fight fight fight" auto "notes foes side" minmax(200px, 1fr)
+  / minmax(0, 36fr) minmax(0, 24fr) minmax(0, 40fr); }
+.fit[data-show="run"] main:has(#foes[hidden]) { grid-template-areas: "team team team" "fight fight fight" "notes side side"; }
+.fit[data-show="place"] main { grid-template: "checks wild items" minmax(0, 1fr) / minmax(0, 2fr) minmax(0, 3fr) minmax(0, 2fr); }
+.fit[data-show="place"] main:has(#wild[hidden]) { grid-template-areas: "checks checks items"; }
 .fit main section { padding: 10px 12px; }
 .fit .shead { flex-wrap: nowrap; align-items: center; margin-bottom: 6px; white-space: nowrap; }
 .fit .shead h2 { font-size: 18px; }
 .fit .shead .dim { overflow: hidden; text-overflow: ellipsis; }
-.fit .after { margin-top: 8px; }
+.fit .after { margin-top: 8px; justify-content: flex-end; }
+/* The game is on the right (Ian, 2026-12-26), so both teams fill from the right,
+   the first Pokemon nearest it, and the items to pick up sit beside it. */
+.fit .six { direction: rtl; } .fit .mon { direction: ltr; }
+.fit :is(#team, #fight) > .shead, .fit .foe { justify-content: flex-end; }
+.fit #fight > .shead .end { order: -1; margin: 0 auto 0 0; }
 .fit :is(#side, #foes, #notes, #items, #wild, #checks) { overflow: auto; overscroll-behavior: contain; }
 .fit :is(#side, #foes, #notes, #items, #wild, #checks) > .shead { position: sticky; top: -10px; z-index: 1; background: var(--panel);
   margin: -10px 0 2px; padding: 10px 0 6px; }
