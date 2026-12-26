@@ -6,6 +6,7 @@
 #include "constants/field/dynamic_map_features.h"
 #include "constants/field_poison.h"
 #include "constants/player_avatar.h"
+#include "constants/savedata/vars_flags.h"
 #include "generated/badges.h"
 #include "generated/game_records.h"
 #include "generated/trainer_score_events.h"
@@ -108,7 +109,7 @@ static void FieldInput_Clear(FieldInput *input)
     input->movement = FALSE;
     input->dummy1 = FALSE;
     input->pocketPC = FALSE;
-    input->dummy3 = FALSE;
+    input->repelSwitch = FALSE;
     input->dummy4 = FALSE;
     input->dummy5 = FALSE;
     input->playerDir = DIR_NONE;
@@ -137,6 +138,10 @@ void FieldInput_Update(FieldInput *input, FieldSystem *fieldSystem, u16 pressedK
 
         if (pressedKeys & PAD_BUTTON_R) {
             input->pocketPC = TRUE;
+        }
+
+        if (pressedKeys & PAD_BUTTON_L) {
+            input->repelSwitch = TRUE;
         }
 
         if (pressedKeys & PAD_BUTTON_A) {
@@ -338,6 +343,11 @@ BOOL FieldInput_Process(const FieldInput *input, FieldSystem *fieldSystem)
     }
 
     if (input->pocketPC && FieldSystem_UsePocketPC(fieldSystem) == TRUE) {
+        return TRUE;
+    }
+
+    if (input->repelSwitch && VarsFlags_CheckFlag(SaveData_GetVarsFlags(fieldSystem->saveData), FLAG_RECEIVED_REPEL_SWITCH)) {
+        ScriptManager_Set(fieldSystem, SCRIPT_ID(COMMON_SCRIPTS, 61), NULL); // Common_RepelSwitch
         return TRUE;
     }
 

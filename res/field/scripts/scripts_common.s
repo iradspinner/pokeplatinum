@@ -6,6 +6,7 @@
 @ numbers. Rewrite in the repo's idiom when this map gets proper attention.
 #include "macros/scrcmd.inc"
 #include "generated/text_banks.h"
+#include "res/text/bank/common_strings.h"
 #include "res/text/bank/menu_entries.h"
 #include "res/text/bank/poketch_nuzlocke.h"
 #include "res/text/bank/route_209_lost_tower_1f.h"
@@ -72,6 +73,7 @@
     ScriptEntry Common_Entry58
     ScriptEntry Common_NuzlockeSpin
     ScriptEntry Common_NuzlockeGrave
+    ScriptEntry Common_RepelSwitch
     ScriptEntryEnd
 
 Common_Entry0:
@@ -2063,6 +2065,26 @@ Common_NuzlockeGrave_Blank:
     MessageFromBank TEXT_BANK_ROUTE_209_LOST_TOWER_1F, Route209LostTower1F_Text_Grave_Blank
     WaitButton
 Common_NuzlockeGrave_Close:
+    CloseMessage
+    ReleaseAll
+    End
+
+@ Platinum Oxide: the L button turns the Repel switch on and off once the
+@ professor's assistant in Route 206's north gate has given it (Ian,
+@ 2026-12-26). src/overlay005/field_control.c runs this as script 2061.
+Common_RepelSwitch:
+    LockAll
+    PlaySE SE_CONFIRM_sseq_3
+    GoToIfSet FLAG_REPEL_SWITCH_ON, Common_RepelSwitch_Off
+    SetFlag FLAG_REPEL_SWITCH_ON
+    MessageFromBank TEXT_BANK_COMMON_STRINGS, CommonStrings_Text_RepelSwitch_On
+    GoTo Common_RepelSwitch_Close
+
+Common_RepelSwitch_Off:
+    ClearFlag FLAG_REPEL_SWITCH_ON
+    MessageFromBank TEXT_BANK_COMMON_STRINGS, CommonStrings_Text_RepelSwitch_Off
+Common_RepelSwitch_Close:
+    WaitButton
     CloseMessage
     ReleaseAll
     End

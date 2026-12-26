@@ -550,6 +550,14 @@ Nothing moves. `FLAG_OBTAINED_ETERNA_CITY_REPEL` is flag 0x054A, and Route
 205's Repel has its old vanilla flag back. No script in the tree, vanilla or
 Oxide, read or wrote either.
 
+## The Repel switch takes two spare flags (2026-12-26)
+
+Nothing moves. `FLAG_RECEIVED_REPEL_SWITCH` is flag 0x054C, set when Professor
+Rowan's assistant gives the switch in Route 206's north gate, and
+`FLAG_REPEL_SWITCH_ON` is 0x054B, which L turns on and off. No script in the
+tree, vanilla or Oxide, read or wrote either. A save past Jupiter gets the
+switch the next time it goes through that gate.
+
 ## The never-used Pokemon's trainers take free slots (2026-12-24)
 
 Nothing moves. Nineteen new trainers use free trainer slots, whose defeated

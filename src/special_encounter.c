@@ -3,12 +3,15 @@
 #include <nitro.h>
 #include <string.h>
 
+#include "constants/savedata/vars_flags.h"
+
 #include "struct_defs/radar_chain_records.h"
 #include "struct_defs/special_encounter.h"
 
 #include "math_util.h"
 #include "roaming_pokemon.h"
 #include "savedata.h"
+#include "vars_flags.h"
 
 int SpecialEncounter_SaveSize(void)
 {
@@ -254,6 +257,14 @@ BOOL SpecialEncounter_RepelStepsEmpty(SpecialEncounter *speEnc)
     } else {
         return FALSE;
     }
+}
+
+// Platinum Oxide: a Repel is at work while its steps last, or while the Repel
+// switch from Professor Rowan's assistant is on (Ian, 2026-12-26).
+BOOL SaveData_IsRepelActive(SaveData *saveData)
+{
+    return VarsFlags_CheckFlag(SaveData_GetVarsFlags(saveData), FLAG_REPEL_SWITCH_ON)
+        || !SpecialEncounter_RepelStepsEmpty(SaveData_GetSpecialEncounters(saveData));
 }
 
 void SpecialEncounter_SetFluteFactor(SpecialEncounter *speEnc, const u8 flute)

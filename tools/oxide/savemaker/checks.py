@@ -230,6 +230,21 @@ def super_repel(game):
     return [(f"200 steps, seen {game.repel_left()}", game.repel_left() == 200)]
 
 
+@check("the Repel switch keeps weak Pokemon away", ("wake", "jubilife_city", 169, 763, "up"), party="strong", undo=[("FLAG_RECEIVED_REPEL_SWITCH", 1)])
+def repel_switch(game):
+    game.repel(40)
+    game.press("l", after=120)
+    game.press("a", after=40)
+    met = wild.meet(game, "down", "up", 1, steps=150)
+    left = game.repel_left()
+    game.press("l", after=120)
+    game.press("a", after=40)
+    game.repel(0)
+    after = wild.meet(game, "down", "up", 1)
+    return [(f"150 steps in the grass meet nobody, seen {met}", not met), (f"a Repel at work keeps its 40 steps, seen {left}", left == 40),
+            (f"switched off, somebody comes, seen {after}", bool(after))]
+
+
 # Where the start menu finds the bag, and what follows once an item or a
 # Pokemon is chosen. The save's bag holds the item first in its pocket.
 MENU = {"Pocket PC": ["y"], "Pocket PC on R": ["r"], "Escape Rope": ["x", "down", "down", "a", "a", "a", "a"],

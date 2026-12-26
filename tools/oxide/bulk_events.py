@@ -468,6 +468,8 @@ for _m, _why in (("eterna_city", "a Repel behind the gym"),
                  ("route_205_south", "vanilla's Repel is back"),
                  ("route_206", "a Star Piece in the Super Repel's ball")):
     DIVERGED[f"events_{_m}"] += f"; then {_why} (Ian, 2026-12-26)"
+DIVERGED["events_route_206_cycling_road_north_gate"] = (
+    "a trigger for the assistant who gives the Repel switch (Ian, 2026-12-26)")
 
 
 def render(record, existing, index):

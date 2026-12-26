@@ -13,7 +13,7 @@ typedef struct FieldInput {
     u16 movement : 1;
     u16 dummy1 : 1;
     u16 pocketPC : 1;
-    u16 dummy3 : 1;
+    u16 repelSwitch : 1;
     u16 dummy4 : 1;
     u16 dummy5 : 1;
     u16 padding : 4;

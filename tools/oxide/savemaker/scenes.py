@@ -440,6 +440,14 @@ for _map, _save, _do in (("Route 205", ("roark", "route_205_south", 203, 600, "d
     scene(f"a Repel in {_map}", _save, _do, says=["Repel"], gets={"ITEM_REPEL": 1}, party="strong")
 scene("no Repel in a mart", ("cynthia", "eterna_city_mart", 5, 5, "left"), "a wait*2 a wait*3 b wait*2 b wait*2 b wait*2",
       says=["Escape Rope"], never=["Repel"], party="strong")
+# Rowan's assistant steps in front of whoever comes past once Jupiter is beaten, and L works the switch he gives.
+GATE, SHARED = "route_206_cycling_road_north_gate", ("FLAG_RECEIVED_ROUTE_206_CYCLING_ROAD_NORTH_GATE_EXP_SHARE", 1)
+for _x in (6, 7, 8):
+    scene(f"the Repel switch on the way south, column {_x}", ("fantina@cycle_shop", GATE, _x, 2, "down"), "down !met wait*6 talk l wait !on a wait l wait !off a wait left" + " down" * 3,
+          says=["received a Repel Switch!", "The Repel Switch is on.", "The Repel Switch is off."], sets=["FLAG_RECEIVED_REPEL_SWITCH"], undo=[SHARED] if _x == 7 else [], party="strong")
+scene("the Repel switch by talking to him", ("fantina@cycle_shop", GATE, 6, 5, "up"), "talk talk", says=["received a Repel Switch!", "how many Pokémon have you met?"], sets=["FLAG_RECEIVED_REPEL_SWITCH"], party="strong")
+scene("no Repel switch before Jupiter", ("gardenia", GATE, 7, 2, "down"), "down wait l wait a", never=["Repel"], there=["SCIENTIST_M"], absent=[], party="strong")
+scene("he leaves once he has given both", ("maylene", GATE, 7, 2, "down"), "down wait", never=["Repel"], absent=["SCIENTIST_M"], undo=[SHARED, ("FLAG_RECEIVED_REPEL_SWITCH", 1)], party="strong")
 scene("the Pocket PC fills the Rare Candies", TOWN, "y wait*2 a wait down*2 a wait*2 a wait", says=["Your Rare Candy stock was filled to 999."],
       gets={"ITEM_RARE_CANDY": 996}, **POCKET_PC)
 scene("a deposit in BOX 30", TOWN, "y wait*2 a wait a wait*2 a wait a wait*2 a wait a wait*2 l wait a wait*2 b wait down a wait*2 b wait*2 b wait*2 b wait*2",

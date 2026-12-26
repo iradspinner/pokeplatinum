@@ -241,7 +241,7 @@ BOOL WildEncounters_TryWildEncounter(FieldSystem *fieldSystem)
 
     InitEncounterFieldParams(fieldSystem, firstPartyMon, encounterData, &encounterFieldParams);
 
-    if (!SpecialEncounter_RepelStepsEmpty(SaveData_GetSpecialEncounters(fieldSystem->saveData))) {
+    if (SaveData_IsRepelActive(fieldSystem->saveData)) {
         Pokemon *firstLiveMon = Party_FindFirstEligibleBattler(party);
         encounterFieldParams.repelActive = TRUE;
         encounterFieldParams.firstBattlerLevel = Pokemon_GetValue(firstLiveMon, MON_DATA_LEVEL, NULL);
@@ -575,7 +575,7 @@ BOOL WildEncounters_TryMudEncounter(FieldSystem *fieldSystem, FieldBattleDTO **b
 
     InitEncounterFieldParams(fieldSystem, firstPartyMon, encounterData, &encounterFieldParams);
 
-    if (!SpecialEncounter_RepelStepsEmpty(SaveData_GetSpecialEncounters(fieldSystem->saveData))) {
+    if (SaveData_IsRepelActive(fieldSystem->saveData)) {
         Pokemon *v15 = Party_FindFirstEligibleBattler(party);
 
         encounterFieldParams.repelActive = TRUE;

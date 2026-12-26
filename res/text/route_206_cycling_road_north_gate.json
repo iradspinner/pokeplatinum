@@ -79,6 +79,34 @@
         "If you can’t, it will be tough to\n",
         "complete the Sinnoh Pokédex."
       ]
+    },
+    {
+      "id": "Route206CyclingRoadNorthGate_Text_ProfessorSentRepelSwitch",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0}, wait a moment!\r",
+        "It’s me, Professor Rowan’s assistant,\n",
+        "{STRVAR_1 3, 1, 0}’s father.\r",
+        "The professor heard that you drove\n",
+        "Team Galactic out of Eterna.\r",
+        "He asked me to give you this!\r"
+      ]
+    },
+    {
+      "id": "Route206CyclingRoadNorthGate_Text_ReceivedRepelSwitch",
+      "en_US": [
+        "{STRVAR_1 3, 0, 0} received\n",
+        "a Repel Switch!"
+      ]
+    },
+    {
+      "id": "Route206CyclingRoadNorthGate_Text_HowRepelSwitchWorks",
+      "en_US": [
+        "Press the L Button to turn it on.\r",
+        "While it’s on, wild Pokémon with a lower\n",
+        "level than your first one stay away.\r",
+        "Press L again to turn it off.\n",
+        "It never runs out, so use it freely!"
+      ]
     }
   ]
 }

@@ -1655,6 +1655,14 @@
         "This Pokémon’s Hidden Power is the\n",
         "{STRVAR_1 15, 0, 0} type, with {STRVAR_1 51, 1, 0} power.\r"
       ]
+    },
+    {
+      "id": "CommonStrings_Text_RepelSwitch_On",
+      "en_US": "The Repel Switch is on."
+    },
+    {
+      "id": "CommonStrings_Text_RepelSwitch_Off",
+      "en_US": "The Repel Switch is off."
     }
   ]
 }

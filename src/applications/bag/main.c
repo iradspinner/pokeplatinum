@@ -2261,7 +2261,7 @@ static BOOL UseItemInBag(BagController *controller, u16 item)
 
 static String *TryUseRepel(BagController *controller, u16 item)
 {
-    if (SpecialEncounter_RepelStepsEmpty(GetSpecialEncounter(controller)) == FALSE) {
+    if (SaveData_IsRepelActive(controller->bagCtx->saveData)) {
         controller->selectedItemCount = 0;
         return MessageLoader_GetNewString(controller->bagStringsLoader, Bag_Text_RepelEffectsLinger);
     }

@@ -487,6 +487,11 @@ for _stem, _why in (
 DIVERGED["scripts_route_209_lost_tower_1f"] = (
     "the keeper who counts the fallen (Ian, 2026-12-24; docs/oxide/lost-tower-keeper.md)")
 DIVERGED["scripts_common"] += "; then the Lost Tower's graves added (Ian, 2026-12-24)"
+# The Repel switch (Ian, 2026-12-26): L works it, and Rowan's assistant in Route
+# 206's north gate hands it over once Jupiter is beaten.
+DIVERGED["scripts_common"] += "; then the Repel switch's on and off added (Ian, 2026-12-26)"
+DIVERGED["scripts_route_206_cycling_road_north_gate"] = (
+    "the assistant gives the Repel switch once Jupiter is beaten (Ian, 2026-12-26)")
 # Volkner's gym battle is a double against him alone (Ian, 2026-12-24): both foe
 # slots name him, and he turns away a player with one Pokemon able to fight.
 DIVERGED["scripts_sunyshore_city_gym_room_3"] += (

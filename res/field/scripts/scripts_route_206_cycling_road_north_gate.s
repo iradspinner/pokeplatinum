@@ -9,6 +9,7 @@
     ScriptEntry Route206CyclingRoadNorthGate_CoordEvent_ClearFlagForceBikingInGate
     ScriptEntry Route206CyclingRoadNorthGate_ScientistM
     ScriptEntry Route206CyclingRoadNorthGate_OnFrame_TryForceBiking
+    ScriptEntry Route206CyclingRoadNorthGate_CoordEvent_RepelSwitch
     ScriptEntryEnd
 
 Route206CyclingRoadNorthGate_OnFrame_TryForceBiking:
@@ -23,7 +24,17 @@ Route206CyclingRoadNorthGate_ForceBikingInGateOnFrame:
 
 Route206CyclingRoadNorthGate_OnTransition:
     CallIfSet FLAG_RECEIVED_ROUTE_206_CYCLING_ROAD_NORTH_GATE_EXP_SHARE, Route206CyclingRoadNorthGate_HideScientistM
+    CallIfSet FLAG_TEAM_GALACTIC_LEFT_ETERNA_BUILDING, Route206CyclingRoadNorthGate_CheckRepelSwitch
     End
+
+@ Platinum Oxide: once Jupiter is beaten he waits here with the Repel switch,
+@ whether or not he has given the Exp. Share (Ian, 2026-12-26).
+Route206CyclingRoadNorthGate_CheckRepelSwitch:
+    GoToIfSet FLAG_RECEIVED_REPEL_SWITCH, Route206CyclingRoadNorthGate_Return
+    ClearFlag FLAG_HIDE_ROUTE_206_CYCLING_ROAD_NORTH_GATE_SCIENTIST_M
+    SetVar VAR_MAP_LOCAL_0x06, 1
+Route206CyclingRoadNorthGate_Return:
+    Return
 
 Route206CyclingRoadNorthGate_HideScientistM:
     SetFlag FLAG_HIDE_ROUTE_206_CYCLING_ROAD_NORTH_GATE_SCIENTIST_M
@@ -73,6 +84,7 @@ Route206CyclingRoadNorthGate_ScientistM:
     PlaySE SE_CONFIRM_sseq_3
     LockAll
     FacePlayer
+    GoToIfEq VAR_MAP_LOCAL_0x06, 1, Route206CyclingRoadNorthGate_TalkRepelSwitch
     GoToIfSet FLAG_RECEIVED_ROUTE_206_CYCLING_ROAD_NORTH_GATE_EXP_SHARE, Route206CyclingRoadNorthGate_HoldingExpShareGetExpPoints
     BufferPlayerName 0
     BufferCounterpartName 1
@@ -121,5 +133,111 @@ Route206CyclingRoadNorthGate_FindAtLeast35:
     CloseMessage
     ReleaseAll
     End
+
+@ He steps in front of whoever comes past, so nobody rides by without it.
+Route206CyclingRoadNorthGate_CoordEvent_RepelSwitch:
+    LockAll
+    ApplyMovement LOCALID_SCIENTIST_M, Route206CyclingRoadNorthGate_Movement_ScientistMExclamationMark
+    WaitMovement
+    GetPlayerMapPos VAR_MAP_LOCAL_0x04, VAR_MAP_LOCAL_0x05
+    CallIfEq VAR_MAP_LOCAL_0x04, 6, Route206CyclingRoadNorthGate_MeetPlayerWest
+    CallIfEq VAR_MAP_LOCAL_0x04, 7, Route206CyclingRoadNorthGate_MeetPlayerMiddle
+    CallIfEq VAR_MAP_LOCAL_0x04, 8, Route206CyclingRoadNorthGate_MeetPlayerEast
+    Call Route206CyclingRoadNorthGate_GiveRepelSwitch
+    CallIfEq VAR_MAP_LOCAL_0x04, 7, Route206CyclingRoadNorthGate_GoBackFromMiddle
+    CallIfEq VAR_MAP_LOCAL_0x04, 8, Route206CyclingRoadNorthGate_GoBackFromEast
+    ReleaseAll
+    End
+
+Route206CyclingRoadNorthGate_TalkRepelSwitch:
+    Call Route206CyclingRoadNorthGate_GiveRepelSwitch
+    ReleaseAll
+    End
+
+Route206CyclingRoadNorthGate_GiveRepelSwitch:
+    BufferPlayerName 0
+    BufferCounterpartName 1
+    Message Route206CyclingRoadNorthGate_Text_ProfessorSentRepelSwitch
+    PlayFanfare SEQ_FANFA4_sseq
+    Message Route206CyclingRoadNorthGate_Text_ReceivedRepelSwitch
+    WaitFanfare
+    WaitButton
+    SetFlag FLAG_RECEIVED_REPEL_SWITCH
+    SetVar VAR_MAP_LOCAL_0x06, 0
+    Message Route206CyclingRoadNorthGate_Text_HowRepelSwitchWorks
+    WaitButton
+    CloseMessage
+    Return
+
+Route206CyclingRoadNorthGate_MeetPlayerWest:
+    ApplyMovement LOCALID_SCIENTIST_M, Route206CyclingRoadNorthGate_Movement_ScientistMFaceNorth
+    ApplyMovement LOCALID_PLAYER, Route206CyclingRoadNorthGate_Movement_PlayerFaceSouth
+    WaitMovement
+    Return
+
+Route206CyclingRoadNorthGate_MeetPlayerMiddle:
+    ApplyMovement LOCALID_SCIENTIST_M, Route206CyclingRoadNorthGate_Movement_ScientistMWalkToMiddle
+    ApplyMovement LOCALID_PLAYER, Route206CyclingRoadNorthGate_Movement_PlayerFaceWest
+    WaitMovement
+    Return
+
+Route206CyclingRoadNorthGate_MeetPlayerEast:
+    ApplyMovement LOCALID_SCIENTIST_M, Route206CyclingRoadNorthGate_Movement_ScientistMWalkToEast
+    ApplyMovement LOCALID_PLAYER, Route206CyclingRoadNorthGate_Movement_PlayerFaceWest
+    WaitMovement
+    Return
+
+Route206CyclingRoadNorthGate_GoBackFromMiddle:
+    ApplyMovement LOCALID_SCIENTIST_M, Route206CyclingRoadNorthGate_Movement_ScientistMWalkBackFromMiddle
+    WaitMovement
+    Return
+
+Route206CyclingRoadNorthGate_GoBackFromEast:
+    ApplyMovement LOCALID_SCIENTIST_M, Route206CyclingRoadNorthGate_Movement_ScientistMWalkBackFromEast
+    WaitMovement
+    Return
+
+    .balign 4, 0
+Route206CyclingRoadNorthGate_Movement_ScientistMExclamationMark:
+    EmoteExclamationMark
+    EndMovement
+
+    .balign 4, 0
+Route206CyclingRoadNorthGate_Movement_ScientistMFaceNorth:
+    FaceNorth
+    EndMovement
+
+    .balign 4, 0
+Route206CyclingRoadNorthGate_Movement_ScientistMWalkToMiddle:
+    WalkNormalNorth
+    FaceEast
+    EndMovement
+
+    .balign 4, 0
+Route206CyclingRoadNorthGate_Movement_ScientistMWalkToEast:
+    WalkNormalNorth
+    WalkNormalEast
+    EndMovement
+
+    .balign 4, 0
+Route206CyclingRoadNorthGate_Movement_ScientistMWalkBackFromMiddle:
+    WalkNormalSouth
+    EndMovement
+
+    .balign 4, 0
+Route206CyclingRoadNorthGate_Movement_ScientistMWalkBackFromEast:
+    WalkNormalWest
+    WalkNormalSouth
+    EndMovement
+
+    .balign 4, 0
+Route206CyclingRoadNorthGate_Movement_PlayerFaceSouth:
+    FaceSouth
+    EndMovement
+
+    .balign 4, 0
+Route206CyclingRoadNorthGate_Movement_PlayerFaceWest:
+    FaceWest
+    EndMovement
 
     .balign 4, 0
