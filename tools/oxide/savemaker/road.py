@@ -115,7 +115,13 @@ class Road:
         return up or not self.game.free()
 
     def busy(self):
-        """Something took over: a battle, a scene or a door."""
+        """Something took over: a battle, a scene, a door or deep mud, which
+        lets go after a few pushes of the pad."""
+        if self.kind(self.game.where()[1:]).startswith("MUD_DEEP") and not self.game.battle():
+            for i in range(20):
+                self.game.press(("left", "right")[i % 2], hold=6, after=20)
+                if self.game.free():
+                    return
         won = self.game.fight()
         if won:
             self.fights.append(won)
@@ -140,7 +146,7 @@ class Road:
                     return False
                 continue
             self.game.step(OTHER[beside[at]])       # he is in the way, so this only turns
-            if self.game.where()[1:] == at:
+            if self.game.where()[1:] == at and (self.game.objects().get(local) or there)[:2] == there[:2]:     # not walked off meanwhile
                 if refuse:
                     self.game.press("a", after=40)
                 return self.game.talk(key="b" if refuse else "a") or True

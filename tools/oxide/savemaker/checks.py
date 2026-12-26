@@ -418,11 +418,11 @@ def charmed(game):
     return [(f"the lead is {lead}, met {met}", sum(g not in (None, lead) for g in met) >= 6)]
 
 
-for _sea, _save, _form in (("west", ("maylene", "route_218", 79, 746, "right"), 0), ("east", ("volkner", "route_222", 731, 796, "down"), 1)):
+for _sea, _save, _form in (("west", ("maylene", "route_205_south", 206, 653, "left"), 0), ("east", ("volkner", "route_222", 731, 796, "down"), 1)):
     @check(f"Shellos fished in the {_sea}", _save, bag={"ITEM_GOOD_ROD": 1}, register="ITEM_GOOD_ROD", party=["SPECIES_SNORLAX"])
     def shellos(game, form=_form):
         met = [m for m in wild.fish(game, 14, lambda g: (wild.foe(g)[0], wild.form(g))) if m]
-        forms = [f for who, f in met if who == "SPECIES_SHELLOS"]
+        forms = [f for who, f in met if who in ("SPECIES_SHELLOS", "SPECIES_GASTRODON")]
         return [(f"{len(met)} fish ({' '.join(sorted({who[8:].title() for who, _ in met}))}), the Shellos of form {forms}", bool(forms) and set(forms) == {form})]
 
 
