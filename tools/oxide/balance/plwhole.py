@@ -48,8 +48,8 @@ moves and items, how the fight went, how it goes on average over MEASURE more
 goes, and what each member did in them (Ledger). For a boss also how much worse
 it goes with each member swapped for the best of the rest of the box.
 
-Double battles have no player here. Each costs what DOUBLES says, and its line
-says that the number is a judgement.
+Double battles have no player here. Each costs what plwhole_doubles.json and
+SIMPLE say, and its line says that the number is a judgement.
 """
 import argparse
 import collections
@@ -101,9 +101,9 @@ RACE = {"boss": dict(top=12, first=((4, 12), (10, 6)), new=((4, 8), (10, 4)), br
 TRIES = 25                  # goes at a lost fight before the run is waved through
 DICE, MEASURED, SWAPPED = 0, 5_000_000, 6_000_000
 FEMALE = {"F": "F", "M": "M"}
-# Doubles, by judgement: the faints one costs a run that looked it up, and how
-# often it loses the run. No player here plays them.
-DOUBLES = {"ordinary": (0.35, 0.002), "boss": (1.3, 0.02)}
+# What each player here loses for each faint, and each lost fight, of
+# fightsim's simple player: SCALE_NOTE.
+SIMPLE = {"quick": (0.7, 0.3), "careful": (0.64, 0.25), "rehearsed": (0.55, 0.12)}
 
 
 # ---- the fights, in order -----------------------------------------------------------------------------------
@@ -420,6 +420,12 @@ def identity(got):
     return (got.species, got.level, got.slot, got.gender, got.coin, bool(got.cost))
 
 
+def kept(n):
+    """Fight n's paper."""
+    with gzip.open(paper_path(n)) as fh:
+        return pickle.load(fh)
+
+
 def paper(n, wanted):
     """Work out and keep fight n on paper for these catches ({identity: a Got
     like it}): for each record of each, with the moves anyone may have and
@@ -427,11 +433,8 @@ def paper(n, wanted):
     enemy of each team the fight can be."""
     f = fights()[n]
     path = paper_path(n)
-    kept = {}
-    if os.path.exists(path):
-        with gzip.open(path) as fh:
-            kept = pickle.load(fh)
-    todo = {i: g for i, g in wanted.items() if i not in kept}
+    have = kept(n) if os.path.exists(path) else {}
+    todo = {i: g for i, g in wanted.items() if i not in have}
     if not todo:
         return 0
     t0 = time.time()
@@ -470,16 +473,16 @@ def paper(n, wanted):
             picks.setdefault(k, []).append(four[k])
     of = {w: k for w, k in zip(order, keys)}
     for i in todo:
-        kept[i] = []
+        have[i] = []
     for i, w, r in zip(at, what, recs):
         k = of[w]
         own = {m: it for m, it in r["by_machine"].items() if any(m in p for p in picks[k])}
         if r["scarce"] and not own:
             continue                # the TMs change nothing here
-        kept[i].append(dict({x: y for x, y in r.items() if x != "moves"}, by_machine=own, picks=picks[k], rows=rows[k]))
+        have[i].append(dict({x: y for x, y in r.items() if x != "moves"}, by_machine=own, picks=picks[k], rows=rows[k]))
     os.makedirs(os.path.dirname(path), exist_ok=True)
     with gzip.open(path + ".part", "wb", compresslevel=3) as fh:
-        pickle.dump(kept, fh)
+        pickle.dump(have, fh)
     os.replace(path + ".part", path)
     print(f"  {n:3d} {f['name']}, {f['split']}, level {lvl}: {len(todo)} catches, {len(ask)} Pokemon, "
           f"{time.time() - t0:.0f} s", flush=True)
@@ -592,13 +595,14 @@ def variant(f, starter):
     return goal.met(f["row"], starter)[:2]
 
 
-def options(run, hard, ns, boss):
-    """What a run could bring to a leg: {"members": {key: (area, record,
-    moves)}, "sixes": [[key]], "slots"...}. `hard` is the leg's hardest fight,
-    which the six is picked for and takes its moves from; at the League the
-    paper of all five counts."""
+def on_paper(run, hard, ns, boss, read=None):
+    """A run's box on paper for a leg: (keys, state, margins), a key for each
+    way a catch can be brought. `hard` is the leg's hardest fight, which the
+    six is picked for and takes its moves from; at the League the paper of all
+    five counts. `read` gives a fight's paper."""
+    read = read or _JOB["paper"].__getitem__
     look = [hard] + ([n for n in ns if n != hard] if fights()[hard]["split"] == "League" else [])
-    papers = [_JOB["paper"][n] for n in look]
+    papers = [read(n) for n in look]
     vs = [variant(fights()[n], run.starter)[1] for n in look]
     split, keys, st, rows = fights()[hard]["split"], [], {"pokemon": {}, "moves": {}}, []
     for area, c in run.living(ns[0]):
@@ -615,8 +619,14 @@ def options(run, hard, ns, boss):
             st["pokemon"][k] = dict({x: y for x, y in rec.items() if x not in ("rows", "picks")}, catch=area, area=area, evolved_with=list(cost), by_machine={}, held=False)
             st["moves"][k] = rec["picks"][vs[0]]
             rows.append(np.hstack([p["rows"][v] for p, v in zip(same, vs)]))
-    M = np.array(rows, float)
     st["copies"] = {it: n for it, n in run.spare(split).items()}
+    return keys, st, np.array(rows, float)
+
+
+def options(run, hard, ns, boss):
+    """What a run could bring to a leg: its members with their records and
+    moves, the best sixes on paper, and the last six it brought."""
+    keys, st, M = on_paper(run, hard, ns, boss)
     slots = plteam.Slots(st, keys, M)
     U = slots.upper()
     C = np.clip(U, -3, 3)
@@ -980,8 +990,7 @@ def _play_leg(ns, runs, looks, procs, back):
         hard = max(ns, key=size)
         look, papers = ns if fights()[hard]["split"] == "League" else [hard], {}
         for n in look:
-            with gzip.open(paper_path(n)) as fh:
-                papers[n] = pickle.load(fh)
+            papers[n] = kept(n)
         t0 = time.time()
         _JOB.update(paper=papers, runs=runs, hard=hard, ns=ns, boss=boss, looks=looks)
         with plplan.fork_pool(procs, plplan.ROOM) as p:
@@ -1028,12 +1037,12 @@ def play_leg(ns, runs, looks, procs):
     return got, took
 
 
-def judged(n, run):
-    """A double battle's line, by judgement: who falls is drawn from the last
-    six."""
+def judged(n, run, player="careful"):
+    """A double battle's line, by judgement: plwhole_doubles.json holds what
+    each costs fightsim's own simple player ([faints a go, share lost]), and
+    SIMPLE brings that to this player. Who falls is drawn from the last six."""
     f = fights()[n]
-    mean, risk = DOUBLES["boss" if f["role"] in ("boss", "optional boss") else "ordinary"]
-    mean = _doubles().get(f["slug"], mean)
+    mean, risk = [a * b for a, b in zip(_doubles()[f["slug"]], SIMPLE[player])]
     left, x, many = [a for a in run.last if a not in run.dead], plrun.luck(run.number, f["slug"], "faints"), 0
     p = total = math.exp(-mean)
     while total < x and many < max(0, len(left) - 1):
@@ -1042,15 +1051,12 @@ def judged(n, run):
         total += p
     left.sort(key=lambda a: plrun.luck(run.number, f["slug"], a))
     return {"run": run.number, "fight": f["slug"], "n": n, "split": f["split"], "role": f["role"], "judged": True,
-            "won": plrun.luck(run.number, f["slug"], "lost") >= risk, "fell": left[:many], "six": [], "mean": {"faints": mean}}
+            "won": plrun.luck(run.number, f["slug"], "lost") >= risk, "fell": left[:many], "six": [], "mean": {"faints": round(mean, 2), "won": round(1 - risk, 3)}}
 
 
 @functools.lru_cache(maxsize=None)
 def _doubles():
-    path = os.path.join(OUT, "doubles.json")
-    if not os.path.exists(path):
-        return {}
-    with open(path) as fh:
+    with open(os.path.join(os.path.dirname(__file__), "plwhole_doubles.json")) as fh:
         return json.load(fh)
 
 
@@ -1154,8 +1160,8 @@ def play(name, numbers, player="careful", procs=None, only=None, stop=None, scor
         for n in ns:
             if not fights()[n]["single"]:
                 for r in here:
-                    x = judged(n, r)
-                    x["side"] = side and not r.prizes
+                    x = judged(n, r, player)
+                    x["side"] = side and (not r.prizes or x["mean"]["won"] < SAFE)
                     lines.append(x)
                     if not x["side"]:
                         bury(r, [x], {})
