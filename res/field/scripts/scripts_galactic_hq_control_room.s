@@ -248,6 +248,8 @@ GalacticHQControlRoom_RemoveSaturn:
     FadeScreenOut
     WaitFadeScreen
     RemoveObject LOCALID_SATURN
+    @ Oxide: Saturn has just said that Charon is at Stark Mountain.
+    RemoveObject LOCALID_CHARON
     FadeScreenIn
     WaitFadeScreen
     @ Oxide: vanilla shatters Mt. Coronet's cave painting here. The climb now

@@ -237,11 +237,6 @@
       "en_US": [
         "Shoot for 10!\n",
         "Line up those bonus rounds!\r",
-        "If you accomplish the feat of completing\n",
-        "10 uninterrupted bonus rounds,\f",
-        "please go to the counter.\r",
-        "You will be presented with a fabulous\n",
-        "prize!\r",
         "The current record sits at\n",
         "{STRVAR_1 52, 0, 0} straight bonus rounds!"
       ]

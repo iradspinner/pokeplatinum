@@ -41,9 +41,6 @@
         "official Pokémon League Gym Badge.\r",
         "With it, you can use the hidden move Fly\n",
         "outside of battle.\r",
-        "Oh, and since you now have four Gym\n",
-        "Badges, Pokémon obtained in trades\f",
-        "will obey you up to Lv. 50.\r",
         "Oh, and please take this as well.\r"
       ]
     },
@@ -164,7 +161,7 @@
     },
     {
       "id": "VeilstoneCityGym_Text_17",
-      "en_US": "Talk to the other Abra !"
+      "en_US": "Talk to the other Abra!"
     },
     {
       "id": "VeilstoneCityGym_Text_18",
@@ -176,7 +173,7 @@
     },
     {
       "id": "VeilstoneCityGym_Text_20",
-      "en_US": "Go back at the entrance?"
+      "en_US": "Go back to the entrance?"
     },
     {
       "id": "VeilstoneCityGym_Text_21",

@@ -45,7 +45,7 @@
             "species": "SPECIES_ARAQUANID",
             "form": 0,
             "level": 46,
-            "item": "ITEM_BIG_ROOT",
+            "item": "ITEM_MYSTIC_WATER",
             "moves": [
                 "MOVE_WATERFALL",
                 "MOVE_LUNGE",

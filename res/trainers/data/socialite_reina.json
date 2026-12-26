@@ -31,7 +31,7 @@
             "species": "SPECIES_LURANTIS",
             "form": 0,
             "level": 39,
-            "item": "ITEM_BIG_ROOT",
+            "item": "ITEM_MIRACLE_SEED",
             "moves": [
                 "MOVE_GROWTH",
                 "MOVE_LEAF_BLADE",

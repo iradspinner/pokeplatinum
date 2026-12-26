@@ -122,7 +122,10 @@
         },
         {
             "type": "TRMSG_DEFEAT",
-            "en_US": "Try again after practice. A lot of practice."
+            "en_US": [
+                "Try again after practice.\n",
+                "A lot of practice."
+            ]
         },
         {
             "type": "TRMSG_POST_BATTLE",

@@ -262,12 +262,14 @@ scene("the chef's special", ("volkner@route_222", "restaurant", 5, 10, "down"), 
 # -- the story ---------------------------------------------------------------
 scene("Saturn's button names the way on", ("saturn 2@galactic_hq_control_room", "galactic_hq_control_room", 8, 12, "up"),
       "&SATURN @8,6 up talk", beats=["TRAINER_COMMANDER_SATURN_GALACTIC_HQ"],
-      says=["Stark Mountain. Mars and Jupiter went along", "There’s a ferry from Snowpoint City"])
+      says=["Stark Mountain. Mars and Jupiter went along", "There’s a ferry from Snowpoint City"], absent=["SATURN", "CHARON"])
+scene("nobody of Team Galactic stays on Mt. Coronet", ("volkner", "mt_coronet_6f", 10, 13, "down"), "wait", absent=["GALACTIC_GRUNT", "OBJECT_2"])
 scene("Barry on Route 209", ("maylene@route_209_gate_to_hearthome_city", "route_209_gate_to_hearthome_city", 3, 7, "right"),
       "right*2 play right*3", beats=["TRAINER_RIVAL_ROUTE_209_TURTWIG"], says=["sent out STARAPTOR", "sent out SERPERIOR"])
 scene("Tyche and Hermes in Veilstone", ("maylene@veilstone_city/2", "veilstone_city", 700, 597, "left"), "play &COUNTERPART play",
       says=["Tyche:", "Hermes:", "And make ourselves scarce"])
-scene("Barry at Canalave's library", ("candice@canalave_library_1f", "canalave_city", 38, 722, "up"), "&RIVAL_LIBRARY")
+scene("Barry at Canalave's library", ("byron@canalave_city/4", "canalave_city", 38, 722, "up"), "&RIVAL_LIBRARY",
+      says=["come with me to the library"], absent=["RIVAL_LIBRARY"])
 for _way, _at in (("west", (880, 558)), ("east", (881, 558))):
     scene(f"Palmer turns you back, {_way} tile", ("cynthia", "route_224", *_at, "up"), "up play", beats=[])
 scene("Palmer asks first, gives the Patch once and opens the road", ("cynthia", "route_224", 879, 558, "up"),
@@ -311,6 +313,8 @@ for _who in ("ARTICUNO", "CRESSELIA", "PHEROMOSA"):
     scene(f"Acuity Cavern holds {_who.title()}", ("volkner", "acuity_cavern", 14, 12, "up"), "&UXIE", says=[f"{_who} disappeared deep into its cavern..."],
           undo=[("VAR_LEGENDARY_POOL_ACUITY_SPECIES", "SPECIES_" + _who)])
 scene("Verity Cavern is empty while the roamers are off", ("volkner", "verity_cavern", 12, 15, "up"), "", absent=["MESPRIT"])
+scene("the tutor of the last moves takes Cinderace", ("volkner", "route_228_north_house", 4, 4, "up"), "&EXPERT_M &EXPERT_M",
+      says=["CINDERACE", "not bonded strongly enough"], never=["can’t learn a move"], party=["SPECIES_CINDERACE"] * 2)
 scene("Mindy's trade", ("candice", "snowpoint_city_west_house", 4, 7, "up"), "&MINDY &MINDY", says=["SUICUNE", "Is SUICUNE seeing lots of new places"], never=["Give it back"], party=["SPECIES_SNOVER"] * 2)
 scene("Oreburgh's trade", ("gardenia", "oreburgh_city_north_house_1f", 11, 8, "up"), "&SCHOOL_KID_F &SCHOOL_KID_F", says=["for my VULLABY?", "Be nice to my VULLABY!"],
       never=["MACHOP", "DITTO"], party=["SPECIES_BIDOOF"] * 2)
@@ -397,6 +401,8 @@ scene("the Ability Capsule on HQ's 3F", ("saturn 2@galactic_hq_4f", "galactic_hq
 # -- Rotom waits for Maylene and the night (Ian, 2026-12-25) -----------------
 scene("the delivery man before Maylene", ("maylene@veilstone_city", "veilstone_store_4f", 11, 12, "up"), "talk",
       says=["oddest job was a TV set"], never=["switches itself on"])
+scene("the fourth floor sells nothing", ("wake", "veilstone_store_4f", 5, 5, "left"), "&CASHIER_F+ &CASHIER_M+",
+      says=["only on display"])
 scene("the delivery man after Maylene", ("maylene", "veilstone_store_4f", 11, 12, "up"), "talk", says=["switches itself on"])
 
 # The menus. A bag's one item stands first in its pocket, and the Pocket PC is on Y.
@@ -489,8 +495,10 @@ for _where, _save in (("a cave", ("gardenia", "oreburgh_mine_b1f", 16, 18, "up")
           says=["Tester booted up the PC.", "Withdraw Pokémon"], **POCKET_PC)
 scene("the Pocket PC outside Aaron's room", ("cynthia", "pokemon_league_north_pokecenter_1f", 11, 5, "up"), "y wait*2 a wait a wait*2 a wait*2 b wait*2 b wait b wait*2",
       says=["Tester booted up the PC.", "Withdraw Pokémon"], **POCKET_PC)
-scene("the Hidden Power APP", TOWN, "y wait*2 a wait down*3 a wait*2 down a wait*2 a wait*3 a wait*2 a wait*2 a wait*2", party=["SPECIES_KOFFING"], **POCKET_PC)
-scene("a TM bought once", ("cynthia", "veilstone_store_3f", 5, 4, "left"), "a wait*2 a wait*2 a wait*2 a wait*2 a wait*2 a wait*2", **POCKET_PC)
+scene("the Hidden Power APP", TOWN, "y wait*2 a wait down*3 a wait*2 down a wait*2 a wait*3 a wait*2 a wait*2 a wait*2", party=["SPECIES_KOFFING"],
+      says=["Hidden Power is the"], **POCKET_PC)
+scene("a TM bought once", ("cynthia", "veilstone_store_3f", 5, 4, "left"), "a wait*2 a wait*2 a wait*2 a wait*2 a wait*2 a wait*2",
+      says=["You put away the"], **POCKET_PC)
 
 # -- the boxes, on a Center's PC and on the Pocket PC, and levels past the cap --
 STORAGE = "y wait*2 a wait a wait*2 a wait "
@@ -641,3 +649,6 @@ scene("the spin machine lights up after three", ("maylene@veilstone_city/2", "ga
       says=["the old machine lit up!", "Would you like to spin now?", "It stopped on", "Tester received", "Funny old thing."])
 scene("the Underground has no bag, so no Pocket PC", ("byron", "oreburgh_city", 300, 752, "up"), "y wait*3 a wait*2 a wait*2 a wait*8 a*30 b*8 wait x wait*2 !menu b wait", says=["Sinnoh’s Underground!", "TREASURES", "GO UP"],
       never=["booted up the PC"], bag={"ITEM_EXPLORER_KIT": 1, "ITEM_VS_SEEKER": 1}, register="ITEM_EXPLORER_KIT")
+for _when, _stop in (("before", "maylene@route_209"), ("after", "wake@veilstone_city")):
+    scene(f"the Hallowed Tower stays shut {_when} Maylene", (_stop, "route_209", 566, 715, "up"), "talk wait talk", says=["The stone tower has been restored!", "many years ago."],
+          never=["Yulaaah!"], beats=[], bag={"ITEM_ODD_KEYSTONE": 1}, undo=[("VAR_HALLOWED_TOWER_STATE", 0)])

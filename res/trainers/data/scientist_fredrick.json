@@ -31,7 +31,7 @@
             "species": "SPECIES_SLOWKING",
             "form": 0,
             "level": 56,
-            "item": "ITEM_ASSAULT_VEST",
+            "item": "ITEM_LEFTOVERS",
             "moves": [
                 "MOVE_SURF",
                 "MOVE_PSYCHIC",

@@ -3,9 +3,9 @@
   "plural": "TM68s",
   "article": "a",
   "description": [
-    "The user charges the foe using every\n",
-    "bit of its power. It must rest on the\n",
-    "next turn to recover."
+    "The user charges at the foe using\n",
+    "every bit of its power. It is also hurt\n",
+    "by half the damage it deals."
   ],
   "icon": {
     "sprite": "tm_NCGR",

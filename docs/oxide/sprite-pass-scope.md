@@ -61,6 +61,13 @@ custom shinies are Platinum Unlocked's, a hack by Yosammy whose feature list inc
 "Updated Shiny Palettes". Anything taken from that set is credited to Platinum
 Unlocked. Its public pages don't name an original source for the sprites.
 
+**Naclstack** (2026-12-26) wore Bulbasaur's pictures, and has its own since: front
+and back, normal and shiny, in one sheet Ian sent, after he was pointed to
+PokeCommunity's "DS-style Gen VII and beyond Pokemon Sprite Repository (in 64x64)",
+which lists its Naclstack as the work of Axel_CodeInfinity. That is the credit.
+Each 64x64 picture sits in the middle of its 80x80 frame, and both frames are the
+same.
+
 **Correction to `phase3-base-rom-inventory.md`.** The inventory called `pl_pokegra`'s
 2,788 differences header-only DSPRE re-saves. They are not header-only: the base ROM
 carries a sprite and shiny set that the Phase 3 carry-over dropped. This is the backlog

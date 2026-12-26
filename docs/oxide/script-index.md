@@ -14,11 +14,11 @@ Each entry is vanilla when the same map on `main` has it, and added when it does
 | Eggs given | 3 | 1 | 0 | 2 | 0 | 1 |
 | Trades | 5 | 4 | 0 | 1 | 0 | 0 |
 | Static and legendary battles | 16 | 14 | 0 | 2 | 0 | 3 |
-| Trainer battles | 586 | 491 | 17 | 78 | 0 | 30 |
+| Trainer battles | 586 | 491 | 16 | 79 | 0 | 30 |
 | Items given | 201 | 101 | 4 | 96 | 0 | 35 |
-| Item balls | 234 | 119 | 61 | 54 | 0 | 210 |
-| Hidden items | 112 | 101 | 0 | 11 | 0 | 161 |
-| Flags | 3238 | 2807 | 165 | 266 | 0 | 262 |
+| Item balls | 226 | 111 | 61 | 54 | 0 | 218 |
+| Hidden items | 104 | 93 | 0 | 11 | 0 | 169 |
+| Flags | 3230 | 2799 | 165 | 266 | 0 | 270 |
 | Variables | 1115 | 1047 | 19 | 49 | 0 | 67 |
 
 Events or init scripts that name a script number past the end of their map's script file; if one runs, the engine reads its script's address from beyond the file's table:
@@ -34,7 +34,7 @@ What the tool could not read, counted rather than guessed:
 | numbers no table holds | 0 | 0 |
 | variables set elsewhere | 29 | 8 |
 
-Scripts nothing reaches (no event, header, other script or `SCRIPT_ID()` in `src/` starts them): 247 numbered scripts and 69 stretches of code, listed in each section. The Villa's furniture and the Distortion World are started by the engine by number and are marked so; a few other map scripts are too (the Union Room's script 5), which the tool does not see. The shared files indexed by trainer, item or hidden item are not checked this way.
+Scripts nothing reaches (no event, header, other script or `SCRIPT_ID()` in `src/` starts them): 247 numbered scripts and 70 stretches of code, listed in each section. The Villa's furniture and the Distortion World are started by the engine by number and are marked so; a few other map scripts are too (the Union Room's script 5), which the tool does not see. The shared files indexed by trainer, item or hidden item are not checked this way.
 
 ### Maps by split
 
@@ -2195,7 +2195,7 @@ Gone from vanilla: ITEM_PROTEIN x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_S
 
 Static and legendary battles:
 
-- StartWildBattle: SPECIES_SPIRITOMB at level 25, by name. Vanilla. `scripts_route_209.s:170`
+- StartWildBattle: SPECIES_SPIRITOMB at level 25, by name. Unreached. Vanilla. `scripts_route_209.s:169`
 
 Trainer battles:
 
@@ -2213,7 +2213,7 @@ Trainer battles:
 
 Items given:
 
-- ITEM_GOOD_ROD x1. Vanilla. `scripts_route_209.s:143`
+- ITEM_GOOD_ROD x1. Vanilla. `scripts_route_209.s:142`
 
 Item balls:
 
@@ -2230,10 +2230,12 @@ Flags:
 
 Variables:
 
-- Set: VAR_MAP_LOCAL_0x00, VAR_HALLOWED_TOWER_STATE.
+- Set: VAR_MAP_LOCAL_0x00, VAR_HALLOWED_TOWER_STATE (unreached).
 - Checked: VAR_MAP_LOCAL_0x00, VAR_HALLOWED_TOWER_STATE.
 
 Gone from vanilla: ITEM_GREAT_BALL x1, one time, flag FLAG_OBTAINED_ROUTE_209_GREAT_BALL; ITEM_HYPER_POTION x1, one time, flag FLAG_OBTAINED_ROUTE_209_HYPER_POTION; ITEM_TM47 x1, one time, flag FLAG_OBTAINED_ROUTE_209_TM47; ITEM_CALCIUM x1, one time, flag FLAG_OBTAINED_ROUTE_209_CALCIUM; ITEM_TM19 x1, one time, flag FLAG_OBTAINED_ROUTE_209_TM19; ITEM_STARDUST x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_209_STARDUST; ITEM_GREAT_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_209_GREAT_BALL; ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_209_REVIVE; ITEM_SUPER_REPEL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_209_SUPER_REPEL; flag FLAG_OBTAINED_ROUTE_209_GREAT_BALL (hides); flag FLAG_OBTAINED_ROUTE_209_HYPER_POTION (hides); flag FLAG_OBTAINED_ROUTE_209_CALCIUM (hides).
+
+Scripts nothing reaches: code at `Route209_0220` (line 163).
 
 Could not read: 1 raw data lines.
 
@@ -2601,7 +2603,7 @@ Items given:
 
 Item balls:
 
-- ITEM_DAMP_ROCK x1, one time, flag FLAG_OBTAINED_ROUTE_215_FULL_HEAL. Added by Oxide (be5a05bed). Replaces vanilla's ITEM_FULL_HEAL x1, one time, flag FLAG_OBTAINED_ROUTE_215_FULL_HEAL. `events_route_215.json:295`
+- ITEM_STAR_PIECE x1, one time, flag FLAG_OBTAINED_ROUTE_215_FULL_HEAL. Added by Oxide (5702c5844). Replaces vanilla's ITEM_FULL_HEAL x1, one time, flag FLAG_OBTAINED_ROUTE_215_FULL_HEAL. `events_route_215.json:295`
 - ITEM_MAX_ETHER x1, one time, flag FLAG_OBTAINED_ROUTE_215_MAX_ETHER. Vanilla. `events_route_215.json:310`
 - ITEM_LUM_BERRY x1, one time, flag FLAG_OBTAINED_ROUTE_215_TM34. Added from the base ROM (9cf282b53). Replaces vanilla's ITEM_TM34 x1, one time, flag FLAG_OBTAINED_ROUTE_215_TM34. `events_route_215.json:325`
 - ITEM_FIST_PLATE x1, one time, flag FLAG_OBTAINED_ROUTE_215_FIST_PLATE. Vanilla. `events_route_215.json:355`
@@ -4097,7 +4099,7 @@ Trainer battles:
 Item balls:
 
 - ITEM_HEAVY_DUTY_BOOTS x1, one time, flag FLAG_OBTAINED_ROUTE_217_HM08. Added from the base ROM (9cf282b53). Replaces vanilla's ITEM_HM08 x1, one time, flag FLAG_OBTAINED_ROUTE_217_HM08. `events_route_217.json:180`
-- ITEM_ICY_ROCK x1, one time, flag FLAG_OBTAINED_ROUTE_217_IRON. Added by Oxide (be5a05bed). Replaces vanilla's ITEM_IRON x1, one time, flag FLAG_OBTAINED_ROUTE_217_IRON. `events_route_217.json:195`
+- ITEM_STAR_PIECE x1, one time, flag FLAG_OBTAINED_ROUTE_217_IRON. Added by Oxide (5702c5844). Replaces vanilla's ITEM_IRON x1, one time, flag FLAG_OBTAINED_ROUTE_217_IRON. `events_route_217.json:195`
 - ITEM_SITRUS_BERRY x1, one time, flag FLAG_OBTAINED_ROUTE_217_TM07. Added from the base ROM (9cf282b53). Replaces vanilla's ITEM_TM07 x1, one time, flag FLAG_OBTAINED_ROUTE_217_TM07. `events_route_217.json:210`
 - ITEM_BLUE_SHARD x1, one time, flag FLAG_OBTAINED_ROUTE_217_BLUE_SHARD. Vanilla. `events_route_217.json:270`
 
@@ -4599,7 +4601,7 @@ Item balls:
 
 - ITEM_TM01 x1, one time, flag FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_TM50. Added from the base ROM (03a50f7fd). Replaces vanilla's ITEM_TM50 x1, one time, flag FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_TM50. `events_stark_mountain_room_2.json:117`
 - ITEM_PETAYA_BERRY x1, one time, flag FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_CALCIUM. Added by Oxide (be5a05bed). Replaces vanilla's ITEM_CALCIUM x1, one time, flag FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_CALCIUM. `events_stark_mountain_room_2.json:132`
-- ITEM_HEAT_ROCK x1, one time, flag FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_RARE_CANDY. Added by Oxide (be5a05bed). Replaces vanilla's ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_RARE_CANDY. `events_stark_mountain_room_2.json:163`
+- ITEM_STAR_PIECE x1, one time, flag FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_RARE_CANDY. Added by Oxide (5702c5844). Replaces vanilla's ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_RARE_CANDY. `events_stark_mountain_room_2.json:163`
 - ITEM_IRON_BALL x1, one time, flag FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_IRON_BALL. Vanilla. `events_stark_mountain_room_2.json:178`
 - ITEM_MAX_ELIXIR x1, one time, flag FLAG_OBTAINED_STARK_MOUNTAIN_ROOM_2_MAX_ELIXIR. Vanilla. `events_stark_mountain_room_2.json:193`
 
@@ -4647,7 +4649,7 @@ Items given:
 Item balls:
 
 - ITEM_PROTECTOR x1, one time, flag FLAG_OBTAINED_ROUTE_228_PROTECTOR. Vanilla. `events_route_228.json:125`
-- ITEM_SMOOTH_ROCK x1, one time, flag FLAG_OBTAINED_ROUTE_228_IRON. Added by Oxide (be5a05bed). Replaces vanilla's ITEM_IRON x1, one time, flag FLAG_OBTAINED_ROUTE_228_IRON. `events_route_228.json:140`
+- ITEM_STAR_PIECE x1, one time, flag FLAG_OBTAINED_ROUTE_228_IRON. Added by Oxide (5702c5844). Replaces vanilla's ITEM_IRON x1, one time, flag FLAG_OBTAINED_ROUTE_228_IRON. `events_route_228.json:140`
 - ITEM_SHINY_STONE x1, one time, flag FLAG_OBTAINED_ROUTE_228_SHINY_STONE. Vanilla. `events_route_228.json:155`
 - ITEM_SHED_SHELL x1, one time, flag FLAG_OBTAINED_ROUTE_228_SHED_SHELL. Vanilla. `events_route_228.json:170`
 - ITEM_TM38 x1, one time, flag FLAG_OBTAINED_ROUTE_228_TM37. Added from the base ROM (03a50f7fd). Replaces vanilla's ITEM_TM37 x1, one time, flag FLAG_OBTAINED_ROUTE_228_TM37. `events_route_228.json:185`
@@ -5031,11 +5033,6 @@ Trainer battles:
 - TRAINER_GALACTIC_GRUNT_MT_CORONET_4F_2 (Grunt, level 59, 3 Pokemon), sees the player. Vanilla. `events_mt_coronet_4f_rooms_1_and_2.json:117`
 - TRAINER_GALACTIC_GRUNT_MT_CORONET_4F_1 (Grunt, level 59, 3 Pokemon), sees the player. Vanilla. `events_mt_coronet_4f_rooms_1_and_2.json:132`
 
-Item balls:
-
-- ITEM_ADAMANT_ORB x1, one time, flag FLAG_OBTAINED_MT_CORONET_4F_ROOMS_1_AND_2_ADAMANT_ORB. Vanilla. `events_mt_coronet_4f_rooms_1_and_2.json:147`
-- ITEM_LUSTROUS_ORB x1, one time, flag FLAG_OBTAINED_MT_CORONET_4F_ROOMS_1_AND_2_LUSTROUS_ORB. Vanilla. `events_mt_coronet_4f_rooms_1_and_2.json:162`
-
 Hidden items:
 
 - ITEM_YELLOW_SHARD x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_4F_ROOMS_1_AND_2_YELLOW_SHARD. Vanilla. `events_mt_coronet_4f_rooms_1_and_2.json:4`
@@ -5043,9 +5040,9 @@ Hidden items:
 
 Flags:
 
-- Hide an object: FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_4, FLAG_MAP_LOCAL_HIDE_OBSTACLE_5, FLAG_MAP_LOCAL_HIDE_OBSTACLE_6, FLAG_HIDE_MT_CORONET_GALACTIC_GRUNTS, FLAG_OBTAINED_MT_CORONET_4F_ROOMS_1_AND_2_ADAMANT_ORB, FLAG_OBTAINED_MT_CORONET_4F_ROOMS_1_AND_2_LUSTROUS_ORB.
+- Hide an object: FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_4, FLAG_MAP_LOCAL_HIDE_OBSTACLE_5, FLAG_MAP_LOCAL_HIDE_OBSTACLE_6, FLAG_HIDE_MT_CORONET_GALACTIC_GRUNTS.
 
-Gone from vanilla: ITEM_SUN_STONE x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_4F_ROOMS_1_AND_2_SUN_STONE; ITEM_FULL_HEAL x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_4F_ROOMS_1_AND_2_FULL_HEAL; ITEM_MAX_REVIVE x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_4F_ROOMS_1_AND_2_MAX_REVIVE; ITEM_HEAL_POWDER x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_4F_ROOMS_1_AND_2_HEAL_POWDER; ITEM_STARDUST x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_4F_ROOMS_1_AND_2_STARDUST; ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_4F_ROOMS_1_AND_2_ULTRA_BALL.
+Gone from vanilla: ITEM_ADAMANT_ORB x1, one time, flag FLAG_OBTAINED_MT_CORONET_4F_ROOMS_1_AND_2_ADAMANT_ORB; ITEM_LUSTROUS_ORB x1, one time, flag FLAG_OBTAINED_MT_CORONET_4F_ROOMS_1_AND_2_LUSTROUS_ORB; ITEM_SUN_STONE x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_4F_ROOMS_1_AND_2_SUN_STONE; ITEM_FULL_HEAL x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_4F_ROOMS_1_AND_2_FULL_HEAL; ITEM_MAX_REVIVE x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_4F_ROOMS_1_AND_2_MAX_REVIVE; ITEM_HEAL_POWDER x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_4F_ROOMS_1_AND_2_HEAL_POWDER; ITEM_STARDUST x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_4F_ROOMS_1_AND_2_STARDUST; ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CORONET_4F_ROOMS_1_AND_2_ULTRA_BALL; flag FLAG_OBTAINED_MT_CORONET_4F_ROOMS_1_AND_2_ADAMANT_ORB (hides); flag FLAG_OBTAINED_MT_CORONET_4F_ROOMS_1_AND_2_LUSTROUS_ORB (hides).
 
 ### Mt Coronet 4F Room 3
 
@@ -5100,7 +5097,7 @@ Gone from vanilla: ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_HIDDEN_MT_CO
 Trainer battles:
 
 - TRAINER_GALACTIC_GRUNT_MT_CORONET_6F (Officer Hesperid, level 61, 6 Pokemon), sees the player. Vanilla. `events_mt_coronet_6f.json:10`
-- TRAINER_DUMMY_834 (Officer Argo, level 61, 6 Pokemon), sees the player. Added from the base ROM (d3e44ec93). `events_mt_coronet_6f.json:40`
+- TRAINER_DUMMY_834 (Officer Argo, level 61, 6 Pokemon), sees the player. Added by Oxide (f9fc9e4bb). `events_mt_coronet_6f.json:40`
 
 Flags:
 
@@ -5644,20 +5641,20 @@ Gone from vanilla: ITEM_TM59 x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_B1F_T
 
 Trainer battles:
 
-- TRAINER_ACE_TRAINER_MICAH (Micah, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:104`
-- TRAINER_ACE_TRAINER_BRANDI (Brandi, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:119`
-- TRAINER_PSYCHIC_DESIREE (Desiree, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:134`
-- TRAINER_PSYCHIC_LANDON (Landon, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:149`
-- TRAINER_BLACK_BELT_EDDIE (Eddie, level 70, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:164`
-- TRAINER_VETERAN_TERRELL (Terrell, level 70, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:179`
-- TRAINER_ACE_TRAINER_ARTHUR (Arthur, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:194`
-- TRAINER_ACE_TRAINER_CLARICE (Clarice, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:209`
-- TRAINER_PSYCHIC_DEANDRE (Deandre, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:224`
-- TRAINER_PSYCHIC_KENDRA (Kendra, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:239`
-- TRAINER_BIRD_KEEPER_AUTUMN (Autumn, level 70, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:254`
-- TRAINER_DRAGON_TAMER_JOE (Joe, level 70, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:269`
-- TRAINER_BLACK_BELT_WILLIE (Willie, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:284`
-- TRAINER_VETERAN_BRENDEN (Brenden, level 70, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:299`
+- TRAINER_ACE_TRAINER_MICAH (Micah, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:65`
+- TRAINER_ACE_TRAINER_BRANDI (Brandi, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:80`
+- TRAINER_PSYCHIC_DESIREE (Desiree, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:95`
+- TRAINER_PSYCHIC_LANDON (Landon, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:110`
+- TRAINER_BLACK_BELT_EDDIE (Eddie, level 70, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:125`
+- TRAINER_VETERAN_TERRELL (Terrell, level 70, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:140`
+- TRAINER_ACE_TRAINER_ARTHUR (Arthur, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:155`
+- TRAINER_ACE_TRAINER_CLARICE (Clarice, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:170`
+- TRAINER_PSYCHIC_DEANDRE (Deandre, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:185`
+- TRAINER_PSYCHIC_KENDRA (Kendra, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:200`
+- TRAINER_BIRD_KEEPER_AUTUMN (Autumn, level 70, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:215`
+- TRAINER_DRAGON_TAMER_JOE (Joe, level 70, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:230`
+- TRAINER_BLACK_BELT_WILLIE (Willie, level 69, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:245`
+- TRAINER_VETERAN_BRENDEN (Brenden, level 70, 3 Pokemon), sees the player. Vanilla. `events_victory_road_1f_room_2.json:260`
 - StartTrainerBattle: against TRAINER_MARLEY_VICTORY_ROAD_OPPONENT (Marley, level 70, 6 Pokemon), by name. Added by Oxide (0718b5485). `scripts_victory_road_1f_room_2.s:205`
 
 Items given:
@@ -5666,29 +5663,25 @@ Items given:
 
 Item balls:
 
-- ITEM_NUGGET x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_NUGGET. Vanilla. `events_victory_road_1f_room_2.json:43`
-- ITEM_FULL_RESTORE x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_FULL_RESTORE. Vanilla. `events_victory_road_1f_room_2.json:58`
-- ITEM_DUSK_STONE x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_DUSK_STONE. Vanilla. `events_victory_road_1f_room_2.json:73`
+- ITEM_FULL_RESTORE x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_FULL_RESTORE. Vanilla. `events_victory_road_1f_room_2.json:19`
+- ITEM_DUSK_STONE x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_DUSK_STONE. Vanilla. `events_victory_road_1f_room_2.json:34`
 
 Hidden items:
 
 - ITEM_HEART_SCALE x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_HEART_SCALE. Vanilla. `events_victory_road_1f_room_2.json:4`
-- ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_ULTRA_BALL_1. Vanilla. `events_victory_road_1f_room_2.json:12`
-- ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_RARE_CANDY. Vanilla. `events_victory_road_1f_room_2.json:20`
-- ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_ULTRA_BALL_2. Vanilla. `events_victory_road_1f_room_2.json:28`
 
 Flags:
 
 - Set: FLAG_TALKED_TO_VICTORY_ROAD_1F_ROOM_2_MARLEY, FLAG_TRAVELED_WITH_MARLEY, FLAG_DEFEATED_TRAINER_MARLEY_VICTORY_ROAD_OPPONENT (added, Oxide), FLAG_UNK_0x0A71 (added, base ROM), FLAG_RECEIVED_VICTORY_ROAD_MARLEY_MINT (added, Oxide).
 - Checked: FLAG_TALKED_TO_VICTORY_ROAD_1F_ROOM_2_MARLEY, FLAG_TRAVELED_WITH_MARLEY, FLAG_UNK_0x0A71 (added, Oxide), FLAG_RECEIVED_VICTORY_ROAD_MARLEY_MINT (added, Oxide).
-- Hide an object: FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_4, FLAG_MAP_LOCAL_HIDE_OBSTACLE_5, FLAG_MAP_LOCAL_HIDE_OBSTACLE_6, FLAG_MAP_LOCAL_HIDE_OBSTACLE_7, FLAG_MAP_LOCAL_HIDE_OBSTACLE_8, FLAG_MAP_LOCAL_HIDE_OBSTACLE_9, FLAG_MAP_LOCAL_HIDE_OBSTACLE_10, FLAG_HIDE_VICTORY_ROAD_1F_ROOM_2_MARLEY, FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_FULL_RESTORE, FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_DUSK_STONE, FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_NUGGET.
+- Hide an object: FLAG_MAP_LOCAL_HIDE_OBSTACLE_1, FLAG_MAP_LOCAL_HIDE_OBSTACLE_2, FLAG_MAP_LOCAL_HIDE_OBSTACLE_3, FLAG_MAP_LOCAL_HIDE_OBSTACLE_4, FLAG_MAP_LOCAL_HIDE_OBSTACLE_5, FLAG_MAP_LOCAL_HIDE_OBSTACLE_6, FLAG_MAP_LOCAL_HIDE_OBSTACLE_7, FLAG_MAP_LOCAL_HIDE_OBSTACLE_8, FLAG_MAP_LOCAL_HIDE_OBSTACLE_9, FLAG_MAP_LOCAL_HIDE_OBSTACLE_10, FLAG_HIDE_VICTORY_ROAD_1F_ROOM_2_MARLEY, FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_FULL_RESTORE, FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_DUSK_STONE.
 
 Variables:
 
 - Set: VAR_MAP_LOCAL_0x05 (added, Oxide), VAR_PARTNER_TRAINER_ID, VAR_VICTORY_ROAD_1F_ROOM_2_FOLLOWER_MARLEY_STATE.
 - Checked: VAR_MAP_LOCAL_0x05 (added, Oxide), VAR_VICTORY_ROAD_1F_ROOM_2_FOLLOWER_MARLEY_STATE.
 
-Gone from vanilla: ITEM_LEFTOVERS x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_LEFTOVERS; ITEM_HP_UP x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_HP_UP; flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_LEFTOVERS (hides).
+Gone from vanilla: ITEM_NUGGET x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_NUGGET; ITEM_LEFTOVERS x1, one time, flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_LEFTOVERS; ITEM_HP_UP x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_HP_UP; ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_ULTRA_BALL_1; ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_RARE_CANDY; ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_VICTORY_ROAD_1F_ROOM_2_ULTRA_BALL_2; flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_NUGGET (hides); flag FLAG_OBTAINED_VICTORY_ROAD_1F_ROOM_2_LEFTOVERS (hides).
 
 ### Route 224
 
@@ -5700,14 +5693,14 @@ Pokemon given:
 
 Trainer battles:
 
-- TRAINER_ACE_TRAINER_RUBEN (Ruben, level 68, 4 Pokemon), sees the player. Vanilla. `events_route_224.json:187`
-- TRAINER_PSYCHIC_MAXWELL (Maxwell, level 68, 3 Pokemon), sees the player. Vanilla. `events_route_224.json:202`
-- TRAINER_BLACK_BELT_CARL (Carl, level 69, 3 Pokemon), sees the player. Vanilla. `events_route_224.json:217`
-- TRAINER_VETERAN_ARMANDO (Armando, level 68, 5 Pokemon), sees the player. Vanilla. `events_route_224.json:232`
-- TRAINER_PSYCHIC_BRITTNEY (Brittney, level 68, 3 Pokemon), sees the player. Vanilla. `events_route_224.json:247`
-- TRAINER_ACE_TRAINER_JAMIE (Jamie, level 69, 4 Pokemon), sees the player. Vanilla. `events_route_224.json:262`
-- TRAINER_RUIN_MANIAC_LARRY (Larry, level 68, 4 Pokemon), sees the player. Vanilla. `events_route_224.json:277`
-- TRAINER_DRAGON_TAMER_HAYDEN (Hayden, level 69, 5 Pokemon), sees the player. Vanilla. `events_route_224.json:292`
+- TRAINER_ACE_TRAINER_RUBEN (Ruben, level 68, 4 Pokemon), sees the player. Vanilla. `events_route_224.json:117`
+- TRAINER_PSYCHIC_MAXWELL (Maxwell, level 68, 3 Pokemon), sees the player. Vanilla. `events_route_224.json:132`
+- TRAINER_BLACK_BELT_CARL (Carl, level 69, 3 Pokemon), sees the player. Vanilla. `events_route_224.json:147`
+- TRAINER_VETERAN_ARMANDO (Armando, level 68, 5 Pokemon), sees the player. Vanilla. `events_route_224.json:162`
+- TRAINER_PSYCHIC_BRITTNEY (Brittney, level 68, 3 Pokemon), sees the player. Vanilla. `events_route_224.json:177`
+- TRAINER_ACE_TRAINER_JAMIE (Jamie, level 69, 4 Pokemon), sees the player. Vanilla. `events_route_224.json:192`
+- TRAINER_RUIN_MANIAC_LARRY (Larry, level 68, 4 Pokemon), sees the player. Vanilla. `events_route_224.json:207`
+- TRAINER_DRAGON_TAMER_HAYDEN (Hayden, level 69, 5 Pokemon), sees the player. Vanilla. `events_route_224.json:222`
 - StartTrainerBattle: against TRAINER_DUMMY_125 (Palmer, level 71, 6 Pokemon), by name. Added by Oxide (ce0209758). `scripts_route_224.s:96`
 - StartPickedTagBattle: partner TRAINER_MARLEY_ROUTE_224 (Marley, level 70, 3 Pokemon), by name; against TRAINER_RILEY_ROUTE_224 (Riley, level 69, 3 Pokemon), by name; and TRAINER_BUCK_ROUTE_224 (Buck, level 69, 3 Pokemon), by name. Added by Oxide (0718b5485). `scripts_route_224.s:272`
 
@@ -5718,36 +5711,26 @@ Items given:
 
 Item balls:
 
-- ITEM_RAZOR_CLAW x1, one time, flag FLAG_OBTAINED_ROUTE_224_RAZOR_CLAW. Vanilla. `events_route_224.json:67`
-- ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_ROUTE_224_RARE_CANDY. Vanilla. `events_route_224.json:82`
-- ITEM_DESTINY_KNOT x1, one time, flag FLAG_OBTAINED_ROUTE_224_DESTINY_KNOT. Vanilla. `events_route_224.json:97`
-- ITEM_REPEAT_BALL x1, one time, flag FLAG_OBTAINED_ROUTE_224_REPEAT_BALL. Vanilla. `events_route_224.json:322`
-- ITEM_PP_MAX x1, one time, flag FLAG_OBTAINED_ROUTE_224_PP_MAX. Vanilla. `events_route_224.json:337`
-- ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_ROUTE_224_ULTRA_BALL. Vanilla. `events_route_224.json:352`
-- ITEM_UPGRADE x1, one time, flag FLAG_OBTAINED_ROUTE_224_UPGRADE. Vanilla. `events_route_224.json:367`
+- ITEM_RAZOR_CLAW x1, one time, flag FLAG_OBTAINED_ROUTE_224_RAZOR_CLAW. Vanilla. `events_route_224.json:27`
+- ITEM_PP_MAX x1, one time, flag FLAG_OBTAINED_ROUTE_224_PP_MAX. Vanilla. `events_route_224.json:252`
 
 Hidden items:
 
-- ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_RARE_CANDY. Vanilla. `events_route_224.json:4`
-- ITEM_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_PEARL_1. Vanilla. `events_route_224.json:12`
-- ITEM_HEART_SCALE x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_HEART_SCALE. Vanilla. `events_route_224.json:20`
-- ITEM_BIG_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_BIG_PEARL. Vanilla. `events_route_224.json:28`
-- ITEM_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_PEARL_2. Vanilla. `events_route_224.json:36`
-- ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_ULTRA_BALL. Vanilla. `events_route_224.json:44`
+- ITEM_HEART_SCALE x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_HEART_SCALE. Vanilla. `events_route_224.json:4`
 
 Flags:
 
 - Set: FLAG_CAUGHT_SHAYMIN (added, Oxide), FLAG_WROTE_ON_ROUTE_224_TABLET, FLAG_HIDE_ROUTE_224_MIRA, FLAG_HIDE_ROUTE_224_SHAYMIN, FLAG_HIDE_ROUTE_224_MARLEY, FLAG_DEFEATED_TRAINER_DUMMY_125 (added, Oxide), FLAG_DEFEATED_TRAINER_RILEY_ROUTE_224 (added, Oxide), FLAG_DEFEATED_TRAINER_BUCK_ROUTE_224 (added, Oxide), FLAG_UNK_0x0A77 (added, base ROM), FLAG_RECEIVED_PALMER_ABILITY_PATCH (added, Oxide).
 - Cleared: FLAG_HIDE_ROUTE_224_MIRA, FLAG_HIDE_ROUTE_224_SHAYMIN (added, Oxide), FLAG_HIDE_ROUTE_224_MARLEY.
 - Checked: FLAG_TRAVELED_WITH_MIRA (added, Oxide), FLAG_CAUGHT_SHAYMIN (added, Oxide), FLAG_WROTE_ON_ROUTE_224_TABLET, FLAG_DEFEATED_TRAINER_DUMMY_125 (added, Oxide), FLAG_DEFEATED_TRAINER_RILEY_ROUTE_224 (added, Oxide), FLAG_UNK_0x0A77 (added, base ROM), FLAG_RECEIVED_PALMER_ABILITY_PATCH (added, Oxide).
-- Hide an object: FLAG_HIDE_ROUTE_224_MIRA, FLAG_HIDE_ROUTE_224_SHAYMIN, FLAG_HIDE_ROUTE_224_MARLEY, FLAG_OBTAINED_ROUTE_224_RAZOR_CLAW, FLAG_OBTAINED_ROUTE_224_RARE_CANDY, FLAG_OBTAINED_ROUTE_224_DESTINY_KNOT, FLAG_OBTAINED_ROUTE_224_UPGRADE, FLAG_OBTAINED_ROUTE_224_REPEAT_BALL, FLAG_OBTAINED_ROUTE_224_PP_MAX, FLAG_OBTAINED_ROUTE_224_ULTRA_BALL, FLAG_HIDE_TELEPORT_ABRA (added, Oxide).
+- Hide an object: FLAG_HIDE_ROUTE_224_MIRA, FLAG_HIDE_ROUTE_224_SHAYMIN, FLAG_HIDE_ROUTE_224_MARLEY, FLAG_OBTAINED_ROUTE_224_RAZOR_CLAW, FLAG_OBTAINED_ROUTE_224_PP_MAX, FLAG_HIDE_TELEPORT_ABRA (added, Oxide).
 
 Variables:
 
 - Set: VAR_MAP_LOCAL_0x01 (added, Oxide), VAR_ROUTE_224_STATE.
 - Checked: VAR_MAP_LOCAL_0x01 (added, Oxide), VAR_ROUTE_224_STATE.
 
-Gone from vanilla: ITEM_ZINC x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_ZINC; variable VAR_SHAYMIN_EVENT_STATE (check); variable VAR_MAP_LOCAL_0x00 (set); variable VAR_MAP_LOCAL_0x00 (check); variable VAR_ROUTE_224_PROF_OAK_STATE (check); variable VAR_SHAYMIN_EVENT_STATE (set); variable VAR_ROUTE_224_PROF_OAK_STATE (set).
+Gone from vanilla: ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_ROUTE_224_RARE_CANDY; ITEM_DESTINY_KNOT x1, one time, flag FLAG_OBTAINED_ROUTE_224_DESTINY_KNOT; ITEM_REPEAT_BALL x1, one time, flag FLAG_OBTAINED_ROUTE_224_REPEAT_BALL; ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_ROUTE_224_ULTRA_BALL; ITEM_UPGRADE x1, one time, flag FLAG_OBTAINED_ROUTE_224_UPGRADE; ITEM_RARE_CANDY x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_RARE_CANDY; ITEM_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_PEARL_1; ITEM_BIG_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_BIG_PEARL; ITEM_PEARL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_PEARL_2; ITEM_ZINC x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_ZINC; ITEM_ULTRA_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_224_ULTRA_BALL; flag FLAG_OBTAINED_ROUTE_224_RARE_CANDY (hides); flag FLAG_OBTAINED_ROUTE_224_DESTINY_KNOT (hides); flag FLAG_OBTAINED_ROUTE_224_REPEAT_BALL (hides); flag FLAG_OBTAINED_ROUTE_224_ULTRA_BALL (hides); flag FLAG_OBTAINED_ROUTE_224_UPGRADE (hides); variable VAR_SHAYMIN_EVENT_STATE (check); variable VAR_MAP_LOCAL_0x00 (set); variable VAR_MAP_LOCAL_0x00 (check); variable VAR_ROUTE_224_PROF_OAK_STATE (check); variable VAR_SHAYMIN_EVENT_STATE (set); variable VAR_ROUTE_224_PROF_OAK_STATE (set).
 
 ### Pokemon League
 

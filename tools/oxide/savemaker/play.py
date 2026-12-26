@@ -35,13 +35,14 @@ FOLLOW_PLAYER = 48              # MOVEMENT_TYPE_FOLLOW_PLAYER
 FIELD_OBJECTS = 0x38
 CONTEXT = multiprocessing.get_context("spawn")       # an emulator does not survive a fork
 STEP = {"up": (0, -1), "down": (0, 1), "left": (-1, 0), "right": (1, 0)}
+OTHER_WAY = {"up": "down", "down": "up", "left": "right", "right": "left"}
 
 
 @functools.lru_cache(maxsize=None)
-def symbol(name):
-    """Where this build keeps a variable, from the linker's map."""
+def symbol(name, section=r"\.bss"):
+    """Where this build keeps a variable or a function, from the linker's map."""
     with open(os.path.join(save_budget.BUILD, "main.nef.xMAP"), encoding="latin-1") as f:
-        return int(re.search(rf"^\s*([0-9A-F]{{8}}) \S+ \.bss\s+{name}\b", f.read(), re.M).group(1), 16)
+        return int(re.search(rf"^\s*([0-9A-F]{{8}}) \S+ {section}\s+{name}\b", f.read(), re.M).group(1), 16)
 
 
 @functools.lru_cache(maxsize=1)
@@ -92,20 +93,17 @@ class Game:
     def __init__(self, data):
         os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
         os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
+        os.environ.setdefault("SDL_ASSERT", "always_ignore")    # SDL counts to 255 loads, then asks what to do (selftest/engine.py)
         from desmume.emulator import DeSmuME
         self.lay, self.shots, self.snaps, self.heard, self._ram_at = savefile._vars_layout(), [], {}, [], None
         self.fought, self.parties, self.sent, self.hurt = [], {}, 0, None
         self.folder = tempfile.mkdtemp(prefix="savemaker-")
-        rom, sav = os.path.join(self.folder, f"play{os.getpid()}.nds"), os.path.join(self.folder, "made.sav")
+        rom = os.path.join(self.folder, f"play{os.getpid()}.nds")
         os.symlink(ROM, rom)
-        with open(sav, "wb") as f:
-            f.write(data)
         self.emu = DeSmuME()
         translate(self.emu)
         self.emu.open(rom, False)
-        if not self.emu.backup.import_file(sav):
-            raise RuntimeError("the emulator refused the save")
-        self.emu.reset()
+        self.load(data)
         self.emu.volume_set(0)
 
     def __enter__(self):
@@ -113,6 +111,18 @@ class Game:
 
     def __exit__(self, *_):
         shutil.rmtree(self.folder, ignore_errors=True)
+
+    def load(self, data):
+        """Turns the console on with this save in the cartridge, or with one
+        nobody has played for None. A process can only hold one emulator, so a
+        second save goes into the same one."""
+        if data is not None:
+            sav = os.path.join(self.folder, "made.sav")
+            with open(sav, "wb") as f:
+                f.write(data)
+            if not self.emu.backup.import_file(sav):
+                raise RuntimeError("the emulator refused the save")
+        self.emu.reset()
 
     def run(self, frames):
         for i in range(frames):
@@ -144,10 +154,11 @@ class Game:
         self.press("b")
         self.run(250)
 
-    def save(self):
-        """Saves through the start menu, over the made save."""
+    def save(self, rows=4):
+        """Saves through the start menu, over the made save. SAVE is the fifth
+        row once the player has a Pokedex, a team and a bag."""
         self.press("x", after=60)
-        for _ in range(4):
+        for _ in range(rows):
             self.press("down", after=20)
         for _ in range(3):
             self.press("a", after=150)
@@ -248,13 +259,32 @@ class Game:
                                                      livegame.FACING[ram.get(at + livegame.OBJECT_FACING, "i") & 3])
         return out
 
-    def player(self, field):
-        """A word of the player's own map object."""
+    def person(self, local):
+        """Where somebody's map object is in memory, by their local id."""
         ram = self.ram()
         manager = ram.get(ram.get(symbol("sFieldSystem"), "I") + FIELD_OBJECTS, "I")
         first = ram.get(manager + MANAGER_OBJECTS, "I")
-        return next((ram.get(at + field, "I") for at in range(first, first + 80 * OBJECT_SIZE, OBJECT_SIZE)
-                     if ram.get(at, "I") & 1 and ram.get(at + OBJECT_ID, "I") == 255), None)
+        return next((at for at in range(first, first + 80 * OBJECT_SIZE, OBJECT_SIZE)
+                     if ram.get(at, "I") & 1 and ram.get(at + OBJECT_ID, "I") == local), None)
+
+    def player(self, field):
+        """A word of the player's own map object."""
+        at = self.person(255)
+        return at and self.ram().get(at + field, "I")
+
+    def height(self):
+        """How high the player stands, in the units of the land data."""
+        at = self.person(255)
+        return self.ram().get(at + livegame.OBJECT_X + 16, "i") / 4096 if at else 0
+
+    def lift(self, local):
+        """Puts the player on the same floor as somebody, where one tile has two."""
+        me, them, y = self.person(255), self.person(local), livegame.OBJECT_X + 4
+        memory = self.emu.memory.unsigned
+        for field in (y - 12, y, y + 12):           # MapObject.yPrev, .y and .pos.y
+            for i in range(4):
+                memory[me + field + i] = memory.read_byte(them + field + i)
+        self.run(10)
 
     def followers(self):
         """Local ids of partners walking behind the player, who step aside."""
@@ -323,22 +353,41 @@ class Game:
         """No wild battles below the lead's level for that many steps."""
         self.emu.memory.unsigned[self._at(writer.ENCOUNTERS, layout.offsets()["SpecialEncounter.repelSteps"])] = steps
 
+    def repel_left(self):
+        return self.emu.memory.unsigned[self._at(writer.ENCOUNTERS, layout.offsets()["SpecialEncounter.repelSteps"])]
+
     def settle(self, frames=600):
-        """Runs until the player is free, or gives up. True when free."""
-        for _ in range(frames // 10):
+        """Runs until the player is free, or gives up. True when free. A player
+        stuck in Route 212's deep mud turns left and right to climb out of it."""
+        for i in range(frames // 10):
             if self.free():
                 return True
+            if self.in_mud():
+                self.press(("left", "right")[i % 2], hold=2, after=0)
             self.run(10)
         return self.free()
 
+    def in_mud(self):
+        ram = self.ram()
+        field = ram.get(symbol("sFieldSystem"), "I")
+        task = field and ram.get(field + livegame.FS_TASK, "I")
+        return bool(task) and ram.get(task + 4, "I") & ~1 == symbol("FieldTask_StuckInDeepMud", r"\.text")
+
+    def gears(self):
+        """Which of their four turns the gears of Sunyshore's gym stand at: the
+        first word a map keeps of itself, just before the rival's name."""
+        return self.emu.memory.unsigned.read_long(self._at(writer.MISC, layout.offsets()["MiscSaveBlock.rivalName"] - 32))
+
     def step(self, way, run=False):
-        """One tile. False when something stood in the way or took over."""
+        """One tile. False when something stood in the way or took over. The
+        Cycling Road rolls down whoever lets go, so there the next step
+        follows at once. The deepest snow holds a step for over a second."""
         from desmume.controls import Keys, keymask
         before, mask = self.where(), keymask(getattr(Keys, "KEY_" + way.upper()))
         mask |= keymask(Keys.KEY_B) if run else 0
         self.emu.input.keypad_add_key(mask)
         moved = False
-        for _ in range(12):
+        for _ in range(20):
             self.run(4)
             if self.where() != before:
                 moved = True
@@ -346,7 +395,8 @@ class Game:
             if not self.free():
                 break
         self.emu.input.keypad_rm_key(mask)
-        self.run(8 if run else 16)
+        if not (moved and self.flag("FLAG_ON_CYCLING_ROAD")):
+            self.run(8 if run else 16)
         return moved
 
     def walk(self, *ways):
@@ -391,8 +441,8 @@ class Game:
         return self.settle(60)
 
     def hurry(self):
-        """Every foe on the field down to 1 HP and the player's side at full,
-        for checks about what a battle leads to and not about the battle."""
+        """Every foe on the field down to 1 HP, the player's side at full and
+        never out of a move, for checks about what a battle leads to and not about the battle."""
         ram, at = self.ram(), layout.offsets()
         context = livegame.beacon(ram)["context"]
         first, size = at["BattleContext.battleMons[0].curHP"], at["BattleContext.battleMons[1].curHP"]
@@ -403,6 +453,9 @@ class Game:
             want = 1 if battler % 2 else most
             if now > 0 and now != want and most < 1000:
                 self.emu.memory.write_long(spot, want)
+            moves = spot - first + at["BattleContext.battleMons[0].ppCur"]
+            if battler % 2 == 0 and now > 0 and min(ram.bytes(moves, 4)) < 5:
+                self.emu.memory.write_long(moves, 0x1E1E1E1E)       # 30 PP in each move
 
     def field_state(self):
         """The four battlers as raw bytes: HP, PP and conditions, so that two

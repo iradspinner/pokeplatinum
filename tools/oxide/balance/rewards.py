@@ -52,7 +52,8 @@ FIRST_NEW_TM = 93       # TM93 on, past vanilla's 92 (include/constants/items.h,
 # Ian's removals from the TM list (2026-09-28), and Flash, the move pool's
 # first cut (2026-09-27). The level-up lists keep what they have.
 REMOVED = {"Protect", "Double Team", "Rain Dance", "Sunny Day", "Sandstorm", "Hail", "Thief", "Snatch",
-           "Skill Swap", "Focus Punch", "Substitute", "Dream Eater", "Swords Dance", "Embargo", "Flash"}
+           "Skill Swap", "Focus Punch", "Substitute", "Dream Eater", "Swords Dance", "Embargo", "Flash",
+           "Frustration"}       # 2026-12-25, for Aura Sphere
 # Toxic and Will-O-Wisp, which he removed, may come back as single copies,
 # as may any status move as reliable as Thunder Wave (2026-09-28).
 SINGLE_STATUS = {"Toxic", "Will-O-Wisp", "Thunder Wave"}
@@ -370,7 +371,9 @@ APPROVED_NEW = {"Hydro Pump": "TM01", "Dazzling Gleam": "TM05", "Curse": "TM07",
                 "Iron Defense": "TM48", "Agility": "TM49", "Hex": "TM56", "Triple Axel": "TM58",
                 "Confuse Ray": "TM63", "Play Rough": "TM64", "Ice Punch": "TM67", "Outrage": "TM70",
                 "Meteor Beam": "TM75", "Foul Play": "TM77", "Bounce": "TM82", "Expanding Force": "TM83",
-                "Skitter Smack": "TM85", "Block": "TM90", "Psychic Noise": "TM93", "Psybeam": "TM94"}
+                "Skitter Smack": "TM85", "Block": "TM90", "Psychic Noise": "TM93", "Psybeam": "TM94",
+                # Ian, 2026-12-25: in place of Frustration, since Return is won on the same route.
+                "Aura Sphere": "TM21"}
 
 
 def numbering(st):

@@ -13,7 +13,7 @@
             "species": "SPECIES_CORSOLA",
             "form": 0,
             "level": 46,
-            "item": "ITEM_EVIOLITE",
+            "item": "ITEM_WISE_GLASSES",
             "moves": [
                 "MOVE_RECOVER",
                 "MOVE_SURF",
