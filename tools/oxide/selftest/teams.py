@@ -111,6 +111,8 @@ def wrong(result, foes):
             seen.add(key)
             want = members[side][now["slot"]]
             species, form = engine.SPECIES[want["species"]], want.get("form", 0)
+            if want["species"] in ("SPECIES_CHERRIM", "SPECIES_CASTFORM"):      # their form follows the weather
+                now = dict(now, form=form)
             if now["level"] != want["level"] or now["species"] != species or now["form"] != form:
                 if now["species"] != 0 and not (now["volatile"] & 1 << 21):       # Transform copies the other side
                     out.append(f"slot {now['slot']} came out as species {now['species']} form {now['form']} level {now['level']}, "
