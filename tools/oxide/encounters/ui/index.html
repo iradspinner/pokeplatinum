@@ -9,6 +9,7 @@
 <!-- Blocking on purpose: it pins a chosen scheme before the first paint. -->
 <script src="theme.js"></script>
 <script src="typechart.js" defer></script>
+<script src="aiflags.js"></script>
 <style>
 /* A cold instrument, not a dashboard. Every colour comes from theme.css, where
    each hue has one meaning: teal is probability mass, pink is place, gold is
@@ -382,12 +383,9 @@ tr.got .spname { font-weight: 600; }
 .trrow .party { grid-column: 1 / -1; display: flex; }
 .trrow .trscore { color: var(--act); font-family: var(--mono); display: inline-block;
   min-width: 2.4em; text-align: right; }
-/* A stale difficulty reads faint and struck through until goal 3 reads the
-   fight again; a fight never read says so. */
+/* A score whose team has changed since reads faint and struck through. */
 .trscore.stale, .scorenum.stale { color: var(--faint); text-decoration: line-through;
   text-decoration-thickness: 1px; }
-/* A study reading (the Kaizo study's rewrite, not the file's team) is italic. */
-.trscore.study { font-style: italic; }
 .stalenote { color: var(--warn); margin: 2px 0 0; }
 /* A pair (two trainers fought as one double): its row, a gap between the two
    parties, and its trainers folded under it, indented. */
@@ -1326,7 +1324,8 @@ table.btpool .how { color: var(--dim); font-size: 13px; }
     <div class="listhead">
       <input id="trainfilter" placeholder="Find a trainer, a class or a species">
       <div class="sortbar"><button data-k="order" class="on">Play order</button>
-        <button data-k="score" title="The difficulty number, hardest first: average faints plus 40 times the losing rate; fights without a reading after">By difficulty</button>
+        <button data-k="score" title="Hardest first by the score, 0 to 100; a hidden score comes after, in play order">By difficulty</button>
+        <button id="trainshow">Show scores</button>
         <select id="trainsplit"><option value="">Every split</option></select></div>
     </div>
     <div id="trainrows"></div>
@@ -2860,9 +2859,8 @@ function drawSim() {
 // style (trainers.py). The page works out nothing itself.
 let TRAINERS = null, TRSEL = null, TRDETAIL = null, TRMEMBER = null, TRLISTS = null;
 // The list's order: "order" is play order, and "score" puts the hardest
-// difficulty first (the scorer's number since 2026-10-07), with the trainers
-// that have no reading after, in play order. It opens in play order (Ian,
-// 2026-12-22, since few trainers have a reading), then as it was last left.
+// rating first, with the fights that have none, or a hidden one, after, in play
+// order. It opens in play order (Ian, 2026-12-22), then as it was last left.
 let TRSORT = "order";
 try { TRSORT = localStorage.getItem("oxidex-trainer-order") === "score" ? "score" : "order"; } catch (e) { /* a private window */ }
 // Whether a member's move lists show under the sheet ("moves") or not.
@@ -2944,25 +2942,49 @@ function sortTrainers() {
   const play = (a, b) => (order.has(a.split) ? order.get(a.split) : 99)
     - (order.has(b.split) ? order.get(b.split) : 99) || a.top - b.top
     || a.label.localeCompare(b.label);
-  // Hardest first by the difficulty number; a trainer not read yet after
-  // every one that has been, in play order.
-  const hard = r => r.difficulty ? r.difficulty.difficulty : -Infinity;
+  // Hardest first by the rating; a fight with none, or with one still
+  // hidden, comes after every other in play order.
+  const hard = r => r.rating && rateOpen(r) ? r.rating.score : -1;
   TRAINERS.items.sort(TRSORT === "score" ? (a, b) => hard(b) - hard(a) || play(a, b) : play);
 }
 
-// The difficulty number (Ian, 2026-10-07): average faints plus 40 times the
-// losing rate, from the scoring track's readings (trainers.stored_difficulty).
-const fmtHard = v => v < 10 ? v.toFixed(2) : v.toFixed(1);
-const hardTitle = d => `Difficulty: average faints ${d.faints.toFixed(2)} plus 40 times the losing rate `
-  + `${(1 - d.won).toFixed(2)}; won ${Math.round(d.won * 100)}%${d.clean != null
-  ? `, clean ${Math.round(d.clean * 100)}%` : ""}${d.fights ? `, over ${d.fights} fights` : ""}${
-  d.date ? `, read ${d.date}` : ""}${d.unlucky != null ? `; very unlucky ${fmtHard(d.unlucky)}` : ""}${
-  d.team === "study" ? ". Read on the Kaizo study's rewrite of this team, not the team in the file" : ""}${
-  d.stale ? `. Stale: ${d.stale}` : ""}`;
-const hardNum = d => d
-  ? ` <b class="num trscore${d.stale ? " stale" : ""}${d.team === "study" ? " study" : ""}" title="${
-      esc(hardTitle(d))}">${fmtHard(d.difficulty)}</b>`
-  : "";
+// The rating (Ian, 2026-12-26): what a fight costs a good player who walks in
+// without having looked it up, 0 to 100, every fight measured alike
+// (trainers.ratings). By his choice that day a rating stays hidden until his
+// save is past its split, so that it doesn't colour the run. The list's Show
+// button opens them all and the card's opens one, both until the page is
+// loaded again.
+let RATEALL = false, RATEPAST = 0;
+const RATEONE = new Set();
+const rateKey = r => r.key || r.stem;
+const rateOpen = r => RATEALL || RATEONE.has(rateKey(r))
+  || (TRAINERS.splits.includes(r.split) && TRAINERS.splits.indexOf(r.split) < RATEPAST);
+// How many splits the watched save has left behind: none without a save, or
+// with one on an older layout, which doesn't say.
+async function readPast() {
+  let name = null;
+  try { name = (((await api("/api/save")).save || {}).progress || {}).split; } catch (e) { return; }
+  name = (name || {}).name;
+  const past = !name ? 0 : name === "Post" ? TRAINERS.splits.length : Math.max(0, TRAINERS.splits.indexOf(name));
+  if (past === RATEPAST) return;
+  RATEPAST = past;
+  redrawRatings();
+}
+function redrawRatings() {
+  $("#trainshow").classList.toggle("on", RATEALL);
+  $("#trainshow").textContent = RATEALL ? "Hide scores" : "Show scores";
+  $("#trainshow").title = RATEALL ? "Hide the scores of the splits you have not beaten"
+    : "Show every fight's score, those of the splits you have not beaten too";
+  sortTrainers();
+  drawTrainerList();
+  drawTrainerRight();
+}
+const rateTitle = d => `Difficulty ${d.score} of 100: walked into blind, won ${Math.round(d.won * 100)}% and lost ${
+  d.faints.toFixed(1)} Pokemon a fight${d.estimate ? " (an estimate, since doubles are played by a simpler simulator)" : ""}${
+  d.stale ? ". Out of date: the team has changed since" : ""}`;
+const rateNum = r => r.rating && rateOpen(r)
+  ? ` <b class="num trscore${r.rating.stale ? " stale" : ""}" title="${esc(rateTitle(r.rating))}">${
+      r.rating.estimate ? "~" : ""}${r.rating.score}</b>` : "";
 
 function trainerMatch(r) {
   const q = ($("#trainfilter").value || "").trim().toLowerCase();
@@ -3002,7 +3024,7 @@ function trainerRow(r, sub) {
         ? ' <span class="tag" title="One trainer whose own team fights as a double">one-team double</span>' : ""}${
         r.version ? `<span class="ver" title="Which version of the fight this is">${esc(r.version)}</span>` : ""}</span>
       <span>${sub ? "" : splitTag(r.split)} <span class="num sub" title="The team's highest level, and the split's level cap">${
-        r.top}${r.cap ? " / " + r.cap : ""}</span>${hardNum(r.difficulty)}</span>
+        r.top}${r.cap ? " / " + r.cap : ""}</span>${rateNum(r)}</span>
       <span class="party">${r.party.map(m => icon(m.species)).join("")}</span>
     </div>`;
 }
@@ -3016,7 +3038,7 @@ function pairRow(p) {
         ${esc(p.label)}</span>
       <span><span class="tag" title="${esc(pairHow(p))}">double</span>${pairPartners(p)
         ? ` <span class="tag partner" title="${esc(pairPartners(p))} fights beside you, so it is two teams against two">with ${esc(pairPartners(p))}</span>` : ""} ${splitTag(p.split)} <span class="num sub" title="The higher of the two teams' highest levels, and the split's level cap">${
-        p.top}${p.cap ? " / " + p.cap : ""}</span>${hardNum(p.difficulty)}</span>
+        p.top}${p.cap ? " / " + p.cap : ""}</span>${rateNum(p)}</span>
       <span class="party">${p.parties.map(party => party.map(m => icon(m.species)).join("")).join(
         '<span class="pairgap" title="and"></span>')}</span>
     </div>${open ? p.members.map(m => trainerRow(m, true)).join("") : ""}`;
@@ -3145,24 +3167,31 @@ function pairEdits() {
   return Object.fromEntries(TRPAIR.sides.map(s => [s.stem, s.edit]));
 }
 
-// The difficulty card (Ian, 2026-10-07): the scorer's reading of this fight
-// as one number, with the three it comes from and whether it is stale. The
-// tab never scores a team itself; an edit shows its difficulty once the
-// scorer reads the fight again.
+// The difficulty card: the rating (Ian, 2026-12-26) with what it rests on and
+// its place in the split, then, where the scorer reads the fight as a boss
+// (Ian, 2026-10-07), what it costs with the best six and practice. The tab
+// never scores a team itself.
 function hardBlock() {
   const row = TRAINERS && (TRPAIR ? TRAINERS.items.find(r => r.key === TRPAIR.key)
     : TRAINERS.rows.find(r => r.stem === TRSEL));
-  const d = row && row.difficulty;
-  if (!d) return "";
+  const d = row && row.rating, best = row && row.difficulty;
+  if (!d && !best) return "";
   const pc = v => Math.round(v * 100) + "%";
-  return `<h2>Difficulty</h2><div class="scorebig"><b class="scorenum big${d.stale ? " stale" : ""}">${
-      fmtHard(d.difficulty)}</b><span class="sub">average faints plus 40 times the losing rate, at real odds</span></div>
-    <p class="sub">Won ${pc(d.won)}${d.clean != null ? `, clean ${pc(d.clean)}` : ""}, ${d.faints.toFixed(2)} faints
-      a fight${d.fights ? `, over ${d.fights} fights` : ""}${d.date ? `; read ${esc(d.date)}` : ""}.${
-      d.unlucky != null ? ` Very unlucky, ${fmtHard(d.unlucky)}.` : ""}</p>
-    ${d.team === "study" ? `<p class="stalenote">Read on the Kaizo study's rewrite of this team, not the team
-      in the file; the file's own team is not read yet.</p>` : ""}
-    ${d.stale ? `<p class="stalenote">Stale: ${esc(d.stale)}. Goal 3 reads it again.</p>` : ""}`;
+  if (!rateOpen(row)) return `<h2>Difficulty</h2><p class="sub">Hidden until you beat ${
+      row.split === "League" ? "the League" : `${esc(row.split)}'s split`}.</p>
+    <button id="trshowone">Show this one</button>`;
+  return `<h2>Difficulty</h2>${d ? `<div class="scorebig"><b class="scorenum big${d.stale ? " stale" : ""}">${
+      d.estimate ? "~" : ""}${d.score}</b><span class="sub">of 100, number ${d.rank} of ${d.of} in ${
+      row.split === "League" ? "the League" : `${esc(row.split)}'s split`}</span></div>
+    <p class="sub">Walked into blind: won ${pc(d.won)}, ${d.faints.toFixed(1)} Pokemon lost a fight, nothing lost ${
+      pc(d.clean)} of the time. Ten points more is about twice the cost.${
+      d.estimate ? " An estimate: doubles are played by a simpler simulator." : ""}</p>
+    ${d.stale ? `<p class="stalenote">Out of date: the team has changed since ${esc(d.date)}.</p>` : ""}` : ""}
+    ${best ? `<p class="sub">With the best six and practice: won ${pc(best.won)}, ${best.faints.toFixed(1)} Pokemon lost a fight${
+      best.date ? ` (read ${esc(best.date)})` : ""}.</p>
+    ${best.team === "study" ? `<p class="stalenote">That was read on the Kaizo study's rewrite of this team, not the
+      team in the file.</p>` : ""}
+    ${best.stale ? `<p class="stalenote">That reading is out of date: ${esc(best.stale)}.</p>` : ""}` : ""}`;
 }
 
 async function openTrainer(stem) {
@@ -3558,31 +3587,10 @@ function drawTrainer() {
 // use has its own cell in its own place, lit when the trainer has it, so a
 // team's AI reads at a glance. Double battle is the grid's last cell. A wild
 // battle's flags (roaming, the Safari Zone, the catch tutorial) and unused
-// bits appear only on a trainer that sets them.
-const AI_GRID = ["AI_FLAG_BASIC", "AI_FLAG_EVAL_ATTACK", "AI_FLAG_EXPERT",
-  "AI_FLAG_SETUP_FIRST_TURN", "AI_FLAG_RISKY", "AI_FLAG_PRIORITIZE_EXTREMES",
-  "AI_FLAG_BATON_PASS", "AI_FLAG_TAG_STRATEGY", "AI_FLAG_CHECK_HP",
-  "AI_FLAG_WEATHER", "AI_FLAG_HARRASSMENT", "DOUBLE"];
-// Each icon a few strokes in the text colour, so it follows the cell.
-const AI_ICON = {
-  AI_FLAG_BASIC: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2"/>',
-  AI_FLAG_EVAL_ATTACK: '<path d="M5 19l4-4M7 17l2 2M14.5 4.5L20 4l-.5 5.5L9 20l-5-5z"/>',
-  AI_FLAG_EXPERT: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5l-5.3 2.9 1.2-6-4.5-4.1 6-.7z"/>',
-  AI_FLAG_SETUP_FIRST_TURN: '<circle cx="12" cy="12" r="9"/><path d="M12 16.5v-9M8.5 11L12 7.5l3.5 3.5"/>',
-  AI_FLAG_RISKY: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h.01M15 15h.01M15 9h.01M9 15h.01M12 12h.01" stroke-width="3"/>',
-  AI_FLAG_PRIORITIZE_EXTREMES: '<path d="M4 6v12M20 6v12M7 12h10M10 9l-3 3 3 3M14 9l3 3-3 3"/>',
-  AI_FLAG_BATON_PASS: '<path d="M4 8h13M14 5l3 3-3 3M20 16H7M10 13l-3 3 3 3"/>',
-  AI_FLAG_TAG_STRATEGY: '<circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M3 20c0-3 2.2-5 5-5s5 2 5 5M11 20c0-3 2.2-5 5-5s5 2 5 5"/>',
-  AI_FLAG_CHECK_HP: '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/>',
-  AI_FLAG_WEATHER: '<path d="M7 18h10a4 4 0 0 0 .5-8A6 6 0 0 0 6 11.5 3.3 3.3 0 0 0 7 18z"/>',
-  AI_FLAG_HARRASSMENT: '<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
-  DOUBLE: '<rect x="3" y="8" width="10" height="10" rx="2"/><rect x="11" y="5" width="10" height="10" rx="2"/>',
-};
-const AI_OTHER = '<path d="M5 21V4h11l-2 4 2 4H5"/>';
+// bits appear only on a trainer that sets them. The order and the pictures are
+// aiflags.js, which OxiDex Live draws from too.
 const aiLabel = f => f === "DOUBLE" ? "Double battle"
   : f === "AI_FLAG_HARRASSMENT" ? "Harassment" : f === "AI_FLAG_CHECK_HP" ? "Check HP" : flagLabel(f);
-const aiIcon = f => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor"
-  stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${AI_ICON[f] || AI_OTHER}</svg>`;
 
 function battleCard() {
   const d = TRDETAIL, t = TREDIT, party = t.party || [], on = new Set(t.ai_flags || []);
@@ -3630,6 +3638,8 @@ function drawTrainerRight() {
   bottom.innerHTML = `
     ${hard ? `<section class="card">${hard}</section>` : ""}
     <section class="card">${battleCard()}</section>`;
+  const one = $("#trshowone");
+  if (one) one.onclick = () => { RATEONE.add(TRPAIR ? TRPAIR.key : TRSEL); redrawRatings(); };
 }
 
 // ---- the battle (the line tester) ----------------------------------------
@@ -4597,8 +4607,9 @@ async function setView(view) {
     }
     if (view === "trainers" && !TRAINERS) {
       await loadTrainers();
-      drawTrainerList();
+      redrawRatings();
     }
+    if (view === "trainers") readPast();
   } catch (e) { toast(e.message, true); }
 }
 
@@ -5296,11 +5307,14 @@ $("#save-watch").onclick = async () => {
 $("#save-path").addEventListener("keydown", ev => { if (ev.key === "Enter") $("#save-watch").click(); });
 setInterval(() => { if (VIEW === "calc" && !document.hidden) refreshSaveBar(); }, 5000);
 $("#trainsplit").onchange = () => TRAINERS && drawTrainerList();
-document.querySelectorAll("#trainlist .sortbar button").forEach(b => b.classList.toggle("on", b.dataset.k === TRSORT));
-document.querySelectorAll("#trainlist .sortbar button").forEach(b => b.onclick = () => {
+document.querySelectorAll("#trainlist .sortbar button[data-k]").forEach(b => b.classList.toggle("on", b.dataset.k === TRSORT));
+$("#trainshow").onclick = () => { RATEALL = !RATEALL; if (TRAINERS) redrawRatings(); };
+// Back from the game with the tab still open, a split may have been beaten.
+window.addEventListener("focus", () => { if (VIEW === "trainers" && TRAINERS) readPast(); });
+document.querySelectorAll("#trainlist .sortbar button[data-k]").forEach(b => b.onclick = () => {
   TRSORT = b.dataset.k;
   try { localStorage.setItem("oxidex-trainer-order", TRSORT); } catch (e) { /* a private window keeps nothing */ }
-  document.querySelectorAll("#trainlist .sortbar button")
+  document.querySelectorAll("#trainlist .sortbar button[data-k]")
           .forEach(x => x.classList.toggle("on", x === b));
   if (TRAINERS) { sortTrainers(); drawTrainerList(); }
 });
