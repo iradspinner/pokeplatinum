@@ -302,7 +302,7 @@ class Runner:
             self.emu.memory.unsigned[self.base + offset + i] = value
 
     def play(self, player, foe, script, foe_script=None, seed=1, battle_type=0, ally=(), foe2=(), ally_script=None,
-             foe2_script=None, ai=0, weather=0, status_mask=0, trainers=(0, 0, 0, 0), max_frames=30000, to_the_end=False, look=None):
+             foe2_script=None, ai=0, weather=0, status_mask=0, trainers=(0, 0, 0, 0), max_frames=30000, to_the_end=False, look=None, press_on=False):
         """Fights one battle.
 
         `script` lists the player's choices: 1 to 4 for a move, ("switch", slot)
@@ -311,7 +311,8 @@ class Runner:
 
         With `to_the_end` the scripts start over when they run out, so only the
         battle's own end or max_frames stops it, and A is pressed at a screen
-        that waits, such as a level's new stats. `look(runner)` is called about
+        that waits, such as a level's new stats; `press_on` asks for the last
+        alone. `look(runner)` is called about
         once a second of play, to watch the picture or the memory.
         """
         self.emu.savestate.load_file(self.state)
@@ -349,15 +350,15 @@ class Runner:
                     break
             if look and frame % 60 == 0:
                 look(self)
-            if to_the_end and frame % 64 == 0:
-                kept, quiet = self._go_on(kept, quiet, frame)
+            if (to_the_end or press_on) and frame % 64 == 0:
+                kept, quiet = self._go_on(kept, quiet, frame, to_the_end)
         self.frames = frame
         size = self._u32(28)
         if size >= LOG_SIZE:
             raise RuntimeError("the battle's log ran out of room")
         return Result(kept + self._read(LOG_AT, size), state, state not in (SCRIPT_DONE, BATTLE_OVER))
 
-    def _go_on(self, kept, quiet, frame):
+    def _go_on(self, kept, quiet, frame, again):
         """Keeps a long battle going: takes the log away before it is full,
         starts a script over before its end, and presses A when nothing has
         been logged for fifteen seconds."""
@@ -367,7 +368,7 @@ class Runner:
             kept += self._read(LOG_AT, size)
             self._write(28, struct.pack("<I", 0))
         for battler, place in enumerate(self._read(CURSOR_AT, 4)):
-            if place >= 16:
+            if again and place >= 16:
                 self._write(CURSOR_AT + battler, b"\0")
         if logged != quiet[0]:
             return kept, (logged, frame)

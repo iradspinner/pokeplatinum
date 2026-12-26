@@ -98,7 +98,7 @@ def _run(job):
             others = dict(ally_script=script[::-1], foe2_script=foe_script[::-1]) if how & DOUBLES else {}
             others = {k: [c for c in v if isinstance(c, int)] for k, v in others.items()}
             result = RUNNER.play(ours, theirs, script, foe_script, seed=len(logs) + 1, battle_type=how, trainers=(0, engine.TRAINERS["TRAINER_LEADER_ROARK"], 0, 0),
-                                 max_frames=60000, look=look, **others)
+                                 max_frames=60000, look=look, press_on=True, **others)
             where = "in doubles: " if how & DOUBLES else "in singles: "
             if result.timed_out:
                 found.append(where + f"still going after {len(result.turns)} turns; last: {' / '.join(result.messages[-3:])}")
