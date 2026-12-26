@@ -76,8 +76,8 @@ share one place in a six. Since
 2026-12-22 a line also evolves by the stones and held items the run can have by
 the fight's split, and its moves include the TMs, HMs and tutors in reach
 (Ian). An item that only a wild Pokemon might hold does not count, since it is
-luck (Ian, 2026-12-24): a Metal Coat, a Moon Stone or a Dragon Scale is
-Byron's. Most TMs exist once, so a six never uses more copies than there are: a
+luck (Ian, 2026-12-24): a Metal Coat or a Dragon Scale is Byron's, and the
+Moon Stone Fantina's. Most TMs exist once, so a six never uses more copies than there are: a
 member that would need a TM another has taken plays a version without it. Each
 fight is read as though the run had saved its stones and TMs for it.
 

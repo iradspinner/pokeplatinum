@@ -188,15 +188,15 @@ def check_stones(results):
     roark = simulate.Values(root, "Roark", sidecar)
     gardenia = simulate.Values(root, "Gardenia", sidecar)
     maylene = simulate.Values(root, "Maylene", sidecar)
-    # The Moon Stone is Byron's since a wild Clefairy's stopped counting
-    # (Ian, 2026-12-24), after both lines evolve by level, so the stone's own
-    # route is read under Gardenia's cap, where no level evolution competes.
+    # The Moon Stone is Fantina's since it moved to Mt. Coronet's north cave
+    # (Ian, 2026-12-25). Both lines may evolve by level by then, so the stone's
+    # own route is read under Gardenia's cap, where no level evolution competes.
     stone = gardenia.stone_first.get("ITEM_MOON_STONE")
-    held = simulate.Values(root, "Byron", sidecar)
+    held = simulate.Values(root, "Fantina", sidecar)
     held.cap = gardenia.cap
     results.append(("a Koffing or Ponyta reaches its Galarian form by the Moon Stone from the "
                     "stone's split, and not before",
-                    stone == "Byron"
+                    stone == "Fantina"
                     and roark.stage("SPECIES_KOFFING") == "SPECIES_KOFFING"
                     and gardenia.stage("SPECIES_KOFFING") == "SPECIES_KOFFING"
                     and gardenia.stage("SPECIES_PONYTA") == "SPECIES_PONYTA"

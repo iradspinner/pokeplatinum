@@ -443,8 +443,8 @@ REACH_ANCHORS = [("LAKE_VERITY", "ITEM_LUM_BERRY", "Byron", "Surf"),
                  ("RAVAGED_PATH", "ITEM_LUM_BERRY", "Gardenia", "Rock Smash"),
                  ("ETERNA_CITY", "ITEM_TM83", "Fantina", "Cut"),
                  ("OREBURGH_GATE_B1F", "ITEM_TM20", "Candice", "Strength"),
-                 ("VALOR_LAKEFRONT", "ITEM_SUN_STONE", "HQ", "Rock Climb"),
-                 ("SOLACEON_TOWN", "ITEM_PP_UP", "Maylene", "foot"),
+                 ("VALOR_LAKEFRONT", "ITEM_GANLON_BERRY", "HQ", "Rock Climb"),
+                 ("SOLACEON_TOWN", "ITEM_SUN_STONE", "Maylene", "foot"),
                  # Behind a door or an edge that itself needs the move, which
                  # the flood of one map cannot see (walk.py, 2026-12-22).
                  ("FLOAROMA_MEADOW", "ITEM_LEAF_STONE", "Byron", "Surf"),
@@ -499,9 +499,9 @@ def check_wild_held_items(results):
     or won, never from a wild Pokemon that might hold it (Ian, 2026-12-24)."""
     first = pool.evolution_items_first()
     got = {it: first.get("ITEM_" + it) for it in ("METAL_COAT", "MOON_STONE", "DRAGON_SCALE")}
-    results.append(("a wild Pokemon's held item opens no evolution: the Metal Coat, the Moon Stone "
-                    "and the Dragon Scale are Byron's",
-                    got == {"METAL_COAT": "Byron", "MOON_STONE": "Byron", "DRAGON_SCALE": "Byron"}
+    results.append(("a wild Pokemon's held item opens no evolution: the Metal Coat and the Dragon Scale "
+                    "are Byron's, the Moon Stone Fantina's",
+                    got == {"METAL_COAT": "Byron", "MOON_STONE": "Fantina", "DRAGON_SCALE": "Byron"}
                     and not pool.reachable(0, "ITEM_METAL_COAT", "Maylene"), str(got)))
 
 
