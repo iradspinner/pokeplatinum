@@ -37,6 +37,11 @@ Ian's standing rulings, as they hold today.
   Veilstone's store tells of it. Its forms stay behind the Secret Key in
   Galactic HQ, since Frost and Wash are too strong for Wake and Byron.
 - A line guaranteed by a gift, a trade or an egg stays out of the wild tables.
+- **Water tables hold visitors** (Ian, 2026-12-25): the 4% and 1% slots, and
+  about a fifth of the rest, are lines that are not Water Pokemon and suit the
+  place, so early water catches do not steer a run into more Water. A place with
+  only water gets a patch or a trade. `docs/oxide/water-tables.md` has the
+  tables' rules; `water-biomes.json` lists who may visit which water.
 - The encounter tool's tiers are availability labels, not intended power.
 
 ## Items

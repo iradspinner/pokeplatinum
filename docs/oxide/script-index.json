@@ -2999,20 +2999,21 @@
   {
    "entries": {
     "flags": [
-     {"at": ["scripts_canalave_city:155", "scripts_canalave_city:163", "scripts_canalave_city:173", "scripts_canalave_city:181", "scripts_canalave_city:189", "scripts_canalave_city:198"], "daily": false, "flag": 168, "name": "FLAG_LAKE_VALOR_EXPLODED", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_canalave_city:361"], "daily": false, "flag": 300, "name": "FLAG_WOKE_UP_CANALAVE_CITY_SAILOR_ELDRITCH_HOUSE_LITTLE_BOY", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_canalave_city:258"], "daily": false, "flag": 307, "name": "FLAG_TALKED_TO_CANALAVE_CITY_SAILOR_ELDRITCH_HOUSE_LITTLE_BOY", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_canalave_city:260"], "daily": false, "flag": 316, "name": "FLAG_TRAVELED_TO_NEWMOON_ISLAND", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_canalave_city:351"], "daily": false, "flag": 344, "name": "FLAG_CAUGHT_DARKRAI", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_canalave_city:576"], "commit": "2609007b5", "daily": false, "flag": 1369, "name": "FLAG_DEFEATED_TRAINER_DUMMY_009", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_canalave_city:353"], "daily": false, "flag": 2404, "name": "FLAG_GAME_COMPLETED", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_canalave_city:335"], "commit": "81d02e28e", "daily": false, "flag": 2688, "name": "FLAG_UNK_0x0A80", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
-     {"at": ["scripts_canalave_city:604"], "daily": false, "flag": 373, "name": "FLAG_HIDE_LAKE_VERITY_LOW_WATER_PROF_ROWAN", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_canalave_city:603"], "daily": false, "flag": 404, "name": "FLAG_HIDE_LAKE_VERITY_LOW_WATER_COUNTERPART", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_canalave_city:564"], "daily": false, "flag": 434, "name": "FLAG_HIDE_CANALAVE_CITY_RIVAL_BRIDGE", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_canalave_city:103"], "daily": false, "flag": 436, "name": "FLAG_HIDE_CANALAVE_CITY_SAILOR", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_canalave_city:370"], "daily": false, "flag": 576, "name": "FLAG_HIDE_NEWMOON_ISLAND_FOREST_DARKRAI", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_canalave_city:605"], "daily": false, "flag": 659, "name": "FLAG_HIDE_LAKE_ACUITY_LOW_WATER_RIVAL", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_canalave_city:158", "scripts_canalave_city:166", "scripts_canalave_city:176", "scripts_canalave_city:184", "scripts_canalave_city:192", "scripts_canalave_city:201"], "daily": false, "flag": 168, "name": "FLAG_LAKE_VALOR_EXPLODED", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_canalave_city:364"], "daily": false, "flag": 300, "name": "FLAG_WOKE_UP_CANALAVE_CITY_SAILOR_ELDRITCH_HOUSE_LITTLE_BOY", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_canalave_city:261"], "daily": false, "flag": 307, "name": "FLAG_TALKED_TO_CANALAVE_CITY_SAILOR_ELDRITCH_HOUSE_LITTLE_BOY", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_canalave_city:263"], "daily": false, "flag": 316, "name": "FLAG_TRAVELED_TO_NEWMOON_ISLAND", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_canalave_city:354"], "daily": false, "flag": 344, "name": "FLAG_CAUGHT_DARKRAI", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_canalave_city:579"], "commit": "2609007b5", "daily": false, "flag": 1369, "name": "FLAG_DEFEATED_TRAINER_DUMMY_009", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_canalave_city:356"], "daily": false, "flag": 2404, "name": "FLAG_GAME_COMPLETED", "op": "check", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_canalave_city:338"], "commit": "81d02e28e", "daily": false, "flag": 2688, "name": "FLAG_UNK_0x0A80", "op": "check", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_canalave_city:683"], "commit": "73a6c004f", "daily": false, "flag": 2707, "name": "FLAG_TRADED_FOR_MURMUR_CHATOT", "op": "check", "origin": "added", "reached": true, "source": "Oxide"},
+     {"at": ["scripts_canalave_city:607"], "daily": false, "flag": 373, "name": "FLAG_HIDE_LAKE_VERITY_LOW_WATER_PROF_ROWAN", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_canalave_city:606"], "daily": false, "flag": 404, "name": "FLAG_HIDE_LAKE_VERITY_LOW_WATER_COUNTERPART", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_canalave_city:567"], "daily": false, "flag": 434, "name": "FLAG_HIDE_CANALAVE_CITY_RIVAL_BRIDGE", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_canalave_city:106"], "daily": false, "flag": 436, "name": "FLAG_HIDE_CANALAVE_CITY_SAILOR", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_canalave_city:373"], "daily": false, "flag": 576, "name": "FLAG_HIDE_NEWMOON_ISLAND_FOREST_DARKRAI", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_canalave_city:608"], "daily": false, "flag": 659, "name": "FLAG_HIDE_LAKE_ACUITY_LOW_WATER_RIVAL", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["events_canalave_city:183"], "daily": false, "flag": 434, "name": "FLAG_HIDE_CANALAVE_CITY_RIVAL_BRIDGE", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_canalave_city:213"], "daily": false, "flag": 435, "name": "FLAG_HIDE_CANALAVE_CITY_PROF_ROWAN", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_canalave_city:228"], "daily": false, "flag": 436, "name": "FLAG_HIDE_CANALAVE_CITY_SAILOR", "op": "hides", "origin": "vanilla", "reached": true},
@@ -3020,31 +3021,35 @@
      {"at": ["events_canalave_city:288"], "daily": false, "flag": 716, "name": "FLAG_HIDE_CANALAVE_CITY_RIVAL_LIBRARY", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_canalave_city:243"], "daily": false, "flag": 1148, "name": "FLAG_OBTAINED_CANALAVE_CITY_TM89", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_canalave_city:303"], "commit": "894256fe2", "daily": false, "flag": 2668, "name": "FLAG_HIDE_TELEPORT_ABRA", "op": "hides", "origin": "added", "reached": true, "source": "Oxide"},
-     {"at": ["scripts_canalave_city:666"], "daily": false, "flag": 434, "name": "FLAG_HIDE_CANALAVE_CITY_RIVAL_BRIDGE", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_canalave_city:383"], "daily": false, "flag": 435, "name": "FLAG_HIDE_CANALAVE_CITY_PROF_ROWAN", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_canalave_city:384"], "daily": false, "flag": 437, "name": "FLAG_HIDE_CANALAVE_CITY_COUNTERPART", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_canalave_city:36"], "daily": false, "flag": 445, "name": "FLAG_HIDE_CELESTIC_TOWN_CYNTHIA", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_canalave_city:540"], "commit": "81d02e28e", "daily": false, "flag": 2688, "name": "FLAG_UNK_0x0A80", "op": "set", "origin": "added", "reached": true, "source": "base ROM"}
+     {"at": ["scripts_canalave_city:669"], "daily": false, "flag": 434, "name": "FLAG_HIDE_CANALAVE_CITY_RIVAL_BRIDGE", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_canalave_city:386"], "daily": false, "flag": 435, "name": "FLAG_HIDE_CANALAVE_CITY_PROF_ROWAN", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_canalave_city:387"], "daily": false, "flag": 437, "name": "FLAG_HIDE_CANALAVE_CITY_COUNTERPART", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_canalave_city:39"], "daily": false, "flag": 445, "name": "FLAG_HIDE_CELESTIC_TOWN_CYNTHIA", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_canalave_city:543"], "commit": "81d02e28e", "daily": false, "flag": 2688, "name": "FLAG_UNK_0x0A80", "op": "set", "origin": "added", "reached": true, "source": "base ROM"},
+     {"at": ["scripts_canalave_city:708"], "commit": "73a6c004f", "daily": false, "flag": 2707, "name": "FLAG_TRADED_FOR_MURMUR_CHATOT", "op": "set", "origin": "added", "reached": true, "source": "Oxide"}
     ],
     "item_balls": [
      {"commit": "03a50f7fd", "count": 2, "daily": false, "event": "object_events", "file": "events_canalave_city", "flag": 1148, "flag_name": "FLAG_OBTAINED_CANALAVE_CITY_TM89", "item": "ITEM_TM80", "item_id": 407, "line": 244, "origin": "added", "reached": true, "replaces": "ITEM_TM89 x1, one time, flag FLAG_OBTAINED_CANALAVE_CITY_TM89", "source": "base ROM"}
     ],
+    "trades": [
+     {"command": "InitNPCTrade", "commit": "73a6c004f", "file": "scripts_canalave_city", "item": "ITEM_CHESTO_BERRY", "line": 701, "offers": "SPECIES_CHATOT", "origin": "added", "reached": true, "source": "Oxide", "trade": "NPC_TRADE_MURMUR_CHATOT", "wants": "SPECIES_TENTACOOL"}
+    ],
     "trainers": [
-     {"command": "StartTrainerBattle", "file": "scripts_canalave_city", "how": "StartTrainerBattle", "line": 644, "origin": "vanilla", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_RIVAL_CANALAVE_CITY_TURTWIG", "value": 477, "when": ""}]}]},
-     {"command": "StartTrainerBattle", "file": "scripts_canalave_city", "how": "StartTrainerBattle", "line": 647, "origin": "vanilla", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_RIVAL_CANALAVE_CITY_CHIMCHAR", "value": 478, "when": ""}]}]},
-     {"command": "StartTrainerBattle", "file": "scripts_canalave_city", "how": "StartTrainerBattle", "line": 650, "origin": "vanilla", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_RIVAL_CANALAVE_CITY_PIPLUP", "value": 476, "when": ""}]}]}
+     {"command": "StartTrainerBattle", "file": "scripts_canalave_city", "how": "StartTrainerBattle", "line": 647, "origin": "vanilla", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_RIVAL_CANALAVE_CITY_TURTWIG", "value": 477, "when": ""}]}]},
+     {"command": "StartTrainerBattle", "file": "scripts_canalave_city", "how": "StartTrainerBattle", "line": 650, "origin": "vanilla", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_RIVAL_CANALAVE_CITY_CHIMCHAR", "value": 478, "when": ""}]}]},
+     {"command": "StartTrainerBattle", "file": "scripts_canalave_city", "how": "StartTrainerBattle", "line": 653, "origin": "vanilla", "reached": true, "slots": [{"mode": "number", "role": "enemyTrainer1", "values": [{"name": "TRAINER_RIVAL_CANALAVE_CITY_PIPLUP", "value": 476, "when": ""}]}]}
     ],
     "vars": [
-     {"at": ["scripts_canalave_city:42", "scripts_canalave_city:44", "scripts_canalave_city:55", "scripts_canalave_city:57", "scripts_canalave_city:239", "scripts_canalave_city:310", "scripts_canalave_city:356", "scripts_canalave_city:359"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
-     {"at": ["events_canalave_city:391", "scripts_canalave_city:46", "scripts_canalave_city:48", "scripts_canalave_city:50", "scripts_canalave_city:52", "scripts_canalave_city:433", "scripts_init_canalave_city:10", "scripts_init_canalave_city:11"], "name": "VAR_CANALAVE_CITY_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16504},
-     {"at": ["scripts_canalave_city:323"], "commit": "109c93169", "name": "VAR_IRON_ISLAND_B2F_LEFT_ROOM_FOLLOWER_RILEY_STATE", "op": "check", "origin": "added", "reached": true, "source": "Oxide", "var": 16530},
-     {"at": ["scripts_canalave_city:37", "scripts_canalave_city:39", "scripts_init_canalave_city:12"], "name": "VAR_DARKRAI_EVENT_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16632},
-     {"at": ["scripts_canalave_city:253"], "name": "VAR_LUNAR_WING_EVENT_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16646},
-     {"at": ["scripts_canalave_city:54", "scripts_canalave_city:355", "scripts_canalave_city:358", "scripts_canalave_city:363", "scripts_canalave_city:560"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384},
-     {"at": ["scripts_canalave_city:388", "scripts_canalave_city:391"], "name": "VAR_OBJ_GFX_ID_0", "op": "set", "origin": "vanilla", "reached": true, "var": 16416},
-     {"at": ["scripts_canalave_city:93", "scripts_canalave_city:385", "scripts_canalave_city:602", "scripts_canalave_city:662"], "name": "VAR_CANALAVE_CITY_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16504},
-     {"at": ["scripts_canalave_city:94"], "name": "VAR_CANALAVE_LIBRARY_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16562},
-     {"at": ["scripts_canalave_city:305", "scripts_canalave_city:343"], "name": "VAR_DARKRAI_EVENT_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16632}
+     {"at": ["scripts_canalave_city:45", "scripts_canalave_city:47", "scripts_canalave_city:58", "scripts_canalave_city:60", "scripts_canalave_city:242", "scripts_canalave_city:313", "scripts_canalave_city:359", "scripts_canalave_city:362"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
+     {"at": ["events_canalave_city:406", "scripts_canalave_city:49", "scripts_canalave_city:51", "scripts_canalave_city:53", "scripts_canalave_city:55", "scripts_canalave_city:436", "scripts_init_canalave_city:10", "scripts_init_canalave_city:11"], "name": "VAR_CANALAVE_CITY_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16504},
+     {"at": ["scripts_canalave_city:326"], "commit": "109c93169", "name": "VAR_IRON_ISLAND_B2F_LEFT_ROOM_FOLLOWER_RILEY_STATE", "op": "check", "origin": "added", "reached": true, "source": "Oxide", "var": 16530},
+     {"at": ["scripts_canalave_city:40", "scripts_canalave_city:42", "scripts_init_canalave_city:12"], "name": "VAR_DARKRAI_EVENT_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16632},
+     {"at": ["scripts_canalave_city:256"], "name": "VAR_LUNAR_WING_EVENT_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16646},
+     {"at": ["scripts_canalave_city:57", "scripts_canalave_city:358", "scripts_canalave_city:361", "scripts_canalave_city:366", "scripts_canalave_city:563"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384},
+     {"at": ["scripts_canalave_city:391", "scripts_canalave_city:394"], "name": "VAR_OBJ_GFX_ID_0", "op": "set", "origin": "vanilla", "reached": true, "var": 16416},
+     {"at": ["scripts_canalave_city:96", "scripts_canalave_city:388", "scripts_canalave_city:605", "scripts_canalave_city:665"], "name": "VAR_CANALAVE_CITY_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16504},
+     {"at": ["scripts_canalave_city:97"], "name": "VAR_CANALAVE_LIBRARY_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16562},
+     {"at": ["scripts_canalave_city:308", "scripts_canalave_city:346"], "name": "VAR_DARKRAI_EVENT_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16632}
     ]
    },
    "events": "events_canalave_city",
@@ -19692,10 +19697,10 @@
    "vanilla": 1
   },
   "flags": {
-   "Oxide": 215,
+   "Oxide": 217,
    "base ROM": 166,
    "gone": 262,
-   "total": 3188,
+   "total": 3190,
    "vanilla": 2807
   },
   "hidden_items": {
@@ -19732,8 +19737,9 @@
    "vanilla": 14
   },
   "trades": {
+   "Oxide": 1,
    "gone": 0,
-   "total": 4,
+   "total": 5,
    "vanilla": 4
   },
   "trainers": {

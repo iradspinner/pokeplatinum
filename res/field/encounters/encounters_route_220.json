@@ -104,7 +104,7 @@
         {
             "level_max": 36,
             "level_min": 30,
-            "species": "SPECIES_MANTYKE"
+            "species": "SPECIES_DRIFBLIM"
         },
         {
             "level_max": 39,
@@ -114,12 +114,12 @@
         {
             "level_max": 39,
             "level_min": 33,
-            "species": "SPECIES_TENTACOOL"
+            "species": "SPECIES_TOUCANNON"
         },
         {
             "level_max": 42,
             "level_min": 36,
-            "species": "SPECIES_TENTACOOL"
+            "species": "SPECIES_CASTFORM"
         }
     ],
     "old_rod_rate": 25,
@@ -132,7 +132,7 @@
         {
             "level_max": 18,
             "level_min": 14,
-            "species": "SPECIES_CHINCHOU"
+            "species": "SPECIES_CLOBBOPUS"
         },
         {
             "level_max": 19,
@@ -147,7 +147,7 @@
         {
             "level_max": 20,
             "level_min": 16,
-            "species": "SPECIES_CLAMPERL"
+            "species": "SPECIES_DHELMISE"
         }
     ],
     "good_rod_rate": 50,
@@ -165,17 +165,17 @@
         {
             "level_max": 32,
             "level_min": 26,
-            "species": "SPECIES_OCTILLERY"
+            "species": "SPECIES_CLOBBOPUS"
         },
         {
             "level_max": 32,
             "level_min": 26,
-            "species": "SPECIES_MAREANIE"
+            "species": "SPECIES_SANDYGAST"
         },
         {
             "level_max": 34,
             "level_min": 28,
-            "species": "SPECIES_MAREANIE"
+            "species": "SPECIES_KLEFKI"
         }
     ],
     "super_rod_rate": 75,
@@ -188,22 +188,22 @@
         {
             "level_max": 44,
             "level_min": 36,
-            "species": "SPECIES_LANTURN"
+            "species": "SPECIES_SHARPEDO"
         },
         {
             "level_max": 47,
             "level_min": 39,
-            "species": "SPECIES_LUMINEON"
+            "species": "SPECIES_DHELMISE"
         },
         {
             "level_max": 47,
             "level_min": 39,
-            "species": "SPECIES_TENTACRUEL"
+            "species": "SPECIES_GRAPPLOCT"
         },
         {
             "level_max": 50,
             "level_min": 42,
-            "species": "SPECIES_TENTACRUEL"
+            "species": "SPECIES_PALOSSAND"
         }
     ],
     "map_category": {

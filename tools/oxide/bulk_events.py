@@ -429,6 +429,10 @@ for _maps, _why in (
         DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; then " + _said
                                     if f"events_{_m}" in DIVERGED else _said)
 
+# Canalave's catch need not come out of the water: a sailor on the quay trades
+# his talking Chatot for a Tentacool (Ian, 2026-12-25).
+DIVERGED["events_canalave_city"] += "; then the quay sailor and his Chatot (Ian, 2026-12-25)"
+
 DIVERGED["events_veilstone_store_4f"] = "the delivery man who tells of Rotom's TV (Ian, 2026-12-25)"
 
 

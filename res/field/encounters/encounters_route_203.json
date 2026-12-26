@@ -109,7 +109,7 @@
         {
             "level_max": 29,
             "level_min": 23,
-            "species": "SPECIES_FLOATZEL"
+            "species": "SPECIES_SKIPLOOM"
         },
         {
             "level_max": 29,
@@ -119,7 +119,7 @@
         {
             "level_max": 32,
             "level_min": 26,
-            "species": "SPECIES_FROAKIE"
+            "species": "SPECIES_YANMA"
         }
     ],
     "old_rod_rate": 25,
@@ -147,7 +147,7 @@
         {
             "level_max": 8,
             "level_min": 4,
-            "species": "SPECIES_FROAKIE"
+            "species": "SPECIES_ZUBAT"
         }
     ],
     "good_rod_rate": 50,
@@ -165,17 +165,17 @@
         {
             "level_max": 21,
             "level_min": 16,
-            "species": "SPECIES_CHINCHOU"
+            "species": "SPECIES_CROAGUNK"
         },
         {
             "level_max": 21,
             "level_min": 16,
-            "species": "SPECIES_CARVANHA"
+            "species": "SPECIES_LICKITUNG"
         },
         {
             "level_max": 22,
             "level_min": 17,
-            "species": "SPECIES_FROAKIE"
+            "species": "SPECIES_STUNKY"
         }
     ],
     "super_rod_rate": 75,
@@ -193,17 +193,17 @@
         {
             "level_max": 39,
             "level_min": 33,
-            "species": "SPECIES_FLOATZEL"
+            "species": "SPECIES_TANGELA"
         },
         {
             "level_max": 39,
             "level_min": 33,
-            "species": "SPECIES_QUAGSIRE"
+            "species": "SPECIES_CROAGUNK"
         },
         {
             "level_max": 42,
             "level_min": 36,
-            "species": "SPECIES_FERALIGATR"
+            "species": "SPECIES_LICKILICKY"
         }
     ],
     "map_category": {

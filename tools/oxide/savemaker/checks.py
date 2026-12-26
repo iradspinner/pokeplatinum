@@ -301,9 +301,11 @@ def table(name):
         return set(re.findall(r"SPECIES_\w+", json.dumps({k: v for k, v in json.load(f).items() if "rod" not in k and "surf" not in k})))
 
 
-for _map, _x, _z in (("amity_square", 38, 27), ("verity_lakefront", 88, 847), ("sandgem_town", 177, 847), ("jubilife_city", 169, 763),
-                     ("floaroma_town", 172, 642), ("solaceon_town", 554, 658)):
-    @check(f"the new grass in {_map}", ("wake", _map, _x, _z, "up"))
+for _after, _map, _x, _z in (("wake", "amity_square", 38, 27), ("wake", "verity_lakefront", 88, 847), ("wake", "sandgem_town", 177, 847),
+                             ("wake", "jubilife_city", 169, 763), ("wake", "floaroma_town", 172, 642), ("wake", "solaceon_town", 554, 658),
+                             ("wake", "pastoria_city", 594, 850), ("volkner", "resort_area", 816, 450), ("volkner", "sunyshore_city", 856, 738),
+                             ("volkner", "pokemon_league", 840, 580)):
+    @check(f"the new grass in {_map}", (_after, _map, _x, _z, "up"))
     def grass(game, name=_map):
         met = [who for who, _ in wild.meet(game, "down", "up", 4)]
         return [(f"4 walks meet the table's own: {' '.join(met)}", len(met) == 4 and set(met) <= table(name))]

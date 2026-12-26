@@ -185,14 +185,16 @@ Tsareena and the two megas) are taken as wanted.
 
 ## Files
 
-- `docs/oxide/species-pick-list.csv` - 499 rows: dex position, name, status, national
+- `docs/oxide/species-pick-list.csv` - 504 rows: dex position, name, status, national
   dex number, kind, donor index, verification result, types, evolution note, and the
   `tier` column the encounter tool's `cli tier-init` added (2026-09-20). Rows 1 to 360
   are the curated dex above; rows 361 to 392 (Charcadet's two evolutions and fourteen
   native lines) were in the file when it landed on 2026-09-20; the encounter track
   appended rows 393 to 502 on 2026-09-26 (the seventeen water lines and scarcity step
   2's 34 lines, whose regional order is proposed in
-  `docs/oxide/archive/regional-dex-proposal.md`); and Meloetta is 503. Five
+  `docs/oxide/archive/regional-dex-proposal.md`); Meloetta is 503; and 504 to 508
+  are Grimer, Muk, Dratini, Dragonair and Dragonite, which Ian added on 2026-12-25
+  for Fuego Ironworks' and Sendoff Spring's water. Five
   rows are `cut` (the Magikarp line, Toxel, Toxtricity). `dex_pos` is also the row of
   `New Pokedex.xlsx` that `species_import.py` reads, so a new regional order goes in a
   column of its own rather than renumbering it. The type columns are the sheet's and

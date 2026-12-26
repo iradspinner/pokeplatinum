@@ -242,6 +242,8 @@
     "SPECIES_DELIBIRD": "D",
     "SPECIES_JYNX": "C",
     "SPECIES_AMPHAROS": "B",
-    "SPECIES_HOPPIP": "C"
+    "SPECIES_HOPPIP": "C",
+    "SPECIES_GRIMER": "B",
+    "SPECIES_DRAGONAIR": "A"
   }
 }

@@ -109,7 +109,7 @@
         {
             "level_max": 33,
             "level_min": 27,
-            "species": "SPECIES_FRILLISH"
+            "species": "SPECIES_NOCTOWL"
         },
         {
             "level_max": 33,
@@ -119,7 +119,7 @@
         {
             "level_max": 36,
             "level_min": 30,
-            "species": "SPECIES_MAREANIE"
+            "species": "SPECIES_CASTFORM"
         }
     ],
     "old_rod_rate": 100,
@@ -147,7 +147,7 @@
         {
             "level_max": 15,
             "level_min": 10,
-            "species": "SPECIES_FROAKIE"
+            "species": "SPECIES_CHINGLING"
         }
     ],
     "good_rod_rate": 50,
@@ -165,7 +165,7 @@
         {
             "level_max": 24,
             "level_min": 18,
-            "species": "SPECIES_BARBOACH"
+            "species": "SPECIES_MEDITITE"
         },
         {
             "level_max": 24,
@@ -175,7 +175,7 @@
         {
             "level_max": 26,
             "level_min": 20,
-            "species": "SPECIES_MAREANIE"
+            "species": "SPECIES_CLEFAIRY"
         }
     ],
     "super_rod_rate": 75,
@@ -198,12 +198,12 @@
         {
             "level_max": 42,
             "level_min": 35,
-            "species": "SPECIES_CRAWDAUNT"
+            "species": "SPECIES_MEDITITE"
         },
         {
             "level_max": 45,
             "level_min": 38,
-            "species": "SPECIES_TOXAPEX"
+            "species": "SPECIES_CHIMECHO"
         }
     ],
     "map_category": {

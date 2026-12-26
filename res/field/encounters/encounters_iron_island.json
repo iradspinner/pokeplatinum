@@ -109,17 +109,17 @@
         {
             "level_max": 39,
             "level_min": 33,
-            "species": "SPECIES_TENTACOOL"
+            "species": "SPECIES_TOUCANNON"
         },
         {
             "level_max": 39,
             "level_min": 33,
-            "species": "SPECIES_CORSOLA"
+            "species": "SPECIES_TOGEDEMARU"
         },
         {
             "level_max": 42,
             "level_min": 36,
-            "species": "SPECIES_MAREANIE"
+            "species": "SPECIES_LUNATONE"
         }
     ],
     "old_rod_rate": 25,
@@ -142,12 +142,12 @@
         {
             "level_max": 19,
             "level_min": 15,
-            "species": "SPECIES_SHELLOS"
+            "species": "SPECIES_KLEFKI"
         },
         {
             "level_max": 20,
             "level_min": 16,
-            "species": "SPECIES_FROGADIER"
+            "species": "SPECIES_MAWILE"
         }
     ],
     "good_rod_rate": 50,
@@ -165,7 +165,7 @@
         {
             "level_max": 32,
             "level_min": 26,
-            "species": "SPECIES_REMORAID"
+            "species": "SPECIES_TOGEDEMARU"
         },
         {
             "level_max": 32,
@@ -193,17 +193,17 @@
         {
             "level_max": 47,
             "level_min": 39,
-            "species": "SPECIES_LANTURN"
+            "species": "SPECIES_DHELMISE"
         },
         {
             "level_max": 47,
             "level_min": 39,
-            "species": "SPECIES_LUMINEON"
+            "species": "SPECIES_RELICANTH"
         },
         {
             "level_max": 50,
             "level_min": 42,
-            "species": "SPECIES_LUMINEON"
+            "species": "SPECIES_METANG"
         }
     ],
     "map_category": {

@@ -1,53 +1,53 @@
 {
-    "land_rate": 0,
+    "land_rate": 30,
     "land_encounters": [
         {
-            "level": 40,
-            "species": "SPECIES_PUPITAR"
+            "level": 46,
+            "species": "SPECIES_MEDICHAM"
         },
         {
-            "level": 41,
-            "species": "SPECIES_STEELIX"
+            "level": 47,
+            "species": "SPECIES_CHIMECHO"
         },
         {
-            "level": 41,
-            "species": "SPECIES_RHYHORN"
+            "level": 47,
+            "species": "SPECIES_SOLROCK"
         },
         {
-            "level": 41,
-            "species": "SPECIES_GABITE"
+            "level": 47,
+            "species": "SPECIES_SOLROCK"
         },
         {
-            "level": 42,
-            "species": "SPECIES_GARGANACL"
+            "level": 48,
+            "species": "SPECIES_MAWILE"
         },
         {
-            "level": 42,
+            "level": 48,
+            "species": "SPECIES_CLEFABLE"
+        },
+        {
+            "level": 48,
             "species": "SPECIES_HAWLUCHA"
         },
         {
-            "level": 42,
-            "species": "SPECIES_GLIMMORA"
+            "level": 48,
+            "species": "SPECIES_SKARMORY"
         },
         {
-            "level": 42,
-            "species": "SPECIES_KLEFKI"
+            "level": 49,
+            "species": "SPECIES_MEDICHAM"
         },
         {
-            "level": 42,
-            "species": "SPECIES_HARIYAMA"
+            "level": 49,
+            "species": "SPECIES_MEDICHAM"
         },
         {
-            "level": 42,
-            "species": "SPECIES_GOLEM"
+            "level": 49,
+            "species": "SPECIES_MAWILE"
         },
         {
-            "level": 43,
-            "species": "SPECIES_METANG"
-        },
-        {
-            "level": 43,
-            "species": "SPECIES_HAKAMO_O"
+            "level": 49,
+            "species": "SPECIES_PUPITAR"
         }
     ],
     "swarms": [
@@ -55,12 +55,12 @@
         "SPECIES_NONE"
     ],
     "day": [
-        "SPECIES_GOLEM",
-        "SPECIES_HARIYAMA"
+        "SPECIES_SOLROCK",
+        "SPECIES_SOLROCK"
     ],
     "night": [
-        "SPECIES_CROBAT",
-        "SPECIES_BRONZONG"
+        "SPECIES_LUNATONE",
+        "SPECIES_NOCTOWL"
     ],
     "radar": [
         "SPECIES_NONE",
@@ -104,22 +104,22 @@
         {
             "level_max": 46,
             "level_min": 38,
-            "species": "SPECIES_JELLICENT"
+            "species": "SPECIES_GOLBAT"
         },
         {
             "level_max": 49,
             "level_min": 41,
-            "species": "SPECIES_FLOATZEL"
+            "species": "SPECIES_NOCTOWL"
         },
         {
             "level_max": 49,
             "level_min": 41,
-            "species": "SPECIES_BUIZEL"
+            "species": "SPECIES_CASTFORM"
         },
         {
             "level_max": 52,
             "level_min": 44,
-            "species": "SPECIES_GRENINJA"
+            "species": "SPECIES_CLEFABLE"
         }
     ],
     "old_rod_rate": 25,
@@ -137,7 +137,7 @@
         {
             "level_max": 25,
             "level_min": 21,
-            "species": "SPECIES_BARBOACH"
+            "species": "SPECIES_CHIMECHO"
         },
         {
             "level_max": 25,
@@ -155,7 +155,7 @@
         {
             "level_max": 38,
             "level_min": 32,
-            "species": "SPECIES_BARBOACH"
+            "species": "SPECIES_WHISCASH"
         },
         {
             "level_max": 38,
@@ -165,17 +165,17 @@
         {
             "level_max": 40,
             "level_min": 34,
-            "species": "SPECIES_CORPHISH"
+            "species": "SPECIES_MEDITITE"
         },
         {
             "level_max": 40,
             "level_min": 34,
-            "species": "SPECIES_CHINCHOU"
+            "species": "SPECIES_CLEFABLE"
         },
         {
             "level_max": 42,
             "level_min": 36,
-            "species": "SPECIES_GRENINJA"
+            "species": "SPECIES_SOLROCK"
         }
     ],
     "super_rod_rate": 75,
@@ -193,17 +193,17 @@
         {
             "level_max": 53,
             "level_min": 45,
-            "species": "SPECIES_LANTURN"
+            "species": "SPECIES_SOLROCK"
         },
         {
             "level_max": 53,
             "level_min": 45,
-            "species": "SPECIES_FLOATZEL"
+            "species": "SPECIES_CHIMECHO"
         },
         {
             "level_max": 56,
             "level_min": 48,
-            "species": "SPECIES_RELICANTH"
+            "species": "SPECIES_MAWILE"
         }
     ],
     "map_category": {

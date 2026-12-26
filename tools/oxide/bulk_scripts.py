@@ -531,6 +531,10 @@ for _stems, _why in (
         _said = f"{_why} (Ian, 2026-12-25)"
         DIVERGED[_stem] = f"{DIVERGED[_stem]}; then {_said}" if _stem in DIVERGED else _said
 
+# Canalave's catch need not come out of the water: a sailor on the quay trades
+# his talking Chatot for a Tentacool (Ian, 2026-12-25).
+DIVERGED["scripts_canalave_city"] += "; then the quay sailor's trade (Ian, 2026-12-25)"
+
 # Rotom waits for Maylene's badge and the night (Ian, 2026-12-25), and a
 # delivery man in Veilstone's store tells of the TV it is in.
 for _stem, _why in (("scripts_old_chateau_back_middle_west_room",

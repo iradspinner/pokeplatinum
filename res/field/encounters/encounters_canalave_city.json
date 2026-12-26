@@ -104,7 +104,7 @@
         {
             "level_max": 36,
             "level_min": 30,
-            "species": "SPECIES_MANTINE"
+            "species": "SPECIES_DRIFBLIM"
         },
         {
             "level_max": 39,
@@ -114,12 +114,12 @@
         {
             "level_max": 39,
             "level_min": 33,
-            "species": "SPECIES_TENTACOOL"
+            "species": "SPECIES_HONCHKROW"
         },
         {
             "level_max": 42,
             "level_min": 36,
-            "species": "SPECIES_FROGADIER"
+            "species": "SPECIES_MISMAGIUS"
         }
     ],
     "old_rod_rate": 25,
@@ -137,17 +137,17 @@
         {
             "level_max": 19,
             "level_min": 15,
-            "species": "SPECIES_MANTYKE"
+            "species": "SPECIES_DHELMISE"
         },
         {
             "level_max": 19,
             "level_min": 15,
-            "species": "SPECIES_LUVDISC"
+            "species": "SPECIES_KLEFKI"
         },
         {
             "level_max": 20,
             "level_min": 16,
-            "species": "SPECIES_LUVDISC"
+            "species": "SPECIES_DUSKULL"
         }
     ],
     "good_rod_rate": 50,
@@ -165,17 +165,17 @@
         {
             "level_max": 32,
             "level_min": 26,
-            "species": "SPECIES_TENTACOOL"
+            "species": "SPECIES_KLEFKI"
         },
         {
             "level_max": 32,
             "level_min": 26,
-            "species": "SPECIES_REMORAID"
+            "species": "SPECIES_DUSKULL"
         },
         {
             "level_max": 34,
             "level_min": 28,
-            "species": "SPECIES_FROGADIER"
+            "species": "SPECIES_MR_MIME"
         }
     ],
     "super_rod_rate": 75,
@@ -193,17 +193,17 @@
         {
             "level_max": 47,
             "level_min": 39,
-            "species": "SPECIES_JELLICENT"
+            "species": "SPECIES_DHELMISE"
         },
         {
             "level_max": 47,
             "level_min": 39,
-            "species": "SPECIES_JELLICENT"
+            "species": "SPECIES_MAGNEZONE"
         },
         {
             "level_max": 50,
             "level_min": 42,
-            "species": "SPECIES_TOXAPEX"
+            "species": "SPECIES_MISMAGIUS"
         }
     ],
     "map_category": {

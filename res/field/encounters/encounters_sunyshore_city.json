@@ -1,53 +1,53 @@
 {
-    "land_rate": 0,
+    "land_rate": 30,
     "land_encounters": [
         {
-            "level": 38,
+            "level": 40,
             "species": "SPECIES_TOGEDEMARU"
         },
         {
-            "level": 39,
-            "species": "SPECIES_TOGEDEMARU"
+            "level": 41,
+            "species": "SPECIES_MAGNEZONE"
         },
         {
-            "level": 39,
-            "species": "SPECIES_PACHIRISU"
+            "level": 41,
+            "species": "SPECIES_PLUSLE"
         },
         {
-            "level": 39,
-            "species": "SPECIES_GALVANTULA"
+            "level": 41,
+            "species": "SPECIES_PLUSLE"
         },
         {
-            "level": 40,
-            "species": "SPECIES_TOUCANNON"
-        },
-        {
-            "level": 40,
-            "species": "SPECIES_LUXRAY"
-        },
-        {
-            "level": 40,
+            "level": 42,
             "species": "SPECIES_EMOLGA"
         },
         {
-            "level": 40,
+            "level": 42,
+            "species": "SPECIES_GALVANTULA"
+        },
+        {
+            "level": 42,
             "species": "SPECIES_PAWMOT"
         },
         {
-            "level": 40,
-            "species": "SPECIES_FLOATZEL"
+            "level": 42,
+            "species": "SPECIES_LUXRAY"
         },
         {
-            "level": 40,
-            "species": "SPECIES_SHELLOS"
+            "level": 43,
+            "species": "SPECIES_TOGEDEMARU"
         },
         {
-            "level": 41,
-            "species": "SPECIES_SHELLOS"
+            "level": 43,
+            "species": "SPECIES_TOGEDEMARU"
         },
         {
-            "level": 41,
-            "species": "SPECIES_WARTORTLE"
+            "level": 43,
+            "species": "SPECIES_EMOLGA"
+        },
+        {
+            "level": 43,
+            "species": "SPECIES_ELECTIVIRE"
         }
     ],
     "swarms": [
@@ -55,12 +55,12 @@
         "SPECIES_NONE"
     ],
     "day": [
-        "SPECIES_TALONFLAME",
-        "SPECIES_CORVISQUIRE"
+        "SPECIES_PLUSLE",
+        "SPECIES_PLUSLE"
     ],
     "night": [
-        "SPECIES_LIEPARD",
-        "SPECIES_HOUNDOOM"
+        "SPECIES_MINUN",
+        "SPECIES_MINUN"
     ],
     "radar": [
         "SPECIES_NONE",
@@ -104,22 +104,22 @@
         {
             "level_max": 42,
             "level_min": 36,
-            "species": "SPECIES_TENTACRUEL"
+            "species": "SPECIES_EMOLGA"
         },
         {
             "level_max": 45,
             "level_min": 39,
-            "species": "SPECIES_MANTINE"
+            "species": "SPECIES_MAGNEZONE"
         },
         {
             "level_max": 45,
             "level_min": 39,
-            "species": "SPECIES_GASTRODON"
+            "species": "SPECIES_TOGEDEMARU"
         },
         {
             "level_max": 48,
             "level_min": 42,
-            "species": "SPECIES_FROGADIER"
+            "species": "SPECIES_DRIFBLIM"
         }
     ],
     "old_rod_rate": 25,
@@ -137,17 +137,17 @@
         {
             "level_max": 23,
             "level_min": 19,
-            "species": "SPECIES_CHINCHOU"
+            "species": "SPECIES_MINUN"
         },
         {
             "level_max": 23,
             "level_min": 19,
-            "species": "SPECIES_SHELLOS"
+            "species": "SPECIES_MAGNEMITE"
         },
         {
             "level_max": 24,
             "level_min": 20,
-            "species": "SPECIES_SHELLOS"
+            "species": "SPECIES_PLUSLE"
         }
     ],
     "good_rod_rate": 50,
@@ -165,17 +165,17 @@
         {
             "level_max": 38,
             "level_min": 32,
-            "species": "SPECIES_TENTACOOL"
+            "species": "SPECIES_PLUSLE"
         },
         {
             "level_max": 38,
             "level_min": 32,
-            "species": "SPECIES_REMORAID"
+            "species": "SPECIES_TOGEDEMARU"
         },
         {
             "level_max": 40,
             "level_min": 34,
-            "species": "SPECIES_FROGADIER"
+            "species": "SPECIES_MAGNEZONE"
         }
     ],
     "super_rod_rate": 75,
@@ -193,17 +193,17 @@
         {
             "level_max": 51,
             "level_min": 43,
-            "species": "SPECIES_GASTRODON"
+            "species": "SPECIES_MAGNEZONE"
         },
         {
             "level_max": 51,
             "level_min": 43,
-            "species": "SPECIES_WAILORD"
+            "species": "SPECIES_DHELMISE"
         },
         {
             "level_max": 54,
             "level_min": 46,
-            "species": "SPECIES_TOXAPEX"
+            "species": "SPECIES_TOGEDEMARU"
         }
     ],
     "map_category": {
