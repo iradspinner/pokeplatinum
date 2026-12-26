@@ -2,12 +2,14 @@
 @ Byte-exact but machine-shaped: labels are offsets and operands are mostly
 @ numbers. Rewrite in the repo's idiom when this map gets proper attention.
 #include "macros/scrcmd.inc"
+#include "res/text/bank/route_228.h"
 
 
     ScriptEntry Route228_Entry0
     ScriptEntry Route228_Entry1
     ScriptEntry Route228_Entry2
     ScriptEntry Route228_Entry3
+    ScriptEntry Route228_Janus
     ScriptEntryEnd
 
 Route228_Entry0:
@@ -25,6 +27,7 @@ Route228_Entry1:
     CallCommonScript 2000
     End
 Route228_Entry2:
+    Call Route228_HideJanus
     CompareVarToValue VAR_ROCK_PEAK_RUINS_STATE, 290
     CallIf 5, Route228_00BB
     CheckPartyHasSpecies VAR_MAP_LOCAL_0x01, SPECIES_RELICANTH
@@ -55,5 +58,81 @@ Route228_00C3:
 Route228_00CD:
     SetWarpEventPos 4, 783, 339
     End
+
+@ Platinum Oxide (Ian, 2026-12-25; docs/oxide/expiring-fights.md): Janus
+@ stands here for the Ability Patch, only until Cyrus is beaten in the
+@ Distortion World. The question comes first, since a loss ends an Oxide run,
+@ and the prize straight after the win. Whoever still holds a prize a full Bag
+@ refused stays for the player; otherwise a hide flag local to the map takes
+@ the trainer away.
+Route228_HideJanus:
+    GoToIfLt VAR_DISTORTION_WORLD_PROGRESS, DIST_WORLD_PROGRESS_WON_CYRUS_BATTLE, Route228_HideJanus_End
+    GoToIfNotDefeated TRAINER_DUMMY_150, Route228_HideJanus_Hide
+    GoToIfUnset FLAG_UNUSED_0x0976, Route228_HideJanus_End
+Route228_HideJanus_Hide:
+    SetFlag FLAG_MAP_LOCAL_0x01
+Route228_HideJanus_End:
+    Return
+
+Route228_Janus:
+    PlaySE SE_CONFIRM_sseq_3
+    LockAll
+    FacePlayer
+    GoToIfDefeated TRAINER_DUMMY_150, Route228_JanusBeaten
+    Message Route228_Text_JanusIntro
+    ShowYesNoMenu VAR_RESULT
+    GoToIfEq VAR_RESULT, MENU_NO, Route228_JanusDeclined
+    Message Route228_Text_JanusBegin
+    CloseMessage
+    StartTrainerBattle TRAINER_DUMMY_150
+    CheckWonBattle VAR_RESULT
+    GoToIfEq VAR_RESULT, FALSE, Route228_JanusBlackOut
+    SetTrainerFlag TRAINER_DUMMY_150
+    Message Route228_Text_JanusWin
+    GoToIfSet FLAG_UNUSED_0x0976, Route228_JanusAfterPrize
+    Message Route228_Text_JanusGift
+    GoTo Route228_JanusGivePrize
+    End
+
+@ Once beaten, a prize a full Bag refused is given here.
+Route228_JanusBeaten:
+    GoToIfSet FLAG_UNUSED_0x0976, Route228_JanusAfterPrize
+    Message Route228_Text_JanusKeptPrize
+    GoTo Route228_JanusGivePrize
+    End
+
+Route228_JanusGivePrize:
+    SetVar VAR_0x8004, ITEM_ABILITY_PATCH
+    SetVar VAR_0x8005, 1
+    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Route228_JanusBagIsFull
+    Common_GiveItemQuantity
+    SetFlag FLAG_UNUSED_0x0976
+    GoTo Route228_JanusAfterPrize
+    End
+
+Route228_JanusAfterPrize:
+    Message Route228_Text_JanusGoodbye
+    GoTo Route228_JanusEnd
+    End
+
+Route228_JanusDeclined:
+    Message Route228_Text_JanusDeclined
+Route228_JanusEnd:
+    WaitButton
+    CloseMessage
+    ReleaseAll
+    End
+
+Route228_JanusBagIsFull:
+    Common_MessageBagIsFull
+    CloseMessage
+    ReleaseAll
+    End
+
+Route228_JanusBlackOut:
+    BlackOutFromBattle
+    ReleaseAll
+    End
+
     .balign 4, 0
 

@@ -1198,13 +1198,12 @@ Battles_Movement_1252:
     RevealTrainer 1
     EndMovement
 
-@ Oxide: six optional Ace Trainers of the Battle Zone each hold one digit of the
-@ number that names Charon's hidden six (Ian, 2026-12-24;
-@ docs/oxide/charon-build.md). The slip is read out after the win, with the
-@ trainer in VAR_0x8004, and again each time the beaten trainer is talked to.
+@ Oxide: optional trainers of the Battle Zone each hold one digit of the number
+@ that names Charon's hidden six (Ian, 2026-12-24; docs/oxide/charon-build.md).
+@ The slip is read out after the win, with the trainer in VAR_0x8004, and again
+@ each time the beaten trainer is talked to. The first digit is not here: Nima
+@ and Blaise read it out in Route 225's own script.
 Battles_CharonsCode:
-    SetVar VAR_0x8006, 1
-    GoToIfEq VAR_0x8004, TRAINER_ACE_TRAINER_DEANNA, Battles_CharonsCodeSlip
     SetVar VAR_0x8006, 2
     GoToIfEq VAR_0x8004, TRAINER_ACE_TRAINER_QUINN, Battles_CharonsCodeSlip
     SetVar VAR_0x8006, 3
@@ -1234,7 +1233,6 @@ Battles_CharonsCodeSlip:
 Battles_TrainerRewards:
     GoToIfEq VAR_0x8004, TRAINER_ACE_TRAINER_BLAKE, Battles_TrainerReward_AceTrainerBlake
     GoToIfEq VAR_0x8004, TRAINER_ACE_TRAINER_DANA, Battles_TrainerReward_AceTrainerDana
-    GoToIfEq VAR_0x8004, TRAINER_ACE_TRAINER_DEANNA, Battles_TrainerReward_AceTrainerDeanna
     GoToIfEq VAR_0x8004, TRAINER_ACE_TRAINER_JOSE, Battles_TrainerReward_AceTrainerJose
     GoToIfEq VAR_0x8004, TRAINER_ACE_TRAINER_MIKAYLA, Battles_TrainerReward_AceTrainerMikayla
     GoToIfEq VAR_0x8004, TRAINER_ACE_TRAINER_QUINN, Battles_TrainerReward_AceTrainerQuinn
@@ -1244,7 +1242,6 @@ Battles_TrainerRewards:
     GoToIfEq VAR_0x8004, TRAINER_BIRD_KEEPER_GENEVA, Battles_TrainerReward_BirdKeeperGeneva
     GoToIfEq VAR_0x8004, TRAINER_BLACK_BELT_KYLE, Battles_TrainerReward_BlackBeltKyle
     GoToIfEq VAR_0x8004, TRAINER_BREEDER_KAHLIL, Battles_TrainerReward_BreederKahlil
-    GoToIfEq VAR_0x8004, TRAINER_BUG_CATCHER_DONALD, Battles_TrainerReward_BugCatcherDonald
     GoToIfEq VAR_0x8004, TRAINER_BUG_CATCHER_PHILLIP, Battles_TrainerReward_BugCatcherPhillip
     GoToIfEq VAR_0x8004, TRAINER_CAMPER_ANTHONY, Battles_TrainerReward_CamperAnthony
     GoToIfEq VAR_0x8004, TRAINER_CAMPER_ZACKARY, Battles_TrainerReward_CamperZackary
@@ -1267,7 +1264,6 @@ Battles_TrainerRewards:
     GoToIfEq VAR_0x8004, TRAINER_RANGER_DESHAWN, Battles_TrainerReward_RangerDeshawn
     GoToIfEq VAR_0x8004, TRAINER_RICH_BOY_TREY, Battles_TrainerReward_RichBoyTrey
     GoToIfEq VAR_0x8004, TRAINER_RUIN_MANIAC_CALVIN, Battles_TrainerReward_RuinManiacCalvin
-    GoToIfEq VAR_0x8004, TRAINER_SCIENTIST_SHAUN, Battles_TrainerReward_ScientistShaun
     GoToIfEq VAR_0x8004, TRAINER_SKIER_LEXIE, Battles_TrainerReward_SkierLexie
     GoToIfEq VAR_0x8004, TRAINER_SWIMMER_ADRIAN, Battles_TrainerReward_SwimmerAdrian
     GoToIfEq VAR_0x8004, TRAINER_SWIMMER_CRYSTAL, Battles_TrainerReward_SwimmerCrystal
@@ -1278,13 +1274,10 @@ Battles_TrainerRewards:
     GoToIfEq VAR_0x8004, TRAINER_SWIMMER_SAM, Battles_TrainerReward_SwimmerSam
     GoToIfEq VAR_0x8004, TRAINER_SWIMMER_SHELTIN, Battles_TrainerReward_SwimmerSheltin
     GoToIfEq VAR_0x8004, TRAINER_TUBER_HOLLY, Battles_TrainerReward_TuberHolly
-    GoToIfEq VAR_0x8004, TRAINER_TUBER_MARIEL, Battles_TrainerReward_TuberMariel
-    GoToIfEq VAR_0x8004, TRAINER_TUBER_TRENTON, Battles_TrainerReward_TuberTrenton
     GoToIfEq VAR_0x8004, TRAINER_VETERAN_CLAYTON, Battles_TrainerReward_VeteranClayton
     GoToIfEq VAR_0x8004, TRAINER_WAITRESS_KATI, Battles_TrainerReward_WaitressKati
     GoToIfEq VAR_0x8004, TRAINER_WORKER_COLIN, Battles_TrainerReward_WorkerColin
     GoToIfEq VAR_0x8004, TRAINER_YOUNGSTER_DALLAS, Battles_TrainerReward_YoungsterDallas
-    GoToIfEq VAR_0x8004, TRAINER_YOUNG_COUPLE_TY_AND_SUE, Battles_TrainerReward_YoungCoupleTyAndSue
     Return
 
 @ TRAINER_ACE_TRAINER_BLAKE: ITEM_RING_TARGET x1, under FLAG_UNUSED_0x006F
@@ -1309,39 +1302,12 @@ Battles_TrainerReward_AceTrainerDana:
     CloseMessage
     Return
 
-@ TRAINER_ACE_TRAINER_DEANNA: ITEM_TM21 x1, ITEM_TM70 x1, under FLAG_UNUSED_0x0095
-Battles_TrainerReward_AceTrainerDeanna:
-    GoToIfSet FLAG_UNUSED_0x0095, Battles_TrainerRewardsDone
-    SetVar VAR_0x8004, ITEM_TM21
-    SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
-    SetVar VAR_0x8004, ITEM_TM70
-    SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
-    SetVar VAR_0x8004, ITEM_TM21
-    SetVar VAR_0x8005, 1
-    Common_GiveItemQuantity
-    SetVar VAR_0x8004, ITEM_TM70
-    SetVar VAR_0x8005, 1
-    Common_GiveItemQuantity
-    SetFlag FLAG_UNUSED_0x0095
-    CloseMessage
-    Return
-
-@ TRAINER_ACE_TRAINER_JOSE: ITEM_ABILITY_PATCH x1, ITEM_TM64 x1, under FLAG_UNUSED_0x0096
+@ TRAINER_ACE_TRAINER_JOSE: ITEM_TM64 x1, under FLAG_UNUSED_0x0096
 Battles_TrainerReward_AceTrainerJose:
     GoToIfSet FLAG_UNUSED_0x0096, Battles_TrainerRewardsDone
-    SetVar VAR_0x8004, ITEM_ABILITY_PATCH
-    SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
     SetVar VAR_0x8004, ITEM_TM64
     SetVar VAR_0x8005, 1
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
-    SetVar VAR_0x8004, ITEM_ABILITY_PATCH
-    SetVar VAR_0x8005, 1
-    Common_GiveItemQuantity
-    SetVar VAR_0x8004, ITEM_TM64
-    SetVar VAR_0x8005, 1
     Common_GiveItemQuantity
     SetFlag FLAG_UNUSED_0x0096
     CloseMessage
@@ -1432,17 +1398,6 @@ Battles_TrainerReward_BreederKahlil:
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
     Common_GiveItemQuantity
     SetFlag FLAG_UNUSED_0x015F
-    CloseMessage
-    Return
-
-@ TRAINER_BUG_CATCHER_DONALD: ITEM_EVIOLITE x1, under FLAG_UNUSED_0x0163
-Battles_TrainerReward_BugCatcherDonald:
-    GoToIfSet FLAG_UNUSED_0x0163, Battles_TrainerRewardsDone
-    SetVar VAR_0x8004, ITEM_EVIOLITE
-    SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
-    Common_GiveItemQuantity
-    SetFlag FLAG_UNUSED_0x0163
     CloseMessage
     Return
 
@@ -1696,17 +1651,6 @@ Battles_TrainerReward_RuinManiacCalvin:
     CloseMessage
     Return
 
-@ TRAINER_SCIENTIST_SHAUN: ITEM_WEAKNESS_POLICY x1, under FLAG_UNUSED_0x02CE
-Battles_TrainerReward_ScientistShaun:
-    GoToIfSet FLAG_UNUSED_0x02CE, Battles_TrainerRewardsDone
-    SetVar VAR_0x8004, ITEM_WEAKNESS_POLICY
-    SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
-    Common_GiveItemQuantity
-    SetFlag FLAG_UNUSED_0x02CE
-    CloseMessage
-    Return
-
 @ TRAINER_SKIER_LEXIE: ITEM_ABILITY_SHIELD x1, under FLAG_UNUSED_0x02CF
 Battles_TrainerReward_SkierLexie:
     GoToIfSet FLAG_UNUSED_0x02CF, Battles_TrainerRewardsDone
@@ -1817,28 +1761,6 @@ Battles_TrainerReward_TuberHolly:
     CloseMessage
     Return
 
-@ TRAINER_TUBER_MARIEL: ITEM_RED_CARD x1, under FLAG_UNUSED_0x02D6
-Battles_TrainerReward_TuberMariel:
-    GoToIfSet FLAG_UNUSED_0x02D6, Battles_TrainerRewardsDone
-    SetVar VAR_0x8004, ITEM_RED_CARD
-    SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
-    Common_GiveItemQuantity
-    SetFlag FLAG_UNUSED_0x02D6
-    CloseMessage
-    Return
-
-@ TRAINER_TUBER_TRENTON: ITEM_EJECT_BUTTON x1, under FLAG_UNUSED_0x02D7
-Battles_TrainerReward_TuberTrenton:
-    GoToIfSet FLAG_UNUSED_0x02D7, Battles_TrainerRewardsDone
-    SetVar VAR_0x8004, ITEM_EJECT_BUTTON
-    SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
-    Common_GiveItemQuantity
-    SetFlag FLAG_UNUSED_0x02D7
-    CloseMessage
-    Return
-
 @ TRAINER_VETERAN_CLAYTON: ITEM_TOXIC_ORB x1, under FLAG_UNUSED_0x03D3
 Battles_TrainerReward_VeteranClayton:
     GoToIfSet FLAG_UNUSED_0x03D3, Battles_TrainerRewardsDone
@@ -1880,17 +1802,6 @@ Battles_TrainerReward_YoungsterDallas:
     GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
     Common_GiveItemQuantity
     SetFlag FLAG_UNUSED_0x03D1
-    CloseMessage
-    Return
-
-@ TRAINER_YOUNG_COUPLE_TY_AND_SUE: ITEM_ASSAULT_VEST x1, under FLAG_UNUSED_0x02D9
-Battles_TrainerReward_YoungCoupleTyAndSue:
-    GoToIfSet FLAG_UNUSED_0x02D9, Battles_TrainerRewardsDone
-    SetVar VAR_0x8004, ITEM_ASSAULT_VEST
-    SetVar VAR_0x8005, 1
-    GoToIfCannotFitItem VAR_0x8004, VAR_0x8005, VAR_RESULT, Battles_TrainerRewardBagIsFull
-    Common_GiveItemQuantity
-    SetFlag FLAG_UNUSED_0x02D9
     CloseMessage
     Return
 

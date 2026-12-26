@@ -414,6 +414,19 @@ for _m, _why in (("game_corner", "Dahlia has a map-local hide flag"),
     DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; then " + _why
                                 if f"events_{_m}" in DIVERGED else _why)
 
+# Seven prizes went to trainers who are passing through (Ian, 2026-12-25;
+# docs/oxide/expiring-fights.md). Each is the last object of its map, and Nima
+# stands in Deanna's place in Route 225's list, so no local id moves.
+for _m, _why in (("route_205_north", "Idol Dolly and her cameraman"),
+                 ("route_222", "Bingo and Orsino of the travelling circus"),
+                 ("route_225", "Nima and Blaise, in Ace Trainer Deanna's place"),
+                 ("route_228", "Scientist Janus"),
+                 ("route_229", "Jo and Hank of the rodeo"),
+                 ("sunyshore_city", "Gentleman Percy")):
+    _why += " (Ian, 2026-12-25)"
+    DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; then " + _why
+                                if f"events_{_m}" in DIVERGED else _why)
+
 # What the base ROM added for after the League is gone, since the game ends at
 # the Hall of Fame, and so are its training maids, its healing Happinies and
 # the candy clown (Ian, 2026-12-25). Where someone stood in the middle of a

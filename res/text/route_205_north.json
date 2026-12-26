@@ -21,6 +21,74 @@
         "Rt. 205\n",
         "Eterna City"
       ]
+    },
+    {
+      "id": "Route205North_Text_DollyIntro",
+      "en_US": [
+        "Dolly: Welcome to the set of my new\n",
+        "video, “Forever Young”!\r",
+        "Five of the cutest Pokémon ever, and\n",
+        "none of them will ever grow up!\r",
+        "One more take! We wrap the day\n",
+        "Eterna’s Gym gets a new winner.\r",
+        "Beat us on camera and my Eviolite is\n",
+        "yours. Are you ready for your scene?"
+      ]
+    },
+    {
+      "id": "Route205North_Text_DollyDeclined",
+      "en_US": [
+        "Dolly: Stage fright? Come back before\n",
+        "Eterna’s Gym has a new winner!"
+      ]
+    },
+    {
+      "id": "Route205North_Text_DollyBegin",
+      "en_US": "Dolly: Lights! Camera! Cuteness!\r"
+    },
+    {
+      "id": "Route205North_Text_DollyWin",
+      "en_US": [
+        "Dolly: That was the best take all day!\n",
+        "You stole the whole scene!\r"
+      ]
+    },
+    {
+      "id": "Route205North_Text_DollyGift",
+      "en_US": [
+        "Here, the Eviolite goes to the star! It\n",
+        "only works if you never grow up!\r"
+      ]
+    },
+    {
+      "id": "Route205North_Text_DollyKeptPrize",
+      "en_US": [
+        "Dolly: There’s our star! I kept your\n",
+        "Eviolite for you.\r"
+      ]
+    },
+    {
+      "id": "Route205North_Text_DollyGoodbye",
+      "en_US": [
+        "Dolly: And that’s a wrap! Thanks for\n",
+        "being in my video, superstar!"
+      ]
+    },
+    {
+      "id": "Route205North_Text_CameramanBefore",
+      "en_US": [
+        "We’re filming Dolly here until Eterna’s\n",
+        "Gym has a new winner.\r",
+        "Anyone who beats her on camera takes\n",
+        "her Eviolite home."
+      ]
+    },
+    {
+      "id": "Route205North_Text_CameramanAfter",
+      "en_US": [
+        "I got every second of that battle.\n",
+        "It’s the best thing in the video!"
+      ]
     }
   ]
 }

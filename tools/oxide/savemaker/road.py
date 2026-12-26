@@ -115,9 +115,10 @@ class Road:
         else:
             self.scenes += 1
 
-    def meet(self, who, counter=False):
+    def meet(self, who, counter=False, refuse=False):
         """Walks up to somebody, wherever they are now, and talks. `who` is
-        their id in the map's events, without LOCALID_."""
+        their id in the map's events, without LOCALID_. `refuse` turns down
+        whatever they ask."""
         local = [o["id"] for o in self.events["object_events"]].index("LOCALID_" + who)
         reach = (1, 2) if counter else (1,)
         for _ in range(8):
@@ -132,7 +133,9 @@ class Road:
                 continue
             self.game.step(OTHER[beside[at]])       # he is in the way, so this only turns
             if self.game.where()[1:] == at:
-                return self.game.talk() or True
+                if refuse:
+                    self.game.press("a", after=40)
+                return self.game.talk(key="b" if refuse else "a") or True
         return False
 
     def tread(self):

@@ -1,34 +1,124 @@
 {
-    "name": "Mickey",
-    "class": "TRAINER_CLASS_SWIMMER_MALE",
+    "name": "Percy",
+    "class": "TRAINER_CLASS_GENTLEMAN",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_RATTATA",
+            "species": "SPECIES_TROPIUS",
             "form": 0,
-            "level": 5,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 65,
+            "item": "ITEM_YACHE_BERRY",
+            "moves": [
+                "MOVE_LEECH_SEED",
+                "MOVE_DUAL_WINGBEAT",
+                "MOVE_BODY_PRESS",
+                "MOVE_SYNTHESIS"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_FORRETRESS",
+            "form": 0,
+            "level": 66,
+            "item": "ITEM_OCCA_BERRY",
+            "moves": [
+                "MOVE_TOXIC_SPIKES",
+                "MOVE_GYRO_BALL",
+                "MOVE_VOLT_SWITCH",
+                "MOVE_EARTHQUAKE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_RELAXED",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_QUAGSIRE",
+            "form": 0,
+            "level": 65,
+            "item": "ITEM_RINDO_BERRY",
+            "moves": [
+                "MOVE_SURF",
+                "MOVE_EARTH_POWER",
+                "MOVE_ICE_BEAM",
+                "MOVE_YAWN"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_QUIET",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_CAMERUPT",
+            "form": 0,
+            "level": 66,
+            "item": "ITEM_PASSHO_BERRY",
+            "moves": [
+                "MOVE_ERUPTION",
+                "MOVE_EARTH_POWER",
+                "MOVE_ANCIENT_POWER",
+                "MOVE_WILL_O_WISP"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_AGGRON",
+            "form": 0,
+            "level": 66,
+            "item": "ITEM_CHOPLE_BERRY",
+            "moves": [
+                "MOVE_HEAD_SMASH",
+                "MOVE_HEAVY_SLAM",
+                "MOVE_AQUA_TAIL",
+                "MOVE_METAL_BURST"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_BRAVE",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_TORTERRA",
+            "form": 0,
+            "level": 67,
+            "item": "ITEM_WEAKNESS_POLICY",
+            "moves": [
+                "MOVE_HORN_LEECH",
+                "MOVE_STOMPING_TANTRUM",
+                "MOVE_ROCK_SLIDE",
+                "MOVE_ROCK_POLISH"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
         }
     ],
     "messages": [
         {
-            "type": "TRMSG_PRE_BATTLE",
-            "garbage": 30
-        },
-        {
             "type": "TRMSG_DEFEAT",
-            "garbage": 7
-        },
-        {
-            "type": "TRMSG_POST_BATTLE",
-            "garbage": 20
+            "en_US": [
+                "Oh dear. It seems I was the one\n",
+                "who needed more cover.\n"
+            ]
         }
     ]
 }

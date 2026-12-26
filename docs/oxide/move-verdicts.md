@@ -75,7 +75,7 @@ of them on 2026-12-25 ("All 18") and they are built, earlier stages included, so
 | Lickilicky 41 | Refresh | Wish | A slow, heavy Pokemon that can heal a partner. |
 | Electivire 72 | Rolling Kick | Close Combat | It is a Fighting type here and stops at Brick Break. |
 | Slowking 53 | Trump Card | Slack Off | Slowpoke learns it at 39 and Slowbro at 41. Slowking alone misses it. |
-| TM21, Ace Trainer Deanna on Route 225 | Frustration | Aura Sphere | Return is won on the same route and does its job. |
+| TM21, Nima and Blaise on Route 225 | Frustration | Aura Sphere | Return is won on the same route and does its job. |
 
 The other duds cost little where they are: Mirror Move (Blaziken 64 and Mandibuzz 70. A better attack follows within three levels); Lock-On (The Regi trio at 73, after their real moves); Power Swap (Espeon 78, after everything it needs); Miracle Eye, Camouflage, Crafty Shield (Early levels, one line or a few each. A dud there costs little); Mist, Heal Block, Embargo, Recycle (Filler on lists that have a good move within a few levels. Mandibuzz is the exception above); Mimic, Power Trick (Early, and a little personality for Sudowoodo and Medicham).
 

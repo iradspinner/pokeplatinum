@@ -224,7 +224,9 @@ IAN_EGG_MOVES = {
     "SPECIES_MANKEY": [("MOVE_ENDURE", "Ian, 2026-10-29: Cyclist Ryan's Primeape"),
                        ("MOVE_ACROBATICS", "Ian, 2026-10-31: Argenta's Annihilape at 50")],
     "SPECIES_SPINDA": [("MOVE_TEETER_DANCE", "Ian, 2026-10-29: Belle and Pa Ava and Matt's Spinda, which "
-                                             "learns it at 37")],
+                                             "learns it at 37"),
+                       ("MOVE_SUPERPOWER", "the egg-list rule (Ian, 2026-10-29): Bingo's Spinda, whose "
+                                           "Contrary turns the drops into gains")],
     "SPECIES_MACHOP": [("MOVE_DYNAMIC_PUNCH", "Ian, 2026-10-29: Black Belt Gregory's Machoke")],
     "SPECIES_LICKITUNG": [("MOVE_SWORDS_DANCE", "Ian, 2026-10-29: Black Belt Rafael's Lickilicky")],
     "SPECIES_BIDOOF": [("MOVE_REST", "Ian, 2026-10-29: Breeder Albert's Bibarel")],
@@ -472,6 +474,12 @@ IAN_EGG_MOVES = {
                                              "Regirock")],
     "SPECIES_GALARIAN_MOLTRES": [("MOVE_HEAT_WAVE", "the egg-list rule (Ian, 2026-10-29): Charon's "
                                                     "Galarian Moltres")],
+    # The prize trainers who are passing through (Ian, 2026-12-25;
+    # docs/oxide/expiring-fights.md).
+    "SPECIES_ARON": [("MOVE_HEAD_SMASH", "the egg-list rule (Ian, 2026-10-29): Percy's Aggron"),
+                     ("MOVE_HEAVY_SLAM", "the egg-list rule (Ian, 2026-10-29): Percy's Aggron")],
+    "SPECIES_PINECO": [("MOVE_VOLT_SWITCH", "the egg-list rule (Ian, 2026-10-29): Percy's Forretress, "
+                                            "which learns it above his levels")],
 }
 # Damage that needs a condition the user rarely has, or comes out random:
 # never added (learnstudy's conditional moves, and Natural Gift, which Ian

@@ -515,6 +515,14 @@ trainer slots 198, 199, 200, 411, 413, 424, 429 and 511. The scientist's stone
 uses `FLAG_UNK_0x0A8C`, which has marked his thanks since the base ROM, so a
 save whose player had his thanks already gets no stone.
 
+## The travelling prize trainers take a spare flag and nine free slots (2026-12-25)
+
+Nothing moves. Janus's Ability Patch uses `FLAG_UNUSED_0x0976`, which no script,
+vanilla or Oxide, read or wrote. The other prizes keep the flags they had. The
+nine trainers take the free slots 149 to 152, 155 to 158 and 165, whose defeated
+flags are already in the save (`expiring-fights.md`). A save that won the Patch
+from Jose before this can win a second one from Janus.
+
 ## The never-used Pokemon's trainers take free slots (2026-12-24)
 
 Nothing moves. Nineteen new trainers use free trainer slots, whose defeated

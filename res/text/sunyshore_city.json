@@ -340,6 +340,61 @@
         "I will train you again if you bring a\r",
         "party of Pokemon under level 62!"
       ]
+    },
+    {
+      "id": "SunyshoreCity_Text_PercyIntro",
+      "en_US": [
+        "Percy: Good day! Percy, door-to-door\n",
+        "insurance, at your service.\r",
+        "Everybody has a weakness, but nobody\n",
+        "thinks of cover until the lights go out.\r",
+        "Each of my six has a terrible one. Beat\n",
+        "them, and a Weakness Policy is yours.\r",
+        "My offer ends when the Gym has a new\n",
+        "winner. Shall we talk terms?"
+      ]
+    },
+    {
+      "id": "SunyshoreCity_Text_PercyDeclined",
+      "en_US": [
+        "Percy: Do sleep on it. But my offer\n",
+        "ends when the Gym has a new winner!"
+      ]
+    },
+    {
+      "id": "SunyshoreCity_Text_PercyBegin",
+      "en_US": [
+        "Percy: Splendid! Do mind the small\n",
+        "print.\r"
+      ]
+    },
+    {
+      "id": "SunyshoreCity_Text_PercyWin",
+      "en_US": [
+        "Percy: Oh my. I shall have to pay out\n",
+        "in full.\r"
+      ]
+    },
+    {
+      "id": "SunyshoreCity_Text_PercyGift",
+      "en_US": [
+        "One Weakness Policy, as promised. No\n",
+        "forms and no fees.\r"
+      ]
+    },
+    {
+      "id": "SunyshoreCity_Text_PercyKeptPrize",
+      "en_US": [
+        "Percy: Ah! Your Weakness Policy is still\n",
+        "here, signed and sealed.\r"
+      ]
+    },
+    {
+      "id": "SunyshoreCity_Text_PercyGoodbye",
+      "en_US": [
+        "Percy: A pleasure doing business. Do\n",
+        "tell your friends!"
+      ]
     }
   ]
 }

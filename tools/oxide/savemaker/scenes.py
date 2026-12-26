@@ -7,6 +7,7 @@
     #x,y                    tap the bottom screen
     @x,z and %x,z           walk there; walk out by that door or stair
     talk, no, play          A until free; talk and turn it down; talk and battle until free
+    &NAME?                  walk up to that object, turn the pages with B and say no
     &NAME, &NAME+, ~NAME    walk up to that object and talk, and battle if it comes to that;
                             across a counter; the same with the battle at its own pace
     linger                  the battle at its own pace, from where it stands
@@ -63,7 +64,9 @@ def act(game, header, do):
                 game.fight(hurry=False, shots=True)
             elif word[0] in "&@":
                 road = Road(game, game.header().upper(), "Barry")
-                if word[0] == "@":
+                if word[-1] == "?":
+                    road.meet(word[1:-1], refuse=True)
+                elif word[0] == "@":
                     road.travel({tuple(map(int, word[1:].split(",")))})
                 else:
                     road.meet(word[1:].rstrip("+"), counter=word.endswith("+"))
@@ -127,8 +130,8 @@ scene("the hiker's boots lost on Route 217", ("candice", "route_217_west_house",
       "&HIKER !lost %4,8 &ITEM_HM08 !boots %293,311 &HIKER !found &HIKER",
       says=["run home in my socks", "could stop me", "You found my boots?"], after={"You found my boots?": "could stop me"},
       gets={"ITEM_HEAVY_DUTY_BOOTS": 1, "ITEM_ICICLE_PLATE": 1})
-scene("Ability Patch and TM64 from Jose", ("volkner", "route_228", 777, 330, "up"), "&ACE_TRAINER_JOSE &ACE_TRAINER_JOSE",
-      beats=["TRAINER_ACE_TRAINER_JOSE"], gets={"ITEM_ABILITY_PATCH": 1, "ITEM_TM64": 1})
+scene("TM64 from Jose, and no Ability Patch", ("volkner", "route_228", 777, 330, "up"), "&ACE_TRAINER_JOSE &ACE_TRAINER_JOSE",
+      beats=["TRAINER_ACE_TRAINER_JOSE"], gets={"ITEM_ABILITY_PATCH": 0, "ITEM_TM64": 1})
 # Evan and Mary float side by side, so one tile brings both, and each prize still comes. Haley and
 # Sheltin swim up and down, so it is chance who is met first and whether Evan and Mary fight one by one
 # or as a pair. The prizes are the check, since only a win gives them.
@@ -209,6 +212,44 @@ scene("the waiter after Volkner and the special", ("volkner", "restaurant", 9, 1
 scene("the meal's Mint waits past Volkner", ("volkner", "restaurant", 9, 11, "up"), "&WAITER", beats=[], there=DINERS, absent=[],
       gets={"ITEM_NAUGHTY_MINT": 1}, undo=[("VAR_UNUSED_0x40AF", 45), ("FLAG_UNUSED_0x03D4", 1), ("TRAINER_VETERAN_EMANUEL", 1)])
 
+# The seven prizes of trainers who are passing through: asked, turned down, won, gone, and kept back by a full Bag.
+_PASSING = (
+    # name, who is spoken to, map, tile, before their boss, after, trainers, prizes, the prize's flag, what they say
+    ("Dolly", "IDOL_DOLLY", "route_205_north", (264, 531), "gardenia@eterna_city", "gardenia", ("155",), ("ITEM_EVIOLITE",), "0x0163",
+     ("Forever Young", "gets a new winner", "Cut! Cut!", "goes to the star"), "Stage fright?", "I kept your"),
+    ("Jo and Hank", "COWGIRL_JO", "route_229", (803, 437), "stark", "cyrus 3", ("156", "157"), ("ITEM_ASSAULT_VEST",), "0x02D9",
+     ("Step right up!", "sky’s split open", "MILTANK", "DUBWOOL", "many a time"), "No shame in that", "right here"),
+    ("Janus", "SCIENTIST_JANUS", "route_228", (782, 330), "stark", "cyrus 3", ("150",), ("ITEM_ABILITY_PATCH",), "0x0976",
+     ("You didn’t see me", "Once Cyrus is finished", "DRIFBLIM", "never"), "Then walk on", "I still have the"),
+    ("Nima and Blaise", "BATTLE_GIRL_NIMA", "route_225", (637, 337), "stark", "cyrus 3", ("151", "152"), ("ITEM_TM21", "ITEM_TM70"), "0x0095",
+     ("Breathe in. Breathe out.", "IF it mends!", "CHIMECHO", "MEGANIUM", "TAKE", "number 1 of 6"), "Another day, then", "kept your two TMs"),
+    ("Percy", "GENTLEMAN_PERCY", "sunyshore_city", (857, 787), "volkner@sunyshore_city_gym_room_1", "volkner", ("149",), ("ITEM_WEAKNESS_POLICY",), "0x02CE",
+     ("door-to-door insurance", "until the lights", "TORTERRA", "No forms and no fees"), "Do sleep on it", "signed and sealed"),
+)
+for _name, _who, _map, _at, _before, _after, _slots, _prizes, _flag, _says, _no, _kept in _PASSING:
+    _team, _gifts = [f"TRAINER_DUMMY_{t}" for t in _slots], {i: 1 for i in _prizes}
+    scene(f"{_name}: the battle and the prize, once", (_before, _map, *_at, "up"), f"!spot &{_who} !after &{_who}", beats=_team, says=_says, gets=_gifts, party="strong", undo=[*_team, f"FLAG_UNUSED_{_flag}"])
+    scene(f"{_name}: turned down", (_before, _map, *_at, "up"), f"&{_who}?", beats=[], says=[_no], gets={i: 0 for i in _prizes}, undo=[*_team, f"FLAG_UNUSED_{_flag}"])
+    scene(f"{_name}: gone after the boss", (_after, _map, *_at, "up"), "!spot", absent=[_who], beats=[])
+    scene(f"{_name}: gone after the boss once paid", (_after, _map, *_at, "up"), "", absent=[_who], undo=[(t, 1) for t in _team] + [(f"FLAG_UNUSED_{_flag}", 1)])
+    scene(f"{_name}: waits with a prize the Bag refused", (_after, _map, *_at, "up"), f"&{_who}", beats=[], says=[_kept], gets=_gifts, undo=[(t, 1) for t in _team] + [f"FLAG_UNUSED_{_flag}"])
+CIRCUS = ("route_222", 785, 788, "up")
+_BINGO, _ORSINO = "TRAINER_DUMMY_158", "TRAINER_DUMMY_165"
+_FRESH = [_BINGO, _ORSINO, "FLAG_UNUSED_0x02D7", "FLAG_UNUSED_0x02D6"]
+scene("the circus: both acts back to back", ("volkner@sunyshore_city_gym_room_1", *CIRCUS), "!spot &BINGO !after &ORSINO &BINGO", beats=[_BINGO, _ORSINO], party="strong",
+      says=["Last nights by the sea!", "with no rest in between!", "Eject Button is yours", "The second act begins at once", "It is", "A Red", "The curtain is down", "What a show!"],
+      after={"The second act begins at once": "Eject Button is yours"}, gets={"ITEM_EJECT_BUTTON": 1, "ITEM_RED_CARD": 1},
+      undo=_FRESH)
+scene("the circus: Orsino waits his turn", ("volkner@sunyshore_city_gym_room_1", *CIRCUS), "&ORSINO &BINGO?", beats=[], says=["The first act is Bingo’s", "The tent stays up until"], undo=_FRESH)
+scene("the circus: Orsino asks again after a loss", ("volkner@sunyshore_city_gym_room_1", *CIRCUS), "&BINGO &ORSINO", beats=[_ORSINO], party="strong",
+      says=["still waiting", "You never saw the second act", "A Red"], gets={"ITEM_EJECT_BUTTON": 0, "ITEM_RED_CARD": 1}, undo=[(_BINGO, 1), _ORSINO, ("FLAG_UNUSED_0x02D7", 1), "FLAG_UNUSED_0x02D6"])
+scene("the circus: gone after Volkner", ("volkner", *CIRCUS), "!spot", absent=["BINGO", "ORSINO"], beats=[])
+scene("the circus: gone after Volkner once paid", ("volkner", *CIRCUS), "", absent=["BINGO", "ORSINO"],
+      undo=[(_BINGO, 1), (_ORSINO, 1), ("FLAG_UNUSED_0x02D7", 1), ("FLAG_UNUSED_0x02D6", 1)])
+scene("the circus: waits with prizes the Bag refused", ("volkner", *CIRCUS), "&BINGO &ORSINO", beats=[], gets={"ITEM_EJECT_BUTTON": 1, "ITEM_RED_CARD": 1},
+      undo=[(_BINGO, 1), (_ORSINO, 1), "FLAG_UNUSED_0x02D7", "FLAG_UNUSED_0x02D6"])
+scene("Dolly's cameraman", ("gardenia@eterna_city", "route_205_north", 264, 531, "up"), "&CAMERAMAN", beats=[], says=["We’re filming Dolly here until"], undo=["TRAINER_DUMMY_155"])
+
 # -- the Seven Stars ---------------------------------------------------------
 scene("the restaurant is closed before Rowan's report", ("spear pillar", "restaurant", 9, 11, "up"), "play",
       says=["We are closed for now"], ends="valor_lakefront")
@@ -243,10 +284,10 @@ scene("Lucas in Victory Road for a girl", ("barry 6@victory_road_1f", "victory_r
 for _secret, _team in ((32454, "DIALGA"), (32455, "PALKIA")):
     scene(f"Cyrus in the Distortion World, with {_team.title()}", ("cyrus 3@distortion_world_b7f#5", "distortion_world_b7f", 85, 78, "up"), "play up*2 play up*4 a play",
           says=["DUSKNOIR", _team, "Now let\u2019s go meet GIRATINA"], edit=lambda made, level, trainer, secret=_secret: made.word(writer.PLAYER, "PlayerSave.info.id", 25097 | secret << 16))
-# Charon's six places are the next six bits of it (src/trainer_data.c), and six Ace Trainers read the digits out.
+# Charon's six places are the next six bits of it (src/trainer_data.c), and Nima, Blaise and five Ace Trainers read the digits out.
 CHARON = (("NIHILEGO", 0, "FERROTHORN", 3), ("ARTICUNO", 1, "PORYGON2", 2), ("STARMIE", 5, "NINETALES", 9),
           ("MACHAMP", 4, "GRAPPLOCT", 8), ("VOLCARONA", 6, "REGIROCK", 7), ("METAGROSS", 4, "MOLTRES", 3))
-CODE_HOLDERS = (("DEANNA", "route_225"), ("QUINN", "route_225"), ("SAUL", "route_227"), ("MIKAYLA", "route_227"), ("JOSE", "route_228"), ("SANDRA", "route_229"))
+CODE_HOLDERS = (("QUINN", "route_225"), ("SAUL", "route_227"), ("MIKAYLA", "route_227"), ("JOSE", "route_228"), ("SANDRA", "route_229"))
 
 
 def secret_id(bits):
@@ -260,8 +301,8 @@ for _bits in (0b000000, 0b111111, 0b101010, 0b010101, 0b110010):
     scene(f"Charon with the code {_code}", ("stark@stark_mountain_room_3", "stark_mountain_room_3", 7, 16, "up"), "play up play",
           beats=["TRAINER_SCIENTIST_CHARON_STARK_MOUNTAIN"], says=["let me check your sums!", *_six, "My sums! All of them wrong!"], never=[f"sent out {x}" for x in _not],
           edit=secret_id(_bits))
-for _place, (_who, _map) in enumerate(CODE_HOLDERS):
-    _x, _z = {"DEANNA": (621, 340), "QUINN": (624, 365), "SAUL": (755, 308), "MIKAYLA": (751, 295), "JOSE": (777, 330), "SANDRA": (820, 420)}[_who]
+for _place, (_who, _map) in enumerate(CODE_HOLDERS, 1):            # Nima and Blaise give the first, below
+    _x, _z = {"QUINN": (624, 365), "SAUL": (755, 308), "MIKAYLA": (751, 295), "JOSE": (777, 330), "SANDRA": (820, 420)}[_who]
     scene(f"{_who.title()} gives a digit of Charon's code", ("volkner", _map, _x, _z, "up"), f"&ACE_TRAINER_{_who} &ACE_TRAINER_{_who}",
           beats=[f"TRAINER_ACE_TRAINER_{_who}"], says=[f"number {_place + 1} of 6: {CHARON[_place][1 + 2 * (_place % 2)]}"], edit=secret_id(0b101010))
 for _who in ("ARTICUNO", "CRESSELIA", "PHEROMOSA"):

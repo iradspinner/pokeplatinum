@@ -521,6 +521,20 @@ for _stem, _why in (("scripts_game_corner", "Dahlia leaves at the Fen Badge"),
     _why += " (Ian, 2026-12-25)"
     DIVERGED[_stem] = DIVERGED[_stem] + "; then " + _why if _stem in DIVERGED else _why
 
+# Seven prizes went to trainers who are passing through and leave once their
+# split's boss is beaten (Ian, 2026-12-25; docs/oxide/expiring-fights.md).
+for _stem, _why in (("scripts_route_205_north", "Idol Dolly and the Eviolite"),
+                    ("scripts_init_route_205_north", "the entry that hides Dolly"),
+                    ("scripts_route_222", "the travelling circus, the Eject Button and the Red Card"),
+                    ("scripts_route_225", "Nima and Blaise, Aura Sphere and Outrage"),
+                    ("scripts_init_route_225", "the entry that hides Nima and Blaise"),
+                    ("scripts_route_228", "Scientist Janus and the Ability Patch"),
+                    ("scripts_route_229", "Jo and Hank and the Assault Vest"),
+                    ("scripts_init_route_229", "the entry that hides Jo and Hank"),
+                    ("scripts_sunyshore_city", "Gentleman Percy and the Weakness Policy")):
+    _why += " (Ian, 2026-12-25)"
+    DIVERGED[_stem] = DIVERGED[_stem] + "; then " + _why if _stem in DIVERGED else _why
+
 # What the base ROM added for after the League is gone, since the game ends at
 # the Hall of Fame, and so are its training maids, its healing Happinies and
 # the candy clown (Ian, 2026-12-25).

@@ -1,34 +1,124 @@
 {
-    "name": "Mickey",
-    "class": "TRAINER_CLASS_SWIMMER_MALE",
+    "name": "Janus",
+    "class": "TRAINER_CLASS_SCIENTIST",
     "items": [],
     "ai_flags": [
-        "AI_FLAG_BASIC"
+        "AI_FLAG_BASIC",
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_RATTATA",
+            "species": "SPECIES_ALOLAN_NINETALES",
             "form": 0,
-            "level": 5,
-            "item": null,
-            "moves": null,
-            "iv_scale": 0,
-            "ball_seal": 0
+            "level": 61,
+            "item": "ITEM_LIGHT_CLAY",
+            "moves": [
+                "MOVE_AURORA_VEIL",
+                "MOVE_BLIZZARD",
+                "MOVE_NASTY_PLOT",
+                "MOVE_PSYSHOCK"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_TIMID",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_XATU",
+            "form": 0,
+            "level": 61,
+            "item": "ITEM_COLBUR_BERRY",
+            "moves": [
+                "MOVE_PSYCHIC",
+                "MOVE_DAZZLING_GLEAM",
+                "MOVE_ROOST",
+                "MOVE_THUNDER_WAVE"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_CALM",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_DRIFBLIM",
+            "form": 0,
+            "level": 62,
+            "item": "ITEM_FLAME_ORB",
+            "moves": [
+                "MOVE_SHADOW_BALL",
+                "MOVE_OBLIVION_WING",
+                "MOVE_THUNDERBOLT",
+                "MOVE_PSYCHIC"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_RASH",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_SERPERIOR",
+            "form": 0,
+            "level": 62,
+            "item": "ITEM_MIRACLE_SEED",
+            "moves": [
+                "MOVE_LEAF_STORM",
+                "MOVE_PSYCHIC",
+                "MOVE_GLARE",
+                "MOVE_SYNTHESIS"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_FERALIGATR",
+            "form": 0,
+            "level": 63,
+            "item": "ITEM_MYSTIC_WATER",
+            "moves": [
+                "MOVE_AQUA_TAIL",
+                "MOVE_ICE_FANG",
+                "MOVE_CRUNCH",
+                "MOVE_SCREECH"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_BLAZIKEN",
+            "form": 0,
+            "level": 63,
+            "item": "ITEM_EXPERT_BELT",
+            "moves": [
+                "MOVE_BLAZE_KICK",
+                "MOVE_THUNDEROUS_KICK",
+                "MOVE_NIGHT_SLASH",
+                "MOVE_PROTECT"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_NAUGHTY",
+            "ball_seal": 0,
+            "ability": 3,
+            "gender": null
         }
     ],
     "messages": [
         {
-            "type": "TRMSG_PRE_BATTLE",
-            "garbage": 32
-        },
-        {
             "type": "TRMSG_DEFEAT",
-            "garbage": 9
-        },
-        {
-            "type": "TRMSG_POST_BATTLE",
-            "garbage": 17
+            "en_US": [
+                "All their hidden talents...\n",
+                "and it still wasn’t enough!\n"
+            ]
         }
     ]
 }

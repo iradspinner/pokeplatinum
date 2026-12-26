@@ -1652,7 +1652,8 @@ no game played.
   Route 228 gives an Ability Patch and then TM64, straight after the win.
   With a full Bag, talking to him again gives what was refused.
   **Passed 2026-12-24** in the cloud emulator, from made saves
-  (`save-maker.md`). The full-bag case was not looked at.
+  (`save-maker.md`). The full-bag case was not looked at. The Patch moved to
+  Scientist Janus on the same route on 2026-12-25 (`expiring-fights.md`).
 - [x] Acuity Cavern: Uxie's sprite, but the cry and the level 50 battle are one
   of Articuno, Cresselia or Pheromosa, and running or fainting it prints that
   name in "disappeared deep into its cavern". A new game can draw a different

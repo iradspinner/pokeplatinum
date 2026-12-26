@@ -17,8 +17,8 @@ ITEM_LUM_BERRY	1	gift	Gardenia	MAP_HEADER_ETERNA_CITY_CONDOMINIUMS_2F		ITEM_TM67
 ITEM_TM43	2	gift	Gardenia	MAP_HEADER_ETERNA_CITY_GYM		ITEM_TM86			Secret Power, utility; a TM place today (ITEM_TM86)
 ITEM_HM05	2	gift	Gardenia	MAP_HEADER_FLOAROMA_TOWN_MIDDLE_HOUSE		ITEM_TM88			Defog, utility; a TM place today (ITEM_TM88)
 ITEM_LUM_BERRY	1	gift	Gardenia	MAP_HEADER_ROUTE_204_NORTH		ITEM_TM78			a TM place the spread leaves to another item
+ITEM_EVIOLITE	1	gift	Gardenia	MAP_HEADER_ROUTE_205_NORTH		ITEM_EVIOLITE			Idol Dolly (TRAINER_DUMMY_155), gone once the split's boss is beaten (Ian, 2026-12-25)
 ITEM_ABSORB_BULB	1	trainer	Gardenia	MAP_HEADER_ETERNA_FOREST			TRAINER_BUG_CATCHER_PHILLIP		held item; reading 2.3
-ITEM_EVIOLITE	1	trainer	Gardenia	MAP_HEADER_ETERNA_FOREST			TRAINER_BUG_CATCHER_DONALD		held item; reading 2.3
 ITEM_TM88	1	trainer	Gardenia	MAP_HEADER_ROUTE_205_NORTH			TRAINER_FISHERMAN_ZACHARY		Pluck, weak; reading 2.3
 ITEM_TM57	1	trainer	Gardenia	MAP_HEADER_ROUTE_205_SOUTH			TRAINER_PICNICKER_KARINA		Charge Beam, weak; reading 2.3
 ITEM_TM62	1	trainer	Gardenia	MAP_HEADER_ROUTE_205_SOUTH			TRAINER_CAMPER_ZACKARY		Silver Wind, weak; reading 2.3
@@ -56,7 +56,6 @@ ITEM_NONE	0	prize	Maylene	MAP_HEADER_VEILSTONE_CITY_PRIZE_EXCHANGE	GameCornerPri
 ITEM_PUNCHING_GLOVE	1	trainer	Maylene	MAP_HEADER_CAFE			TRAINER_WAITRESS_KATI		held item; reading 2.3
 ITEM_TM34	1	trainer	Maylene	MAP_HEADER_CAFE			TRAINER_COLLECTOR_EDWIN		Shock Wave, weak; reading 2.3
 ITEM_TM32	2	trainer	Maylene	MAP_HEADER_GAME_CORNER		ITEM_TM64	TRAINER_GAME_CORNER_CHALLENGER		Zen Headbutt, utility; in place of the gift for ten straight bonus rounds (ITEM_TM64), a new optional trainer
-ITEM_ASSAULT_VEST	1	trainer	Maylene	MAP_HEADER_ROUTE_209			TRAINER_YOUNG_COUPLE_TY_AND_SUE		held item; reading 2.5
 ITEM_SILK_SCARF	1	trainer	Maylene	MAP_HEADER_ROUTE_209			TRAINER_JOGGER_RAUL		held item; reading 2.3
 ITEM_SAFETY_GOGGLES	1	trainer	Maylene	MAP_HEADER_ROUTE_210_SOUTH			TRAINER_BREEDER_KAHLIL		held item; reading 2.4
 ITEM_TM10	1	trainer	Maylene	MAP_HEADER_ROUTE_210_SOUTH			TRAINER_JOGGER_WYATT		Hidden Power, weak; reading 2.3
@@ -82,7 +81,6 @@ ITEM_TM73	1	prize	Wake	MAP_HEADER_VEILSTONE_CITY_PRIZE_EXCHANGE	GameCornerPrizes
 ITEM_TM82	2	prize	Wake	MAP_HEADER_VEILSTONE_CITY_PRIZE_EXCHANGE	GameCornerPrizes	ITEM_TM27		4	Bounce, utility; bought once, from 4 badges, giving 2
 ITEM_TM91	2	prize	Wake	MAP_HEADER_VEILSTONE_CITY_PRIZE_EXCHANGE	GameCornerPrizes	ITEM_TM68		4	Flash Cannon, utility; bought once, from 4 badges, giving 2
 ITEM_TM72	1	trainer	Wake	MAP_HEADER_ROUTE_212_NORTH			TRAINER_LADY_MELISSA		Avalanche, weak; reading 2.3
-ITEM_WEAKNESS_POLICY	1	trainer	Wake	MAP_HEADER_ROUTE_212_SOUTH			TRAINER_SCIENTIST_SHAUN		held item; reading 3.2
 ITEM_WIDE_LENS	1	trainer	Wake	MAP_HEADER_ROUTE_212_SOUTH			TRAINER_FISHERMAN_JOSH		held item; reading 3.4
 ITEM_COVERT_CLOAK	1	trainer	Wake	MAP_HEADER_ROUTE_213			TRAINER_FISHERMAN_KENNETH		held item; reading 3.2
 ITEM_TM80	2	ball	Byron	MAP_HEADER_CANALAVE_CITY		ITEM_TM89			Rock Slide, utility; a TM place today (ITEM_TM89)
@@ -113,8 +111,6 @@ ITEM_TM71	1	mart	Byron	MAP_HEADER_VEILSTONE_STORE_3F	MART_SPECIALTIES_ID_VEILSTO
 ITEM_TM77	1	mart	Byron	MAP_HEADER_VEILSTONE_STORE_3F	MART_SPECIALTIES_ID_VEILSTONE_3F_UP	ITEM_TM33		5	Foul Play, strong; bought once, from 5 badges, giving 1
 ITEM_TM07	1	prize	Byron	MAP_HEADER_VEILSTONE_CITY_PRIZE_EXCHANGE	GameCornerPrizes	ITEM_TM32		5	Curse, strong; bought once, from 5 badges, giving 1
 ITEM_TM24	1	prize	Byron	MAP_HEADER_VEILSTONE_CITY_PRIZE_EXCHANGE	GameCornerPrizes	ITEM_TM90		5	Thunderbolt, strong; bought once, from 5 badges, giving 1
-ITEM_EJECT_BUTTON	1	trainer	Byron	MAP_HEADER_ROUTE_219			TRAINER_TUBER_TRENTON		held item; reading 2.9
-ITEM_RED_CARD	1	trainer	Byron	MAP_HEADER_ROUTE_219			TRAINER_TUBER_MARIEL		held item; reading 2.8
 ITEM_MIRROR_HERB	1	trainer	Byron	MAP_HEADER_ROUTE_220			TRAINER_SWIMMER_JESSICA		held item; reading 2.7
 ITEM_ZOOM_LENS	1	trainer	Byron	MAP_HEADER_ROUTE_220			TRAINER_SWIMMER_ADRIAN		held item; reading 2.7
 ITEM_CLEAR_AMULET	1	trainer	Byron	MAP_HEADER_ROUTE_221			TRAINER_FISHERMAN_CORY		held item; reading 2.7
@@ -149,20 +145,24 @@ ITEM_TM14	1	ball	Galactic	MAP_HEADER_ROUTE_226		ITEM_TM53			Blizzard, strong; a 
 ITEM_TM38	1	ball	Galactic	MAP_HEADER_ROUTE_228		ITEM_TM37			Fire Blast, strong; a TM place today (ITEM_TM37)
 ITEM_TM50	1	ball	Galactic	MAP_HEADER_STARK_MOUNTAIN_ROOM_1		ITEM_ESCAPE_ROPE			Overheat, strong; a ball that holds ITEM_ESCAPE_ROPE today
 ITEM_TM01	1	ball	Galactic	MAP_HEADER_STARK_MOUNTAIN_ROOM_2		ITEM_TM50			Hydro Pump, strong; a TM place today (ITEM_TM50)
+ITEM_TM21	1	gift	Galactic	MAP_HEADER_ROUTE_225		ITEM_TM21			Aura Sphere; Battle Girl Nima and Dragon Tamer Blaise, a double (TRAINER_DUMMY_151 and 152), gone once the split's boss is beaten (Ian, 2026-12-25)
+ITEM_TM70	1	gift	Galactic	MAP_HEADER_ROUTE_225		ITEM_TM70			Outrage; Battle Girl Nima and Dragon Tamer Blaise, a double (TRAINER_DUMMY_151 and 152), gone once the split's boss is beaten (Ian, 2026-12-25)
+ITEM_ABILITY_PATCH	1	gift	Galactic	MAP_HEADER_ROUTE_228		ITEM_ABILITY_PATCH			Scientist Janus (TRAINER_DUMMY_150); the game's one Ability Patch, gone once the split's boss is beaten (Ian, 2026-12-25)
+ITEM_ASSAULT_VEST	1	gift	Galactic	MAP_HEADER_ROUTE_229		ITEM_ASSAULT_VEST			Cowgirl Jo and Rancher Hank, a double (TRAINER_DUMMY_156 and 157), gone once the split's boss is beaten (Ian, 2026-12-25)
 ITEM_TM25	1	gift	Galactic	MAP_HEADER_SURVIVAL_AREA_SOUTH_HOUSE		ITEM_TM42			Thunder, strong; a TM place today (ITEM_TM42)
-ITEM_TM21	1	trainer	Galactic	MAP_HEADER_ROUTE_225			TRAINER_ACE_TRAINER_DEANNA		Aura Sphere, strong; an optional trainer late in the game; reading 3.2
 ITEM_TM27	1	trainer	Galactic	MAP_HEADER_ROUTE_225			TRAINER_ACE_TRAINER_QUINN		Return, strong; an optional trainer late in the game; reading 3.2
-ITEM_TM70	1	trainer	Galactic	MAP_HEADER_ROUTE_225			TRAINER_ACE_TRAINER_DEANNA		Outrage, strong since the rework (140, one turn, half as recoil): one copy, a second reward from Ace Trainer Deanna in Galactic's split, the first its power allows (Ian, 2026-10-07)
 ITEM_TM86	2	trainer	Galactic	MAP_HEADER_ROUTE_226			TRAINER_BIRD_KEEPER_GENEVA		Grass Knot, utility; an optional trainer late in the game; reading 2.8
 ITEM_TM87	1	trainer	Galactic	MAP_HEADER_ROUTE_227			TRAINER_ACE_TRAINER_MIKAYLA		Swagger, strong; an optional trainer late in the game; reading 2.7
-ITEM_ABILITY_PATCH	1	trainer	Galactic	MAP_HEADER_ROUTE_228			TRAINER_ACE_TRAINER_JOSE		the game's one Ability Patch, a second reward from a six-Pokemon optional fight (Ian, 2026-10-13: in the Battle Zone)
 ITEM_TM64	1	trainer	Galactic	MAP_HEADER_ROUTE_228			TRAINER_ACE_TRAINER_JOSE		Play Rough, strong; an optional trainer late in the game; reading 3.2
 ITEM_TM60	2	trainer	Galactic	MAP_HEADER_ROUTE_229			TRAINER_RANGER_DESHAWN		Drain Punch, utility; an optional trainer late in the game; reading 2.9
 ITEM_TM92	2	trainer	Galactic	MAP_HEADER_ROUTE_229			TRAINER_ACE_TRAINER_DANA		Trick Room, utility; an optional trainer late in the game; reading 2.7
 ITEM_HM07	1	trainer	Galactic	MAP_HEADER_ROUTE_230			TRAINER_SWIMMER_SAM		Waterfall, strong; an optional trainer late in the game; reading 3.0
 ITEM_TM36	1	trainer	Galactic	MAP_HEADER_ROUTE_230			TRAINER_SWIMMER_MALLORY		Sludge Bomb, strong; an optional trainer late in the game; reading 3.1
+ITEM_EJECT_BUTTON	1	gift	Volkner	MAP_HEADER_ROUTE_222		ITEM_EJECT_BUTTON			Clown Bingo, the circus's first act (TRAINER_DUMMY_158), gone once the split's boss is beaten (Ian, 2026-12-25)
+ITEM_RED_CARD	1	gift	Volkner	MAP_HEADER_ROUTE_222		ITEM_RED_CARD			Psychic Orsino, the circus's second act (TRAINER_DUMMY_165), gone once the split's boss is beaten (Ian, 2026-12-25)
 ITEM_TM08	1	gift	Volkner	MAP_HEADER_ROUTE_222		ITEM_TM56			Bulk Up, strong; a TM place today (ITEM_TM56)
 ITEM_TM19	2	gift	Volkner	MAP_HEADER_SUNYSHORE_CITY		ITEM_HM07			Giga Drain, utility; a TM place today (ITEM_HM07)
+ITEM_WEAKNESS_POLICY	1	gift	Volkner	MAP_HEADER_SUNYSHORE_CITY		ITEM_WEAKNESS_POLICY			Gentleman Percy (TRAINER_DUMMY_149), gone once the split's boss is beaten (Ian, 2026-12-25)
 ITEM_TM74	2	gift	Volkner	MAP_HEADER_SUNYSHORE_CITY_GYM_ROOM_3		ITEM_TM57			Gyro Ball, utility; a TM place today (ITEM_TM57)
 ITEM_FLAME_ORB	1	trainer	Volkner	MAP_HEADER_ROUTE_222			TRAINER_RICH_BOY_TREY		held item, for his Luxray's line, which has Guts (Ian, 2026-12-22: late game)
 ITEM_PIXIE_PLATE	1	trainer	Volkner	MAP_HEADER_ROUTE_222			TRAINER_BEAUTY_NICOLA		held item; reading 2.3
