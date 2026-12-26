@@ -250,6 +250,10 @@ class Runner:
     def __init__(self, build=BUILD, workdir="/tmp"):
         os.environ.setdefault("SDL_VIDEODRIVER", "dummy")
         os.environ.setdefault("SDL_AUDIODRIVER", "dummy")
+        # Every state the emulator loads counts as one more user of the sound,
+        # and its library stops the program at 255 of them. A sweep loads more
+        # than that, and a player that dies takes its battle with it.
+        os.environ.setdefault("SDL_ASSERT", "always_ignore")
         from desmume.emulator import DeSmuME
 
         xmap = (Path(build) / "main.nef.xMAP").read_text(errors="replace")
