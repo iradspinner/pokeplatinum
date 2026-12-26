@@ -14,7 +14,8 @@ Windows path is taken as WSL sees it: G:\\PokeROMs\\x.sav is /mnt/g/PokeROMs/x.s
 and \\\\wsl.localhost\\Ubuntu\\home\\ian\\x.sav is /home/ian/x.sav.
 
 The file is only ever read, whole, in one call; it is never written, locked
-or held open. A save on the Linux filesystem is watched with inotify, which
+or held open. Each save read is also copied into its step of the run, in a
+folder beside it (savecopies.py). A save on the Linux filesystem is watched with inotify, which
 sees a write through WSL's file server as it closes. A save under /mnt, a
 Windows drive, is polled for its modification time every few seconds instead,
 since inotify sees nothing written from the Windows side. Either way the file
@@ -31,6 +32,7 @@ import struct
 import threading
 import time
 
+from . import savecopies
 from . import savefile
 
 POLL_SECONDS = 3            # a Windows drive, or the fallback when inotify is missing
@@ -208,6 +210,11 @@ class Watcher:
             self._seen = (st.st_mtime_ns, st.st_size)
             self.state.update(seq=self.state["seq"] + 1, mtime=st.st_mtime, read_at=time.time(),
                               error=None)
+        try:
+            savecopies.keep(data, save, path)
+        except OSError as exc:              # a full or read-only folder must not stop the watch
+            with self._lock:
+                self.state["error"] = f"the save was read, but not copied: {exc.strerror or exc}"
         return True
 
     # -- the thread -------------------------------------------------------------
