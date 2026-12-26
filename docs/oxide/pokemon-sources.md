@@ -47,7 +47,7 @@ replace a slot:
 | 6, 7 | `daily_encounters` (Trophy Garden) or the Great Marsh daily | National Dex, or a running Safari Game |
 | 8, 9 | `ruby`..`leafgreen` | National Dex and that GBA cartridge in the slot |
 
-169 rows across 33 locations, generated 2026-12-25.
+169 rows across 33 locations, generated 2026-12-26.
 
 ## Rows by method
 
@@ -349,7 +349,7 @@ replace a slot:
 
 | Species | Method | Level | Conditions | Origin | On pick-list | Source |
 |---|---|---|---|---|---|---|
-| Spiritomb | static battle | 25 | put an Odd Keystone in the Hallowed Tower, talk to 32 Underground players, then check the tower; once | vanilla | yes | `scripts_route_209.s` |
+| Spiritomb | static battle | 25 | put an Odd Keystone in the Hallowed Tower, then check the tower again (the script asks for a counter of 0 or more, so no Underground player is needed); once for each of the two Odd Keystones | vanilla | yes | `scripts_route_209.s` |
 
 ### Route 224
 

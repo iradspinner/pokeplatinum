@@ -39,10 +39,10 @@ OTHER_WAY = {"up": "down", "down": "up", "left": "right", "right": "left"}
 
 
 @functools.lru_cache(maxsize=None)
-def symbol(name):
-    """Where this build keeps a variable, from the linker's map."""
+def symbol(name, section=r"\.bss"):
+    """Where this build keeps a variable or a function, from the linker's map."""
     with open(os.path.join(save_budget.BUILD, "main.nef.xMAP"), encoding="latin-1") as f:
-        return int(re.search(rf"^\s*([0-9A-F]{{8}}) \S+ \.bss\s+{name}\b", f.read(), re.M).group(1), 16)
+        return int(re.search(rf"^\s*([0-9A-F]{{8}}) \S+ {section}\s+{name}\b", f.read(), re.M).group(1), 16)
 
 
 @functools.lru_cache(maxsize=1)
@@ -258,13 +258,27 @@ class Game:
                                                      livegame.FACING[ram.get(at + livegame.OBJECT_FACING, "i") & 3])
         return out
 
-    def player(self, field):
-        """A word of the player's own map object."""
+    def person(self, local):
+        """Where somebody's map object is in memory, by their local id."""
         ram = self.ram()
         manager = ram.get(ram.get(symbol("sFieldSystem"), "I") + FIELD_OBJECTS, "I")
         first = ram.get(manager + MANAGER_OBJECTS, "I")
-        return next((ram.get(at + field, "I") for at in range(first, first + 80 * OBJECT_SIZE, OBJECT_SIZE)
-                     if ram.get(at, "I") & 1 and ram.get(at + OBJECT_ID, "I") == 255), None)
+        return next((at for at in range(first, first + 80 * OBJECT_SIZE, OBJECT_SIZE)
+                     if ram.get(at, "I") & 1 and ram.get(at + OBJECT_ID, "I") == local), None)
+
+    def player(self, field):
+        """A word of the player's own map object."""
+        at = self.person(255)
+        return at and self.ram().get(at + field, "I")
+
+    def lift(self, local):
+        """Puts the player on the same floor as somebody, where one tile has two."""
+        me, them, y = self.person(255), self.person(local), livegame.OBJECT_X + 4
+        memory = self.emu.memory.unsigned
+        for field in (y - 12, y, y + 12):           # MapObject.yPrev, .y and .pos.y
+            for i in range(4):
+                memory[me + field + i] = memory.read_byte(them + field + i)
+        self.run(10)
 
     def followers(self):
         """Local ids of partners walking behind the player, who step aside."""
@@ -334,15 +348,26 @@ class Game:
         self.emu.memory.unsigned[self._at(writer.ENCOUNTERS, layout.offsets()["SpecialEncounter.repelSteps"])] = steps
 
     def settle(self, frames=600):
-        """Runs until the player is free, or gives up. True when free."""
-        for _ in range(frames // 10):
+        """Runs until the player is free, or gives up. True when free. A player
+        stuck in Route 212's deep mud turns left and right to climb out of it."""
+        for i in range(frames // 10):
             if self.free():
                 return True
+            if self.in_mud():
+                self.press(("left", "right")[i % 2], hold=2, after=0)
             self.run(10)
         return self.free()
 
+    def in_mud(self):
+        ram = self.ram()
+        field = ram.get(symbol("sFieldSystem"), "I")
+        task = field and ram.get(field + livegame.FS_TASK, "I")
+        return bool(task) and ram.get(task + 4, "I") & ~1 == symbol("FieldTask_StuckInDeepMud", r"\.text")
+
     def step(self, way, run=False):
-        """One tile. False when something stood in the way or took over."""
+        """One tile. False when something stood in the way or took over. The
+        Cycling Road rolls down whoever lets go, so there the next step
+        follows at once."""
         from desmume.controls import Keys, keymask
         before, mask = self.where(), keymask(getattr(Keys, "KEY_" + way.upper()))
         mask |= keymask(Keys.KEY_B) if run else 0
@@ -356,7 +381,8 @@ class Game:
             if not self.free():
                 break
         self.emu.input.keypad_rm_key(mask)
-        self.run(8 if run else 16)
+        if not (moved and self.flag("FLAG_ON_CYCLING_ROAD")):
+            self.run(8 if run else 16)
         return moved
 
     def walk(self, *ways):

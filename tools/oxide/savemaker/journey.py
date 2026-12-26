@@ -72,6 +72,11 @@ class Oracle(story.World):
             self.left = self.state()            # what the map ahead does by itself is not this script's doing
         super().arrive(header)
 
+    def _command(self, c, n, v, a):
+        super()._command(c, n, v, a)
+        if c == "PlayBoatCutscene":
+            self.arrive(self.index.consts.name("header", v("mapID")))
+
     def ask(self, number, at):
         """(what a script would change, the map it would end on), changing
         nothing. `wins` then says whether it would record a win that is wanted."""
@@ -101,6 +106,9 @@ class Walk(Road):
         self.able, self.field.can, self.sent = frozenset(can), set(can), collections.Counter()
 
     def busy(self):
+        if self.game.in_mud():
+            self.game.settle()
+            return                              # held, and not sent back
         fights = len(self.fights)
         super().busy()
         if len(self.fights) == fights and self.game.free():
@@ -160,6 +168,9 @@ class Journey:
             self.say("the test team takes the place of the player's own")
         self.poke(at + 8, b"".join(self.team))
         game.emu.memory.write_long(at + 4, max(held, len(self.team)))
+        if game.count("ITEM_BICYCLE"):              # on the Y button, where Road.ride looks for it
+            game.emu.memory.write_long(game._at(writer.BAG, layout.offsets()["Bag.registeredItem"]),
+                                       savefile._tables()["items"].index("ITEM_BICYCLE"))
 
     def poke(self, at, raw):
         raw += bytes(-len(raw) % 4)
@@ -339,7 +350,7 @@ class Journey:
         moved = {tuple(at[:2]): people[i]["id"] for i, at in self.game.objects().items()
                  if i < len(people) and people[i]["trainer_type"] != "TRAINER_TYPE_NONE"
                  and "WALK" not in people[i]["movement_type"] and at[:2] != (people[i]["x"], people[i]["z"])}
-        close = [t for t in moved if abs(t[0] - here[0]) + abs(t[1] - here[1]) == 1]
+        close = [t for t in moved if abs(t[0] - here[0]) + abs(t[1] - here[1]) <= 2]
         if not close or self.corks[name] > 1:
             return False
         for there, _, how in self.ways(name, here):
@@ -481,7 +492,8 @@ class Journey:
                 continue
             x, z = there[i][:2]
             self.oracle.ask(people[i]["script"], (x, z + 1))
-            spots = [((x + dx, z + dz), OTHER[way]) for way, (dx, dz) in sorted(STEP.items(), key=lambda s: s[0] != there[i][2])
+            faces = {"north": "up", "south": "down", "west": "left", "east": "right"}[there[i][2]]
+            spots = [((x + dx, z + dz), OTHER[way]) for way, (dx, dz) in sorted(STEP.items(), key=lambda s: s[0] != faces)
                      if field.standable((x + dx, z + dz))]
             if self.oracle.wins and spots:
                 (spot, way), who = spots[0], self.called(world.events(name), (kind, i))
@@ -490,6 +502,7 @@ class Journey:
                 self.say(f"carried over the puzzle of {name.lower()}, from {game.where()[1:]} to {who} at {spot}")
                 self.save()
                 self.open(self.moved(self.export(), name, *spot, way))
+                game.lift(i)
                 return True
         return False
 

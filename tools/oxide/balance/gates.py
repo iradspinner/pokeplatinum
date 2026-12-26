@@ -22,8 +22,9 @@ A gift's split is the latest of three things:
 3. The checks the script makes on the way to the give, each taken branch
    or fall-through read as a requirement:
    a. post-game: the Arceus event's variable, the game-completed flag, and
-      the commands that read the National Dex or the League's victories,
-      all zero before the Hall of Fame. A branch zero cannot take needs
+      the commands that read either Pokedex as finished or the League's
+      victories, all zero before the Hall of Fame. (Not the National Dex
+      itself: Rowan gives it with the Pokedex.) A branch zero cannot take needs
       the post-game (POST_GAME_VARS, POST_GAME_FLAGS, POST_GAME_COMMANDS).
    b. a flag set (or, for one set at a new game, cleared): the earliest
       split a script on a map sets (clears) it in.
@@ -70,10 +71,11 @@ POST_GAME_VARS = {
 }
 POST_GAME_FLAGS = {"FLAG_GAME_COMPLETED"}   # set as the Hall of Fame closes
 # Commands that write a post-game fact into their variable operand: which
-# operand is the destination.
-POST_GAME_COMMANDS = {"GetNationalDexEnabled": 0, "CheckGameCompleted": 0,
-                      "CheckNationalDex": 0, "CheckNationalDexCompleted": 0,
-                      "GetLeagueVictories": 0, "GetSetNationalDexEnabled": 1}
+# operand is the destination. The National Dex is not among them: Rowan's lab
+# turns it on with the Pokedex itself, so a script that asks for it says yes
+# from the first split on (Byron's Metal Coat on Iron Island).
+POST_GAME_COMMANDS = {"CheckGameCompleted": 0, "CheckNationalDexCompleted": 0,
+                      "GetLeagueVictories": 0}
 
 # Each badge's gym, by the badge's name in generated/badges.txt. The ids keep
 # Diamond and Pearl's gym order, so Fantina's Relic Badge is 4, after Wake's.
@@ -553,7 +555,15 @@ def _object_gate(header, flag):
     starts = key in _sites()["new_game"] or _set_on_load(header, key)
     if not starts:
         return 0
-    found = _guarded(("show", key), lambda: _earliest(_sites()["clear"].get(key, ())))
+    clears = _sites()["clear"].get(key, ())
+    if str(flag).startswith("FLAG_MAP_LOCAL_"):
+        # A map-local flag is emptied on every way into a map, so another
+        # map's clear shows nothing here. With none of its own, the object
+        # stands from the first visit and the flag only takes it away later
+        # (the trainers who leave once their split's boss is beaten).
+        own = splits.headers()[header].get("scriptsArchiveID")
+        clears = [c for c in clears if c[0] == own]
+    found = _guarded(("show", key), lambda: _earliest(clears))
     return 0 if found is None else found
 
 
@@ -660,7 +670,9 @@ def reachable_map(header):
                 usable = True
     if usable:
         return True
-    return not (dead or header.startswith("UNUSED_"))
+    # Diamond and Pearl's Hearthome Gym is still in the tree, a ring of rooms
+    # whose doors lead only to one another.
+    return not (dead or header.startswith("UNUSED_") or "_DP_GYM_" in header)
 
 
 @functools.lru_cache(maxsize=None)
