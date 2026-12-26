@@ -18,7 +18,9 @@ where the encounter tables put each catch. Lines go to a folder of their
 own, removed at the end. About a minute.
 """
 import collections
+import json
 import math
+import os
 import random
 import shutil
 import sys
@@ -475,6 +477,44 @@ def check_branch(results):
                     same, f"{len(keys)} Pokemon"))
 
 
+def check_test_trainer(results):
+    """The Test Trainer (testtrainer.py) in a fight's place: the battle takes
+    its team as it stands and keeps it, so a later edit changes only the next
+    battle; the calculator's Fight button finds the place by itself."""
+    from . import calc_trainers as ct, testtrainer
+    root = lt.bdata.ROOT
+    testtrainer.copy(root, "leader_gardenia")
+    recs, TEST = setup()["records"], ct.TEST_BRANCH
+    here = lt.prepare_fight("gardenia", recs)
+    there = lt.prepare_fight("gardenia", recs, TEST, lt.test_team(TEST))
+    species = lambda line: [m.species for m in line.node(0).b.b.mons]
+    results.append(("the Test Trainer on a copy of Gardenia's team fights as Gardenia does",
+                    here["variants"][0][1] == there["variants"][0][1] and all(
+                        here["st"]["pokemon"][a] == there["st"]["pokemon"][b]
+                        for a, b in zip(here["variants"][0][0], there["variants"][0][0])), ""))
+    team = testtrainer.state(root)["data"]
+    team["party"] = team["party"][:2]
+    testtrainer.save(root, team)
+    party = [{"species": r["species"], "level": r["level"], "nature": r["nature"], "ability": r["ability"],
+              "moves": r["moves"], "ivs": r["ivs"], "evs": r["evs"]} for r in recs]
+    made = lt.setup_from_calc({"party": party, "trainer": {"tr_id": ct.TEST_ID}})
+    line = lt.Line(made, name="test-trainer")
+    team["party"] = team["party"][:1]
+    testtrainer.save(root, team)
+    replayed = lt.Line(json.loads(json.dumps(line.setup)), name="test-trainer-again")
+    fresh = lt.Line(dict(line.setup, test_team=lt.test_team(TEST)), name="test-trainer-fresh")
+    results.append(("a battle keeps the team it began with, and the next one takes the edit",
+                    made["fight"] == "gardenia" and len(species(line)) == 2 and species(replayed) == species(line)
+                    and len(species(fresh)) == 1, f"{species(line)} then {species(fresh)}"))
+    testtrainer.save(root, dict(team, party=team["party"] * 2, double_battle=True))
+    try:
+        lt.test_team(TEST)
+        doubles = "played"
+    except lt.Refused as exc:
+        doubles = str(exc)
+    results.append(("a double battle is refused with its reason", "singles only" in doubles, doubles))
+
+
 def check_full_box(results):
     """A blind trial's box is the reading's catches with what the reading
     leaves out: every stone and held-item evolution in reach by the split,
@@ -757,6 +797,7 @@ def check_blind(results):
 def main():
     folder = tempfile.mkdtemp(prefix="oxide-lines-test-")
     lt.LINES = folder
+    os.environ["OXIDEX_TEST_TRAINER"] = os.path.join(folder, "test-trainer.json")
     lt.install()
     results = []
     try:
@@ -773,6 +814,7 @@ def main():
         check_calc_route(results, line)
         check_account(results, line)
         check_branch(results)
+        check_test_trainer(results)
         check_blind(results)
         check_full_box(results)
         check_weights(results)

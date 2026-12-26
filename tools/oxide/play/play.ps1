@@ -3,7 +3,8 @@
 # monitor:
 #
 #   1. in WSL, the OxiDex server and the battle recorder (services.sh);
-#   2. melonDS, with no ROM: he opens his own, as he always has;
+#   2. melonDS, with the ROM whose save the OxiDex watches, so it is always the
+#      one his run is on (Ian, 2026-12-26: its recent list put an older one first);
 #   3. OxiDex Live in a Chrome window of its own, with no tabs or address bar.
 #
 # Safe to run again at any time: whatever is running is left running, and the
@@ -22,6 +23,7 @@ param(
     [string]$Chrome = "$env:ProgramFiles\Google\Chrome\Application\chrome.exe",
     [string]$Distro = "Ubuntu",
     [string]$Services = "/home/ian/pokeplatinum/.claude/worktrees/ian-tool/tools/oxide/play/services.sh",
+    [string]$Settings = "/home/ian/.config/oxidex/settings.json",
     [string]$Site = "http://localhost:8765"
 )
 $ErrorActionPreference = "Stop"
@@ -125,6 +127,42 @@ function Start-Services {
     Start-Process wsl.exe -ArgumentList "-d", $Distro, "--", "bash", $Services -WindowStyle Minimized
 }
 
+# A path in WSL as Windows programs open it, in the form melonDS's own list has.
+function Get-WindowsPath($path) {
+    if ($path -match "^/mnt/([a-z])/(.*)$") { return "$($Matches[1].ToUpper()):/$($Matches[2])" }
+    "//wsl`$/$Distro$path"
+}
+
+# The ROM to play, and anything he should know about it. A landing leaves the save
+# of the ROM to play in the OxiDex's settings, and a save is named after its ROM,
+# so a new ROM needs no change here. Both files must be there: without its save,
+# melonDS would start a new game.
+function Get-Rom {
+    $save = $null
+    try { $save = ((& wsl.exe -d $Distro -- cat $Settings) -join "`n" | ConvertFrom-Json).save_path } catch { }
+    if (-not $save) { return @{ Problem = "The OxiDex watches no save, so melonDS was opened without a game." } }
+    $file = Get-WindowsPath $save
+    $rom = $file -replace "\.sav$", ".nds"
+    $name = Split-Path $rom -Leaf
+    if (-not (Test-Path -LiteralPath $file) -or -not (Test-Path -LiteralPath $rom)) {
+        return @{ Problem = "$name or its save is missing, so melonDS was opened without a game." }
+    }
+    # A later save under another ROM means he last played that one.
+    $last = Get-ChildItem -LiteralPath (Split-Path $file) -Filter "pokeplatinum-oxide-*.sav" |
+        Where-Object { $_.Name -notmatch "testkit" } | Sort-Object LastWriteTime | Select-Object -Last 1
+    $found = @{ Path = $rom }
+    if ($last -and $last.LastWriteTime -gt (Get-Item -LiteralPath $file).LastWriteTime.AddMinutes(1)) {
+        $found.Problem = "$name is open, but you saved later in $($last.BaseName). If your run is on that one, don't save here: ask Claude to move the save over."
+    }
+    $found
+}
+
+function Start-Melon($rom) {
+    $start = @{ FilePath = $Melon; WorkingDirectory = (Split-Path $Melon) }
+    if ($rom) { $start.ArgumentList = "`"$rom`"" }
+    Start-Process @start
+}
+
 function Show-Problem($text) {
     # 48 is the warning sign, 4096 keeps it in front of the game.
     (New-Object -ComObject WScript.Shell).Popup($text, 0, "Play Platinum Oxide", 48 + 4096) | Out-Null
@@ -142,9 +180,11 @@ function Start-Play {
     $running = Test-Services
     $melonUp = [bool](Get-Process melonDS -ErrorAction SilentlyContinue)
     $liveUp = [bool](Find-Window "chrome" $LiveTitle)
+    $rom = if ($melonUp) { @{} } else { Get-Rom }
     if ($Plan) {
         "OxiDex and recorder: $(if ($running) { 'both running, left alone' } else { 'would start what is missing' })"
-        "melonDS: $(if ($melonUp) { 'running, left alone' } else { "would start $Melon" })"
+        "melonDS: $(if ($melonUp) { 'running, left alone' } else { "would start $Melon with $(if ($rom.Path) { $rom.Path } else { 'no game' })" })"
+        if ($rom.Problem) { "Message: $($rom.Problem)" }
         "OxiDex Live: $(if ($liveUp) { 'open' } else { 'would open in its own Chrome window' })"
         "OxiDex Live goes to x, y, width, height: $($places.Live -join ', ')"
         "melonDS goes to x, y, width, height: $($places.Melon -join ', ')"
@@ -153,7 +193,10 @@ function Start-Play {
 
     if (-not $running) { Start-Services }
     if (-not $melonUp) {
-        if (Test-Path $Melon) { Start-Process $Melon -WorkingDirectory (Split-Path $Melon) }
+        if (Test-Path $Melon) {
+            Start-Melon $rom.Path
+            if ($rom.Problem) { $problems += $rom.Problem }
+        }
         else { $problems += "melonDS is not at $Melon." }
     }
 
