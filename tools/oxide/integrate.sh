@@ -17,8 +17,8 @@
 #      checked out) that is not already an ancestor of `oxide`. A conflict in
 #      docs/oxide/tracker.md is resolved block by block: the encounter track's
 #      paragraph takes that track's side, and any other block stops the merge.
-#      Findings-log appends in the design doc keep both sides. Any other
-#      conflict aborts the merge and stops.
+#      Findings-log appends keep both sides. Any other conflict aborts the
+#      merge and stops.
 #   4. Verification: the restart check-list from the tracker plus the encounter
 #      tool's tests. Each check reports pass or fail; the script keeps going so
 #      the summary is complete, and exits non-zero if any failed.
@@ -326,9 +326,10 @@ resolve_tracker() {
 
 # The findings log and the design doc each conflict in one routine way. Two
 # branches append to the findings log, and the right answer is to keep both
-# entries in order. Two branches bump the version line at the top of the design
-# doc, and there keeping both would leave two version lines, so the higher
-# version wins. Any other block fails with the block printed. $1 is the
+# entries in order; since 2026-12-26 git does that by itself (merge=union in
+# .gitattributes), so a block reaches this only on an older checkout. Two
+# branches bump the version line at the top of the design doc, and there keeping
+# both would leave two version lines, so the higher version wins. Any other block fails with the block printed. $1 is the
 # conflicted file, $2 the branch.
 resolve_design_doc() {
     local inlog=0
@@ -627,16 +628,16 @@ if needed tools/oxide/scriptindex.py; then
     esac
 fi
 
-# The tracker holds open work only and every main-track session reads it in
-# full, so it is kept short: finished blocks move to tracker-archive.md. This
-# warns rather than fails when it passes 9,000 words (6,000 until Ian raised
-# it on 2026-10-03, after it was outgrown twice), so it cannot quietly
-# grow back to the 20,000 it reached before the 2026-09-23 cut.
-tracker_words="$(wc -w < docs/oxide/tracker.md)"
-if [ "$tracker_words" -gt 9000 ]; then
-    warn "tracker.md is $tracker_words words, over 9,000: move finished blocks to docs/oxide/tracker-archive.md"
+# Every thread reads the tracker's first page, from the top to its Scheduled
+# list, so that part is kept short: detail moves to its entry below and
+# finished blocks to tracker-archive.md. This warns, and does not fail, past
+# 1,000 words. Until 2026-12-26 it measured the whole file against 9,000, from
+# when every session read all of it.
+tracker_words="$(awk '/^\*\*Scheduled\*\*/ { exit } { print }' docs/oxide/tracker.md | wc -w)"
+if [ "$tracker_words" -gt 1000 ]; then
+    warn "the tracker's first page is $tracker_words words, over 1,000: move detail to its entry below, and finished blocks to docs/oxide/tracker-archive.md"
 else
-    echo "tracker.md is $tracker_words words (warns over 9,000)"
+    echo "the tracker's first page is $tracker_words words (warns over 1,000)"
 fi
 
 # Deferred instructions (Ian, 2026-10-01): each lives in the tracker's
@@ -644,6 +645,7 @@ fi
 # checked against today's state before it is done. An entry without its
 # reason, one past due, or a dated deferral anywhere else fails here.
 check "deferred instructions (deferred_check.py)" "$PY" tools/oxide/deferred_check.py
+CHECK_EXPECT="passed" check "deferred instructions, the check's own test" "$PY" tools/oxide/test_deferred_check.py
 settle
 
 # ---------------------------------------------------------------- 5. push, summary

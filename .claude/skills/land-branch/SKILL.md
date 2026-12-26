@@ -8,8 +8,11 @@ description: How a thread on Ian's PC lands a finished branch on `oxide`. Covers
 Nothing is pushed to `oxide` by hand: `merge-branch.sh` lands every branch, run
 by a thread on Ian's PC (in `~/pokeplatinum` inside WSL), one landing at a
 time, and only on Ian's yes for that work, which counts wherever in the project
-he gave it (Ian, 2026-12-24). A cloud thread cannot land, since the base ROM is only here. Each landing
-merges, builds the merged tree here (under a minute), runs the gate on that
+he gave it (Ian, 2026-12-24). A commit that only writes down his ruling carries
+its yes with it (Ian, 2026-12-26): fold it into that day's next landing, once
+you have checked that the diff touches only rules, docs and skills and says no
+more than the words it cites. A cloud thread cannot land, since the base ROM is
+only here. Each landing merges, builds the merged tree here (under a minute), runs the gate on that
 ROM, copies the ROM to `~/oxide-playtest` for Ian, and pushes only on a pass.
 The gate runs only the checks the landing can reach (Ian, 2026-10-13):
 about 20 seconds for docs alone, two to three minutes for one tool's suites,
@@ -22,11 +25,16 @@ asks.
 
 ## Before
 
-0. Judge the branch's effect on difficulty, by judgement, and put one line in
-   the landing's report: "Difficulty: not material" or "Difficulty:
-   material, <fights>". Stale scores never hold a landing (Ian, 2026-10-07).
-1. Read the branch's report and diff. A cloud branch gets the `cloud-job`
-   skill's review first. Check any claim you will repeat to Ian.
+0. If the branch changes the game, judge its effect on difficulty, by
+   judgement, and put one line in the landing's report: "Difficulty: not
+   material" or "Difficulty: material, <fights>". Stale scores never hold a
+   landing (Ian, 2026-10-07).
+1. Read the branch's report and diff, and check each claim the merge depends on
+   or that you will repeat to Ian. On a cloud engine branch that is the spare
+   bits and padding it used, the differences it registered, and anything touched
+   outside the job. The landing's base-ROM counts are then compared with the ones
+   the report predicted, since the cloud could not run them. Add `--full` when
+   the report predicts counts and the branch changed only tools.
 2. Pre-check the merge with `git merge-tree --write-tree origin/oxide
    origin/<branch>`, and compare it with a baseline, so you know which
    conflicts the branch brings and which already exist.
@@ -61,8 +69,9 @@ because the gate reads that tree; work in a worktree.
 ## When it stops
 
 - **A conflict at the merge**: resolve it, commit the merge, and rerun with
-  `--merged`. The tracker and the design doc conflict most; keep both sides'
-  current entries.
+  `--merged`. The tracker conflicts most: keep both sides' current entries, and
+  the branch's own ticks. A design doc conflict takes the higher version line.
+  The findings log merges by itself, keeping both sides (`.gitattributes`).
 - **A gate failure**: local `oxide` is merged but not pushed. Fix the
   failure on the branch, undo the local merge with `git
   reset --hard origin/oxide` in the main checkout, and land again. On
@@ -86,8 +95,11 @@ because the gate reads that tree; work in a worktree.
    minutes, and report `~/oxide-trials/goal3/quick.log`: the bosses that got
    harder or easier with their numbers, or that none moved. A landing that
    cannot change a fight reads nothing, and the log says so.
-5. Update the tracker's first page, and move a finished block to the
-   archive.
+5. If the landing changed open work, update the tracker's first page, and move a
+   finished block to the archive.
+6. Relay any VANILLA FIX to Ian on its own, apart from Oxide's own fixes. When
+   the OxiDex's calculator should follow an engine change, put that in the
+   tracker.
 
 ## Shortcuts
 

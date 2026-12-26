@@ -39,7 +39,7 @@ Write `docs/oxide/qa-review-<today>.md`. The file covers:
 
 Then put a trace in the tracker, editing only the tracker:
 
-- One line under "Waiting on Ian", or under the element or backlog item the range belongs to, points at the file.
+- One line under the element or backlog item the range belongs to points at the file. A finding that waits on Ian goes to the project chat at once.
 - Each open finding goes under the element it belongs to.
 - A finding that corrects a durable fact also gets an entry in `docs/oxide/findings-log.md`.
 

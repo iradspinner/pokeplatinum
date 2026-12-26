@@ -16,6 +16,10 @@ meson.build text eol=lf
 .gitignore text eol=lf
 
 *.md text eol=lf
+# Branches only add entries to the end of the findings log, so a merge keeps both
+# sides instead of stopping. Not for any other doc: where two branches change the
+# same line, this keeps both versions of it.
+/docs/oxide/findings-log.md merge=union
 *.lsf text eol=lf
 *.yml text eol=lf
 *.ini text eol=lf

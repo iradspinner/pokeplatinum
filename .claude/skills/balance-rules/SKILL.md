@@ -116,7 +116,8 @@ and how ordinary trainers climb through a split.
 - Move numbers, setup PP and the no-weather rule for the player are in
   `moves-and-learnsets.md`; they bind every learnset too.
 - **Every line learns something late** (2026-09-28): each final stage the
-  player can own gets at least one real level-up move at 61 or later.
+  player can own gets at least one real level-up move at about 61 or later
+  (estimate).
 - **Stone and item evolutions** (2026-09-28) get their own sparser list after
   evolving, never a copy of the pre-evolution's later moves, so evolving early
   still costs something. Evolution moves (a level-0 entry, learned on
@@ -136,8 +137,8 @@ and how ordinary trainers climb through a split.
   first and only attempt; nothing may assume a retry.
 - **How a fight is scored**: `fights.md` has the numbers and targets, and
   `docs/oxide/rulings-detail.md` the whole method. Beyond them: a gauntlet
-  section is meant to be won 60 percent of the time or more, and a no-healing
-  reading underrates one, because one team has to answer several fights. A
+  section is meant to be won about 60 percent of the time or more (estimate),
+  and a no-healing reading underrates one, because one team has to answer several fights. A
   faster-finish tie-break was built and left off (Ian, 2026-10-02): the network
   never sees exact ties. When a fight reads too hard, change the player's move
   pools first, since they are sparse in interesting options.
