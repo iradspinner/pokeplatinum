@@ -156,6 +156,16 @@ def a_short_play():
         again = [a for x in lines if x["fight"] == only[1] for a in (m["area"] for m in x["six"])
                  if a in [b for y in lines if y["run"] == x["run"] and y["fight"] == only[0] for b in y["fell"]]]
         check("and never fights again", not again)
+        # A six with a gap is filled up, and may then bring a member another way.
+        ok, n = [], next(i for i, f in enumerate(w.fights()) if f["slug"] == only[1])
+        w._JOB["paper"] = {n: w.kept(n)}
+        for r in state.values():
+            run = w.Run.of(r)
+            for k in range(1, len(run.last)):
+                run.last = run.last[k:]
+                opt = w.options(run, n, [n], False)
+                ok.append(set(opt["last"]) <= set(opt["keys"]))
+        check("the last six, filled up where it has a gap, is among what a run brings", all(ok), f"{len(ok)} sixes")
         x = next(x for x in lines if x["fight"] == "barry_2")
         done = sum(m.get("damage", 0) for m in x["work"])
         check("the work of a six adds up to the team it beat",

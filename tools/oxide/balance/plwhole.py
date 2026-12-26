@@ -781,8 +781,6 @@ def options(run, hard, ns, boss, planned=None):
     for k, row in zip(keys, M):
         a = st["pokemon"][k]["area"]
         beats[a] = max(beats[a], int((row[:len(row) // 2] > 0).sum()))
-    need = set(keep) if planned else {k for s in sixes for k in s} | set(last)
-    keep = [k for k in keep if k in need]
     # A run with fewer than six left, or a last six with a gap, is filled from
     # the sixes on paper.
     if last and len(last) < 6:
@@ -790,6 +788,8 @@ def options(run, hard, ns, boss, planned=None):
             if len(last) < 6 and slots.slot_of[k] not in {slots.slot_of[x] for x in last}:
                 last = tuple(last) + (k,)
         last = slots.team(last)
+    need = set(keep) if planned else {k for s in sixes for k in s} | set(last)
+    keep = [k for k in keep if k in need]
     return {"run": run.number, "keys": keep, "rec": {k: st["pokemon"][k] for k in keep},
             "moves": {k: st["moves"][k] for k in keep}, "pool": {k: st["pool" if planned else "moves"][k] for k in keep},
             "M": M[[at[k] for k in keep]], "copies": st["copies"],
