@@ -31,6 +31,9 @@ many of his Pokemon it costs, is the alpha run's to say.
   every battle opens as smoothly as before (one hung on 2026-09-30 while the
   feed was being read), and a trainer with several Pokemon and a double
   battle read right. The first five minutes and five battles passed.
+- [ ] **Saving is quick in melonDS** (2026-12-26). After a catch that goes to a
+  box, "Saving a lot of data" takes a second or two where it took about half a
+  minute, and the game loads that save after closing and opening it.
 - [ ] **OxiDex Live follows your run** (2026-12-22). With the page open while
   you play: the next fight changes a second or two after a win, for an
   ordinary trainer and for a gym leader; a picked-up ball leaves the item
