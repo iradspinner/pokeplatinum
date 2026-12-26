@@ -948,7 +948,9 @@ def practise(st, setup, practices):
     scorer joins them."""
     boss_keys, flags = pick._JOB["boss_keys"], pick._JOB["flags"]
     setup = setup._replace(lead=setup.lead or 0)
-    return pick.joined([pick.practised(st, boss_keys, flags, setup, i, 1, {}) for i in range(practices)])
+    # Told apart as the scorer tells them, where there are more than it joins.
+    proof = 4 * pick.BATCH if practices > pick.JOINED else 1
+    return pick.joined([pick.practised(st, boss_keys, flags, setup, i, proof, {}) for i in range(practices)])
 
 
 def player(st, setup, looks, practices=0, mine=None):
