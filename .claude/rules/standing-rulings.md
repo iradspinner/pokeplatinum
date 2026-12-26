@@ -1,6 +1,21 @@
 # Standing rulings from Ian
 
-Each is a standing instruction, stated as it holds today. Rulings about one
+Not everything Ian says is a ruling, and the rule files mark the difference
+(Ian, 2026-12-26):
+
+- **A ruling** is followed. Anything without a mark is taken as one, but ask him
+  about an unmarked number that reads like a guess.
+- **An estimate**, marked "(estimate)", is his feel for a number, often picked
+  from the options on a card, and it may move once he plays. Use it to get the
+  size right. Nothing is failed, blocked or changed only for missing it, and
+  nobody quotes it to him as a limit he set.
+- **Player reasoning**, marked "(player reasoning)", explains how a player
+  thinks. Use it to understand a choice or a reading. It forbids nothing.
+
+When recording something new he says, decide which of the three it is, and ask
+him if it could be a ruling or an estimate.
+
+Each ruling is a standing instruction, stated as it holds today. Rulings about one
 subject load on their own when a matching file is opened with the Read tool.
 Reading a file with `cat` or `sed`, or designing before any file is open, does
 not load them, so read the right one first:

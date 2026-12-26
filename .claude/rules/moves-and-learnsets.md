@@ -68,7 +68,7 @@ Where each line comes from is in `docs/oxide/rulings-detail.md`, "Abilities".
 
 ## Learnsets
 
-- **What a move is worth** to the player is what the Pokemon knows at capture
+- **What a move is worth** (player reasoning) is what the Pokemon knows at capture
   (the last four moves its list gives by its level, which can include moves
   below the catch level) plus what it learns by level-up afterwards.
   Relearner-only moves, an evolved form's level-1 moves among them, count for
@@ -85,9 +85,9 @@ Where each line comes from is in `docs/oxide/rulings-detail.md`, "Abilities".
   by power and effect), at the rung that fits the point in the game and the
   Pokemon, climbing a rung or two a split. Never take the strongest move a
   ceiling allows: Giga Drain is far too strong for Roark's split.
-- **Holding a Pokemon back is a real choice** (Ian, 2026-12-23): until its stone
-  or item turns up, as with Gallade, or past its evolution level. Never call a
-  move lost, or move it, before checking every such route, and keep an earlier
+- **Holding a Pokemon back is a real choice** (player reasoning; Ian,
+  2026-12-23): until its stone or item turns up, as with Gallade, or past its
+  evolution level. Never call a move lost, or move it, before checking every such route, and keep an earlier
   stage's better or sooner move as the reward for waiting. Gabite's Earthquake
   is at 66 on purpose: Garchomp for the Galactic split (cap 65), or a wait.
 - **Judge each learn level against the caps** (Ian, 2026-12-23), the honour caps
