@@ -23,7 +23,8 @@ watched save file, without the place.
 What neither the game nor the save keeps is written down here as it happens,
 in RUN_FILE: who fainted and to what, the gifts and shop goods taken, and the
 battles the game's 60-battle log has since dropped. A run is known by its
-trainer ids, so a new game starts a new page by itself.
+trainer ids, so a new game starts a new page by itself. The whole box as it
+stood before each trainer battle goes to fightcopies.py.
 
 Read-only towards the game: nothing here writes to it.
 """
@@ -48,6 +49,7 @@ from . import areaitems
 from . import battlelog
 from . import calc_trainers
 from . import dex
+from . import fightcopies
 from . import livegame
 from . import locations
 from . import model
@@ -617,6 +619,7 @@ class Companion:
         self._picked = set()    # pickup flags already seen set
         self._hp = {}
         self._foes, self._fought = (None, None, ()), float("-inf")
+        self.fights, self._fresh = fightcopies.Fights(), []
 
     # -- the notes ------------------------------------------------------------------
 
@@ -649,6 +652,7 @@ class Companion:
                     "trainer_a", "trainer_a_name", "trainer_b", "trainer_b_name", "turns", "result", "double",
                     "split", "player", "opponents")}))
         run["battles"] += reversed(fresh)       # oldest first
+        self._fresh = fresh[::-1]
         for b in fresh:
             for p in b["player"]:
                 k = p["ko_by"]
@@ -755,6 +759,28 @@ class Companion:
                                       "against": None, "by": "marked by hand", "at": _now(), "sure": True, "counts": True})
             self._write()
 
+    def _dead(self, run):
+        """The personalities of every Pokemon the run has lost."""
+        counted = {f["personality"] for f in run["faints"] if f["counts"]}
+        return (counted | {m["personality"] for m in _graveyard(self.sv.save)}) - set(run["spared"])
+
+    def _keep_fights(self, before, dead):
+        """The box before each trainer battle, and how the battle went. Only
+        the oldest battle the log has gained can have been fought from the
+        reading before, `before`, which `dead` goes with."""
+        path = savewatch.WATCHER.state["path"]
+        for b in self._fresh:
+            self.fights.ended(b, before, self.sv.save, path, _constants(b), _about(_constants(b)), dead)
+            before = None
+        self._fresh = []
+        battle = (self.live or {}).get("battle")
+        trainers = [c for c in (_constant(i) for i in (battle or {}).get("trainer_ids") or []) if c]
+        if trainers:
+            self.fights.opened(self.sv.data, self.sv.save, path, trainers, _about(trainers), self._dead(self.run()))
+            self.fights.turn(battle)
+        elif not battle:
+            self.fights.quiet()
+
     # -- reading --------------------------------------------------------------------
 
     def tick(self):
@@ -776,11 +802,13 @@ class Companion:
             self.at = live.get("at") or _now() if live else _saved_at(kept[3])
             key = hashlib.sha1(data).digest()
             try:
-                changed = False
+                changed, before, dead = False, None, set()
                 if key != self._seen:
                     sv = Save(data)
                     if self.sv and sv.key() != self.sv.key():
                         self._bag, self._hp = None, {}
+                    elif self.sv:
+                        before, dead = self.sv.data, self._dead(self.run())
                     self.sv, self._seen, self.error = sv, key, None
                     changed = self._note_battles()
                     if live:
@@ -789,6 +817,8 @@ class Companion:
                     changed |= self._note_faints()
                 if changed:
                     self._write()
+                if not self.error:
+                    self._keep_fights(before, dead)
             except savefile.SaveError as exc:
                 self.error = str(exc)
         return bool(live)
@@ -850,8 +880,7 @@ class Companion:
     def _view(self, caught):
         sv, run, live = self.sv, self.run(), self.live or {}
         who = sv.player
-        counted = {f["personality"] for f in run["faints"] if f["counts"]}
-        dead = (counted | {m["personality"] for m in _graveyard(sv.save)}) - set(run["spared"])
+        dead = self._dead(run)
         battle = live.get("battle")
         fighting = {m["personality"]: m for m in (battle or {}).get("player_party") or [] if m}
         cap = caps(sv)
@@ -876,7 +905,7 @@ class Companion:
                          if s in ("open", "passed") and f.get("optional") and f["split"] == split],
             "passed": [f["label"] for f, s in table if s == "passed" and not f.get("optional")],
             "won": sum(s == "won" for _f, s in table), "fights": len(table),
-            "place": None,
+            "place": None, "kept": self._kept(battle),
             "box": [mon_view(m, dead) for m in sv.save["boxes"]],
             "faints": list(reversed(run["faints"])),
             "frags": self._frags(run, dead),
@@ -894,6 +923,15 @@ class Companion:
                 "checks": self._checks_here(zone, split)}
         out["notes"] = self._notes(run, battle, out["place"], split)
         return out
+
+    def _kept(self, battle):
+        """What the page says of the box kept before each fight: nothing about
+        what was made of it, which Ian sees only once the fight is over."""
+        last = self.fights.last
+        return {"live": self.source == "game", "error": self.fights.error,
+                "this": bool(battle and last and battle.get("trainer_ids") and last["trainers"] == sorted(
+                    c for c in (_constant(i) for i in battle["trainer_ids"]) if c)),
+                "last": {"label": last["label"], "at": last["at"]} if last else None}
 
     def _checks_here(self, zone, split):
         """The checks to make in this place: {"here": the ones the checklist
@@ -1005,6 +1043,17 @@ def _constant(trainer_id):
 
 def _constants(battle):
     return [c for c in (_constant(battle["trainer_a"]), _constant(battle["trainer_b"] or 0)) if c]
+
+
+def _about(constants):
+    """The fight these trainers belong to, as its copy names it. One that is
+    not in the order, such as a trainer the player need not fight, is named
+    by its trainers."""
+    f = next((f for f in order() if set(constants) & set(f["constants"])), None)
+    if f:
+        return {k: f[k] for k in ("key", "label", "split", "kind")}
+    return {"key": "+".join(constants) or "unknown", "label": " and ".join(_who(c) for c in constants) or "A trainer",
+            "split": None, "kind": "trainer"}
 
 
 def _species_name(species_id):

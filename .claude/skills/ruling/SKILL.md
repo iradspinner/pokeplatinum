@@ -38,6 +38,14 @@ make a ruling.
 
 ## 2. Decide what kind it is
 
+First, is it a ruling at all? The standing rulings open with the three marks
+(Ian, 2026-12-26). An estimate, his feel for a number, is marked "(estimate)",
+and nothing fails for missing it. A number he picked from options on a card is
+often one, since the card supplied the number. An explanation of how a player
+thinks is marked "(player reasoning)". If it could be either, ask him.
+
+If it is a ruling:
+
 - **A standing rule** holds for all future work. Examples: the player never
   controls weather, Choice items nearly gone, never launch an emulator.
 - **A design decision** settles one feature. Examples: Rage Fist's formula,

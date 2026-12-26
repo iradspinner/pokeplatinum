@@ -90,7 +90,7 @@ Run these in order; skipping one is how the next session starts confused.
    `oxide`). Commit messages explain why and record what was verified.
 6. **Report** to Ian in a few sentences: what landed, what was verified and how,
    what is waiting on him. Lead with anything that failed. A report doc, a
-   reading or a plan meant for him opens with a one-page summary: the outcome,
+   reading or a plan meant for him opens with a short summary, on an artifact page of any length: the outcome,
    his action items, the next steps and how long each takes (Ian, 2026-10-06);
    the detail goes below it, since he does not read long docs in full.
 

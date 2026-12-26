@@ -14,12 +14,19 @@ save in save-copies/<trainer id>-<secret id>/:
     03-Maylene-3-badges-latest.sav    the last one so far, so the save before
                                       the boss, once the boss has fallen
 
+Every other save is kept as well, packed, in every/ beside those, named by
+when it was written. It is what is left of the box before a fight when the
+running game could not be read (fightcopies.py), if he saved before the fight.
+
 A copy is a new file or a "latest" of its own. The save itself is only read.
 """
+import datetime
+import gzip
 import os
 import re
 
 FOLDER = "save-copies"
+EVERY = "every"
 
 
 def step(save):
@@ -45,4 +52,12 @@ def keep(data, save, path):
         with open(p + ".part", "wb") as f:
             f.write(data)
         os.replace(p + ".part", p)
+    written = datetime.datetime.fromtimestamp(os.path.getmtime(path))
+    one = os.path.join(folder, EVERY, f"{written:%Y%m%d-%H%M%S}-{at}.sav.gz")
+    if not os.path.exists(one):
+        os.makedirs(os.path.dirname(one), exist_ok=True)
+        with open(one + ".part", "wb") as f:
+            f.write(gzip.compress(data, 6))
+        os.replace(one + ".part", one)
+        out.append(one)
     return out
