@@ -167,7 +167,7 @@ def _run(job):
             script = [dice.choice((1, 1, 2, 3, 4)) for _ in range(23)]
             other = [dice.choice((1, 2, 3, 4)) for _ in range(23)] if kinds & DOUBLES and not partner else None
             result = RUNNER.play(party(kind, min(100, level + up), dice), [], script, None, seed=dice.getrandbits(16), battle_type=kinds,
-                                 ally_script=other, trainers=tuple(ids), max_frames=FRAMES, to_the_end=to_the_end, look=look)
+                                 ally_script=other, trainers=tuple(ids), max_frames=FRAMES, to_the_end=to_the_end, look=look, press_on=True)
             lines, here, count = wrong(result, foes)
             seen |= here
             found += [f"fight {n + 1}: {line}" for line in dict.fromkeys(lines)]
