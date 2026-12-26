@@ -12,7 +12,9 @@ nothing. For the days since --since it prints:
   - scheduled: every entry of the tracker's Scheduled list, since the gate
     flags only those with a date;
   - branches: pushed branches with work that never landed, and their age;
-  - known breaks: how many rulings the data still breaks (test_rulings.py).
+  - known breaks: how many rulings the data still breaks (test_rulings.py);
+  - rules: every working rule with its reason and what would end it, so the
+    page can name one that has run its course (Ian, 2026-12-26).
 
     python3 tools/oxide/weekly_check.py                     # the last 7 days
     python3 tools/oxide/weekly_check.py --since 2026-12-17
@@ -169,6 +171,28 @@ def unlanded(ref):
     return sorted(out)
 
 
+def rules():
+    """[(file, rule, why, ends)] for the working rules: each bullet under a
+    heading of CLAUDE.md or the standing rulings that opens in bold or gives a
+    reason or an end. A rule that gives no reason, or no end, has None there."""
+    out = []
+    for path in ("CLAUDE.md", ".claude/rules/standing-rulings.md"):
+        with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+            body = f.read().partition("\n## ")[2]
+        for item in re.findall(r"^- (.*(?:\n  .*)*)", body, re.M):
+            item = " ".join(item.split())
+            why = re.search(r"\bWhy: (.*?)(?= Ends | Look |$)", item)
+            ends = re.search(r"\b((?:Ends|Look (?:at|again)) .*)$", item)
+            if item.startswith("**"):
+                name = item[2:].split("**")[0].rstrip(".,:")
+            elif why or ends:
+                name = " ".join(item.split()[:12])
+            else:
+                continue
+            out.append((path, name, why and why.group(1), ends and ends.group(1)))
+    return out
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Gather what the weekly project check reads.")
     ap.add_argument("--since", default=(datetime.date.today() - datetime.timedelta(days=7)).isoformat())
@@ -199,6 +223,10 @@ def main(argv=None):
     print(f"\n== known breaks of Ian's rulings: {sum(known.values())} ==")
     for rule, n in known.items():
         print(f"  {rule}: {n}")
+    rows = rules()
+    print(f"\n== rules: {len(rows)}; does each reason still hold, and has an end come? ==")
+    for path, rule, why, ends in rows:
+        print(f"  {path}, {rule}\n    why: {why or 'NOT GIVEN'}\n    end: {ends or 'on Ian\'s word'}")
     return 0
 
 
