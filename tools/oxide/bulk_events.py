@@ -427,6 +427,11 @@ for _m, _why in (("route_205_north", "Idol Dolly and her cameraman"),
     DIVERGED[f"events_{_m}"] = (DIVERGED[f"events_{_m}"] + "; then " + _why
                                 if f"events_{_m}" in DIVERGED else _why)
 
+# Marley to Shaymin (Ian, 2026-12-25; docs/oxide/marley-build.md).
+DIVERGED["events_route_224"] += (
+    "; then Mira in Prof. Oak's place, Marley, Riley, Buck, Cheryl and Shaymin at the stone "
+    "tablet, and Armando, Jamie and Hayden across the only way up (Ian, 2026-12-25)")
+
 # What the base ROM added for after the League is gone, since the game ends at
 # the Hall of Fame, and so are its training maids, its healing Happinies and
 # the candy clown (Ian, 2026-12-25). Where someone stood in the middle of a

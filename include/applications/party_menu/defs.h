@@ -241,7 +241,8 @@ typedef struct PartyMenu {
     u8 reqLevel;
     int levelUpMoveIndex;
     u16 evoTargetSpecies;
-    u8 padding_3A[2];
+    u8 refuseFainted; // Platinum Oxide: a fainted Pokemon cannot be entered
+    u8 padding_3B;
     int evoType;
 } PartyMenu;
 

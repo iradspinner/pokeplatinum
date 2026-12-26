@@ -105,6 +105,9 @@
             "MOVE_LAST_RESORT",
             "MOVE_TRICK",
             "MOVE_SWIFT"
+        ],
+        "egg_moves": [
+            "MOVE_DRACO_METEOR"
         ]
     },
     "evolutions": [  ],

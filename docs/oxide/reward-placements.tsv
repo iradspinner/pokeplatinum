@@ -147,7 +147,7 @@ ITEM_TM50	1	ball	Galactic	MAP_HEADER_STARK_MOUNTAIN_ROOM_1		ITEM_ESCAPE_ROPE			O
 ITEM_TM01	1	ball	Galactic	MAP_HEADER_STARK_MOUNTAIN_ROOM_2		ITEM_TM50			Hydro Pump, strong; a TM place today (ITEM_TM50)
 ITEM_TM21	1	gift	Galactic	MAP_HEADER_ROUTE_225		ITEM_TM21			Aura Sphere; Battle Girl Nima and Dragon Tamer Blaise, a double (TRAINER_DUMMY_151 and 152), gone once the split's boss is beaten (Ian, 2026-12-25)
 ITEM_TM70	1	gift	Galactic	MAP_HEADER_ROUTE_225		ITEM_TM70			Outrage; Battle Girl Nima and Dragon Tamer Blaise, a double (TRAINER_DUMMY_151 and 152), gone once the split's boss is beaten (Ian, 2026-12-25)
-ITEM_ABILITY_PATCH	1	gift	Galactic	MAP_HEADER_ROUTE_228		ITEM_ABILITY_PATCH			Scientist Janus (TRAINER_DUMMY_150); the game's one Ability Patch, gone once the split's boss is beaten (Ian, 2026-12-25)
+ITEM_ABILITY_PATCH	1	gift	Galactic	MAP_HEADER_ROUTE_228		ITEM_ABILITY_PATCH			Scientist Janus (TRAINER_DUMMY_150); the first of the game's two Ability Patches, Palmer giving the other, gone once the split's boss is beaten (Ian, 2026-12-25)
 ITEM_ASSAULT_VEST	1	gift	Galactic	MAP_HEADER_ROUTE_229		ITEM_ASSAULT_VEST			Cowgirl Jo and Rancher Hank, a double (TRAINER_DUMMY_156 and 157), gone once the split's boss is beaten (Ian, 2026-12-25)
 ITEM_TM25	1	gift	Galactic	MAP_HEADER_SURVIVAL_AREA_SOUTH_HOUSE		ITEM_TM42			Thunder, strong; a TM place today (ITEM_TM42)
 ITEM_TM27	1	trainer	Galactic	MAP_HEADER_ROUTE_225			TRAINER_ACE_TRAINER_QUINN		Return, strong; an optional trainer late in the game; reading 3.2

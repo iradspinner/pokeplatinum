@@ -111,7 +111,8 @@
             "MOVE_ASSIST",
             "MOVE_LAST_RESORT",
             "MOVE_CHARM",
-            "MOVE_COVET"
+            "MOVE_COVET",
+            "MOVE_THUNDER_WAVE"
         ]
     },
     "evolutions": [

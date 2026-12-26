@@ -15,7 +15,7 @@
     !name                   keep the screen under that name
 
 Then `says` must have been said and `never` must not, `beats` are the trainers
-fought in order, `gets` what the bag gained, `ends` the map stood on, and
+fought in order, `met` some of them in any, `gets` what the bag gained, `ends` the map stood on, and
 `party_is` is {slot: {field: value}} as the OxiDex reads the party afterwards
 (`moves+` for a move among the four). `absent` and `there` name objects.
 `after` ({late: first}) wants the late line never said before the first.
@@ -27,8 +27,8 @@ STRONG = ("SPECIES_TURTWIG", 0, "strong")
 SCENES = {}
 
 
-def scene(name, save, do, says=(), never=(), after=None, beats=None, gets=None, ends=None, sets=(), party_is=None, boxes=None, absent=None, there=(), at=None, **more):
-    SCENES[name] = (save, do, dict(says=says, never=never, after=after or {}, beats=beats, gets=gets or {}, ends=ends, sets=sets, party=party_is or {}, boxes=boxes or {}, absent=absent, there=there, at=at), more)
+def scene(name, save, do, says=(), never=(), after=None, beats=None, gets=None, ends=None, sets=(), party_is=None, boxes=None, absent=None, there=(), at=None, met=(), **more):
+    SCENES[name] = (save, do, dict(says=says, never=never, met=met, after=after or {}, beats=beats, gets=gets or {}, ends=ends, sets=sets, party=party_is or {}, boxes=boxes or {}, absent=absent, there=there, at=at), more)
 
 
 def act(game, header, do):
@@ -91,6 +91,7 @@ def judge(game, header, do, want):
         found.append((f"{late} only after {first}, heard at {told[1]} and {told[0]}", told[1] is None or told[0] is not None and told[0] < told[1]))
     if want["beats"] is not None:
         found.append((f"battles: {' '.join(want['beats']) or 'none'}, seen {' '.join(fought) or 'none'}", fought == list(want["beats"])))
+    found += [(f"{foe} battles, seen {' '.join(fought)}", foe in fought) for foe in want["met"]]
     for item, gain in want["gets"].items():
         now = game.count(item) - before[item]
         found.append((f"{gain} {item}, seen {now}", now == gain))
@@ -269,8 +270,9 @@ scene("Tyche and Hermes in Veilstone", ("maylene@veilstone_city/2", "veilstone_c
 scene("Barry at Canalave's library", ("candice@canalave_library_1f", "canalave_city", 38, 722, "up"), "&RIVAL_LIBRARY")
 for _way, _at in (("west", (880, 558)), ("east", (881, 558))):
     scene(f"Palmer turns you back, {_way} tile", ("cynthia", "route_224", *_at, "up"), "up play", beats=[])
-scene("Palmer asks first", ("cynthia", "route_224", 879, 558, "up"), "&TOWER_TYCOON_PALMER &TOWER_TYCOON_PALMER",
-      beats=["TRAINER_DUMMY_125"])
+scene("Palmer asks first, gives the Patch once and opens the road", ("cynthia", "route_224", 879, 558, "up"),
+      "&TOWER_TYCOON_PALMER &TOWER_TYCOON_PALMER @881,558 up*4", beats=["TRAINER_DUMMY_125"], says=["The road north is open!"],
+      gets={"ITEM_ABILITY_PATCH": 1}, at=(881, 554), party="strong")
 scene("the storage key's grunt", ("saturn 2@veilstone_city", "veilstone_city", 721, 595, "up"), "&GRUNT_M_STORAGE_KEY",
       says=["I don’t know anything about any Storage Key!", "The Storage Key for entering the Team Galactic hideout, I have right here."],
       sets=["FLAG_AGREED_WITH_LOOKER_TO_ENTER_HIDEOUT"])
@@ -433,8 +435,6 @@ for _i, (_pick, _barry) in enumerate((("TURTWIG", "CHIMCHAR"), ("SCORBUNNY", "PI
           party_is={0: {"species": "SPECIES_" + _pick, "met_location": "Rowan’s Briefcase"}}, party=[])
 
 scene("Palmer takes no for an answer", ("cynthia", "route_224", 879, 558, "up"), "@880,558 up no &TOWER_TYCOON_PALMER", beats=["TRAINER_DUMMY_125"])
-scene("past Palmer as Champion", ("hall of fame", "route_224", 881, 558, "up"), "&TOWER_TYCOON_PALMER @881,558 up*4", at=(881, 554), beats=["TRAINER_DUMMY_125"])
-scene("Palmer as Champion", ("hall of fame", "route_224", 879, 558, "up"), "&TOWER_TYCOON_PALMER &TOWER_TYCOON_PALMER", beats=["TRAINER_DUMMY_125"])
 scene("Argenta waits for the Pal Park double", ("byron@pal_park_lobby", "pal_park_lobby", 7, 18, "up"), "", there=["POKEFAN_M", "YOUNGSTER"],
       absent=["HALL_MATRON_ARGENTA"])
 scene("Argenta comes with the double's win", ("byron@pal_park_lobby", "pal_park_lobby", 7, 18, "up"), "up play @2,5", there=["HALL_MATRON_ARGENTA"], absent=[])
@@ -545,10 +545,25 @@ STRENGTH = "up a wait a wait a wait*2 a wait*3 a wait*2 " + "up wait " * 4
 PUSH = "right wait right wait "
 PAIRS = ("ACE_TRAINER_MICAH ACE_TRAINER_BRANDI PSYCHIC_DESIREE PSYCHIC_LANDON BLACK_BELT_EDDIE VETERAN_TERRELL BIRD_KEEPER_AUTUMN DRAGON_TAMER_JOE "
          "PSYCHIC_DEANDRE PSYCHIC_KENDRA BLACK_BELT_WILLIE VETERAN_BRENDEN ACE_TRAINER_ARTHUR ACE_TRAINER_CLARICE").split()
+MARLEY = ("cynthia", "victory_road_1f_room_2", 3, 57, "right")
+scene("Marley asks first and takes no for an answer", MARLEY, "right*3 no right*3 play*2", says=["I’ll wait.", "You came back.", "decided to go with Marley!"],
+      beats=["TRAINER_MARLEY_VICTORY_ROAD_OPPONENT"], gets={"ITEM_JOLLY_MINT": 1}, party="strong")
+scene("Marley wins", MARLEY, "right*3 linger*2", never=["It’s a Mint"], beats=["TRAINER_MARLEY_VICTORY_ROAD_OPPONENT"], says=["blacked out"], party=["SPECIES_MAGIKARP"])
+# Which Mint it is comes from the trainer's secret number (ScrCmd_GetSaveRoll), so a reset gives the same one.
+for _secret, _mint in ((32455, "TIMID"), (32457, "HASTY"), (32454, "JOLLY"), (32456, "NAIVE")):
+    scene(f"Marley gives the save's own {_mint.title()} Mint", MARLEY, "right*3 play*2", gets={f"ITEM_{_mint}_MINT": 1}, party="strong",
+          edit=lambda made, level, trainer, secret=_secret: made.word(writer.PLAYER, "PlayerSave.info.id", 25097 | secret << 16))
 scene("Marley and the seven pairs before Palmer", ("cynthia", "victory_road_1f_room_2", 3, 57, "right"),
       "@6,57 play @6,52 " + STRENGTH + "@10,46 play @6,32 up " + PUSH + "@7,29 @6,28 " + PUSH + "@6,25 " + PUSH + "@7,14 play @16,11 play @20,11 " + PUSH
       + "@28,11 play @37,17 play @46,24 play @52,19 wait play @43,57 play %56,13 wait",
-      says=["decided to go with Marley!"], beats=["TRAINER_MARLEY_VICTORY_ROAD"] + ["TRAINER_" + p for p in PAIRS], ends="victory_road_1f_room_3", party="strong")
+      says=["decided to go with Marley!"], beats=["TRAINER_MARLEY_VICTORY_ROAD_OPPONENT"] + ["TRAINER_" + p for p in PAIRS], ends="victory_road_1f_room_3", party="strong")
+
+# Shaymin's Sky Forme needs the flower, and daylight, but no longer an event's mark (Pokemon_CanShayminSkyForm).
+FLOWER = dict(bag={"ITEM_GRACIDEA": 1}, register="ITEM_GRACIDEA", party=["SPECIES_SHAYMIN"])
+scene("the Gracidea by day", ("cynthia", "route_224", 879, 560, "up"), "y wait*2 a wait*4 a wait*2 b wait*2", party_is={0: {"form": 1}}, **FLOWER)
+scene("the Gracidea by night", ("cynthia", "route_224", 879, 560, "up"), "y wait*2 a wait*4 a wait*2 b wait*2", party_is={0: {"form": 0}}, **FLOWER)
+scene("the road up Route 224", ("cynthia", "route_224", 881, 554, "up"), "@903,497 play", says=["Over here."], undo=[("TRAINER_DUMMY_125", 1)], party="strong",
+      met=["TRAINER_VETERAN_ARMANDO", "TRAINER_ACE_TRAINER_JAMIE", "TRAINER_DRAGON_TAMER_HAYDEN"])
 
 # -- the early givers ---------------------------------------------------------
 scene("the first walk into Sandgem and Rowan's lab", ("roark@sandgem_town", "route_201", 152, 845, "right"), "right*13 play*3", says=["Pokédex"],

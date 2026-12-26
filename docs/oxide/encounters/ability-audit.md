@@ -2,7 +2,7 @@
 
 A snapshot of 2026-10-21, from `tools/oxide/encounters/ability_audit.py`, which reruns it. It lists every Pokemon the player can obtain (on the species pick-list, and given by a table, a honey tree or a live scripted source, or evolved from one that is) whose abilities Oxide rules out or cannot use. Nothing here changes game data; the ability pass decides the replacements. The split is the first one the species can be had in, and the place is where; an evolved stage names the stage it comes from.
 
-The first list is the weather abilities in a regular slot. Ian's standing rule (2026-09-26) keeps weather out of the player's hands, allowing a weather ability only as a hidden one, which the game's single Ability Patch reaches.
+The first list is the weather abilities in a regular slot. Ian's standing rule (2026-09-26) keeps weather out of the player's hands, allowing a weather ability only as a hidden one, which an Ability Patch reaches.
 
 None.
 

@@ -762,6 +762,13 @@ void Encounter_NewCatchingTutorial(FieldTask *task)
 
 void Encounter_NewVsTrainer(FieldTask *taskMan, int enemyTrainer1ID, int enemyTrainer2ID, int partnerTrainerID, enum HeapID heapID, int *resultMaskPtr)
 {
+    Encounter_NewVsTrainerWithPicks(taskMan, enemyTrainer1ID, enemyTrainer2ID, partnerTrainerID, 0, heapID, resultMaskPtr);
+}
+
+// Platinum Oxide: picks names the Pokemon the player brings (FieldBattleDTO_KeepPickedPokemon),
+// and 0 brings the whole party.
+void Encounter_NewVsTrainerWithPicks(FieldTask *taskMan, int enemyTrainer1ID, int enemyTrainer2ID, int partnerTrainerID, u16 picks, enum HeapID heapID, int *resultMaskPtr)
+{
     u32 battleType;
     FieldBattleDTO *dto;
     FieldSystem *fieldSystem = FieldTask_GetFieldSystem(taskMan);
@@ -781,6 +788,10 @@ void Encounter_NewVsTrainer(FieldTask *taskMan, int enemyTrainer1ID, int enemyTr
     RadarChain_Clear(fieldSystem->chain);
     dto = FieldBattleDTO_New(HEAP_ID_FIELD2, battleType);
     FieldBattleDTO_Init(dto, fieldSystem);
+
+    if (picks != 0) {
+        FieldBattleDTO_KeepPickedPokemon(dto, fieldSystem, picks);
+    }
 
     if (fieldSystem->location->mapHeaderID >= MAP_HEADER_DISTORTION_WORLD_1F
         && fieldSystem->location->mapHeaderID <= MAP_HEADER_DISTORTION_WORLD_TURNBACK_CAVE_ROOM) {

@@ -4669,15 +4669,15 @@ BOOL Pokemon_CanShayminSkyForm(Pokemon *mon)
     u32 monForm = Pokemon_GetValue(mon, MON_DATA_FORM, NULL);
     u32 condition = Pokemon_GetValue(mon, MON_DATA_STATUS, NULL);
     u32 currentHP = Pokemon_GetValue(mon, MON_DATA_HP, NULL);
-    u32 fatefulEncounter = Pokemon_GetValue(mon, MON_DATA_FATEFUL_ENCOUNTER, NULL);
 
     RTCTime rtcTime;
     RTC_GetCurrentTime(&rtcTime);
 
+    // Platinum Oxide: vanilla also asks for a fateful encounter, which only its event
+    // Shaymin was. This one joins at Route 224's tablet.
     return species == SPECIES_SHAYMIN
         && monForm == SHAYMIN_FORM_LAND
         && currentHP > 0
-        && fatefulEncounter == TRUE
         && (condition & MON_CONDITION_FREEZE) == FALSE
         && rtcTime.hour >= 4
         && rtcTime.hour < 20;

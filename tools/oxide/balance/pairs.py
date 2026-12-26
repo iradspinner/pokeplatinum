@@ -185,7 +185,7 @@ def scripted():
             command, operands = m.group(1), m.group(2)
             tokens = [t.strip() for t in operands.split(",")]
             before = text[:m.start()].splitlines()
-            if command == "StartTagBattle":
+            if command in ("StartTagBattle", "StartPickedTagBattle"):
                 foes = tokens[1:3]
                 partners = _partner_stems(_token_ids(tokens[0], text))
                 how = "tag"

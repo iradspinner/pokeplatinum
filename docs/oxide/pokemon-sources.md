@@ -47,7 +47,7 @@ replace a slot:
 | 6, 7 | `daily_encounters` (Trophy Garden) or the Great Marsh daily | National Dex, or a running Safari Game |
 | 8, 9 | `ruby`..`leafgreen` | National Dex and that GBA cartridge in the slot |
 
-168 rows across 32 locations, generated 2026-12-25.
+169 rows across 33 locations, generated 2026-12-25.
 
 ## Rows by method
 
@@ -56,7 +56,7 @@ replace a slot:
 | unown room | 18 |
 | static battle | 13 |
 | egg gift | 10 |
-| gift | 8 |
+| gift | 9 |
 | fossil | 7 |
 | honey tree (common, 1 badge) | 6 |
 | honey tree (uncommon, 1 badge) | 6 |
@@ -350,6 +350,12 @@ replace a slot:
 | Species | Method | Level | Conditions | Origin | On pick-list | Source |
 |---|---|---|---|---|---|---|
 | Spiritomb | static battle | 25 | put an Odd Keystone in the Hallowed Tower, talk to 32 Underground players, then check the tower; once | vanilla | yes | `scripts_route_209.s` |
+
+### Route 224
+
+| Species | Method | Level | Conditions | Origin | On pick-list | Source |
+|---|---|---|---|---|---|---|
+| Shaymin | gift | 71 | joins at the stone tablet once the player and Marley have beaten Riley and Buck there (Ian, 2026-12-25), with the Gracidea; a full party leaves it waiting; counts as Flower Paradise's capture | **base-ROM** | yes | `scripts_route_224.s` |
 
 ### Route 226
 

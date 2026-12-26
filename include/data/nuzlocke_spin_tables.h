@@ -167,7 +167,7 @@ static const NuzlockeWildTable sWildTables[] = {
     { encounters_turnback_cave_pillar_3_room_3, PLACE_TURNBACK_CAVE, LEVEL_CAP_SPLIT_NONE, LEVEL_CAP_SPLIT_NONE },
     { encounters_turnback_cave_pillar_3_room_4, PLACE_TURNBACK_CAVE, LEVEL_CAP_SPLIT_NONE, LEVEL_CAP_SPLIT_NONE },
     { encounters_turnback_cave_pillar_3_room_5, PLACE_TURNBACK_CAVE, LEVEL_CAP_SPLIT_NONE, LEVEL_CAP_SPLIT_NONE },
-    { encounters_route_224, PLACE_ROUTE_224, LEVEL_CAP_SPLIT_NONE, LEVEL_CAP_SPLIT_NONE },
+    { encounters_route_224, PLACE_ROUTE_224, LEVEL_CAP_SPLIT_BARRY, LEVEL_CAP_SPLIT_BARRY },
     { encounters_snowpoint_temple_1f, PLACE_SNOWPOINT_TEMPLE, LEVEL_CAP_SPLIT_NONE, LEVEL_CAP_SPLIT_NONE },
     { encounters_snowpoint_temple_b1f, PLACE_SNOWPOINT_TEMPLE, LEVEL_CAP_SPLIT_NONE, LEVEL_CAP_SPLIT_NONE },
     { encounters_snowpoint_temple_b2f, PLACE_SNOWPOINT_TEMPLE, LEVEL_CAP_SPLIT_NONE, LEVEL_CAP_SPLIT_NONE },

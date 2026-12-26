@@ -147,7 +147,7 @@ def ordinary(root):
     """[row] for every trainer who is not a story boss, as trainer-roles.tsv
     has it (role, section, reward, reading), under the split the census gives
     today. A trainer the file has yet to hear of is added with no role. So are
-    the partners the player also fights (Cheryl, Mira, Buck, Marley), whom the
+    the partners the player also fights (Cheryl, Mira, Buck), whom the
     census leaves out as partners; their Battleground rematches are not."""
     with open(os.path.join(root, FIGHTS), encoding="utf-8") as f:
         bosses = {c for x in json.load(f)["fights"] for c in x["trainers"]}

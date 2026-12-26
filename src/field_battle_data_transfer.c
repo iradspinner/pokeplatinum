@@ -521,6 +521,42 @@ static void RestoreSpentHeldItems(Party *party, const HeldItemsBeforeBattle *bef
     }
 }
 
+// Platinum Oxide: leaves the player only the Pokemon picked for this battle, in the
+// order they were picked. Each hex digit of picks is a party slot counted from 1,
+// the first pick lowest, as ScrCmd_GetPickedPokemon packs them. The rest of the party
+// stays in the save, out of the battle's reach.
+void FieldBattleDTO_KeepPickedPokemon(FieldBattleDTO *dto, const FieldSystem *fieldSystem, u16 picks)
+{
+    Party *party = SaveData_GetParty(fieldSystem->saveData);
+
+    Party_InitWithCapacity(dto->parties[BATTLER_PLAYER_1], MAX_PARTY_SIZE);
+    dto->countPicked = 0;
+
+    for (; picks != 0 && dto->countPicked < MAX_PICKED_POKEMON; picks >>= 4) {
+        u8 slot = (picks & 0xF) - 1;
+
+        GF_ASSERT(slot < Party_GetCurrentCount(party));
+        FieldBattleDTO_AddPokemonToBattler(dto, Party_GetPokemonBySlotIndex(party, slot), BATTLER_PLAYER_1);
+        dto->pickedSlots[dto->countPicked++] = slot;
+    }
+
+    GF_ASSERT(dto->countPicked != 0);
+}
+
+// Puts the player's Pokemon back in the save's party after a battle. Picked ones go back
+// to the slots they came from, and the ones that stayed out are as they were.
+static void ReturnParty(const FieldBattleDTO *dto, Party *party)
+{
+    if (dto->countPicked == 0) {
+        Party_Copy(dto->parties[BATTLER_PLAYER_1], party);
+        return;
+    }
+
+    for (int i = 0; i < dto->countPicked; i++) {
+        Pokemon_Copy(Party_GetPokemonBySlotIndex(dto->parties[BATTLER_PLAYER_1], i), Party_GetPokemonBySlotIndex(party, dto->pickedSlots[i]));
+    }
+}
+
 void FieldBattleDTO_UpdateFieldSystem(const FieldBattleDTO *dto, FieldSystem *fieldSystem)
 {
     TrainerInfo *trainerInfo = SaveData_GetTrainerInfo(fieldSystem->saveData);
@@ -533,7 +569,7 @@ void FieldBattleDTO_UpdateFieldSystem(const FieldBattleDTO *dto, FieldSystem *fi
     RememberHeldItems(party, &heldItemsBefore);
 
     TrainerInfo_Copy(dto->trainerInfo[BATTLER_PLAYER_1], trainerInfo);
-    Party_Copy(dto->parties[BATTLER_PLAYER_1], party);
+    ReturnParty(dto, party);
     RestoreSpentHeldItems(party, &heldItemsBefore);
     Bag_Copy(dto->bag, bag);
     Pokedex_Copy(dto->pokedex, pokedex);

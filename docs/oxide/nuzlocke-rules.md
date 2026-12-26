@@ -31,7 +31,8 @@ says no sees none of it.
    record.
 2. A place is a location name, with two exceptions: Mt. Coronet is five places,
    and the ruins of the three Regis belong to the place the encounter tool
-   gives them. There are 83.
+   gives them. There are 84. Shaymin, who joins on Route 224, counts for
+   Flower Paradise, so it doesn't use up the route's catch (2026-12-25).
 3. Any catch, gift, fossil or trade uses the place where the player gets it. If
    the place was used already, the Pokemon is a second catch.
 4. A wild battle that ends without a catch uses the place, if any Pokemon in it

@@ -10,18 +10,72 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_METAGROSS",
+            "species": "SPECIES_VOLBEAT",
             "form": 0,
-            "level": 84,
-            "item": null,
+            "level": 67,
+            "item": "ITEM_FOCUS_SASH",
             "moves": [
-                "MOVE_METEOR_MASH",
-                "MOVE_HAMMER_ARM",
-                "MOVE_ZEN_HEADBUTT",
-                "MOVE_BULLET_PUNCH"
+                "MOVE_TAIL_GLOW",
+                "MOVE_BUG_BUZZ",
+                "MOVE_THUNDERBOLT",
+                "MOVE_DAZZLING_GLEAM"
             ],
-            "iv_scale": 247,
-            "ball_seal": 11
+            "iv_scale": 255,
+            "nature": "NATURE_TIMID",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_MOTHIM",
+            "form": 0,
+            "level": 68,
+            "item": "ITEM_SILVERPOWDER",
+            "moves": [
+                "MOVE_BUG_BUZZ",
+                "MOVE_AIR_SLASH",
+                "MOVE_GIGA_DRAIN",
+                "MOVE_PSYCHIC"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_NAIVE",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_BEAUTIFLY",
+            "form": 0,
+            "level": 68,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_QUIVER_DANCE",
+                "MOVE_BUG_BUZZ",
+                "MOVE_GIGA_DRAIN",
+                "MOVE_AIR_SLASH"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_MODEST",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_VENOMOTH",
+            "form": 0,
+            "level": 69,
+            "item": "ITEM_BLACK_SLUDGE",
+            "moves": [
+                "MOVE_SLUDGE_BOMB",
+                "MOVE_BUG_BUZZ",
+                "MOVE_SLEEP_POWDER",
+                "MOVE_PSYCHIC"
+            ],
+            "iv_scale": 255,
+            "nature": "NATURE_RASH",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
         }
     ],
     "messages": [

@@ -5913,11 +5913,11 @@
     "encounters_route_224": {
       "archetype": "A19",
       "band": "late",
-      "intent": "The flower route to Seabreak Path: no line's home, every line a cameo at a new share; Yveltal's static is planned here.",
+      "intent": "The road past Palmer to the stone tablet, open once he is beaten (Ian, 2026-12-25): no line's home, every line a cameo at a new share; Yveltal's static is planned here.",
       "locked": [],
       "base_level": 49,
       "order": 158,
-      "split": "Post",
+      "split": "Barry",
       "cast": [
         "SPECIES_LURANTIS",
         "SPECIES_TROPIUS",
@@ -5928,7 +5928,6 @@
         "SPECIES_ARAQUANID",
         "SPECIES_GASTRODON",
         "SPECIES_TOUCANNON",
-        "SPECIES_ARBOLIVA",
         "SPECIES_DECIDUEYE",
         "SPECIES_QUAGSIRE"
       ],

@@ -24,6 +24,9 @@
 #include "savedata.h"
 #include "trainer_info.h"
 
+// Platinum Oxide: how many Pokemon the player brings to a battle of picked Pokemon.
+#define MAX_PICKED_POKEMON 3
+
 typedef struct BattleRecords {
     int totalTurns;
     int totalFainted;
@@ -88,6 +91,10 @@ typedef struct FieldBattleDTO {
     u8 recordedChatter[MAX_BATTLERS];
     SaveData *saveData;
     u32 recordingStopped;
+    // Platinum Oxide: the party slots the player brought to a battle of picked Pokemon,
+    // in the order they were picked. The count is 0 in every other battle.
+    u8 countPicked;
+    u8 pickedSlots[MAX_PICKED_POKEMON];
 } FieldBattleDTO;
 
 FieldBattleDTO *FieldBattleDTO_New(enum HeapID heapID, u32 battleType);
@@ -104,6 +111,7 @@ void FieldBattleDTO_Init(FieldBattleDTO *dto, const FieldSystem *fieldSystem);
 void FieldBattleDTO_InitWithNormalizedMonLevels(FieldBattleDTO *dto, const FieldSystem *fieldSystem, int level);
 void FieldBattleDTO_InitWithPartyOrder(FieldBattleDTO *dto, const FieldSystem *fieldSystem, const Party *party, const u8 *partyOrder);
 void FieldBattleDTO_InitWithPartyOrderFromSave(FieldBattleDTO *dto, const FieldSystem *fieldSystem, const u8 *partyOrder);
+void FieldBattleDTO_KeepPickedPokemon(FieldBattleDTO *dto, const FieldSystem *fieldSystem, u16 picks);
 void FieldBattleDTO_UpdateFieldSystem(const FieldBattleDTO *dto, FieldSystem *fieldSystem);
 void FieldBattleDTO_UpdatePokedex(const FieldBattleDTO *dto, FieldSystem *fieldSystem);
 void FieldBattleDTO_SetWaterTerrain(FieldBattleDTO *dto);

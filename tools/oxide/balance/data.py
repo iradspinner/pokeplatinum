@@ -195,7 +195,7 @@ def read_script(path):
 
 
 _BATTLE_COMMAND = re.compile(
-    r"^\s*(?:StartTrainerBattle|StartFirstBattle|StartTagBattle)\s+([\w ,]+)$", re.M)
+    r"^\s*(?:StartTrainerBattle|StartFirstBattle|StartTagBattle|StartPickedTagBattle)\s+([\w ,]+)$", re.M)
 
 
 @functools.lru_cache(maxsize=None)
