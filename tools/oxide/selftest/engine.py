@@ -7,6 +7,7 @@ Every battle starts from the same savestate, so none can affect the next.
 """
 import os
 import re
+import signal
 import struct
 import sys
 from pathlib import Path
@@ -257,6 +258,9 @@ class Runner:
         self._translate()
         self.emu.set_savetype(5)
         self.emu.open(str(Path(build) / "pokeplatinum.us.nds"))
+        # The emulator's screen library catches the stop signal, so a sweep
+        # could wait for ever on a player it had already told to stop.
+        signal.signal(signal.SIGTERM, signal.SIG_DFL)
         self.emu.volume_set(0)
         for frame in range(3000):
             self.emu.cycle(False)
