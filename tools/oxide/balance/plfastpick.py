@@ -555,7 +555,7 @@ def tm_prices(st, setup, pool, fights=48, seed0=2_000_000):
     spent = [t for t in spent if (st.get("copies") or {}).get(t[2], 99) < 99]
     if not spent:
         return {}
-    sets = pool.apply(_probe_job, ((setup, 97),))
+    sets, = pool.map(_probe_job, [(setup, 97)])
     without = []
     for i, m, _tm in spent:
         four = next((c for _g, c in sets[setup.team[i]]
@@ -676,13 +676,17 @@ def search(st, keys, boss_keys, flags, procs=None, out_dir=None, seed=0, sixes=N
             tuned = list(each.map(lambda i: tune(st, raced[i], pool, i + 10 * seed, rounds, log),
                                   range(min(keep, len(raced)))))
         took["tuning"] = time.time() - t
+    # The six are tuned side by side from threads, which only a Pool takes. A
+    # practice leaves its worker large, so from here on the workers are ones
+    # that are replaced, forked with no thread left beside them.
+    with plplan.fork_pool(procs or plplan.pool_size(), room=plplan.ROOM) as pool:
         t = time.time()
         jobs = [(s, 100 * seed + i, 4 * BATCH, practice or {}) for s, _c in tuned for i in range(PRACTICES)]
-        got = pool.map(_practice_job, jobs, chunksize=1)
+        got = pool.map(_practice_job, jobs)
         runs = [joined(got[i:i + PRACTICES]) for i in range(0, len(got), PRACTICES)]
         runs += [{"setup": s, "weights": [], "hints": {}, "rounds": [], "seconds": 0.0} for s, _c in tuned]
         dice = proof_dice()
-        proof = pool.map(_read_job, [(r, d, "real") for r in runs for d in dice], chunksize=1)
+        proof = pool.map(_read_job, [(r, d, "real") for r in runs for d in dice])
         for i, r in enumerate(runs):
             r["worth"] = float(np.mean([x["worth"] for rows in proof[i * len(dice):(i + 1) * len(dice)] for x in rows]))
             log(f"  {'practised' if r['weights'] else 'shared player on'} {', '.join(name(k) for k in r['setup'].team)}: "

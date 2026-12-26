@@ -161,8 +161,8 @@ def again(todo, procs, practise="reached", log=print):
     with contextlib.suppress(Exception):             # here first, so the workers find the game's data read
         fight(*todo[0])
     out, t0 = {}, time.time()
-    with plplan.fork_pool(procs) as pool:
-        for at, *got in pool.imap_unordered(_same_player, todo, chunksize=1):
+    with plplan.fork_pool(procs, room=plplan.ROOM) as pool:
+        for at, *got in pool.imap(_same_player, todo):
             out[at] = got
         good = [at for at in todo if len(out[at]) > 1]
         stale = [at for at in good if practise == "always" or (practise == "reached" and out[at][1])]
