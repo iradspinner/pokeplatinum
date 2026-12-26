@@ -41,7 +41,7 @@
                 "MOVE_TOXIC"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_CALM",
+            "nature": "NATURE_GENTLE",
             "ball_seal": 0,
             "ability": 1,
             "gender": "female"
@@ -67,7 +67,7 @@
             "species": "SPECIES_STANTLER",
             "form": 0,
             "level": 58,
-            "item": "ITEM_SITRUS_BERRY",
+            "item": "ITEM_SILK_SCARF",
             "moves": [
                 "MOVE_TAKE_DOWN",
                 "MOVE_ZEN_HEADBUTT",
@@ -75,7 +75,7 @@
                 "MOVE_SUCKER_PUNCH"
             ],
             "iv_scale": 255,
-            "nature": "NATURE_ADAMANT",
+            "nature": "NATURE_NAUGHTY",
             "ball_seal": 0,
             "ability": 1,
             "gender": "female"

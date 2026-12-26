@@ -13,7 +13,7 @@
             "species": "SPECIES_PIKACHU",
             "form": 0,
             "level": 57,
-            "item": null,
+            "item": "ITEM_DAMP_ROCK",
             "moves": [
                 "MOVE_RAIN_DANCE",
                 "MOVE_HIDDEN_POWER",
@@ -21,13 +21,14 @@
                 "MOVE_THUNDER"
             ],
             "iv_scale": 251,
+            "nature": "NATURE_TIMID",
             "ball_seal": 0
         },
         {
             "species": "SPECIES_PIKACHU",
             "form": 0,
             "level": 57,
-            "item": null,
+            "item": "ITEM_LIGHT_BALL",
             "moves": [
                 "MOVE_SUBSTITUTE",
                 "MOVE_FOCUS_PUNCH",
@@ -35,6 +36,7 @@
                 "MOVE_VOLT_TACKLE"
             ],
             "iv_scale": 250,
+            "nature": "NATURE_HASTY",
             "ball_seal": 0
         }
     ],
