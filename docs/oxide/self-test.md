@@ -29,6 +29,24 @@ off the emulator's faster mode, which gives the same transcripts.
 A check's number is its place among the open entries of `ingame-checklist.md`
 at a2708c02. A named check, such as `party moves`, holds a fault the kit found.
 
+## The three sweeps
+
+They play the whole game's data instead of asking one question, for the audit
+before an alpha (Ian, 2026-12-25). Each takes parts of names, `-j` for the cores
+and `--part 1/3` to share the work between machines, and ends with a count.
+
+```
+python3 tools/oxide/selftest/teams.py [name ...]         # every enemy team by its own AI, about an hour on 4 cores
+python3 tools/oxide/selftest/species.py [name ...]       # every Pokemon and form, both sides, both genders, plain and shiny, 15 minutes
+python3 tools/oxide/selftest/everything.py [move|ability|item] [name ...]   # each once in singles and doubles, 25 minutes
+```
+
+All three fail on a battle that never ends, a failed assertion, damaged memory
+or a broken message. `teams.py` also holds each Pokemon that comes out against
+its file, and `species.py` holds the colours on the screen against the picture in
+`res/pokemon`; `--sheets` keeps its pictures. Lines that begin "look" are for a
+person to judge and fail nothing.
+
 ## Writing a check
 
 `tools/oxide/selftest/harness.py` has the pieces and `checks/` has examples:
