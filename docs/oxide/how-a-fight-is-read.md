@@ -68,8 +68,33 @@ never the player's save. It is for rating bosses, so nothing a player opens
 shows it (Ian, 2026-12-24): `plplanning.py --rank` in `tools/oxide/balance/`
 lists the bosses, hardest to plan first.
 
-**The box.** Since 2026-10-15 each box is one run through the game, each
-capture area rolled once at the run's first visit. A boss's box also offers
+**The box.** Each box is one run through the game, each capture area rolled
+once, as soon as anything there can be caught (Ian, 2026-10-15). `plrun.py`
+rolls the runs (Ian, 2026-12-25; [the study](https://claude.ai/artifact/FSzCneGsv4QuFydZgWshKv)):
+
+- Each place has its own dice, so a change to one table moves the catches
+  there and little else.
+- At half the places the player takes what comes, the grass before a rod. At
+  the other half it plans: it takes the table, hour or repel that adds most to
+  its answers for this split's bosses and the next two. Each run also has
+  tastes of its own.
+- Pokemon die. Each split takes its share of the box, 47 by the League, near
+  Ian's target of 50 by the credits, drawn from the stronger half of the
+  living. One that falls in a split still fights there and is gone from the
+  next.
+- The three runs read are picked out of 5,000 to sit together as close to the
+  average run as three can, at every boss.
+
+`run_plan.json` keeps the picked runs and what the player knows of the bosses,
+so both stay put when a team or a table changes and a before and after are on
+the same boxes. After a big change to the encounters or the teams,
+`python3 -m tools.oxide.balance.plrun --check` says how far the three have
+drifted, and `--survey --pick` starts again (ten minutes), which puts every
+reading on a new scale. `--count 5` picks five. No reading from before this
+landed can be set beside a later one. `OXIDE_NO_DEATHS=1` in front of a command
+reads with every catch alive.
+
+A boss's box also offers
 each pre-evolution held back wherever holding it reaches a move sooner than
 its evolution does, or one its evolution never gets, and a catch's versions
 share one place in a six. Since
