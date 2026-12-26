@@ -70,6 +70,11 @@ Pokemon, or a foe holding an item; those checks are marked for normal play.
 
 ## 4. The ordinary ROM, mid-game
 
+- [ ] **The buttons of the first patch feel right** (2026-12-26,
+  [after-alpha-patch.md](after-alpha-patch.md)). On the map, R opens the Pocket
+  PC, and after Jupiter L turns the Repel switch on and off, without either
+  being pressed by accident. Everything else in the patch was played in the
+  cloud.
 - [x] **A move tutor's menu opens** (`claude/project-thread-7padtc`, Ian,
   2026-12-24). Pick a Pokemon at a tutor: the list of moves shows, and the
   game carries on after a choice.

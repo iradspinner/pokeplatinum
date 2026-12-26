@@ -44,6 +44,13 @@ Ian's standing rulings, as they hold today.
   tables' rules; `water-biomes.json` lists who may visit which water.
 - The encounter tool's tiers are availability labels, not intended power.
 
+- **Repels are a counted supply until Jupiter is beaten** (Ian, 2026-12-26):
+  three, one of them in Roark's split (Route 203, Route 205 and Eterna City),
+  and no shop sells one. After her, Rowan's assistant in the gate south of
+  Eterna City hands over the Repel switch, and L turns a free Repel on and off
+  for the rest of the game. So a Repel, Super Repel or Max Repel is never
+  added before Jupiter without Ian's word.
+
 ## Items
 
 - **No Life Orb and no Choice item is ever obtainable by the player.** The best
