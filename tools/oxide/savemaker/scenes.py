@@ -312,6 +312,8 @@ for _who in ("ARTICUNO", "CRESSELIA", "PHEROMOSA"):
     scene(f"Acuity Cavern holds {_who.title()}", ("volkner", "acuity_cavern", 14, 12, "up"), "&UXIE", says=[f"{_who} disappeared deep into its cavern..."],
           undo=[("VAR_LEGENDARY_POOL_ACUITY_SPECIES", "SPECIES_" + _who)])
 scene("Verity Cavern is empty while the roamers are off", ("volkner", "verity_cavern", 12, 15, "up"), "", absent=["MESPRIT"])
+scene("the tutor of the last moves takes Cinderace", ("volkner", "route_228_north_house", 4, 4, "up"), "&EXPERT_M &EXPERT_M",
+      says=["CINDERACE", "not bonded strongly enough"], never=["can’t learn a move"], party=["SPECIES_CINDERACE"] * 2)
 scene("Mindy's trade", ("candice", "snowpoint_city_west_house", 4, 7, "up"), "&MINDY &MINDY", says=["SUICUNE", "Is SUICUNE seeing lots of new places"], never=["Give it back"], party=["SPECIES_SNOVER"] * 2)
 scene("Oreburgh's trade", ("gardenia", "oreburgh_city_north_house_1f", 11, 8, "up"), "&SCHOOL_KID_F &SCHOOL_KID_F", says=["for my VULLABY?", "Be nice to my VULLABY!"],
       never=["MACHOP", "DITTO"], party=["SPECIES_BIDOOF"] * 2)
