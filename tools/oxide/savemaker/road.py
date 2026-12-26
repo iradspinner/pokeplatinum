@@ -86,13 +86,13 @@ class Road:
 
     def climb(self, way, there):
         """Up a mud slope or off a ramp: back for a run-up, on the bicycle, in
-        its fast gear."""
+        its fast gear. Nobody can get on it in very tall grass."""
         dx, dz = STEP[way]
         top = there
         while self.kind(top).startswith("BIKE_SLOPE"):
             top = (top[0] + dx, top[1] + dz)
         back, tile = 0, self.game.where()[1:]
-        while back < 5 and self.field.standable((tile[0] - dx, tile[1] - dz)):
+        while back < 5 and self.field.standable((tile[0] - dx, tile[1] - dz)) and self.kind((tile[0] - dx, tile[1] - dz)) != "VERY_TALL_GRASS":
             back, tile = back + 1, (tile[0] - dx, tile[1] - dz)
         self.game.walk((OTHER[way], back))
         self.ride(True)
