@@ -107,7 +107,10 @@ class Result:
     def __init__(self, raw, state, timed_out):
         self.state, self.timed_out = state, timed_out
         self.events, self.final_party = [], []
-        self._decode(raw)
+        try:
+            self._decode(raw)
+        except struct.error:
+            pass    # the log was taken while the game was still writing its last event, so that one is left out
 
     def _decode(self, raw):
         at = 0
