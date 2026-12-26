@@ -1,0 +1,124 @@
+{
+ "place": "leader_roark",
+ "data": {
+  "name": "Roark",
+  "class": "TRAINER_CLASS_LEADER_ROARK",
+  "items": [],
+  "ai_flags": [
+   "AI_FLAG_BASIC",
+   "AI_FLAG_EVAL_ATTACK",
+   "AI_FLAG_EXPERT"
+  ],
+  "double_battle": false,
+  "party": [
+   {
+    "species": "SPECIES_NACLSTACK",
+    "form": 0,
+    "level": 14,
+    "item": "ITEM_EVIOLITE",
+    "moves": [
+     "MOVE_STEALTH_ROCK",
+     "MOVE_SALT_CURE",
+     "MOVE_HARDEN",
+     "MOVE_RECOVER"
+    ],
+    "iv_scale": 255,
+    "nature": "NATURE_CAREFUL",
+    "ball_seal": 0,
+    "ability": 1,
+    "gender": "male"
+   },
+   {
+    "species": "SPECIES_LILEEP",
+    "form": 0,
+    "level": 15,
+    "item": "ITEM_SITRUS_BERRY",
+    "moves": [
+     "MOVE_MEGA_DRAIN",
+     "MOVE_ANCIENT_POWER",
+     "MOVE_TOXIC",
+     "MOVE_MIRROR_COAT"
+    ],
+    "iv_scale": 255,
+    "nature": "NATURE_BOLD",
+    "ball_seal": 0,
+    "ability": 3,
+    "gender": "male"
+   },
+   {
+    "species": "SPECIES_ANORITH",
+    "form": 0,
+    "level": 14,
+    "item": "ITEM_ORAN_BERRY",
+    "moves": [
+     "MOVE_X_SCISSOR",
+     "MOVE_WATER_GUN",
+     "MOVE_ROCK_SLIDE",
+     "MOVE_KNOCK_OFF"
+    ],
+    "iv_scale": 255,
+    "nature": "NATURE_JOLLY",
+    "ball_seal": 0,
+    "ability": 2,
+    "gender": "male"
+   },
+   {
+    "species": "SPECIES_SANDSHREW",
+    "form": 0,
+    "level": 14,
+    "item": "ITEM_PASSHO_BERRY",
+    "moves": [
+     "MOVE_ROCK_SLIDE",
+     "MOVE_POISON_JAB",
+     "MOVE_KNOCK_OFF",
+     "MOVE_RAPID_SPIN"
+    ],
+    "iv_scale": 255,
+    "nature": "NATURE_BRAVE",
+    "ball_seal": 0,
+    "ability": 3,
+    "gender": "male"
+   },
+   {
+    "species": "SPECIES_CRANIDOS",
+    "form": 0,
+    "level": 16,
+    "item": "ITEM_LUM_BERRY",
+    "moves": [
+     "MOVE_ROCK_SLIDE",
+     "MOVE_ZEN_HEADBUTT",
+     "MOVE_PURSUIT",
+     "MOVE_ROCK_POLISH"
+    ],
+    "iv_scale": 255,
+    "nature": "NATURE_ADAMANT",
+    "ball_seal": 0,
+    "ability": 2,
+    "gender": "male"
+   }
+  ],
+  "messages": [
+   {
+    "type": "TRMSG_LAST_BATTLER",
+    "en_US": [
+     "Think you can take down the \n",
+     "next Pokémon like you did earlier?\n"
+    ]
+   },
+   {
+    "type": "TRMSG_LAST_BATTLER_HALF_HP",
+    "en_US": [
+     "No way! Not yet!\n",
+     "Not giving up!\n"
+    ]
+   },
+   {
+    "type": "TRMSG_DEFEAT",
+    "en_US": [
+     "W-what? That can’t be!\n",
+     "My buffed-up Pokémon!\n"
+    ]
+   }
+  ]
+ }
+}
