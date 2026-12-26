@@ -100,6 +100,10 @@ RACE = {"boss": dict(top=12, first=((4, 12), (10, 6)), new=((4, 8), (10, 4)), br
                      last=((28, 3),), keep=6, step=4),
         "ordinary": dict(top=8, first=((4, 4), (12, 2)), new=(), breed=0, generations=0, last=((20, 1),), keep=2,
                          step=0)}
+LEAGUE_HOW = dict(race=dict(top=16, first=((2, 12), (6, 8)), new=((2, 8), (6, 4)), breed=12, generations=2, last=((24, 6),),
+                            keep=6, step=3),
+                  climb=dict(generations=4, breed=60, new=4, keep=3, tries=1, tune=(2, 4)), sixes=1, practices=4,
+                  runs=(200, 20))
 TRIES = 25                  # goes at a lost fight before the run is waved through
 DICE, MEASURED, SWAPPED = 0, 5_000_000, 6_000_000
 FEMALE = {"F": "F", "M": "M"}
@@ -1200,7 +1204,7 @@ def play(name, numbers, player="careful", procs=None, only=None, stop=None, scor
     for i, (leg, ns) in enumerate(legs()):
         if i < at or (only and not set(only) & {fights()[n]["slug"] for n in ns}):
             continue
-        if stop is not None and i >= stop:
+        if (stop is not None and i >= stop) or (leg == LEAGUE and not only):
             break
         write(os.path.join(out, "states", f"{i:03d}.json"), json.dumps({"leg": i, "runs": [r.state() for r in runs]}))
         f, lines = fights()[ns[0]], []
@@ -1249,6 +1253,63 @@ def play(name, numbers, player="careful", procs=None, only=None, stop=None, scor
                  if real else "judged                         ")
               + f"dead {sum(len(r.dead) for r in runs) / len(runs):5.1f} lost {sum(r.lost is not None for r in runs):3d} "
               + f"{took} {time.time() - t0:.0f} s", flush=True)
+
+
+# ---- the League ------------------------------------------------------------------------------------------------
+
+def door(run):
+    """The box a run stands before Aaron with, as plleague.box gives one: what
+    it can still make of each of its living, with the TMs and stones it has
+    left."""
+    from . import plleague
+    calc.remember()
+    first = legs()[-1][1][0]
+    f, split = fights()[first]["row"], fights()[first]["split"]
+    five, recs = plleague.the_five({"whole": [Got(run.starter, *[None] * 9)]}), []
+    for area, c in run.living(first):
+        arrives = goal.arrival(goal.Catch(c.species, c.split, c.place, c.area), c.level) if c.cost else None
+        for r in members(c.species, c.level, c.slot, c.gender, c.coin, f, five[-1][3], arrives):
+            left = run.allowed(area, dict(r, by_machine={}), split, True)
+            if left is None:
+                continue
+            had = run.tms.get(area, [])
+            tms = {m: it for m, it in r["by_machine"].items() if it not in had}
+            recs.append(dict(r, area=area, catch=area, held=False, evolved_with=list(left), by_machine=tms))
+    stock, spare = fs.player_items(split), run.spare(split)
+
+    def ready(recs):
+        states = plleague.states(recs, five, stock)
+        for st, _bk, _f in states:
+            st["copies"] = {it: spare.get(it, 99) for it in st["copies"]}
+        return states
+    states, keys = ready(recs), [f"p{i}" for i in range(len(recs))]
+    every = [k for _st, bk, _f in states for k in bk]
+    more = goal.with_spares(states[0][0], keys, every, recs, plleague.merged(states, keys))
+    if len(more) > len(recs):
+        recs, keys = more, [f"p{i}" for i in range(len(more))]
+        states = ready(recs)
+    calc.remember(False)
+    return dict(fights=states, keys=keys, recs=recs, five=five, starter=run.starter, refills=plleague.refills(five))
+
+
+def league(name, numbers, procs):
+    """The League read as one fight (plleague.read), with less practice than
+    the scorer gives it (LEAGUE_HOW), on the boxes these runs of a play reach
+    its door with: OUT/name/league/NNNN/result.json."""
+    from . import plleague
+    with open(os.path.join(OUT, name, "state.json")) as fh:
+        s = json.load(fh)
+    own = plleague.box
+    for r in s["runs"]:
+        if r["number"] not in numbers:
+            continue
+        run = Run.of(r)
+        run.settle_trades(legs()[-1][1][0])
+        plleague.box = lambda _run, _seed: door(run)
+        try:
+            plleague.read(name, run.number, procs, out_dir=os.path.join(OUT, name, "league", f"{run.number:04d}"), how=LEAGUE_HOW)
+        finally:
+            plleague.box = own
 
 
 def _paper_job(args):
@@ -1309,6 +1370,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--paper", action="store_true", help="work the fights out on paper for these runs")
     ap.add_argument("--play", metavar="NAME", help="take the runs through the game")
+    ap.add_argument("--league", metavar="NAME", help="read the League on the boxes --runs of this play reach it with")
     ap.add_argument("--again", metavar="SLUG", help="with --play: go back to this fight first")
     ap.add_argument("--runs", type=span, default=span("1-40"), help="which runs, as 1-40 or 658,3437")
     ap.add_argument("--player", choices=sorted(PLAYERS), default="careful")
@@ -1328,6 +1390,8 @@ def main(argv=None):
         papers(args.runs, args.procs, args.only, args.without_favourites)
     if args.play and args.again:
         back_to(args.play, args.again)
+    if args.league:
+        league(args.league, args.runs, args.procs)
     if args.play:
         play(args.play, args.runs, args.player, args.procs, args.only, args.legs, args.as_the_scorer,
              args.without_favourites)
