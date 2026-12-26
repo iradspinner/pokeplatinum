@@ -11445,7 +11445,6 @@ static void BattleScript_GetExpTask(SysTask *task, void *inData)
             && data->battleCtx->expJinglePlayed == FALSE) {
             Sound_PlayBGM(VICTORY_WILD_POKEMON_sseq);
             data->battleCtx->expJinglePlayed = TRUE;
-            BattleSystem_SetRedHPSoundFlag(data->battleSys, 2); // turn off
         }
 
         u32 totalExp = 0;
@@ -12221,7 +12220,6 @@ static void BattleScript_CatchMonTask(SysTask *task, void *inData)
             data->seqNum = SEQ_CATCH_MON_WAIT_PRINT_POKEMON_WAS_CAUGHT;
 
             Sound_PlayBGM(VICTORY_WILD_POKEMON_sseq);
-            BattleSystem_SetRedHPSoundFlag(data->battleSys, 2);
         }
         break;
     case SEQ_CATCH_MON_WAIT_PRINT_POKEMON_WAS_CAUGHT:

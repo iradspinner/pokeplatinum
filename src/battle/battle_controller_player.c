@@ -4893,8 +4893,6 @@ static BOOL BattleControllerPlayer_CheckBattleOver(BattleSystem *battleSys, Batt
             Sound_PlayBGM(VICTORY_TRAINER_sseq);
             break;
         }
-
-        BattleSystem_SetRedHPSoundFlag(battleSys, 2);
     }
 
     if (battleResult) {

@@ -4821,8 +4821,6 @@ static void Task_SetMoveAnimation(SysTask *task, void *data)
         setMoveAnimationData->state++;
         break;
     case 4:
-        BattleSystem_SetRedHPSoundFlag(setMoveAnimationData->battleSys, 2);
-
         if (setMoveAnimationData->hideHealthboxes) {
             BattleSystem_HideHealthboxes(setMoveAnimationData->battleSys);
         }
@@ -4835,8 +4833,6 @@ static void Task_SetMoveAnimation(SysTask *task, void *data)
         setMoveAnimationData->state++;
         break;
     case 6:
-        BattleSystem_SetRedHPSoundFlag(setMoveAnimationData->battleSys, 0);
-
         if (setMoveAnimationData->hideHealthboxes) {
             BattleSystem_ShowHealthboxes(setMoveAnimationData->battleSys);
         }

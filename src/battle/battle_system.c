@@ -1387,27 +1387,6 @@ void BattleSystem_SetResultMask(BattleSystem *battleSys, u8 value)
     battleSys->resultMask = value;
 }
 
-u8 BattleSystem_GetRedHPSoundFlag(BattleSystem *battleSys)
-{
-    return battleSys->redHPSoundFlag;
-}
-
-void BattleSystem_SetRedHPSoundFlag(BattleSystem *battleSys, u8 value)
-{
-    battleSys->redHPSoundFlag = value;
-}
-
-u8 BattleSystem_GetRedHPSoundEffectDelay(BattleSystem *battleSys)
-{
-    return battleSys->redHPSoundEffectDelay;
-}
-
-void BattleSystem_SetRedHPSoundEffectDelay(BattleSystem *battleSys, u8 value)
-{
-    GF_ASSERT(value < 15);
-    battleSys->redHPSoundEffectDelay = value;
-}
-
 void BattleSystem_SetCaughtBattlerIndex(BattleSystem *battleSys, int value)
 {
     battleSys->caughtBattlerIdx = value;

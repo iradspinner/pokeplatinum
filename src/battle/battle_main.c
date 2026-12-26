@@ -123,7 +123,6 @@ static void BattleMain_InitParticleSystem(void);
 static void BattleMain_VBlankCallback(void *inBattleSys);
 static void BattleMain_LinkCommVBlankCallback(void *inBattleSys);
 static void SysTask_DrawSprites(SysTask *task, void *inBattleSys);
-static void SysTask_UpdateRedHPSound(SysTask *task, void *inBattleSys);
 static G3DPipelineBuffers *InitG3DPipelineBuffers(void);
 static void FreeG3DPipelineBuffers(G3DPipelineBuffers *pipelineBuffers);
 static void G3DPipeline_SetupCallback(void);
@@ -622,7 +621,6 @@ static void BattleMain_InitGraphics(ApplicationManager *appMan)
     sub_02015738(battleSys->paletteAnimator, 1);
 
     battleSys->taskDrawSprites = SysTask_Start(SysTask_DrawSprites, battleSys, 60000);
-    battleSys->taskUpdateRedHPSound = SysTask_Start(SysTask_UpdateRedHPSound, battleSys, 50000);
     battleSys->taskFlyInMessageBox = SysTask_ExecuteOnVBlank(SysTask_FlyInMessageBox, battleSys, 1200);
     battleSys->yOffset = -51;
 
@@ -775,16 +773,11 @@ static void BattleMain_CopyBattleSysToDTOAndFree(ApplicationManager *appMan)
     FontSpecialChars_Free(battleSys->specialCharsHP);
     Font_Free(FONT_SUBSCREEN);
     SysTask_Done(battleSys->taskDrawSprites);
-    SysTask_Done(battleSys->taskUpdateRedHPSound);
     DisableTouchPad();
 
     FreeG3DPipelineBuffers(battleSys->pipelineBuffers);
 
     LCRNG_SetSeed(battleSys->seedLCRNG);
-
-    if (BattleSystem_GetRedHPSoundFlag(battleSys)) {
-        Sound_StopEffect(SEQ_SE_DP_HINSI_sseq, 0);
-    }
 
     CellTransfer_Free(battleSys->cellTransferState);
 
@@ -1530,67 +1523,6 @@ static void SysTask_DrawSprites(SysTask *task, void *inBattleSys)
         SpriteSystem_DrawSprites(battleSys->spriteMan);
         SpriteSystem_UpdateTransfer();
         G3_RequestSwapBuffers(GX_SORTMODE_MANUAL, GX_BUFFERMODE_Z);
-    }
-}
-
-static void SysTask_UpdateRedHPSound(SysTask *task, void *inBattleSys)
-{
-    BattleSystem *battleSys = inBattleSys;
-    BattlerData *battlerData;
-    HealthBox *healthbox;
-
-    int maxBattlers = BattleSystem_GetMaxBattlers(battleSys);
-    int flags = 0;
-    int redHPSoundFlag = BattleSystem_GetRedHPSoundFlag(battleSys);
-
-    if (BattleSystem_GetBattleType(battleSys) & (BATTLE_TYPE_SAFARI | BATTLE_TYPE_PAL_PARK)) {
-        return;
-    }
-
-    if (redHPSoundFlag & 2) {
-        if (redHPSoundFlag & 1) {
-            Sound_StopEffect(SEQ_SE_DP_HINSI_sseq, 0);
-            BattleSystem_SetRedHPSoundFlag(battleSys, 2);
-        }
-
-        return;
-    }
-
-    for (int i = 0; i < maxBattlers; i++) {
-        battlerData = BattleSystem_GetBattlerData(battleSys, i);
-
-        if ((BattlerData_GetBootState(battlerData) == BATTLER_BOOT_STATE_NORMAL && (BattleSystem_GetBattleStatusMask(battleSys) & BATTLE_STATUS_RECORDING) == FALSE)
-            || (BattleSystem_GetBattlerSide(battleSys, i) == BATTLER_US && BattleSystem_GetBattleStatusMask(battleSys) & BATTLE_STATUS_RECORDING)) {
-            healthbox = BattlerData_GetHealthBox(battlerData);
-
-            if (healthbox != NULL) {
-                if (HealthBar_Color(healthbox->curHP, healthbox->maxHP, 8 * 6) == BARCOLOR_RED) {
-                    flags |= FlagIndex(i);
-                }
-            }
-        }
-    }
-
-    if (flags && BattleSystem_GetRedHPSoundFlag(battleSys) == FALSE) {
-        Sound_PlayEffect(SEQ_SE_DP_HINSI_sseq);
-        BattleSystem_SetRedHPSoundFlag(battleSys, 1);
-        BattleSystem_SetRedHPSoundEffectDelay(battleSys, 4);
-    } else if (flags == 0 && BattleSystem_GetRedHPSoundFlag(battleSys)) {
-        Sound_StopEffect(SEQ_SE_DP_HINSI_sseq, 0);
-        BattleSystem_SetRedHPSoundFlag(battleSys, 0);
-    }
-
-    if (BattleSystem_GetRedHPSoundFlag(battleSys)) {
-        int delay = BattleSystem_GetRedHPSoundEffectDelay(battleSys);
-
-        if (Sound_IsEffectPlaying(SEQ_SE_DP_HINSI_sseq) == FALSE) {
-            if (--delay == 0) {
-                Sound_PlayEffect(SEQ_SE_DP_HINSI_sseq);
-                BattleSystem_SetRedHPSoundEffectDelay(battleSys, 4);
-            } else {
-                BattleSystem_SetRedHPSoundEffectDelay(battleSys, delay);
-            }
-        }
     }
 }
 

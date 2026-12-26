@@ -49,7 +49,6 @@ struct BattleSystem {
     StringTemplate *strFormatter;
     String *msgBuffer;
     SysTask *taskDrawSprites;
-    SysTask *taskUpdateRedHPSound;
     SysTask *taskFlyInMessageBox;
     PaletteData *paletteData;
     u32 battleType;
@@ -108,8 +107,6 @@ struct BattleSystem {
     u8 pendingBlendReset : 1;
     u8 pendingBattleVRAMSetup : 1;
     u8 pendingSubMenuVRAMSetup : 1;
-    u8 redHPSoundFlag : 2;
-    u8 redHPSoundEffectDelay : 3;
     enum BattleTerrain terrain;
     enum BattleBackground background;
     int mapHeader;
