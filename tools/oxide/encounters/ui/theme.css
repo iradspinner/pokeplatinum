@@ -88,6 +88,21 @@
   --type-steel: #B7B7CE;
   --type-fairy: #D685AD;
 
+  /* The trainer AI flags on OxiDex Live, a colour each, near the Kaizo sheet's
+     that Ian knows them by (2026-12-26). White pictures sit on them. */
+  --flag-basic: #A9704A;
+  --flag-eval-attack: #C96A12;
+  --flag-expert: #A07C08;
+  --flag-setup-first-turn: #A34E95;
+  --flag-risky: #D93A2B;
+  --flag-prioritize-extremes: #CF5747;
+  --flag-baton-pass: #5F8A63;
+  --flag-tag-strategy: #168781;
+  --flag-check-hp: #5A8038;
+  --flag-weather: #8E3B78;
+  --flag-harrassment: #6A6AA6;
+  --on-flag: #FFFFFF;
+
   accent-color: var(--mass);              /* native checkboxes and radios */
   scrollbar-color: var(--faint) var(--panel);
 

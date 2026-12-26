@@ -68,6 +68,38 @@ def check_difficulty(results, root):
                     bool(real) and all(v["unlucky"] is not None for v in real.values()), f"{len(real)} trainers read"))
 
 
+def check_ratings(results, root):
+    """The rating, every fight on one scale (Ian, 2026-12-26), from a small
+    store made up here: 0 to 100, ranked in its split hardest first, a pair's
+    beside its trainers', out of date once the team is no longer the one that
+    was read, and none for a fight the store does not have."""
+    from ..balance import pldifficulty
+    pair = next(p for p in trainers.pair_entries() if p["split"] == "Fantina")
+    mark = lambda stem: pldifficulty.mark(trainers.load(root, stem))
+    row = lambda won, faints, marks, estimate=False: {"won": won, "faints": faints, "clean": 0.0, "fights": 144,
+                                                      "estimate": estimate, "marks": marks}
+    store = {"about": "", "date": "2026-12-26", "fights": {
+        "leader_roark": row(0.5, 3.0, [mark("leader_roark")]), "youngster_tristan": row(1.0, 0.0, ["another team"]),
+        pair["key"]: row(0.0, 6.0, [mark(s) for s in pair["stems"]], True), "nobody_of_that_name": row(1.0, 0.0, ["x"])}}
+    before = os.environ.get("OXIDE_RATINGS_FILE")
+    with tempfile.TemporaryDirectory() as tmp:
+        os.environ["OXIDE_RATINGS_FILE"] = os.path.join(tmp, "ratings.json")
+        with open(os.environ["OXIDE_RATINGS_FILE"], "w", encoding="utf-8") as f:
+            json.dump(store, f)
+        rows = {r["stem"]: r["rating"] for r in trainers.summary(root) if r["rating"]}
+        rows.update({p["key"]: p["rating"] for p in trainers.pair_rows(root) if p["rating"]})
+    del os.environ["OXIDE_RATINGS_FILE"]
+    if before is not None:
+        os.environ["OXIDE_RATINGS_FILE"] = before
+    shown = {k: (r["score"], r["rank"], r["of"], r["stale"], r["estimate"]) for k, r in rows.items()}
+    results.append(("a rating runs from 0 to 100, ranked in its split, and says when its team has changed",
+                    shown == {"leader_roark": (90, 1, 2, False, False), "youngster_tristan": (0, 2, 2, True, False),
+                              pair["key"]: (100, 1, 1, False, True)}, str(shown)))
+    page = open(os.path.join(root, "tools", "oxide", "encounters", "ui", "index.html"), encoding="utf-8").read()
+    results.append(("the page shows a rating only through the check that keeps an unbeaten split's hidden",
+                    page.count(".rating.score") == 2 and page.count("rateOpen(") >= 3, ""))
+
+
 def check_read(results, root):
     rows = trainers.summary(root)
     files = [f for f in os.listdir(os.path.join(root, *trainers.DATA)) if f.endswith(".json")]
@@ -735,6 +767,7 @@ def main():
                             capture_output=True, text=True).stdout
     check_read(results, root)
     check_difficulty(results, root)
+    check_ratings(results, root)
     check_move_lists(results, root)
     check_editor_details(results, root)
     check_lint(results, root)

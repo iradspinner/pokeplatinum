@@ -1598,6 +1598,13 @@ static void ov5_021EE030(SysTask *param0, void *param1)
                         break;
                     }
                 }
+
+                // Platinum Oxide: nothing waits past here, so the queue is packed.
+                // Vanilla went on to search the rest again for every empty place,
+                // at every step, with the queue nearly always empty.
+                if (v5 == v2->unk_00) {
+                    break;
+                }
             }
         }
     }

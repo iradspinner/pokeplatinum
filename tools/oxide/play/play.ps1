@@ -106,8 +106,12 @@ function Wait-Until($seconds, [scriptblock]$ready) {
     } while ((Get-Date) -lt $end)
 }
 
+# Asked at 127.0.0.1: "localhost" is tried at its IPv6 address first, which never
+# answers under WSL's mirrored networking, and PowerShell waits on it until it
+# gives up. Chrome moves on by itself, and Ian's settings are kept under localhost.
 function Test-Site {
-    try { (Invoke-WebRequest "$Site/live.html" -UseBasicParsing -TimeoutSec 2).StatusCode -eq 200 } catch { $false }
+    $address = $Site.Replace("//localhost", "//127.0.0.1")
+    try { (Invoke-WebRequest "$address/live.html" -UseBasicParsing -TimeoutSec 2).StatusCode -eq 200 } catch { $false }
 }
 
 # Whether the OxiDex and the recorder both run already, from WSL itself.
@@ -122,7 +126,8 @@ function Start-Services {
 }
 
 function Show-Problem($text) {
-    (New-Object -ComObject WScript.Shell).Popup($text, 0, "Play Platinum Oxide", 48) | Out-Null
+    # 48 is the warning sign, 4096 keeps it in front of the game.
+    (New-Object -ComObject WScript.Shell).Popup($text, 0, "Play Platinum Oxide", 48 + 4096) | Out-Null
 }
 
 # A page's window of its own is titled by the page alone. A tab in an ordinary
@@ -174,13 +179,17 @@ function Start-Play {
 }
 
 function Install-Shortcut {
-    $folder = Join-Path $env:LOCALAPPDATA "PlatinumOxide"
+    # Never under AppData: Claude's app on Windows keeps a private copy of what is
+    # written there, so a script it put there exists for it and not for the icon.
+    $folder = Join-Path $env:USERPROFILE "PlatinumOxide"
     New-Item -ItemType Directory -Force $folder | Out-Null
     $copy = Join-Path $folder "play.ps1"
     Copy-Item -LiteralPath $PSCommandPath $copy -Force
     $link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path ([Environment]::GetFolderPath("Desktop")) "Play Platinum Oxide.lnk"))
     $link.TargetPath = "$env:SystemRoot\System32\WindowsPowerShell\v1.0\powershell.exe"
-    $link.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$copy`""
+    # The icon itself holds the last catch, so a script that is missing or broken
+    # shows a message too. With -File, PowerShell only wrote that to a hidden window.
+    $link.Arguments = "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -Command `"try { & '$copy' } catch { (New-Object -ComObject WScript.Shell).Popup('The shortcut could not run: ' + `$_, 0, 'Play Platinum Oxide', 4144) }`""
     $link.WorkingDirectory = $folder
     $link.WindowStyle = 7
     $link.IconLocation = "$Melon,0"
