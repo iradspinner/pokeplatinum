@@ -235,8 +235,8 @@ def check_audit(results):
     results.append(("water and rods carry at most the 641 off-list references of the base ROM",
                     water <= 641, str(water)))
     trio = {(r["script"], r["command"], r["species"]) for r in out["scripts"]}
-    results.append(("scripts list the two StartWildBattle species and a legendary",
-                    ("scripts_route_209", "StartWildBattle", "SPECIES_SPIRITOMB") in trio
+    results.append(("scripts list Rotom and a legendary, and not the shut tower's Spiritomb",
+                    ("scripts_route_209", "StartWildBattle", "SPECIES_SPIRITOMB") not in trio
                     and ("scripts_old_chateau_back_middle_west_room", "StartWildBattle",
                          "SPECIES_ROTOM") in trio
                     and any(c == "StartLegendaryBattle" for _, c, _ in trio),

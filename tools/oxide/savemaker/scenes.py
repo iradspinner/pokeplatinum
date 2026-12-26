@@ -649,3 +649,6 @@ scene("the spin machine lights up after three", ("maylene@veilstone_city/2", "ga
       says=["the old machine lit up!", "Would you like to spin now?", "It stopped on", "Tester received", "Funny old thing."])
 scene("the Underground has no bag, so no Pocket PC", ("byron", "oreburgh_city", 300, 752, "up"), "y wait*3 a wait*2 a wait*2 a wait*8 a*30 b*8 wait x wait*2 !menu b wait", says=["Sinnoh’s Underground!", "TREASURES", "GO UP"],
       never=["booted up the PC"], bag={"ITEM_EXPLORER_KIT": 1, "ITEM_VS_SEEKER": 1}, register="ITEM_EXPLORER_KIT")
+for _when, _stop in (("before", "maylene@route_209"), ("after", "wake@veilstone_city")):
+    scene(f"the Hallowed Tower stays shut {_when} Maylene", (_stop, "route_209", 566, 715, "up"), "talk wait talk", says=["The stone tower has been restored!", "many years ago."],
+          never=["Yulaaah!"], beats=[], bag={"ITEM_ODD_KEYSTONE": 1}, undo=[("VAR_HALLOWED_TOWER_STATE", 0)])

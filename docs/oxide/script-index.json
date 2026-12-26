@@ -12579,10 +12579,10 @@
    "entries": {
     "flags": [
      {"at": ["scripts_route_209:63"], "daily": false, "flag": 162, "name": "FLAG_RECEIVED_GOOD_ROD", "op": "check", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_209:159"], "daily": false, "flag": 620, "name": "FLAG_HIDE_ROUTE_209_JOGGER_RICHARD_NO_BATTLE", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_209:153"], "daily": false, "flag": 621, "name": "FLAG_HIDE_ROUTE_209_JOGGER_RICHARD", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_209:160"], "daily": false, "flag": 622, "name": "FLAG_HIDE_ROUTE_209_JOGGER_RAUL_NO_BATTLE", "op": "clear", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_209:154"], "daily": false, "flag": 623, "name": "FLAG_HIDE_ROUTE_209_JOGGER_RAUL", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_209:158"], "daily": false, "flag": 620, "name": "FLAG_HIDE_ROUTE_209_JOGGER_RICHARD_NO_BATTLE", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_209:152"], "daily": false, "flag": 621, "name": "FLAG_HIDE_ROUTE_209_JOGGER_RICHARD", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_209:159"], "daily": false, "flag": 622, "name": "FLAG_HIDE_ROUTE_209_JOGGER_RAUL_NO_BATTLE", "op": "clear", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_209:153"], "daily": false, "flag": 623, "name": "FLAG_HIDE_ROUTE_209_JOGGER_RAUL", "op": "clear", "origin": "vanilla", "reached": true},
      {"at": ["events_route_209:208"], "daily": false, "flag": 32, "name": "FLAG_MAP_LOCAL_HIDE_OBSTACLE_1", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_209:344"], "daily": false, "flag": 433, "name": "FLAG_HIDE_ROUTE_210_SOUTH_CYNTHIA", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_209:435"], "daily": false, "flag": 620, "name": "FLAG_HIDE_ROUTE_209_JOGGER_RICHARD_NO_BATTLE", "op": "hides", "origin": "vanilla", "reached": true},
@@ -12592,11 +12592,11 @@
      {"at": ["events_route_209:223"], "daily": false, "flag": 1103, "name": "FLAG_OBTAINED_ROUTE_209_TM47", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_209:238"], "daily": false, "flag": 1104, "name": "FLAG_OBTAINED_ROUTE_209_TM19", "op": "hides", "origin": "vanilla", "reached": true},
      {"at": ["events_route_209:480"], "daily": false, "flag": 1283, "name": "FLAG_OBTAINED_ROUTE_209_ETHER", "op": "hides", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_209:144"], "daily": false, "flag": 162, "name": "FLAG_RECEIVED_GOOD_ROD", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_209:155"], "daily": false, "flag": 620, "name": "FLAG_HIDE_ROUTE_209_JOGGER_RICHARD_NO_BATTLE", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_209:161"], "daily": false, "flag": 621, "name": "FLAG_HIDE_ROUTE_209_JOGGER_RICHARD", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_209:156"], "daily": false, "flag": 622, "name": "FLAG_HIDE_ROUTE_209_JOGGER_RAUL_NO_BATTLE", "op": "set", "origin": "vanilla", "reached": true},
-     {"at": ["scripts_route_209:162"], "daily": false, "flag": 623, "name": "FLAG_HIDE_ROUTE_209_JOGGER_RAUL", "op": "set", "origin": "vanilla", "reached": true}
+     {"at": ["scripts_route_209:143"], "daily": false, "flag": 162, "name": "FLAG_RECEIVED_GOOD_ROD", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_209:154"], "daily": false, "flag": 620, "name": "FLAG_HIDE_ROUTE_209_JOGGER_RICHARD_NO_BATTLE", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_209:160"], "daily": false, "flag": 621, "name": "FLAG_HIDE_ROUTE_209_JOGGER_RICHARD", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_209:155"], "daily": false, "flag": 622, "name": "FLAG_HIDE_ROUTE_209_JOGGER_RAUL_NO_BATTLE", "op": "set", "origin": "vanilla", "reached": true},
+     {"at": ["scripts_route_209:161"], "daily": false, "flag": 623, "name": "FLAG_HIDE_ROUTE_209_JOGGER_RAUL", "op": "set", "origin": "vanilla", "reached": true}
     ],
     "item_balls": [
      {"commit": "03a50f7fd", "count": 2, "daily": false, "event": "object_events", "file": "events_route_209", "flag": 1103, "flag_name": "FLAG_OBTAINED_ROUTE_209_TM47", "item": "ITEM_TM09", "item_id": 336, "line": 224, "origin": "added", "reached": true, "replaces": "ITEM_TM47 x1, one time, flag FLAG_OBTAINED_ROUTE_209_TM47", "source": "base ROM"},
@@ -12604,10 +12604,10 @@
      {"count": 1, "daily": false, "event": "object_events", "file": "events_route_209", "flag": 1283, "flag_name": "FLAG_OBTAINED_ROUTE_209_ETHER", "item": "ITEM_ETHER", "item_id": 38, "line": 481, "origin": "vanilla", "reached": true}
     ],
     "items": [
-     {"command": "CallCommonScript", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_209", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_GOOD_ROD", "value": 446, "when": ""}], "line": 143, "mode": "variable", "origin": "vanilla", "reached": true}
+     {"command": "CallCommonScript", "count": [{"by": [], "name": "1", "value": 1, "when": ""}], "file": "scripts_route_209", "how": "Common_GiveItemQuantity", "item": [{"by": [], "name": "ITEM_GOOD_ROD", "value": 446, "when": ""}], "line": 142, "mode": "variable", "origin": "vanilla", "reached": true}
     ],
     "statics": [
-     {"command": "StartWildBattle", "file": "scripts_route_209", "how": "StartWildBattle", "level": [{"name": "25", "value": 25, "when": ""}], "line": 170, "mode": "name", "origin": "vanilla", "reached": true, "species": [{"name": "SPECIES_SPIRITOMB", "value": 442, "when": ""}]}
+     {"command": "StartWildBattle", "file": "scripts_route_209", "how": "StartWildBattle", "level": [{"name": "25", "value": 25, "when": ""}], "line": 169, "mode": "name", "origin": "vanilla", "reached": false, "species": [{"name": "SPECIES_SPIRITOMB", "value": 442, "when": ""}]}
     ],
     "trainers": [
      {"event": "object_events", "file": "events_route_209", "how": "sees the player", "line": 43, "origin": "vanilla", "reached": true, "slots": [{"mode": "event", "role": "event", "values": [{"name": "TRAINER_BREEDER_ALBERT", "value": 46, "when": ""}]}]},
@@ -12626,7 +12626,7 @@
      {"at": ["scripts_route_209:92", "scripts_route_209:94", "scripts_route_209:96", "scripts_route_209:98", "scripts_route_209:100"], "name": "VAR_MAP_LOCAL_0x00", "op": "check", "origin": "vanilla", "reached": true, "var": 16384},
      {"at": ["scripts_route_209:30"], "name": "VAR_HALLOWED_TOWER_STATE", "op": "check", "origin": "vanilla", "reached": true, "var": 16522},
      {"at": ["scripts_route_209:91"], "name": "VAR_MAP_LOCAL_0x00", "op": "set", "origin": "vanilla", "reached": true, "var": 16384},
-     {"at": ["scripts_route_209:126", "scripts_route_209:174"], "name": "VAR_HALLOWED_TOWER_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16522}
+     {"at": ["scripts_route_209:125", "scripts_route_209:173"], "name": "VAR_HALLOWED_TOWER_STATE", "op": "set", "origin": "vanilla", "reached": true, "var": 16522}
     ]
    },
    "events": "events_route_209",
@@ -12661,7 +12661,13 @@
    "undecoded": {
     "raw data lines": 1
    },
-   "unreached": []
+   "unreached": [
+    {
+     "label": "Route209_0220",
+     "line": 163,
+     "number": null
+    }
+   ]
   },
   {
    "entries": {

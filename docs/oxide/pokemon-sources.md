@@ -47,14 +47,14 @@ replace a slot:
 | 6, 7 | `daily_encounters` (Trophy Garden) or the Great Marsh daily | National Dex, or a running Safari Game |
 | 8, 9 | `ruby`..`leafgreen` | National Dex and that GBA cartridge in the slot |
 
-169 rows across 33 locations, generated 2026-12-26.
+168 rows across 32 locations, generated 2026-12-26.
 
 ## Rows by method
 
 | Method | Rows |
 |---|---|
 | unown room | 18 |
-| static battle | 13 |
+| static battle | 12 |
 | egg gift | 10 |
 | gift | 9 |
 | fossil | 7 |
@@ -344,12 +344,6 @@ replace a slot:
 | Piplup | starter | 5 | chosen from Rowan's briefcase; once per game; the operand is a variable (GivePokemon 32768), the three options are in src/choose_starter/choose_starter_app.c | vanilla | yes | `scripts_route_201.s` |
 | Scorbunny | starter | 5 | chosen from Rowan's briefcase; once per game; the operand is a variable (GivePokemon 32768), the three options are in src/choose_starter/choose_starter_app.c | vanilla | yes | `scripts_route_201.s` |
 | Turtwig | starter | 5 | chosen from Rowan's briefcase; once per game; the operand is a variable (GivePokemon 32768), the three options are in src/choose_starter/choose_starter_app.c | vanilla | yes | `scripts_route_201.s` |
-
-### Route 209
-
-| Species | Method | Level | Conditions | Origin | On pick-list | Source |
-|---|---|---|---|---|---|---|
-| Spiritomb | static battle | 25 | put an Odd Keystone in the Hallowed Tower, then check the tower again (the script asks for a counter of 0 or more, so no Underground player is needed); once for each of the two Odd Keystones | vanilla | yes | `scripts_route_209.s` |
 
 ### Route 224
 

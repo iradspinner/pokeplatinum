@@ -111,9 +111,10 @@
       "capture_area": "Route 209",
       "split": "Maylene",
       "from": {"file": "scripts_route_209.s"},
+      "pool": ["SPECIES_SPIRITOMB"],
       "pick": "random",
       "simulate": false,
-      "note": "Needs only an Odd Keystone (Route 208's Black Belt gives one): the script asks for a counter of 0 or more, so the tower answers the next talk. Kept out of the boxes until Ian says otherwise."
+      "note": "The Odd Keystone (Route 208's Black Belt gives one) restores the tower, but nobody comes out in alpha 1 (Ian, 2026-12-26): the script jumps past the battle. Kept out of the boxes until Ian says otherwise."
     },
     {
       "id": "day_care_floette",

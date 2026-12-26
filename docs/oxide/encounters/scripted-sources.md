@@ -216,7 +216,7 @@ names have no table at all, so a free place is never short.
 | Eterna City: the condo gift and the Popplio trade | Oreburgh City: the clown and the Vullaby trade, one capture |
 | Valley Windworks: nothing scripted since 2026-09-26 | Hearthome City: Bebe's Eevee |
 | Old Chateau: Rotom | Veilstone City: nothing scripted since 2026-11-02 (the clown and the Elekid both gone) |
-| Route 209: Spiritomb | Mining Museum (fossils), Pokemon Day Care (Floette), Canalave Library |
+| Route 209: Spiritomb (shut for alpha 1, Ian, 2026-12-26) | Mining Museum (fossils), Pokemon Day Care (Floette), Canalave Library |
 | Pastoria City: the clown | Acuity Cavern (Uxie), Valor Cavern (Azelf), Distortion World (Giratina) |
 
 The eggs are Cynthia's Togepi (Eterna City), the Manaphy egg (Pokemon Mansion)

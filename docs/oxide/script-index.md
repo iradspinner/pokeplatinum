@@ -34,7 +34,7 @@ What the tool could not read, counted rather than guessed:
 | numbers no table holds | 0 | 0 |
 | variables set elsewhere | 29 | 8 |
 
-Scripts nothing reaches (no event, header, other script or `SCRIPT_ID()` in `src/` starts them): 247 numbered scripts and 69 stretches of code, listed in each section. The Villa's furniture and the Distortion World are started by the engine by number and are marked so; a few other map scripts are too (the Union Room's script 5), which the tool does not see. The shared files indexed by trainer, item or hidden item are not checked this way.
+Scripts nothing reaches (no event, header, other script or `SCRIPT_ID()` in `src/` starts them): 247 numbered scripts and 70 stretches of code, listed in each section. The Villa's furniture and the Distortion World are started by the engine by number and are marked so; a few other map scripts are too (the Union Room's script 5), which the tool does not see. The shared files indexed by trainer, item or hidden item are not checked this way.
 
 ### Maps by split
 
@@ -2195,7 +2195,7 @@ Gone from vanilla: ITEM_PROTEIN x1, one time, flag FLAG_OBTAINED_MT_CORONET_1F_S
 
 Static and legendary battles:
 
-- StartWildBattle: SPECIES_SPIRITOMB at level 25, by name. Vanilla. `scripts_route_209.s:170`
+- StartWildBattle: SPECIES_SPIRITOMB at level 25, by name. Unreached. Vanilla. `scripts_route_209.s:169`
 
 Trainer battles:
 
@@ -2213,7 +2213,7 @@ Trainer battles:
 
 Items given:
 
-- ITEM_GOOD_ROD x1. Vanilla. `scripts_route_209.s:143`
+- ITEM_GOOD_ROD x1. Vanilla. `scripts_route_209.s:142`
 
 Item balls:
 
@@ -2230,10 +2230,12 @@ Flags:
 
 Variables:
 
-- Set: VAR_MAP_LOCAL_0x00, VAR_HALLOWED_TOWER_STATE.
+- Set: VAR_MAP_LOCAL_0x00, VAR_HALLOWED_TOWER_STATE (unreached).
 - Checked: VAR_MAP_LOCAL_0x00, VAR_HALLOWED_TOWER_STATE.
 
 Gone from vanilla: ITEM_GREAT_BALL x1, one time, flag FLAG_OBTAINED_ROUTE_209_GREAT_BALL; ITEM_HYPER_POTION x1, one time, flag FLAG_OBTAINED_ROUTE_209_HYPER_POTION; ITEM_TM47 x1, one time, flag FLAG_OBTAINED_ROUTE_209_TM47; ITEM_CALCIUM x1, one time, flag FLAG_OBTAINED_ROUTE_209_CALCIUM; ITEM_TM19 x1, one time, flag FLAG_OBTAINED_ROUTE_209_TM19; ITEM_STARDUST x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_209_STARDUST; ITEM_GREAT_BALL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_209_GREAT_BALL; ITEM_REVIVE x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_209_REVIVE; ITEM_SUPER_REPEL x1, one time, flag FLAG_OBTAINED_HIDDEN_ROUTE_209_SUPER_REPEL; flag FLAG_OBTAINED_ROUTE_209_GREAT_BALL (hides); flag FLAG_OBTAINED_ROUTE_209_HYPER_POTION (hides); flag FLAG_OBTAINED_ROUTE_209_CALCIUM (hides).
+
+Scripts nothing reaches: code at `Route209_0220` (line 163).
 
 Could not read: 1 raw data lines.
 

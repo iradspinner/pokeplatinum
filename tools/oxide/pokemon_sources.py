@@ -713,10 +713,6 @@ BATTLE_NOTES = {
     "scripts_newmoon_island_forest": "needs the Member Card for the Canalave "
         "sailor; in vanilla the Card was a Mystery Gift item, and here "
         "nothing gives it, so this is unreachable (Ian, 2026-12-25)",
-    "scripts_route_209": "put an Odd Keystone in the Hallowed Tower, then "
-        "check the tower again (the script asks for a counter of 0 or more, "
-        "so no Underground player is needed); once for each of the two Odd "
-        "Keystones",
     "scripts_snowpoint_temple_b5f": "at the bottom of Snowpoint Temple with "
         "Regirock, Regice and Registeel in the party; level 1",
     "scripts_spear_pillar_dialga": "the story battle at the Spear Pillar",
