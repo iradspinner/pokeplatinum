@@ -113,7 +113,7 @@ class Walk(Road):
             return                              # held, and not sent back
         fights = len(self.fights)
         super().busy()
-        if len(self.fights) == fights and self.game.free():
+        if len(self.fights) == fights and self.game.free() and "SUNYSHORE_CITY_GYM_ROOM" not in self.field.header:     # its buttons
             self.sent[self.game.where()] += 1
             if self.sent[self.game.where()] > 1:
                 raise TurnedBack
@@ -193,7 +193,7 @@ class Journey:
     # -- the map as the player finds it now
     def able(self):
         has = {move for move, badge in FIELD_MOVES.items() if self.oracle.values[badge] in self.oracle.badges}
-        return has | ({"bike"} if self.game.count("ITEM_BICYCLE") else set())
+        return has | {what for what, item in (("bike", "ITEM_BICYCLE"), ("galactic_key", "ITEM_GALACTIC_KEY")) if self.game.count(item)}
 
     def field(self, name):
         """The field model of a map, with everybody the flags leave there. On
@@ -205,7 +205,7 @@ class Journey:
         field.objects = {tuple(now[i][:2]) if i in now and o["trainer_type"] == "TRAINER_TYPE_NONE" else (o["x"], o["z"]): o
                          for i, o in enumerate(world.events(name)["object_events"])
                          if not self.oracle.hidden(o) and "WANDER" not in o["movement_type"]
-                         and required.OBSTACLES.get(o["graphics_id"], "none") not in self.can}
+                         and road.OPENS.get(o["graphics_id"], "none") not in self.can}
         return field
 
     def road(self):
@@ -265,36 +265,44 @@ class Journey:
         spots = [(out[int(w["dest_warp_id"])]["x"], out[int(w["dest_warp_id"])]["z"]) for w in doors if int(w["dest_warp_id"]) < len(out)]
         return all(abs(x - spots[0][0]) + abs(z - spots[0][1]) <= 3 for x, z in spots)
 
-    def route(self, target):
-        """The first leg of the shortest way to a map, or None."""
+    def route(self, target, spot=None):
+        """The first leg of the shortest way to a map, or to the part of it
+        that a spot lies on, or None."""
         here = self.game.where()
         name = self.names[here[0]]
         line, seen, n = [(0, 0, name, here[1:], None)], set(), 0
         while line:
             cost, _, name, tile, first = heapq.heappop(line)
-            if name == target:
+            if name == target and (spot is None or spot in road.reach(self.field(name), tile)):
                 return first
             if (name, tile) in seen or len(seen) > 600:
                 continue
             seen.add((name, tile))
-            for there, spot, how in self.ways(name, tile) + self.rides(name):
+            for there, on, how in self.ways(name, tile) + self.rides(name):
                 if self.shut[name, how] >= 2:
                     continue
-                if spot is None:
+                if on is None:
                     doors = world.events(there)["warp_events"]
-                    spot = (doors[0]["x"], doors[0]["z"]) if doors else (0, 0)
+                    on = (doors[0]["x"], doors[0]["z"]) if doors else (0, 0)
                 if there != target and self.house(there):
                     continue
                 n += 1
-                far = 0 if how[0] == "ride" else abs(tile[0] - spot[0]) + abs(tile[1] - spot[1]) if how[0] == "border" else \
+                far = 0 if how[0] == "ride" else abs(tile[0] - on[0]) + abs(tile[1] - on[1]) if how[0] == "border" else \
                     abs(tile[0] - how[1][0]) + abs(tile[1] - how[1][1])
-                heapq.heappush(line, (cost + far + 20 + 200 * self.shut[name, how], n, there, spot, first or (name, there, how)))
+                heapq.heappush(line, (cost + far + 20 + 200 * self.shut[name, how], n, there, on, first or (name, there, how)))
         return None
 
     def leg(self, name, there, how):
         """Plays one leg. True once on another map."""
         game, road = self.game, self.road()
         home, (kind, what, *part) = game.where()[0], how
+        if kind == "door" and there == name:            # a pad that throws the player across the same floor
+            doors = world.events(name)["warp_events"]
+            out = next(doors[int(w["dest_warp_id"])] for w in doors if (w["x"], w["z"]) == what)
+            out = out["x"], out["z"]
+            road.travel({what, out})
+            self.settle()
+            return sum(abs(a - b) for a, b in zip(game.where()[1:], out)) <= 2
         if kind == "door":
             return road.leave({what})
         if kind == "ride":
@@ -351,6 +359,8 @@ class Journey:
             if self.names[self.game.where()[0]] == target:
                 return True
             leg = self.route(target)
+            if leg is None and self.fetch():
+                continue
             if leg is None:
                 break
             before = self.game.where()
@@ -376,6 +386,27 @@ class Journey:
                     self.act()                  # somebody here may have to be seen first
         self.shut.clear()
         return carry and self.carry(target)
+
+    def fetch(self):
+        """The Galactic Key, once the way on through the headquarters needs it.
+        True once it is in the bag."""
+        spot = 21, 4            # beside it on B2F, which only the back rooms lead to
+        if not self.names[self.game.where()[0]].startswith("GALACTIC_HQ") or "galactic_key" in self.can:
+            return False
+        for _ in range(12):
+            name, here = self.names[self.game.where()[0]], self.game.where()[1:]
+            if name == "GALACTIC_HQ_B2F" and spot in road.reach(self.field(name), here):
+                self.see(self.road(), "ITEM_GALACTIC_KEY")
+                self.settle()
+                self.can = self.able()
+                self.say("took the Galactic Key", "galactic_key" in self.can)
+                return "galactic_key" in self.can
+            leg = self.route("GALACTIC_HQ_B2F", spot)
+            if leg is None or not self.leg(*leg):
+                print(f"        no way to the Galactic Key from {name} at {here}: {leg}", flush=True)
+                return False
+            self.settle()
+        return False
 
     def corked(self, leg):
         """After a way that is open while everybody stands at home: a trainer
