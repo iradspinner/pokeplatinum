@@ -83,7 +83,7 @@ found, what was done about it, and what was left alone and why.
 | 8 | One save from a new game to the Hall of Fame | the Hall of Fame, every story fight won; it was set down past two puzzles, Galactic HQ's pads and doors and the ice out of Candice's gym, and both were then walked from the same save |
 | 9 | Every ruling held against the data | the finds and the held items above |
 | 10 | All the dialogue read beside its scripts, and the OxiDex against the ROM | the lines above; the OxiDex agrees |
-| 11 | The overnight reading of every boss | on Ian's PC, 2:30 am on 2026-12-26 |
+| 11 | The overnight reading of every boss, on Ian's PC, 2:30 am on 2026-12-26 | all 46 read and none far off, on `oxide` 016fbdbec, which has the same game as the audit's landing (`last-reading.md`). The least won is Candice, at 93%; her worst box, read again, went from 84% to 99% |
 | 12 | Ian's 15 minutes on melonDS, from the ROM of the fixed commit | his |
 
 The players that ran it stay in `tools/oxide/selftest/` (`everything.py`, `teams.py`,
