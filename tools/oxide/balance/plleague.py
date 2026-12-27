@@ -585,12 +585,17 @@ def climb(pool, sixes, slots, moves, known, seed, log, how=CLIMB, kept=None):
             fell.setdefault(team, collections.Counter()).update(f)
 
     def taught(team):
-        """The leader with its moves tuned, if it does better so."""
-        six, was, times, kept_by = all_of[team], doors.pop(team), tried[team], every.pop(team)
-        new, _changes = tune(pool, six, 50 + seed, log, rounds=1)
-        trial([new], max(2, times))
-        if odds_of(team) < float(np.prod(np.maximum(was, 0.005))):
-            doors[team], all_of[team], every[team] = was, six, kept_by
+        """The leader with its moves tuned, if it does better so. The tuning
+        can also turn a member's ability round by Ability Capsule, and the six
+        then goes by another name, which may have practised before."""
+        new, _changes = tune(pool, all_of[team], 50 + seed, log, rounds=1)
+        name = order(new.team)
+        was = {t: (doors.pop(t), all_of[t], every.pop(t)) for t in dict.fromkeys((team, name)) if t in doors}
+        trial([new], max(2, tried[team]))
+        if odds_of(name) < float(np.prod(np.maximum(was[team][0], 0.005))):
+            del doors[name], all_of[name], every[name]
+            for t, (at, six, kept_by) in was.items():
+                doors[t], all_of[t], every[t] = at, six, kept_by
         else:
             moves.update({k: new.fights[-1].moves[j] for j, k in enumerate(new.team)})
             slots.st["moves"].update(moves)
