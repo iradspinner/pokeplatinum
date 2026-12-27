@@ -284,7 +284,14 @@ def figure(b, u, t, mv):
     if d is None:
         return None          # no row: no comparison, rather than an immunity
     d //= fs.row_hits(u, mv)        # one hit, as the engine's estimate starts
-    if u.item == "Life Orb":
+    if mv.effect == fs.FUTURE_SIGHT:
+        # Future Sight and Doom Desire land with no same-type bonus and no
+        # type chart, so their rows have neither (nor the Life Orb), but the
+        # estimate gives every move both (TrainerAI_CalcDamage's
+        # BattleSystem_ApplyTypeChart). Until 2026-12-28 the AI judged them
+        # by the bare row (Ian approved the fix on 2026-12-27).
+        d = type_chart(b, u, t, mv, d)
+    elif u.item == "Life Orb":
         d = d * 4096 // 5324                       # the calculator's 1.3, taken back off
     if PINCH.get(u.ability) == mv.type and u.hp <= u.maxhp // 3:
         d = d * 3 // 2                             # the row is made at full HP
@@ -1093,16 +1100,14 @@ def script_eff(b, u, t, mv):
     return got[4]
 
 
-def _script_eff(b, u, t, mv):
-    """The number AICmd_IfMoveEffectivenessEquals compares for u's move into
-    t: BattleSystem_ApplyTypeChart from a base of 40 at the move's battle
-    type (STAB, the chart type by type, Filter and Solid Rock, Expert Belt,
-    Tinted Lens), with plain STAB's 1.5 divided back out at the four exact
-    values, and any immunity flag (the chart, Levitate, Magnet Rise, an Air
-    Balloon, Wonder Guard) reading 0. Scrappy and Foresight get Normal and
-    Fighting past a Ghost, Miracle Eye Psychic past a Dark type; an Iron Ball, Thousand Arrows, Smack Down, Ingrain or Gravity grounds
-    a Flying type; Freeze-Dry hits Water. A neutral STAB hit (60), or one
-    Filter or Tinted Lens scaled, matches none of the five, as in the game."""
+def type_chart(b, u, t, mv, d):
+    """BattleSystem_ApplyTypeChart on a damage of d for u's move into t, at
+    the move's battle type: STAB, the chart type by type, Filter and Solid
+    Rock, Expert Belt, Tinted Lens; 0 for any immunity flag (the chart,
+    Levitate, Magnet Rise, an Air Balloon, Wonder Guard). Scrappy and
+    Foresight get Normal and Fighting past a Ghost, Miracle Eye Psychic past
+    a Dark type; an Iron Ball, Thousand Arrows, Smack Down, Ingrain or
+    Gravity grounds a Flying type; Freeze-Dry hits Water."""
     ty = "Normal" if u.ability == "Normalize" else move_type(b, u, mv)
     # Brought down: an Iron Ball, Thousand Arrows, Smack Down's mark, its
     # own Ingrain or Gravity, by which Battler_Ability reads no Levitate and
@@ -1114,8 +1119,7 @@ def _script_eff(b, u, t, mv):
     if ty == "Ground" and not grounded and (
             (t.ability == "Levitate" and not mold(u, t)) or getattr(t, "magnet_rise", 0)
             or t.item == "Air Balloon"):
-        return IMMUNE
-    d = 40
+        return 0
     if ty in u.types:
         d = d * 2 if u.ability == "Adaptability" else d * 15 // 10
     steps = 0
@@ -1131,12 +1135,12 @@ def _script_eff(b, u, t, mv):
         if m == 0 and typ == "Flying" and ty == "Ground" and (grounded or getattr(b, "gravity", 0)):
             continue
         if m == 0:
-            return IMMUNE
+            return 0
         d = max(1, d * int(m * 10) // 10)
         steps += 1 if m > 1 else -1 if m < 1 else 0
     if mv.power and t.ability == "Wonder Guard" and not mold(u, t) and steps <= 0 \
             and mv.effect not in CHARGE_TURN:
-        return IMMUNE
+        return 0
     if mv.power:
         if steps > 0 and t.ability in ("Filter", "Solid Rock", "Prism Armor") and not mold(u, t):
             d = d * 3 // 4
@@ -1144,6 +1148,16 @@ def _script_eff(b, u, t, mv):
             d = d * 120 // 100
         if steps < 0 and u.ability == "Tinted Lens":
             d *= 2
+    return d
+
+
+def _script_eff(b, u, t, mv):
+    """The number AICmd_IfMoveEffectivenessEquals compares for u's move into
+    t: type_chart from a base of 40, with plain STAB's 1.5 divided back out
+    at the four exact values, and an immunity reading 0. A neutral STAB hit
+    (60), or one Filter or Tinted Lens scaled, matches none of the five, as
+    in the game."""
+    d = type_chart(b, u, t, mv, 40)
     return {120: DOUBLE, 240: QUADRUPLE, 30: HALF, 15: QUARTER}.get(d, d)
 
 
@@ -3921,7 +3935,8 @@ def _ko_score(b, fainted, cand, target, m):
         if not top:
             d = 0
         else:
-            d = int(top / (stab * eff) + 0.5)
+            # A Future Sight's row has neither the bonus nor the chart to take back out.
+            d = int(top / (stab * eff) + 0.5) if m.effect != fs.FUTURE_SIGHT else int(top)
             if PINCH.get(fainted.ability) == ty:
                 d = d * 3 // 2
     d %= 256

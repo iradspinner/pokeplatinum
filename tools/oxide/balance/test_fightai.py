@@ -1157,6 +1157,30 @@ def damage_figure_and_engine():
     luc = b.b.cur()
     lo, raw = ai.figure(b, luc, t, fs.move("Aura Sphere")), b.damage(luc, t, fs.move("Aura Sphere"), ai_view=True)
     out.append(("figure: Life Orb is not in the AI's estimate", lo == raw * 4096 // 5324, f"{lo} of {raw}"))
+    # Future Sight lands with no same-type bonus or type chart, so its row has
+    # neither, nor the Life Orb; the estimate gives it both, as any move
+    # (TrainerAI_CalcDamage; Ian, 2026-12-27: Maxwell's Xatu). Xatu's into a
+    # Fighting type, itself neutral, a Steel type and a Dark one; a Snorlax's,
+    # which has no bonus; and Doom Desire by its own type.
+    seer = battle([("Xatu", 40, "Synchronize", ["Future Sight"], "Life Orb"), ("Snorlax", 40, "Thick Fat", ["Future Sight"]),
+                   ("Jirachi", 40, "Serene Grace", ["Doom Desire"])],
+                  [("Machamp", 40, "Guts", ["Cross Chop"]), ("Bidoof", 40, "Simple", ["Tackle"]),
+                   ("Registeel", 40, "Clear Body", ["Metal Claw"]), ("Umbreon", 40, "Synchronize", ["Bite"])])
+    want = {("Xatu", "Machamp"): (15, 20), ("Xatu", "Bidoof"): (15, 10), ("Xatu", "Registeel"): (15, 5),
+            ("Xatu", "Umbreon"): (15, 0), ("Snorlax", "Machamp"): (10, 20), ("Jirachi", "Bidoof"): (15, 10)}
+    bad, picks = [], []
+    for (user, foe), (bonus, chart) in want.items():
+        _to(seer, seer.b, user)
+        _to(seer, seer.p, foe)
+        u, f = seer.b.cur(), seer.p.cur()
+        row = seer.damage(u, f, u.moves[0], ai_view=True)
+        got, asked = ai.figure(seer, u, f, u.moves[0]), row * bonus // 10 * chart // 10
+        if got != asked or not row:
+            bad.append(f"{user} into {foe}: {got}, want {asked} of a row of {row}")
+        pick = ai._ko_score(seer, u, u, f, u.moves[0])
+        picks.append((pick, (row % 256) * bonus // 10 * chart // 10 % 256))
+    out.append(("figure: Future Sight and Doom Desire with the same-type bonus and the type chart", not bad, "; ".join(bad)))
+    out.append(("the replacement after a knockout costs them the same way", all(a == w for a, w in picks), f"{picks}"))
     _to(b, b.b, "Kangaskhan")
     kan = b.b.cur()
     lk = ai.figure(b, kan, t, fs.move("Low Kick"))
