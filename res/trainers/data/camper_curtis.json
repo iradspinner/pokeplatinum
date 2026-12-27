@@ -31,7 +31,7 @@
             "item": "ITEM_MAGNET",
             "moves": [
                 "MOVE_SHOCK_WAVE",
-                "MOVE_THUNDER_PUNCH"
+                "MOVE_CHARGE_BEAM"
             ],
             "iv_scale": 200,
             "nature": "NATURE_HASTY",
