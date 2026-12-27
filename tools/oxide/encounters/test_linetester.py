@@ -815,6 +815,7 @@ def check_table_states(results):
         row = next(r for r in lt.damage_rows(b, u, t) if r["move"] == mv.name)
         b.rng = random.Random(1)
         b.dice, before = TopRoll(b.rng), t.hp
+        fs.keep_time(u, mv)                      # as the turn does before the move
         perfectline.attack(b, u, mv, t, first)
         return row, before - t.hp
 
@@ -832,6 +833,19 @@ def check_table_states(results):
                 if got["rolls"][-1] != hit or (words == when and not hit > dealt):
                     bad.append(f"{name}, {words}: {got['rolls'][-1]}, the turn deals {hit}")
     results.append(("the damage table doubles a move as the turn does, and leaves set damage alone", not bad, "; ".join(bad[:3])))
+
+    # A Metronome: the third use of a move in a row hits a fifth harder.
+    bad = []
+    for name, _when, _state in STATE_MOVES:
+        def held(u, t, count=1, last=name):
+            u.item, u.beat, u.beat_move = "Metronome", count, last
+        row, dealt = turn(held, name)
+        other, plain = turn(lambda u, t: held(u, t, last="Growl"), name)
+        fifth = 1 if fs.move(name).effect in fs.OWN_DAMAGE else 1.2
+        if row["rolls"][-1] != dealt or other["rolls"][-1] != plain or dealt != int(plain * fifth) \
+                or ("20% more from the Metronome" in row["note"]) != (fifth > 1):
+            bad.append(f"{name}: {row['rolls'][-1]} {row['note']}, the turn deals {dealt}, {plain} after another move")
+    results.append(("the damage table counts the Metronome as the next use of the move would", not bad, "; ".join(bad[:3])))
 
     bad = []
     hurt = {"Revenge": lambda u, t: setattr(u, "hit_this_turn", ("Physical", 5)),

@@ -8156,14 +8156,15 @@ def _luckless(b):
     return b
 
 
-def _story(engine, moves, script, bench=False, rolls=None, setup=None):
+def _story(engine, moves, script, bench=False, rolls=None, setup=None, end=None):
     """The HP each side's Pokemon and their Substitutes lost on each turn of
     a scripted battle, by the readings' battle (perfectline) or fightsim's own: moves is {key: its
     moves} for p0, p1, b0.0 and b0.1 (the last of each only with `bench`),
     script the two sides' moves turn by turn, by name. Every damaging move's
     row has 20 a roll, but where `rolls` says otherwise; nobody lands a
-    critical hit, and the next in order replaces one that faints. `setup(b)`
-    runs before the first turn, once."""
+    critical hit, and the next in order replaces one that faints or leaves.
+    `setup(b)` runs before the first turn, once, and `end(b)` on the battle
+    as the last turn left it."""
     from unittest import mock
     from . import perfectline as pl
     keys = ["p0", "b0.0"] + (["p1", "b0.1"] if bench else [])
@@ -8179,7 +8180,8 @@ def _story(engine, moves, script, bench=False, rolls=None, setup=None):
                 st["rows"][(None, k, d)] = {"moves": {m: {"rolls": [(rolls or {}).get(m, 20)] * 16} for m in moves[k]}}
     pick = lambda mon, name: ("move", next(m for m in mon.moves if m.name == name))      # noqa: E731
     seen = []
-    up = lambda b, side, *_a: next(i for i, m in enumerate(side.mons) if m.alive())      # noqa: E731
+    up = lambda b, side, *_a: next((i for i, m in enumerate(side.mons)          # noqa: E731
+                                    if m.alive() and (i != side.active or not seen)), None)
     steps_in = (mock.patch.object(fs, "player_replacement", lambda b: up(b, b.p)),
                 mock.patch.object(fs.fightai, "replacement", up))
 
@@ -8202,6 +8204,7 @@ def _story(engine, moves, script, bench=False, rolls=None, setup=None):
                 pl._turn(c, pick(c.p.cur(), mine), pick(c.b.cur(), theirs))
             b = c
         note(b)
+        last = [b]
     else:
         def mine(b):
             if setup and not seen:
@@ -8214,6 +8217,8 @@ def _story(engine, moves, script, bench=False, rolls=None, setup=None):
                                   lambda b, u, t: (last.append(b), pick(u, script[b.turn][1]))[1]):
             fs.run_battle(st, keys[::2], keys[1::2], random.Random(1), 7)
         note(last[-1])
+    if end:
+        end(last[-1])
     return [[b - a for a, b in zip(x, y)] for x, y in zip(seen, seen[1:])]
 
 
@@ -8362,6 +8367,270 @@ def check_lash_out(results):
     out["the AI"], want["the AI"] = b.damage(p, foe, fs.move(lash), ai_view=True, roll=0), 20
     bad = {k: (v, want[k]) for k, v in out.items() if v != want[k]}
     results.append(("Lash Out doubles once one of its user's stats has fallen this turn", not bad, f"wrong: {bad}"))
+
+
+def _both(cases):
+    """Each case of a held item played by the readings' battle and by
+    fightsim's own: cases is {label: (moves, script, setup, end, want) and,
+    if given, _story's keywords}; {(label, battle): (what `end` makes of the
+    last position, wanted)} for those that are wrong."""
+    from . import perfectline as pl
+    wrong = {}
+    for label, (moves, script, setup, end, want, *more) in cases.items():
+        for name, engine in (("best play", pl), ("measured battle", fs)):
+            got = []
+            lost = _story(engine, moves, script, setup=setup, end=lambda b: got.append(end(b)), **(more[0] if more else {}))
+            got = got[0] if got[0] is not None else lost
+            if got != want:
+                wrong[label, name] = (got, want)
+    return wrong
+
+
+def _holds(side, item, **more):
+    """A _story setup: the side's lead holds `item`, and `more` of its state is as given."""
+    def setup(b):
+        m = getattr(b, side).cur()
+        m.item = item
+        for k, v in more.items():
+            setattr(m, k, v)
+    return setup
+
+
+@b13
+def check_metronome_item(results):
+    """The Metronome (approved by Ian on 2026-12-27;
+    BattleSystem_UpdateMetronomeCount and BattleSystem_VerifyMetronomeCount):
+    a move used again hits a tenth harder each time, up to twice as hard;
+    another move starts it over, a use that did not land adds nothing, a
+    turn its holder cannot act leaves the count be, and it goes when its
+    holder leaves. The trainer's AI reckons without it."""
+    t, s = "Tackle", "Splash"
+    p_lost = lambda b: None                  # noqa: E731
+    one = {"p0": [t, "Pound", "Double Hit", "Sonic Boom"], "b0.0": [s, "Protect"]}
+    held = _holds("p", "Metronome")
+
+    def asleep(b):
+        held(b)
+        b.p.cur().beat, b.p.cur().beat_move = 2, t
+        b.p.cur().status, b.p.cur().sleep = "slp", 2
+    cases = {
+        "the same move": (one, [(t, s)] * 4, held, p_lost, [[0, 20], [0, 22], [0, 24], [0, 26]]),
+        "to twice at most": (one, [(t, s)] * 13, held, lambda b: b.b.cur().maxhp - b.b.cur().hp,
+                             sum(20 + 2 * min(10, i) for i in range(13))),
+        "another move between": (one, [(t, s), (t, s), ("Pound", s), (t, s)], held, p_lost,
+                                 [[0, 20], [0, 22], [0, 20], [0, 20]]),
+        "a protected use": (one, [(t, s), (t, "Protect"), (t, s)], held, p_lost, [[0, 20], [0, 0], [0, 22]]),
+        "every hit of two": (one, [("Double Hit", s)] * 2, held, p_lost, [[0, 40], [0, 44]], {"rolls": {"Double Hit": 40}}),
+        "a set damage move": (one, [("Sonic Boom", s)] * 2, held, p_lost, [[0, 20], [0, 20]]),
+        "no item": (one, [(t, s)] * 2, None, p_lost, [[0, 20], [0, 20]]),
+        "asleep": (one, [(t, s)], asleep, lambda b: b.p.cur().beat, 2)}
+    wrong = _both(cases)
+    b, p, foe = battle([t], [s], {("p", t): [20] * 16})
+    held(b)
+    p.beat, p.beat_move = 5, t
+    if b.damage(p, foe, fs.move(t), ai_view=True, roll=0) != 20:
+        wrong["the AI"] = b.damage(p, foe, fs.move(t), ai_view=True, roll=0)
+    p.reset_volatile()
+    if (p.beat, p.beat_move) != (0, None):
+        wrong["it left"] = p.beat
+    results.append(("the Metronome hits a tenth harder for each use of a move in a row, to twice", not wrong, f"wrong: {wrong}"))
+
+
+@b13
+def check_struck_items(results):
+    """The items a hit on their holder sets off (approved by Ian on
+    2026-12-27; BattleSystem_TriggerHeldItemOnHit): the Jaboca Berry takes
+    an eighth of a physical attacker's HP, its holder's knockout included;
+    the Absorb Bulb and the Cell Battery raise Sp. Atk after a Water hit and
+    Attack after an Electric one; the Weakness Policy raises both by two
+    after a supereffective hit. Each is used up, and kept by a hit that does
+    not set it off or a Substitute."""
+    s = "Splash"
+    moves = {"p0": ["Tackle", "Swift", "Water Gun", "Thunder Shock", "Night Shade"], "b0.0": [s]}
+    ends = lambda b: (b.p.cur().maxhp - b.p.cur().hp, b.b.cur().item, b.b.cur().stages["atk"], b.b.cur().stages["spa"])  # noqa: E731
+    jaboca, policy = "Jaboca Berry", "Weakness Policy"
+
+    def guarded(b):
+        _holds("b", jaboca)(b)
+        b.p.cur().ability = "Magic Guard"
+
+    def doll(b):
+        _holds("b", policy, types=["Fire"])(b)
+        b.b.cur().sub = 250
+    last = {"rolls": {"Tackle": 2000}}
+    cases = {
+        "Jaboca, physical": (moves, [("Tackle", s)] * 2, _holds("b", jaboca), ends, (125, None, 0, 0)),
+        "Jaboca, special": (moves, [("Swift", s)], _holds("b", jaboca), ends, (0, jaboca, 0, 0)),
+        "Jaboca, Magic Guard": (moves, [("Tackle", s)], guarded, ends, (0, jaboca, 0, 0)),
+        "Jaboca, its holder falls": (moves, [("Tackle", s)], _holds("b", jaboca),
+                                     lambda b: b.p.cur().maxhp - b.p.cur().hp, 125, last),
+        "Absorb Bulb, Water": (moves, [("Water Gun", s)], _holds("b", "Absorb Bulb"), ends, (0, None, 0, 1)),
+        "Absorb Bulb, Normal": (moves, [("Swift", s)], _holds("b", "Absorb Bulb"), ends, (0, "Absorb Bulb", 0, 0)),
+        "Cell Battery, Electric": (moves, [("Thunder Shock", s)], _holds("b", "Cell Battery"), ends, (0, None, 1, 0)),
+        "Cell Battery, Water": (moves, [("Water Gun", s)], _holds("b", "Cell Battery"), ends, (0, "Cell Battery", 0, 0)),
+        "Weakness Policy, supereffective": (moves, [("Water Gun", s)], _holds("b", policy, types=["Fire"]), ends, (0, None, 2, 2)),
+        "Weakness Policy, neutral": (moves, [("Tackle", s)], _holds("b", policy, types=["Fire"]), ends, (0, policy, 0, 0)),
+        "Weakness Policy, Contrary": (moves, [("Water Gun", s)], _holds("b", policy, types=["Fire"], ability="Contrary"), ends,
+                                      (0, None, -2, -2)),
+        "Weakness Policy, Klutz": (moves, [("Water Gun", s)], _holds("b", policy, types=["Fire"], ability="Klutz"), ends,
+                                   (0, policy, 0, 0)),
+        "Weakness Policy, a Substitute hit": (moves, [("Water Gun", s)], doll, ends, (0, policy, 0, 0))}
+    wrong = _both(cases)
+    # A set damage move never meets the type chart past an immunity, so it is
+    # not supereffective whatever its type.
+    b, p, foe = battle(["Night Shade"], [s], {("p", "Night Shade"): [50] * 16}, b_types=("Ghost",))
+    b.st["chart"]["Ghost"]["Ghost"] = 2.0
+    foe.item = policy
+    fs.struck_items(b, p, foe, fs.move("Night Shade"), 50)
+    if foe.item != policy:
+        wrong["a set damage hit"] = foe.stages
+    results.append(("Jaboca Berry, Absorb Bulb, Cell Battery and Weakness Policy answer the hit that sets them off",
+                    not wrong, f"wrong: {wrong}"))
+
+
+@b13
+def check_flavor_berries(results):
+    """The Figy, Wiki, Mago, Aguav and Iapapa Berries (approved by Ian on
+    2026-12-27; HOLD_EFFECT_HP_RESTORE_SPICY to _SOUR): eaten at half HP or
+    less for an eighth of the maximum, and confusing a holder whose nature
+    lowers the flavor's stat, but for Own Tempo and Safeguard; Unnerve
+    keeps them in hand. And the Roseli Berry, a resist Berry that is spent
+    like the rest."""
+    s = "Splash"
+    moves = {"p0": ["Tackle"], "b0.0": [s]}
+    ends = lambda b: (b.b.cur().hp, b.b.cur().item, bool(b.b.cur().confused))      # noqa: E731
+
+    def shielded(b):
+        _holds("b", "Figy Berry", hates="at")(b)
+        b.b.safeguard = 5
+
+    def unnerve(b):
+        _holds("b", "Wiki Berry")(b)
+        b.p.cur().ability = "Unnerve"
+    hit = {"rolls": {"Tackle": 500}}
+    cases = {
+        "at half": (moves, [("Tackle", s)], _holds("b", "Iapapa Berry"), ends, (625, None, False), hit),
+        "above half": (moves, [("Tackle", s)], _holds("b", "Mago Berry"), ends, (501, "Mago Berry", False), {"rolls": {"Tackle": 499}}),
+        "a flavor it dislikes": (moves, [("Tackle", s)], _holds("b", "Aguav Berry", hates="sd"),
+                                 lambda b: ends(b)[1:], (None, True), hit),      # it may hurt itself, so no HP
+        "another it dislikes": (moves, [("Tackle", s)], _holds("b", "Aguav Berry", hates="at"), ends, (625, None, False), hit),
+        "Own Tempo": (moves, [("Tackle", s)], _holds("b", "Aguav Berry", hates="sd", ability="Own Tempo"), ends, (625, None, False), hit),
+        "Safeguard": (moves, [("Tackle", s)], shielded, ends, (625, None, False), hit),
+        "Unnerve": (moves, [("Tackle", s)], unnerve, ends, (500, "Wiki Berry", False), hit)}
+    wrong = _both(cases)
+    sour = fs.Mon("x", {"species": "x", "level": 50, "nature": "Hasty"},
+                  {"hp": 10, "stats": dict.fromkeys(("atk", "def", "spa", "spd", "spe"), 1), "types": ["Normal"],
+                   "ability": None, "item": None}, [], "p")
+    if sour.hates != fs.FLAVOR_BERRY["Iapapa Berry"]:
+        wrong["a Hasty nature dislikes sour"] = sour.hates
+    b, p, foe = battle(["Moonblast"], [s], {("p", "Moonblast"): [40] * 16}, b_types=("Dragon",), hp=200)
+    b.st["chart"]["Fairy"], foe.item = {"Dragon": 2.0, "Normal": 1.0}, "Roseli Berry"
+    b.st["pokemon"]["b0.0"]["item"] = foe.item
+    foe.ability, b.rng = "Shell Armor", FixedDice(0.9)
+    fs.use_move(b, p, fs.move("Moonblast"), foe, True)
+    first = 200 - foe.hp
+    fs.use_move(b, p, fs.move("Moonblast"), foe, True)
+    if (first, 200 - foe.hp, foe.item) != (40, 120, None):
+        wrong["Roseli Berry"] = (first, 200 - foe.hp, foe.item)
+    results.append(("the flavored Berries heal at half HP and confuse who dislikes them; the Roseli Berry is spent",
+                    not wrong, f"wrong: {wrong}"))
+
+
+@b13
+def check_mirror_herb(results):
+    """The Mirror Herb (approved by Ian on 2026-12-27;
+    BattleSystem_TriggerMirrorHerb): its holder copies what a move raises on
+    its foe, once, and not what an ability, an item or Rage does."""
+    s = "Splash"
+    moves = {"p0": ["Swords Dance", s], "b0.0": [s, "Water Gun", "Bulk Up"]}
+    ends = lambda b: (b.b.cur().item, b.b.cur().stages["atk"], b.p.cur().stages["atk"])      # noqa: E731
+    herb = "Mirror Herb"
+
+    def set_up(**foe):
+        def setup(b):
+            b.st["mirror_herb"] = True
+            _holds("b", herb, **foe)(b)
+        return setup
+
+    def policy(b):
+        set_up()(b)
+        b.p.cur().item, b.p.cur().types = "Weakness Policy", ["Fire"]
+
+    def full(b):
+        set_up()(b)
+        b.b.cur().stages["atk"] = 6
+    cases = {
+        "Swords Dance": (moves, [("Swords Dance", s)], set_up(), ends, (None, 2, 2)),
+        "once": (moves, [("Swords Dance", s)] * 2, set_up(), ends, (None, 2, 4)),
+        "its own rise": (moves, [(s, "Bulk Up")], set_up(), ends, (herb, 1, 0)),
+        "a Contrary holder": (moves, [("Swords Dance", s)], set_up(ability="Contrary"), ends, (None, -2, 2)),
+        "a Simple holder": (moves, [("Swords Dance", s)], set_up(ability="Simple"), ends, (None, 2, 2)),
+        "an item's rise": (moves, [(s, "Water Gun")], policy, ends, (herb, 0, 2)),
+        "no room": (moves, [("Swords Dance", s)], full, ends, (herb, 6, 2))}
+    wrong = _both(cases)
+    results.append(("the Mirror Herb copies what a foe's move raises, once", not wrong, f"wrong: {wrong}"))
+
+
+@b13
+def check_switch_items(results):
+    """The Red Card and the Eject Button (approved by Ian on 2026-12-27;
+    BattleSystem_TriggerSwitchItem): a hit that leaves the card's holder
+    standing sends the attacker out for one of its party, before a Life Orb
+    would cost it; the button takes its own holder out. Each is used up, and
+    kept behind a Substitute, by Suction Cups or Ingrain on the attacker
+    (the card), or with nobody waiting. In a double battle each works on the
+    slot of the one that leaves."""
+    s = "Splash"
+    card, button = "Red Card", "Eject Button"
+    two = {"p0": ["Tackle", s], "p1": ["Tackle", s], "b0.0": ["Tackle", s], "b0.1": ["Tackle", s]}
+    one = {k: two[k] for k in ("p0", "b0.0")}
+    ends = lambda b: (b.p.cur().key, b.b.cur().key, b.b.mons[0].item, sum(m.maxhp - m.hp for m in b.p.mons),       # noqa: E731
+                      [m.maxhp - m.hp for m in b.b.mons])
+
+    def doll(item):
+        def setup(b):
+            _holds("b", item)(b)
+            b.b.cur().sub = 250
+        return setup
+
+    def attacker(held=None, **more):
+        def setup(b):
+            _holds("b", card)(b)
+            _holds("p", held, **more)(b)
+        return setup
+    both = {"bench": True}
+    hit, idle = [("Tackle", s)], [(s, s)]
+    cases = {
+        "card": (two, hit, _holds("b", card), ends, ("p1", "b0.0", None, 0, [20, 0]), both),
+        "card, its holder moves next": (two, [("Tackle", "Tackle")], _holds("b", card), ends, ("p1", "b0.0", None, 20, [20, 0]), both),
+        "card, status move": (two, idle, _holds("b", card), ends, ("p0", "b0.0", card, 0, [0, 0]), both),
+        "card, Life Orb": (two, hit, attacker("Life Orb"), ends, ("p1", "b0.0", None, 0, [20, 0]), both),
+        "card, Suction Cups": (two, hit, attacker(ability="Suction Cups"), ends, ("p0", "b0.0", card, 0, [20, 0]), both),
+        "card, Ingrain": (two, hit, attacker(ingrained=True), ends, ("p0", "b0.0", card, 0, [20, 0]), both),
+        "card, a Substitute": (two, hit, doll(card), ends, ("p0", "b0.0", card, 0, [0, 0]), both),
+        "card, nobody waiting": (one, hit, _holds("b", card), ends, ("p0", "b0.0", card, 0, [20])),
+        "button": (two, hit, _holds("b", button), ends, ("p0", "b0.1", None, 0, [20, 0]), both),
+        "button, its holder had yet to move": (two, [("Tackle", "Tackle")], _holds("b", button), ends,
+                                               ("p0", "b0.1", None, 0, [20, 0]), both),
+        "button, a Substitute": (two, hit, doll(button), ends, ("p0", "b0.0", button, 0, [0, 0]), both),
+        "button, nobody waiting": (one, hit, _holds("b", button), ends, ("p0", "b0.0", button, 0, [20]))}
+    wrong = _both(cases)
+    # The player's Pokemon holding them, and a double battle.
+    for item, out in ((card, ("p0", "b0.1")), (button, ("p1", "b0.0"))):
+        got = _both({"held by the player's Pokemon": (two, [(s, "Tackle")], _holds("p", item),
+                                                      lambda b: (b.p.cur().key, b.b.cur().key), out, both)})
+        wrong.update({(item, *k): v for k, v in got.items()})
+    for item, want in ((card, (["p0", "p2"], ["b0.0", "b0.1"])), (button, (["p0", "p1"], ["b0.2", "b0.1"]))):
+        mons = {k: {"moves": ["Tackle", s], "hp": 1000, "ability": "Shell Armor", "item": item if k == "b0.0" else None}
+                for k in ("p0", "p1", "p2", "b0.0", "b0.1", "b0.2")}
+        rows = {(a, d): {"Tackle": 20} for a in mons for d in mons if a != d}
+        b = doubles_turns(doubles_st(mons, rows), ["p0", "p1", "p2"], ["b0.0", "b0.1", "b0.2"],
+                          {"p0": (s, None), "p1": ("Tackle", "b0.0"), "b0.0": (s, None), "b0.1": (s, None), "p2": (s, None),
+                           "b0.2": (s, None)})
+        got = tuple([s_.mons[s_.active].key, s_.mons[s_.active2].key] for s_ in (b.p, b.b))
+        if got != want or mon_of(b, "b0.0").item is not None:
+            wrong["double battle", item] = (got, want, mon_of(b, "b0.0").item)
+    results.append(("a Red Card sends the attacker out and an Eject Button its holder", not wrong, f"wrong: {wrong}"))
 
 
 @b13

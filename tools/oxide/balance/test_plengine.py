@@ -63,9 +63,10 @@ def differences(e, a, b, path="", seen=None, out=None):
     return out
 
 
-def turns(engine, st, team, boss_keys, flags, seed):
+def turns(engine, st, team, boss_keys, flags, seed, after=None):
     """One fight of random choices, each turn played by both from the same
-    state: (turns, the moves used, the first difference or None)."""
+    state: (turns, the moves used, the first difference or None).
+    `after(b)` is told of the position each turn leaves."""
     e = engine.ENGINE
     plplan.reset()
     e.reset()
@@ -90,6 +91,8 @@ def turns(engine, st, team, boss_keys, flags, seed):
             return n, used, (name, who, str(err))
         used.add(name)
         n += 1
+        if after:
+            after(b)
         d = differences(e, (b, rng), (e.dump(there), e.dump(dice)))
         if d:
             return n, used, (name, who, *d[0])
@@ -151,6 +154,45 @@ def remembering(engine, st, boss_keys, flags, sixes, seed=11):
         n, seen, wrong = n + t, seen | used, wrong + ([d] if d else [])
     check(f"{sixes} fights with the moves whose power remembers: every turn the same", not wrong and set(REMEMBERS) <= seen,
           f"{n} turns, {len(seen)} moves")
+    for d in wrong[:6]:
+        print("   ", str(d)[:300])
+
+
+# The items a hit, a stat or a repeated move sets off (2026-12-28), and moves
+# that do it: hits of the types they answer, physical and special, and rises.
+SET_OFF = ("Metronome", "Red Card", "Eject Button", "Weakness Policy", "Absorb Bulb", "Cell Battery", "Jaboca Berry",
+           "Mirror Herb", "Figy Berry", "Wiki Berry", "Mago Berry", "Aguav Berry", "Iapapa Berry", "Roseli Berry")
+STRIKES = ("Tackle", "Surf", "Aqua Tail", "Thunderbolt", "Thunder Punch", "Earthquake", "Rock Slide", "Moonblast",
+           "Play Rough", "Double Hit", "Bullet Seed", "Triple Axel", "Dragon Tail", "U-turn", "Pluck", "Fling", "Outrage")
+RISES = ("Swords Dance", "Dragon Dance", "Bulk Up", "Calm Mind", "Substitute", "Protect", "Teatime", "Rage", "Skull Bash")
+
+
+def holding(engine, st, boss_keys, flags, sixes, seed=17):
+    """Fights where every Pokemon holds one of SET_OFF, with a nature of its
+    own and three of STRIKES to one of RISES, each with a damage row as in
+    remembering; every one of the items must have been set off."""
+    r, n, wrong, seen = random.Random(seed), 0, [], set()
+    box, rows = [k for k in st["player"] if k in st["pokemon"]], {}
+    for k, row in st["rows"].items():
+        some = next((m for m in row["moves"].values() if "error" not in m and m["rolls"][-1] > 0), None)
+        rows[k] = dict(row, moves=dict(row["moves"], **{m: some for m in STRIKES if some}))
+    for i in range(sixes):
+        team = r.sample(box, min(6, len(box)))
+        both = [*team, *boss_keys]
+        items = {k: r.choice(SET_OFF) for k in both}
+        moves = {k: [*r.sample(STRIKES, 3), r.choice(RISES)] for k in both}
+        pokemon = {k: dict(st["pokemon"][k], item=items[k], nature=r.choice(sorted(fs.NATURES))) for k in both}
+        s = dict(st, moves=dict(st["moves"], **moves), rows=rows, held={k: items[k] for k in team},
+                 pokemon=dict(st["pokemon"], **pokemon), mirror_herb=True)
+
+        def after(b):
+            for m in b.p.mons + b.b.mons:
+                if m.recycle == items[m.key] or m.beat:
+                    seen.add(items[m.key])
+        t, _used, d = turns(engine, s, team, boss_keys, flags, 1000 * seed + i, after)
+        n, wrong = n + t, wrong + ([d] if d else [])
+    check(f"{sixes} fights with the items a hit or a rise sets off: every turn the same", not wrong and seen == set(SET_OFF),
+          f"{n} turns, {len(seen)} of {len(SET_OFF)} items set off")
     for d in wrong[:6]:
         print("   ", str(d)[:300])
 
@@ -265,6 +307,7 @@ def main(name="mars", sixes=30):
         screen()
         random_sixes(plengine, st, list(boss_keys), flags, sixes)
         remembering(plengine, st, list(boss_keys), flags, sixes // 2)
+        holding(plengine, st, list(boss_keys), flags, sixes // 2)
         whole(plengine, st, team, list(boss_keys), flags)
     finally:
         plengine.stop()

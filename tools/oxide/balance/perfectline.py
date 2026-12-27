@@ -347,7 +347,12 @@ def use_move(b, att, mv, dfn, first, targets=None):
     Gas whose holder fell wears off (fightsim.use_move). `targets`: in a
     double battle, the Pokemon a damaging move hits, each in turn
     (fightsim.run_doubles); None in a single battle, where dfn is the one."""
+    if b.st.get("mirror_herb"):
+        fs.watch_rises(b)
     _use_move(b, att, mv, dfn, first, targets)
+    fs.off_beat(att)
+    if b.st.get("mirror_herb"):
+        fs.mirror_herb(b, att)           # what the move raised on its foes (fightsim.mirror_herb)
     if att.me_first:
         att.me_first = False             # Me First's half again lasts the move it took (fightsim.me_first_move)
     if b.st.get("gas"):
@@ -450,6 +455,7 @@ def _use_move(b, att, mv, dfn, first, targets=None):
         att.charging = mv
         fs.change_stages(att, fs.CHARGE_STAGES.get(mv.effect, {}))   # Skull Bash, Meteor Beam, Electro Shot
         fs.no_failure(att)
+        fs.on_beat(att)
         return
     att.charging = None
     if mv.effect == "USE_RANDOM_LEARNED_MOVE_SLEEP":
@@ -659,7 +665,7 @@ def multi_hit(b, att, mv, dfn, first, hits, trainer):
 
     def one(i, crit, roll):
         d = damage_of(b, att, dfn, mv, crit, top=trainer, roll=roll, share=(weights[i], whole)) or 0
-        return d if reckless == 1.0 else int(d * reckless)
+        return fs.in_time(att, mv, d if reckless == 1.0 else int(d * reckless))
 
     shared = None
     if b.dice.mode == "run":
@@ -1027,6 +1033,7 @@ def _after_attack(b, att, mv, dfn, first, dealt, trainer, hit_by_hit=False):
     Rock and its own added effect hit by hit already (fightsim.land_hits)."""
     e = mv.effect
     fs.no_failure(att)
+    fs.on_beat(att)
     if e in fs.BREAKS_PROTECT:
         dfn.protecting = False   # subscript_feint: the hit ends the target's protection
     if e == "STRUGGLE" and att.ability != "Magic Guard":
@@ -1049,7 +1056,8 @@ def _after_attack(b, att, mv, dfn, first, dealt, trainer, hit_by_hit=False):
     if e == "CONTINUE_AND_CONFUSE_SELF":
         if att.lock is None:
             att.lock = (mv, b.dice.outrage(att.side))
-    if att.item == "Life Orb" and dealt and att.ability != "Magic Guard" and not fs.sheer_force_active(att, mv):
+    if att.item == "Life Orb" and dealt and att.ability != "Magic Guard" and not fs.sheer_force_active(att, mv) \
+            and not fs.red_carded(b, att, dfn, mv):
         fs.hurt(b, att, att.maxhp // 10)
     if e == "REMOVE_SCREENS":
         side = b.p if player(dfn) else b.b
@@ -1661,6 +1669,8 @@ def mon_key(m):
         key += ("rage", m.rage_hits)
     if m.failed_last:
         key += ("failed",)               # Stomping Tantrum and Temper Flare double (fightsim.SULKS)
+    if m.beat_move is not None:
+        key += ("beat", m.beat_move, m.beat)     # the Metronome's count (fightsim.in_time)
     if m.belch:
         key += ("ate", m.ate_berry)      # Belch fails until its user has eaten a Berry (fightsim.fails_before)
     if (m.ingrained or m.aqua_ring or m.trapped_by is not None or m.flash_fire or m.rollout or m.curled
@@ -2111,7 +2121,9 @@ def _turn(c, pa, aa):
             # Healing Wish: its replacement now, picked as a knockout's is.
             fs.wish_comes_true(c, mon, lambda side: fs.player_replacement(c) if side is c.p
                                else fightai.replacement(c, side, fs.foe_of(c, mon)))
-        if getattr(mon, "u_turn", False) or getattr(mon, "baton", False):
+        for out in (mon, target):
+            if not (out.u_turn or out.baton):
+                continue
             # subscript_attack_then_switch_out: no switch once the target's
             # side has nothing left (CheckBlackOut), with no one to send in
             # (TryReplaceFaintedMon), or when the user fell on the way (Rough
@@ -2119,15 +2131,17 @@ def _turn(c, pa, aa):
             # target's own at the turn's end, picked against the slot as it
             # stands, as BattleAI_PostKOSwitchIn reads it. Baton Pass
             # (subscript_baton_pass) switches the same way, through the same
-            # party list, and hands the replacement its state (fightsim.baton_pass).
-            passing = mon.baton
-            mon.u_turn = mon.baton = False
-            side = c.p if player(mon) else c.b
-            if mon.alive() and (c.b if player(mon) else c.p).alive() and side.bench():
+            # party list, and hands the replacement its state
+            # (fightsim.baton_pass); and so does a target whose Eject Button
+            # the move set off (fightsim.switch_items).
+            passing = out.baton
+            out.u_turn = out.baton = False
+            side = c.p if player(out) else c.b
+            if out.alive() and (c.b if player(out) else c.p).alive() and side.bench():
                 if side is c.p:
                     idx = fs.player_replacement(c)
                 else:
-                    idx = fightai.replacement(c, side, fs.foe_of(c, mon))
+                    idx = fightai.replacement(c, side, fs.foe_of(c, out))
                 if idx is not None and idx != side.active:
                     (fs.baton_pass if passing else fs.switch_in)(c, side, idx)
     fs.end_of_turn(c)
