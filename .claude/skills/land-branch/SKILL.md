@@ -97,7 +97,8 @@ because the gate reads that tree; work in a worktree.
    the last reading (Ian, 2026-12-24). Wait on the pid it prints, one to five
    minutes, and report `~/oxide-trials/goal3/quick.log`: the bosses that got
    harder or easier with their numbers, or that none moved. A landing that
-   cannot change a fight reads nothing, and the log says so.
+   cannot change a fight reads nothing, and the log says so. While
+   `~/oxide-trials/goal3/paused` exists, nothing is read and the script says so.
 5. If the landing changed open work, update the tracker's first page, and move a
    finished block to the archive.
 6. Relay any VANILLA FIX to Ian on its own, apart from Oxide's own fixes. When
