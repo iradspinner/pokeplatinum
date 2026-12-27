@@ -105,6 +105,10 @@ def main():
     # The save's own copy.
     check("a watched save that is not there is said", "gone" in R.line(count()))
     with open(played, "wb") as h:
+        h.write(b"\xff" * 0x80000)
+    check("a new game's blank file is said to hold no save, not to lack a copy", R.line(count()).endswith("with no save in it yet.")
+          and "has no copy" not in R.line(count()))
+    with open(played, "wb") as h:
         h.write(save(up))
     check("a save with no copy is said", "has no copy" in R.line(count()))
     with open(played, "rb") as h:
