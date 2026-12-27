@@ -1415,6 +1415,31 @@ def check_calc_tidy(results):
                     and "24. **`js/oxide/tidy.css`" in read("VENDORED.md"), ""))
 
 
+def check_calc_odds(results):
+    """Patch 25 (2026-12-27): View % asks the OxiDex for the game's own AI's
+    odds, and stays open while the page is changed. calcodds.py's answers are
+    test_linetester's to check."""
+    calc_dir = os.path.join(model.repo_root(), "tools", "oxide", "encounters", "calc")
+
+    def read(*parts):
+        return open(os.path.join(calc_dir, *parts), encoding="utf-8").read()
+    page, js = read("index.html"), read("js", "oxide", "ai_odds.js")
+    ui = read("js", "calc_ui", "move_ai_preview", "platinum_ai_preview_ui.js")
+    refresh = ui[ui.index("function refresh()"):ui.index("function normalizeEnabledArg")]
+    closing = ui[ui.index('"mousedown.moveAiPreview"'):]
+    hand = "root.OxideAiOdds && root.OxideAiOdds.on()"
+    results.append(("the Calc's View % hands over to the game's own AI before upstream's evaluator runs, and a "
+                    "click elsewhere leaves it open",
+                    hand in refresh and refresh.index(hand) < refresh.index("PlatinumMoveAiPreview.evaluate(")
+                    and hand in closing and closing.index(hand) < closing.index("closePreview();"), ""))
+    fields = ("weather", "gravity", "wonderroom", "magicroom", "reflect", "lightScreen", "auroraVeil", "tailwind",
+              "leechSeed", "spikes")
+    missing = [f for f in fields if not re.search(r'(id|name)="%s[LR]?"' % f, page) or f not in js]
+    results.append(("its script and sheet are loaded, and every field it reads is on the page",
+                    "./js/oxide/ai_odds.js" in page and "./js/oxide/ai_odds.css" in page and not missing
+                    and 'op: "odds"' in js and "25. **`js/oxide/ai_odds.js`" in read("VENDORED.md"), f"{missing}"))
+
+
 def main():
     results = []
     scratch = tempfile.TemporaryDirectory()          # never the Test Trainer Ian has
@@ -1424,7 +1449,7 @@ def main():
                   check_weather_flag, check_qa_findings, check_moves_view, check_calculator,
                   check_calc_mechanics, check_trainer_sets, check_fight_button,
                   check_borrowed_box, check_calc_tidy, check_move_sources, check_dex_page,
-                  check_line_moves):
+                  check_line_moves, check_calc_odds):
         check(results)
     width = max(len(l) for l, _, _ in results)
     failed = 0

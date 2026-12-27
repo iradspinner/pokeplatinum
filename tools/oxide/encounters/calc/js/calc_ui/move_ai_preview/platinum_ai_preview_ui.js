@@ -252,6 +252,13 @@
             clearPanel();
             return;
         }
+        // Oxide patch 25: this title's odds come from the game's own AI.
+        if (root.OxideAiOdds && root.OxideAiOdds.on()) {
+            $("#show-move-ai-preview").addClass("active");
+            root.OxideAiOdds.refresh(panel);
+            updateStatus("rendered", { panelVisible: true });
+            return;
+        }
         if (!canRender()) {
             updateStatus("unsupported-title-or-gen");
             clearPanel();
@@ -420,6 +427,8 @@
 
         $(document).on("mousedown.moveAiPreview", function(event) {
             if (!previewOpen) return;
+            // Oxide patch 25: the panel stays open while the page is changed.
+            if (root.OxideAiOdds && root.OxideAiOdds.on()) return;
             var target = $(event.target);
             if (target.closest("#move-ai-preview, #show-move-ai-preview").length) return;
             closePreview();

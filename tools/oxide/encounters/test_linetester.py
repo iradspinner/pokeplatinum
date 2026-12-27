@@ -30,6 +30,7 @@ from ..balance import fightsim as fs
 from ..balance import kept_boxes
 from ..balance import plplan
 from ..balance import plteam
+from . import calcodds
 from . import linetester as lt
 
 SIX = [("SPECIES_TSAREENA", ["Razor Leaf", "Rapid Spin", "Double Kick", "Taunt"]),
@@ -463,6 +464,58 @@ def check_calc_route(results, line):
                     f"{len(rivals)} fights with variants"))
 
 
+def check_calc_odds(results, line):
+    """The Calc tab's View % (calcodds.py): at the opening of the test line it
+    gives the Battle tab's own odds, and it moves with what the page changes.
+    Gardenia's Solrock against a Golbat pins what upstream's evaluator never
+    read: a spent move, HP and Speed."""
+    from ..balance import data as bdata
+    gardenia = next(f for f in bdata.fights()["fights"] if f["key"] == "gardenia")
+    b = line.node(0).b
+    me, foe = b.p.cur(), b.b.cur()
+    ev = {k: 0 for k in ("hp", "at", "df", "sa", "sd", "sp")}
+    party = lt.setup_from_calc({"party": [{"species": me.species, "level": me.level, "nature": "Hardy",
+                                          "ability": me.ability, "item": me.item, "moves": [m.name for m in me.moves],
+                                          "ivs": {k: 15 for k in ev}, "evs": ev}],
+                                "trainer": {"tr_id": gardenia["tr_ids"][0]}})["records"]
+    lead = calcodds._fight(gardenia["tr_ids"][0])["party"][b.b.active]
+    names = {"atk": "at", "def": "df", "spa": "sa", "spd": "sd", "spe": "sp"}
+    stages = [{names[k]: v for k, v in m.stages.items() if k in names} for m in (me, foe)]
+    page = {"trainer": {"tr_id": gardenia["tr_ids"][0], "sub_index": b.b.active},
+            "foe": dict(lead, hp=foe.hp, boosts=stages[1]), "player": dict(party[0], hp=me.hp, boosts=stages[0]),
+            "field": {"weather": b.weather or ""}, "first_turn": True, "bench": len(b.p.mons) - 1}
+    here = calcodds.odds(page)
+    shown = {m["move"]: m["p"] for m in here["moves"]}
+    shown.update(here["other"])
+    want, _parts = lt.ai_odds(b)
+    same = all(abs(shown.get(k, 0) - want.get(k, 0)) < 1e-9 for k in set(shown) | set(want))
+    results.append(("the Calc tab's View % gives the Battle tab's odds for the same position", same,
+                    f"{shown}, {want}" if not same else f"{foe.species} against {me.species}"))
+
+    fight = calcodds._fight(gardenia["tr_ids"][0])["party"]
+    slot = next(i for i, m in enumerate(fight) if m["species"] == "Solrock")
+    base = {"trainer": {"tr_id": gardenia["tr_ids"][0], "sub_index": slot}, "foe": dict(fight[slot]),
+            "player": {"species": "Golbat", "level": 26, "ability": "Inner Focus",
+                       "moves": ["Wing Attack", "Bite", "Confuse Ray", "Absorb"]},
+            "field": {"weather": "Sun"}, "first_turn": True}
+
+    def ask(**kw):
+        return {m["move"]: m["p"] for m in calcodds.odds(dict(base, **kw))["moves"]}
+    plain, spent = ask(), ask(spent=["Stealth Rock"])
+    hurt = ask(player=dict(base["player"], hp=30))
+    fast = ask(foe=dict(base["foe"], boosts={"sp": 2}))
+    results.append(("View % moves with a spent move, the player's HP and the trainer's Speed",
+                    plain["Stealth Rock"] > 0 and spent["Stealth Rock"] == 0 and hurt != plain and fast != plain
+                    and abs(sum(spent.values()) - 1) < 1e-9, f"{plain}"))
+    double = next(i for i, t in bdata.oxide_trainers().items() if t.get("battle_type") == "Doubles" and len(t["party"]) > 1)
+    try:
+        calcodds.odds(dict(base, trainer={"tr_id": double, "sub_index": 0}))
+        refused = ""
+    except lt.Refused as exc:
+        refused = str(exc)
+    results.append(("View % says it leaves out double battles", "double battle" in refused, refused))
+
+
 def check_branch(results):
     """A trainer read from a branch with git show: here the tree's own
     commit, so the fight must come out as the tree's own."""
@@ -812,6 +865,7 @@ def main():
         check_pass_through(results, line)
         check_reload(results, line)
         check_calc_route(results, line)
+        check_calc_odds(results, line)
         check_account(results, line)
         check_branch(results)
         check_test_trainer(results)

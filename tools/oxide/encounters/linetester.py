@@ -2807,6 +2807,10 @@ class Worker:
             return team_view(req["slug"], req["seed"], (req.get("branch") or "").strip() or None)
         if op == "party":
             return party_check(req)
+        if op == "odds":
+            # The Calc tab's View %: the AI's odds for what its page shows.
+            from . import calcodds
+            return calcodds.odds(req)
         if op == "new":
             setup = setup_from_reading(req) if req.get("source") == "reading" else setup_from_calc(req)
             line = Line(setup)
