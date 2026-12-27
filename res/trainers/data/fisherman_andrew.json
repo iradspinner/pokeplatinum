@@ -4,93 +4,74 @@
     "items": [],
     "ai_flags": [
         "AI_FLAG_BASIC",
-        "AI_FLAG_EVAL_ATTACK"
+        "AI_FLAG_EVAL_ATTACK",
+        "AI_FLAG_EXPERT"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_GOLDEEN",
+            "species": "SPECIES_MAGIKARP",
             "form": 0,
-            "level": 19,
-            "item": "ITEM_MYSTIC_WATER",
+            "level": 18,
+            "item": "ITEM_FOCUS_BAND",
             "moves": [
-                "MOVE_AQUA_JET",
-                "MOVE_HORN_ATTACK",
-                "MOVE_SCALD",
-                "MOVE_KNOCK_OFF"
+                "MOVE_TACKLE"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_HASTY",
-            "ball_seal": 0,
-            "ability": 3,
-            "gender": null
-        },
-        {
-            "species": "SPECIES_REMORAID",
-            "form": 0,
-            "level": 19,
-            "item": "ITEM_WIDE_LENS",
-            "moves": [
-                "MOVE_BUBBLE_BEAM",
-                "MOVE_AURORA_BEAM",
-                "MOVE_PSYBEAM",
-                "MOVE_ROCK_BLAST"
-            ],
-            "iv_scale": 200,
-            "nature": "NATURE_QUIET",
+            "nature": "NATURE_JOLLY",
             "ball_seal": 0,
             "ability": 1,
             "gender": null
         },
         {
-            "species": "SPECIES_FRILLISH",
+            "species": "SPECIES_GYARADOS",
             "form": 0,
-            "level": 19,
-            "item": "ITEM_LUM_BERRY",
+            "level": 20,
+            "item": "ITEM_RAZOR_CLAW",
             "moves": [
-                "MOVE_WATER_PULSE",
-                "MOVE_NIGHT_SHADE",
-                "MOVE_WILL_O_WISP",
-                "MOVE_OMINOUS_WIND"
+                "MOVE_WATERFALL",
+                "MOVE_BITE",
+                "MOVE_THRASH",
+                "MOVE_TAUNT"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_BOLD",
+            "nature": "NATURE_NAUGHTY",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_CHINCHOU",
+            "form": 0,
+            "level": 19,
+            "item": "ITEM_MAGNET",
+            "moves": [
+                "MOVE_SHOCK_WAVE",
+                "MOVE_ICY_WIND",
+                "MOVE_CONFUSE_RAY",
+                "MOVE_THUNDER_WAVE"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_MODEST",
             "ball_seal": 0,
             "ability": 2,
             "gender": null
         },
         {
-            "species": "SPECIES_MAREANIE",
+            "species": "SPECIES_QUAGSIRE",
             "form": 0,
             "level": 19,
-            "item": "ITEM_BLACK_SLUDGE",
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_TOXIC",
-                "MOVE_BITE",
-                "MOVE_VENOSHOCK",
-                "MOVE_IRON_DEFENSE"
+                "MOVE_MUD_BOMB",
+                "MOVE_SLAM",
+                "MOVE_WATER_PULSE",
+                "MOVE_ENCORE"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_IMPISH",
+            "nature": "NATURE_RELAXED",
             "ball_seal": 0,
-            "ability": 3,
-            "gender": null
-        },
-        {
-            "species": "SPECIES_KRABBY",
-            "form": 0,
-            "level": 20,
-            "item": "ITEM_QUICK_CLAW",
-            "moves": [
-                "MOVE_VICE_GRIP",
-                "MOVE_METAL_CLAW",
-                "MOVE_ROCK_TOMB",
-                "MOVE_AQUA_JET"
-            ],
-            "iv_scale": 200,
-            "nature": "NATURE_BRAVE",
-            "ball_seal": 0,
-            "ability": 1,
+            "ability": 2,
             "gender": null
         }
     ],
@@ -98,8 +79,9 @@
         {
             "type": "TRMSG_PRE_BATTLE",
             "en_US": [
-                "Nothing’s biting...\n",
-                "I could use a break, I suppose.\r"
+                "Nothing’s biting...\r",
+                "Take your time with him.\n",
+                "He’s not going anywhere.\r"
             ]
         },
         {
