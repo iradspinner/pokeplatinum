@@ -6219,6 +6219,32 @@ def check_long_reach(results):
 
 
 @b11
+def check_punching_glove(results):
+    """The Punching Glove (Ian approved it on 2026-12-27;
+    Battler_MoveMakesContact): a punch thrown with one makes no contact, so
+    Rough Skin and a Spiky Shield cost its user nothing, where any other of
+    its contact moves still does. The punches are the engine's own list."""
+    import os
+    from . import data, perfectline as pl
+    from ..encounters import make_calc_mechanics
+    out = {}
+    for item in ("Punching Glove", None):
+        for name in ("Ice Punch", "Tackle"):
+            b, p, foe = b11_battle([name], ["Tackle"], {("p", name): [10] * 16}, hp=80)
+            p.item, foe.ability = item, "Rough Skin"
+            pl.use_move(b, p, fs.move(name), foe, True)
+            rough = p.maxhp - p.hp
+            p.hp, foe.protecting, foe.last = p.maxhp, True, fs.move("Spiky Shield")
+            pl.use_move(b, p, fs.move(name), foe, True)
+            out[(item, name)] = (rough, p.maxhp - p.hp)
+    want = {k: (0, 0) if k == ("Punching Glove", "Ice Punch") else (10, 10) for k in out}
+    with open(os.path.join(data.ROOT, make_calc_mechanics.BATTLE_LIB), encoding="utf-8") as f:
+        engine = set(make_calc_mechanics._array(f.read(), "sPunchingMoves"))
+    results.append(("a punch thrown with a Punching Glove makes no contact", out == want and engine == fs.PUNCHING_MOVES,
+                    f"{out}; the engine's list and the simulator's differ by {sorted(engine ^ fs.PUNCHING_MOVES)}"))
+
+
+@b11
 def check_magician(results):
     """Magician (approved 2026-10-14; subscript_magician) takes nothing in a
     trainer battle, for either side (TryStealItem; Ian, 2026-12-22)."""

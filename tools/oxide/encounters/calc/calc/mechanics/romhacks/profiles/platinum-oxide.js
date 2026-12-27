@@ -26,8 +26,10 @@ function inList(list, move) {
 }
 
 function isContact(ctx) {
-    // Long Reach's holder makes no contact (Battler_MoveMakesContact).
-    return inList("contact", ctx.move) && !ctx.attacker.hasAbility("Long Reach");
+    // Long Reach's holder makes no contact, nor does a punch thrown with a
+    // Punching Glove (Battler_MoveMakesContact).
+    return inList("contact", ctx.move) && !ctx.attacker.hasAbility("Long Reach") &&
+        !(ctx.attacker.hasItem("Punching Glove") && inList("punching", ctx.move));
 }
 
 function anyAbility(ctx) {
@@ -197,7 +199,7 @@ var platinumOxideProfile = (0, helpers_1.makeProfile)({
         ],
         // After Technician, in the engine's order: Sharpness, Strong Jaw, Mega
         // Launcher, Punk Rock, Pixilate, Sheer Force, Normalize, the auras,
-        // Battery.
+        // Battery, the Punching Glove.
         powerAfterTechnician: [
             function (ctx, basePower) {
                 var move = ctx.move, att = ctx.attacker, desc = ctx.desc;
@@ -234,6 +236,12 @@ var platinumOxideProfile = (0, helpers_1.makeProfile)({
                 }
                 if (move.category === "Special" && ctx.field.attackerSide.isBattery) {
                     basePower = Math.floor(basePower * 130 / 100);
+                }
+                // The Punching Glove raises the engine's punches by a tenth. It
+                // comes among the held items there, before Iron Fist, as here.
+                if (att.hasItem("Punching Glove") && inList("punching", move)) {
+                    basePower = Math.floor(basePower * 110 / 100);
+                    desc.attackerItem = att.item;
                 }
                 return basePower;
             }
@@ -309,7 +317,16 @@ var platinumOxideProfile = (0, helpers_1.makeProfile)({
         // lever): in hail an Ice type's Defense is one and a half times
         // against a move that hits Defense, beside sand's Sp. Def rise for
         // Rock types (battle_lib.c, the damage formula).
+        // The Assault Vest first: it raises its holder's Sp. Def by half. That
+        // its holder cannot pick a status move is the battle's to know.
         defenseStat: [
+            function (ctx, defense) {
+                if (!ctx.state.hitsDefense && ctx.defender.hasItem("Assault Vest")) {
+                    ctx.desc.defenderItem = ctx.defender.item;
+                    return Math.floor(defense * 150 / 100);
+                }
+                return defense;
+            },
             function (ctx, defense) {
                 if (ctx.state.hitsDefense && ctx.field.hasWeather("Hail") && ctx.defender.hasType("Ice")) {
                     ctx.desc.weather = ctx.field.weather;

@@ -448,7 +448,7 @@ def invalid(b, u, mv):
         return True
     if u.throat_chop and mv.const in SOUND_MOVES:
         return True
-    if u.item == "Assault Vest" and mv.cat == "Status" and mv.const != "MOVE_ME_FIRST":
+    if fs.vest_bars(u, mv):
         return True
     enc = u.encore
     if enc is not None and mv.name != enc:

@@ -105,7 +105,10 @@ calculator checks fail if the offline ones are lost.
    Fury Cutter is three hits, the first at its listed power and each later
    one 10 more (30, 40 and 50), as effect script 416 has it since the move
    reworks; `calc_export.py` gives it the three hits, and the profile each
-   hit's power.
+   hit's power. Since 2026-12-27 it counts two of element 7's items the
+   Generation 4 path does not know: the Assault Vest, half as much again on
+   its holder's Sp. Def, and the Punching Glove, a tenth on the engine's
+   punches, which then make no contact.
 
 10. **`calc/mechanics/gen4.js`, the hooks the profile needs.** Each is marked
     "Oxide patch" and does nothing for a profile without that hook: the
@@ -123,7 +126,8 @@ calculator checks fail if the offline ones are lost.
     power multiplier for it, its one-turn recoil reworks among them.
     Since 2026-11-03 one more, `defenseStat` (in `HOOK_NAMES` too), changes
     the defending stat beside sand's Rock line; Oxide's profile uses it for
-    snow in hail's place, an Ice type's Defense at 1.5 times in hail.
+    snow in hail's place, an Ice type's Defense at 1.5 times in hail, and
+    since 2026-12-27 for the Assault Vest.
 
 11. **`calc/mechanics/util.js`, Mirror Armor.** Freeze-Dry and Flying Press
     kept their plain type chart under the "Platinum Oxide" title from item 22

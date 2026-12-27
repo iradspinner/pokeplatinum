@@ -768,7 +768,7 @@ def options(b):
     try:
         for mv in me.moves:
             if me.pp.get(mv.name, 1) <= 0 or (me.taunt and mv.cat == "Status") or fs.tormented_out(me, mv) \
-                    or fs.move_heal_blocked(me, mv) or fs.disabled_out(me, mv) \
+                    or fs.move_heal_blocked(me, mv) or fs.disabled_out(me, mv) or fs.vest_bars(me, mv) \
                     or ((me.rare or b.gravity) and fs.move_barred(b, me, mv)):
                 continue
             if me.choice and mv.name != me.choice:
@@ -782,7 +782,8 @@ def options(b):
         b.rng = saved
     if not out:
         left = [m for m in me.moves if me.pp.get(m.name, 1) > 0 and not fs.tormented_out(me, m)
-                and not fs.disabled_out(me, m) and (me.encore is None or m.name == me.encore)]
+                and not fs.disabled_out(me, m) and not fs.vest_bars(me, m)
+                and (me.encore is None or m.name == me.encore)]
         out.append(("move", left[0] if left else fs.move("Struggle")))
     if not fs.trapped(b, me):
         out += [("switch", i) for i, m in enumerate(b.p.mons) if i != b.p.active and m.alive()]
@@ -869,7 +870,7 @@ def strongest(b):
     if mv is not None and d > 0:
         return "move", mv
     left = [m for m in me.moves if me.pp.get(m.name, 1) > 0 and not fs.tormented_out(me, m)
-            and not fs.disabled_out(me, m)]
+            and not fs.disabled_out(me, m) and not fs.vest_bars(me, m)]
     return "move", left[0] if left else fs.move("Struggle")
 
 

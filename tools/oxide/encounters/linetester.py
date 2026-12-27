@@ -1946,6 +1946,8 @@ def menu(b):
             why = "Disable"
         elif (me.rare or b.gravity) and fs.move_barred(b, me, mv):
             why = "barred"
+        elif fs.vest_bars(me, mv):
+            why = "Assault Vest"
         elif me.choice and mv.name != me.choice:
             why = f"Choice lock into {me.choice}"
         elif me.encore is not None and mv.name != me.encore:

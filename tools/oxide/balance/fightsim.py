@@ -6232,13 +6232,33 @@ def magician(b, att, dfn):
     (steal_item)."""
 
 
+# The engine's sPunchingMoves (battle_lib.c), which the Punching Glove reads.
+# Iron Fist reads them too, in the calculator's rows. A test holds this list to the engine's.
+PUNCHING_MOVES = {
+    "MOVE_ICE_PUNCH", "MOVE_FIRE_PUNCH", "MOVE_THUNDER_PUNCH", "MOVE_MACH_PUNCH", "MOVE_FOCUS_PUNCH",
+    "MOVE_DIZZY_PUNCH", "MOVE_DYNAMIC_PUNCH", "MOVE_HAMMER_ARM", "MOVE_MEGA_PUNCH", "MOVE_COMET_PUNCH",
+    "MOVE_METEOR_MASH", "MOVE_SHADOW_PUNCH", "MOVE_DRAIN_PUNCH", "MOVE_BULLET_PUNCH", "MOVE_SKY_UPPERCUT",
+    "MOVE_DOUBLE_IRON_BASH", "MOVE_HEADLONG_RUSH", "MOVE_ICE_HAMMER", "MOVE_JET_PUNCH", "MOVE_PLASMA_FISTS",
+    "MOVE_POWER_UP_PUNCH", "MOVE_RAGE_FIST", "MOVE_SURGING_STRIKES", "MOVE_WICKED_BLOW"}
+
+
 def makes_contact(att, mv):
     """Whether att's move makes contact (Battler_MoveMakesContact): a move
-    with the contact flag, unless its user has Long Reach, which every
-    contact answer asks (the on-hit abilities, Sticky Barb, Spiky Shield
-    and its kin, Mummy and Wandering Spirit). Until 2026-10-20 Long Reach
-    did nothing (Ian approved the fix)."""
-    return mv.contact and att.ability != "Long Reach"
+    with the contact flag, unless its user has Long Reach or throws a punch
+    with a Punching Glove, which every contact answer asks (the on-hit
+    abilities, Sticky Barb, Spiky Shield and its kin, Mummy and Wandering
+    Spirit). Until 2026-10-20 Long Reach did nothing, and until 2026-12-28
+    the glove (Ian approved both fixes)."""
+    return mv.contact and att.ability != "Long Reach" \
+        and not (att.item == "Punching Glove" and mv.const in PUNCHING_MOVES)
+
+
+def vest_bars(mon, mv):
+    """Whether an Assault Vest keeps its holder from choosing a move
+    (BattleSystem_CheckInvalidMoves, CHECK_INVALID_ASSAULT_VEST, which the
+    player's menu and the trainer's AI both read): any status move but Me
+    First. Its Sp. Def is in the calculator's rows."""
+    return mon.item == "Assault Vest" and mv.cat == "Status" and mv.const != "MOVE_ME_FIRST"
 
 
 def sticky_barb(att, dfn):
@@ -6661,6 +6681,7 @@ def row_item(item):
 PLAYER_ROW_ITEMS = frozenset({
     "Eviolite", "Assault Vest", "Expert Belt", "Muscle Band", "Wise Glasses", "Light Ball", "Thick Club",
     "Deep Sea Tooth", "Deep Sea Scale", "Metal Powder", "Soul Dew", "Life Orb", "Choice Band", "Choice Specs",
+    "Punching Glove",
 }) | frozenset(RESIST_BERRY)
 
 

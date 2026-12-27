@@ -851,12 +851,13 @@ def check_held_items(results):
     taking half as much again as it does): each item's rows are the
     calculator's own with that item, both ways against Gardenia's team. Once
     a resist Berry is eaten the hit is whole again, and the trainer's AI,
-    which knows no resist Berry, never halved it."""
+    which knows no resist Berry, never halved it. An Assault Vest's holder
+    is offered no status move."""
     from ..balance import calc
     from ..balance import data as bdata
     gardenia = next(f for f in bdata.fights()["fights"] if f["key"] == "gardenia")
     zero = {k: 0 for k in ("hp", "at", "df", "sa", "sd", "sp")}
-    party = [("Machoke", "Guts", ["Fire Punch", "Karate Chop"]), ("Quagsire", "Unaware", ["Ice Beam", "Mud Shot"]),
+    party = [("Machoke", "Guts", ["Fire Punch", "Karate Chop"]), ("Quagsire", "Unaware", ["Ice Beam", "Mud Shot", "Yawn"]),
              ("Pikachu", "Static", ["Thunderbolt", "Quick Attack"])]
 
     def battle(items, fight=gardenia):
@@ -866,7 +867,7 @@ def check_held_items(results):
             "trainer": {"tr_id": fight["tr_ids"][0]}}))
     bad, changed = [], set()
     for items in (["Eviolite", "Rindo Berry", "Light Ball"], ["Expert Belt", "Eviolite", "Wise Glasses"],
-                  ["Muscle Band", "Coba Berry", "Charcoal"]):
+                  ["Muscle Band", "Coba Berry", "Charcoal"], ["Punching Glove", "Assault Vest", None]):
         st, _team, _keys, _flags, b, _split = battle(items)
         st0 = battle([None] * 3)[0]
         w = b.weather or ""
@@ -905,6 +906,11 @@ def check_held_items(results):
             gone = b.damage(foe, eats, mv, roll=15)
             if not (abs(held * 2 - gone) <= 2 and abs(seen - gone) <= 2):
                 bad.append(f"Rindo Berry: {held} held, {gone} eaten, {seen} as the AI reckons it")
+        if items[1] == "Assault Vest":
+            b.p.active = 1
+            why = {m["name"]: m["why"] for m in lt.menu(b)["moves"]}
+            if why != {"Ice Beam": None, "Mud Shot": None, "Yawn": "Assault Vest"}:
+                bad.append(f"Assault Vest: the menu offers {why}")
     # Mars's Purugly has Knock Off: the Eviolite gone, the hit is the bare Machoke's.
     mars = next(f for f in bdata.fights()["fights"] if f["key"] == "mars_1")
     hit = {}
@@ -920,7 +926,7 @@ def check_held_items(results):
     if not hit["Eviolite"] < hit["lost"] == hit[None]:
         bad.append(f"Knock Off into an Eviolite holder: {hit}")
     results.append(("an item the player's Pokemon really hold counts in the damage, as the calculator has it",
-                    not bad and len(changed) >= 6, "; ".join(bad[:2]) or f"{sorted(changed)}"))
+                    not bad and len(changed) >= 8, "; ".join(bad[:2]) or f"{sorted(changed)}"))
 
 
 def refused(worker, req):
