@@ -116,6 +116,23 @@ python3 -m tools.oxide.encounters.testtrainer
 
 which prints the team, its place, cap and AI flags, or its file with `--json`. In the cloud it reads the branch `claude/test-trainer`, where Ian's own copy of the OxiDex sends the team once it has been left alone for a minute.
 
+## The Calc tab's View %
+
+Since 2026-12-27 (calc patch 25) the calculator's View % shows this tool's odds too. Ian had asked whether those odds were right, since they did not seem to update. They were not: upstream's evaluator is a sketch of three AI flags, it never read the trainer's Pokemon's HP or either side's Speed, and any click closed the panel.
+
+The panel now sends what the page shows to the line tester's worker (`/api/battle`, op "odds", `calcodds.py`), which sets up the same position and reads `ai_odds`. It stays open, and asks again after every change. A matchup's first answer takes up to a second, or about five just after the server starts, and a change to HP, a stage or the field a tenth of a second.
+
+The AI reads things the calculator has no field for. The panel asks for four of them: the turn (the battle's first, the one a Pokemon comes in on, or a later one), Trick Room, moves with no PP left, and whether a side is down to its last Pokemon. It cannot know the rest: Toxic Spikes and Sticky Web, Taunt, Encore, Disable and a Substitute, which move either side used last, and the HP of the Pokemon on the bench, which it takes as full. The Battle tab knows all of it. Double battles are refused, as here.
+
+Both were held against the real AI's logged scores over 160 random single battles in the test kit, 1,048 turns:
+
+| | Upstream's View % | The new one |
+|---|---|---|
+| Its favourite was one of the AI's best scored moves | 72% | 94% |
+| Turns where it gave 0% to a best scored move | 104 | 27 |
+
+The 27 are later turns whose state the panel does not hold. Of the 158 opening turns, 156 have every score as the real AI logged it. The other two are not traced: Worker Conrad's Torkoal against a Thick Fat Hariyama, where the real AI took Lava Plume for the weaker hit, and Psychic Maxwell's Xatu, whose U-turn scored 97 where the simulator's copy allows 100 to 102.
+
 ## Not in version 1
 
 - The planner's advice and a line win rate. Ian chose battle only on 2026-10-14; ask him before adding either. The pieces exist: `Planner.decide` took 5.5 seconds in the measurement below, and its `last_parts` holds each option's chance of losing and expected faints.

@@ -303,6 +303,24 @@ calculator checks fail if the offline ones are lost.
     name declared early the trainer's side came up empty.
     `test_m8` checks the patch.
 
+25. **`js/oxide/ai_odds.js` and `js/oxide/ai_odds.css`, View % from the
+    game's own trainer AI** (2026-12-27, Ian's question whether the odds are
+    right). Upstream's evaluator (`platinum_ai_preview_core.js`) is a sketch of
+    three of the AI's flags with vanilla effect ids, and it always reads both
+    sides at full HP, since `hpPercent` takes `curHP`, a method, for a number.
+    Held against 1,048 turns the real AI played in the test kit, its favourite
+    was one of the AI's best scored moves in 72 in 100, and it gave 0% to a
+    best move in 104. `platinum_ai_preview_ui.js` now hands over in `refresh()`
+    under the "Platinum Oxide" title: the script sends what the page shows to
+    `/api/battle` (op "odds", `calcodds.py`) and draws the answer, 94 in 100
+    and 27 by the same measure. The same file no longer closes the panel on a
+    click elsewhere, which had hidden it before any change could show. The
+    panel adds what the page has no field for: the turn, Trick Room, moves with
+    no PP left, and whether a side is down to its last Pokemon. Upstream's
+    evaluator stays loaded and unused. `test_m8` checks the hand-over,
+    `test_linetester` the odds, and it was checked in headless Chromium with
+    real clicks and typing.
+
 Sprites are not a patch: the server answers `img/<set>/<name>` itself from
 `res/pokemon/`, so `img/` stays absent.
 
