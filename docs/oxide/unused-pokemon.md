@@ -4,6 +4,8 @@ Ian asked on 2026-12-24 which Pokemon no trainer, or only one, uses. Of the 300 
 
 He approved the plan and then every team on a card the same day ("Build and land all of it"). The page he approved: <https://claude.ai/artifact/TzHR3wQ2M5WTLK3PDCiLw6>.
 
+**22 of them have no trainer again** since the nine teaching fights (`teaching-fights.md`), and Ian let them go for now (2026-12-27). The tracker's Scheduled entry for the review of the regular trainers names them.
+
 ## What changed
 
 Nineteen new trainers stand at necks of the story road, and 39 Pokemon joined 32 teams that were already required. The new ones use vanilla's free trainer slots, so no trainer id moves and no save changes. Each is the last object of its map, so no local id moves either.
