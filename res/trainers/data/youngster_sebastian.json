@@ -10,63 +10,47 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_MANKEY",
+            "species": "SPECIES_RIOLU",
             "form": 0,
             "level": 11,
-            "item": "ITEM_ORAN_BERRY",
+            "item": "ITEM_FOCUS_SASH",
             "moves": [
-                "MOVE_ROCK_SMASH",
-                "MOVE_LOW_KICK",
-                "MOVE_LEER"
+                "MOVE_COUNTER",
+                "MOVE_POWER_UP_PUNCH"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_LONELY",
+            "nature": "NATURE_IMPISH",
             "ball_seal": 0,
             "ability": 1,
             "gender": null
         },
         {
-            "species": "SPECIES_TYROGUE",
+            "species": "SPECIES_MANTYKE",
             "form": 0,
             "level": 11,
-            "item": "ITEM_CHERI_BERRY",
+            "item": "ITEM_WACAN_BERRY",
             "moves": [
-                "MOVE_MACH_PUNCH",
-                "MOVE_ROCK_SMASH"
+                "MOVE_MIRROR_COAT",
+                "MOVE_AIR_CUTTER"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_HARDY",
-            "ball_seal": 0,
-            "ability": 2,
-            "gender": null
-        },
-        {
-            "species": "SPECIES_BOUNSWEET",
-            "form": 0,
-            "level": 11,
-            "item": "ITEM_SITRUS_BERRY",
-            "moves": [
-                "MOVE_RAPID_SPIN",
-                "MOVE_LEAFAGE",
-                "MOVE_CHARM"
-            ],
-            "iv_scale": 200,
-            "nature": "NATURE_JOLLY",
+            "nature": "NATURE_CALM",
             "ball_seal": 0,
             "ability": 1,
             "gender": null
         },
         {
-            "species": "SPECIES_SCORBUNNY",
+            "species": "SPECIES_VULPIX",
             "form": 0,
             "level": 11,
-            "item": "ITEM_RAWST_BERRY",
+            "item": "ITEM_EVIOLITE",
             "moves": [
-                "MOVE_FLAME_CHARGE",
+                "MOVE_DISABLE",
+                "MOVE_EMBER",
                 "MOVE_QUICK_ATTACK"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_NAIVE",
+            "nature": "NATURE_TIMID",
             "ball_seal": 0,
             "ability": 1,
             "gender": null
@@ -76,8 +60,8 @@
         {
             "type": "TRMSG_PRE_BATTLE",
             "en_US": [
-                "Before I challenge the Pokémon Gym\n",
-                "Leader, I’ll test my strength on you!\r"
+                "I’m taking on the Gym Leader next!\n",
+                "Come on, hit us as hard as you can!\r"
             ]
         },
         {
