@@ -41,7 +41,13 @@ python3 tools/oxide/selftest/species.py [name ...]       # every Pokemon and for
 python3 tools/oxide/selftest/everything.py [move|ability|item] [name ...]   # each once in singles and doubles, 25 minutes
 ```
 
-All three fail on a battle that never ends, a failed assertion, damaged memory
+A fourth, `tools/oxide/selftest/weather.py`, opens every fight for one turn and
+holds the weather or room on the field against the list
+`tools/oxide/encounters/fightweather.py` reads out of the game's files (four
+minutes, `-v` shows each). Run it after a change to weather in the engine, to a
+map's weather, or to that list.
+
+The first three fail on a battle that never ends, a failed assertion, damaged memory
 or a broken message. `teams.py` also holds each Pokemon that comes out against
 its file, and `species.py` holds the colours on the screen against the picture in
 `res/pokemon`; `--sheets` keeps its pictures. Lines that begin "look" are for a

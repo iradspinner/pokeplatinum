@@ -18,7 +18,7 @@ Ian's standing rulings, as they hold today.
 ## Wild encounters
 
 - Tables follow the `author-table` skill: nuzlocke capture areas by location
-  name, gym splits with Ian's level caps, a top share of about a third, and a
+  name, gym splits with Ian's level caps, a top share of about a third (estimate), and a
   question to Ian before padding a thin table.
 - Swarm, Poke Radar and GBA dual-slot encounters are turned off and never go in
   a table.
@@ -38,7 +38,7 @@ Ian's standing rulings, as they hold today.
   Galactic HQ, since Frost and Wash are too strong for Wake and Byron.
 - A line guaranteed by a gift, a trade or an egg stays out of the wild tables.
 - **Water tables hold visitors** (Ian, 2026-12-25): the 4% and 1% slots, and
-  about a fifth of the rest, are lines that are not Water Pokemon and suit the
+  about a fifth of the rest (estimate), are lines that are not Water Pokemon and suit the
   place, so early water catches do not steer a run into more Water. A place with
   only water gets a patch or a trade. `docs/oxide/water-tables.md` has the
   tables' rules; `water-biomes.json` lists who may visit which water.

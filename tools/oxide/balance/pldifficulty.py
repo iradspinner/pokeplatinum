@@ -10,7 +10,9 @@ Oxide's box). "sections" holds gauntlet sections read as a whole, each
 naming its trainers. Goal 3 writes its readings through put().
 """
 import datetime
+import hashlib
 import json
+import math
 import os
 
 from . import data
@@ -29,6 +31,32 @@ def load(path=PATH):
 def difficulty(reading):
     """Average faints plus 40 times the losing rate, at real odds."""
     return reading["faints"] + LOSS_WEIGHT * (1 - reading["won"])
+
+
+# ---- the ratings: every fight on one scale (Ian, 2026-12-26) ------------------------------------------------
+# plrate.py simulates every fight the same way, by a player who walks in
+# without having looked it up, and keeps the outcome in ratings.json:
+# {"about", "date", "fights": {key: {"won", "faints", "clean", "fights",
+# "estimate", "marks"}}}, a key as the Trainers tab has it, a stem or a pair's.
+# The store above can't be sorted that way: its bosses are read with the best
+# six, practised, and its ordinary trainers blind.
+
+RATINGS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ratings.json")
+WORST = 6 + LOSS_WEIGHT   # every fight lost, the whole six down
+
+
+def score(rating):
+    """The difficulty number as 0 (never costs a Pokemon) to 100 (never won),
+    where ten points more is a fight about twice as costly. On a straight
+    scale the bosses take all the room, and most trainers read 0."""
+    return round(10 * math.log2(1 + 1023 * difficulty(rating) / WORST))
+
+
+def mark(trainer):
+    """What a rating rests on in a trainer's file, as a short hash: change the
+    team, how it fights or its AI, and the rating is out of date."""
+    what = {k: trainer.get(k) for k in ("class", "items", "ai_flags", "double_battle", "party")}
+    return hashlib.sha1(json.dumps(what, sort_keys=True).encode()).hexdigest()[:10]
 
 
 def put(key, reading, path=PATH):

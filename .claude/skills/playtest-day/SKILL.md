@@ -9,16 +9,16 @@ Ian keeps in-game checks for one sitting, so they do not interrupt the build
 work (his ruling of 2026-09-26). This skill runs that sitting. Ian drives
 melonDS on Windows. The agent fetches ROMs, reads the checklist out in order,
 attaches over the GDB stub for the live checks, and records what happened.
-Never launch an emulator yourself.
 
 ## Before Ian starts
 
 1. Read `docs/oxide/ingame-checklist.md` from the top.
-2. Build both ROMs of the current, pushed `oxide` (`make rom` and `make
-   testkit`) and copy them into `~/oxide-playtest` as
-   `pokeplatinum-oxide-<commit>.nds` and `pokeplatinum-oxide-testkit-<commit>.nds`
-   (a landing has already copied the ordinary one). Local builds are trusted,
-   so there is no wait for GitHub's SHA-1 (Ian, 2026-10-06).
+2. Use the ROM the last landing copied into `~/oxide-playtest`,
+   `pokeplatinum-oxide-<commit>.nds`. Local builds are trusted, so there is no
+   wait for GitHub's SHA-1 (Ian, 2026-10-06). Build the test kit's ROM only when
+   Ian asks for one (Ian, 2026-12-24): `make testkit` on the same commit, copied
+   as `pokeplatinum-oxide-testkit-<commit>.nds`. If a check on today's list needs
+   the kit, tell him so and let him choose.
    Give Ian the Windows paths (`\\wsl$\Ubuntu\home\ian\oxide-playtest\...`).
 3. Pick the sections he can reach today. A new game covers sections 2 and 3;
    sections 4 and 5 need a mid-game or post-game save. Ask him which saves he

@@ -68,7 +68,7 @@ Where each line comes from is in `docs/oxide/rulings-detail.md`, "Abilities".
 
 ## Learnsets
 
-- **What a move is worth** to the player is what the Pokemon knows at capture
+- **What a move is worth** (player reasoning) is what the Pokemon knows at capture
   (the last four moves its list gives by its level, which can include moves
   below the catch level) plus what it learns by level-up afterwards.
   Relearner-only moves, an evolved form's level-1 moves among them, count for
@@ -76,7 +76,9 @@ Where each line comes from is in `docs/oxide/rulings-detail.md`, "Abilities".
   Scale, and each use competes with the whole box. Level-1 lists matter as the
   relearner's menu and the legal palette for trainer teams.
 - **A level-up list may take any working move that fits the line.** Later
-  games' lists are inspiration, never pick lists.
+  games' lists are inspiration, never pick lists. Kaizo's are translated twice:
+  into the modern moves Kaizo would have used, and down to Oxide's easier
+  difficulty.
 - A move meant only for trainers never lands in a wild catch's four. A strong
   move below a line's catch level moves to or after it. Two branches of one
   line are close in worth where the player chooses between them. Eevee's
@@ -85,9 +87,9 @@ Where each line comes from is in `docs/oxide/rulings-detail.md`, "Abilities".
   by power and effect), at the rung that fits the point in the game and the
   Pokemon, climbing a rung or two a split. Never take the strongest move a
   ceiling allows: Giga Drain is far too strong for Roark's split.
-- **Holding a Pokemon back is a real choice** (Ian, 2026-12-23): until its stone
-  or item turns up, as with Gallade, or past its evolution level. Never call a
-  move lost, or move it, before checking every such route, and keep an earlier
+- **Holding a Pokemon back is a real choice** (player reasoning; Ian,
+  2026-12-23): until its stone or item turns up, as with Gallade, or past its
+  evolution level. Never call a move lost, or move it, before checking every such route, and keep an earlier
   stage's better or sooner move as the reward for waiting. Gabite's Earthquake
   is at 66 on purpose: Garchomp for the Galactic split (cap 65), or a wait.
 - **Judge each learn level against the caps** (Ian, 2026-12-23), the honour caps
@@ -103,8 +105,8 @@ Where each line comes from is in `docs/oxide/rulings-detail.md`, "Abilities".
   differences between lines is a defect.
 - Egg lists serve only as the trainers' palette, since a nuzlocke has no
   breeding.
-- Every Pokemon should have an important niche when the player has it. Garchomp
-  outvalues Furret, but only one of them can carry Gardenia's split; Mamoswine
+- Every Pokemon should have an important niche when the player has it, while some
+  lines stay stronger than others. Garchomp outvalues Furret, but only one of them can carry Gardenia's split; Mamoswine
   outvalues Aggron late, yet Aggron is one of the best physical walls.
 - No Dragon Rage on Charmander in Roark's split. Koffing and Ponyta branch by
   Moon Stone, and each Galarian form learns a Fairy move on evolving.

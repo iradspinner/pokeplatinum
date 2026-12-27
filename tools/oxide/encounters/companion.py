@@ -50,10 +50,12 @@ from . import battlelog
 from . import calc_trainers
 from . import dex
 from . import fightcopies
+from . import fightweather
 from . import livegame
 from . import locations
 from . import model
 from . import pokedex
+from . import runrecords
 from . import savefile
 from . import savewatch
 from . import scripted
@@ -262,7 +264,8 @@ def _team(stem, _stamp):
             "ability": b["ability"], "nature": b["nature"],
             "moves": [{"name": x, "type": _move_types().get(x)} for x in b["moves"]],
             "speed": _speed(m["stats"]["speed"], m["iv"], m["file"]["level"], b["nature"]) if m["stats"] else None})
-    return {"label": d["label"], "stem": stem, "sprite": d["sprite"], "double": d["double_battle"], "members": members}
+    return {"label": d["label"], "stem": stem, "sprite": d["sprite"], "double": d["double_battle"], "members": members,
+            "ai": d["ai_flags"]}
 
 
 def team(constant):
@@ -295,6 +298,14 @@ def _fought_at(constants):
     return place_name(_bare(header)) if header else None
 
 
+def _weather(teams, hidden):
+    """What a fight against these teams opens in. The page never tells which of
+    two hidden teams a save meets, so theirs is given only when both open alike."""
+    ways = [[t["stem"]] for t in teams] if hidden else [[t["stem"] for t in teams]]
+    each = [fightweather.opening(_root(), stems) for stems in ways if stems]
+    return each[0] if each and all(w["opens"] == each[0]["opens"] for w in each) else None
+
+
 def fight_view(f, who, full=True):
     """One fight: who, where, the cap it is fought under, and every team."""
     boss = _story().get(f["key"]) or {}
@@ -310,6 +321,7 @@ def fight_view(f, who, full=True):
         out["hidden"] = hidden
         out["mixed"] = bool(boss.get("mixed"))
         out["teams"] = teams
+        out["weather"] = _weather(teams, hidden)
     return out
 
 
@@ -620,6 +632,7 @@ class Companion:
         self._hp = {}
         self._foes, self._fought = (None, None, ()), float("-inf")
         self.fights, self._fresh = fightcopies.Fights(), []
+        self.alarm = runrecords.Alarm()
 
     # -- the notes ------------------------------------------------------------------
 
@@ -905,7 +918,7 @@ class Companion:
                          if s in ("open", "passed") and f.get("optional") and f["split"] == split],
             "passed": [f["label"] for f, s in table if s == "passed" and not f.get("optional")],
             "won": sum(s == "won" for _f, s in table), "fights": len(table),
-            "place": None, "kept": self._kept(battle),
+            "place": None, "kept": self._kept(battle), "records": None,
             "box": [mon_view(m, dead) for m in sv.save["boxes"]],
             "faints": list(reversed(run["faints"])),
             "frags": self._frags(run, dead),
@@ -922,7 +935,18 @@ class Companion:
                 "trainers": trainers_view(sv, zone, header),
                 "checks": self._checks_here(zone, split)}
         out["notes"] = self._notes(run, battle, out["place"], split)
+        out["records"] = self.alarm.read(bool((battle or {}).get("trainer_ids")), out["kept"]["this"], self.fights.error)
         return out
+
+    def recorded(self):
+        """What runrecords counts from: this run's save, its notes, the
+        watched save, a battle's name, and whether the game runs."""
+        with self._lock:
+            if self.sv is None:
+                return None
+            run = self.run()
+            return (self.sv.save, {"started": run["started"], "battles": list(run["battles"])},
+                    savewatch.WATCHER.state["path"], self._names, self.source == "game")
 
     def _kept(self, battle):
         """What the page says of the box kept before each fight: nothing about
@@ -1096,6 +1120,7 @@ def _in_fight(battle, who):
            "foes": [{"name": _species_name(x["species"]), "level": x.get("level"),
                      "hp": [x.get("currentHp"), x.get("maxHp")]}
                     for x in battle.get("enemyActive") or [] if x.get("species")]}
+    out["weather"] = _weather(out["teams"], out["hidden"])
     return out
 
 
@@ -1151,8 +1176,10 @@ def text(v):
         n = v["next"]
         out += ["", f"NEXT: {n['label']}, {n['place']}" + (", a double battle" if n["double"] else "")
                 + (", each place from one of these two teams" if n["mixed"] else ", one of these teams" if n["hidden"] else "")]
+        if n["weather"] and fightweather.text(n["weather"]):
+            out.append(f"  opens in {fightweather.text(n['weather'])}")
         for t in n["teams"]:
-            out += [f"  {t['label']}"] + ["    " + _line(m) for m in t["members"]]
+            out += [f"  {t['label']}, AI flags: " + (", ".join(x[8:].replace("_", " ").title() for x in t["ai"]) or "none")] + ["    " + _line(m) for m in t["members"]]
         out += ["  then " + "; ".join(f"{f['label']} (ace {f['ace']})" for f in v["after"])] if v["after"] else []
     p = v["place"]
     if p:

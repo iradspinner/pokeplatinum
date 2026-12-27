@@ -32,11 +32,12 @@ def brings(stem):
     @check(f"marley/{stem}", f"{team['name']}'s {len(team['party'])} all come out and use their moves")
     def run(t):
         # Six level 100 Mewtwo: move 1 waits, the rest knock out the first few, so each member has time to act.
+        # A blow can miss or be lived through, so the longest fights have a few to spare.
         player = [mon("mewtwo", ["splash", "psychic", "ice-beam", "aura-sphere"], level=100, nature="MODEST",
                       ability="pressure", item="life-orb")] * 6
         played = [t.fight(player, [], [2 + i % 3 for i in range(n)] + [1] * 6, ai_foe=True,
                           trainer="TRAINER_" + stem.upper(), seed=seed)
-                  for seed, n in enumerate(range(len(team["party"]) + 2), 1)]
+                  for seed, n in enumerate(range(len(team["party"]) + 4), 1)]
         said = [flat("".join(r.transcript())) for r in played]
         for member in team["party"]:
             species = names(member["species"])

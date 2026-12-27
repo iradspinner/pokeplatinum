@@ -105,8 +105,8 @@ the tracker (`docs/oxide/tracker.md`), not here.
 
 Read, in order: this file; `docs/oxide/encounter-tool-build-plan.md` "Resuming
 cold" (run its check commands, they must all pass before anything is touched);
-`docs/oxide/encounter-tool-design.md` sections 1, 2 and 7; `CLAUDE.md` and
-`docs/oxide/design-doc.md` section 5 for the working rules. When this was
+`docs/oxide/encounter-tool-design.md` sections 1, 2 and 7; `CLAUDE.md`
+for the working rules. When this was
 written the encounter track owned `tools/oxide/encounters/`,
 `res/field/encounters/`, `docs/oxide/encounters/` and the `encounter-*.md` docs,
 and kept its status in the build plan; since 2026-10-13 no session owns files

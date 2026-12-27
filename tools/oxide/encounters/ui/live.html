@@ -8,6 +8,8 @@
 <link rel="stylesheet" href="theme.css">
 <script src="theme.js"></script>
 <script src="typechart.js" defer></script>
+<script src="aiflags.js"></script>
+<script src="weather.js"></script>
 <!-- The run companion (companion.py): the running game's team, the next
      mandatory fight, the place's items and encounters, and the run's box,
      knock-outs and battles. It asks /api/live once a second and redraws only
@@ -18,7 +20,15 @@
      the player stands in, and a rating, a note and a death for the fight just
      fought, its gauntlet section and the place. They are saved through the
      Alpha tab's own /api/alpha/feedback under its keys, so both pages show
-     the same notes. -->
+     the same notes.
+
+     Beside the game (Ian, 2026-12-26): in a window as big as the space melonDS
+     leaves on his main monitor, the page fits itself to the window and only
+     its panels scroll. The two teams stand in columns beside the game.
+     "Everything" adds the place and the run on their left, and gives that room
+     to the teams while a trainer battle is on, when nothing else shows but the
+     battle log if asked for. A smaller window, or a phone, gets the page as it
+     was, with its two views. -->
 <style>
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--ground); color: var(--ink); font: 16px/1.4 var(--sans); }
@@ -74,9 +84,10 @@ section { background: var(--panel); border: 1px solid var(--rule); border-radius
 .ico img { width: 32px; display: block; image-rendering: pixelated; }
 .hp { height: 8px; border-radius: 4px; background: var(--rule); overflow: hidden; }
 .hp i { display: block; height: 100%; background: var(--mass); }
+.life.none { visibility: hidden; }
 .hp i.mid { background: var(--act); } .hp i.low { background: var(--error); }
 .facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0 8px; }
-.facts span:nth-child(odd) { color: var(--dim); }
+.facts > .k { color: var(--dim); }
 .moves { display: grid; gap: 3px; margin-top: 3px; }
 .type { --t: var(--type-normal); border-radius: 4px; padding: 0 6px; font-size: 14px; color: var(--ink);
   background: light-dark(color-mix(in srgb, var(--t) 24%, var(--panel)), color-mix(in srgb, var(--t) 34%, var(--panel)));
@@ -102,12 +113,25 @@ ul.items li.shut .lb { color: var(--faint); }
 ul.items li.shut .why { color: var(--dim); }
 ul.items li.shut .why b { color: var(--ink); }
 ul.items li.had .lb { color: var(--faint); text-decoration: line-through; }
-.dexrow { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
-.sp { display: flex; align-items: center; gap: 3px; background: var(--sunken); border-radius: 6px; padding: 0 7px 0 2px;
-  font-size: 14px; }
-.sp .num { color: var(--mass); font-size: 13px; }
-.sp.owned { opacity: .5; filter: grayscale(1); }
-.shut > .dexrow { opacity: .55; }
+/* A table of odds as bars (Ian, 2026-12-26). The scale is the place's most
+   likely Pokemon, so bars compare within a table and between tables of one width. */
+.encs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 0 24px; }
+.enc td { border: 0; padding: 0; height: 30px; white-space: nowrap; }
+.enc .pic { width: 34px; } .enc .nm { width: 6.6em; padding-right: 8px; }
+.enc .odds { width: 2.7em; text-align: right; font-family: var(--mono); font-weight: 600; }
+.enc .len i { display: block; height: 14px; min-width: 3px; border-radius: 3px; background: var(--mass); }
+.enc tr + tr td { border-top: 1px solid color-mix(in srgb, var(--rule) 55%, transparent); }
+.enc .owned { opacity: .5; filter: grayscale(1); }
+.shut > .enc { opacity: .72; }
+/* The trainer's AI flags, lit ones only: picture, name, and what it does on pointing at it. */
+.flags { display: flex; flex-wrap: wrap; gap: 6px; position: relative; margin: 6px 0; }
+.flag { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 50px; font-size: 13px; line-height: 1.1; white-space: nowrap; cursor: help; }
+.flag i { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--f); color: var(--on-flag); }
+.flag svg { width: 20px; height: 20px; }
+.flag .tip { display: none; position: absolute; top: 100%; left: 0; right: 0; max-width: 460px; z-index: 4; margin-top: 4px; padding: 8px 12px; font-size: 15.5px; line-height: 1.35;
+  white-space: normal; background: var(--ground); border: 1px solid var(--place-ink); border-radius: 8px; box-shadow: 0 4px 14px var(--shadow); }
+.flag:is(:hover, :focus) .tip { display: block; }
+.flags .skies { margin-left: auto; }
 .trn { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 8px; border-top: 1px solid var(--rule); padding: 3px 0; }
 .trn .team { margin-left: auto; display: flex; }
 .tag { font-size: 13px; border-radius: 4px; padding: 0 6px; background: var(--place-bg); color: var(--place-ink); }
@@ -125,6 +149,10 @@ td.k { font: 600 19px var(--mono); color: var(--act); }
 .bt { border-top: 1px solid var(--rule); padding: 8px 0; }
 .bt p { margin: 2px 0; font-size: 15px; }
 .res { font-weight: 700; } .res.lost { color: var(--error); }
+/* Whether the fight is being recorded (runrecords.py): over everything, on both views. */
+#alarm { position: sticky; top: 0; z-index: 6; padding: 12px 16px; font-size: 20px; font-weight: 700; text-align: center;
+  color: var(--ground); background: var(--error); }
+#alarm.amber { background: var(--warn); font-size: 16px; padding: 6px 16px; }
 #empty { padding: 60px 20px; text-align: center; font-size: 18px; }
 
 /* Ratings and notes: one row a fight, a gauntlet section or the place. */
@@ -154,6 +182,131 @@ td.k { font: 600 19px var(--mono); color: var(--act); }
 details.more { margin-top: 10px; }
 details.more > summary { cursor: pointer; }
 
+/* Fitted to the window beside the game. body.fit is set by the script, and
+   data-show says what is on screen: all, run or place. */
+.fitonly, .tight { display: none; }
+body:not(.fit) .fitonly + button { border-left: 0; }
+.fit { height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.fit .fitonly { display: revert; }
+.fit header { flex-wrap: nowrap; gap: 6px 18px; padding: 7px 14px; white-space: nowrap; }
+.fit header .right { flex-wrap: nowrap; }
+.fit header :is(.where, .state) { overflow: hidden; text-overflow: ellipsis; }
+.fit header > *, .fit header .right > * { flex: none; }
+.fit header .where { flex: 0 1 auto; min-width: 6em; }
+.fit header .right .state { max-width: 11em; }
+/* Only the scheme in force shows, and the rest on pointing at it. */
+.fit #schemes { position: relative; width: 58px; height: 30px; overflow: visible; border: 0; }
+.fit #schemes > div { position: absolute; right: 0; top: 0; background: var(--panel); }
+.fit #schemes:not(:hover, :focus-within) button:not(.on) { display: none; }
+.fit main { flex: 1; min-height: 0; overflow: auto; display: grid; gap: 10px; padding: 10px 14px; }
+.fit #run-view, .fit #place-view, .fit .pair { display: contents; }
+.fit #team { grid-area: team; } .fit #fight { grid-area: fight; } .fit #side { grid-area: side; }
+.fit #items { grid-area: items; } .fit #wild { grid-area: wild; } .fit #checks { grid-area: checks; }
+.fit #foes { grid-area: foes; } .fit #notes { grid-area: notes; }
+/* The game is on the right (Ian, 2026-12-26), so the two teams stand in two columns
+   beside it, theirs the nearer, and never move: what changes from place to place
+   is on their left, and gives them its room while a trainer battle is on. */
+.fit[data-show="all"] main { --l: minmax(0, 36fr); --t: minmax(0, 50fr); grid-template: "wild wild team fight" minmax(0, max-content)
+  "items foes team fight" minmax(0, max-content) "side side team fight" minmax(280px, 1fr) / var(--l) var(--l) var(--t) var(--t); }
+.fit[data-show="all"][data-teams="2"] main { --l: minmax(0, 30fr); --t: minmax(0, 33fr); grid-template-columns: var(--l) var(--l) var(--t) minmax(0, 66fr); }
+.fit[data-show="all"] main:has(#foes[hidden]) { grid-template-areas: "wild wild team fight" "items items team fight" "side side team fight"; }
+.fit[data-show="all"] main:has(#wild[hidden]) { grid-template-areas: "items foes team fight" "side side team fight" "side side team fight"; }
+.fit[data-show="all"] main:has(#wild[hidden]):has(#foes[hidden]) { grid-template-areas: "items items team fight" "side side team fight" "side side team fight"; }
+.fit[data-show="run"] main { grid-template: "team fight" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); }
+.fit[data-show="run"][data-teams="2"] main { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+.fit[data-show="run"].log main { grid-template: "side team fight" minmax(0, 1fr) / minmax(0, 6fr) minmax(0, 10fr) minmax(0, 10fr); }
+.fit[data-show="run"][data-teams="2"].log main { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr) minmax(0, 14fr); }
+.fit[data-show="run"] :is(#notes, #foes, #tabs), .fit[data-show="run"]:not(.log) #side { display: none; }
+.fit[data-show="place"] main { grid-template: "items wild" minmax(0, max-content) "checks wild" minmax(200px, 1fr) / minmax(0, 4fr) minmax(0, 9fr); }
+.fit[data-show="place"] main:has(#wild[hidden]) { grid-template: "items checks" minmax(0, 1fr) / minmax(0, 1fr) minmax(0, 1fr); }
+.fit main section { padding: 10px 12px; }
+.fit .shead { flex-wrap: nowrap; align-items: center; margin-bottom: 6px; white-space: nowrap; }
+.fit .shead h2 { font-size: 18px; }
+.fit .shead .dim { overflow: hidden; text-overflow: ellipsis; }
+.fit :is(#side, #foes, #notes, #items, #wild, #checks) { overflow: auto; overscroll-behavior: contain; }
+.fit :is(#side, #foes, #notes, #items, #wild, #checks) > .shead { position: sticky; top: -10px; z-index: 1; background: var(--panel);
+  margin: -10px 0 2px; padding: 10px 0 6px; }
+.fit #side section { overflow: visible; border: 0; padding: 0; background: none; }
+.fit #side section > .shead { position: static; margin: 0 0 6px; padding: 0; }
+.fit[data-show="all"] #side > :is(#run, section) { display: none; }
+.fit #side[data-tab="run"] > #run, .fit #side[data-tab="notes"] > #notes,
+.fit #side[data-tab="checks"] > #checks { display: block !important; }
+.fit #notes .shead .dim:not([role]) { display: none; }
+.fit #run > p:first-child { margin: 0 0 8px; }
+.fit .trn { display: grid; grid-template-columns: minmax(0, 1fr) auto; justify-items: start; gap: 0 8px; }
+.fit .trn .team { grid-area: 1 / 2 / span 3; }
+.fit .nrow { grid-template-columns: 7em minmax(0, 1fr) auto; }
+
+/* A team's column: a heading of two lines, then six places of one height, so a
+   card is where it was however many are left. */
+.fit :is(#team, #fight) { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.fit .thead { display: flex; align-items: center; gap: 12px; height: 124px; flex: none; margin-bottom: 8px; }
+.fit .thead > div { min-width: 0; } .fit .thead h2 { font-size: 24px; line-height: 1.2; }
+.fit .thead p { margin: 0; } .fit #fight .thead :is(h2, p) { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fit .thead .flags { margin: 5px 0 0; } .fit .thead .sky { vertical-align: middle; }
+.fit #fight { position: relative; } .fit #fight .flags { position: static; }
+.fit #fight .tip { top: 138px; left: 12px; right: 12px; max-width: none; }
+.fit #fight .foe .tip { top: 168px; }
+.fit .foe .flags { margin: 0 0 0 auto; } .fit .foe .flag { min-width: 0; font-size: 0; } .fit .foe .flag i { width: 24px; height: 24px; }
+.fit .thead > .end { margin-left: auto; flex: none; }
+/* Who is being fought, at twice the picture's size: the head and shoulders (Ian, 2026-12-26). */
+.fit .vs { width: 112px; height: 112px; flex: none; overflow: hidden; border: 1px solid var(--rule); border-radius: 8px; background: var(--sunken); }
+.fit .vs img { width: 160px; margin: 0 0 0 -25px; display: block; image-rendering: pixelated; }
+.fit .teams { flex: 1; min-height: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
+.fit .tm { min-height: 0; display: flex; flex-direction: column; }
+.fit .foe { margin: 0 0 4px; }
+.fit .foe .tr { display: none; }
+.fit .six { flex: 1; min-height: 0; grid-template: repeat(6, minmax(0, 1fr)) / minmax(0, 1fr); }
+.fit .after { margin-top: 8px; flex: none; }
+
+/* A card in a column: the picture on the left, the rest beside it. */
+.fit .mon { display: grid; grid-template: "spr head" auto "spr life" auto "spr facts" auto "spr moves" auto / 80px minmax(0, 1fr);
+  align-content: center; gap: 3px 10px; padding: 4px 10px; font-size: 15.5px; overflow: hidden; }
+.fit .mon .top { display: contents; }
+.fit .mon .spr { grid-area: spr; align-self: center; }
+.fit .mon .top > div { grid-area: head; display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+.fit .mon .nm { font-size: 18px; overflow: hidden; text-overflow: ellipsis; } .fit .mon .types { margin-left: auto; flex-wrap: nowrap; }
+.fit .mon .types .type { font-size: 14px; }
+.fit .life { grid-area: life; display: flex; align-items: center; gap: 10px; } .fit .life .hp { flex: 1; }
+.fit .life.none { display: none; }
+.fit .facts { grid-area: facts; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 10px; }
+.fit .facts > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fit .facts > .k { display: none; }
+.fit .facts > .f-item { grid-area: 1 / 2; } .fit .facts > .f-nature { grid-area: 2 / 1; } .fit .facts > .f-speed { grid-area: 2 / 2; }
+.fit .facts > .f-speed::before { content: "Speed "; font-family: var(--sans); color: var(--dim); }
+.fit .wide { display: none; } .fit .tight { display: inline; color: var(--dim); }
+.fit .moves { grid-area: moves; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2px; }
+.fit .moves .type { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* In a battle they have the whole page, so everything on them is larger. */
+.fit.large .mon { grid-template-columns: 160px minmax(0, 1fr); gap: 5px 16px; font-size: 18px; padding: 2px 14px; }
+.fit.large .facts { grid-template-columns: 5fr 5fr 3fr 4fr; }
+.fit.large .facts > .f-nature { grid-area: 1 / 3; } .fit.large .facts > .f-speed { grid-area: 1 / 4; }
+.fit.large .spr { width: 160px; height: 160px; } .fit.large .spr img { width: 320px; height: 160px; }
+.fit.large .mon .nm { font-size: 23px; } .fit.large .mon .lv { font-size: 19px; }
+.fit.large .mon .types .type { font-size: 16.5px; padding: 1px 8px; } .fit.large .moves { gap: 5px; margin-top: 3px; }
+.fit.large .moves .type { font-size: 18px; padding: 2px 9px; }
+.fit.large .hp { height: 11px; border-radius: 6px; }
+/* Three teams side by side: the narrow card. */
+.fit[data-show="all"][data-teams="2"] .mon { grid-template-columns: 64px minmax(0, 1fr); font-size: 14.5px; column-gap: 8px; padding: 4px 8px; }
+.fit[data-show="all"][data-teams="2"] .spr { width: 64px; height: 64px; } .fit[data-show="all"][data-teams="2"] .spr img { width: 128px; height: 64px; }
+.fit[data-show="all"][data-teams="2"] .mon .top > div { flex-wrap: wrap; gap: 0 8px; } .fit[data-show="all"][data-teams="2"] .mon .nm { font-size: 16.5px; }
+.fit[data-show="all"][data-teams="2"] .moves .type { font-size: 13.5px; padding: 0 5px; } .fit[data-show="all"][data-teams="2"] .mon .types .type { font-size: 12.5px; }
+
+/* Items and encounters: the encounters have the room, the Pokemon of the map he
+   stands on drawn large, and the items and checks share the narrow side. */
+.fit[data-show="place"] main { font-size: 17px; }
+.fit[data-show="place"] .shead h2 { font-size: 20px; } .fit[data-show="place"] .why { font-size: 16px; }
+.fit[data-show="place"] #wild summary { font-size: 19px; cursor: pointer; }
+.fit[data-show="place"] #wild details { margin-bottom: 14px; }
+.fit[data-show="place"] #wild h3 { font-size: 18px; margin: 14px 0 6px; }
+/* Other maps of the place go two abreast, one with several tables taking the row. */
+.fit[data-show="place"] .areas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; align-items: start; }
+.fit[data-show="place"] details:is(.big, :has(.encs > :nth-child(2))) { grid-column: 1 / -1; }
+.fit[data-show="place"] .encs { grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); }
+.fit[data-show="place"] .enc .len i { height: 18px; }
+.fit .big .enc td { height: 70px; font-size: 20px; } .fit .big .enc .pic { width: 90px; } .fit .big .enc .spr { display: block; margin: -5px 0; }
+.fit .big .enc .nm { font-weight: 700; } .fit .big .enc .len i { height: 30px; border-radius: 5px; } .fit .big .enc .odds { font-size: 22px; }
+
 @media (max-width: 1500px) { #place-view { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } #checks { grid-column: 1 / -1; } }
 @media (max-width: 1150px) { .pair, #place-view { grid-template-columns: minmax(0, 1fr); } }
 @media (max-width: 900px) { .six { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -161,19 +314,22 @@ details.more > summary { cursor: pointer; }
 </style>
 </head>
 <body>
+<div id="alarm" role="alert" hidden></div>
 <header>
   <div class="title">Oxi<b>Dex</b> Live</div>
-  <!-- Two sub-tabs, with the place and the caps in view on both (Ian, 2026-12-22). -->
-  <div class="seg" id="views" role="group" aria-label="View"><button data-view="run">Team and fights</button><button
+  <!-- Two sub-tabs, with the place and the caps in view on both (Ian, 2026-12-22),
+       and beside the game a third that shows both at once. -->
+  <div class="seg" id="views" role="group" aria-label="View"><button data-view="all" class="fitonly"
+    title="Your team, the next fight and this place at once. During a trainer battle, the two teams">Everything</button><button data-view="run">Team and fights</button><button
     data-view="place">Items and encounters <span id="ready" class="num"></span></button></div>
   <div id="bar" style="display:contents"></div>
   <div class="right">
     <span id="state" class="state" role="status">Starting</span>
     <button id="typesbtn" title="The type chart, over whatever is on screen (Esc closes it)">Types</button>
     <a href="/">The OxiDex</a>
-    <div class="seg" role="group" aria-label="Colour scheme"><button data-theme-set="dark">Dark</button><button
+    <div id="schemes"><div class="seg" role="group" aria-label="Colour scheme"><button data-theme-set="dark">Dark</button><button
       data-theme-set="dim">Dim</button><button data-theme-set="light">Light</button><button
-      data-theme-set="auto" title="Follow Windows">Auto</button></div>
+      data-theme-set="auto" title="Follow Windows">Auto</button></div></div>
   </div>
 </header>
 <div id="empty" hidden></div>
@@ -183,10 +339,11 @@ details.more > summary { cursor: pointer; }
     <section id="fight"></section>
     <section id="notes"></section>
     <div class="pair">
-      <section>
+      <section id="side">
         <div class="shead"><div class="seg" id="tabs" role="group" aria-label="The run"><button
           data-tab="box">Box</button><button data-tab="frags">Fragsheet</button><button
-          data-tab="battles">Battle log</button></div></div>
+          data-tab="battles">Battle log</button><button data-tab="notes" class="extra">Ratings and notes</button><button
+          data-tab="checks" class="extra">Checks <span id="nchecks" class="num"></span></button></div></div>
         <div id="run"></div>
       </section>
       <section id="foes"></section>
@@ -204,19 +361,44 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 let V = null, tab = "box", view = "run";
+// Beside the game: which view, and which panel of the last row, are kept apart
+// from the small window's, so neither changes the other.
+let screenView = "all", side = "box", logOpen = false;
+const roomy = matchMedia("(min-width: 1400px) and (min-height: 1000px)");
+const inFight = () => Boolean(V && V.battle && !V.battle.wild);
+// What is on screen: "all" gives way to the teams while a trainer battle is on.
+// It holds still while a note is being written, so the box being typed in never moves.
+let held = null;
+const showing = () => !roomy.matches ? view : OPEN && held ? held
+  : held = screenView === "all" && inFight() ? "run" : screenView;
 let OPEN = null;      // the key of the note being written, one at a time
 try {
   tab = localStorage.getItem("oxide-live-tab") || tab;
   view = localStorage.getItem("oxide-live-view") || view;
+  screenView = localStorage.getItem("oxide-live-screen") || screenView;
+  side = localStorage.getItem("oxide-live-side") || side;
+  logOpen = localStorage.getItem("oxide-live-log") === "1";
 } catch (e) { /* private window */ }
 function showView() {
-  $("#run-view").hidden = view !== "run"; $("#place-view").hidden = view !== "place";
+  const now = showing(), fit = roomy.matches, all = now === "all", picked = fit ? screenView : view;
+  document.body.classList.toggle("fit", fit);
+  document.body.dataset.show = now;
+  document.body.classList.toggle("log", fit && now === "run" && logOpen);
+  $("#run-view").hidden = now === "place"; $("#place-view").hidden = now === "run";
+  // Everything keeps the notes and the checks in one panel with the box, so they move in under its tabs.
+  const homes = {notes: ["#run-view", ".pair"], checks: ["#place-view", null]};
+  for (const [id, [home, before]] of Object.entries(homes)) {
+    const el = $("#" + id), to = $(all ? "#side" : home);
+    if (el.parentElement !== to) to.insertBefore(el, all || !before ? null : $(before));
+  }
+  for (const b of document.querySelectorAll("#tabs .extra")) b.hidden = !all;
   for (const b of document.querySelectorAll("#views [data-view]")) {
-    b.classList.toggle("on", b.dataset.view === view);
-    b.setAttribute("aria-pressed", b.dataset.view === view);
+    b.classList.toggle("on", b.dataset.view === picked);
+    b.setAttribute("aria-pressed", b.dataset.view === picked);
   }
 }
 showView();
+roomy.addEventListener("change", () => V ? draw(V) : showView());
 
 // A part is redrawn only when what it says has changed.
 const drawn = {};
@@ -234,17 +416,19 @@ const front = (folder, form) => folder ? `<span class="spr"><img alt="" src="/ap
 const icon = (folder, title = "") => folder ? `<span class="ico" title="${esc(title)}"><img alt="" src="/api/sprite/${esc(folder)}/icon"></span>` : "";
 const type = (t, words) => `<span class="type"${t ? ` style="--t: var(--type-${esc(t.toLowerCase())})"` : ""}>${esc(words ?? t.charAt(0) + t.slice(1).toLowerCase())}</span>`;
 
-function mon(m, cls = "", hp = m.hp) {
+// `hp` undefined keeps an empty line where the health goes, so the cards of a
+// team in battle stay level with the one that is out.
+function mon(m, cls = "", hp) {
   if (m.egg) return `<div class="mon"><div class="top"><span class="nm">Egg</span></div></div>`;
   const part = hp && hp[1] ? hp[0] / hp[1] : null;
   return `<div class="mon ${cls} ${m.dead ? "dead" : ""} ${m.over ? "over" : ""}">
     <div class="top">${front(m.folder, m.form_folder)}<div><div class="nm">${esc(m.name)}</div>
-      <div class="lv">Lv ${m.level}${m.over ? " over" : ""}</div><div class="types">${m.types.map(t => type(t)).join("")}</div></div></div>
-    ${part === null ? "" : `<div class="hp"><i class="${part <= .2 ? "low" : part <= .5 ? "mid" : ""}" style="width:${part * 100}%"></i></div>
-      <div class="num">${hp[0]} / ${hp[1]}</div>`}
-    ${m.dead ? `<div>Dead</div>` : ""}
-    <div class="facts"><span>Ability</span><span>${esc(m.ability)}</span><span>Item</span><span>${esc(m.item || "none")}</span>
-      <span>Nature</span><span>${esc(m.nature)}</span><span>Speed</span><span class="num">${m.speed ?? "?"}</span></div>
+      <div class="lv">Lv ${m.level}${m.over ? " over" : ""}${m.dead ? " dead" : ""}</div><div class="types">${m.types.map(t => type(t)).join("")}</div></div></div>
+    ${part === null ? hp === undefined ? `<div class="life none"><div class="hp"></div><div class="num">0</div></div>` : "" : `<div class="life"><div class="hp"><i class="${part <= .2 ? "low" : part <= .5 ? "mid" : ""}" style="width:${part * 100}%"></i></div>
+      <div class="num">${hp[0]} / ${hp[1]}</div></div>`}
+    <div class="facts"><span class="k">Ability</span><span>${esc(m.ability)}</span><span class="k">Item</span><span class="f-item">${
+      m.item ? esc(m.item) : `<span class="wide">none</span><span class="tight">no item</span>`}</span>
+      <span class="k">Nature</span><span class="f-nature">${esc(m.nature)}</span><span class="k">Speed</span><span class="num f-speed">${m.speed ?? "?"}</span></div>
     <div class="moves">${m.moves.map(x => type(x.type, x.name)).join("")}</div></div>`;
 }
 
@@ -257,43 +441,69 @@ function bar(v) {
 }
 
 function teamPart(v) {
-  const over = v.team.filter(m => m.over).map(m => m.name);
-  put("team", `<div class="shead"><h2>Your team</h2>${over.length
-    ? `<span class="warnline">${esc(over.join(", "))} over the cap of ${v.caps.now.cap}</span>` : ""}</div>
-    <div class="six">${v.team.map(m => mon(m)).join("") || "No Pokémon yet."}</div>`);
+  const over = v.team.filter(m => m.over).map(m => m.name), b = v.battle;
+  const warn = over.length ? `<span class="warnline">${esc(over.join(", "))} over the cap of ${v.caps.now.cap}</span>` : "";
+  const six = `<div class="six">${v.team.map(m => mon(m, "", m.hp)).join("") || "No Pokémon yet."}</div>`;
+  if (!roomy.matches) return put("team", `<div class="shead"><h2>Your team</h2>${warn}</div>${six}`);
+  // A wild battle's words take the place of the box's, so walking through grass never moves the page.
+  const line = b && b.wild ? `<p>${wildLine(b)}</p>` : keptLine(v);
+  put("team", `<div class="thead"><div><h2>Your team ${warn}</h2>${line}${rateLink(v)}</div>${showing() === "run"
+    ? `<button id="logbtn" class="end" aria-pressed="${logOpen}">${logOpen ? "Hide the battle log" : "Battle log"}</button>` : ""}</div>${six}`);
 }
+const wildLine = b => `In a wild battle: ${b.foes.map(x => `Lv ${x.level} ${esc(x.name)}`).join(", ")}`;
 
 // Whether the box from before a fight is safe, and never what was made of it:
 // that opens once the fight is over.
 function keptLine(v) {
-  const k = v.kept, inFight = v.battle && !v.battle.wild;
+  const k = v.kept;
   if (k.error) return `<p class="warnline">${esc(k.error)}</p>`;
   if (!k.live) return `<p class="warnline">The game isn't being read live. Save in the game before each fight, or your box from before it is lost.</p>`;
-  return `<p class="dim">${!inFight ? "Your box is kept by itself as each fight starts." : k.this ? "Your box from before this fight is kept." : "Your box from before this fight isn't kept yet."}</p>`;
+  return `<p class="dim">${!inFight() ? "Your box is kept by itself as each fight starts." : k.this ? "Your box from before this fight is kept." : "Your box from before this fight isn't kept yet."}</p>`;
 }
 
+// A boss just fought and not yet rated is one click from its row.
+function rateLink(v) {
+  const last = v.notes.find(n => n.what === "Last fight" && n.rated && !n.entry.rating);
+  return last && !(roomy.matches && inFight()) ? `<a class="end" href="#notes">Rate ${esc(last.label)}, the fight you just had</a>` : "";
+}
+// Nothing at all from a server older than the flags, until it restarts.
+const flags = (on, more = "") => !on ? more && `<div class="flags">${more}</div>` : `<div class="flags">${on.map(f => `<span class="flag" tabindex="0" style="--f: var(--flag-${f.slice(8).toLowerCase().replaceAll("_", "-")})"><i>${
+  aiIcon(f)}</i>${AI_WORDS[f][0]}<span class="tip" role="tooltip"><b>${AI_WORDS[f][0]}.</b> ${esc(AI_WORDS[f][1])}</span></span>`).join("")
+  || `<span class="dim">No AI flags: every move is as likely as the next.</span>`}${more}</div>`;
+
 function fightPart(v) {
-  const b = v.battle, f = b && !b.wild ? b : v.next;
+  const b = v.battle, f = b && !b.wild ? b : v.next, fit = roomy.matches, teams = f ? f.teams || [] : [];
+  document.body.dataset.teams = Math.min(teams.length, 2);
+  document.body.classList.toggle("large", fit && showing() === "run" && teams.length < 2 && !logOpen);
   if (!f) return put("fight", `<h2>No mandatory fight is left.</h2>`);
-  const foes = b ? b.foes : [];
-  const cards = (f.teams || []).map(t => `<div class="foe"><span class="tr"><img alt="" src="/api/trainer-sprite/${esc(t.sprite)}"></span>
-      <b>${esc(t.label)}</b></div>
+  const foes = b ? b.foes : [], alone = fit && teams.length === 1, faces = [...new Set(teams.map(t => t.sprite))].slice(0, 2), on = f === b;
+  // One set of flags goes beside the trainer's picture, and two that differ by each team's name.
+  const lit = t => t.ai && AI_GRID.filter(x => t.ai.includes(x) || x === "AI_FLAG_TAG_STRATEGY" && f.double);
+  const same = new Set(teams.map(t => String(lit(t)))).size === 1;
+  const cards = teams.map(t => `<div class="tm">${alone ? "" : `<div class="foe"><span class="tr"><img alt="" src="/api/trainer-sprite/${esc(t.sprite)}"></span>
+      <b>${esc(t.label)}</b>${same ? "" : flags(lit(t))}</div>`}
     <div class="six">${t.members.map(m => {
-      const out = f === b && foes.find(x => x.name === m.name && x.level === m.level);
+      const out = on && foes.find(x => x.name === m.name && x.level === m.level);
       return mon(m, out ? "out" : "", out ? out.hp : null);
-    }).join("")}</div>`).join("");
+    }).join("")}</div></div>`).join("");
+  // What the fight opens in: before the place on the one-screen layout, whose heading is one height
+  // for every fight, and at the end of the flags' row on the others. Only a partner's Pokemon is
+  // named in the first, since the place and the trainer's own lead are on the screen already.
+  const sky = weatherOpens(f.weather).map(o => wxChip(o, fit && !o.partner)).join(""), air = sky && `<span class="skies">${sky}</span>`;
   const which = f.mixed ? "each place holds one of these two, and its digit says which" : f.hidden ? "one of these teams, hidden until it shows itself" : "";
-  const about = f === b ? [`Turn ${b.turn ?? "?"}`, which].filter(Boolean).join(" · ") : [f.place, `${plural(f.size, "Pokémon").replace("Pokémons", "Pokémon")}, up to level ${f.ace}`,
+  const about = on ? [`Turn ${b.turn ?? "?"}`, which].filter(Boolean).join(" · ") : [f.place, fit ? `up to level ${f.ace}` : `${plural(f.size, "Pokémon").replace("Pokémons", "Pokémon")}, up to level ${f.ace}`,
     f.double ? "a double battle" : "", which].filter(Boolean).join(" · ");
-  // A boss just fought and not yet rated is one click from its row below.
-  const rate = v.notes.find(n => n.what === "Last fight" && n.rated && !n.entry.rating);
-  put("fight", `<div class="shead"><h2>${f === b ? "Fighting now" : "Next mandatory fight"}: ${esc(f.label)}</h2>
-      <span class="dim">${esc(about)}</span>${rate ? `<a class="end" href="#notes">Rate ${esc(rate.label)}, the fight you just had</a>` : ""}</div>${b && b.wild ? `<p class="dim">In a wild battle: ${foes.map(x => `Lv ${x.level} ${esc(x.name)}`).join(", ")}</p>` : ""}
-    ${keptLine(v)}${cards}
-    <div class="after"><span class="dim">Then</span>${v.after.map(x =>
+  const rate = rateLink(v);
+  // What comes after waits until the fight is over (Ian, 2026-12-26).
+  const after = fit && on ? "" : `<div class="after"><span class="dim">Then</span>${v.after.map(x =>
       `<span class="pill ${x.kind === "boss" ? "boss" : ""}" title="${esc(x.place || "")}">${esc(x.label)} <span class="num dim">${x.ace}</span></span>`).join("") || "nothing"}
     ${v.optional.length ? `<span class="dim">Optional this split</span>${v.optional.map(x =>
-      `<span class="pill">${esc(x.label)} <span class="num dim">${x.ace}</span></span>`).join("")}` : ""}</div>`);
+      `<span class="pill">${esc(x.label)} <span class="num dim">${x.ace}</span></span>`).join("")}` : ""}</div>`;
+  put("fight", fit ? `<div class="thead">${faces.map(x => `<span class="vs"><img alt="" src="/api/trainer-sprite/${esc(x)}"></span>`).join("")}
+      <div><h2>${on ? "Fighting" : "Next"}: ${esc(f.label)}</h2><p class="dim">${sky} ${esc(about)}</p>${flags(same && lit(teams[0]))}</div></div>
+      <div class="teams">${cards}</div>${after}`
+    : `<div class="shead"><h2>${on ? "Fighting now" : "Next mandatory fight"}: ${esc(f.label)}</h2>
+      <span class="dim">${esc(about)}</span>${rate}</div>${b && b.wild ? `<p class="dim">${wildLine(b)}</p>` : ""}${flags(same && lit(teams[0]), air)}${keptLine(v)}${cards}${after}`);
 }
 
 // A species that is always female has no male sheet. Any other picture that
@@ -332,23 +542,28 @@ function placePart(v) {
     $("#wild").hidden = $("#foes").hidden = true;
     return;
   }
-  const seen = p.live ? "" : `<span class="dim">where the game was last seen</span>`;
+  const seen = p.live || roomy.matches ? "" : `<span class="dim">where the game was last seen</span>`;
   if (!p.items) put("items", `<div class="shead"><h2>Items in ${esc(p.zone)}</h2></div><p class="dim">Working out the items, about half a minute after the OxiDex starts.</p>`);
   else {
     const left = p.items.filter(i => !i.had), had = p.items.filter(i => i.had);
     const here = left.filter(i => i.here), far = left.filter(i => !i.here);
-    put("items", `<div class="shead"><h2>Items in ${esc(p.zone)}</h2><span class="dim">${left.length} left, ${left.filter(i => i.ready).length} within reach</span>${seen}</div>
+    put("items", `<div class="shead"><h2>Items in ${esc(p.zone)}</h2><span class="dim">${roomy.matches ? `${left.filter(i => i.ready).length} of ${left.length} in reach` : `${left.length} left, ${left.filter(i => i.ready).length} within reach`}</span>${seen}</div>
       ${here.length ? `<ul class="items">${here.map(itemRow).join("")}</ul>` : `<p class="dim">Nothing left on this map.</p>`}
       ${far.length ? `<h3>Elsewhere in ${esc(p.zone)}</h3><ul class="items">${far.map(itemRow).join("")}</ul>` : ""}
       ${had.length ? `<details data-k="had"><summary class="dim">${had.length} taken</summary><ul class="items">${had.map(itemRow).join("")}</ul></details>` : ""}`);
   }
   $("#wild").hidden = !p.encounters.length;
-  put("wild", `<div class="shead"><h2>Encounter</h2></div>` + p.encounters.map((e, n) => `<details data-k="${esc(e.area)}${n}" open>
+  // With everything on one screen, only this map's table starts open.
+  const all = showing() === "all", big = roomy.matches && !all;
+  const top = Math.max(...p.encounters.flatMap(e => e.kinds.flatMap(k => k.species.map(s => s.share))));
+  const row = (s, large) => `<tr class="${s.owned ? "owned" : ""}"${s.owned ? ` title="You have this line"` : ""}><td class="pic">${large ? front(s.folder) : icon(s.folder)}</td><td class="nm">${esc(s.name)}</td>
+    <td class="len"><i style="width:${s.share / top * 100}%"></i></td><td class="odds">${Math.round(s.share * 100)}%</td></tr>`;
+  put("wild", `<div class="shead"><h2>Encounter</h2></div><div class="areas">` + p.encounters.map((e, n) => `<details data-k="${esc(e.area)}${n}${all ? " folded" : ""}" class="${big && !n ? "big" : ""}" ${all && n ? "" : "open"}>
     <summary><b>${esc([e.area, e.label].filter(Boolean).join(", "))}</b> ${e.spent.length ? `<span class="tag">used: ${esc(e.spent.join("; "))}</span>`
       : `<span class="warnline">still open</span>`}</summary>
-    ${e.kinds.map(k => `<div class="${k.can ? "" : "shut"}"><h3>${esc(k.label)}${k.can ? "" : " (not yet)"}</h3><div class="dexrow">${k.species.map(s =>
-      `<span class="sp ${s.owned ? "owned" : ""}" title="${s.owned ? "You have this line" : ""}">${icon(s.folder)}${esc(s.name)} <span class="num">${Math.round(s.share * 100)}%</span></span>`).join("")}</div></div>`).join("")}
-    </details>`).join(""));
+    <div class="encs">${e.kinds.map(k => `<div class="${k.can ? "" : "shut"}"><h3>${esc(k.label)}${k.can ? "" : " (not yet)"}</h3><table class="enc"><tbody>${
+      k.species.map(s => row(s, big && !n)).join("")}</tbody></table></div>`).join("")}</div>
+    </details>`).join("") + `</div>`);
   $("#foes").hidden = !p.trainers.length;
   put("foes", `<div class="shead"><h2>Trainers left</h2></div>` + p.trainers.map(t => `<div class="trn"><span>${esc(t.name)}</span>
     ${t.must ? `<span class="tag">mandatory</span>` : ""}<span class="dim">${esc(t.here ? "" : t.where)}</span>
@@ -410,6 +625,7 @@ function checksPart(v) {
   const place = v.notes.filter(n => n.what === "This place").map(noteRow).join("");
   if (!c) return put("checks", `<div class="shead"><h2>Checks to make in ${esc(p.zone)}</h2></div>
     <p class="dim">Reading the checklist, about a quarter of a minute after the OxiDex starts.</p>${place}`);
+  $("#nchecks").textContent = c.here.filter(x => !x.done).length || "";
   const open = c.here.filter(x => !x.done), done = c.here.filter(x => x.done), any = c.anywhere.filter(x => !x.done);
   put("checks", `<div class="shead"><h2>Checks to make in ${esc(p.zone)}</h2>
       <span class="dim">${open.length} open${done.length ? `, ${done.length} done` : ""}</span></div>
@@ -428,10 +644,16 @@ const boxed = m => `<div class="bm ${m.dead ? "dead" : ""}"><div class="top">${i
   <div>${esc(m.moves.map(x => x.name).join(", "))}</div><div class="dim">${esc(m.met)}</div>`}</div>`;
 
 function runPart(v) {
+  const all = showing() === "all", now = all ? side : roomy.matches ? "battles" : tab;
   for (const b of document.querySelectorAll("[data-tab]")) {
-    b.classList.toggle("on", b.dataset.tab === tab);
-    b.setAttribute("aria-pressed", b.dataset.tab === tab);
+    b.classList.toggle("on", b.dataset.tab === now);
+    b.setAttribute("aria-pressed", b.dataset.tab === now);
   }
+  $("#side").dataset.tab = ["notes", "checks"].includes(now) ? now : "run";
+  return runList(v, now);
+}
+
+function runList(v, tab) {
   if (tab === "box") {
     const all = [...v.team, ...v.box], live = v.box.filter(m => !m.dead).sort((a, b) => (b.level || 0) - (a.level || 0));
     const dead = all.filter(m => m.dead);
@@ -452,16 +674,31 @@ function runPart(v) {
   }
 }
 
+// The bar over the page while something that cannot be had back is being lost.
+// The tab's title says it too, for when the page is behind the game.
+function alarm(level, text) {
+  const el = $("#alarm");
+  if (el.textContent !== (text || "")) el.textContent = text || "";
+  el.className = level || "";
+  el.hidden = !level;
+  document.title = level === "red" ? "NOT RECORDING, OxiDex Live" : "OxiDex Live";
+}
+
 function draw(v) {
   V = v;
+  const r = v.records || {};
+  alarm(r.level, r.text);
   const state = $("#state");
   state.className = "state " + (v.error ? "bad" : v.source || "");
   state.textContent = v.error ? "Reading failed: " + v.error : v.source === "game" ? "Live" : v.source === "closed"
     ? "Game closed, showing its last moment" : v.source === "save"
     ? "Game not running, showing the last save" + (v.at ? `, ${new Date(v.at).toLocaleString([], {dateStyle: "medium", timeStyle: "short"})}` : "") : "Waiting for the game";
+  state.title = state.textContent;
+  // Beside the game the bar is one line: the short words, and the whole on pointing at them.
+  if (roomy.matches && !v.error) state.textContent = {closed: "Game closed", save: "Last save"}[v.source] || state.textContent;
   $("#page").hidden = !v.ready; $("#empty").hidden = v.ready;
   if (!v.ready) { $("#empty").textContent = "Start the game in melonDS and this page fills itself in."; return; }
-  bar(v); teamPart(v); fightPart(v); notesPart(v); placePart(v); checksPart(v); runPart(v);
+  showView(); bar(v); teamPart(v); fightPart(v); notesPart(v); placePart(v); checksPart(v); runPart(v);
 }
 
 async function poll() {
@@ -472,6 +709,7 @@ async function poll() {
   } catch (e) {
     $("#state").className = "state bad";
     $("#state").textContent = "The OxiDex is not answering: " + e.message;
+    alarm("red", "The OxiDex is not answering, so it is keeping nothing. Start it again before your next fight.");
   }
   setTimeout(poll, 1000);
 }
@@ -480,19 +718,29 @@ const post = (url, body) => fetch(url, {method: "POST", headers: {"Content-Type"
 document.addEventListener("click", async e => {
   const w = e.target.closest("[data-view]"), t = e.target.closest("[data-tab]"), m = e.target.closest("[data-mark]");
   if (w) {
-    view = w.dataset.view;
-    try { localStorage.setItem("oxide-live-view", view); } catch (err) { /* private window */ }
-    showView();
+    held = null;
+    if (roomy.matches) screenView = w.dataset.view; else view = w.dataset.view;
+    try { localStorage.setItem(roomy.matches ? "oxide-live-screen" : "oxide-live-view", w.dataset.view); } catch (err) { /* private window */ }
+    if (V && V.ready) draw(V); else showView();
+  }
+  if (e.target.closest("#logbtn")) {
+    logOpen = !logOpen;
+    try { localStorage.setItem("oxide-live-log", logOpen ? "1" : "0"); } catch (err) { /* private window */ }
+    draw(V);
+    $("#logbtn").focus();
   }
   if (t) {
-    tab = t.dataset.tab;
-    try { localStorage.setItem("oxide-live-tab", tab); } catch (err) { /* private window */ }
+    const all = showing() === "all";
+    if (all) side = t.dataset.tab; else tab = t.dataset.tab;
+    try { localStorage.setItem(all ? "oxide-live-side" : "oxide-live-tab", t.dataset.tab); } catch (err) { /* private window */ }
     if (V && V.ready) runPart(V);
   }
   if (m) {
     const r = await post("/api/live/mark", {personality: +m.dataset.mark, alive: m.dataset.alive === "1"});
     if (r.ok) draw(await r.json());
   }
+  // The link to a fight not yet rated opens the panel its row is in.
+  if (e.target.closest('a[href="#notes"]') && roomy.matches) { side = "notes"; screenView = "all"; held = null; draw(V); }
   if (e.target.closest("#n-export")) {
     const r = await post("/api/alpha/export", {}), body = await r.json();
     $("#n-said").textContent = r.ok ? "Written: " + body.written.map(w => w.split(/[\\/]/).pop()).join(", ") : "Not written: " + (body.error || r.statusText);

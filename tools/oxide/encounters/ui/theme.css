@@ -88,6 +88,21 @@
   --type-steel: #B7B7CE;
   --type-fairy: #D685AD;
 
+  /* The trainer AI flags on OxiDex Live, a colour each, near the Kaizo sheet's
+     that Ian knows them by (2026-12-26). White pictures sit on them. */
+  --flag-basic: #A9704A;
+  --flag-eval-attack: #C96A12;
+  --flag-expert: #A07C08;
+  --flag-setup-first-turn: #A34E95;
+  --flag-risky: #D93A2B;
+  --flag-prioritize-extremes: #CF5747;
+  --flag-baton-pass: #5F8A63;
+  --flag-tag-strategy: #168781;
+  --flag-check-hp: #5A8038;
+  --flag-weather: #8E3B78;
+  --flag-harrassment: #6A6AA6;
+  --on-flag: #FFFFFF;
+
   accent-color: var(--mass);              /* native checkboxes and radios */
   scrollbar-color: var(--faint) var(--panel);
 
@@ -141,6 +156,18 @@
    load theme.css from another folder and still find them. Silkscreen has one
    weight, declared for 400 to 700 so the browser draws it as it is rather
    than faking a bolder one where the page asks for 600. */
+/* The weather or room a fight opens in (weather.js), on the Trainers tab and on
+   OxiDex Live. It borrows a type's colour, blended as a type chip's is. */
+.sky { --t: var(--type-normal); display: inline-flex; align-items: center; gap: 5px; padding: 1px 9px 1px 6px; border-radius: 6px;
+  border: 1px solid color-mix(in srgb, var(--t) 60%, var(--panel)); color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.5;
+  white-space: nowrap; background: light-dark(color-mix(in srgb, var(--t) 24%, var(--panel)), color-mix(in srgb, var(--t) 34%, var(--panel))); }
+:root[data-theme="dim"] .sky { background: color-mix(in srgb, var(--t) 25%, var(--panel)); }
+.sky svg { width: 17px; height: 17px; flex: none; }
+.sky small { font-size: 14px; font-weight: 400; }
+.skies { display: inline-flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.skyline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 2px 0 10px; }
+.skyline .sub { font-weight: 400; }
+
 @font-face {
   font-family: "Atkinson Hyperlegible"; font-style: normal; font-weight: 400;
   font-display: block; src: url(fonts/AtkinsonHyperlegible-400-latin.woff2) format("woff2");

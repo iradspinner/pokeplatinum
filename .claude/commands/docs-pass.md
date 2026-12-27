@@ -33,7 +33,7 @@ Check every deferred instruction. Run `python3 tools/oxide/deferred_check.py -v`
 
 `docs/oxide/findings-log.md` may lose an entry only when its lesson already lives in a working rule, a skill, a tool or the tracker. If the lesson lives nowhere else, move it into the right skill first, then delete the entry. Several entries telling one story can be merged into one.
 
-Do not touch the last two entries while any track is live. `integrate.sh` resolves a conflict in this section by keeping both sides, so an edit next to a concurrent append would resurrect what you removed.
+Do not touch the last two entries while any thread's branch is open. Git merges this file by keeping both sides (`.gitattributes`), so an edit next to a concurrent append would bring back what you removed.
 
 Add one entry recording the pass, and bump the design doc's version and date.
 

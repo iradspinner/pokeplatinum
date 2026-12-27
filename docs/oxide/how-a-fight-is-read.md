@@ -49,8 +49,14 @@ boss the scorer picks its own six and moves from the box:
   many hits, who moves first, and who still wins after switching into the
   enemy's best hit (Ian, 2026-12-23, after his own sixes were set beside the
   scorer's). In a permanent Trick Room the slower side moves first.
-- The best twenty on paper race: they play a few fights each, the weak half
-  drops out, and the winners breed by swapping one member at a time.
+- The best twenty on paper race: they play a few fights each and the weak half
+  drops out. Ten rounds of new sixes follow. What every six so
+  far won says what each Pokemon adds to a six, so half of a round's sixes are
+  those that look best together, and half are a strong six with one member
+  swapped.
+- The last whole reading's six stands beside the new ones with the player that
+  practised it, and only a player that does better takes its place. Nothing
+  short of practice shows how good a six is, so a good one is kept once found.
 - Moves, held items and the lead are chosen by play. At positions the six
   really reaches, each move a member could know is tried for a turn, and the
   promising sets play whole fights against the set as it stands. A change stays
@@ -196,8 +202,10 @@ lost a member, a move or an item, which want a new pick.
 Both kinds follow the landings by themselves (Ian, 2026-12-24; `plwatch.py`). Once
 a landing that can change a fight is pushed, `merge-branch.sh` starts the quick
 one, and the landing's report says which bosses moved. The night after, at half
-past two by the PC's clock, a timer reads the whole game again with new sixes and
-leaves the numbers on a branch for the next landing. A landing that cannot
+past two by the PC's clock, a timer searches every box again, starting from the
+last whole reading's sixes (`plgoal3 --start`), and leaves the numbers on a
+branch for the next landing. A boss's number then moves only if the fight
+changed or a better six turned up. A landing that cannot
 reach a fight sets off neither, and a reading that prints nothing for 90 minutes
 is taken for stuck and stopped.
 

@@ -27,6 +27,7 @@ from . import model
 from . import savefile as S
 from . import server
 from . import test_savefile as T
+from . import trainers
 from .test_battlelog import with_log
 from ..balance import required
 
@@ -140,6 +141,8 @@ def main():
     ahead = C.fight_view(cyrus, {})
     check("Cyrus 3 shows both hidden teams, as one single battle against six",
           len(ahead["teams"]) == 2 and ahead["hidden"] and not ahead["double"] and ahead["size"] == 6)
+    check("a team carries its trainer's AI flags",
+          all(t["ai"] and set(t["ai"]) <= set(trainers.ai_flags(C._root())) for t in ahead["teams"]))
     minds = ids["TRAINER_GALACTIC_BOSS_CYRUS_DISTORTION_WORLD_MINDS"]
     seen = [[t["stem"].endswith("_minds") for t in C._in_fight(fight([minds], [], f"SPECIES_{x}"), {})["teams"]]
             for x in ("DUSKNOIR", "GYARADOS", "PALKIA", "GYARADOS")]
@@ -344,6 +347,9 @@ def main():
     with open(os.path.join(server.UI, "live.html"), encoding="utf-8") as f:
         page = f.read()
     check("the page holds no hex colour", not re.search(r"#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})\b", page))
+    ids_ = re.findall(r'\bid="([\w-]+)"', page.split("<script>\n")[0])
+    check("each part of the page is there once, and the two views beside the one that shows both", len(ids_) == len(set(ids_))
+          and re.findall(r'data-view="(\w+)"', page.split("<script>\n")[0]) == ["all", "run", "place"])
     mine, server.companion.COMPANION = server.companion.COMPANION, g.c
     httpd = server.Server(("127.0.0.1", 0), server.Handler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()

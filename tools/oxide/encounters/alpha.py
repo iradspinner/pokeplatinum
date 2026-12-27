@@ -148,7 +148,8 @@ def ordinary(root):
     has it (role, section, reward, reading), under the split the census gives
     today. A trainer the file has yet to hear of is added with no role. So are
     the partners the player also fights (Cheryl, Mira, Buck), whom the
-    census leaves out as partners; their Battleground rematches are not."""
+    census leaves out as partners; their Battleground rematches are not.
+    Nor is anyone the player can never meet (met_nowhere)."""
     with open(os.path.join(root, FIGHTS), encoding="utf-8") as f:
         bosses = {c for x in json.load(f)["fights"] for c in x["trainers"]}
     known = bdata.oxide_trainers()
@@ -162,7 +163,21 @@ def ordinary(root):
     listed = {r["trainer_id"] for r in rows}
     rows += [{"trainer_id": c, "split": s, "trainer": _trainer_name(root, c)}
              for c, s in sorted(split.items()) if c not in listed]
-    return [r for r in rows if r["trainer_id"] not in bosses and r["split"] in SPLITS]
+    nowhere = met_nowhere(root)
+    return [r for r in rows if r["trainer_id"] not in bosses and r["split"] in SPLITS and r["trainer_id"] not in nowhere]
+
+
+@functools.lru_cache(maxsize=None)
+def met_nowhere(root):
+    """The constants of the trainers no map the player can enter puts in a
+    battle. The census still places three of them (2026-12-26): Camper Drew and
+    Picnicker Cheyenne stand in Diamond and Pearl's Hearthome Gym, which no
+    door leads to, and Beauty Lindsay is only named by Gardenia's script. It is
+    left as it is, since the scorer's stored numbers rest on it."""
+    from ..balance import gates
+    maps = bsplits.trainer_maps()
+    return frozenset(c for c, i in _trainer_ids(root).items()
+                     if not any(gates.reachable_map(h) for h in maps.get(i, ())))
 
 
 def zone_of(header):

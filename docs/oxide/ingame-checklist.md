@@ -4,7 +4,7 @@ For the order to work in, read `qa-plan.md` first: one page, one line per check,
 
 Every check that waits on Ian playing the game, in one place and in the order a
 playtest day meets them (Ian, 2026-09-26: all at once when the new CPU is in).
-The tracker's "Waiting on Ian" points here; this file holds the full wording.
+The tracker's first page points here; this file holds the full wording.
 The `playtest-day` skill runs the day from it. When a check passes, tick it and
 move it to the bottom section with the date; when it fails, it becomes an
 "Open bug" entry under the tracker's Phase 5, and the line here says so.
@@ -31,6 +31,9 @@ many of his Pokemon it costs, is the alpha run's to say.
   every battle opens as smoothly as before (one hung on 2026-09-30 while the
   feed was being read), and a trainer with several Pokemon and a double
   battle read right. The first five minutes and five battles passed.
+- [ ] **Saving is quick in melonDS** (2026-12-26). After a catch that goes to a
+  box, "Saving a lot of data" takes a second or two where it took about half a
+  minute, and the game loads that save after closing and opening it.
 - [ ] **OxiDex Live follows your run** (2026-12-22). With the page open while
   you play: the next fight changes a second or two after a win, for an
   ordinary trainer and for a gym leader; a picked-up ball leaves the item

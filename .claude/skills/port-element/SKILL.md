@@ -127,6 +127,8 @@ are the house style.
   commit (`docs/oxide/test-kit.md` says how). New sets go on the move-set
   menu's second page: a field menu holds 28 entries and a 29th is written
   past its arrays, unchecked.
+- Two branches that both edit `battle_lib.c` or the effect scripts are worked and
+  landed one after the other. Why: they conflict in the same functions.
 - `convert_battle_scripts.py --audit` cannot see a move whose effect is a
   plain hit but whose power hg-engine computes in C, keyed on the move
   (`CalcBaseDamage`): effect 0 counts as done. Those go in

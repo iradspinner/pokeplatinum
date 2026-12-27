@@ -207,15 +207,16 @@ def check_late_visits(results):
 
 
 def check_gauntlet_sections(results):
-    """The sections keep Ian's rulings: 2 to 5 trainers each, the built
-    seven (src/gauntlet.c), Victory Road 1F halved as the code lists it with
-    its 2F and B1F detours left out, and Mt. Coronet's bosses and hard
-    officers out. Moved here from test_b6 when the first scoring system
+    """The sections keep Ian's rulings: the built seven (src/gauntlet.c),
+    Victory Road 1F halved as the code lists it with its 2F and B1F detours
+    left out, and Mt. Coronet's bosses and hard officers out. Moved here from test_b6 when the first scoring system
     retired (2026-10-13). Ten until the Eterna building's 3F, with Officer
     Moira, left the gauntlets (Ian, 2026-10-31), and neither of its trainers
     may sit in a section. Nine until the Galactic HQ's four became the
     basement run and the tower (Ian, 2026-11-02), each of five trainers, and
-    no named officer may sit in either."""
+    no named officer may sit in either. His 2 to 5 trainers a section is an
+    estimate (Ian, 2026-12-26), so a section outside it is named and fails
+    nothing; one with no trainer at all does."""
     from . import gauntlet
     sizes = {(area, s[0]): len(gauntlet.section_trainers(area, s))
              for area, sections in gauntlet.SECTIONS.items() for s in sections}
@@ -229,14 +230,15 @@ def check_gauntlet_sections(results):
     hq = {names[tr] for s in gauntlet.SECTIONS["galactic_hq"]
           for tr in gauntlet.section_trainers("galactic_hq", s)}
     officers = {names[tr] for tr, t in data.oxide_trainers().items() if t["name"].startswith("Officer ")}
-    ok = (len(sizes) == 7 and all(2 <= n <= 5 for n in sizes.values()) and not coronet & {520, 526, 834}
+    ok = (len(sizes) == 7 and all(sizes.values()) and not coronet & {520, 526, 834}
           and not hq & officers and sizes.get(("galactic_hq", "the basement run")) == 5
           and sizes.get(("galactic_hq", "the tower")) == 5
           and not eterna & {"TRAINER_SCIENTIST_TRAVON", "TRAINER_GALACTIC_GRUNT_TEAM_GALACTIC_ETERNA_BUILDING_3F"}
           and vr == [{"TRAINER_PSYCHIC_BRYCE", "TRAINER_BIRD_KEEPER_HANA", "TRAINER_ACE_TRAINER_MARIAH"},
                      {"TRAINER_BLACK_BELT_MILES", "TRAINER_DRAGON_TAMER_CLINTON", "TRAINER_VETERAN_EDGAR"}])
-    results.append(("gauntlet sections hold 2 to 5 trainers, bosses left out", ok,
-                    f"{len(sizes)} sections" if ok else f"{sizes}, Coronet {coronet}, 1F {vr}"))
+    noted = [f"{area}, {name}: {n}" for (area, name), n in sizes.items() if not 2 <= n <= 5]
+    results.append(("gauntlet sections as Ian ruled them, bosses left out", ok,
+                    f"{len(sizes)} sections" + (f"; outside his feel of 2 to 5 trainers: {noted}" if noted else "") if ok else f"{sizes}, Coronet {coronet}, 1F {vr}"))
 
 
 def _gauntlet_code():

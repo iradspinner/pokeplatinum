@@ -223,7 +223,7 @@ _PASSING = (
     ("Janus", "SCIENTIST_JANUS", "route_228", (782, 330), "stark", "cyrus 3", ("150",), ("ITEM_ABILITY_PATCH",), "0x0976",
      ("You didn’t see me", "Once Cyrus is finished", "DRIFBLIM", "never"), "Then walk on", "I still have the"),
     ("Nima and Blaise", "BATTLE_GIRL_NIMA", "route_225", (637, 337), "stark", "cyrus 3", ("151", "152"), ("ITEM_TM21", "ITEM_TM70"), "0x0095",
-     ("Breathe in. Breathe out.", "IF it mends!", "CHIMECHO", "MEGANIUM", "TAKE", "number 1 of 6"), "Another day, then", "kept your two TMs"),
+     ("Breathe in. Breathe out.", "IF it calms!", "CHIMECHO", "MEGANIUM", "TAKE", "number 1 of 6"), "Another day, then", "kept your two TMs"),
     ("Percy", "GENTLEMAN_PERCY", "sunyshore_city", (857, 787), "volkner@sunyshore_city_gym_room_1", "volkner", ("149",), ("ITEM_WEAKNESS_POLICY",), "0x02CE",
      ("door-to-door insurance", "until the lights", "TORTERRA", "No forms and no fees"), "Do sleep on it", "signed and sealed"),
 )
@@ -452,6 +452,13 @@ scene("Cynthia, the Hall of Fame and the reload", ("cynthia@pokemon_league_champ
       beats=["TRAINER_CHAMPION_CYNTHIA"], says=["Satoru Iwata", "Sandgem Town", "Hall of Fame", "OT/"], never=["corrupted"], ends="sandgem_town_pokecenter_1f")
 scene("Flint's room starts in harsh sun", ("cynthia@pokemon_league_flint_room", "pokemon_league_flint_room", 8, 9, "up"), "wait !ash ~FLINT",
       beats=["TRAINER_ELITE_FOUR_FLINT"], says=["The sunlight turned harsh!"], never=["Drought"])
+# The step from a map's weather to the battle; selftest/weather.py opens every fight past it.
+scene("Route 215's rain follows into its battles", ("maylene@route_215", "route_215", 604, 594, "right"), "wait ~BLACK_BELT_DEREK",
+      met=["TRAINER_BLACK_BELT_DEREK"], says=["It started to rain!", "Rain continues to fall."])
+scene("Buck's sun replaces Stefan's sandstorm", ("stark@stark_mountain_room_2", "stark_mountain_room_2", 11, 36, "right"), "wait ~ACE_TRAINER_STEFAN",
+      met=["TRAINER_ACE_TRAINER_STEFAN", "TRAINER_ACE_TRAINER_JASMIN"], says=["TORKOAL", "whipped up a sandstorm", "intensified the sun’s rays", "The sunlight is strong."],
+      after={"intensified the sun’s rays": "whipped up a sandstorm"},
+      undo=[("VAR_PARTNER_TRAINER_ID", 611), ("FLAG_HAS_PARTNER", 1), ("VAR_STARK_MOUNTAIN_ROOM_2_FOLLOWER_BUCK_STATE", 1), ("FLAG_TALKED_TO_STARK_MOUNTAIN_ROOM_2_BUCK", 1)])
 scene("Dig out of a cave", ("gardenia", "oreburgh_city", 282, 775, "down"), "wait x wait down a wait*2 a wait down a wait*8", ends="oreburgh_city",
       party=[("SPECIES_GARCHOMP", ["MOVE_DIG", "MOVE_TACKLE"], None)])
 

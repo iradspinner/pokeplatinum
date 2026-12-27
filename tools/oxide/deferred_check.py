@@ -36,6 +36,7 @@ import glob
 import os
 import re
 import sys
+import zoneinfo
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 TRACKER = "docs/oxide/tracker.md"
@@ -49,6 +50,20 @@ DATE = r"(\d{4}-\d{2}-\d{2})"
 # time has already been caught on every day before it.
 DEFER = re.compile(r"\b(until|by|after|from|on)\s+" + DATE, re.I)
 ENTRY_DATE = re.compile(r"^-\s+\*\*" + DATE)
+
+
+def ian_today(now=None):
+    """The date where Ian is. Docs are dated by his day, and a cloud machine's
+    own clock (UTC) is a day ahead of it every evening."""
+    return (now or datetime.datetime.now(datetime.timezone.utc)).astimezone(zoneinfo.ZoneInfo("America/Chicago")).date()
+
+
+def clock_hint(day, today):
+    """What to add to a finding about `day` when it is only tomorrow: most
+    often that is today's date read off a cloud machine's clock."""
+    if day - today != datetime.timedelta(days=1):
+        return ""
+    return f". If it was meant as today's date, it is still {today} where Ian is"
 
 
 def scanned_files(include_memory=True):
@@ -133,13 +148,14 @@ def check(today, include_memory=True):
                 day = datetime.date.fromisoformat(m.group(2))
                 if day > today:
                     errors.append(f"{rel}:{i + 1}: a deferral to {day} outside the tracker's Scheduled list "
-                                  f"(\"{m.group(0)}\"): move it there with its Why: and Unneeded if:, and point to it")
+                                  f"(\"{m.group(0)}\"): move it there with its Why: and Unneeded if:, and point to it"
+                                  + clock_hint(day, today))
     return errors, warnings, notes
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--today", type=datetime.date.fromisoformat, default=datetime.date.today())
+    ap.add_argument("--today", type=datetime.date.fromisoformat, default=ian_today())
     ap.add_argument("--no-memory", action="store_true", help="skip the local session memory folder")
     ap.add_argument("-v", "--verbose", action="store_true", help="also list entries not yet due")
     a = ap.parse_args()
