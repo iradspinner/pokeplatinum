@@ -126,6 +126,35 @@ def random_sixes(engine, st, boss_keys, flags, sixes, seed=7):
         print("   ", str(d)[:300])
 
 
+# The moves whose power remembers what happened before them (fightsim.next_turn),
+# and the ones that make something happen: a miss, a failure, a stat that falls.
+REMEMBERS = ("Stomping Tantrum", "Temper Flare", "Echoed Voice", "Retaliate", "Lash Out")
+SETS_OFF = ("Protect", "Leer", "Stealth Rock", "Toxic", "Zap Cannon", "Triple Axel", "Substitute", "Sucker Punch",
+            "Close Combat", "Fly", "Baton Pass", "U-turn", "Transform", "Swords Dance")
+
+
+def remembering(engine, st, boss_keys, flags, sixes, seed=11):
+    """Fights between Pokemon with two of REMEMBERS and two of SETS_OFF each,
+    every one of them with a damage row: the pair's own first one that deals
+    something."""
+    r, n, wrong, seen = random.Random(seed), 0, [], set()
+    box, extra = [k for k in st["player"] if k in st["pokemon"]], REMEMBERS + SETS_OFF
+    rows = {}
+    for k, row in st["rows"].items():
+        some = next((m for m in row["moves"].values() if "error" not in m and m["rolls"][-1] > 0), None)
+        rows[k] = dict(row, moves=dict(row["moves"], **{m: some for m in extra if some and fs.move(m).damaging()}))
+    for i in range(sixes):
+        team = r.sample(box, min(6, len(box)))
+        moves = {k: [*r.sample(REMEMBERS, 2), *r.sample(SETS_OFF, 2)] for k in [*team, *boss_keys]}
+        s = dict(st, moves=dict(st["moves"], **moves), rows=rows, retaliate=True)
+        t, used, d = turns(engine, s, team, boss_keys, flags, 1000 * seed + i)
+        n, seen, wrong = n + t, seen | used, wrong + ([d] if d else [])
+    check(f"{sixes} fights with the moves whose power remembers: every turn the same", not wrong and set(REMEMBERS) <= seen,
+          f"{n} turns, {len(seen)} moves")
+    for d in wrong[:6]:
+        print("   ", str(d)[:300])
+
+
 def both(engine, make, work):
     """What the Python and the C make of the same work."""
     out = []
@@ -235,6 +264,7 @@ def main(name="mars", sixes=30):
         plengine.prepare(st)
         screen()
         random_sixes(plengine, st, list(boss_keys), flags, sixes)
+        remembering(plengine, st, list(boss_keys), flags, sixes // 2)
         whole(plengine, st, team, list(boss_keys), flags)
     finally:
         plengine.stop()

@@ -8150,6 +8150,220 @@ def check_rage_fist(results):
     results.append(("Rage Fist gains 50 power for each hit its user has taken, to 350", out == want, str(out)))
 
 
+def _luckless(b):
+    """A hand-made battle with the search's luck count, which its keys read."""
+    b.luck_spent = 0.0
+    return b
+
+
+def _story(engine, moves, script, bench=False, rolls=None, setup=None):
+    """The HP each side's Pokemon and their Substitutes lost on each turn of
+    a scripted battle, by the readings' battle (perfectline) or fightsim's own: moves is {key: its
+    moves} for p0, p1, b0.0 and b0.1 (the last of each only with `bench`),
+    script the two sides' moves turn by turn, by name. Every damaging move's
+    row has 20 a roll, but where `rolls` says otherwise; nobody lands a
+    critical hit, and the next in order replaces one that faints. `setup(b)`
+    runs before the first turn, once."""
+    from unittest import mock
+    from . import perfectline as pl
+    keys = ["p0", "b0.0"] + (["p1", "b0.1"] if bench else [])
+    st = {"rows": {}, "speed": {(None, k): 100 if k[0] == "p" else 50 for k in keys}, "info": {}, "pokemon": {},
+          "moves": {k: moves[k] for k in keys}, "chart": _chart(), "rock_eff": {}, "base_weather": None,
+          "trick_room": False, "retaliate": any("Retaliate" in moves[k] for k in keys)}
+    for k in keys:
+        st["info"][k] = {"hp": 1000, "stats": dict.fromkeys(("atk", "def", "spa", "spd", "spe"), 100),
+                         "types": ["Normal"], "ability": "Shell Armor", "item": None}
+        st["pokemon"][k] = {"species": k, "level": 50}
+        for d in keys:
+            if d[0] != k[0]:
+                st["rows"][(None, k, d)] = {"moves": {m: {"rolls": [(rolls or {}).get(m, 20)] * 16} for m in moves[k]}}
+    pick = lambda mon, name: ("move", next(m for m in mon.moves if m.name == name))      # noqa: E731
+    seen = []
+    up = lambda b, side, *_a: next(i for i, m in enumerate(side.mons) if m.alive())      # noqa: E731
+    steps_in = (mock.patch.object(fs, "player_replacement", lambda b: up(b, b.p)),
+                mock.patch.object(fs.fightai, "replacement", up))
+
+    def note(b):
+        seen.append([sum(m.maxhp - m.hp - m.sub for m in s.mons) for s in (b.p, b.b)])
+    if engine is pl:
+        b = fs.Battle(st, fs.Side([fs.Mon(k, st["pokemon"][k], st["info"][k], moves[k], "p") for k in keys[::2]], "p"),
+                      fs.Side([fs.Mon(k, st["pokemon"][k], st["info"][k], moves[k], "b") for k in keys[1::2]], "b"),
+                      random.Random(1), ai_flags=7)
+        b.luck_spent = 0.0
+        b.dice, b.rng = pl.RunDice(random.Random(1), True), random.Random(1)
+        fs.open_battle(b)
+        if setup:
+            setup(b)
+        for mine, theirs in script:
+            note(b)
+            c = pl.clone_battle(b)               # as the search plays every turn: on a copy
+            c.dice, c.rng = b.dice, b.rng
+            with steps_in[0], steps_in[1]:
+                pl._turn(c, pick(c.p.cur(), mine), pick(c.b.cur(), theirs))
+            b = c
+        note(b)
+    else:
+        def mine(b):
+            if setup and not seen:
+                setup(b)
+            note(b)
+            return pick(b.p.cur(), script[b.turn][0])
+        last = []
+        with steps_in[0], steps_in[1], mock.patch.object(fs, "player_choice", mine), mock.patch.object(fs, "MAX_TURNS", len(script)), \
+                mock.patch.object(fs.fightai, "choose",
+                                  lambda b, u, t: (last.append(b), pick(u, script[b.turn][1]))[1]):
+            fs.run_battle(st, keys[::2], keys[1::2], random.Random(1), 7)
+        note(last[-1])
+    return [[b - a for a, b in zip(x, y)] for x, y in zip(seen, seen[1:])]
+
+
+@b13
+def check_failed_move(results):
+    """Stomping Tantrum and Temper Flare (approved by Ian on 2026-12-27;
+    BattleControllerPlayer_UpdateMoveBuffers' moveFailedThisTurn and
+    MOVE_STATUS_DID_NOT_HIT) hit at twice their power the turn after their
+    user's move missed or failed, and only then. A move that an ability took,
+    a status its target already has and a stat that will go no higher are no
+    failures, nor is a turn asleep. Each case is the turns before, and whether
+    Stomping Tantrum is then doubled, in both battles; the trainer's AI reads
+    the same."""
+    from . import perfectline as pl
+
+    def foe(**kw):
+        return lambda b: [setattr(b.b.cur(), k, v) for k, v in kw.items()]
+
+    def me(**kw):
+        return lambda b: [setattr(b.p.cur(), k, v) for k, v in kw.items()]
+    cases = {  # name: (its other move, its uses and the foe's, that move's roll, set up, doubled)
+        "a hit": ("Tackle", ["Splash"], 20, None, False),
+        "Protect": ("Tackle", ["Protect"], 20, None, True),
+        "an immune target": ("Tackle", ["Splash"], 0, None, True),
+        "Levitate": ("Earthquake", ["Splash"], 0, foe(ability="Levitate"), True),
+        "Water Absorb": ("Water Gun", ["Splash"], 0, foe(ability="Water Absorb"), False),
+        "Focus Punch hit first": ("Focus Punch", ["Tackle"], 20, None, True),
+        "Stealth Rock": ("Stealth Rock", ["Splash"], None, None, False),
+        "Stealth Rock again": ("Stealth Rock", ["Splash", "Splash"], None, None, True),
+        "Toxic on a paralysed target": ("Toxic", ["Splash"], None, foe(status="par"), False),
+        "Toxic into Protect": ("Toxic", ["Protect"], None, None, True),
+        "Growl": ("Growl", ["Splash"], None, None, False),
+        "Growl into a Substitute": ("Growl", ["Splash"], None, foe(sub=100), True),
+        "Swords Dance at +6": ("Swords Dance", ["Splash"], None, lambda b: b.p.cur().stages.update(atk=6), False),
+        "Splash": ("Splash", ["Splash"], None, None, False),
+        "asleep": ("Tackle", ["Splash"], 20, me(status="slp", sleep=2), False),
+    }
+    out, want = {}, {}
+    for label, (move, theirs, roll, setup, doubled) in cases.items():
+        moves = {"p0": [move, "Stomping Tantrum", "Temper Flare"], "b0.0": ["Splash", "Protect", "Tackle"]}
+        for sulk in ("Stomping Tantrum", "Temper Flare"):
+            for name, engine in (("best play", pl), ("measured battle", fs)):
+                script = [(move, t) for t in theirs] + [(sulk, "Splash"), (sulk, "Splash")]
+                lost = _story(engine, moves, script, rolls={} if roll is None else {move: roll}, setup=setup)
+                hits = [turn[1] for turn in lost[len(theirs):]]
+                if label == "asleep":
+                    hits[0] = hits[0] or 20                  # it may sleep on; what counts is that it is not doubled
+                if label == "Swords Dance at +6":
+                    hits = [h // 4 for h in hits]
+                out[label, sulk, name] = hits
+                want[label, sulk, name] = [40 if doubled else 20, 20]
+    # A Triple Axel stopped by a miss after it has hit has failed; one that
+    # landed all three has not. Leaving the field clears the mark. The AI's
+    # figure and the search's saved positions both know of it.
+    b, p, foe = battle(["Stomping Tantrum"], ["Splash"], {("p", "Stomping Tantrum"): [20] * 16})
+    for hits in (1, 3):
+        p.failed_now = False
+        fs.cut_short(p, foe, fs.move("Triple Axel"), hits)
+        out["Triple Axel", hits], want["Triple Axel", hits] = p.failed_now, hits < 3
+    key = pl.state_key(_luckless(b))
+    p.failed_last = True
+    out["the AI"], want["the AI"] = b.damage(p, foe, fs.move("Stomping Tantrum"), ai_view=True, roll=0), 40
+    out["its key"], want["its key"] = pl.state_key(b) != key, True
+    out["its copy"], want["its copy"] = pl.state_key(pl.clone_battle(b)) == pl.state_key(b), True
+    p.reset_volatile()
+    out["back in"], want["back in"] = pl.state_key(b) == key, True
+    bad = {k: (v, want[k]) for k, v in out.items() if v != want[k]}
+    results.append(("Stomping Tantrum and Temper Flare double after a move that failed", not bad, f"wrong: {bad}"))
+
+
+@b13
+def check_echoed_voice(results):
+    """Echoed Voice (approved by Ian on 2026-12-27; BattleScript_ComputedMovePower):
+    40 power, and 40 more each turn in a row that either side has used it, to
+    200, shared by both users of one turn. A turn without it, or whose only
+    use met Protect, starts it again. In both battles, and in the AI's
+    figure."""
+    from . import perfectline as pl
+    moves = {"p0": ["Echoed Voice", "Splash"], "b0.0": ["Splash", "Protect", "Echoed Voice"]}
+    e, s, g = "Echoed Voice", "Splash", "Protect"
+    cases = {
+        "six in a row, then a turn off": ([(e, s)] * 6 + [(s, s), (e, s)], [[0, x] for x in (20, 40, 60, 80, 100, 100, 0, 20)]),
+        "both sides at once": ([(e, e)] * 3, [[20, 20], [40, 40], [60, 60]]),
+        "one side after the other": ([(e, s), (s, e), (e, s)], [[0, 20], [40, 0], [0, 60]]),
+        "into Protect": ([(e, s), (e, g), (e, s)], [[0, 20], [0, 0], [0, 20]]),
+    }
+    out = {(k, n): _story(eng, moves, script) for k, (script, _w) in cases.items()
+           for n, eng in (("best play", pl), ("measured battle", fs))}
+    want = {k: cases[k[0]][1] for k in out}
+    b, p, foe = battle([e], [s], {("p", e): [20] * 16})
+    key = pl.state_key(_luckless(b))
+    b.echo = 2
+    out["the AI"], want["the AI"] = b.damage(p, foe, fs.move(e), ai_view=True, roll=0), 60
+    out["its key"], want["its key"] = pl.state_key(b) != key, True
+    out["its copy"], want["its copy"] = pl.state_key(pl.clone_battle(b)) == pl.state_key(b), True
+    bad = {k: (v, want[k]) for k, v in out.items() if v != want[k]}
+    results.append(("Echoed Voice gains 40 power each turn in a row it is used, to 200", not bad, f"wrong: {bad}"))
+
+
+@b13
+def check_retaliate(results):
+    """Retaliate (approved by Ian on 2026-12-27; faintedLastTurn) hits at
+    twice its power the turn after one of its user's side fainted, and only
+    then, in both battles and in the AI's figure. A faint on the other side
+    does nothing."""
+    from . import perfectline as pl
+    r, s, big = "Retaliate", "Splash", "Tackle"
+    out, want = {}, {}
+    for n, eng in (("best play", pl), ("measured battle", fs)):
+        got = _story(eng, {"p0": [s], "p1": [r], "b0.0": [big, s], "b0.1": [s]}, [(s, big), (r, s), (r, s)], bench=True,
+                     rolls={big: 1500})
+        out["its side", n], want["its side", n] = [x[1] for x in got], [0, 40, 20]
+        got = _story(eng, {"p0": [big, r], "p1": [s], "b0.0": [s], "b0.1": [s]}, [(big, s), (r, s)], bench=True,
+                     rolls={big: 1500})
+        out["the other side", n], want["the other side", n] = [x[1] for x in got], [1000, 20]
+    b, p, foe = battle([r], [s], {("p", r): [20] * 16})
+    key = pl.state_key(_luckless(b))
+    b.p.fell_last = True
+    out["the AI"], want["the AI"] = b.damage(p, foe, fs.move(r), ai_view=True, roll=0), 40
+    out["its key"], want["its key"] = pl.state_key(b) != key, True
+    out["its copy"], want["its copy"] = pl.state_key(pl.clone_battle(b)) == pl.state_key(b), True
+    bad = {k: (v, want[k]) for k, v in out.items() if v != want[k]}
+    results.append(("Retaliate doubles the turn after one of its side fainted", not bad, f"wrong: {bad}"))
+
+
+@b13
+def check_lash_out(results):
+    """Lash Out (approved by Ian on 2026-12-27; TurnFlags.statLowered) hits at
+    twice its power once one of its user's stats has fallen earlier in the
+    turn, in both battles; not when the drop comes after it, did not land or
+    was the turn before's. The trainer's AI reckons it at its table power."""
+    from . import perfectline as pl
+    lash, s = "Lash Out", "Splash"
+    slow = lambda b: b.p.cur().stages.update(spe=-6)            # noqa: E731
+    lowest = lambda b: b.p.cur().stages.update({"spe": -6, "def": -6})      # noqa: E731
+    cases = {"its Defense fell first": (slow, [(lash, "Leer"), (lash, s)], [40, 20]),
+             "it fell after": (None, [(lash, "Leer"), (lash, s)], [20, 20]),
+             "it would go no lower": (lowest, [(lash, "Leer")], [20])}
+    out, want = {}, {}
+    for label, (setup, script, hits) in cases.items():
+        for n, eng in (("best play", pl), ("measured battle", fs)):
+            got = _story(eng, {"p0": [lash], "b0.0": ["Leer", s]}, script, setup=setup)
+            out[label, n], want[label, n] = [x[1] for x in got], hits
+    b, p, foe = battle([lash], [s], {("p", lash): [20] * 16})
+    p.stat_fell = True
+    out["the AI"], want["the AI"] = b.damage(p, foe, fs.move(lash), ai_view=True, roll=0), 20
+    bad = {k: (v, want[k]) for k, v in out.items() if v != want[k]}
+    results.append(("Lash Out doubles once one of its user's stats has fallen this turn", not bad, f"wrong: {bad}"))
+
+
 @b13
 def check_heal_bell(results):
     """Heal Bell and Aromatherapy (Ian's addition of 2026-10-20; effect

@@ -742,6 +742,16 @@ class Mon:
     belch = False
     rager = False
     rage_hits = 0
+    # Stomping Tantrum and Temper Flare (SULKS): whether it knows one of
+    # them, and then whether its move this turn missed or failed and whether
+    # the turn before's did (moveFailedThisTurn, moveFailedLastTurn). And
+    # Lash Out: whether it knows it, and then whether one of its stats has
+    # fallen this turn (TurnFlags.statLowered). next_turn rolls them over.
+    sulker = False
+    failed_now = False
+    failed_last = False
+    lasher = False
+    stat_fell = False
     # Likewise for the trainer's AI, which reads these for every move it
     # scores (fightai.ability_of, check_ability, invalid).
     suppressed = False
@@ -774,6 +784,7 @@ class Mon:
         self.belch = any(m.const == "MOVE_BELCH" for m in self.moves)
         self.rager = any(m.const == "MOVE_RAGE_FIST" for m in self.moves)
         self.rage_hits = 0
+        note_moves(self)
         if any(m.effect == "COPY_MOVE" for m in self.moves):
             self.mirror_user = True      # its record of the moves aimed at it counts (mirror)
         # A Berry it ate this battle (berryEatenMask, kept by party slot, so
@@ -832,6 +843,10 @@ class Mon:
                 self.pirouette, self.aria = False, None
             self.rare = False
         self.stat_raised = False         # a stage rose this turn (Burning Jealousy)
+        if self.sulker:
+            self.failed_now = self.failed_last = False     # its record goes with it (BattleSystem_InitBattleMon)
+        if self.lasher:
+            self.stat_fell = False
         self.heal_block = 0              # Heal Block's turns left
         self.rollout = 0
         self.curled = False
@@ -971,6 +986,11 @@ class Side:
     # cleared as the next double-battle turn starts, and left on the class
     # while None.
     follow_me = None
+    # Whether one of the side's Pokemon fainted the turn before
+    # (sideConditions.faintedLastTurn), which Retaliate reads; kept only in a
+    # fight with a Retaliate user (st["retaliate"]) and left on the class
+    # until then.
+    fell_last = False
     # Set by __init__ on every side; on the class too, so the search's keys
     # and copies read them directly (perfectline.side_key, clone_side).
     wish = 0
@@ -1083,6 +1103,15 @@ class Battle:
     # (land_hits), which attack() sets for every move; False on the class,
     # as a read with no move worked out yet found it (hit_aftermath).
     hits_landed = False
+    # Echoed Voice's run (FIELD_CONDITION_ECHOED_VOICE): the step the turn
+    # before's use hit at, 1 to 5, 0 with none then, and this turn's
+    # (echo_step); next_turn rolls them over. Left on the class while 0.
+    echo = 0
+    echo_now = 0
+    # Whether the status move being worked out got past the checks a move
+    # aimed at a target meets (Protect, a hidden turn, its accuracy), for a
+    # user that counts its failed moves (status_failed).
+    reached = False
     # Whether a Helping Hand has helped a Pokemon this turn (Mon.helped), so
     # the next turn clears the flag only then.
     helping = False
@@ -2516,6 +2545,8 @@ def ability_stages(holder, mon, stat, stages):
     mon.stages[stat] = now
     if stages > 0:
         mon.stat_raised = True
+    elif mon.lasher:
+        mon.stat_fell = True             # for Lash Out
     reveal(holder)
     return True
 
@@ -2751,6 +2782,8 @@ def change_stages(mon, changes, simple=True):
             # Burning Jealousy reads; cleared at the turn's end and on a
             # switch-in.
             mon.stat_raised = True
+        elif mon.lasher and mon.stages[k] < before:
+            mon.stat_fell = True         # and one that fell, for Lash Out
     # A White Herb puts every lowered stage back to 0, once.
     if getattr(mon, "item", None) == "White Herb" and any(s < 0 for s in mon.stages.values()):
         mon.stages = {k: max(0, s) for k, s in mon.stages.items()}
@@ -3239,6 +3272,7 @@ def mimic(att, dfn):
     att.pp = {k: v for k, v in att.pp.items() if k != att.moves[j].name}
     att.pp[last.name] = min(5, last.pp)
     att.moves = moves
+    note_moves(att)
 
 
 # The effects Me First may not take (sCannotMeFirstMoves, compared by
@@ -4211,6 +4245,8 @@ def _use_move(b, att, mv, dfn, first, targets=None):
     if mv.effect not in ("PROTECT", "SURVIVE_WITH_1_HP") and mv.const not in KEEPS_PROTECT_RUN:
         att.protect_run = 0
     att.last = mv
+    if att.sulker:
+        att.failed_now = True            # until it lands or does its work (SULKS)
     if att.item and att.item.startswith("Choice") and not att.choice:
         att.choice = mv.name
     protean(b, att, mv)
@@ -4232,11 +4268,14 @@ def _use_move(b, att, mv, dfn, first, targets=None):
     if mv.effect in ("FLY", "BOUNCE") and att.smacked:
         return                   # brought down, it cannot take to the air (effect scripts 155 and 263)
     if mv.effect == "SKY_DROP" and not getattr(b, "doubles", False) and not sky_drop(b, att, mv, dfn):
+        if att.charging is not None:
+            no_failure(att)
         return                   # Sky Drop's lift, or a drop that fails (sky_drop)
     # Charging moves: the first turn only charges (Fly and Dig vanish).
     if mv.effect in TWO_TURN and att.charging is None and not charge_skipped(b, att, mv):
         att.charging = mv
         change_stages(att, CHARGE_STAGES.get(mv.effect, {}))     # Skull Bash, Meteor Beam, Electro Shot
+        no_failure(att)
         return
     att.charging = None
     if mv.effect == "USE_RANDOM_LEARNED_MOVE_SLEEP":
@@ -4248,8 +4287,15 @@ def _use_move(b, att, mv, dfn, first, targets=None):
         thief = snatched(b, att, mv) if b.snatching and mv.snatch else None
         if thief is not None:
             status_move(b, thief, mv, att, first)     # the move is the Snatch user's (snatched)
+            no_failure(att)
             return
+        if not att.sulker:
+            status_move(b, att, mv, dfn, first)
+            return
+        from . import perfectline as pl
+        was, b.reached = pl.status_state(b), False
         status_move(b, att, mv, dfn, first)
+        att.failed_now = status_failed(b, att, mv, dfn, was == pl.status_state(b))
         return
     chance = lambda kind, p, victim: b.rng.random() < p      # noqa: E731
     pick = lambda kind, n: b.rng.randrange(n)               # noqa: E731
@@ -4348,9 +4394,12 @@ def attack(b, att, mv, dfn, first):
     b.hits_landed = False                # a move of several hits that land_hits landed
     b.sub_hit = False                    # a Substitute it has hit (Battle.sub_hit)
     if mv.effect == "BIDE" and not bide_releases(att, mv):
+        if att.bide:
+            no_failure(att)
         return                   # Bide starts, stores, or has nothing to give back (bide_releases)
     if not dfn.alive():
         rollout_break(att, mv)           # no target (subscript_no_target)
+        no_failure(att)
         return
     if loses_type_fails(att, mv):
         return                           # Burn Up or Double Shock without its type (lose_type)
@@ -4368,18 +4417,21 @@ def attack(b, att, mv, dfn, first):
     # Until 2026-10-14 the partner's spread moves hit it (Ian approved the fix).
     if att is not dfn and att.side == dfn.side and dfn.ability == "Telepathy" and mv.power and not mold(att, dfn):
         reveal(dfn)
+        no_failure(att)
         return
     if mv.effect == "MIND_BLOWN" and not mind_blown(b, att):
+        no_failure(att)
         return                   # a Damp Pokemon stops it, and nothing is paid (mind_blown)
     if mv.effect in SELF_KO and not explode_first(b, att):
+        no_failure(att)
         return
     if mv.effect == FUTURE_SIGHT:
         # Future Sight and Doom Desire strike later (foresee). As used they
         # pass Protect, the air and the ground and every immunity, and roll
         # no accuracy (effect script 148 sets SYSCTL_NONSTANDARD_ACC_CHECK).
         dmg = b.damage(att, dfn, mv, crit=False)
-        if dmg is not None:
-            foresee(b, att, mv, dfn, dmg)
+        if dmg is not None and foresee(b, att, mv, dfn, dmg):
+            no_failure(att)
         return
     if dfn.charging is not None and dfn.charging.effect in INVULNERABLE and not reaches(mv, dfn) \
             and not lands_sure(att, dfn, mv):
@@ -4420,6 +4472,7 @@ def attack(b, att, mv, dfn, first):
         rollout_after(att, mv, False)
         return
     if dfn.ability == "Queenly Majesty" and majesty_blocked(att, dfn, mv):
+        no_failure(att)
         return                           # a raised move into Queenly Majesty (majesty_blocked)
     rollout_after(att, mv, True)
     # The hits this use makes: a two to five hit move's roll, or Fury
@@ -4450,10 +4503,13 @@ def attack(b, att, mv, dfn, first):
         dealt = _attack_hits(b, att, mv, dfn, first, hits)
         if dealt is None:
             return
-        return _after_attack(b, att, mv, dfn, first, dealt)
+        _after_attack(b, att, mv, dfn, first, dealt)
+        cut_short(att, dfn, mv, hits)
+        return
     present = present_roll(b) if mv.effect == "RANDOM_POWER_MAYBE_HEAL" else None
     if present == 0:
         present_heal(dfn)                # Present's gift instead of a hit (present_heal)
+        no_failure(att)
         return
     # Fixed-damage moves.
     dmg = fixed_damage(b, att, dfn, mv, b.rng.randint(5, 15) if mv.effect == "RANDOM_DAMAGE_1_TO_150_LEVEL" else 10)
@@ -4507,6 +4563,12 @@ def attack(b, att, mv, dfn, first):
             # BtlCmd_CalcPaybackPower: twice the power once the target has
             # acted this turn (moved, switched or used an item).
             dmg = int(dmg * doubled_power(att, mv))
+        if att.stat_fell and mv.const == "MOVE_LASH_OUT":
+            # Lash Out, once one of its user's stats has fallen this turn, by
+            # any hand (BattleScript_ComputedMovePower). The trainer's AI
+            # reckons it at its table power. Until 2026-12-27 it never
+            # doubled (Ian approved the fix).
+            dmg = int(dmg * doubled_power(att, mv))
         if mv.effect == "DOUBLE_POWER_IF_FASTER" and beak_doubles(b, dfn, first):
             dmg = int(dmg * doubled_power(att, mv))     # Bolt Beak and Fishious Rend (beak_doubles)
         if mv.effect == "FICKLE_BEAM" and fickle_doubles(b):
@@ -4529,10 +4591,14 @@ def attack(b, att, mv, dfn, first):
             return
         if dfn.ability in ZEROING and effectiveness(b.st["chart"], mv.type, dfn.types) > 0:
             reveal(dfn)              # an absorbing ability, Levitate or Wonder Guard took it
+            if dfn.ability not in FAILS_INTO:
+                no_failure(att)
             if dfn.ability == "Flash Fire" and strikes_as_fire(b, att, mv):
                 dfn.flash_fire = True
             absorb(b, att, dfn, mv)  # and a heal or a stage for the ones that give one
         return
+    if mv.const == "MOVE_ECHOED_VOICE":
+        b.echo_now = echo_step(b)          # the run moves on, once a turn (echo_step)
     # The hit lands: Substitute, Focus Sash and Sturdy, then the damage.
     if sub_blocks(att, dfn, mv):
         dfn.sub = max(0, dfn.sub - dmg)
@@ -4994,6 +5060,8 @@ def _attack_hits(b, att, mv, dfn, first, hits):
     if rolls[-1] <= 0:
         if dfn.ability in ZEROING and effectiveness(b.st["chart"], mv.type, dfn.types) > 0:
             reveal(dfn)
+            if dfn.ability not in FAILS_INTO:
+                no_failure(att)
             if dfn.ability == "Flash Fire" and strikes_as_fire(b, att, mv):
                 dfn.flash_fire = True
             absorb(b, att, dfn, mv)
@@ -5077,6 +5145,7 @@ def _after_attack(b, att, mv, dfn, first, dealt):
     effects (a move of several hits rolls its own hit by hit in land_hits,
     and has none here)."""
     e = mv.effect
+    no_failure(att)
     if e in BREAKS_PROTECT:
         dfn.protecting = False
     if e in RECOIL and att.ability not in RECOIL_PROOF:
@@ -5811,6 +5880,7 @@ def transform(b, att, dfn):
         att.transformed_from = (att.moves, att.pp)
     att.transformed, att.transform_key, att.rare = True, dfn.key, True
     att.moves = list(dfn.moves)
+    note_moves(att)
     att.pp = {m.name: min(5, m.pp) for m in att.moves}
     att.stages = dict(dfn.stages)
     att.disabled, att.disabled_turns, att.last_resort_count = None, 0, 0
@@ -7111,7 +7181,130 @@ STATE_POWER_EFFECTS = frozenset({"INCREASE_POWER_WITH_LESS_HP", "DECREASE_POWER_
                                  "POWER_BASED_ON_LOW_SPEED", "HIGHER_POWER_WHEN_LOW_PP",
                                  "INCREASE_POWER_WITH_MORE_HP", "INCREASE_POWER_WITH_MORE_STAT_UP"})
 STATE_POWER_MOVES = frozenset({"MOVE_PAYBACK", "MOVE_STORED_POWER", "MOVE_POWER_TRIP", "MOVE_ELECTRO_BALL",
-                               "MOVE_HARD_PRESS", "MOVE_LAST_RESPECTS", "MOVE_RAGE_FIST"})
+                               "MOVE_HARD_PRESS", "MOVE_LAST_RESPECTS", "MOVE_RAGE_FIST", "MOVE_ECHOED_VOICE",
+                               "MOVE_STOMPING_TANTRUM", "MOVE_TEMPER_FLARE", "MOVE_RETALIATE"})
+
+# Stomping Tantrum and Temper Flare hit at twice their power when their
+# user's move the turn before missed or failed (BattleScript_ComputedMovePower's
+# moveFailedLastTurn), and the trainer's AI reckons them so too. The mark is
+# made as a move whose attack message showed ends with one of
+# MOVE_STATUS_DID_NOT_HIT's flags (BattleControllerPlayer_UpdateMoveBuffers):
+# it missed, met Protect, an immune type, Levitate or Wonder Guard, or a target
+# out of reach, or its own effect failed. A turn its user could not act makes
+# none, nor does a move with no target, one an ability absorbed or blocked
+# (Water Absorb, Soundproof), or one that did nothing without failing: the
+# scripts give Rest at full HP, or a status on a target that has one,
+# MOVE_STATUS_NO_MORE_WORK, which is none of those flags. Both battles take the
+# move as failed once its user has used it, and no_failure takes that back
+# where it lands or does its work. Until 2026-12-27 both moves always hit at
+# their table power (Ian approved the fix).
+SULKS = frozenset({"MOVE_STOMPING_TANTRUM", "MOVE_TEMPER_FLARE"})
+# The abilities that stop a move as a type's immunity does
+# (MOVE_STATUS_LEVITATED, MOVE_STATUS_WONDER_GUARD), so the move failed; the
+# rest of ZEROING take it without a failure.
+FAILS_INTO = ("Levitate", "Wonder Guard")
+# The status moves whose own script fails (MOVE_STATUS_FAILED or
+# MOVE_STATUS_INEFFECTIVE) where they would change nothing.
+STATUS_FAILS = frozenset({
+    "ALL_FAINT_3_TURNS", "APPLY_MAGIC_COAT", "ATK_SP_ATK_SPEED_UP_2_LOSE_HALF_MAX_HP",
+    "BOOST_ALLY_POWER_BY_50_PERCENT", "CAMOUFLAGE", "CHANGE_TO_WATER_TYPE", "COACHING", "CONVERSION", "CONVERSION2",
+    "COPY_ABILITY", "COPY_MOVE_FOR_BATTLE", "CRIT_UP_2", "CURSE", "DECREASE_LAST_MOVE_PP", "DISABLE",
+    "DOUBLE_SPEED_3_TURNS", "ENCORE", "ENTRAINMENT", "FLEE_FROM_WILD_BATTLE", "FORCE_SWITCH", "GIVE_GROUND_IMMUNITY",
+    "GRAVITY", "GROUND_TRAP_USER_CONTINUOUS_HEAL", "HALVE_ELECTRIC_DAMAGE", "HALVE_FIRE_DAMAGE", "HEAL_IN_3_TURNS",
+    "HEAL_STATUS", "HEAL_TARGET", "INFATUATE", "LEARN_MOVE_PERMANENT", "LIFE_DEW", "LUNAR_BLESSING",
+    "MAKE_SHARED_MOVES_UNUSEABLE", "MAX_ATK_LOSE_HALF_MAX_HP", "OCTOLOCK", "PREVENT_CRITS", "PREVENT_ESCAPE",
+    "PREVENT_ITEM_USE", "PREVENT_STATUS", "PREVENT_STAT_REDUCTION", "PROTECT_USER_SIDE",
+    "RAISE_ALL_STATS_LOSE_THIRD_MAX_HP", "RANDOM_STAT_UP_2", "RECYCLE", "REMOVE_ALL_PP_ON_DEFEAT",
+    "RESTORE_HP_EVERY_TURN", "SET_ABILITY_TO_INSOMNIA", "SET_AURORA_VEIL", "SET_LIGHT_SCREEN", "SET_REFLECT",
+    "SET_SPIKES", "STATUS_LEECH_SEED", "STATUS_NIGHTMARE", "STEALTH_ROCK", "STEAL_STATUS_MOVE", "STICKY_WEB",
+    "STRENGTH_SAP", "SUPRESS_ABILITY", "SWITCH_ABILITIES", "SWITCH_HELD_ITEMS", "TAUNT", "TORMENT", "TOXIC_SPIKES",
+    "TRANSFER_STATUS", "TRANSFORM", "TRICK_ROOM", "VENOM_DRENCH", "WEATHER_HAIL", "WEATHER_RAIN", "WEATHER_SANDSTORM",
+    "WEATHER_SUN", "WONDER_ROOM"})
+# And those that fail only through the target's Substitute, beside the
+# moves that lower its stats (FOE_STAGES), whose stat that will go no lower
+# is no failure.
+STATUS_FAILS_SUB = frozenset({"AVERAGE_HP", "GUARD_SPLIT", "POWER_SPLIT", "NEXT_ATTACK_ALWAYS_HITS", "PARTING_SHOT",
+                              "ATK_UP_2_STATUS_CONFUSION", "SP_ATK_UP_CAUSE_CONFUSION"})
+
+
+def note_moves(mon):
+    """Mark a Pokemon that knows a move whose rule reads what happened to its
+    user (Mon.sulker, Mon.lasher), as it is made and as Transform or Mimic
+    changes its moves."""
+    if any(m.const in SULKS for m in mon.moves):
+        mon.sulker = True
+    if any(m.const == "MOVE_LASH_OUT" for m in mon.moves):
+        mon.lasher = True
+
+
+def no_failure(att):
+    """The move att is using has not failed (SULKS)."""
+    if att.sulker:
+        att.failed_now = False
+
+
+def cut_short(att, dfn, mv, hits):
+    """A move whose later hits check their accuracy again (RISING, TEN_HITS)
+    that stopped at a miss has failed too, whatever it dealt
+    (MOVE_STATUS_MULTI_HIT_DISRUPTED)."""
+    if att.sulker and dfn.alive() and att.item != "Loaded Dice" and (
+            (mv.effect in RISING and hits < RISING_COUNT) or (mv.effect == TEN_HITS and hits < 10)):
+        att.failed_now = True
+
+
+def status_failed(b, att, mv, dfn, same):
+    """Whether the status move att has just used failed (SULKS): stopped on
+    its way to a target (Battle.reached), or by its own script. `same` is
+    whether the battle stands as it did before the move
+    (perfectline.status_state)."""
+    e = mv.effect
+    if e in ("PROTECT", "SURVIVE_WITH_1_HP"):
+        return not (att.protecting or att.enduring)
+    if mv.range not in ("USER", "USER_SIDE", "ALLY", "FIELD", "USER_OR_ALLY"):
+        if not dfn.alive():
+            return False                 # no target, which is no failure
+        if not b.reached:
+            return True
+    if e in STATUS_FAILS:
+        return same
+    return (e in STATUS_FAILS_SUB or e in FOE_STAGES) and sub_blocks(att, dfn, mv)
+
+
+def echo_step(b):
+    """Echoed Voice's step for a use now, 1 to 5, which is 40 power each
+    (BattleScript_ComputedMovePower): one up on the turn before's, by either
+    side's Pokemon, and shared by every use of a turn. A use that misses or
+    fails never reaches its power, so it does not count. Until 2026-12-27
+    every use hit at 40 (Ian approved the fix)."""
+    return b.echo_now or min(5, b.echo + 1)
+
+
+def fallen(b):
+    """How many of each side's Pokemon are down as a turn starts, for
+    next_turn, in a fight with a Retaliate user; else None."""
+    if not b.st.get("retaliate"):
+        return None
+    return (sum(1 for m in b.p.mons if not m.alive()), sum(1 for m in b.b.mons if not m.alive()))
+
+
+def next_turn(b, down):
+    """The turn's marks handed on to the next one (BattleSystem_SetupNextTurn),
+    once the replacements are in: whether a side lost a Pokemon, for
+    Retaliate (`down` is fallen's count from the turn's start; a faint at the
+    turn's end or to a replacement's hazards counts), Echoed Voice's run, and
+    whether each Pokemon's move failed. The mark Lash Out reads, a stat that
+    fell this turn, goes."""
+    if down is not None:
+        was_p, was_b = down
+        now_p, now_b = fallen(b)
+        b.p.fell_last, b.b.fell_last = now_p > was_p, now_b > was_b
+    if b.echo or b.echo_now:
+        b.echo, b.echo_now = b.echo_now, 0
+    for m in b.p.on_field() + b.b.on_field():
+        if m.sulker:
+            m.failed_last, m.failed_now = m.failed_now, False
+        if m.stat_fell:
+            m.stat_fell = False
 
 
 def state_mult(b, att, dfn, mv):
@@ -7225,6 +7418,17 @@ def state_mult(b, att, dfn, mv):
             m *= power_ratio(att, 50, 50 + 50 * fainted_party(b, att))
         elif c == "MOVE_RAGE_FIST":
             m *= power_ratio(att, 50, 50 + 50 * att.rage_hits)
+        elif c == "MOVE_ECHOED_VOICE":
+            m *= power_ratio(att, 40, 40 * echo_step(b))
+        elif c in SULKS:
+            if att.failed_last:
+                m *= doubled_power(att, mv)
+        elif c == "MOVE_RETALIATE":
+            # Twice its power the turn after one of its user's side fainted,
+            # in the hit and in the trainer's AI's figure. Until 2026-12-27
+            # it never doubled (Ian approved the fix).
+            if (b.p if att.side == "p" else b.b).fell_last:
+                m *= doubled_power(att, mv)
     if (att.rare or dfn.rare) and (att.lightened or dfn.lightened) and mv.effect in WEIGHT_EFFECTS:
         # An Autotomize on either side: the power at the weights now, over
         # the rows' at the species' own (weight_move_power).
@@ -8627,6 +8831,7 @@ def status_move(b, att, mv, dfn, first):
             status_move(b, dfn, mv, att, first)
         finally:
             b.reflecting = False
+        b.reached = True
         return
     if e == "RESTORE_HP_EVERY_TURN":
         att.aqua_ring = True             # Aqua Ring
@@ -8655,9 +8860,11 @@ def status_move(b, att, mv, dfn, first):
         if mv.name == "Thunder Wave" and effectiveness(b.st["chart"], mv.type, dfn.types) == 0:
             return
         if powder_immune(dfn, mv, att):
+            b.reached = True             # stopped, but not as a failure (status_failed)
             return
         if not b.accuracy_hits(att, dfn, mv, first):
             return
+        b.reached = True
         if absorb(b, att, dfn, mv):
             return               # Thunder Wave into Volt Absorb, Spore into Sap Sipper: taken whole
         if soundproofed(att, dfn, mv):
@@ -10168,6 +10375,7 @@ def run_battle(st, player_keys, boss_keys, rng, flags, trick_room=False):
         pa = player_choice(b)
         ba = fightai.choose(b, b.b.cur(), b.p.cur())
         b.mid_turn = True
+        down = fallen(b)
         me, foe = b.p.cur(), b.b.cur()
         # Switches first.
         if pa[0] == "switch":
@@ -10223,6 +10431,7 @@ def run_battle(st, player_keys, boss_keys, rng, flags, trick_room=False):
             idx = player_replacement(b)
             if idx is not None:
                 switch_in(b, b.p, idx)
+        next_turn(b, down)
     lost = sum(1 for m in pm if not m.alive())
     b.hp_lost = 1 - sum(m.hp for m in pm) / sum(m.maxhp for m in pm)
     run_battle.hp_lost = b.hp_lost
@@ -10629,6 +10838,7 @@ def run_doubles(st, player_keys, boss_groups, rng, boss_flags, partner_keys=(), 
         for mon, mv, _t in acts:
             mon.chosen = mv
         b.mid_turn = True
+        down = fallen(b)
         # The turn's order, held on the battle so that After You can move a
         # Pokemon up in it as the turn runs (after_you).
         b.queue = doubles_order(b, acts)
@@ -10689,6 +10899,7 @@ def run_doubles(st, player_keys, boss_groups, rng, boss_flags, partner_keys=(), 
                     nxt = None
                 if nxt is not None:
                     switch_in(b, side, nxt, slot=slot)
+        next_turn(b, down)
     lost = sum(1 for m in pm if not m.alive())
     b.hp_lost = 1 - sum(m.hp for m in pm) / sum(m.maxhp for m in pm)
     run_battle.hp_lost = b.hp_lost
@@ -11877,6 +12088,7 @@ def prepare(split, parties, weather=None, trick_room=False, cap=None, partners=(
             "mud_sport": any(move(m).effect == "HALVE_ELECTRIC_DAMAGE" for mv in moves.values() for m in mv),
             "heat_crash": heat_crash, "metal_raw": metal_raw,
             "soul_heart": any(p.get("ability") == "Soul Heart" for p in pokemon.values()),
+            "retaliate": any(move(m).const == "MOVE_RETALIATE" for mv in moves.values() for m in mv),
             "protean_twin": protean_twin, "form_twin": form_twin, "camouflage": camo, "terrain": terrain,
             "fog": bool(fog)}
 

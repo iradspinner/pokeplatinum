@@ -363,10 +363,12 @@ def merge_key(c):
             key += (s.aurora_veil,)          # Aurora Veil, out of the key while down
         if s.lucky_chant or s.web:
             key += (("lucky chant", s.lucky_chant, "web", s.web),)
+        if s.fell_last:
+            key += ("fell",)                 # a faint last turn, for Retaliate
         return key
     key = (side(c.p), side(c.b), c.weather, c.weather_turns, c.trick_room)
-    if c.gravity or c.last_move is not None or c.magic_room or c.fog or c.wonder_room:
-        key += pl._field_extra(c)            # Gravity, Copycat's last move, Magic Room, Wonder Room, deep fog
+    if c.gravity or c.last_move is not None or c.magic_room or c.fog or c.wonder_room or c.echo:
+        key += pl._field_extra(c)            # Gravity, Copycat's last move, Magic Room, Wonder Room, deep fog, Echoed Voice
     return key
 
 

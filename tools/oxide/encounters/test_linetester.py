@@ -795,7 +795,7 @@ def check_table_states(results):
     move, though the turn doubled it. Each move of STATE_MOVES plain, in the
     state that doubles it, and with both sides' stages up; then the moves the
     turn itself decides, whose second figure is what the turn deals."""
-    names = [m for m, _w, _f in STATE_MOVES] + ["Payback", "Revenge", "Assurance", "Bolt Beak", "Pursuit"]
+    names = [m for m, _w, _f in STATE_MOVES] + ["Payback", "Revenge", "Assurance", "Bolt Beak", "Pursuit", "Lash Out"]
     s = setup()
     s["records"][0]["moves"] = names
     s["moves"][0] = None
@@ -836,8 +836,9 @@ def check_table_states(results):
     bad = []
     hurt = {"Revenge": lambda u, t: setattr(u, "hit_this_turn", ("Physical", 5)),
             "Assurance": lambda u, t: setattr(t, "hurt_this_turn", True),
-            "Pursuit": lambda u, t: setattr(u, "pursuing", True)}
-    for name in ("Payback", "Revenge", "Assurance", "Bolt Beak", "Pursuit"):
+            "Pursuit": lambda u, t: setattr(u, "pursuing", True),
+            "Lash Out": lambda u, t: setattr(u, "stat_fell", True)}
+    for name in ("Payback", "Revenge", "Assurance", "Bolt Beak", "Pursuit", "Lash Out"):
         row, _hit = turn(None, name)
         _row, dealt = turn(hurt.get(name), name, first=name != "Payback")
         if (row["later"] or {"rolls": [0]})["rolls"][-1] != dealt or row["rolls"][-1] * 2 < dealt - 1:

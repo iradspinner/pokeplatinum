@@ -1776,13 +1776,15 @@ def ai_scores(b):
 
 
 # The moves whose power doubles on something that happens during the turn, which
-# the damage table cannot know before it is played, with what sets it off.
+# the damage table cannot know before it is played, with what sets it off: by
+# effect, or by move for one whose effect is an ordinary hit's.
 DOUBLES_LATER = {"DOUBLE_POWER_IF_MOVING_SECOND": "if it moves second",
                  "DOUBLE_POWER_IF_FASTER": "if it moves first, or as the target comes in",
                  "DOUBLE_POWER_IF_HIT": "if its user is hit first this turn",
                  "DOUBLE_POWER_IF_TARGET_HIT": "if the target loses HP first this turn",
                  "HIT_BEFORE_SWITCH": "if the target switches out",
-                 "FICKLE_BEAM": "three times in ten"}
+                 "FICKLE_BEAM": "three times in ten",
+                 "MOVE_LASH_OUT": "if one of its user's stats falls first this turn"}
 
 
 def doubles_now(att, dfn, mv):
@@ -1909,9 +1911,10 @@ def damage_rows(b, att, dfn):
         if times > 1:
             note = ", ".join(x for x in (note, "its power is doubled") if x)
         later = None
-        if mv.effect in DOUBLES_LATER and plain[-1] > 0:
+        when = DOUBLES_LATER.get(mv.effect) or DOUBLES_LATER.get(mv.const)
+        if when and plain[-1] > 0:
             twice = [int(d * double) for d in plain]
-            later = {"when": DOUBLES_LATER[mv.effect], "rolls": twice, "pct": shares(twice)}
+            later = {"when": when, "rolls": twice, "pct": shares(twice)}
         holds = dfn.hp == dfn.maxhp and (dfn.item == "Focus Sash" or (dfn.ability == "Sturdy"
                                                                        and att.ability != "Mold Breaker"))
         rows.append({"move": mv.name, "type": mv.type, "cat": mv.cat, "rolls": plain, "crit_rolls": crit,
