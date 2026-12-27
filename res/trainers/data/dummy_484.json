@@ -60,23 +60,22 @@
         {
             "type": "TRMSG_PRE_BATTLE",
             "en_US": [
-                "Our class trip starts today, and I\n",
-                "got the Kanto three!\r"
+                "Grass, Fire, Water. Whatever you’ve\n",
+                "got, I’ve got the answer!\r"
             ]
         },
         {
             "type": "TRMSG_DEFEAT",
             "en_US": [
-                "Grass, fire, water... I got it\n",
-                "backward!"
+                "Huh? But I had one of each!"
             ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
             "en_US": [
-                "We each drew a region. Odette got\n",
-                "Johto and ran off to the mine in\r",
-                "Oreburgh."
+                "It works on paper!\r",
+                "Odette got Johto and ran off to the\n",
+                "mine in Oreburgh."
             ]
         }
     ]
