@@ -10,62 +10,61 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_ZUBAT",
-            "form": 0,
-            "level": 12,
-            "item": "ITEM_PECHA_BERRY",
-            "moves": [
-                "MOVE_POISON_STING",
-                "MOVE_DUAL_WINGBEAT"
-            ],
-            "iv_scale": 200,
-            "nature": "NATURE_HARDY",
-            "ball_seal": 0,
-            "ability": 1,
-            "gender": null
-        },
-        {
-            "species": "SPECIES_GEODUDE",
-            "form": 0,
-            "level": 12,
-            "item": "ITEM_ORAN_BERRY",
-            "moves": [
-                "MOVE_ROCK_THROW",
-                "MOVE_MUD_SLAP"
-            ],
-            "iv_scale": 200,
-            "nature": "NATURE_IMPISH",
-            "ball_seal": 0,
-            "ability": 1,
-            "gender": null
-        },
-        {
-            "species": "SPECIES_NIDORAN_M",
-            "form": 0,
-            "level": 12,
-            "item": "ITEM_PERSIM_BERRY",
-            "moves": [
-                "MOVE_DOUBLE_KICK",
-                "MOVE_PECK",
-                "MOVE_LEER"
-            ],
-            "iv_scale": 200,
-            "nature": "NATURE_NAUGHTY",
-            "ball_seal": 0,
-            "ability": 1,
-            "gender": null
-        },
-        {
             "species": "SPECIES_PHANPY",
             "form": 0,
             "level": 13,
-            "item": "ITEM_CHESTO_BERRY",
+            "item": "ITEM_SOFT_SAND",
             "moves": [
-                "MOVE_MUD_SHOT",
-                "MOVE_CHARM"
+                "MOVE_DIG",
+                "MOVE_MUD_SHOT"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_BRAVE",
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_ELEKID",
+            "form": 0,
+            "level": 13,
+            "item": "ITEM_MAGNET",
+            "moves": [
+                "MOVE_SHOCK_WAVE",
+                "MOVE_THUNDER_PUNCH"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_HASTY",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_DRIFLOON",
+            "form": 0,
+            "level": 12,
+            "item": "ITEM_SPELL_TAG",
+            "moves": [
+                "MOVE_OMINOUS_WIND",
+                "MOVE_ASTONISH"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_QUIET",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_DROWZEE",
+            "form": 0,
+            "level": 13,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_PSYBEAM",
+                "MOVE_CONFUSION"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_MODEST",
             "ball_seal": 0,
             "ability": 1,
             "gender": null
@@ -75,8 +74,8 @@
         {
             "type": "TRMSG_PRE_BATTLE",
             "en_US": [
-                "We Trainers will accept challenges\n",
-                "anywhere! It’s what we do.\r"
+                "My Phanpy will shake the ground right\n",
+                "out from under you!\r"
             ]
         },
         {
