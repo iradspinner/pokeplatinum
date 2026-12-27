@@ -131,7 +131,7 @@ Both were held against the real AI's logged scores over 160 random single battle
 | Its favourite was one of the AI's best scored moves | 72% | 94% |
 | Turns where it gave 0% to a best scored move | 104 | 27 |
 
-The 27 are later turns whose state the panel does not hold. Of the 158 opening turns, 156 have every score as the real AI logged it. The other two are not traced: Worker Conrad's Torkoal against a Thick Fat Hariyama, where the real AI took Lava Plume for the weaker hit, and Psychic Maxwell's Xatu, whose U-turn scored 97 where the simulator's copy allows 100 to 102.
+The 27 are all later turns. Giving the simulator more of the logged state (the last move used, Toxic Spikes, Sticky Web and the like) cut them to 19, and the rest are not traced. Of the 158 opening turns, 156 have every score as the real AI logged it. The other two are not traced: Worker Conrad's Torkoal against a Thick Fat Hariyama, where the real AI took Lava Plume for the weaker hit, and Psychic Maxwell's Xatu, whose U-turn scored 97 where the simulator's copy allows 100 to 102.
 
 ## Not in version 1
 

@@ -1,7 +1,7 @@
 /* Oxide patch 25 (VENDORED.md): the View % panel as js/oxide/ai_odds.js draws
    it. Upstream's sheet places the panel between the two move lists; here each
    row is as tall as a move, so it stands level with the move it is about. */
-.move-ai-preview.oxide-odds { width: 330px; transform: translateX(-38%); max-height: none; overflow: visible; padding: 0 10px 6px; }
+.move-ai-preview.oxide-odds { width: 330px; transform: translateX(-20%); max-height: none; overflow: visible; padding: 0 10px 6px; }
 .oxide-odds .move-ai-preview-move summary { grid-template-columns: 1fr auto 74px; min-height: 38px; }
 .oxide-odds .move-ai-preview-move:first-child { border-top: 0; }
 .oxide-odds .oxide-odds-empty { min-height: 38px; }
