@@ -635,7 +635,7 @@ def with_capsules(recs, split):
                    for r in recs if r["other"] and not r["swapped"]]
 
 
-def box(caught, f, lvl, seed, hist=None, holds=True):
+def box(caught, f, lvl, seed, hist=None, holds=True, also=()):
     """The box's members as the fight reads them, at this level, and the
     holds rule A leaves out: {"records": [record], "ruled_out": [hold]}.
     Each member has a gender rolled once at its catch, which a gendered
@@ -685,7 +685,12 @@ def box(caught, f, lvl, seed, hist=None, holds=True):
     Each member has the regular ability its catch rolled (ability_slot),
     which is in "ability", the other one in "other", and with `holds` comes
     beside itself with the other where the run has a Capsule (with_capsules).
-    A catch an earlier fight used so has it from then on."""
+    A catch an earlier fight used so has it from then on.
+
+    `also` is an earlier run's six for this fight, its uses. Each member the
+    earlier fights leave possible is offered, though no rule above brings it:
+    a line held for a move that an earlier six used and this run's did not
+    is still a line the player can have held."""
     hist = hist or {}
     caught = traded(caught, hist)
     swapped = {c.gives.area for c in caught if c.gives}
@@ -757,6 +762,10 @@ def box(caught, f, lvl, seed, hist=None, holds=True):
                 out.append({"area": c.area, "label": plteam.hold_label(stage, hold), "hold": hold,
                             "gained": gained, "used_at": against["fight"], "used_as": against["label"]})
         ruled += [o for o in out if not any(set(g) >= set(o["gained"]) for g in offered)]
+        for u in also:
+            if ((u["area"], u["caught"]) == (c.area, c.species) and not any(same_line(r, u) for r in recs + others)
+                    and all(fits(x, u["hold"], u["take"]) for x in uses)):
+                recs.append(member(u["hold"], bool(u.get("held")), take=u["take"]))
     # A line left as it was, an item in reach unused, is offered only where
     # more catches want the item than the run has copies of.
     wants = collections.defaultdict(set)
@@ -770,9 +779,14 @@ def box(caught, f, lvl, seed, hist=None, holds=True):
     for r in others:
         rest = [x for x in ends[r["catch"]] if x is not r and len(x["path"]) > len(r["path"])
                 and x["path"][:len(r["path"])] == r["path"]]
-        if not rest or any(set(x["evolved_with"]) & few for x in rest):
+        if not rest or any(set(x["evolved_with"]) & few for x in rest) or any(same_line(r, u) for u in also):
             recs.append(r)
-    return {"records": with_capsules(recs, f["split"]) if holds else recs, "ruled_out": ruled}
+    if holds:
+        recs = with_capsules(recs, f["split"])
+    for r in recs:                       # a Capsule an earlier six spent is not spent again here
+        if r["swapped"] and CAPSULE in r["spends"] and any(u.get("swapped") and same_mon(r, u) for u in also):
+            r["spends"] = [x for x in r["spends"] if x != CAPSULE]
+    return {"records": recs, "ruled_out": ruled}
 
 
 def traded(caught, hist):
@@ -817,8 +831,19 @@ def history(run, seed, slug):
     from. A fight not yet read is not among them, which is why a seed's
     fights are read in play order (run_all)."""
     order = play_order()
+    return _chosen(run, seed, order[:order.index(slug)])
+
+
+def to_come(run, seed, slug):
+    """{area: [use]}: what an earlier run chose for this seed's fights after
+    this one, which a new six has to leave open (leaves_open)."""
+    order = play_order()
+    return _chosen(run, seed, order[order.index(slug) + 1:])[0]
+
+
+def _chosen(run, seed, slugs):
     out, src = {}, []
-    for s in order[:order.index(slug)]:
+    for s in slugs:
         path = os.path.join(box_dir(run, s, seed), "result.json")
         if not os.path.exists(path):
             continue
@@ -836,14 +861,68 @@ def uses(st, team, f, lvl):
     """What a reading chose, for the seed's later fights (history): each
     member of its six with its catch, the holds it carries, its stage and
     its path of evolutions at the fight's level and places."""
-    out = []
-    for k in team:
-        r = st["pokemon"][k]
-        out.append({"fight": f["slug"], "area": r["area"], "caught": r["caught"], "species": r["constant"],
-                    "label": r["label"], "hold": r.get("hold") or {}, "held": bool(r.get("held")), "level": lvl,
-                    "split": f["split"], "take": r.get("take") or {}, "swapped": bool(r.get("swapped")),
-                    "places": sorted(places(f)), "path": r["path"]})
-    return out
+    return [used_at(st["pokemon"][k], f, lvl) for k in team]
+
+
+def used_at(r, f, lvl):
+    """This member as a use of its catch at this fight."""
+    return {"fight": f["slug"], "area": r["area"], "caught": r["caught"], "species": r["constant"],
+            "label": r["label"], "hold": r.get("hold") or {}, "held": bool(r.get("held")), "level": lvl,
+            "split": f["split"], "take": r.get("take") or {}, "swapped": bool(r.get("swapped")),
+            "places": sorted(places(f)), "path": r["path"]}
+
+
+def same_line(r, u):
+    """Whether this member is that use's catch, evolved the same way so far."""
+    return (r["area"], r["caught"], r.get("path")) == (u["area"], u["caught"], u.get("path"))
+
+
+def same_mon(r, u):
+    """Whether this member is, for the fight at hand, the Pokemon that use
+    was: the same catch, evolved the same way so far, with the same ability.
+    The hold it goes by can differ (use): a line that a stone evolves is the
+    same Pokemon whether an earlier fight had settled the stone or not. Nor
+    does a Capsule spent on it matter once it has only one ability to have."""
+    return same_line(r, u) and (bool(r.get("swapped")) == bool(u.get("swapped")) or not r.get("other"))
+
+
+@functools.lru_cache(maxsize=None)
+def bound_with(seed):
+    """{area: the areas a six binds by using its catch}: its own, and for a
+    trade that costs a Pokemon the place of the one it costs and its own."""
+    out = collections.defaultdict(set)
+    for c in roll(LAST, seed):
+        out[c.area].add(c.area)
+        if c.gives:
+            for a in (c.area, c.gives.area):
+                out[a] |= {c.area, c.gives.area}
+    return dict(out)
+
+
+def still_open(u, seed, before=None):
+    """Whether the box of the fight that use was made at can have its member,
+    after `before`, a use of an earlier fight."""
+    f = next(x for x in fights() if x["slug"] == u["fight"])
+    some = [c for c in cut(roll(f["split"], seed), f) if c.area in bound_with(seed)[u["area"]]]
+    hist = {before["area"]: [before]} if before else {}
+    return any(same_mon(r, u) for r in box(some, f, u["level"], seed, hist, also=[u])["records"])
+
+
+def leaves_open(recs, later, f, lvl, seed):
+    """The members of a box that take nothing from an earlier run's sixes for
+    the fights to come (`later`, to_come). A six binds its catches for the
+    rest of the seed's run (box's rules A and B), so without this a better
+    six here could cost a later fight the six it had, and that fight would
+    read worse with nothing changed in the game."""
+    @functools.lru_cache(maxsize=None)
+    def costs(area, i, before):
+        u = later[area][i]
+        return still_open(u, seed) and not still_open(u, seed, json.loads(before))
+
+    def fine(r):
+        now = json.dumps(dict(used_at(r, f, lvl), label=""), sort_keys=True)
+        return not any(costs(a, i, now) for a in bound_with(seed)[r["area"]] for i in range(len(later.get(a, ()))))
+    return [r for r in recs if fine(r)]
 
 
 # ---- one fight on one box -----------------------------------------------------------------------------------
@@ -892,13 +971,15 @@ def fight_state(key, recs, stock, v, slug, split=None):
     return st, [f"p{i}" for i in range(len(recs))], boss_keys, flags
 
 
-def setup(run, slug, seed, spares=True):
+def setup(run, slug, seed, spares=True, start=None):
     """Everything one fight on one box reads before its search: the fight,
     the seed's run by it, the team it meets, its level, the box (with this
     seed's history: box's rules A and B) and the run's items. Without
     `spares`, the box lacks the second versions a team search picks from
     (with_spares), and the damage rows they are weighed by are not worked
-    out."""
+    out. With `start`, an earlier run, the box offers that run's six for the
+    fight, and nothing that would cost a later fight the one it has there
+    (leaves_open)."""
     f = next(x for x in fights() if x["slug"] == slug)
     whole = roll(f["split"], seed)
     caught = cut(whole, f)
@@ -907,7 +988,10 @@ def setup(run, slug, seed, spares=True):
     hist, hist_from = history(run, seed, slug)
     # An Ace Trainer's blind reading chooses no six, so it is offered no
     # holds (it still sees each line as the seed's holds left it).
-    built = box(caught, f, lvl, seed, hist, holds=f["kind"] != ACE)
+    also = _chosen(start, seed, [slug])[0] if start else {}
+    built = box(caught, f, lvl, seed, hist, holds=f["kind"] != ACE, also=[u for us in also.values() for u in us])
+    if start:
+        built["records"] = leaves_open(built["records"], to_come(start, seed, slug), f, lvl, seed)
     stock = fs.player_items(f["split"])
     if f["kind"] != ACE and spares:
         st, keys, boss_keys, _flags = fight_state(key, built["records"], stock, v, slug, f["split"])
@@ -945,12 +1029,14 @@ def earlier(run, slug, seed, st, keys, recs, foes):
         return None
     player = plfastpick.load_player(os.path.join(at, "player.npz"))
     setup = player["setup"]
-    # A member and its version with spare TMs are one use, told apart by label.
-    team = tuple(next((k for same in (True, False) for k, r in zip(keys, recs) if is_use(r, u)
-                       and (r["label"] == u["label"]) == same and set(four) <= set(st["moves"][k])), None)
+    # The very use first, then any that is the same Pokemon here. A member and
+    # its version with spare TMs are one use, told apart by label.
+    team = tuple(next((k for same in (lambda r, u: is_use(r, u) and r["label"] == u["label"], is_use, same_mon)
+                       for k, r in zip(keys, recs) if same(r, u) and set(four) <= set(st["moves"][k])), None)
                  for u, four in zip(was["chosen"], setup.moves))
-    # A network knows its six by their order, which is the box's own.
-    if None in team or list(team) != sorted(set(team), key=keys.index):
+    # The six keeps the order it was practised in, by which its network knows
+    # it. A member whose ability was swapped in tuning stands out of the box's.
+    if None in team or len(set(team)) < len(team):
         return None
     setup = setup._replace(team=team)
     if not plfastpick.has_items(st, setup):
@@ -979,7 +1065,7 @@ def read_box(run, slug, seed, procs, old=False, alone=False, in_c=True, start=No
     t0 = time.time()
     if not old:
         calc.remember(side=procs)
-    s = setup("none" if alone else run, slug, seed)
+    s = setup("none" if alone else run, slug, seed, start=None if alone else start)
     f, whole, key, v, trainer, lvl, stock = s["f"], s["whole"], s["key"], s["v"], s["trainer"], s["lvl"], s["stock"]
     split, recs = f["split"], s["built"]["records"]
     st, keys, boss_keys, flags = fight_state(key, recs, stock, v, slug, split)

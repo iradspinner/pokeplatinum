@@ -761,7 +761,7 @@ def search(st, keys, boss_keys, flags, procs=None, out_dir=None, seed=0, sixes=N
         t = time.time()
         raced = race(st, [list(s) for s in sixes or top], slots, moves, pool, seed, log, race_how or RACE,
                      begin=[last["setup"]] if last else [])
-        raced = [s for s in raced if not last or s.team != last["setup"].team][:keep]
+        raced = [s for s in raced if not last or set(s.team) != set(last["setup"].team)][:keep]
         took["race"] = time.time() - t
         t = time.time()
         with ThreadPoolExecutor(keep) as each:
