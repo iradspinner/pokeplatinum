@@ -144,8 +144,9 @@ def _seconds(stamp):
 
 
 def _save_copy(save, path):
-    """{"written", "copied"} for the save file as it stands, or None with no
-    save watched."""
+    """{"written", "copied", "blank"} for the save file as it stands, or None
+    with no save watched. A blank one is a new game's, never saved to, so there
+    is nothing in it to copy."""
     if not path:
         return None
     try:
@@ -153,10 +154,17 @@ def _save_copy(save, path):
         every = os.listdir(os.path.join(os.path.dirname(fightcopies.folder_for(save, path)), savecopies.EVERY))
     except FileNotFoundError:
         if not os.path.exists(path):
-            return {"written": None, "copied": False}
+            return {"written": None, "copied": False, "blank": False}
         every = []
-    return {"written": written.isoformat(timespec="seconds"),
-            "copied": any(name.startswith(f"{written:%Y%m%d-%H%M%S}-") for name in every)}
+    copied = any(name.startswith(f"{written:%Y%m%d-%H%M%S}-") for name in every)
+    return {"written": written.isoformat(timespec="seconds"), "copied": copied, "blank": not copied and _blank(path)}
+
+
+def _blank(path):
+    """Whether every byte is 0xFF, as on a chip nothing was written to."""
+    with open(path, "rb") as f:
+        data = f.read()
+    return data.count(b"\xff") == len(data)
 
 
 def facts(save, run, path, names):
@@ -222,6 +230,8 @@ def line(f, named=True):
         said.append("No save file is watched, so no save is copied.")
     elif not s["written"]:
         said.append("The watched save file is gone.")
+    elif s["blank"]:
+        said.append("The watched file is a new game's, with no save in it yet.")
     elif not s["copied"]:
         said.append("The last save has no copy.")
     return " ".join(said)
@@ -237,7 +247,8 @@ def public(f, now):
     save = f["save"]
     return {"day": f"{datetime.datetime.fromtimestamp(now):%Y-%m-%d}", "line": line(f, named=False),
             "counts": {**{k: f[k] for k in ("before", "battles", "box", "late_box", "turns", "recorded")},
-                       "missed": len(f["missed"]), "lost": _lost(f), "save_copied": bool(save and save["copied"])}}
+                       "missed": len(f["missed"]), "lost": _lost(f), "save_copied": bool(save and save["copied"]),
+                       "save_blank": bool(save and save["blank"])}}
 
 
 # -- keeping and sending it ----------------------------------------------------------------
