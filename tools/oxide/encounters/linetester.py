@@ -1016,6 +1016,9 @@ def build(setup):
     records = setup["records"]
     if not 1 <= len(records) <= 6:
         raise Refused("a party is one to six Pokemon")
+    if setup.get("held") is not None:
+        # What each really holds, for the rows only an item can change (fightsim.player_row_item).
+        records = [dict(r, holds=it) for r, it in zip(records, setup["held"])]
     prep = prepare_fight(setup["fight"], records, setup.get("branch"), setup.get("test_team"))
     if prep is None or prep.get("doubles"):
         raise Refused("this is a double or tag battle, which version 1 leaves out")

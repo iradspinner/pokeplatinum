@@ -756,6 +756,84 @@ def check_rising_damage(results):
                     and row["note"] == "all 3 hits", f"{row['rolls'][0]}-{row['rolls'][-1]}, {row['note']}"))
 
 
+def check_held_items(results):
+    """What the player's Pokemon really hold counts in the Battle tab's
+    damage (Ian approved the fix on 2026-12-27; an Eviolite holder was shown
+    taking half as much again as it does): each item's rows are the
+    calculator's own with that item, both ways against Gardenia's team. Once
+    a resist Berry is eaten the hit is whole again, and the trainer's AI,
+    which knows no resist Berry, never halved it."""
+    from ..balance import calc
+    from ..balance import data as bdata
+    gardenia = next(f for f in bdata.fights()["fights"] if f["key"] == "gardenia")
+    zero = {k: 0 for k in ("hp", "at", "df", "sa", "sd", "sp")}
+    party = [("Machoke", "Guts", ["Fire Punch", "Karate Chop"]), ("Quagsire", "Unaware", ["Ice Beam", "Mud Shot"]),
+             ("Pikachu", "Static", ["Thunderbolt", "Quick Attack"])]
+
+    def battle(items, fight=gardenia):
+        return lt.build(lt.setup_from_calc({
+            "party": [{"species": sp, "level": 22, "nature": "Hardy", "ability": ab, "item": it, "moves": mv,
+                       "ivs": {k: 15 for k in zero}, "evs": zero} for (sp, ab, mv), it in zip(party, items)],
+            "trainer": {"tr_id": fight["tr_ids"][0]}}))
+    bad, changed = [], set()
+    for items in (["Eviolite", "Rindo Berry", "Light Ball"], ["Expert Belt", "Eviolite", "Wise Glasses"],
+                  ["Muscle Band", "Coba Berry", "Charcoal"]):
+        st, _team, _keys, _flags, b, _split = battle(items)
+        st0 = battle([None] * 3)[0]
+        w = b.weather or ""
+        hits = [(m, f, a, d, mv) for m in b.p.mons for f in b.b.mons for a, d in ((m, f), (f, m))
+                for mv in a.moves if mv.damaging() and mv.power > 1 and b.rolls(a, d, mv)]
+        pokemon = {k: v for k, v in st["pokemon"].items()}
+        for m, it in zip(b.p.mons, items):
+            pokemon[m.key] = dict(st0["pokemon"][m.key], item=it)
+            pokemon[m.key + "#none"] = dict(st0["pokemon"][m.key], item=None)
+        want = {}
+        for tail in ("", "#none"):
+            pairs = collections.defaultdict(set)
+            for m, _f, a, d, mv in hits:
+                pairs[tuple(x.key + (tail if x is m else "") for x in (a, d))].add(mv.name)
+            for r in calc.run_node(calc.blob_path(), {"pokemon": pokemon, "pairs": [[*k, sorted(v), w]
+                                                                                    for k, v in pairs.items()]})["results"]:
+                for name, v in r["moves"].items():
+                    want[(r["a"], r["d"], name)] = (v.get("rolls") or [0])[-1]
+        for m, _f, a, d, mv in hits:
+            it = items[b.p.mons.index(m)]
+            keyed, bare = ((a.key, d.key, mv.name), tuple(x.key + ("#none" if x is m else "") for x in (a, d)) + (mv.name,))
+            if want.get(keyed) is None or fs.row_hits(a, mv) > 1:
+                continue
+            if it == "Charcoal":
+                continue                     # a booster is the battle's to add (booster_fifth), not the row's
+            shown = b.rolls(a, d, mv)[-1]
+            if want[keyed] != want[bare]:
+                changed.add(it)
+            if shown != want[keyed]:
+                bad.append(f"{it}: {a.species}'s {mv.name} into {d.species} {shown}, the calculator {want[keyed]}")
+        if items[1] == "Rindo Berry":
+            eats, leaf = b.p.mons[1], next((f, mv) for f in b.b.mons for mv in f.moves if mv.type == "Grass" and mv.power > 1)
+            foe, mv = leaf
+            held, seen = b.damage(foe, eats, mv, roll=15), b.damage(foe, eats, mv, roll=15, ai_view=True)
+            eats.item = None
+            gone = b.damage(foe, eats, mv, roll=15)
+            if not (abs(held * 2 - gone) <= 2 and abs(seen - gone) <= 2):
+                bad.append(f"Rindo Berry: {held} held, {gone} eaten, {seen} as the AI reckons it")
+    # Mars's Purugly has Knock Off: the Eviolite gone, the hit is the bare Machoke's.
+    mars = next(f for f in bdata.fights()["fights"] if f["key"] == "mars_1")
+    hit = {}
+    for it in ("Eviolite", None):
+        b = battle([it, None, None], mars)[4]
+        m, foe = b.p.mons[0], next(f for f in b.b.mons if f.species == "Purugly")
+        mv = next(x for x in foe.moves if x.name == "Knock Off")
+        hit[it] = b.damage(foe, m, mv, roll=15)
+        if it:
+            m.item = None
+            fs.mark_unheld(b, m)
+            hit["lost"] = b.damage(foe, m, mv, roll=15)
+    if not hit["Eviolite"] < hit["lost"] == hit[None]:
+        bad.append(f"Knock Off into an Eviolite holder: {hit}")
+    results.append(("an item the player's Pokemon really hold counts in the damage, as the calculator has it",
+                    not bad and len(changed) >= 6, "; ".join(bad[:2]) or f"{sorted(changed)}"))
+
+
 def refused(worker, req):
     try:
         worker.handle(req)
@@ -875,6 +953,7 @@ def main():
         check_hidden_and_level(results)
         check_setup_screen(results)
         check_rising_damage(results)
+        check_held_items(results)
         check_spent_item(results)
         check_trade(results)
     finally:

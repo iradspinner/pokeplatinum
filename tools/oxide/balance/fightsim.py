@@ -1317,6 +1317,8 @@ class Battle:
         if crit:
             a, d = max(a, 0), min(d, 0)
         mult = stage_mult(a) / stage_mult(d) * state_mult(self, att, dfn, mv)
+        if ai_view and dfn.side == "p" and berry_works(self, dfn, resist_berry(self, dfn, mv)):
+            mult *= 2            # the estimate knows no resist Berry (BattleSystem_CalcMoveDamage), the row does
         if mv.cat == "Physical" and att.status == "brn" and att.ability != "Guts":
             mult *= 0.5
         if att.ability == "Guts" and att.status:
@@ -6587,7 +6589,7 @@ def flail_power(mon):
 
 def _row_item(b, mon):
     """The item mon's calculator rows were made with (the player's rows are
-    item-free). A key with no "#" is its own record's, so it is split only
+    item-free, but for player_row_item's). A key with no "#" is its own record's, so it is split only
     when it has one."""
     k = mon.key
     return (b.st["pokemon"].get(k.split("#")[0] if "#" in k else k) or {}).get("item")
@@ -6649,6 +6651,29 @@ def row_item(item):
     the ROW_NEUTRAL_ITEMS."""
     return bool(item) and not item.endswith("Berry") and item not in ROW_NEUTRAL_ITEMS \
         and _compact(item) in row_items()
+
+
+# The items only a row can count for the player's Pokemon: they change the
+# damage it deals or takes and nothing else the battle would then count a
+# second time. A type booster and a Plate are the battle's to add
+# (booster_fifth, plate_key), as are the Speed items (Battle.speed) and the
+# Air Balloon (balloon_floats).
+PLAYER_ROW_ITEMS = frozenset({
+    "Eviolite", "Assault Vest", "Expert Belt", "Muscle Band", "Wise Glasses", "Light Ball", "Thick Club",
+    "Deep Sea Tooth", "Deep Sea Scale", "Metal Powder", "Soul Dew", "Life Orb", "Choice Band", "Choice Specs",
+}) | frozenset(RESIST_BERRY)
+
+
+def player_row_item(item):
+    """The item the rows of one of the player's Pokemon are made with, for a
+    party that says what it really holds (a record's "holds", from the
+    Battle tab and the Calc tab's View %): the item itself where only a row
+    can count it (PLAYER_ROW_ITEMS), else None. The readings hand their
+    items out per team and name none here, so their rows stay item-free.
+    Until 2026-12-28 no such item changed any damage: an Eviolite holder
+    was shown taking half as much again as it does (Ian approved the fix on
+    2026-12-27)."""
+    return item if item in PLAYER_ROW_ITEMS else None
 
 
 def item_key(b, mon):
@@ -11137,8 +11162,9 @@ def prepare(split, parties, weather=None, trick_room=False, cap=None, partners=(
         if given_side is not None and p.get("ability") and p["ability"] not in NO_WEATHER_ABILITY:
             regular = [p["ability"]]
         # Rows without the player's item: items are handed out per team and
-        # applied here (assign_items, Battle.damage).
-        pokemon[f"p{i}"] = dict(p, moves=mv, item=None, ability=regular[0] if regular else WEATHER_STAND_IN)
+        # applied here (assign_items, Battle.damage), but for what a given
+        # party really holds and only a row can count (player_row_item).
+        pokemon[f"p{i}"] = dict(p, moves=mv, item=player_row_item(p.get("holds")), ability=regular[0] if regular else WEATHER_STAND_IN)
         moves[f"p{i}"] = mv
         variants[f"p{i}"] = [f"p{i}"]
         if len(regular) > 1:
@@ -11650,14 +11676,19 @@ def prepare(split, parties, weather=None, trick_room=False, cap=None, partners=(
     # partner's Knock Off, Thief, Covet, Trick or Switcheroo, Pickpocket or
     # Magician, or the Pokemon's own Fling or Trick) and that its rows read (row_item): a twin with
     # no item ("<key>#ni"), rowed both ways in every weather against every
-    # foe, which the battle reads once the item is gone (mark_unheld).
+    # foe, which the battle reads once the item is gone (mark_unheld). The
+    # same for an item the player's own rows are made with (player_row_item).
     item_twin = {}
-    takers = any(move(m).effect in TAKES_ITEM for k in pkeys + qkeys for m in moves[k]) \
-        or any(pokemon[k].get("ability") in TAKING_ABILITIES for k in pkeys + qkeys)
-    for k in bkeys:
+
+    def takers(side):
+        return any(move(m).effect in TAKES_ITEM for k in side for m in moves[k]) \
+            or any(pokemon[k].get("ability") in TAKING_ABILITIES for k in side)
+    ours_take, theirs_take = takers(pkeys + qkeys), takers(bkeys)
+    for k in bkeys + pkeys:
         if not row_item(pokemon[k].get("item")):
             continue
-        if not takers and not any(move(m).effect in ("FLING", "SWITCH_HELD_ITEMS") for m in moves[k]):
+        taken = theirs_take if k in pkeys else ours_take
+        if not taken and not any(move(m).effect in ("FLING", "SWITCH_HELD_ITEMS") for m in moves[k]):
             continue
         t = f"{k}#ni"
         pokemon[t] = dict(pokemon[k], item=None)
@@ -11665,11 +11696,11 @@ def prepare(split, parties, weather=None, trick_room=False, cap=None, partners=(
             pokemon[t]["species"] = "Arceus"     # its Plate flung, an Arceus is Normal again (plate_form)
         item_twin[k] = t
         for w in weathers:
-            for d in pkeys + qkeys:
-                got = with_borrowed(k, party_hits(k))
+            for d in (bkeys if k in pkeys else pkeys + qkeys):
+                got = all_hits(k)
                 if got:
                     pairs.append([t, d, got, w])
-                got = with_borrowed(d, hits(d))
+                got = all_hits(d)
                 if got:
                     pairs.append([d, t, got, w])
     # Meloetta's Pirouette form, which Relic Song turns it into and out of

@@ -132,7 +132,8 @@ def position(req):
         raise lt.Refused("the trainer's Pokemon has no moves")
     his["sub_index"] = slot
     party = [his if i == slot else m for i, m in enumerate(fight["party"])]
-    mine = dict(mine, constant=lt.species_constant(mine["species"]), how="plan", fill=False, label=mine["species"])
+    mine = dict(mine, constant=lt.species_constant(mine["species"]), how="plan", fill=False, label=mine["species"],
+                holds=mine["item"])
     weather = WEATHER.get(field.get("weather") or "")
 
     key = repr((mine, party, weather, fight["split"], fight["flags"]))
