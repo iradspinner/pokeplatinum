@@ -8,7 +8,10 @@ description: How a thread on Ian's PC lands a finished branch on `oxide`. Covers
 Nothing is pushed to `oxide` by hand: `merge-branch.sh` lands every branch, run
 by a thread on Ian's PC (in `~/pokeplatinum` inside WSL), one landing at a
 time, and only on Ian's yes for that work, which counts wherever in the project
-he gave it (Ian, 2026-12-24). A commit that only writes down his ruling carries
+he gave it (Ian, 2026-12-24). A landing that leaves the ROM byte for byte the
+same needs no yes once its checks pass (Ian, 2026-12-27), unless it touches a
+rule file or his saves: send the project chat its commit, and the next morning
+report lists it. A commit that only writes down his ruling carries
 its yes with it (Ian, 2026-12-26): fold it into that day's next landing, once
 you have checked that the diff touches only rules, docs and skills and says no
 more than the words it cites. A cloud thread cannot land, since the base ROM is
