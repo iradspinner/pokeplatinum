@@ -6,6 +6,9 @@ A block that mixed finished and open items is kept whole, so each finished item 
 
 ## From the top of the tracker
 
+- 2026-12-26, closed when it landed (`oxide` at 530a8da31) and went live in Ian's OxiDex the same day. It read:
+- [ ] **Only trainers the player can fight, and a Test Trainer** (Ian, 2026-12-26): the OxiDex's searches and its calculator offer the 565 trainers the player can battle before the Hall of Fame, not all 928 files, and the Trainers tab opens with a trainer outside the game whose team he edits to try ideas (`line-tester.md`). Built and checked in the cloud on `claude/project-thread-lla9rw`; approved by Ian on 2026-12-26, and lands with the weather labels (`fightweather.py`).
+
 - 2026-12-24, closed when the tab landed (`oxide` at 8f0f22e6a) and went live in Ian's OxiDex the same day. It read:
 - [x] **Gligar off Oreburgh Gate** (encounter track, Ian's question of 2026-12-24 on the Likelihood tab's guarantees): on `claude/project-thread-rkfebz`, approved by Ian the same day ("A is good to go, and build and land"). Its 1% slot in the passage becomes Bonsly, so Gligar starts at its home, Route 206. A run set on Gligar had it 87% of the time by Roark (one Repel, a level 8 lead, Purrloin caught first), and over three rolled boxes it took Roark from 3.6 deaths to 2.6 (Abra 2.6, Onix 1.9, both common anyway through Jubilife City and the Oreburgh Mine). The other eleven two-line top rungs of Roark's split stay as they are, his choice.
 - [x] **The OxiDex's Likelihood tab** (Ian, 2026-12-24: "let's go ahead and add this to the Oxidex for reference"): built on `claude/project-thread-rkfebz`, to land and go live in his OxiDex. How likely a run is to have each family by each split, for three kinds of player, and which come together ([encounter-tool-visual-design.md](encounter-tool-visual-design.md), section 7b).

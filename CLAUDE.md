@@ -102,6 +102,9 @@ changes (Ian, 2026-12-24); `--full` runs them all, as for the alpha ROM. The
 `land-branch` skill has the steps, and `docs/oxide/restart-checks.md` shows
 what a clean gate looks like.
 
+A landing needs Ian's yes, unless the ROM comes out byte for byte the same (Ian,
+2026-12-27). The game, rule files and his saves still ask.
+
 ## Cloud threads
 
 A cloud thread clones `oxide`, builds ROMs (the first `make rom` fetches the

@@ -75,6 +75,21 @@ def the_catches():
     check("a run rolls the same twice", a.catches == b.catches)
 
 
+def a_trainers_gift():
+    """Darach's egg and Thorton's rental, to a run that beat them and to one
+    that walked past."""
+    held = lambda run, n: {a for a, _c in run.living(n)}
+    ran, wrong = w.Run(1, True), []
+    for area, n in w.prizes_of().items():
+        wrong += [area] * (area in held(ran, n) or area not in held(ran, n + 1))
+        ran.past.add(n)
+        ran = w.Run.of(json.loads(json.dumps(ran.state())))
+        wrong += [area] * (area in held(ran, len(w.fights()) - 1))
+    check("a Pokemon a trainer hands over comes after that fight, and never to a run that walked past it",
+          not wrong and {a: w.fights()[n]["slug"] for a, n in w.prizes_of().items()}
+          == {"Pokémon Mansion": "darach", "Ironworks Hall": "thorton"}, str(wrong))
+
+
 def the_spins():
     wrong, spun = [], 0
     n = next(n for n, f in enumerate(w.fights()) if f["slug"] == "wake")
@@ -123,6 +138,31 @@ def a_used_up_tm():
           got["picks"][0] == ["Surf", "Peck", "Leer", "Tackle"] and got["by_machine"] == {"Surf": "TM1"} and got["rows"] == "bare", str(got))
     check("a version with every TM in reach is played as it is, and one with none is not played",
           w.in_reach(full, plain, 0, lambda it: True) is full and w.in_reach(full, plain, 0, lambda it: False) is None)
+
+
+def a_better_player():
+    keeps = sorted(r.keeps for r in w.rolled(range(1, 17), least=.5))
+    check("runs told to lose from half to all of it are spread evenly between",
+          keeps[0] >= .5 and keeps[-1] < 1 and max(b - a for a, b in zip(keeps, keeps[1:])) < .06, f"{keeps}")
+    check("and lose all of it unless told", {r.keeps for r in w.rolled(range(1, 5))} == {1.0})
+    places, died, lost = ["a", "b", "c", "d", "e", "f"], 0, 0
+    many = w.rolled(range(1, 401), least=.5)
+    for r in many:
+        r.keeps = .5
+        x = {"fight": "test", "won": False, "tries": 3, "six": [{"area": a} for a in places], "fell": ["b", "d"], "to": ["X", "Y"],
+             "spread": {0: 12, 2: 6, "lost": 6}, "mean": {"won": .75, "faints": 2.0, "clean": .5}, "faints": {"B|X": 10},
+             "work": [{"fell": .4} for _ in places], "did": [{"fell": 1.0} if a in "bd" else {} for a in places],
+             "without": [None, {"faints": 1.0, "won": .2}]}
+        w.let_off(r, x, ["d", "b"], True)
+        died, lost = died + len(x["fell"]), lost + (not x["won"])
+        left = [a for a, d in zip(places, x["did"]) if d]
+        if not (set(x["fell"]) == set(left) and x["to"] == [k for a, k in (("d", "X"), ("b", "Y")) if a in left]):
+            check("each faint let off is taken out everywhere", False, str(x))
+    check("one who keeps half loses half: the faints, and the lost fights", abs(died / 800 - .5) < .06 and abs(lost / 400 - .5) < .08,
+          f"{died} of 800, {lost} of 400")
+    check("and so do the averages, over as many goes", abs(sum(x["spread"].values()) - 24) < .01 and x["spread"]["lost"] == 3
+          and x["mean"]["won"] == .875 and x["mean"]["faints"] == 1 and x["work"][0]["fell"] == .2 and x["without"][1]["faints"] == .5,
+          f"{x['spread']} {x['mean']}")
 
 
 def a_short_play():
@@ -185,12 +225,59 @@ def a_short_play():
               str([(x["planned"], x["how"], x["off"]) for x in hard]))
 
 
+def a_gauntlet():
+    """One six for the whole of it: picked with every fight in mind, and what
+    falls is out of the rest."""
+    met, real = [], {k: getattr(m, k) for m, k in ((w, "make_again"), (w.pick, "_shared_search"), (w.plfast, "opening"),
+                                                  (w.plfast, "best_lead"), (w.plfast, "read_one"))}
+    # Three fights: the first costs whoever stands first, the second is won only on even dice, the third is free.
+    w.make_again = lambda st, setup, stay: types.SimpleNamespace(team=[setup.team[i] for i in stay])
+    w.pick._shared_search = lambda st, now, seed: (st, None, (st, now.team))
+    w.plfast.opening = lambda s, team, keys, flags, i: i
+    w.plfast.best_lead = lambda search, starts, looks: 0
+
+    def read_one(search, start, seed):
+        n, team = search
+        met.append((n, tuple(team)))
+        return {"won": n != 2 or (seed - 101) % 2 == 0, "left": [(0 if n == 1 and i == 0 else 9,) for i in range(len(team))]}
+    w.plfast.read_one = read_one
+    try:
+        rows, _hints = w.through((types.SimpleNamespace(team=list("abcdef")), [10, 11], {}), [1, 2, 3], lambda n: (n, None, None))
+    finally:
+        for m, k in ((w, "make_again"), (w.pick, "_shared_search"), (w.plfast, "opening"), (w.plfast, "best_lead"), (w.plfast, "read_one")):
+            setattr(m, k, real[k])
+    check("a gauntlet is raced through all its fights, without those who fell, and ends where it is lost",
+          met == [(1, tuple("abcdef"))] * 2 + [(2, tuple("bcdef"))] * 2 + [(3, tuple("bcdef"))] and
+          [r[1:3] for r in rows] == [(True, 1), (False, 1)] and rows[0][0] > rows[1][0], str(rows))
+    ns = next([n for n in ns if w.fights()[n]["single"]] for leg, ns in w.legs() if leg == w.fights()[ns[0]]["section"])
+    slugs = [w.fights()[n]["slug"] for n in ns]
+    with tempfile.TemporaryDirectory() as tmp:
+        w.OUT, w.MEASURE["ordinary"] = tmp, 4
+        w.GAUNTLET = dict(w.RACE["ordinary"], top=4)
+        w.papers([1, 2], os.cpu_count(), slugs)
+        w.play("g", [1, 2], "careful", only=slugs)
+        with open(os.path.join(tmp, "g", "lines.jsonl")) as fh:
+            lines = [json.loads(x) for x in fh if not json.loads(x).get("judged")]
+        w._JOB["paper"] = {n: w.kept(n) for n in ns}
+        run = w.Run(1, True)
+        _k, _st, rows = w.on_paper(run, ns[-1], ns, False)
+        alone = [w.on_paper(run, n, [n], False)[2].shape[1] for n in ns]
+    check("its six is weighed on paper against every fight of it", rows.shape[1] == sum(alone), f"{alone}, {rows.shape[1]}")
+    six = lambda x: {m["area"] for m in x["six"]}
+    pairs = [(a, b) for a, b in zip(lines, lines[1:]) if a["run"] == b["run"]]
+    check("and the same six goes on, less the fallen", pairs and all(six(b) == six(a) - set(a["fell"]) for a, b in pairs),
+          f"{len(pairs)} times")
+
+
 if __name__ == "__main__":
     the_fights()
     the_catches()
+    a_trainers_gift()
     the_spins()
     what_is_spent()
     a_used_up_tm()
+    a_better_player()
     a_short_play()
+    a_gauntlet()
     print(f"{sum(RESULTS)}/{len(RESULTS)} passed")
     sys.exit(0 if all(RESULTS) else 1)

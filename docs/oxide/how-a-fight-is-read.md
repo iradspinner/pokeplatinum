@@ -57,6 +57,11 @@ boss the scorer picks its own six and moves from the box:
 - The last whole reading's six stands beside the new ones with the player that
   practised it, and only a player that does better takes its place. Nothing
   short of practice shows how good a six is, so a good one is kept once found.
+- A six binds its catches for the bosses after it: a Pokemon it evolved stays
+  evolved. So a box offers nothing that would cost a later boss the six the last
+  reading has for it, and offers that six even where no rule above brings one of
+  its members. The price is that a better six is passed over where it would take
+  from a later one.
 - Moves, held items and the lead are chosen by play. At positions the six
   really reaches, each move a member could know is tried for a turn, and the
   promising sets play whole fights against the set as it stands. A change stays
