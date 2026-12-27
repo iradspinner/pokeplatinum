@@ -10,6 +10,20 @@
     "double_battle": false,
     "party": [
         {
+            "species": "SPECIES_CARBINK",
+            "form": 0,
+            "level": 14,
+            "item": "ITEM_PERSIM_BERRY",
+            "moves": [
+                "MOVE_STONE_EDGE"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_BOLD",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
             "species": "SPECIES_DIGLETT",
             "form": 0,
             "level": 13,
@@ -21,24 +35,7 @@
                 "MOVE_SCRATCH"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_NAIVE",
-            "ball_seal": 0,
-            "ability": 3,
-            "gender": null
-        },
-        {
-            "species": "SPECIES_GEODUDE",
-            "form": 0,
-            "level": 13,
-            "item": "ITEM_ORAN_BERRY",
-            "moves": [
-                "MOVE_ROCK_THROW",
-                "MOVE_ROLLOUT",
-                "MOVE_MUD_SLAP",
-                "MOVE_ROCK_POLISH"
-            ],
-            "iv_scale": 200,
-            "nature": "NATURE_IMPISH",
+            "nature": "NATURE_JOLLY",
             "ball_seal": 0,
             "ability": 2,
             "gender": null
@@ -55,7 +52,7 @@
                 "MOVE_SPITE"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_MILD",
+            "nature": "NATURE_CALM",
             "ball_seal": 0,
             "ability": 1,
             "gender": null
@@ -73,7 +70,7 @@
             "iv_scale": 200,
             "nature": "NATURE_QUIET",
             "ball_seal": 0,
-            "ability": 1,
+            "ability": 3,
             "gender": null
         },
         {
@@ -87,7 +84,7 @@
                 "MOVE_SCREECH"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_LONELY",
+            "nature": "NATURE_ADAMANT",
             "ball_seal": 0,
             "ability": 1,
             "gender": null
