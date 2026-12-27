@@ -28,6 +28,7 @@ import tempfile
 
 from ..balance import fightsim as fs
 from ..balance import kept_boxes
+from ..balance import perfectline
 from ..balance import plplan
 from ..balance import plteam
 from . import calcodds
@@ -756,6 +757,94 @@ def check_rising_damage(results):
                     and row["note"] == "all 3 hits", f"{row['rolls'][0]}-{row['rolls'][-1]}, {row['note']}"))
 
 
+# The moves whose damage hangs on the battle's state, each with a state that
+# doubles its power (None: nothing does, and its damage is set outright).
+STATE_MOVES = [
+    ("Infernal Parade", "the target burned", lambda u, t: setattr(t, "status", "brn")),
+    ("Hex", "the target paralysed", lambda u, t: setattr(t, "status", "par")),
+    ("Venoshock", "the target poisoned", lambda u, t: setattr(t, "status", "psn")),
+    ("Barb Barrage", "the target badly poisoned", lambda u, t: setattr(t, "status", "tox")),
+    ("Wake-Up Slap", "the target asleep", lambda u, t: (setattr(t, "status", "slp"), setattr(t, "sleep", 2))),
+    ("Smelling Salts", "the target paralysed", lambda u, t: setattr(t, "status", "par")),
+    ("Facade", "its user poisoned", lambda u, t: setattr(u, "status", "psn")),
+    ("Brine", "the target at half its HP", lambda u, t: setattr(t, "hp", t.maxhp // 2)),
+    ("Acrobatics", "its user holding nothing", lambda u, t: setattr(u, "item", None)),
+    ("Stomp", "the target minimized", lambda u, t: setattr(t, "minimized", True)),
+    ("Night Shade", None, None), ("Sonic Boom", None, None), ("Dragon Rage", None, None), ("Beat Up", None, None)]
+
+
+class TopRoll(perfectline.RunDice):
+    """Every hit lands at its top roll and nothing by chance happens."""
+
+    def bad(self, kind, p):
+        return p >= 1
+
+    def good(self, p, kind=None):
+        return kind != "crit" and p >= 0.5
+
+    def roll(self, top):
+        return 15
+
+    def pick_weighted(self, items, weights):
+        return items[0]
+
+
+def check_table_states(results):
+    """The damage table shows what the turn deals as things stand: Ian burned
+    Hesperid's Sudowoodo on 2026-12-27 and Infernal Parade's damage did not
+    move, though the turn doubled it. Each move of STATE_MOVES plain, in the
+    state that doubles it, and with both sides' stages up; then the moves the
+    turn itself decides, whose second figure is what the turn deals."""
+    names = [m for m, _w, _f in STATE_MOVES] + ["Payback", "Revenge", "Assurance", "Bolt Beak", "Pursuit"]
+    s = setup()
+    s["records"][0]["moves"] = names
+    s["moves"][0] = None
+    root = lt.Line(s).nodes[0].b
+
+    def turn(change, name, first=True):
+        """(the table's row, the damage the turn deals) with the state set."""
+        b = perfectline.clone_battle(root)
+        u, t = b.p.cur(), b.b.cur()
+        u.moves, u.item = [fs.move(n) for n in names], "Leftovers"
+        u.pp = {m.name: 10 for m in u.moves}
+        t.item, t.maxhp, t.hp = None, 2000, 2000
+        t.types = ["Water"]                      # nothing here is immune to it, a Ghost move included
+        if change:
+            change(u, t)
+        mv = u.moves[names.index(name)]
+        row = next(r for r in lt.damage_rows(b, u, t) if r["move"] == mv.name)
+        b.rng = random.Random(1)
+        b.dice, before = TopRoll(b.rng), t.hp
+        perfectline.attack(b, u, mv, t, first)
+        return row, before - t.hp
+
+    def raised(u, t):
+        for m in (u, t):
+            m.stages.update({"atk": 1, "def": 2, "spa": 1, "spd": 2})
+    bad = []
+    for name, when, state in STATE_MOVES:
+        row, dealt = turn(None, name)
+        if row["rolls"][-1] != dealt or not dealt:
+            bad.append(f"{name}: {row['rolls'][-1]}, the turn deals {dealt}")
+        for words, change in ((when, state), ("stages up", raised)):
+            if change:
+                got, hit = turn(change, name)
+                if got["rolls"][-1] != hit or (words == when and not hit > dealt):
+                    bad.append(f"{name}, {words}: {got['rolls'][-1]}, the turn deals {hit}")
+    results.append(("the damage table doubles a move as the turn does, and leaves set damage alone", not bad, "; ".join(bad[:3])))
+
+    bad = []
+    hurt = {"Revenge": lambda u, t: setattr(u, "hit_this_turn", ("Physical", 5)),
+            "Assurance": lambda u, t: setattr(t, "hurt_this_turn", True),
+            "Pursuit": lambda u, t: setattr(u, "pursuing", True)}
+    for name in ("Payback", "Revenge", "Assurance", "Bolt Beak", "Pursuit"):
+        row, _hit = turn(None, name)
+        _row, dealt = turn(hurt.get(name), name, first=name != "Payback")
+        if (row["later"] or {"rolls": [0]})["rolls"][-1] != dealt or row["rolls"][-1] * 2 < dealt - 1:
+            bad.append(f"{name}: {row['later']}, the turn deals {dealt}")
+    results.append(("a move the turn decides shows its doubled damage and when", not bad, "; ".join(bad[:3])))
+
+
 def check_held_items(results):
     """What the player's Pokemon really hold counts in the Battle tab's
     damage (Ian approved the fix on 2026-12-27; an Eviolite holder was shown
@@ -953,6 +1042,7 @@ def main():
         check_hidden_and_level(results)
         check_setup_screen(results)
         check_rising_damage(results)
+        check_table_states(results)
         check_held_items(results)
         check_spent_item(results)
         check_trade(results)
