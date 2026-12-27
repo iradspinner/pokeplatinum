@@ -10,15 +10,28 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_JOLTIK",
+            "species": "SPECIES_VULPIX",
             "form": 0,
-            "level": 17,
-            "item": "ITEM_MAGNET",
+            "level": 18,
+            "item": "ITEM_EVIOLITE",
             "moves": [
-                "MOVE_ELECTROWEB",
-                "MOVE_THUNDER_WAVE",
-                "MOVE_CHARGE_BEAM",
-                "MOVE_GIGA_DRAIN"
+                "MOVE_OVERHEAT",
+                "MOVE_ENERGY_BALL"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_TIMID",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_GROVYLE",
+            "form": 0,
+            "level": 18,
+            "item": "ITEM_MIRACLE_SEED",
+            "moves": [
+                "MOVE_LEAF_STORM",
+                "MOVE_DRAGON_BREATH"
             ],
             "iv_scale": 200,
             "nature": "NATURE_HASTY",
@@ -27,20 +40,18 @@
             "gender": null
         },
         {
-            "species": "SPECIES_SPINARAK",
+            "species": "SPECIES_MACHOP",
             "form": 0,
-            "level": 17,
-            "item": "ITEM_POISON_BARB",
+            "level": 18,
+            "item": "ITEM_BLACK_BELT",
             "moves": [
-                "MOVE_SKITTER_SMACK",
-                "MOVE_SUCKER_PUNCH",
-                "MOVE_POISON_STING",
-                "MOVE_SCARY_FACE"
+                "MOVE_SUPERPOWER",
+                "MOVE_KNOCK_OFF"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_LONELY",
+            "nature": "NATURE_ADAMANT",
             "ball_seal": 0,
-            "ability": 3,
+            "ability": 1,
             "gender": null
         },
         {
@@ -55,26 +66,9 @@
                 "MOVE_SUPERSONIC"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_QUIET",
+            "nature": "NATURE_MODEST",
             "ball_seal": 0,
-            "ability": 2,
-            "gender": null
-        },
-        {
-            "species": "SPECIES_VOLTORB",
-            "form": 0,
-            "level": 18,
-            "item": "ITEM_SHUCA_BERRY",
-            "moves": [
-                "MOVE_SPARK",
-                "MOVE_SONIC_BOOM",
-                "MOVE_LIGHT_SCREEN",
-                "MOVE_TAUNT"
-            ],
-            "iv_scale": 200,
-            "nature": "NATURE_TIMID",
-            "ball_seal": 0,
-            "ability": 2,
+            "ability": 1,
             "gender": null
         }
     ],
@@ -82,8 +76,9 @@
         {
             "type": "TRMSG_PRE_BATTLE",
             "en_US": [
-                "Oi! This is no fun and games!\n",
-                "This is proper work, I tell you!\r"
+                "Oi! This is proper work, I tell you!\r",
+                "I don’t hold anything back.\n",
+                "Neither do they!\r"
             ]
         },
         {
