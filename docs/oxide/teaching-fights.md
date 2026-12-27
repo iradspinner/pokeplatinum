@@ -47,7 +47,7 @@ Then each of the nine was played from start to finish in the self-playing kit, 1
 | Andrew | 1.3, 2.0 | 0.4, 0.4 |
 | All nine | 7.6, 16.8 | 1.7, 5.7 |
 
-285 of the 288 were won. The three losses were all to Curtis, by two sixes with nothing that shrugs off Elekid's Thunder Punch.
+285 of the 288 were won. The three losses were all to Curtis, by two of the 16 sixes: one lost four Pokemon to Elekid's Thunder Punch, the other put Rhyhorn, Scorbunny and Krabby in front of Phanpy and had nothing healthy left for Drifloon. With Shock Wave and Charge Beam on Elekid and no Thunder Punch, the same sixes lost 1.2 and 0.4 Pokemon to Curtis instead of 1.9 and 1.2, and one of the 32 fights. Whether to make that change is Ian's.
 
 The stretch from Roark to Gardenia was also played as a run, with one box and no second chances, ten times each way: the twelve single battles from Samantha to Andrew. The player who switches got through five times in ten with the old teams and five with the new, and lost 4.3 Pokemon to these six trainers where the old ones cost 0.4. The player who never switches got through once with the old teams and never with the new.
 
