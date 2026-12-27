@@ -57,5 +57,7 @@ words. Then a short post in the thread with the page attached, and a card for
 each choice. A quiet week is a two-line post, with no choice made up to fill
 it.
 
-Tidying the tracker is a tools-and-docs branch, landed on Ian's yes. Record in
-`project-check.md` the day, what was found and what he chose.
+Tidying the tracker is a tools-and-docs branch. It lands without a card if the
+ROM comes out byte for byte the same and no rule file is touched (Ian,
+2026-12-27). Record in `project-check.md` the day, what was found and what he
+chose.
