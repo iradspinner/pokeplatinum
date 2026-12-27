@@ -10,85 +10,52 @@
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_ABRA",
+            "species": "SPECIES_MILTANK",
             "form": 0,
-            "level": 15,
-            "item": "ITEM_TWISTEDSPOON",
+            "level": 16,
+            "item": "ITEM_LEFTOVERS",
             "moves": [
-                "MOVE_CHARGE_BEAM",
-                "MOVE_STORED_POWER",
-                "MOVE_CALM_MIND",
-                "MOVE_ENCORE"
+                "MOVE_MILK_DRINK",
+                "MOVE_ROLLOUT",
+                "MOVE_STOMP",
+                "MOVE_DEFENSE_CURL"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_TIMID",
+            "nature": "NATURE_JOLLY",
             "ball_seal": 0,
             "ability": 1,
             "gender": null
         },
         {
-            "species": "SPECIES_BUDEW",
+            "species": "SPECIES_GLIGAR",
             "form": 0,
             "level": 16,
-            "item": "ITEM_BIG_ROOT",
+            "item": "ITEM_SHARP_BEAK",
             "moves": [
-                "MOVE_STUN_SPORE",
-                "MOVE_MEGA_DRAIN",
-                "MOVE_CLEAR_SMOG",
-                "MOVE_CONFUSION"
-            ],
-            "iv_scale": 200,
-            "nature": "NATURE_CALM",
-            "ball_seal": 0,
-            "ability": 1,
-            "gender": null
-        },
-        {
-            "species": "SPECIES_VULPIX",
-            "form": 0,
-            "level": 16,
-            "item": "ITEM_SPELL_TAG",
-            "moves": [
-                "MOVE_WILL_O_WISP",
-                "MOVE_HEX",
-                "MOVE_INCINERATE",
+                "MOVE_ROOST",
+                "MOVE_DUAL_WINGBEAT",
+                "MOVE_KNOCK_OFF",
                 "MOVE_QUICK_ATTACK"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_GENTLE",
+            "nature": "NATURE_IMPISH",
             "ball_seal": 0,
-            "ability": 1,
+            "ability": 3,
             "gender": null
         },
         {
-            "species": "SPECIES_FLABEBE",
-            "form": 0,
-            "level": 16,
-            "item": "ITEM_FAIRY_FEATHER",
-            "moves": [
-                "MOVE_FAIRY_WIND",
-                "MOVE_MEGA_DRAIN",
-                "MOVE_TEARFUL_LOOK"
-            ],
-            "iv_scale": 200,
-            "nature": "NATURE_BASHFUL",
-            "ball_seal": 0,
-            "ability": 1,
-            "gender": null
-        },
-        {
-            "species": "SPECIES_SHELLOS",
+            "species": "SPECIES_CORSOLA",
             "form": 0,
             "level": 17,
-            "item": "ITEM_RINDO_BERRY",
+            "item": "ITEM_SHELL_BELL",
             "moves": [
+                "MOVE_RECOVER",
+                "MOVE_ANCIENT_POWER",
                 "MOVE_WATER_PULSE",
-                "MOVE_MUD_BOMB",
-                "MOVE_YAWN",
-                "MOVE_HARDEN"
+                "MOVE_ICY_WIND"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_CAREFUL",
+            "nature": "NATURE_CALM",
             "ball_seal": 0,
             "ability": 1,
             "gender": null
@@ -98,15 +65,15 @@
         {
             "type": "TRMSG_PRE_BATTLE",
             "en_US": [
-                "May I please trouble you for a\n",
-                "battle?\r"
+                "May I trouble you for a battle?\n",
+                "Do keep up!\r"
             ]
         },
         {
             "type": "TRMSG_DEFEAT",
             "en_US": [
-                "Oh...\n",
-                "You’re so strong...\n"
+                "Oh, boo!\n",
+                "We were only getting started!\n"
             ]
         },
         {

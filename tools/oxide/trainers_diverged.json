@@ -1333,7 +1333,8 @@
     "party": "edited in the OxiDex team builder, 2026-10-31; then the never-used Pokemon on required trainers (Ian, 2026-12-24, docs/oxide/unused-pokemon.md)"
   },
   "lass_samantha": {
-    "party": "edited in the OxiDex team builder, 2026-10-30; then the never-used Pokemon on required trainers (Ian, 2026-12-24, docs/oxide/unused-pokemon.md)"
+    "party": "the nine teaching fights (Ian, 2026-12-27; docs/oxide/teaching-fights.md)",
+    "messages": "the nine teaching fights (Ian, 2026-12-27; docs/oxide/teaching-fights.md)"
   },
   "lass_sarah": {
     "party": "edited in the OxiDex team builder, 2026-10-30"
