@@ -5,74 +5,70 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT",
-        "AI_FLAG_SETUP_FIRST_TURN"
+        "AI_FLAG_RISKY",
+        "AI_FLAG_PRIORITIZE_EXTREMES"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_EKANS",
+            "species": "SPECIES_MIGHTYENA",
+            "form": 0,
+            "level": 18,
+            "item": "ITEM_SCOPE_LENS",
+            "moves": [
+                "MOVE_SUCKER_PUNCH",
+                "MOVE_ICE_FANG"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_MURKROW",
+            "form": 0,
+            "level": 17,
+            "item": "ITEM_SHARP_BEAK",
+            "moves": [
+                "MOVE_PURSUIT",
+                "MOVE_SUCKER_PUNCH",
+                "MOVE_WING_ATTACK"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_NAUGHTY",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_SABLEYE",
+            "form": 0,
+            "level": 17,
+            "item": "ITEM_SPELL_TAG",
+            "moves": [
+                "MOVE_SUCKER_PUNCH",
+                "MOVE_WILL_O_WISP",
+                "MOVE_SHADOW_CLAW"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_CAREFUL",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_CROAGUNK",
             "form": 0,
             "level": 17,
             "item": "ITEM_BLACK_SLUDGE",
             "moves": [
-                "MOVE_GLARE",
-                "MOVE_BITE",
-                "MOVE_POISON_STING",
-                "MOVE_DISABLE"
-            ],
-            "iv_scale": 200,
-            "nature": "NATURE_IMPISH",
-            "ball_seal": 0,
-            "ability": 1,
-            "gender": null
-        },
-        {
-            "species": "SPECIES_POOCHYENA",
-            "form": 0,
-            "level": 17,
-            "item": "ITEM_SCOPE_LENS",
-            "moves": [
-                "MOVE_BITE",
                 "MOVE_SUCKER_PUNCH",
-                "MOVE_HOWL",
-                "MOVE_TAUNT"
+                "MOVE_PURSUIT",
+                "MOVE_POISON_JAB"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_NAIVE",
-            "ball_seal": 0,
-            "ability": 1,
-            "gender": null
-        },
-        {
-            "species": "SPECIES_HOPPIP",
-            "form": 0,
-            "level": 17,
-            "item": "ITEM_CHESTO_BERRY",
-            "moves": [
-                "MOVE_SLEEP_POWDER",
-                "MOVE_BULLET_SEED",
-                "MOVE_AERIAL_ACE"
-            ],
-            "iv_scale": 200,
-            "nature": "NATURE_CALM",
-            "ball_seal": 0,
-            "ability": 1,
-            "gender": null
-        },
-        {
-            "species": "SPECIES_SALANDIT",
-            "form": 0,
-            "level": 18,
-            "item": "ITEM_SHUCA_BERRY",
-            "moves": [
-                "MOVE_FLAME_BURST",
-                "MOVE_SMOG",
-                "MOVE_VENOM_DRENCH",
-                "MOVE_TAUNT"
-            ],
-            "iv_scale": 200,
-            "nature": "NATURE_HASTY",
+            "nature": "NATURE_LONELY",
             "ball_seal": 0,
             "ability": 1,
             "gender": null
