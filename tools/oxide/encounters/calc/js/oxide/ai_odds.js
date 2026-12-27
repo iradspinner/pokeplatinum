@@ -83,6 +83,7 @@
     if (!tr) return null;
     if (tr.key !== foeKey) { foeKey = tr.key; own = fresh(); answer = null; }
     var foe = side("#p2"), me = side("#p1"), t = turn(foe, me, tr);
+    if (!me.species) return null;
     return { op: "odds", trainer: { tr_id: tr.tr_id, sub_index: tr.sub_index }, foe: foe, player: me, field: field(),
              first_turn: t === "first", just_in: t === "in", bench: own.last.player ? 0 : 5,
              trainer_last: own.last.trainer, spent: foe.moves.filter(function (m) { return own.spent[m]; }) };
@@ -124,7 +125,8 @@
   }
 
   function show(req) {
-    var foe = req && req.foe, note = !req ? "Pick a trainer's Pokemon on the right side for its odds."
+    var foe = req && req.foe, note = !req ? (trainer() ? "Pick the player's Pokemon on the left side for the odds."
+                                            : "Pick a trainer's Pokemon on the right side for its odds.")
       : answer && answer.error ? "No odds: " + answer.error + "." : !answer ? "Working out the odds..." : "";
     var open = panel.find("details").map(function () { return this.open; }).get(), box = panel.empty()[0];
     box.classList.add("oxide-odds");
