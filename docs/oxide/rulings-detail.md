@@ -294,7 +294,9 @@ low accuracy; trainers are welcome to moves like Sing and Zap Cannon (Ian,
 King's Rock, Razor Fang and the like, his own teams' Quick Claws included
 (Ian, 2026-10-06); the evasion items (BrightPowder, Lax Incense) stay
 under the evasion-is-rare rule. A Focus Sash may go on a lead that carries
-the boss's trade (Ian, 2026-10-06). No level-1 Focus Sash and Endeavor sets.
+the boss's trade (Ian, 2026-10-06). No level-1 Focus Sash and Endeavor sets;
+the one exception is the level 5 Rattata of the grunt at the Windworks door, a
+teaching fight Ian saw and approved (Ian, 2026-12-27).
 No overlevelled optional trainers. Every Pokemon on an enemy team holds
 its own item and has its own nature, with no repeats within the team
 (Ian, 2026-10-12). Oxide adds some double battles. An

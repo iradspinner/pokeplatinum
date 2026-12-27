@@ -1198,7 +1198,8 @@
     "party": "edited in the OxiDex team builder, 2026-10-29; then the never-used Pokemon on required trainers (Ian, 2026-12-24, docs/oxide/unused-pokemon.md)"
   },
   "galactic_grunt_valley_windworks_1": {
-    "party": "edited in the OxiDex team builder, 2026-10-30; then the never-used Pokemon on required trainers (Ian, 2026-12-24, docs/oxide/unused-pokemon.md)"
+    "party": "the nine teaching fights (Ian, 2026-12-27; docs/oxide/teaching-fights.md)",
+    "ai_flags": "the nine teaching fights (Ian, 2026-12-27; docs/oxide/teaching-fights.md)"
   },
   "galactic_grunt_valley_windworks_2": {
     "party": "edited in the OxiDex team builder, 2026-10-30; then the never-used Pokemon on required trainers (Ian, 2026-12-24, docs/oxide/unused-pokemon.md)"

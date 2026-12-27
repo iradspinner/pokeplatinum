@@ -5,54 +5,18 @@
     "ai_flags": [
         "AI_FLAG_BASIC",
         "AI_FLAG_EVAL_ATTACK",
-        "AI_FLAG_EXPERT"
+        "AI_FLAG_PRIORITIZE_EXTREMES"
     ],
     "double_battle": false,
     "party": [
         {
-            "species": "SPECIES_KOFFING",
+            "species": "SPECIES_RATTATA",
             "form": 0,
-            "level": 17,
-            "item": "ITEM_BLACK_SLUDGE",
+            "level": 5,
+            "item": "ITEM_FOCUS_SASH",
             "moves": [
-                "MOVE_SMOG",
-                "MOVE_WILL_O_WISP",
-                "MOVE_ASSURANCE",
-                "MOVE_SHOCK_WAVE"
-            ],
-            "iv_scale": 200,
-            "nature": "NATURE_BOLD",
-            "ball_seal": 0,
-            "ability": 1,
-            "gender": null
-        },
-        {
-            "species": "SPECIES_PURRLOIN",
-            "form": 0,
-            "level": 17,
-            "item": "ITEM_AGUAV_BERRY",
-            "moves": [
-                "MOVE_FAKE_OUT",
-                "MOVE_THUNDER_WAVE",
-                "MOVE_FAINT_ATTACK",
-                "MOVE_TORMENT"
-            ],
-            "iv_scale": 200,
-            "nature": "NATURE_NAIVE",
-            "ball_seal": 0,
-            "ability": 2,
-            "gender": null
-        },
-        {
-            "species": "SPECIES_ZIGZAGOON",
-            "form": 0,
-            "level": 17,
-            "item": "ITEM_IAPAPA_BERRY",
-            "moves": [
-                "MOVE_HEADBUTT",
-                "MOVE_PURSUIT",
-                "MOVE_SAND_ATTACK",
-                "MOVE_ICY_WIND"
+                "MOVE_ENDEAVOR",
+                "MOVE_QUICK_ATTACK"
             ],
             "iv_scale": 200,
             "nature": "NATURE_HASTY",
@@ -61,18 +25,69 @@
             "gender": null
         },
         {
-            "species": "SPECIES_GULPIN",
+            "species": "SPECIES_STARAVIA",
             "form": 0,
-            "level": 18,
-            "item": "ITEM_FIGY_BERRY",
+            "level": 17,
+            "item": "ITEM_SHARP_BEAK",
             "moves": [
-                "MOVE_YAWN",
-                "MOVE_SLUDGE",
-                "MOVE_AMNESIA",
-                "MOVE_WATER_PULSE"
+                "MOVE_ENDEAVOR",
+                "MOVE_QUICK_ATTACK",
+                "MOVE_WING_ATTACK",
+                "MOVE_STEEL_WING"
             ],
             "iv_scale": 200,
-            "nature": "NATURE_RELAXED",
+            "nature": "NATURE_JOLLY",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_SNEASEL",
+            "form": 0,
+            "level": 16,
+            "item": "ITEM_SITRUS_BERRY",
+            "moves": [
+                "MOVE_ICE_SHARD",
+                "MOVE_FAINT_ATTACK",
+                "MOVE_QUICK_ATTACK",
+                "MOVE_BRICK_BREAK"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_NAUGHTY",
+            "ball_seal": 0,
+            "ability": 2,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_TYROGUE",
+            "form": 0,
+            "level": 16,
+            "item": "ITEM_BLACK_BELT",
+            "moves": [
+                "MOVE_MACH_PUNCH",
+                "MOVE_BULLET_PUNCH",
+                "MOVE_FAKE_OUT",
+                "MOVE_HI_JUMP_KICK"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_ADAMANT",
+            "ball_seal": 0,
+            "ability": 1,
+            "gender": null
+        },
+        {
+            "species": "SPECIES_BUIZEL",
+            "form": 0,
+            "level": 16,
+            "item": "ITEM_MYSTIC_WATER",
+            "moves": [
+                "MOVE_QUICK_ATTACK",
+                "MOVE_WATER_PULSE",
+                "MOVE_PURSUIT",
+                "MOVE_ICE_PUNCH"
+            ],
+            "iv_scale": 200,
+            "nature": "NATURE_NAIVE",
             "ball_seal": 0,
             "ability": 1,
             "gender": null
