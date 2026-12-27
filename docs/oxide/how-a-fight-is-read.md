@@ -209,7 +209,11 @@ a landing that can change a fight is pushed, `merge-branch.sh` starts the quick
 one, and the landing's report says which bosses moved. The night after, at half
 past two by the PC's clock, a timer searches every box again, starting from the
 last whole reading's sixes (`plgoal3 --start`), and leaves the numbers on a
-branch for the next landing. A boss's number then moves only if the fight
+branch for the next landing. Beside each boss's share won and Pokemon lost, the table
+has its swing (the standard deviation of the Pokemon lost, a lost fight counting
+as six) and its bad day (the average of the worst tenth of fights), so a change
+that makes a fight less predictable shows even where the average stays put (Ian,
+2026-12-27). A boss's number then moves only if the fight
 changed or a better six turned up. A landing that cannot
 reach a fight sets off neither, and a reading that prints nothing for 90 minutes
 is taken for stuck and stopped.
