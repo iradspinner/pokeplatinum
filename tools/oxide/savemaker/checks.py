@@ -719,7 +719,8 @@ def three_off(game):
     pick(game, 2)
     for _ in range(3):
         game.press("b", after=60)
-    game.talk()
+    if not game.free():             # B, since A at the tablet would start it again
+        game.talk(key="b")
     return [("no battle", not game.fought), ("you can walk on", game.free()), ("Riley is not beaten", not game.beaten("TRAINER_RILEY_ROUTE_224")),
             (f"the six are as they were, healed: {health(game)}", all(now == most for _, now, most in health(game)))]
 
