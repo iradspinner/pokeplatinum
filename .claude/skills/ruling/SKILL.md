@@ -101,6 +101,8 @@ A commit that only writes down what Ian ruled needs no second yes to land: his
 words are the yes, and it goes in with that day's next landing (Ian,
 2026-12-26). Keep it to that. Quote his words and their date in the message,
 write no more than he said, and touch only rules, docs and skills. A change to
-the game's data or to a tool, a rule in `test_rulings.py` included, or anything
-you had to work out beyond his words, is a commit of its own and waits for his
-yes. Then ask the project chat to have it landed.
+the game's data, a rule in `test_rulings.py`, or anything you had to work out
+beyond his words, is a commit of its own and waits for his yes. A change to any
+other tool is also a commit of its own, and lands without a card if the ROM
+comes out byte for byte the same (Ian, 2026-12-27). Then ask the project chat to
+have it landed.
