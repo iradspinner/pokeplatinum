@@ -44,9 +44,15 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
   them.
 - **One yes from Ian lands a piece of work** once the checks pass, wherever in
   the project he gave it (Ian, 2026-12-24). His PC no longer asks, so never land
-  without that yes. For a landing that removes content, ask him at once to type
-  "land it once the checks pass" in the landing thread, since his PC refused one.
-  Why: every thread builds on `oxide`, and he plays what is on it.
+  without that yes, except as the next two rules say. For a landing that removes
+  content, ask him at once to type "land it once the checks pass" in the landing
+  thread, since his PC refused one. Why: every thread builds on `oxide`, and he
+  plays what is on it.
+- **A landing that leaves the ROM unchanged needs no card** (Ian, 2026-12-27). It
+  goes in once the checks pass and the ROM comes out byte for byte the same, and
+  the next morning report lists it. The game, rule files and his saves still ask.
+  Why: he took the first option on all seven such cards
+  in two days. Ends if one goes in that he wishes he had been asked about.
 - **A commit that only writes down Ian's ruling needs no second yes** and goes in
   with that day's next landing (Ian, 2026-12-26). His own words are the yes, so
   the commit cites them, and one that also changes the game or a tool still asks.
