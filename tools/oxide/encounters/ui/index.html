@@ -4312,7 +4312,8 @@ function btDamageTable(rows, att, dfn) {
       const lo = r.rolls[0], hi = r.rolls[r.rolls.length - 1];
       const clo = r.crit_rolls[0], chi = r.crit_rolls[r.crit_rolls.length - 1];
       return `<tr><td>${esc(r.move)}${r.priority ? ` <span class="sub">(priority ${r.priority > 0 ? "+" : ""}${r.priority})</span>` : ""}
-        <details><summary>${r.rolls.length} rolls${r.note ? ", " + esc(r.note) : ""}</summary>
+        ${r.later ? `<br><span class="sub">${r.later.rolls[0]}-${r.later.rolls[r.later.rolls.length - 1]} (${r.later.pct[0]}-${r.later.pct[r.later.pct.length - 1]}%) ${esc(r.later.when)}</span>` : ""}
+        <details><summary>${r.rolls.length} roll${r.rolls.length === 1 ? "" : "s"}${r.note ? ", " + esc(r.note) : ""}</summary>
         <div class="btrolls">${r.rolls.map((d, i) => `${d} (${r.pct[i]}%)`).join(" ")}<br>critical (${btPct(r.crit_rate)}): ${r.crit_rolls.map((d, i) => `${d} (${r.crit_pct[i]}%)`).join(" ")}</div></details></td>
         <td class="num">${lo}-${hi}</td><td class="num">${r.pct[0]}-${r.pct[r.pct.length - 1]}%</td>
         <td class="num">${clo}-${chi} <span class="sub">${btPct(r.crit_rate)}</span></td>

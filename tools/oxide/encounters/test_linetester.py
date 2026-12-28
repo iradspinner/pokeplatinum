@@ -28,8 +28,10 @@ import tempfile
 
 from ..balance import fightsim as fs
 from ..balance import kept_boxes
+from ..balance import perfectline
 from ..balance import plplan
 from ..balance import plteam
+from . import calcodds
 from . import linetester as lt
 
 SIX = [("SPECIES_TSAREENA", ["Razor Leaf", "Rapid Spin", "Double Kick", "Taunt"]),
@@ -463,6 +465,58 @@ def check_calc_route(results, line):
                     f"{len(rivals)} fights with variants"))
 
 
+def check_calc_odds(results, line):
+    """The Calc tab's View % (calcodds.py): at the opening of the test line it
+    gives the Battle tab's own odds, and it moves with what the page changes.
+    Gardenia's Solrock against a Golbat pins what upstream's evaluator never
+    read: a spent move, HP and Speed."""
+    from ..balance import data as bdata
+    gardenia = next(f for f in bdata.fights()["fights"] if f["key"] == "gardenia")
+    b = line.node(0).b
+    me, foe = b.p.cur(), b.b.cur()
+    ev = {k: 0 for k in ("hp", "at", "df", "sa", "sd", "sp")}
+    party = lt.setup_from_calc({"party": [{"species": me.species, "level": me.level, "nature": "Hardy",
+                                          "ability": me.ability, "item": me.item, "moves": [m.name for m in me.moves],
+                                          "ivs": {k: 15 for k in ev}, "evs": ev}],
+                                "trainer": {"tr_id": gardenia["tr_ids"][0]}})["records"]
+    lead = calcodds._fight(gardenia["tr_ids"][0])["party"][b.b.active]
+    names = {"atk": "at", "def": "df", "spa": "sa", "spd": "sd", "spe": "sp"}
+    stages = [{names[k]: v for k, v in m.stages.items() if k in names} for m in (me, foe)]
+    page = {"trainer": {"tr_id": gardenia["tr_ids"][0], "sub_index": b.b.active},
+            "foe": dict(lead, hp=foe.hp, boosts=stages[1]), "player": dict(party[0], hp=me.hp, boosts=stages[0]),
+            "field": {"weather": b.weather or ""}, "first_turn": True, "bench": len(b.p.mons) - 1}
+    here = calcodds.odds(page)
+    shown = {m["move"]: m["p"] for m in here["moves"]}
+    shown.update(here["other"])
+    want, _parts = lt.ai_odds(b)
+    same = all(abs(shown.get(k, 0) - want.get(k, 0)) < 1e-9 for k in set(shown) | set(want))
+    results.append(("the Calc tab's View % gives the Battle tab's odds for the same position", same,
+                    f"{shown}, {want}" if not same else f"{foe.species} against {me.species}"))
+
+    fight = calcodds._fight(gardenia["tr_ids"][0])["party"]
+    slot = next(i for i, m in enumerate(fight) if m["species"] == "Solrock")
+    base = {"trainer": {"tr_id": gardenia["tr_ids"][0], "sub_index": slot}, "foe": dict(fight[slot]),
+            "player": {"species": "Golbat", "level": 26, "ability": "Inner Focus",
+                       "moves": ["Wing Attack", "Bite", "Confuse Ray", "Absorb"]},
+            "field": {"weather": "Sun"}, "first_turn": True}
+
+    def ask(**kw):
+        return {m["move"]: m["p"] for m in calcodds.odds(dict(base, **kw))["moves"]}
+    plain, spent = ask(), ask(spent=["Stealth Rock"])
+    hurt = ask(player=dict(base["player"], hp=30))
+    fast = ask(foe=dict(base["foe"], boosts={"sp": 2}))
+    results.append(("View % moves with a spent move, the player's HP and the trainer's Speed",
+                    plain["Stealth Rock"] > 0 and spent["Stealth Rock"] == 0 and hurt != plain and fast != plain
+                    and abs(sum(spent.values()) - 1) < 1e-9, f"{plain}"))
+    double = next(i for i, t in bdata.oxide_trainers().items() if t.get("battle_type") == "Doubles" and len(t["party"]) > 1)
+    try:
+        calcodds.odds(dict(base, trainer={"tr_id": double, "sub_index": 0}))
+        refused = ""
+    except lt.Refused as exc:
+        refused = str(exc)
+    results.append(("View % says it leaves out double battles", "double battle" in refused, refused))
+
+
 def check_branch(results):
     """A trainer read from a branch with git show: here the tree's own
     commit, so the fight must come out as the tree's own."""
@@ -703,6 +757,193 @@ def check_rising_damage(results):
                     and row["note"] == "all 3 hits", f"{row['rolls'][0]}-{row['rolls'][-1]}, {row['note']}"))
 
 
+# The moves whose damage hangs on the battle's state, each with a state that
+# doubles its power (None: nothing does, and its damage is set outright).
+STATE_MOVES = [
+    ("Infernal Parade", "the target burned", lambda u, t: setattr(t, "status", "brn")),
+    ("Hex", "the target paralysed", lambda u, t: setattr(t, "status", "par")),
+    ("Venoshock", "the target poisoned", lambda u, t: setattr(t, "status", "psn")),
+    ("Barb Barrage", "the target badly poisoned", lambda u, t: setattr(t, "status", "tox")),
+    ("Wake-Up Slap", "the target asleep", lambda u, t: (setattr(t, "status", "slp"), setattr(t, "sleep", 2))),
+    ("Smelling Salts", "the target paralysed", lambda u, t: setattr(t, "status", "par")),
+    ("Facade", "its user poisoned", lambda u, t: setattr(u, "status", "psn")),
+    ("Brine", "the target at half its HP", lambda u, t: setattr(t, "hp", t.maxhp // 2)),
+    ("Acrobatics", "its user holding nothing", lambda u, t: setattr(u, "item", None)),
+    ("Stomp", "the target minimized", lambda u, t: setattr(t, "minimized", True)),
+    ("Night Shade", None, None), ("Sonic Boom", None, None), ("Dragon Rage", None, None), ("Beat Up", None, None)]
+
+
+class TopRoll(perfectline.RunDice):
+    """Every hit lands at its top roll and nothing by chance happens."""
+
+    def bad(self, kind, p):
+        return p >= 1
+
+    def good(self, p, kind=None):
+        return kind != "crit" and p >= 0.5
+
+    def roll(self, top):
+        return 15
+
+    def pick_weighted(self, items, weights):
+        return items[0]
+
+
+def check_table_states(results):
+    """The damage table shows what the turn deals as things stand: Ian burned
+    Hesperid's Sudowoodo on 2026-12-27 and Infernal Parade's damage did not
+    move, though the turn doubled it. Each move of STATE_MOVES plain, in the
+    state that doubles it, and with both sides' stages up; then the moves the
+    turn itself decides, whose second figure is what the turn deals."""
+    names = [m for m, _w, _f in STATE_MOVES] + ["Payback", "Revenge", "Assurance", "Bolt Beak", "Pursuit", "Lash Out"]
+    s = setup()
+    s["records"][0]["moves"] = names
+    s["moves"][0] = None
+    root = lt.Line(s).nodes[0].b
+
+    def turn(change, name, first=True):
+        """(the table's row, the damage the turn deals) with the state set."""
+        b = perfectline.clone_battle(root)
+        u, t = b.p.cur(), b.b.cur()
+        u.moves, u.item = [fs.move(n) for n in names], "Leftovers"
+        u.pp = {m.name: 10 for m in u.moves}
+        t.item, t.maxhp, t.hp = None, 2000, 2000
+        t.types = ["Water"]                      # nothing here is immune to it, a Ghost move included
+        if change:
+            change(u, t)
+        mv = u.moves[names.index(name)]
+        row = next(r for r in lt.damage_rows(b, u, t) if r["move"] == mv.name)
+        b.rng = random.Random(1)
+        b.dice, before = TopRoll(b.rng), t.hp
+        fs.keep_time(u, mv)                      # as the turn does before the move
+        perfectline.attack(b, u, mv, t, first)
+        return row, before - t.hp
+
+    def raised(u, t):
+        for m in (u, t):
+            m.stages.update({"atk": 1, "def": 2, "spa": 1, "spd": 2})
+    bad = []
+    for name, when, state in STATE_MOVES:
+        row, dealt = turn(None, name)
+        if row["rolls"][-1] != dealt or not dealt:
+            bad.append(f"{name}: {row['rolls'][-1]}, the turn deals {dealt}")
+        for words, change in ((when, state), ("stages up", raised)):
+            if change:
+                got, hit = turn(change, name)
+                if got["rolls"][-1] != hit or (words == when and not hit > dealt):
+                    bad.append(f"{name}, {words}: {got['rolls'][-1]}, the turn deals {hit}")
+    results.append(("the damage table doubles a move as the turn does, and leaves set damage alone", not bad, "; ".join(bad[:3])))
+
+    # A Metronome: the third use of a move in a row hits a fifth harder.
+    bad = []
+    for name, _when, _state in STATE_MOVES:
+        def held(u, t, count=1, last=name):
+            u.item, u.beat, u.beat_move = "Metronome", count, last
+        row, dealt = turn(held, name)
+        other, plain = turn(lambda u, t: held(u, t, last="Growl"), name)
+        fifth = 1 if fs.move(name).effect in fs.OWN_DAMAGE else 1.2
+        if row["rolls"][-1] != dealt or other["rolls"][-1] != plain or dealt != int(plain * fifth) \
+                or ("20% more from the Metronome" in row["note"]) != (fifth > 1):
+            bad.append(f"{name}: {row['rolls'][-1]} {row['note']}, the turn deals {dealt}, {plain} after another move")
+    results.append(("the damage table counts the Metronome as the next use of the move would", not bad, "; ".join(bad[:3])))
+
+    bad = []
+    hurt = {"Revenge": lambda u, t: setattr(u, "hit_this_turn", ("Physical", 5)),
+            "Assurance": lambda u, t: setattr(t, "hurt_this_turn", True),
+            "Pursuit": lambda u, t: setattr(u, "pursuing", True),
+            "Lash Out": lambda u, t: setattr(u, "stat_fell", True)}
+    for name in ("Payback", "Revenge", "Assurance", "Bolt Beak", "Pursuit", "Lash Out"):
+        row, _hit = turn(None, name)
+        _row, dealt = turn(hurt.get(name), name, first=name != "Payback")
+        if (row["later"] or {"rolls": [0]})["rolls"][-1] != dealt or row["rolls"][-1] * 2 < dealt - 1:
+            bad.append(f"{name}: {row['later']}, the turn deals {dealt}")
+    results.append(("a move the turn decides shows its doubled damage and when", not bad, "; ".join(bad[:3])))
+
+
+def check_held_items(results):
+    """What the player's Pokemon really hold counts in the Battle tab's
+    damage (Ian approved the fix on 2026-12-27; an Eviolite holder was shown
+    taking half as much again as it does): each item's rows are the
+    calculator's own with that item, both ways against Gardenia's team. Once
+    a resist Berry is eaten the hit is whole again, and the trainer's AI,
+    which knows no resist Berry, never halved it. An Assault Vest's holder
+    is offered no status move."""
+    from ..balance import calc
+    from ..balance import data as bdata
+    gardenia = next(f for f in bdata.fights()["fights"] if f["key"] == "gardenia")
+    zero = {k: 0 for k in ("hp", "at", "df", "sa", "sd", "sp")}
+    party = [("Machoke", "Guts", ["Fire Punch", "Karate Chop"]), ("Quagsire", "Unaware", ["Ice Beam", "Mud Shot", "Yawn"]),
+             ("Pikachu", "Static", ["Thunderbolt", "Quick Attack"])]
+
+    def battle(items, fight=gardenia):
+        return lt.build(lt.setup_from_calc({
+            "party": [{"species": sp, "level": 22, "nature": "Hardy", "ability": ab, "item": it, "moves": mv,
+                       "ivs": {k: 15 for k in zero}, "evs": zero} for (sp, ab, mv), it in zip(party, items)],
+            "trainer": {"tr_id": fight["tr_ids"][0]}}))
+    bad, changed = [], set()
+    for items in (["Eviolite", "Rindo Berry", "Light Ball"], ["Expert Belt", "Eviolite", "Wise Glasses"],
+                  ["Muscle Band", "Coba Berry", "Charcoal"], ["Punching Glove", "Assault Vest", None]):
+        st, _team, _keys, _flags, b, _split = battle(items)
+        st0 = battle([None] * 3)[0]
+        w = b.weather or ""
+        hits = [(m, f, a, d, mv) for m in b.p.mons for f in b.b.mons for a, d in ((m, f), (f, m))
+                for mv in a.moves if mv.damaging() and mv.power > 1 and b.rolls(a, d, mv)]
+        pokemon = {k: v for k, v in st["pokemon"].items()}
+        for m, it in zip(b.p.mons, items):
+            pokemon[m.key] = dict(st0["pokemon"][m.key], item=it)
+            pokemon[m.key + "#none"] = dict(st0["pokemon"][m.key], item=None)
+        want = {}
+        for tail in ("", "#none"):
+            pairs = collections.defaultdict(set)
+            for m, _f, a, d, mv in hits:
+                pairs[tuple(x.key + (tail if x is m else "") for x in (a, d))].add(mv.name)
+            for r in calc.run_node(calc.blob_path(), {"pokemon": pokemon, "pairs": [[*k, sorted(v), w]
+                                                                                    for k, v in pairs.items()]})["results"]:
+                for name, v in r["moves"].items():
+                    want[(r["a"], r["d"], name)] = (v.get("rolls") or [0])[-1]
+        for m, _f, a, d, mv in hits:
+            it = items[b.p.mons.index(m)]
+            keyed, bare = ((a.key, d.key, mv.name), tuple(x.key + ("#none" if x is m else "") for x in (a, d)) + (mv.name,))
+            if want.get(keyed) is None or fs.row_hits(a, mv) > 1:
+                continue
+            if it == "Charcoal":
+                continue                     # a booster is the battle's to add (booster_fifth), not the row's
+            shown = b.rolls(a, d, mv)[-1]
+            if want[keyed] != want[bare]:
+                changed.add(it)
+            if shown != want[keyed]:
+                bad.append(f"{it}: {a.species}'s {mv.name} into {d.species} {shown}, the calculator {want[keyed]}")
+        if items[1] == "Rindo Berry":
+            eats, leaf = b.p.mons[1], next((f, mv) for f in b.b.mons for mv in f.moves if mv.type == "Grass" and mv.power > 1)
+            foe, mv = leaf
+            held, seen = b.damage(foe, eats, mv, roll=15), b.damage(foe, eats, mv, roll=15, ai_view=True)
+            eats.item = None
+            gone = b.damage(foe, eats, mv, roll=15)
+            if not (abs(held * 2 - gone) <= 2 and abs(seen - gone) <= 2):
+                bad.append(f"Rindo Berry: {held} held, {gone} eaten, {seen} as the AI reckons it")
+        if items[1] == "Assault Vest":
+            b.p.active = 1
+            why = {m["name"]: m["why"] for m in lt.menu(b)["moves"]}
+            if why != {"Ice Beam": None, "Mud Shot": None, "Yawn": "Assault Vest"}:
+                bad.append(f"Assault Vest: the menu offers {why}")
+    # Mars's Purugly has Knock Off: the Eviolite gone, the hit is the bare Machoke's.
+    mars = next(f for f in bdata.fights()["fights"] if f["key"] == "mars_1")
+    hit = {}
+    for it in ("Eviolite", None):
+        b = battle([it, None, None], mars)[4]
+        m, foe = b.p.mons[0], next(f for f in b.b.mons if f.species == "Purugly")
+        mv = next(x for x in foe.moves if x.name == "Knock Off")
+        hit[it] = b.damage(foe, m, mv, roll=15)
+        if it:
+            m.item = None
+            fs.mark_unheld(b, m)
+            hit["lost"] = b.damage(foe, m, mv, roll=15)
+    if not hit["Eviolite"] < hit["lost"] == hit[None]:
+        bad.append(f"Knock Off into an Eviolite holder: {hit}")
+    results.append(("an item the player's Pokemon really hold counts in the damage, as the calculator has it",
+                    not bad and len(changed) >= 8, "; ".join(bad[:2]) or f"{sorted(changed)}"))
+
+
 def refused(worker, req):
     try:
         worker.handle(req)
@@ -812,6 +1053,7 @@ def main():
         check_pass_through(results, line)
         check_reload(results, line)
         check_calc_route(results, line)
+        check_calc_odds(results, line)
         check_account(results, line)
         check_branch(results)
         check_test_trainer(results)
@@ -821,6 +1063,8 @@ def main():
         check_hidden_and_level(results)
         check_setup_screen(results)
         check_rising_damage(results)
+        check_table_states(results)
+        check_held_items(results)
         check_spent_item(results)
         check_trade(results)
     finally:

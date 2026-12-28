@@ -11,7 +11,9 @@ game has not changed since the last one it played. Otherwise it builds the ROM
 and the test kit, then plays every check of the [battle kit](self-test.md), each
 trainer whose team changed, the scorer's own checks (which a landing of game data
 skips), the trainers who can shut a road, and every check from a
-[made save](save-maker.md).
+[made save](save-maker.md). First of all it names any kind of held item that a
+trainer has and nobody has checked in the simulator (Ian, 2026-12-27;
+`tools/oxide/simulator_items.py`).
 
 ## The run
 
@@ -37,5 +39,10 @@ check that no longer fits the game is fixed on a branch. A fault in the game goe
 to the project chat with the fight or the place, what happens, and whether it can
 end a run. Nothing is landed from here. A step that ran out of its time was not
 played, and is reported as that.
+
+An unchecked held item is not a fault in the game: the report names it, and it is
+checked against the game's code before its line goes into
+`tools/oxide/simulator_items.tsv`. If the simulator plays it wrongly, the fix
+needs Ian's yes.
 
 Ends if the kit and the made saves become part of every landing.

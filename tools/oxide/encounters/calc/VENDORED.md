@@ -105,7 +105,10 @@ calculator checks fail if the offline ones are lost.
    Fury Cutter is three hits, the first at its listed power and each later
    one 10 more (30, 40 and 50), as effect script 416 has it since the move
    reworks; `calc_export.py` gives it the three hits, and the profile each
-   hit's power.
+   hit's power. Since 2026-12-27 it counts two of element 7's items the
+   Generation 4 path does not know: the Assault Vest, half as much again on
+   its holder's Sp. Def, and the Punching Glove, a tenth on the engine's
+   punches, which then make no contact.
 
 10. **`calc/mechanics/gen4.js`, the hooks the profile needs.** Each is marked
     "Oxide patch" and does nothing for a profile without that hook: the
@@ -123,7 +126,8 @@ calculator checks fail if the offline ones are lost.
     power multiplier for it, its one-turn recoil reworks among them.
     Since 2026-11-03 one more, `defenseStat` (in `HOOK_NAMES` too), changes
     the defending stat beside sand's Rock line; Oxide's profile uses it for
-    snow in hail's place, an Ice type's Defense at 1.5 times in hail.
+    snow in hail's place, an Ice type's Defense at 1.5 times in hail, and
+    since 2026-12-27 for the Assault Vest.
 
 11. **`calc/mechanics/util.js`, Mirror Armor.** Freeze-Dry and Flying Press
     kept their plain type chart under the "Platinum Oxide" title from item 22
@@ -302,6 +306,24 @@ calculator checks fail if the offline ones are lost.
     declares it, and the page relies on the handler stopping there: with the
     name declared early the trainer's side came up empty.
     `test_m8` checks the patch.
+
+25. **`js/oxide/ai_odds.js` and `js/oxide/ai_odds.css`, View % from the
+    game's own trainer AI** (2026-12-27, Ian's question whether the odds are
+    right). Upstream's evaluator (`platinum_ai_preview_core.js`) is a sketch of
+    three of the AI's flags with vanilla effect ids, and it always reads both
+    sides at full HP, since `hpPercent` takes `curHP`, a method, for a number.
+    Held against 1,048 turns the real AI played in the test kit, its favourite
+    was one of the AI's best scored moves in 72 in 100, and it gave 0% to a
+    best move in 104. `platinum_ai_preview_ui.js` now hands over in `refresh()`
+    under the "Platinum Oxide" title: the script sends what the page shows to
+    `/api/battle` (op "odds", `calcodds.py`) and draws the answer, 94 in 100
+    and 27 by the same measure. The same file no longer closes the panel on a
+    click elsewhere, which had hidden it before any change could show. The
+    panel adds what the page has no field for: the turn, Trick Room, moves with
+    no PP left, and whether a side is down to its last Pokemon. Upstream's
+    evaluator stays loaded and unused. `test_m8` checks the hand-over,
+    `test_linetester` the odds, and it was checked in headless Chromium with
+    real clicks and typing.
 
 Sprites are not a patch: the server answers `img/<set>/<name>` itself from
 `res/pokemon/`, so `img/` stays absent.

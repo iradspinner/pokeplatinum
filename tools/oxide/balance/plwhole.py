@@ -1534,24 +1534,30 @@ def door(run):
     return dict(fights=states, keys=keys, recs=recs, five=five, starter=run.starter, refills=plleague.refills(five))
 
 
-def league(name, numbers, procs):
-    """The League read as one fight (plleague.read), with less practice than
-    the scorer gives it (LEAGUE_HOW), on the boxes these runs of a play reach
-    its door with: OUT/name/league/NNNN/result.json."""
+def league(name, numbers, procs, full=False):
+    """The League read as one fight (plleague.read) on the boxes these runs of
+    a play reach its door with: OUT/name/league/NNNN/result.json. That reading
+    looks at few sixes and practises little (LEAGUE_HOW), which shows where a
+    run ends better than how often it wins. `full` reads as the scorer reads
+    its own boxes, starting from the six the short one found, if it has been
+    made: OUT/name/league-full/NNNN/result.json."""
     from . import plleague
     with open(os.path.join(OUT, name, "state.json")) as fh:
         s = json.load(fh)
-    own = plleague.box
+    own, folder = plleague.box, goal.box_dir
     for r in s["runs"]:
         if r["number"] not in numbers:
             continue
         run = Run.of(r)
         run.settle_trades(legs()[-1][1][0])
+        at = lambda kind: os.path.join(OUT, name, kind, f"{run.number:04d}")
         plleague.box = lambda _run, _seed: door(run)
+        goal.box_dir = lambda play, slug, seed: at("league") if slug == "league" else folder(play, slug, seed)
         try:
-            plleague.read(name, run.number, procs, out_dir=os.path.join(OUT, name, "league", f"{run.number:04d}"), how=LEAGUE_HOW)
+            plleague.read(name, run.number, procs, out_dir=at("league-full" if full else "league"),
+                          how=None if full else LEAGUE_HOW, runs=(name,) if full else ())
         finally:
-            plleague.box = own
+            plleague.box, goal.box_dir = own, folder
 
 
 def _paper_job(args):
@@ -1616,6 +1622,7 @@ def main(argv=None):
     ap.add_argument("--paper", action="store_true", help="work the fights out on paper for these runs")
     ap.add_argument("--play", metavar="NAME", help="take the runs through the game")
     ap.add_argument("--league", metavar="NAME", help="read the League on the boxes --runs of this play reach it with")
+    ap.add_argument("--full", action="store_true", help="with --league: as the scorer reads its own boxes, over an hour each")
     ap.add_argument("--again", metavar="SLUG", help="with --play: go back to this fight first")
     ap.add_argument("--runs", type=span, default=span("1-40"), help="which runs, as 1-40 or 658,3437")
     ap.add_argument("--player", choices=sorted(PLAYERS), default="careful")
@@ -1639,7 +1646,7 @@ def main(argv=None):
     if args.play and args.again:
         back_to(args.play, args.again)
     if args.league:
-        league(args.league, args.runs, args.procs)
+        league(args.league, args.runs, args.procs, args.full)
     if args.play:
         play(args.play, args.runs, args.player, args.procs, args.only, args.legs, args.as_the_scorer,
              args.without_favourites, args.gyms, args.least)

@@ -23,7 +23,7 @@
 #   4. Push `oxide`. GitHub's free build of the public
 #      repo then prints the ROM's SHA-1, which should match the copy.
 #   5. Start the quick re-read of every boss (plwatch quick), if the landing
-#      can change a fight.
+#      can change a fight and no pause is on ($RUNS/paused).
 #   6. Write how long the landing took on it, as a git note (refs/notes/landings),
 #      which the weekly check reads, so a gate that grows is seen early (Ian,
 #      2026-12-26). No commit changes, so the ROM keeps its name.
@@ -131,7 +131,10 @@ git notes --ref=landings add -f -m "$NOTE" HEAD && git push -q origin refs/notes
 # (Ian, 2026-12-24). It works in a worktree of its own, reads nothing when the
 # landing cannot change a fight, and never holds a landing up.
 RUNS="$HOME/oxide-trials/goal3"
-if [ -f "$RUNS/readings.json" ]; then
+if [ -f "$RUNS/paused" ]; then
+    # Ian's pause (2026-12-27). The file says why, and deleting it ends the pause.
+    say "the bosses are not read again, a pause is on: $(head -n 1 "$RUNS/paused")"
+elif [ -f "$RUNS/readings.json" ]; then
     nohup python3 -m tools.oxide.balance.plwatch quick >"$RUNS/quick.log" 2>&1 9>&- &
     say "reading the bosses again (pid $!); the table comes in $RUNS/quick.log"
 fi

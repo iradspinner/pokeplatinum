@@ -41,7 +41,7 @@ Each position shows both active Pokemon (HP, status, stat stages, item, ability)
 - Both Speeds after every modifier, and the turn order, with priority and the Quick Claw's chance.
 - The trainer AI's odds for every move and switch, from `plplan.ai_distribution` mixed over `plplan.quick_outcomes`, since the AI reads the turn's Quick Claw rolls.
 - Each move's AI score, so Ian can see how close the AI is to changing its pick. `plplan._build` reads each slot's score odds through `fightai.score_slot` and `plplan.outcomes`, and the page reads them the same way.
-- The damage rows both ways, from the simulator's own numbers (`Battle.rolls` and `Battle.damage`): every roll as HP and percent, the crit, and the chance to knock out from the current HP. They match the calc, since both use the same damage code.
+- The damage rows both ways, from the simulator's own numbers (`Battle.rolls` and `Battle.damage`): every roll as HP and percent, the crit, and the chance to knock out from the current HP. They match the calc, since both use the same damage code. A power the battle's state doubles is shown doubled (Infernal Parade and Hex on a statused target, Venoshock on a poisoned one, Facade, Brine, Wake-Up Slap), as `perfectline.attack` doubles it, and one that hangs on the turn itself (Payback, Assurance, Avalanche, Pursuit, Lash Out) gets a second line saying when it doubles. A held Metronome shows what the move's next use would deal. Set damage, Beat Up, Magnitude, Present, Spit Up, Fling and Natural Gift read the rows the turn reads (all since 2026-12-27).
 - A warning on any move or ability in the fight that `simulator-gaps.md` still lists as open. A move is matched through its effect in `res/moves`, since the list's rows name effects and shorten long move lists.
 
 The menu is every move the game would let Ian choose (with PP, and not barred by Taunt, Disable, Encore, Torment or a Choice lock) and every living bench member. `plplan.options` drops the moves that would do nothing, so it is not the menu.
@@ -80,7 +80,7 @@ A button for "the game did something else here" saves the node, the path to it a
 
 ## The party
 
-From the calc, a Fight button under its party (a new patch in `calc/VENDORED.md`, checked by `test_m8`) sends the six species of `currentParty`, each with its "My Box" set from `customsets` (level, nature, ability, item, moves, IVs, EVs), and the trainer on the calc's right side. A set becomes a simulator record through `plteam.record`, keeping its own IVs and EVs. The held items go in `st["held"]`, which `perfectline.make_battle` uses in place of the scorer's own item rule.
+From the calc, a Fight button under its party (a new patch in `calc/VENDORED.md`, checked by `test_m8`) sends the six species of `currentParty`, each with its "My Box" set from `customsets` (level, nature, ability, item, moves, IVs, EVs), and the trainer on the calc's right side. A set becomes a simulator record through `plteam.record`, keeping its own IVs and EVs. The held items go in `st["held"]`, which `perfectline.make_battle` uses in place of the scorer's own item rule. Since 2026-12-27 the damage counts them too: an item only a calculator row can count (Eviolite, a resist Berry, Expert Belt and the like) is in the Pokemon's own rows (`fightsim.player_row_item`).
 
 From a reading, Ian picks the fight and box 1, 2 or 3, and the tester loads that box as `plgoal3` reads it (`roll`, `cut`, `met`, `level`, `records`): at the reading's level, with each member's legal pool, and with the scorer's six and movesets as the starting party where a reading has chosen them. The calc's own box follows the live save and is left alone; Open box in Calc lends the reading's box to a second calculator that keeps it in memory (`calc/VENDORED.md`, patch 23), and Use this party in Battle brings that calculator's party back.
 
@@ -115,6 +115,23 @@ python3 -m tools.oxide.encounters.testtrainer
 ```
 
 which prints the team, its place, cap and AI flags, or its file with `--json`. In the cloud it reads the branch `claude/test-trainer`, where Ian's own copy of the OxiDex sends the team once it has been left alone for a minute.
+
+## The Calc tab's View %
+
+Since 2026-12-27 (calc patch 25) the calculator's View % shows this tool's odds too. Ian had asked whether those odds were right, since they did not seem to update. They were not: upstream's evaluator is a sketch of three AI flags, it never read the trainer's Pokemon's HP or either side's Speed, and any click closed the panel.
+
+The panel now sends what the page shows to the line tester's worker (`/api/battle`, op "odds", `calcodds.py`), which sets up the same position and reads `ai_odds`. It stays open, and asks again after every change. A matchup's first answer takes up to a second, or about five just after the server starts, and a change to HP, a stage or the field a tenth of a second.
+
+The AI reads things the calculator has no field for. The panel asks for four of them: the turn (the battle's first, the one a Pokemon comes in on, or a later one), Trick Room, moves with no PP left, and whether a side is down to its last Pokemon. It cannot know the rest: Toxic Spikes and Sticky Web, Taunt, Encore, Disable and a Substitute, which move either side used last, and the HP of the Pokemon on the bench, which it takes as full. The Battle tab knows all of it. Double battles are refused, as here.
+
+Both were held against the real AI's logged scores over 160 random single battles in the test kit, 1,048 turns:
+
+| | Upstream's View % | The new one |
+|---|---|---|
+| Its favourite was one of the AI's best scored moves | 72% | 94% |
+| Turns where it gave 0% to a best scored move | 104 | 27 |
+
+The 27 are all later turns. Giving the simulator more of the logged state (the last move used, Toxic Spikes, Sticky Web and the like) cut them to 19, and the rest are not traced. Of the 158 opening turns, 156 have every score as the real AI logged it. The other two were faults here, both fixed on 2026-12-27 (findings log): the player's Eviolite was left out of Worker Conrad's Torkoal's damage, and the simulator's AI judged Psychic Maxwell's Xatu's Future Sight by the damage it lands, where the game's AI judges it by more.
 
 ## Not in version 1
 

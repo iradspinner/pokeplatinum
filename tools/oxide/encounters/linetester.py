@@ -1016,6 +1016,9 @@ def build(setup):
     records = setup["records"]
     if not 1 <= len(records) <= 6:
         raise Refused("a party is one to six Pokemon")
+    if setup.get("held") is not None:
+        # What each really holds, for the rows only an item can change (fightsim.player_row_item).
+        records = [dict(r, holds=it) for r, it in zip(records, setup["held"])]
     prep = prepare_fight(setup["fight"], records, setup.get("branch"), setup.get("test_team"))
     if prep is None or prep.get("doubles"):
         raise Refused("this is a double or tag battle, which version 1 leaves out")
@@ -1772,49 +1775,170 @@ def ai_scores(b):
             "switch": dict(switch)}
 
 
+# The moves whose power doubles on something that happens during the turn, which
+# the damage table cannot know before it is played, with what sets it off: by
+# effect, or by move for one whose effect is an ordinary hit's.
+DOUBLES_LATER = {"DOUBLE_POWER_IF_MOVING_SECOND": "if it moves second",
+                 "DOUBLE_POWER_IF_FASTER": "if it moves first, or as the target comes in",
+                 "DOUBLE_POWER_IF_HIT": "if its user is hit first this turn",
+                 "DOUBLE_POWER_IF_TARGET_HIT": "if the target loses HP first this turn",
+                 "HIT_BEFORE_SWITCH": "if the target switches out",
+                 "FICKLE_BEAM": "three times in ten",
+                 "MOVE_LASH_OUT": "if one of its user's stats falls first this turn"}
+
+
+def doubles_now(att, dfn, mv):
+    """Whether the move's power is doubled as things stand: the conditions
+    perfectline.attack reads as a hit lands, but for the ones the turn itself
+    decides (DOUBLES_LATER)."""
+    e = mv.effect
+    if e in DOUBLES_LATER:
+        return False
+    if e == "DOUBLE_POWER_WHEN_STATUSED":
+        return bool(att.status)                      # Facade
+    if e == "DOUBLE_POWER_WHEN_BELOW_HALF":
+        return dfn.hp * 2 <= dfn.maxhp               # Brine
+    if e == "DOUBLE_POWER_HEAL_SLEEP":
+        return fs.slap_doubles(att, dfn, mv)         # Wake-Up Slap
+    return fs.doubled(att, dfn, mv)
+
+
+def flat_damage(b, att, dfn, mv):
+    """The rolls and critical rolls of a move that skips the damage formula,
+    with a note, or None for any other: the fixed-damage moves, which know no
+    stage, screen or critical hit (Psywave has eleven rolls, five to fifteen
+    tenths of its user's level), and Beat Up, a hit for each healthy member of
+    the party, its critical figure with the first hit critical."""
+    if mv.effect in fs.FIXED_DAMAGE:
+        tenths = range(5, 16) if mv.effect == "RANDOM_DAMAGE_1_TO_150_LEVEL" else (10,)
+        got = [fs.fixed_damage(b, att, dfn, mv, t) for t in tenths]
+        return got, got, ("no stat, stage or critical hit changes it" if len(got) == 1
+                          else "0.5 to 1.5 times its user's level, whatever the stats")
+    if mv.effect == "BEAT_UP":
+        party = fs.beat_up_party(b, att)
+        got = [[sum(fs.beat_up_damage(b, att, m, dfn, mv, first_crit and i == 0, r) for i, m in enumerate(party))
+                for r in range(16)] for first_crit in (False, True)]
+        return got[0], got[1], f"{len(party)} hit{'s' if len(party) > 1 else ''}, one for each healthy party member"
+    return None
+
+
+def row_keys(att, mv):
+    """The rows the turn reads this move from, as (weight, key, power): one,
+    but for a power rolled as the move is used (Magnitude, and Present when it
+    is not a gift). The player's Fling, Natural Gift and either side's Spit Up
+    have a row for what they spend (perfectline.attack picks the same ones)."""
+    if mv.name == "Magnitude":
+        return [(w, f"{att.key}#m{p}", p) for p, w in fs.MAGNITUDE_POWERS.items()]
+    if mv.effect == "RANDOM_POWER_MAYBE_HEAL":
+        return [(w, f"{att.key}#pr{p}", p) for p, w in fs.PRESENT_ODDS.items() if p]
+    key = att.key
+    if mv.effect == "SPIT_UP":
+        key = f"{key}#su{100 * att.stockpile}"       # as fs.spit_up_key has it, without spending them
+    elif mv.name == "Fling" and att.side == "p":
+        key = fs.fling_key(key, att.item)
+    elif mv.name == "Natural Gift" and att.side == "p":
+        key = fs.natural_gift_key(key, att.item)
+    return [(1, key, None)]
+
+
 def damage_rows(b, att, dfn):
+    """_damage_rows, with att's Metronome count put back after it."""
+    beat = att.beat
+    try:
+        return _damage_rows(b, att, dfn, beat)
+    finally:
+        att.beat = beat
+
+
+def _damage_rows(b, att, dfn, beat):
     """Every move's damage on dfn from the simulator's own numbers
     (Battle.rolls and Battle.damage): each roll as HP and a share of dfn's
-    maximum, a critical hit's, and the chance to knock out from its HP now."""
+    maximum, a critical hit's, and the chance to knock out from its HP now.
+    A power the battle's state doubles is doubled here as the turn doubles it
+    (doubles_now), and one the turn itself decides gets a second figure,
+    "later" (DOUBLES_LATER). Until 2026-12-28 neither was: Infernal Parade
+    showed the same damage on a burned target (Ian, 2026-12-27). A held
+    Metronome counts as the move's next use would have it, from the `beat`
+    att stands at (fightsim.next_beat)."""
     rows = []
+
+    def shares(rolls):
+        return [round(100 * d / dfn.maxhp, 1) for d in rolls]
     for mv in att.moves:
-        r = b.rolls(att, dfn, mv)
-        if not r or not mv.damaging():
+        if not mv.damaging():
             continue
-        n = len(r)
-        rh = fs.row_hits(att, mv)
+        att.beat = beat
+        att.beat = fs.next_beat(att, mv)
+        flat = flat_damage(b, att, dfn, mv)
+        keys = row_keys(att, mv)
+        key, tables = att.key, []            # (weight, power, rolls, critical rolls) for each row
         try:
-            plain = [b.damage(att, dfn, mv, crit=False, roll=i) or 0 for i in range(n)]
-            crit = [b.damage(att, dfn, mv, crit=True, roll=i) or 0 for i in range(n)]
+            for w, k, power in keys if not flat else ():
+                att.key = k
+                n = len(b.rolls(att, dfn, mv) or ())
+                if n:
+                    tables.append((w, power, *([b.damage(att, dfn, mv, crit=c, roll=i) or 0 for i in range(n)]
+                                               for c in (False, True))))
         except Exception:
             continue
-        rate = fs.crit_rate(b, att, dfn, mv)
-        odds = fs.multi_hit_odds(att, mv)
+        finally:
+            att.key = key
+        if flat:
+            tables = [(1, None, *flat[:2])]
+        if not tables:
+            continue
+        _w, power, plain, crit = max(tables, key=lambda t: t[0])      # the likeliest power's
+        n = len(plain)
+        rh = fs.row_hits(att, mv)
+        rate = 0 if mv.effect in fs.FIXED_DAMAGE else fs.crit_rate(b, att, dfn, mv)
+        double = fs.doubled_power(att, mv)
+        times = double if doubles_now(att, dfn, mv) else 1
+
+        def lands(d, h):
+            """A roll as the turn deals it: this use's hits, a resist Berry spent on the first, the doubling."""
+            return int(fs.berry_first_hit(b, dfn, mv, fs.use_damage(att, mv, d, h), h) * times)
+        odds = None if flat else fs.multi_hit_odds(att, mv)
         if odds:
             tot = sum(w for _h, w in odds)
-            ko = sum(w / tot * sum(1 for d in plain if fs.use_damage(att, mv, d, h) >= dfn.hp) / n
-                     for h, w in odds)
-            ko_crit = sum(w / tot * sum(1 for d in crit if fs.use_damage(att, mv, d, h) >= dfn.hp) / n
-                          for h, w in odds)
-            hits = ", ".join(f"{h} hits {w / tot:.0%}" for h, w in odds)
-            note = f"the row counts {rh} hits; {hits}"
+            note = f"the row counts {rh} hits; " + ", ".join(f"{h} hits {w / tot:.0%}" for h, w in odds)
         else:
             # A rising move (Triple Kick, Triple Axel) counts one hit in
             # row_hits, for the AI's sake, but its row adds all three.
             rh = 3 if mv.effect in fs.RISING else rh
-            plain = [fs.use_damage(att, mv, d, rh) for d in plain]
-            crit = [fs.use_damage(att, mv, d, rh) for d in crit]
-            ko = sum(1 for d in plain if d >= dfn.hp) / n
-            ko_crit = sum(1 for d in crit if d >= dfn.hp) / n
-            note = f"all {rh} hits" if rh > 1 else ""
+            note = flat[2] if flat else f"all {rh} hits" if rh > 1 else ""
+        uses = [] if flat else odds or [(rh, 1)]
+
+        def kos(which):
+            """The chance that a use knocks out from the target's HP now, over the powers and the hits it can have."""
+            got = [(w * u, sum(1 for d in t[which] if (d if h is None else lands(d, h)) >= dfn.hp) / len(t[which]))
+                   for w, *t in tables for h, u in uses or [(None, 1)]]
+            gift = fs.PRESENT_ODDS[0] if mv.effect == "RANDOM_POWER_MAYBE_HEAL" else 0      # it heals instead
+            return sum(w * p for w, p in got) / (sum(w for w, _p in got) + gift)
+        ko, ko_crit = kos(1), kos(2)
+        if odds:
+            plain, crit = [fs.in_time(att, mv, d) for d in plain], [fs.in_time(att, mv, d) for d in crit]
+        elif not flat:
+            plain, crit = [lands(d, rh) for d in plain], [lands(d, rh) for d in crit]
+        if len(tables) > 1:
+            low, high = min(tables, key=lambda t: t[1]), max(tables, key=lambda t: t[1])
+            note = (f"at power {power}, its likeliest; {lands(low[2][0], rh)} at the least with power {low[1]}, "
+                    f"{lands(high[2][-1], rh)} at the most with power {high[1]}")
+        if times > 1:
+            note = ", ".join(x for x in (note, "its power is doubled") if x)
+        if att.beat and not flat:
+            note = ", ".join(x for x in (note, f"{10 * att.beat}% more from the Metronome") if x)
+        later = None
+        when = DOUBLES_LATER.get(mv.effect) or DOUBLES_LATER.get(mv.const)
+        if when and plain[-1] > 0:
+            twice = [int(d * double) for d in plain]
+            later = {"when": when, "rolls": twice, "pct": shares(twice)}
         holds = dfn.hp == dfn.maxhp and (dfn.item == "Focus Sash" or (dfn.ability == "Sturdy"
                                                                        and att.ability != "Mold Breaker"))
         rows.append({"move": mv.name, "type": mv.type, "cat": mv.cat, "rolls": plain, "crit_rolls": crit,
-                     "pct": [round(100 * d / dfn.maxhp, 1) for d in plain],
-                     "crit_pct": [round(100 * d / dfn.maxhp, 1) for d in crit],
+                     "pct": shares(plain), "crit_pct": shares(crit),
                      "crit_rate": rate, "ko": ko, "ko_crit": ko_crit,
                      "ko_chance": (1 - rate) * ko + rate * ko_crit if rate < 1 else ko_crit,
-                     "note": note, "holds": holds, "priority": fs.move_priority(att, mv)})
+                     "note": note, "later": later, "holds": holds, "priority": fs.move_priority(att, mv)})
     return rows
 
 
@@ -1842,6 +1966,8 @@ def menu(b):
             why = "Disable"
         elif (me.rare or b.gravity) and fs.move_barred(b, me, mv):
             why = "barred"
+        elif fs.vest_bars(me, mv):
+            why = "Assault Vest"
         elif me.choice and mv.name != me.choice:
             why = f"Choice lock into {me.choice}"
         elif me.encore is not None and mv.name != me.encore:
@@ -2807,6 +2933,10 @@ class Worker:
             return team_view(req["slug"], req["seed"], (req.get("branch") or "").strip() or None)
         if op == "party":
             return party_check(req)
+        if op == "odds":
+            # The Calc tab's View %: the AI's odds for what its page shows.
+            from . import calcodds
+            return calcodds.odds(req)
         if op == "new":
             setup = setup_from_reading(req) if req.get("source") == "reading" else setup_from_calc(req)
             line = Line(setup)

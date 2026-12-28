@@ -347,7 +347,12 @@ def use_move(b, att, mv, dfn, first, targets=None):
     Gas whose holder fell wears off (fightsim.use_move). `targets`: in a
     double battle, the Pokemon a damaging move hits, each in turn
     (fightsim.run_doubles); None in a single battle, where dfn is the one."""
+    if b.st.get("mirror_herb"):
+        fs.watch_rises(b)
     _use_move(b, att, mv, dfn, first, targets)
+    fs.off_beat(att)
+    if b.st.get("mirror_herb"):
+        fs.mirror_herb(b, att)           # what the move raised on its foes (fightsim.mirror_herb)
     if att.me_first:
         att.me_first = False             # Me First's half again lasts the move it took (fightsim.me_first_move)
     if b.st.get("gas"):
@@ -418,6 +423,8 @@ def _use_move(b, att, mv, dfn, first, targets=None):
     if mv.effect not in ("PROTECT", "SURVIVE_WITH_1_HP") and mv.const not in fs.KEEPS_PROTECT_RUN:
         att.protect_run = 0
     att.last = mv
+    if att.sulker:
+        att.failed_now = True            # until it lands or does its work (fightsim.SULKS)
     if att.item and att.item.startswith("Choice") and not att.choice:
         att.choice = mv.name
     fs.protean(b, att, mv)               # Protean retypes its user before the move runs
@@ -441,10 +448,14 @@ def _use_move(b, att, mv, dfn, first, targets=None):
     if mv.effect in ("FLY", "BOUNCE") and att.smacked:
         return                       # brought down by Smack Down, it cannot fly (fightsim.smack_down)
     if mv.effect == "SKY_DROP" and not fs.sky_drop(b, att, mv, dfn):
+        if att.charging is not None:
+            fs.no_failure(att)
         return                       # Sky Drop's lift, or a drop that fails (fightsim.sky_drop)
     if mv.effect in fs.TWO_TURN and att.charging is None and not fs.charge_skipped(b, att, mv):
         att.charging = mv
         fs.change_stages(att, fs.CHARGE_STAGES.get(mv.effect, {}))   # Skull Bash, Meteor Beam, Electro Shot
+        fs.no_failure(att)
+        fs.on_beat(att)
         return
     att.charging = None
     if mv.effect == "USE_RANDOM_LEARNED_MOVE_SLEEP":
@@ -455,6 +466,7 @@ def _use_move(b, att, mv, dfn, first, targets=None):
         thief = fs.snatched(b, att, mv) if b.snatching and mv.snatch else None
         if thief is not None:
             status_move(b, thief, mv, att, first)     # a waiting Snatch user takes it (fightsim.snatched)
+            fs.no_failure(att)
             return
         if targets is not None:
             # A double battle's status move aimed at both foes, or at every
@@ -463,9 +475,9 @@ def _use_move(b, att, mv, dfn, first, targets=None):
             # BattleControllerPlayer_LoopSpreadMoves sends the move back
             # through BATTLE_CONTROL_BEFORE_MOVE for each.
             for t in targets:
-                status_move(b, att, mv, t, t not in b.moved)
+                _status_move(b, att, mv, t, t not in b.moved)
             return
-        status_move(b, att, mv, dfn, first)
+        _status_move(b, att, mv, dfn, first)
         return
     if targets is not None:
         _spread_attack(b, att, mv, targets, paid)
@@ -641,6 +653,8 @@ def multi_hit(b, att, mv, dfn, first, hits, trainer):
     if rolls[-1] <= 0:
         if dfn.ability in fs.ZEROING and fs.effectiveness(b.st["chart"], mv.type, dfn.types) > 0:
             fs.reveal(dfn)
+            if dfn.ability not in fs.FAILS_INTO:
+                fs.no_failure(att)
             if dfn.ability == "Flash Fire" and fs.strikes_as_fire(b, att, mv):
                 dfn.flash_fire = True
             fs.absorb(b, att, dfn, mv)
@@ -651,7 +665,7 @@ def multi_hit(b, att, mv, dfn, first, hits, trainer):
 
     def one(i, crit, roll):
         d = damage_of(b, att, dfn, mv, crit, top=trainer, roll=roll, share=(weights[i], whole)) or 0
-        return d if reckless == 1.0 else int(d * reckless)
+        return fs.in_time(att, mv, d if reckless == 1.0 else int(d * reckless))
 
     shared = None
     if b.dice.mode == "run":
@@ -731,9 +745,12 @@ def attack(b, att, mv, dfn, first):
     b.hits_landed = False                # a move of several hits that land_hits landed
     b.sub_hit = False                    # a Substitute it has hit (fightsim.Battle.sub_hit)
     if mv.effect == "BIDE" and not fs.bide_releases(att, mv):
+        if att.bide:
+            fs.no_failure(att)
         return                           # Bide starts, stores, or has nothing to give back (fightsim.bide_releases)
     if not dfn.alive():
         fs.rollout_break(att, mv)        # no target: a Rollout run ends (fightsim.rollout_break)
+        fs.no_failure(att)
         return
     if fs.loses_type_fails(att, mv):
         return                           # Burn Up or Double Shock without its type (fightsim.lose_type)
@@ -747,10 +764,13 @@ def attack(b, att, mv, dfn, first):
         return                           # Spit Up with nothing stored (fightsim.spit_up_key)
     if att is not dfn and att.side == dfn.side and dfn.ability == "Telepathy" and mv.power and not fs.mold(att, dfn):
         fs.reveal(dfn)
+        fs.no_failure(att)
         return                           # a partner's damaging move into Telepathy (fightsim.attack), a double battle's
     if mv.effect == "MIND_BLOWN" and not fs.mind_blown(b, att):
+        fs.no_failure(att)
         return                           # a Damp Pokemon stops it, and nothing is paid (fightsim.mind_blown)
     if mv.effect in fs.SELF_KO and not fs.explode_first(b, att):
+        fs.no_failure(att)
         return
     if mv.effect == fs.FUTURE_SIGHT:
         # Future Sight and Doom Desire (fightsim.foresee): the damage is
@@ -763,8 +783,8 @@ def attack(b, att, mv, dfn, first):
             roll = grouped(lambda r: damage_of(b, att, dfn, mv, False, top, roll=r) or 0, dfn.hp) \
                 if grouped else b.dice.roll(top)
         dmg = damage_of(b, att, dfn, mv, False, top, roll=roll)
-        if dmg is not None:
-            fs.foresee(b, att, mv, dfn, dmg)
+        if dmg is not None and fs.foresee(b, att, mv, dfn, dmg):
+            fs.no_failure(att)
         return
     if dfn.charging is not None and dfn.charging.effect in fs.INVULNERABLE and not fs.reaches(mv, dfn) \
             and not fs.lands_sure(att, dfn, mv):
@@ -810,10 +830,13 @@ def attack(b, att, mv, dfn, first):
         return
     if mv.effect == "POLLEN_PUFF" and dfn.side == att.side and dfn is not att:
         fs.pollen_puff_heal(att, dfn)        # on its user's ally, a heal in place of the hit (fightsim.pollen_puff_heal)
+        fs.no_failure(att)
         return
     if dfn.ability == "Queenly Majesty" and fs.majesty_blocked(att, dfn, mv):
+        fs.no_failure(att)
         return                               # a raised move into Queenly Majesty (fightsim.majesty_blocked)
     if b.doubles and fs.majesty_partner_blocked(b, att, dfn, mv):
+        fs.no_failure(att)
         return                               # or into its partner's, in a double battle
     fs.rollout_after(att, mv, True)
     trainer = not player(att)
@@ -826,10 +849,12 @@ def attack(b, att, mv, dfn, first):
         dealt = multi_hit(b, att, mv, dfn, first, hits, trainer)
         if dealt is not None:
             _after_attack(b, att, mv, dfn, first, dealt, trainer, hit_by_hit=True)
+            fs.cut_short(att, dfn, mv, hits)
         return
     present = fs.present_roll(b) if mv.effect == "RANDOM_POWER_MAYBE_HEAL" else None
     if present == 0:
         fs.present_heal(dfn)             # Present's gift instead of a hit (fightsim.present_heal)
+        fs.no_failure(att)
         return
     # Fixed damage (fightsim.fixed_damage). Psywave's roll goes the
     # trainer's way in the search, as a damage roll does, and rolls in a run.
@@ -918,6 +943,8 @@ def attack(b, att, mv, dfn, first):
             # Payback doubles once the target has acted (fs.state_mult has
             # taken the calculator's own doubling off its row).
             dmg = int(dmg * fs.doubled_power(att, mv))
+        if att.stat_fell and mv.const == "MOVE_LASH_OUT":
+            dmg = int(dmg * fs.doubled_power(att, mv))     # one of its stats fell this turn (fightsim.attack)
         if mv.effect == "HIT_BEFORE_SWITCH" and getattr(att, "pursuing", False):
             dmg = int(dmg * fs.doubled_power(att, mv))     # BtlCmd_TryPursuit's POWER_MULTI 20
         if mv.effect == "DOUBLE_POWER_IF_FASTER" and fs.beak_doubles(b, dfn, first):
@@ -942,10 +969,14 @@ def attack(b, att, mv, dfn, first):
             return
         if dfn.ability in fs.ZEROING and fs.effectiveness(b.st["chart"], mv.type, dfn.types) > 0:
             fs.reveal(dfn)           # an absorbing ability, Levitate or Wonder Guard took it
+            if dfn.ability not in fs.FAILS_INTO:
+                fs.no_failure(att)
             if dfn.ability == "Flash Fire" and fs.strikes_as_fire(b, att, mv):
                 dfn.flash_fire = True
             fs.absorb(b, att, dfn, mv)   # and a heal or a stage for the ones that give one
         return
+    if mv.const == "MOVE_ECHOED_VOICE":
+        b.echo_now = fs.echo_step(b)          # the run moves on, once a turn (fightsim.echo_step)
     if fs.sub_blocks(att, dfn, mv):
         dfn.sub = max(0, dfn.sub - dmg)
         dealt = 0
@@ -1001,6 +1032,8 @@ def _after_attack(b, att, mv, dfn, first, dealt, trainer, hit_by_hit=False):
     effects. A move of several hits (hit_by_hit) has rolled its King's
     Rock and its own added effect hit by hit already (fightsim.land_hits)."""
     e = mv.effect
+    fs.no_failure(att)
+    fs.on_beat(att)
     if e in fs.BREAKS_PROTECT:
         dfn.protecting = False   # subscript_feint: the hit ends the target's protection
     if e == "STRUGGLE" and att.ability != "Magic Guard":
@@ -1023,7 +1056,8 @@ def _after_attack(b, att, mv, dfn, first, dealt, trainer, hit_by_hit=False):
     if e == "CONTINUE_AND_CONFUSE_SELF":
         if att.lock is None:
             att.lock = (mv, b.dice.outrage(att.side))
-    if att.item == "Life Orb" and dealt and att.ability != "Magic Guard" and not fs.sheer_force_active(att, mv):
+    if att.item == "Life Orb" and dealt and att.ability != "Magic Guard" and not fs.sheer_force_active(att, mv) \
+            and not fs.red_carded(b, att, dfn, mv):
         fs.hurt(b, att, att.maxhp // 10)
     if e == "REMOVE_SCREENS":
         side = b.p if player(dfn) else b.b
@@ -1152,6 +1186,28 @@ def _after_attack(b, att, mv, dfn, first, dealt, trainer, hit_by_hit=False):
         dfn.bound, dfn.bound_by = 6 if att.item == "Grip Claw" else b.dice.bind(dfn.side), att.key
 
 
+def _status_move(b, att, mv, dfn, first):
+    """A status move its user has used, and for a user that counts its failed
+    moves whether this one failed (fightsim.SULKS); a double battle's move at
+    several targets keeps the last one's answer, as the engine's
+    moveStatusFlags do."""
+    if not att.sulker:
+        status_move(b, att, mv, dfn, first)
+        return
+    was, b.reached = status_state(b), False
+    status_move(b, att, mv, dfn, first)
+    att.failed_now = fs.status_failed(b, att, mv, dfn, was == status_state(b))
+
+
+def status_state(b):
+    """What a status move can change (fightsim.status_failed): both sides and
+    the field as the search's keys hold them, and the turn's own marks, which
+    the keys leave out."""
+    marks = tuple((m.magic_coat, m.helped, m.baton, m.u_turn) for m in b.p.on_field() + b.b.on_field())
+    return (side_key(b.p), side_key(b.b), b.weather, b.weather_turns, b.trick_room, _field_extra(b),
+            b.p.guard, b.b.guard, b.snatching, marks)
+
+
 def status_move(b, att, mv, dfn, first):
     e = mv.effect
     if (dfn.magic_coat or dfn.ability == "Magic Bounce") and fs.bounces(b, att, mv, dfn):
@@ -1160,6 +1216,7 @@ def status_move(b, att, mv, dfn, first):
             status_move(b, dfn, mv, att, first)
         finally:
             b.reflecting = False
+        b.reached = True
         return
     if e == "RESTORE_HP_EVERY_TURN":
         att.aqua_ring = True             # Aqua Ring (fightsim heals it at the turn's end)
@@ -1188,9 +1245,11 @@ def status_move(b, att, mv, dfn, first):
             return
         # Grass types and Overcoat are immune to powder and spore moves.
         if fs.powder_immune(dfn, mv, att):
+            b.reached = True             # stopped, but not as a failure (fightsim.status_failed)
             return
         if not accuracy_hits(b, att, dfn, mv, first):
             return
+        b.reached = True
         if fs.absorb(b, att, dfn, mv):
             return               # a status move of the ability's type is taken whole (fightsim.absorb)
         if fs.soundproofed(att, dfn, mv):
@@ -1524,6 +1583,8 @@ def clone_side(s):
         c.web = s.web                    # Sticky Web, left on the class while 0 (fightsim.Side)
     if s.guard is not None:
         c.guard = s.guard                # this turn's side guard (fightsim.side_guard)
+    if s.fell_last:
+        c.fell_last = True               # a faint last turn, in a fight with Retaliate (fightsim.next_turn)
     c.hazards = dict(s.hazards)
     c.future, c.future_sight = s.future, s.future_sight        # a waiting Future Sight (tuples, shared safely)
     return c
@@ -1560,6 +1621,8 @@ def clone_battle(b):
         c.unheld = True              # a Pokemon reads its item twin (fightsim.mark_unheld)
     if b.fog:
         c.fog = True                 # deep fog on the field (fightsim.fog_cut)
+    if b.echo:
+        c.echo = b.echo              # Echoed Voice's run (fightsim.echo_step)
     if b.cloudy:
         c.cloudy = True              # a Cloud Nine or Air Lock holder in the fight (fightsim.weather_now)
     return c
@@ -1604,6 +1667,10 @@ def mon_key(m):
         key += ("stockpile", m.stockpile, m.stockpile_def, m.stockpile_spd)
     if m.rager:
         key += ("rage", m.rage_hits)
+    if m.failed_last:
+        key += ("failed",)               # Stomping Tantrum and Temper Flare double (fightsim.SULKS)
+    if m.beat_move is not None:
+        key += ("beat", m.beat_move, m.beat)     # the Metronome's count (fightsim.in_time)
     if m.belch:
         key += ("ate", m.ate_berry)      # Belch fails until its user has eaten a Berry (fightsim.fails_before)
     if (m.ingrained or m.aqua_ring or m.trapped_by is not None or m.flash_fire or m.rollout or m.curled
@@ -1639,14 +1706,16 @@ def side_key(s):
         key += (("lucky chant", s.lucky_chant, "web", s.web),)
     if s.aurora_veil:
         key += (("aurora veil", s.aurora_veil),)     # kept out of the key while there is none
+    if s.fell_last:
+        key += ("fell",)                 # Retaliate doubles (fightsim.next_turn)
     return key
 
 
 def _field_extra(b):
     """The field's states most fights never have, kept out of the keys
     while they are not there: Gravity's turns, in a fight with Copycat
-    the battle's last move, Magic Room's and Wonder Room's turns and deep
-    fog (each checked by the keys before calling)."""
+    the battle's last move, Magic Room's and Wonder Room's turns, deep fog
+    and Echoed Voice's run (each checked by the keys before calling)."""
     out = (("gravity", b.gravity),) if b.gravity else ()
     if b.last_move is not None:
         out += (("last move", b.last_move.name),)
@@ -1656,13 +1725,15 @@ def _field_extra(b):
         out += (("wonder room", b.wonder_room),)
     if b.fog:
         out += (("fog",),)
+    if b.echo:
+        out += (("echo", b.echo),)
     return out
 
 
 def state_key(b):
     key = (side_key(b.p), side_key(b.b), b.weather, b.weather_turns, b.trick_room,
            round(b.luck_spent, 6), getattr(b, "declined", frozenset()))
-    rare = b.gravity or b.last_move is not None or b.magic_room or b.fog or b.wonder_room
+    rare = b.gravity or b.last_move is not None or b.magic_room or b.fog or b.wonder_room or b.echo
     return key + _field_extra(b) if rare else key
 
 
@@ -1676,9 +1747,11 @@ def shape_key(b):
             key += (("lucky chant", sd.lucky_chant, "web", sd.web),)
         if sd.aurora_veil:
             key += (("aurora veil", sd.aurora_veil),)     # as side_key keeps it, since 2026-10-15
+        if sd.fell_last:
+            key += ("fell",)
         return key
     key = (side(b.p), side(b.b), b.weather, b.weather_turns, b.trick_room, getattr(b, "declined", frozenset()))
-    rare = b.gravity or b.last_move is not None or b.magic_room or b.fog or b.wonder_room
+    rare = b.gravity or b.last_move is not None or b.magic_room or b.fog or b.wonder_room or b.echo
     return key + _field_extra(b) if rare else key
 
 
@@ -1731,7 +1804,8 @@ def ai_key(b):
             b.p.safeguard, b.b.safeguard, b.weather, b.trick_room > 0, b.turn == 0, b.ai_flags, quick,
             b.p.future_sight, b.b.future_sight, b.p.mist > 0, b.b.mist > 0) \
         + (_ai_field(b) if b.gravity or b.p.lucky_chant or b.b.lucky_chant or b.p.web or b.b.web or b.fog
-           or b.p.aurora_veil or b.b.aurora_veil or b.wonder_room else ())
+           or b.p.aurora_veil or b.b.aurora_veil or b.wonder_room or b.echo
+           or b.p.fell_last or b.b.fell_last else ())
 
 
 def _ai_field(b):
@@ -1744,15 +1818,20 @@ def _ai_field(b):
     (Basic_CheckAuroraVeil, Expert_AuroraVeil, Expert_Defog), which batch 8
     gave the battle and this key had left out; and since 2026-10-20 Wonder
     Room, whose swap the AI's damage estimate reads (TrainerAI_CalcDamage
-    passes the field's conditions)."""
+    passes the field's conditions); and since 2026-12-27 Echoed Voice's run
+    and a faint the turn before, which its figures for Echoed Voice and
+    Retaliate read (TrainerAI_ComputedMovePower)."""
     if not (b.p.lucky_chant or b.b.lucky_chant or b.gravity or b.p.web or b.b.web or b.fog
-            or b.p.aurora_veil or b.b.aurora_veil or b.wonder_room):
+            or b.p.aurora_veil or b.b.aurora_veil or b.wonder_room or b.echo
+            or b.p.fell_last or b.b.fell_last):
         return ()
     return (("field", b.p.lucky_chant > 0, b.b.lucky_chant > 0, b.gravity > 0, b.p.web, b.b.web)
             + (("fog",) if b.fog else ())
             + (("aurora veil", b.p.aurora_veil > 0, b.b.aurora_veil > 0) if b.p.aurora_veil or b.b.aurora_veil
                else ())
-            + (("wonder room",) if b.wonder_room else ()),)
+            + (("wonder room",) if b.wonder_room else ())
+            + (("echo", b.echo) if b.echo else ())
+            + (("fell", b.p.fell_last, b.b.fell_last) if b.p.fell_last or b.b.fell_last else ()),)
 
 
 _AI_CACHE = {}
@@ -1864,7 +1943,7 @@ def player_actions(b):
     try:
         for mv in me.moves:
             if me.pp.get(mv.name, 1) <= 0 or (me.taunt and mv.cat == "Status") or fs.tormented_out(me, mv) \
-                    or fs.move_heal_blocked(me, mv) or fs.disabled_out(me, mv) \
+                    or fs.move_heal_blocked(me, mv) or fs.disabled_out(me, mv) or fs.vest_bars(me, mv) \
                     or ((me.rare or b.gravity) and fs.move_barred(b, me, mv)):
                 continue
             if me.choice and mv.name != me.choice:
@@ -1949,6 +2028,7 @@ def _turn(c, pa, aa):
     moves in order, the end of the turn, a knockout's replacement."""
     b_active_p, b_active_b = c.p.active, c.b.active
     c.mid_turn = True
+    down = fs.fallen(c)
     quick = getattr(c, "quick", None)
     c.quick = None
     if pa[0] == "switch" and (not fs.can_switch(c.p.cur()) or fs.ability_trapped(c, c.p.cur())):
@@ -2041,7 +2121,9 @@ def _turn(c, pa, aa):
             # Healing Wish: its replacement now, picked as a knockout's is.
             fs.wish_comes_true(c, mon, lambda side: fs.player_replacement(c) if side is c.p
                                else fightai.replacement(c, side, fs.foe_of(c, mon)))
-        if getattr(mon, "u_turn", False) or getattr(mon, "baton", False):
+        for out in (mon, target):
+            if not (out.u_turn or out.baton):
+                continue
             # subscript_attack_then_switch_out: no switch once the target's
             # side has nothing left (CheckBlackOut), with no one to send in
             # (TryReplaceFaintedMon), or when the user fell on the way (Rough
@@ -2049,15 +2131,17 @@ def _turn(c, pa, aa):
             # target's own at the turn's end, picked against the slot as it
             # stands, as BattleAI_PostKOSwitchIn reads it. Baton Pass
             # (subscript_baton_pass) switches the same way, through the same
-            # party list, and hands the replacement its state (fightsim.baton_pass).
-            passing = mon.baton
-            mon.u_turn = mon.baton = False
-            side = c.p if player(mon) else c.b
-            if mon.alive() and (c.b if player(mon) else c.p).alive() and side.bench():
+            # party list, and hands the replacement its state
+            # (fightsim.baton_pass); and so does a target whose Eject Button
+            # the move set off (fightsim.switch_items).
+            passing = out.baton
+            out.u_turn = out.baton = False
+            side = c.p if player(out) else c.b
+            if out.alive() and (c.b if player(out) else c.p).alive() and side.bench():
                 if side is c.p:
                     idx = fs.player_replacement(c)
                 else:
-                    idx = fightai.replacement(c, side, fs.foe_of(c, mon))
+                    idx = fightai.replacement(c, side, fs.foe_of(c, out))
                 if idx is not None and idx != side.active:
                     (fs.baton_pass if passing else fs.switch_in)(c, side, idx)
     fs.end_of_turn(c)
@@ -2079,6 +2163,7 @@ def _turn(c, pa, aa):
         if idx is None or not c.p.mons[idx].alive():
             idx = next(i for i, m in enumerate(c.p.mons) if m.alive())
         fs.switch_in(c, c.p, idx)
+    fs.next_turn(c, down)
     # The matchup changed (a switch on either side, or a knockout): every
     # kind of bad luck is on offer again.
     return (c.p.active == b_active_p and c.b.active == b_active_b

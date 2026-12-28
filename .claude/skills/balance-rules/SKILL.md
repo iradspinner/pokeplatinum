@@ -128,11 +128,12 @@ and how ordinary trainers climb through a split.
 
 - **How a fight is judged**: a boss, which includes every named Galactic
   fight (Mars, Jupiter, Saturn, Cyrus, and officers such as Somnu or
-  Hesperid), is faced with a team planned for it. An ordinary trainer or an
-  unnamed grunt is faced blind, from a realistic box the run would have. The
-  player uses no items during a battle (healing between fights is fine),
-  never has a Life Orb or a Choice item, uses realistic movesets with their
-  downsides, and plays with stalling, PP stalling, pivoting and safe setup.
+  Hesperid), is faced with a team planned for it, and so is an ordinary trainer
+  or an unnamed grunt (Ian, 2026-12-27), from a realistic box the run would
+  have. Every number says how its six was picked (`fights.md`). The player
+  uses no items during a battle (healing between fights is fine), never has a
+  Life Orb or a Choice item, uses realistic movesets with their downsides, and
+  plays with stalling, PP stalling, pivoting and safe setup.
 - **A loss of any kind ends the run** (2026-09-28), so every fight is a
   first and only attempt; nothing may assume a retry.
 - **How a fight is scored**: `fights.md` has the numbers and targets, and

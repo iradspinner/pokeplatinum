@@ -951,6 +951,18 @@ def check_calc_mechanics(results):
         # hit reaches (Ian approved the fix on 2026-10-20).
         "zippy": ("Pikachu", "Static", "Kabuto", "Swift Swim", "Zippy Zap"),
         "zippyarmor": ("Pikachu", "Static", "Kabuto", "Battle Armor", "Zippy Zap"),
+        # The Assault Vest and the Punching Glove (Ian, 2026-12-27).
+        "vest": ("Alakazam", "Synchronize", "Snorlax", "", "Psychic"),
+        "novest": ("Alakazam", "Synchronize", "Snorlax", "", "Psychic"),
+        "vestshock": ("Alakazam", "Synchronize", "Snorlax", "", "Psyshock"),
+        "novestshock": ("Alakazam", "Synchronize", "Snorlax", "", "Psyshock"),
+        "vestrock": ("Alakazam", "Synchronize", "Cradily", "", "Psychic"),
+        "novestrock": ("Alakazam", "Synchronize", "Cradily", "", "Psychic"),
+        "glove": ("Machamp", "Guts", "Snorlax", "", "Ice Punch"),
+        "noglove": ("Machamp", "Guts", "Snorlax", "", "Ice Punch"),
+        "glovechop": ("Machamp", "Guts", "Snorlax", "", "Karate Chop"),
+        "noglovechop": ("Machamp", "Guts", "Snorlax", "", "Karate Chop"),
+        "glovefluffy": ("Machamp", "Guts", "Snorlax", "Fluffy", "Ice Punch"),
     }
     # The target's own stages: Foul Play reads them, and Sacred Sword,
     # Darkest Lariat and Brick Break meet a Bastiodon at +6 Defense.
@@ -966,7 +978,11 @@ def check_calc_mechanics(results):
         jobs["pokemon"]["d" + key] = {"species": dfn, "ability": dability or None, "level": 50}
         if key in boosted:
             jobs["pokemon"]["d" + key]["boosts"] = boosted[key]
-        jobs["pairs"].append(["a" + key, "d" + key, [move], None])
+        if key.startswith("vest"):
+            jobs["pokemon"]["d" + key]["item"] = "Assault Vest"
+        elif key.startswith("glove"):
+            jobs["pokemon"]["a" + key]["item"] = "Punching Glove"
+        jobs["pairs"].append(["a" + key, "d" + key, [move], "Sand" if key.endswith("vestrock") else None])
     with tempfile.TemporaryDirectory() as tmp:
         paths = [os.path.join(tmp, n) for n in ("blob.json", "jobs.json", "out.json")]
         for path, data in zip(paths, (calc_export.build(), jobs)):
@@ -997,6 +1013,17 @@ def check_calc_mechanics(results):
                     and 1.2 < times("punk", "nopunk") < 1.4 and 0.45 < times("deaf", "nopunk") < 0.55,
                     f"{times('jaw', 'nojaw'):.2f}, {times('cannon', 'nocannon'):.2f}, "
                     f"{times('punk', 'nopunk'):.2f}, {times('deaf', 'nopunk'):.2f}"))
+    # The Assault Vest raises its holder's Sp. Def by half, in sand as well,
+    # and leaves its Defense alone, which Psyshock meets. The Punching Glove
+    # adds a tenth to a punch and to nothing else, and its punch makes no
+    # contact, so Fluffy does not halve it (Battler_MoveMakesContact).
+    results.append(("the calculator counts the Assault Vest and the Punching Glove as Oxide's engine does",
+                    all(0.63 < times(k, "no" + k) < 0.70 for k in ("vest", "vestrock"))
+                    and rolls["vestshock"] == rolls["novestshock"] and 1.07 < times("glove", "noglove") < 1.13
+                    and rolls["glovechop"] == rolls["noglovechop"] and rolls["glovefluffy"] == rolls["glove"],
+                    f"Psychic {rolls['novest'][-1]} to {rolls['vest'][-1]}, in sand {rolls['novestrock'][-1]} to "
+                    f"{rolls['vestrock'][-1]}; Ice Punch {rolls['noglove'][-1]} to {rolls['glove'][-1]}, "
+                    f"{rolls['glovefluffy'][-1]} into Fluffy"))
     # Fury Cutter's three hits come to 60 power in all, three quarters of
     # X-Scissor's 80 (a single 10, a one-hit reading, would be an eighth),
     # and the profile's hook gives each hit its own: 10, 20, then 30 for
@@ -1415,6 +1442,31 @@ def check_calc_tidy(results):
                     and "24. **`js/oxide/tidy.css`" in read("VENDORED.md"), ""))
 
 
+def check_calc_odds(results):
+    """Patch 25 (2026-12-27): View % asks the OxiDex for the game's own AI's
+    odds, and stays open while the page is changed. calcodds.py's answers are
+    test_linetester's to check."""
+    calc_dir = os.path.join(model.repo_root(), "tools", "oxide", "encounters", "calc")
+
+    def read(*parts):
+        return open(os.path.join(calc_dir, *parts), encoding="utf-8").read()
+    page, js = read("index.html"), read("js", "oxide", "ai_odds.js")
+    ui = read("js", "calc_ui", "move_ai_preview", "platinum_ai_preview_ui.js")
+    refresh = ui[ui.index("function refresh()"):ui.index("function normalizeEnabledArg")]
+    closing = ui[ui.index('"mousedown.moveAiPreview"'):]
+    hand = "root.OxideAiOdds && root.OxideAiOdds.on()"
+    results.append(("the Calc's View % hands over to the game's own AI before upstream's evaluator runs, and a "
+                    "click elsewhere leaves it open",
+                    hand in refresh and refresh.index(hand) < refresh.index("PlatinumMoveAiPreview.evaluate(")
+                    and hand in closing and closing.index(hand) < closing.index("closePreview();"), ""))
+    fields = ("weather", "gravity", "wonderroom", "magicroom", "reflect", "lightScreen", "auroraVeil", "tailwind",
+              "leechSeed", "spikes")
+    missing = [f for f in fields if not re.search(r'(id|name)="%s[LR]?"' % f, page) or f not in js]
+    results.append(("its script and sheet are loaded, and every field it reads is on the page",
+                    "./js/oxide/ai_odds.js" in page and "./js/oxide/ai_odds.css" in page and not missing
+                    and 'op: "odds"' in js and "25. **`js/oxide/ai_odds.js`" in read("VENDORED.md"), f"{missing}"))
+
+
 def main():
     results = []
     scratch = tempfile.TemporaryDirectory()          # never the Test Trainer Ian has
@@ -1424,7 +1476,7 @@ def main():
                   check_weather_flag, check_qa_findings, check_moves_view, check_calculator,
                   check_calc_mechanics, check_trainer_sets, check_fight_button,
                   check_borrowed_box, check_calc_tidy, check_move_sources, check_dex_page,
-                  check_line_moves):
+                  check_line_moves, check_calc_odds):
         check(results)
     width = max(len(l) for l, _, _ in results)
     failed = 0

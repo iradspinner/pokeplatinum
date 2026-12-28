@@ -25,8 +25,10 @@ import argparse
 import datetime
 import fcntl
 import json
+import math
 import os
 import signal
+import statistics
 import subprocess
 import sys
 import threading
@@ -41,6 +43,7 @@ STORE = "tools/oxide/balance/difficulty.json"
 AT = "02:30"                                                # the timer's hour, by the PC's clock
 QUIET = 90 * 60                                             # seconds without a line after which a reading is taken for stuck
 MOVED = 0.10                                                # a change in the share won worth a line, new sixes and all
+SWUNG = 0.30         # a change in the swing worth a mark: the dice alone move one of 46 bosses this far about one night in three
 LEAGUE = False       # whether the League is read as one fight too: once its picker plays it well enough to trust (tracker)
 
 
@@ -131,8 +134,23 @@ def shown(command, at, quiet=None):
     return code, "".join(out)
 
 
+def predictability(boxes):
+    """(swing, bad day) of a boss, from its fights at real odds on each box
+    (Ian, 2026-12-27). The swing is the standard deviation of the Pokemon lost
+    in a fight, a lost fight counting as all six. The bad day is the average
+    of the worst tenth of fights. Each box is measured against its own
+    average, so boxes of unlike strength don't read as an unsteady fight.
+    (None, None) for a run that kept no fights one by one."""
+    lost = [[faints if won else 6 for won, faints, *_worth in fights] for fights in boxes]
+    if not lost or min(map(len, lost)) < 2:
+        return None, None
+    swing = statistics.mean(statistics.variance(f) for f in lost) ** 0.5
+    return swing, statistics.mean(statistics.mean(sorted(f)[-math.ceil(len(f) / 10):]) for f in lost)
+
+
 def each_boss(run, runs=None):
-    """{boss: (its name, share won, Pokemon lost)} of a run, over its boxes."""
+    """{boss: (its name, share won, Pokemon lost, swing, bad day)} of a run,
+    over its boxes."""
     here, out = os.path.join(runs or RUNS, run), {}
     for slug in sorted(os.listdir(here)):
         got = []
@@ -143,24 +161,33 @@ def each_boss(run, runs=None):
                     got.append(json.load(fh))
         if got:
             out[slug] = (got[0]["fight"], sum(r["real"]["won"] for r in got) / len(got),
-                         sum(r["real"]["faints"] for r in got) / len(got))
+                         sum(r["real"]["faints"] for r in got) / len(got),
+                         *predictability([r["each"]["real"] if isinstance(r.get("each"), dict) else [] for r in got]))
     return out
 
 
 def side_by_side(before, now, title):
     """The whole game's table, those that moved most first."""
     rows = []
-    for slug, (name, won, lost) in now.items():
-        old = before.get(slug)
-        by = won - old[1] if old else 0.0
-        rows.append((-abs(by), name, f"| {name} | {f'{old[1]:.0%}' if old else 'not read'} | {won:.0%} | "
-                                     f"{f'{old[2]:.2f}' if old else ''} | {lost:.2f} | "
-                                     f"{'' if abs(by) < MOVED else 'easier' if by > 0 else 'harder'} |"))
-    gone = [name for slug, (name, _w, _l) in before.items() if slug not in now]
+    two = lambda x: "" if x is None else f"{x:.2f}"
+    for slug, (name, won, lost, swing, bad) in now.items():
+        old = before.get(slug) or (name, None, None, None, None)
+        by = 0.0 if old[1] is None else won - old[1]
+        swung = 0.0 if None in (swing, old[3]) else swing - old[3]
+        rows.append((-abs(by), name, f"| {name} | {'not read' if old[1] is None else f'{old[1]:.0%}'} | {won:.0%} | "
+                                     f"{two(old[2])} | {lost:.2f} | "
+                                     f"{'' if abs(by) < MOVED else 'easier' if by > 0 else 'harder'} | "
+                                     f"{two(old[3])} | {two(swing)} | {two(old[4])} | {two(bad)} | "
+                                     f"{'' if abs(swung) < SWUNG else 'swingier' if swung > 0 else 'steadier'} |"))
+    gone = [row[0] for slug, row in before.items() if slug not in now]
     return "\n".join([f"# {title}", "",
                       "Written by `plwatch night`. Each boss read on three rolled boxes with the best six the scorer "
                       f"finds. A boss is marked when its share won moved by {MOVED:.0%} or more; a new six moves it too.",
-                      "", "| Boss | Won before | Won now | Lost a fight before | Lost a fight now | |", "|---|---|---|---|---|---|",
+                      "", "Swing is how far a fight strays from its average: the standard deviation of the Pokemon lost, a "
+                      "lost fight counting as six. A bad day is the average of the worst tenth of fights. A boss is marked "
+                      f"when its swing moved by {SWUNG:.2f} or more, and a new six moves that too.",
+                      "", "| Boss | Won before | Won now | Lost a fight before | Lost a fight now | | Swing before | Swing now "
+                      "| Bad day before | Bad day now | |", "|---|---|---|---|---|---|---|---|---|---|---|",
                       *[line for _by, _name, line in sorted(rows)],
                       *([f"\nNo longer read: {', '.join(gone)}."] if gone else [])]) + "\n"
 

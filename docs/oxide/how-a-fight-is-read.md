@@ -36,14 +36,12 @@ or worse than the next. So the best four are joined into one player, which
 judges a position by the average of their answers: it plays better than most of
 the four, and comes out nearly the same each time.
 
-**The six.** An ordinary trainer is read blind: each of its simulated fights
-draws its own six at random from the stronger half of a realistic box,
-never a member held below the cap (Ian, 2026-10-04). The stronger half is
-judged without the trainer in view, by how each member fares on paper
-against the split's other ordinary trainers with its own moves, so the
-player brings the Pokemon it relies on that split, not a six chosen for
-this fight. For a
-boss the scorer picks its own six and moves from the box:
+**The six.** Every fight is to be read with a six picked for it, ordinary
+trainers included, because Ian plans each one (Ian, 2026-12-27). The tool does
+that for bosses only so far. For an ordinary trainer it still draws a random
+six for each simulated fight from the stronger half of the box, the rule from
+2026-10-04 until then, so don't read one until that is changed (tracker,
+Scheduled). For a boss the scorer picks its own six and moves from the box:
 
 - It first scores every possible six on paper: who knocks out whom, in how
   many hits, who moves first, and who still wins after switching into the
@@ -57,6 +55,11 @@ boss the scorer picks its own six and moves from the box:
 - The last whole reading's six stands beside the new ones with the player that
   practised it, and only a player that does better takes its place. Nothing
   short of practice shows how good a six is, so a good one is kept once found.
+- A six binds its catches for the bosses after it: a Pokemon it evolved stays
+  evolved. So a box offers nothing that would cost a later boss the six the last
+  reading has for it, and offers that six even where no rule above brings one of
+  its members. The price is that a better six is passed over where it would take
+  from a later one.
 - Moves, held items and the lead are chosen by play. At positions the six
   really reaches, each move a member could know is tried for a turn, and the
   promising sets play whole fights against the set as it stands. A change stays
@@ -204,10 +207,20 @@ a landing that can change a fight is pushed, `merge-branch.sh` starts the quick
 one, and the landing's report says which bosses moved. The night after, at half
 past two by the PC's clock, a timer searches every box again, starting from the
 last whole reading's sixes (`plgoal3 --start`), and leaves the numbers on a
-branch for the next landing. A boss's number then moves only if the fight
+branch for the next landing. Beside each boss's share won and Pokemon lost, the table
+has its swing (the standard deviation of the Pokemon lost, a lost fight counting
+as six) and its bad day (the average of the worst tenth of fights), so a change
+that makes a fight less predictable shows even where the average stays put (Ian,
+2026-12-27). A boss's number then moves only if the fight
 changed or a better six turned up. A landing that cannot
 reach a fight sets off neither, and a reading that prints nothing for 90 minutes
 is taken for stuck and stopped.
+
+Both are paused until Ian's alpha run ends (Ian, 2026-12-27), once one whole
+reading has checked the scorer fixes he approved that day. On his PC the pause is
+the timer switched off (`systemctl --user disable --now oxide-reading.timer`) and
+a file, `~/oxide-trials/goal3/paused`, whose first line says why and which
+`merge-branch.sh` looks for. The tracker's Scheduled list says when to end it.
 
 It plays in C. Each run writes the simulator, the trainer AI and the search as
 C from the scorer's own Python (`tools/oxide/balance/simc`), compiles them the
@@ -228,7 +241,7 @@ weighed each option by playing the rest of the fight out 64 times with a
 simple stand-in, for one to five minutes of a core a fight, so a boss took one
 to two hours a box. Its numbers are on another scale: a run holds one search's
 readings only, and the difficulty store takes none of the old one's. An
-ordinary trainer's blind reading still uses that player.
+ordinary trainer's reading with random sixes still uses that player.
 
 **What it does not yet model.** Double and tag battles, which no reading
 reads until a doubles planner is built. Every other gap `simulator-gaps.md`

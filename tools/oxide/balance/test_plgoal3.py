@@ -9,6 +9,7 @@ import io
 import itertools
 import json
 import os
+import random
 import sys
 import tempfile
 
@@ -711,7 +712,7 @@ def search_checks():
     out.append(("a catch's versions share one slot: seven catches, one held version, make seven sixes",
                 got == (7, (6, 7), 5) and best_ok, str(got)))
     out.append(quick_versions())
-    out.append(earlier_player())
+    out += [earlier_player(), a_story_changed()]
     return out
 
 
@@ -771,13 +772,63 @@ def earlier_player():
                 with open(os.path.join(at, "result.json"), "w") as fh:
                     json.dump(r, fh)
             got = g.earlier("last", "wake", 1, st, keys, recs, 2)
+            # Its six stands in the order it was practised in, though the box
+            # lists it otherwise (a member whose ability was swapped in tuning).
+            turned = g.earlier("last", "wake", 1, st, keys[2:] + keys[:2], recs[2:] + recs[:2], 2)
             none = [g.earlier(run, "wake", seed, s, keys, recs, foes) for run, seed, s, foes in
                     (("last", 2, st, 2), ("last", 1, no_tm, 2), ("last", 1, no_roost, 2), ("last", 1, st, 3), ("old", 1, st, 2))]
         finally:
             g.OUT = keep
     return ("a search starts from the last run's player, and from none the box can't field any more",
-            got["setup"] == six._replace(team=("p2", "p3")) and got["worth"] == 0.9 and none == [None] * 5,
-            f"{got['setup'].team}, {none}")
+            got["setup"] == six._replace(team=("p2", "p3")) and got["worth"] == 0.9 and none == [None] * 5
+            and turned and turned["setup"].team == ("p2", "p3"), f"{got['setup'].team}, {turned and turned['setup'].team}, {none}")
+
+
+def a_story_changed(seed=1, dice=1, last="cyrus_1"):
+    """One run picks sixes at random in play order, held-back and swapped
+    members among them. A second starts from it and picks others for half its
+    fights. The first run's six for every fight still to come has to stay in
+    the second's box, or that fight would read worse with nothing changed in
+    the game (2026-12-27: 47 of 138 boxes lost it)."""
+    rng = random.Random(dice)
+    boss = {f["slug"] for f in g.fights() if f["kind"] != g.ACE}
+    order = [s for s in g.play_order() if s in boss]
+    order = order[:order.index(last) + 1]
+
+    def six_of(recs):
+        odd = [r for r in recs if r["held"] or r["swapped"] or r["take"]]
+        out = []
+        for r in rng.sample(odd, min(3, len(odd))) + rng.sample(recs, len(recs)):
+            if len(out) < 6 and r["catch"] not in {x["catch"] for x in out}:
+                out.append(r)
+        return out
+
+    def story(run, start=None):
+        kept, lost = 0, []
+        for slug in order:
+            s = g.setup(run, slug, seed, spares=False, start=start)
+            recs, was = s["built"]["records"], []
+            if start:
+                with open(os.path.join(g.box_dir(start, slug, seed), "result.json")) as fh:
+                    was = [next((r for r in recs if g.same_mon(r, u)), None) for u in json.load(fh)["chosen"]]
+                if None in was:
+                    lost.append(slug)
+            keep = was and None not in was and rng.random() < 0.5
+            kept += bool(keep)
+            at = g.box_dir(run, slug, seed)
+            os.makedirs(at)
+            with open(os.path.join(at, "result.json"), "w") as fh:
+                json.dump({"chosen": [g.used_at(r, s["f"], s["lvl"]) for r in (was if keep else six_of(recs))]}, fh)
+        return kept, lost
+    with tempfile.TemporaryDirectory() as tmp:
+        keep_out, g.OUT = g.OUT, tmp
+        try:
+            story("before")
+            kept, lost = story("after", "before")
+        finally:
+            g.OUT = keep_out
+    return ("a better six for one fight never costs a later one the six it had", not lost and 0 < kept < len(order),
+            f"{len(order)} fights, {kept} sixes kept, lost at {lost or 'none'}")
 
 
 def playoff_checks():

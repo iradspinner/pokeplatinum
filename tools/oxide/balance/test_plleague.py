@@ -191,15 +191,30 @@ def the_earlier(st, six):
     check("and not if a member no longer learns a move it used", gone == [])
 
 
-def the_climb(st, six):
+def climbed(st, sixes, keys, moves, trial, tune, how, log=lambda text: None):
     """The search for the six, with made-up results in place of play."""
     import collections
     import types
     import numpy as np
-    keys, moves = list(six.team), {k: tuple(st["moves"][k][:4]) for k in six.team}
     slots = types.SimpleNamespace(keys=keys, slots=keys, slot_of={k: k for k in keys}, cost={}, st={"moves": {}, "pokemon": st["pokemon"]},
                                   upper=lambda: np.zeros((len(keys), sum(len(bk) for _s, bk, _f in league._JOB["fights"]))),
                                   team=lambda picked: tuple(picked))
+    had = {name: getattr(league, name) for name in ("_trial_job", "tune")}
+    spends, league.plteam.spends = league.plteam.spends, lambda st, k: collections.Counter()
+    league._trial_job, league.tune = trial, tune
+    pool = types.SimpleNamespace(map=lambda f, jobs, chunksize=1: [f(j) for j in jobs])
+    try:
+        return league.climb(pool, sixes, slots, moves, [{}] * 5, 1, log, how)
+    finally:
+        league.plteam.spends = spends
+        for name, f in had.items():
+            setattr(league, name, f)
+
+
+def the_climb(st, six):
+    import collections
+    import numpy as np
+    keys, moves = list(six.team), {k: tuple(st["moves"][k][:4]) for k in six.team}
     played, taught = [], ("Tackle", "Growl", "Leer", "Ember")
 
     def trial(job):
@@ -212,16 +227,8 @@ def the_climb(st, six):
     def tune(_pool, was, _seed, _log, rounds=0):
         return league._with(was, 0, taught, 0), []
 
-    had = {name: getattr(league, name) for name in ("_trial_job", "tune")}
-    spends, league.plteam.spends = league.plteam.spends, lambda st, k: collections.Counter()
-    league._trial_job, league.tune = trial, tune
     said = []
-    how = dict(generations=3, breed=0, new=1, keep=1, tries=3, tune=(2,))
-    pool = types.SimpleNamespace(map=lambda f, jobs, chunksize=1: [f(j) for j in jobs])
-    best = league.climb(pool, [six], slots, moves, [{}] * 5, 1, said.append, how)[0]
-    league.plteam.spends = spends
-    for name, f in had.items():
-        setattr(league, name, f)
+    best = climbed(st, [six], keys, moves, trial, tune, dict(generations=3, breed=0, new=1, keep=1, tries=3, tune=(2,)), said.append)[0]
     check("a practice that failed outright does not count against a six that did well on two others",
           "0.80 0.50 0.50 0.50 0.00" in said[0] and "0.65 0.50 0.50 0.50 0.50" in said[2], str(said))
     good = {tuple(t): [0.2 + 0.6 * ("a" in t)] * 5 for t in (("a", "b"), ("a", "c"), ("b", "c"), ("c", "d"), ("a", "d"))}
@@ -232,6 +239,42 @@ def the_climb(st, six):
     check("but one never seen is given a chance now and then", 0 < sum(d(("b", "e")) > d(("a", "b")) for d in draws) < 100)
     check("no practice is the same one twice", len({p[:2] for p in played}) == len(played))
     check("what the leader's members learn is kept", best.fights[-1].moves[0] == taught and moves[six.team[0]] == taught, str(said))
+
+
+def the_climb_with_a_capsule(st, six):
+    """The tuning can turn a member's ability round, and the six then goes by
+    another name. The League on box 2 with the old teams stopped on it after
+    44 minutes, at a Kingler (2026-12-27)."""
+    import collections
+    k, taught = six.team[0], ("Tackle", "Growl", "Leer", "Ember")
+    as_twin = lambda s: s._replace(team=("twin", *s.team[1:]), fights=tuple(f._replace(team=("twin", *f.team[1:])) for f in s.fights))
+    st["pokemon"]["twin"] = dict(st["pokemon"][k])
+    known = {q: tuple(st["moves"][q][:4]) for q in six.team}
+    known["twin"] = known[k]
+
+    def run(sixes, tuned_wins):
+        moves = dict(known)
+
+        def trial(job):
+            _i, tried, _seed = job
+            tuned = tried.fights[-1].moves[0] == taught
+            return (tuned_wins if tuned else 0.4 if "twin" in tried.team else 0.5), collections.Counter()
+
+        tune = lambda _pool, was, _seed, _log, rounds=0: (league._with(as_twin(was), 0, taught, 0), [])
+        how = dict(generations=2, breed=0, new=1, keep=1, tries=3, tune=(1,))
+        return climbed(st, sixes, [*six.team, "twin"], moves, trial, tune, how), moves
+
+    tuned, twin = league._with(as_twin(six), 0, taught, 0), as_twin(six)
+    got, moves = run([six], 0.9)
+    check("a leader tuned to its other ability takes the old one's place", got == [tuned])
+    check("and what it learned is kept for that ability alone", moves == dict(known, twin=taught))
+    got, moves = run([six], 0.3)
+    check("one that does worse so leaves the leader as it was", got == [six] and moves == known)
+    got, _moves = run([six, twin], 0.9)
+    check("a six that had practised with that ability before makes way for the tuned one", got == [tuned])
+    got, _moves = run([six, twin], 0.45)
+    check("or stays as it was, beside the leader, where the tuned one does worse", got == [six, twin])
+    del st["pokemon"]["twin"]
 
 
 def the_changes(st, six):
@@ -319,6 +362,7 @@ def main():
     the_abilities(st, six)
     the_practice(st, six)
     the_climb(st, six)
+    the_climb_with_a_capsule(st, six)
     print(f"{sum(RESULTS)} of {len(RESULTS)} checks passed")
     return 0 if all(RESULTS) else 1
 

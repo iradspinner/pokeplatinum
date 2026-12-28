@@ -77,11 +77,12 @@ matchups with no simulated fights, a race among the screen's best sixes,
 and the full reading of the two or three left (Ian, 2026-10-02). The
 play-out planner runs at budget 64, and finalists whose win rates lie
 within 5 points count as equal before faints decide (Ian, 2026-10-03).
-An ordinary trainer is read blind: each simulated fight draws a random six
-from the stronger half of the box, never one held below the cap (Ian,
-2026-10-04; under the soft caps of 2026-10-29 the box for a mid-split
-ordinary fight follows the line described below, once Ian approves the
-method). Targets (estimates; Ian, 2026-10-04): an ordinary trainer is won cleanly
+An ordinary trainer is read with a six picked for it too (Ian, 2026-12-27),
+since he plans every fight; from 2026-10-04 until then each simulated fight
+drew a random six from the stronger half of the box, and the target of 80 to
+85 percent below was set on those readings (under the soft caps of 2026-10-29
+the box for a mid-split ordinary fight follows the line described below, once
+Ian approves the method). Targets (estimates; Ian, 2026-10-04): an ordinary trainer is won cleanly
 80 to 85 percent of the time (replacing the provisional 70 to 80); no boss
 reads above 95 percent won, save the Galactic officers, whose fights may
 read close to 100 percent won so long as their death rate is not trivial,

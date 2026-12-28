@@ -6,6 +6,9 @@ A block that mixed finished and open items is kept whole, so each finished item 
 
 ## From the top of the tracker
 
+- 2026-12-26, closed when it landed (`oxide` at 530a8da31) and went live in Ian's OxiDex the same day. It read:
+- [ ] **Only trainers the player can fight, and a Test Trainer** (Ian, 2026-12-26): the OxiDex's searches and its calculator offer the 565 trainers the player can battle before the Hall of Fame, not all 928 files, and the Trainers tab opens with a trainer outside the game whose team he edits to try ideas (`line-tester.md`). Built and checked in the cloud on `claude/project-thread-lla9rw`; approved by Ian on 2026-12-26, and lands with the weather labels (`fightweather.py`).
+
 - 2026-12-24, closed when the tab landed (`oxide` at 8f0f22e6a) and went live in Ian's OxiDex the same day. It read:
 - [x] **Gligar off Oreburgh Gate** (encounter track, Ian's question of 2026-12-24 on the Likelihood tab's guarantees): on `claude/project-thread-rkfebz`, approved by Ian the same day ("A is good to go, and build and land"). Its 1% slot in the passage becomes Bonsly, so Gligar starts at its home, Route 206. A run set on Gligar had it 87% of the time by Roark (one Repel, a level 8 lead, Purrloin caught first), and over three rolled boxes it took Roark from 3.6 deaths to 2.6 (Abra 2.6, Onix 1.9, both common anyway through Jubilife City and the Oreburgh Mine). The other eleven two-line top rungs of Roark's split stay as they are, his choice.
 - [x] **The OxiDex's Likelihood tab** (Ian, 2026-12-24: "let's go ahead and add this to the Oxidex for reference"): built on `claude/project-thread-rkfebz`, to land and go live in his OxiDex. How likely a run is to have each family by each split, for three kinds of player, and which come together ([encounter-tool-visual-design.md](encounter-tool-visual-design.md), section 7b).
@@ -1200,6 +1203,20 @@ Closed by [team-tidy-2026-12-25.md](team-tidy-2026-12-25.md), on Ian's card. The
 - [x] Four kept evolution stones come later than planned (Eterna's Moon Stone, Coronet 1F's Dawn Stone and Route 213's Water Stone need Surf; Valor Lakefront's Sun Stone needs Rock Climb); each goes to Ian at the item pass (Ian, 2026-11-02: settled there, with the stone census). Settled 2026-12-25: Ian moved all four, each by a swap that adds no stone ("Yes, these four, and land it"). The Moon Stone is hidden in Mt. Coronet's north cave on 1F in a Star Piece's place (Fantina's split, by Bicycle), the Dawn Stone lies in Lost Tower 3F for a Kasib Berry (Maylene's), the Sun Stone in Solaceon Town for a PP Up (Maylene's), and the Water Stone in the flower clearing below Valor Lakefront, on Route 213, for a PP Up (Wake's). `python3 -m tools.oxide.balance.stones` lists every stone.
 - [x] **Prize fights that leave with their split** (Ian, 2026-12-25; [expiring-fights.md](expiring-fights.md)): the six set fights are built and played from made saves (Dahlia, Darach and the maids gone at Wake, Thorton and Argenta at Byron, the restaurant's meals at Volkner). The seven prize trainers he approved the same day are built and played from made saves too: Dolly, Jo and Hank, Janus, Nima and Blaise, Percy, and the circus's two acts. Landed the same day at 24bb1029c.
 
+## Finished on 2026-12-27 (the first weekly check)
+
+- The tables are out of Ian's OxiDex (his PC's report, 2026-12-25) and the branch is deleted. It read:
+- [x] **The OxiDex's type coverage tables come out** (Ian, 2026-12-25: "No, take them out"): revert them from `ian-saves` at its next update, and drop the branch `overseer-trainer-coverage`.
+- Closed by its own "Unneeded if": Ian designed Volkner's, the Elite Four's and Cynthia's teams without these moves, and no trainer has any of the 13. The table stays in `signature-moves.md`. It read:
+- **Once the late bosses' teams are settled**: put the late-boss carriers in `signature-moves.md` (its "For the late bosses" table) to Ian, one question per fight, since each changes a team he has seen. Why: Ian, 2026-10-21, held them off because those teams' compositions are not locked in, though the table gave him ideas. Unneeded if: Ian designs those teams without them, or drops the idea.
+- The first page's next steps, as they stood until the alpha was ready:
+- **Next steps, in order:** Palmer's team, worked out with Ian as Volkner's was (the Elite Four and Cynthia landed on 2026-12-25); the Scheduled entries whose trigger has come (below, marked DUE); then his QA checks and the alpha. The order Ian approved on 2026-12-22 (Saturn 2 and the rest of Galactic, the Restaurant, Volkner through the League, the ability pass) is done but for those teams; the full wording it had is in the archive (Finished on 2026-12-23). Bosses are worked in checked stages with cheap checks and Ian's judgement, the scorer only for spot checks. Ian skipped Cheryl and Mira.
+
 ## Finished on 2026-12-26
 
 - [x] **A difficulty score for every fight** (Ian, 2026-12-26): the Trainers tab scores all 643 fights up to the League from 0 to 100, each simulated the same way, hidden until he beats the split ([fight-ratings.md](fight-ratings.md)). Built on `claude/project-thread-q0a5w3`; left: his word to land it and put it in his OxiDex. Landed that day on his word at def1817ad and live in his OxiDex from `ian-saves` 682e6089b, once its order was found to broadly match the simulated whole runs as far as the sixth badge.
+
+## Finished on 2026-12-28
+
+- Met with the reading of 2026-12-28 (425d181b1), and the same on the one before: the cheap checks put the 25 bosses from Candice's split on in nearly the readings' order (rank agreement 0.80 of 1), and the 21 earlier ones in a rather different one (0.34). They can sort the late bosses before a full reading, not the early ones. The entry read:
+- **DUE since 2026-12-24, once the first whole reading is in the difficulty store**: set the cheap checks' order of the bosses beside the readings' (the spot check due once the Galactic section was worked). Why: Ian, 2026-11-01, "now, and again after Galactic", to see whether the cheap checks still track the scorer at the game's hard end. Unneeded if: Ian drops it.

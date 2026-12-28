@@ -8,11 +8,12 @@ track's headless runner loads with every other calculator script. Element 5's
 abilities (Ian, 2026-09-26) act on lists the engine keeps in
 `src/battle/battle_lib.c`: the slicing moves for Sharpness, the biting moves
 for Strong Jaw, the aura, pulse and cannon moves for Mega Launcher, the sound
-moves for Liquid Voice and Punk Rock, the ball and bomb moves for Bulletproof, the powder moves
-for Overcoat, the Normal moves Pixilate leaves alone, and the effects Sheer
-Force strips; and, from the effect scripts, the moves Reckless raises. They are Oxide's lists, not Showdown's (Sharpness counts five
-claw moves the later games do not), so the calculator reads these rather
-than its own move flags. The same file carries the type chart's row order,
+moves for Liquid Voice and Punk Rock, the ball and bomb moves for
+Bulletproof, the punching moves for the Punching Glove, the powder moves for
+Overcoat, the Normal moves Pixilate leaves alone, and the effects Sheer Force
+strips; and, from the effect scripts, the moves Reckless raises. They are
+Oxide's lists, not Showdown's (Sharpness counts five claw moves the later
+games do not), so the calculator reads these rather than its own move flags. The same file carries the type chart's row order,
 since the game applies a dual type's two factors in chart order (Ian,
 2026-09-22), and the moves that always land a critical hit.
 
@@ -103,6 +104,7 @@ def build(root=None):
         "launcher": names("sLauncherMoves"),
         "sound": names("sSoundMoves"),
         "bullet": names("sBallAndBombMoves"),
+        "punching": names("sPunchingMoves"),
         "powder": names("sPowderMoves"),
         "pixilateKeepsType": names("sMovesKeepTheirType"),
         "sheerForce": sheer,
