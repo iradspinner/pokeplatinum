@@ -118,6 +118,20 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
   the recommended one first. Link the thing itself whenever Ian is to look at
   something, and give a new ROM its own short message. Why: the card may be all
   he reads.
+- **A question about how something works is answered with the real thing** (Ian,
+  2026-12-28): a fight from the game and its latest reading, on whatever made-up
+  box that reading used. Invent a fight, a team or a trainer only when he asks
+  for one, and then call it invented in the first line. When a rule seems to
+  forbid the simple answer, name the rule and ask him, before building a way
+  round it. Why: he asked for one example of how the scorer looks at a fight,
+  and got a made-up trainer that broke the rules for teams.
+- **Only predictions about his own run are kept from him** (Ian, 2026-12-28):
+  the sealed forecast of the alpha run, and what is worked out from his own box
+  before a fight, each until he has beaten that split. The OxiDex's scores stay
+  folded the same way, with their button. Teams, AI flags and readings on
+  made-up boxes are open to him at any time. Why: the forecast is a test, and
+  seeing it could change how he plays. He knows every trainer already, and a
+  made-up box is never the one he will have. Ends with the run.
 - **Judge each case; make no hard rules.** Each Pokemon, team and fight is
   judged on its own. A question to Ian never offers a count or a cap as an
   option, and a problem he reports is fixed as data with common sense. It
