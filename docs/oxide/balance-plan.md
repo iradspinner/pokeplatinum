@@ -383,8 +383,8 @@ disagrees with them.
 The rebuild became the perfect-line scorer, whose reference is
 `trainer-scoring-handoff.md` and `how-a-fight-is-read.md`; this section is
 its first design. The two questions for Ian at its end are answered: the
-player uses no items in battle, and an ordinary trainer is read blind from
-the stronger half of the box (the standing rulings).
+player uses no items in battle, and an ordinary trainer is read with a six
+picked for it (Ian, 2026-12-27; with random sixes until then).
 
 The headline score is a damage race that cannot see status or setup, so it
 read the Galactic HQ B2F grunt above Officer Somnu's sleep team. Ian

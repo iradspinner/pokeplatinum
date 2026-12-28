@@ -175,7 +175,8 @@ running or changing the scorer.
 - The fast search of 2026-12-24 reads a boss in about a minute on his PC, and
   the whole game in about 39 minutes. So each landing that can change a fight gets a
   quick re-read of every boss with the same sixes, and the night after one the
-  whole game is read with new ones (Ian, 2026-12-24). Any other fight is read
+  whole game is read with new ones (Ian, 2026-12-24; both paused until his alpha
+  run ends, standing rulings). Any other fight is read
   only when he names it, or when it looks clearly off or trivial (under about one
   faint a fight). A reading is also a backup when a fight feels too hard in his
   testing, to show a line he is missing, and after a fight to show what the line
@@ -185,8 +186,19 @@ running or changing the scorer.
   average faints and clean rate together, win rate first. Its one difficulty
   number is average faints plus 40 times its losing rate.
 - Fights are played at the game's real odds, beside a very unlucky stress test.
-  A boss gets a six the scorer chooses over a spread of goal 3's boxes, and an
-  ordinary trainer is read blind from the box's stronger half.
+  A boss gets a six the scorer chooses over a spread of goal 3's boxes.
+- **A number meant to show how a fight goes for Ian uses a six picked for that
+  fight**, ordinary trainers included, never a random one (Ian, 2026-12-27).
+  Why: "I play nothing here blind." He knows every team, item, move and AI flag
+  and plans each fight, so a random six reads far harder than the fight will be
+  for him. Older readings of ordinary trainers, the drafts of the double
+  battles, and the OxiDex's difficulty scores until they are redone (tracker,
+  Scheduled) rest on random sixes. A random six stays only for a player who
+  isn't Ian, as in the teaching fights.
+- **Every simulated number says how its six was picked** (random, picked, or
+  picked and practised) and what the player knew, wherever it is written (Ian,
+  2026-12-27). The nightly ruling check looks for it. Why: random sixes were
+  copied for three months because no number said how it was made.
 - (Estimate) For a perfect player: an ordinary trainer won cleanly 80 to 85
   percent of the time (his later figure of 10 deaths a run is easier, about one
   Pokemon lost in twelve such fights); no boss above 95 percent won, the hardest

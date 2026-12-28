@@ -109,7 +109,8 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
 - **Reports are artifact pages, as long as they need to be** (Ian, 2026-12-24),
   easy to take in and graphical where that helps. A report opens with the
   outcome and what Ian decides or does. A choice goes on a card directly under
-  it. Why: he reads them on his phone.
+  it. A simulated number says how its six was picked (`fights.md`). Why: he
+  reads them on his phone.
 - **A doc Ian is pointed at gets a clickable link** that opens it rendered,
   never a bare path (`doc-links`). Why: he reads it beside the chat.
 - **A question carries its own context**: the work it comes from, the numbers,
@@ -145,6 +146,10 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
   scorer changes over a wrong forecast only once the run has ended, and only if
   its total deaths fall outside the forecast's range (Ian, 2026-12-26). Why: a
   run measures one game. Ends with the run.
+- **Until that run ends, no simulator reading starts by itself on Ian's PC**
+  (Ian, 2026-12-27), once one reading has checked the scorer fixes he approved
+  that day. After that one runs there only when he asks. Why: the game can't
+  change during the run, and his PC is free to sleep. Ends with the run.
 - **The Battle Frontier is out of scope** (Ian, 2026-12-22), with every currency
   tied to it, such as Battle Points. Nobody changes it, and whatever it gives
   counts as unobtainable: no item, TM or Pokemon is placed, priced, scored or

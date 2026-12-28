@@ -2,6 +2,8 @@
 
 The Trainers tab gives each fight up to the end of the League a score from 0 to 100 (Ian, 2026-12-26). It says what the fight costs a good player who walks in without having looked it up. It orders fights, and it does not forecast what one will cost Ian, who looks teams up and rehearses bosses.
 
+**To be redone with picked sixes** (Ian, 2026-12-27), after the patch that follows his alpha run; the tracker's Scheduled list has it. He plans every fight, so a score made with random sixes misleads him: a late fight still scores above an early one, but the order inside a split can be wrong, bosses most of all. What follows describes the scores as they are now.
+
 `tools/oxide/balance/plrate.py` makes the scores and its opening text has the method: the scorer's three boxes at that point of the walk, 24 sixes on each drawn at random from the box's stronger half, two fights a six, played by the fast search at the game's own odds. The score comes from Ian's difficulty number, average faints plus 40 times the losing rate. Zero never costs a Pokemon, 100 is never won, and ten points more is a fight about twice as costly. On a straight scale the bosses took all the room and most trainers read 0. The scores are kept in `tools/oxide/balance/ratings.json`.
 
 A boss's older reading, the best six after practice, is another scale. It stays on the boss's card as a second line and is not what the list sorts by.

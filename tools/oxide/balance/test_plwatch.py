@@ -50,11 +50,25 @@ def what_reaches():
     check("the runs are where the readers keep them", pw.RUNS == plgoal3.OUT)
 
 
-def a_result(runs, run, slug, box, name, won, lost):
+def a_result(runs, run, slug, box, name, won, lost, fights=None):
     here = os.path.join(runs, run, slug, f"box{box}")
     os.makedirs(here)
     with open(os.path.join(here, "result.json"), "w", encoding="utf-8") as fh:
-        json.dump({"fight": name, "real": {"won": won, "faints": lost}}, fh)
+        json.dump({"fight": name, "real": {"won": won, "faints": lost},
+                   **({"each": {"real": fights, "unlucky": []}} if fights else {})}, fh)
+
+
+def how_far_it_strays():
+    """The swing and the bad day (Ian, 2026-12-27)."""
+    steady, wild = [[True, 1, 1.0]] * 20, [[True, 0, 1.0], [True, 2, 1.0]] * 10
+    check("a fight that always costs one has no swing, and its bad day is one", pw.predictability([steady]) == (0, 1))
+    swing, bad = pw.predictability([wild])
+    check("one that costs none or two has the same average and a swing", abs(swing - (20 / 19) ** 0.5) < 1e-9 and bad == 2)
+    swing, bad = pw.predictability([[[True, 0, 1.0]] * 19 + [[False, 3, 0.0]]])
+    check("a lost fight counts as all six, among the worst tenth", abs(swing - 1.8 ** 0.5) < 1e-9 and bad == 3, f"{swing:.3f}")
+    check("boxes of unlike strength are not a swing", pw.predictability([steady, [[True, 3, 1.0]] * 20]) == (0, 2))
+    check("a run without its fights one by one has neither",
+          pw.predictability([[]]) == pw.predictability([]) == pw.predictability([steady, []]) == (None, None))
 
 
 def a_night(home):
@@ -76,6 +90,7 @@ def a_night(home):
     first = sh("git", "rev-parse", "HEAD", at=repo)
     a_result(runs, "whole-old", "roark", 1, "Roark", 1.0, 1.0)
     a_result(runs, "whole-old", "gone_1", 1, "Gone 1", 1.0, 1.0)
+    a_result(runs, "whole-old", "gardenia", 1, "Gardenia", 1.0, 1.0, [[True, 1, 1.0]] * 20)
     pw.note({"run": "whole-old", "commit": first, "kind": "whole"}, runs)
     with open(os.path.join(repo, pw.STORE), "a") as fh:
         fh.write("\n")
@@ -94,6 +109,7 @@ def a_night(home):
         else:
             a_result(runs, run, "roark", 1, "Roark", 0.75, 2.0)
             a_result(runs, run, "roark", 2, "Roark", 0.85, 1.0)
+            a_result(runs, run, "gardenia", 1, "Gardenia", 1.0, 1.0, [[True, 0, 1.0], [True, 2, 1.0]] * 10)
         return 0, ""
     kept = pw.ROOT, pw.RUNS, pw.TREE, pw.reading, pw.can_change, pw.git, pw.LEAGUE
     pw.LEAGUE = True
@@ -112,8 +128,10 @@ def a_night(home):
           and [(a[0].split(".")[-1], "--store" in a) for a in ran]
           == [("plgoal3", False), ("plleague", False), ("plgoal3", True), ("plleague", True)])
     check("its table has each boss before and now over its boxes, the movers named",
-          "| Roark | 100% | 80% | 1.00 | 1.50 | harder |" in table and "No longer read: Gone 1." in table
-          and "| The League | not read | 30% |  | 5.00 |  |" in table)
+          "| Roark | 100% | 80% | 1.00 | 1.50 | harder |  |  |  |  |  |" in table and "No longer read: Gone 1." in table
+          and "| The League | not read | 30% |  | 5.00 |  |  |  |  |  |  |" in table)
+    check("a boss with the same average and a wider spread is marked as swingier",
+          "| Gardenia | 100% | 100% | 1.00 | 1.00 |  | 0.00 | 1.03 | 1.00 | 2.00 | swingier |" in table)
     check("only the store and the table are on its branch, which oxide does not have",
           sh("git", "diff", "--name-only", tip, branch, at=os.path.join(home, "origin")).split() == [pw.TABLE, pw.STORE]
           and sh("git", "rev-parse", "oxide", at=os.path.join(home, "origin")) == tip)
@@ -138,6 +156,7 @@ def the_timer():
 if __name__ == "__main__":
     when_due()
     what_reaches()
+    how_far_it_strays()
     with tempfile.TemporaryDirectory() as home:
         a_night(home)
     a_stuck_one()

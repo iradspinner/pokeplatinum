@@ -269,6 +269,34 @@ def a_gauntlet():
           f"{len(pairs)} times")
 
 
+def the_leagues_two_readings():
+    """The short reading of the League and the scorer's own, with the reading
+    itself stubbed: how each asks for it, and that nothing stays patched."""
+    from . import plleague
+    asked, was = [], (w.OUT, plleague.read, plleague.box, w.door, w.goal.box_dir)
+
+    def read(name, number, _procs, out_dir=None, how=None, runs=()):
+        asked.append((os.path.relpath(out_dir, w.OUT), how, runs, plleague.box(None, None),
+                      [os.path.relpath(w.goal.box_dir(name, slug, number), w.OUT) for slug in ("league", "aaron")]))
+    with tempfile.TemporaryDirectory() as tmp:
+        w.OUT, plleague.read, w.door = tmp, read, lambda run: run.number
+        try:
+            os.makedirs(os.path.join(tmp, "g"))
+            with open(os.path.join(tmp, "g", "state.json"), "w") as fh:
+                json.dump({"leg": 0, "runs": [w.Run(x, True).state() for x in (1, 2)]}, fh)
+            w.league("g", [2], 1)
+            w.league("g", [2], 1, full=True)
+            short, full = asked
+            check("the League's short reading and the scorer's own go to folders of their own, on the run's box",
+                  (short[0], full[0], short[3], full[3]) == ("g/league/0002", "g/league-full/0002", 2, 2), str([x[0] for x in asked]))
+            check("the full one takes the scorer's settings and starts from the short one's six",
+                  short[1:3] == (w.LEAGUE_HOW, ()) and full[1:3] == (None, ("g",)) and full[4][0] == "g/league/0002"
+                  and "league" not in full[4][1])
+        finally:
+            w.OUT, plleague.read, w.door = was[0], was[1], was[3]
+    check("and the scorer's own functions are back in place after it", (plleague.box, w.goal.box_dir) == (was[2], was[4]))
+
+
 if __name__ == "__main__":
     the_fights()
     the_catches()
@@ -279,5 +307,6 @@ if __name__ == "__main__":
     a_better_player()
     a_short_play()
     a_gauntlet()
+    the_leagues_two_readings()
     print(f"{sum(RESULTS)}/{len(RESULTS)} passed")
     sys.exit(0 if all(RESULTS) else 1)

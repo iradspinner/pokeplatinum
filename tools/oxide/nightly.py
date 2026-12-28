@@ -12,6 +12,7 @@ does nothing. When it has, it builds the ROM and the battle kit, and then:
     kit      every check of the self-playing battle kit
     teams    each trainer whose team changed, fought to the end
     scorer   the scorer's own checks, which a landing of game data skips
+    items    held items nobody has checked in the simulator (simulator_items.py)
     roads    trainers who can shut a road (walls.py)
     saves    every check from a made save
 
@@ -114,6 +115,7 @@ class Night:
         return not fails
 
     def play(self, teams):
+        self.items()
         build = self.step("build", ["make", "rom"], 12, lambda t: [])
         kit = self.step("build the kit", ["make", "selftest"], 12, lambda t: [])
         kit_failed = lambda t: re.findall(r"^FAIL +[\d.]+s  (\S+)", t, re.M)
@@ -155,6 +157,10 @@ class Night:
                         fails.append(name)
                     del running[name]
         self.note("scorer", t, sorted(fails), f"ran out of time: {', '.join(late)}" if late else None, f"{ran - len(fails) - len(late)} of {ran} suites passed")
+
+    def items(self):
+        self.step("items", [PY, "tools/oxide/simulator_items.py"], 1, lambda t: re.findall(r"^FAIL  (.+)$", t, re.M), None,
+                  re.compile(r"^(\d+ of \d+ kinds of held item checked)", re.M))
 
     def roads(self):
         self.step("roads", [PY, "-m", "tools.oxide.savemaker.walls"], 5, lambda t: re.findall(r"^FAIL +(.+)$", t, re.M))
