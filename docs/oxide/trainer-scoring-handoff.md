@@ -22,8 +22,8 @@ The scorer's direction was first set in the balance plan
 (`docs/oxide/balance-plan.md`); the standing rulings hold it today. A
 fight's lines are ranked by win rate first and average faints second, with
 the clean rate reported beside them (Ian, 2026-10-02, replacing the
-clean-win rate of the first brief). Bosses are read with a planned team,
-ordinary trainers blind. The boss targets were set on 2026-10-04, once the
+clean-win rate of the first brief). Bosses are read with a planned team, and
+since 2026-12-27 ordinary trainers too (random sixes before). The boss targets were set on 2026-10-04, once the
 scorer read Roark sensibly (the standing rulings). These three fights are
 the first bosses with hand-checked answers.
 

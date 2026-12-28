@@ -185,8 +185,19 @@ running or changing the scorer.
   average faints and clean rate together, win rate first. Its one difficulty
   number is average faints plus 40 times its losing rate.
 - Fights are played at the game's real odds, beside a very unlucky stress test.
-  A boss gets a six the scorer chooses over a spread of goal 3's boxes, and an
-  ordinary trainer is read blind from the box's stronger half.
+  A boss gets a six the scorer chooses over a spread of goal 3's boxes.
+- **A number meant to show how a fight goes for Ian uses a six picked for that
+  fight**, ordinary trainers included, never a random one (Ian, 2026-12-27).
+  Why: "I play nothing here blind." He knows every team, item, move and AI flag
+  and plans each fight, so a random six reads far harder than the fight will be
+  for him. Older readings of ordinary trainers, the drafts of the double
+  battles, and the OxiDex's difficulty scores until they are redone (tracker,
+  Scheduled) rest on random sixes. A random six stays only for a player who
+  isn't Ian, as in the teaching fights.
+- **Every simulated number says how its six was picked** (random, picked, or
+  picked and practised) and what the player knew, wherever it is written (Ian,
+  2026-12-27). The nightly ruling check looks for it. Why: random sixes were
+  copied for three months because no number said how it was made.
 - (Estimate) For a perfect player: an ordinary trainer won cleanly 80 to 85
   percent of the time (his later figure of 10 deaths a run is easier, about one
   Pokemon lost in twelve such fights); no boss above 95 percent won, the hardest
