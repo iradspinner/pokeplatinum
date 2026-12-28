@@ -175,7 +175,8 @@ running or changing the scorer.
 - The fast search of 2026-12-24 reads a boss in about a minute on his PC, and
   the whole game in about 39 minutes. So each landing that can change a fight gets a
   quick re-read of every boss with the same sixes, and the night after one the
-  whole game is read with new ones (Ian, 2026-12-24). Any other fight is read
+  whole game is read with new ones (Ian, 2026-12-24; both paused until his alpha
+  run ends, standing rulings). Any other fight is read
   only when he names it, or when it looks clearly off or trivial (under about one
   faint a fight). A reading is also a backup when a fight feels too hard in his
   testing, to show a line he is missing, and after a fight to show what the line

@@ -218,6 +218,12 @@ changed or a better six turned up. A landing that cannot
 reach a fight sets off neither, and a reading that prints nothing for 90 minutes
 is taken for stuck and stopped.
 
+Both are paused until Ian's alpha run ends (Ian, 2026-12-27), once one whole
+reading has checked the scorer fixes he approved that day. On his PC the pause is
+the timer switched off (`systemctl --user disable --now oxide-reading.timer`) and
+a file, `~/oxide-trials/goal3/paused`, whose first line says why and which
+`merge-branch.sh` looks for. The tracker's Scheduled list says when to end it.
+
 It plays in C. Each run writes the simulator, the trainer AI and the search as
 C from the scorer's own Python (`tools/oxide/balance/simc`), compiles them the
 first time they come out different, in about a minute, and plays every fight
