@@ -1776,13 +1776,15 @@ def ai_scores(b):
 
 
 # The moves whose power doubles on something that happens during the turn, which
-# the damage table cannot know before it is played, with what sets it off.
+# the damage table cannot know before it is played, with what sets it off: by
+# effect, or by move for one whose effect is an ordinary hit's.
 DOUBLES_LATER = {"DOUBLE_POWER_IF_MOVING_SECOND": "if it moves second",
                  "DOUBLE_POWER_IF_FASTER": "if it moves first, or as the target comes in",
                  "DOUBLE_POWER_IF_HIT": "if its user is hit first this turn",
                  "DOUBLE_POWER_IF_TARGET_HIT": "if the target loses HP first this turn",
                  "HIT_BEFORE_SWITCH": "if the target switches out",
-                 "FICKLE_BEAM": "three times in ten"}
+                 "FICKLE_BEAM": "three times in ten",
+                 "MOVE_LASH_OUT": "if one of its user's stats falls first this turn"}
 
 
 def doubles_now(att, dfn, mv):
@@ -1840,13 +1842,24 @@ def row_keys(att, mv):
 
 
 def damage_rows(b, att, dfn):
+    """_damage_rows, with att's Metronome count put back after it."""
+    beat = att.beat
+    try:
+        return _damage_rows(b, att, dfn, beat)
+    finally:
+        att.beat = beat
+
+
+def _damage_rows(b, att, dfn, beat):
     """Every move's damage on dfn from the simulator's own numbers
     (Battle.rolls and Battle.damage): each roll as HP and a share of dfn's
     maximum, a critical hit's, and the chance to knock out from its HP now.
     A power the battle's state doubles is doubled here as the turn doubles it
     (doubles_now), and one the turn itself decides gets a second figure,
     "later" (DOUBLES_LATER). Until 2026-12-28 neither was: Infernal Parade
-    showed the same damage on a burned target (Ian, 2026-12-27)."""
+    showed the same damage on a burned target (Ian, 2026-12-27). A held
+    Metronome counts as the move's next use would have it, from the `beat`
+    att stands at (fightsim.next_beat)."""
     rows = []
 
     def shares(rolls):
@@ -1854,6 +1867,8 @@ def damage_rows(b, att, dfn):
     for mv in att.moves:
         if not mv.damaging():
             continue
+        att.beat = beat
+        att.beat = fs.next_beat(att, mv)
         flat = flat_damage(b, att, dfn, mv)
         keys = row_keys(att, mv)
         key, tables = att.key, []            # (weight, power, rolls, critical rolls) for each row
@@ -1900,7 +1915,9 @@ def damage_rows(b, att, dfn):
             gift = fs.PRESENT_ODDS[0] if mv.effect == "RANDOM_POWER_MAYBE_HEAL" else 0      # it heals instead
             return sum(w * p for w, p in got) / (sum(w for w, _p in got) + gift)
         ko, ko_crit = kos(1), kos(2)
-        if not flat and not odds:
+        if odds:
+            plain, crit = [fs.in_time(att, mv, d) for d in plain], [fs.in_time(att, mv, d) for d in crit]
+        elif not flat:
             plain, crit = [lands(d, rh) for d in plain], [lands(d, rh) for d in crit]
         if len(tables) > 1:
             low, high = min(tables, key=lambda t: t[1]), max(tables, key=lambda t: t[1])
@@ -1908,10 +1925,13 @@ def damage_rows(b, att, dfn):
                     f"{lands(high[2][-1], rh)} at the most with power {high[1]}")
         if times > 1:
             note = ", ".join(x for x in (note, "its power is doubled") if x)
+        if att.beat and not flat:
+            note = ", ".join(x for x in (note, f"{10 * att.beat}% more from the Metronome") if x)
         later = None
-        if mv.effect in DOUBLES_LATER and plain[-1] > 0:
+        when = DOUBLES_LATER.get(mv.effect) or DOUBLES_LATER.get(mv.const)
+        if when and plain[-1] > 0:
             twice = [int(d * double) for d in plain]
-            later = {"when": DOUBLES_LATER[mv.effect], "rolls": twice, "pct": shares(twice)}
+            later = {"when": when, "rolls": twice, "pct": shares(twice)}
         holds = dfn.hp == dfn.maxhp and (dfn.item == "Focus Sash" or (dfn.ability == "Sturdy"
                                                                        and att.ability != "Mold Breaker"))
         rows.append({"move": mv.name, "type": mv.type, "cat": mv.cat, "rolls": plain, "crit_rolls": crit,

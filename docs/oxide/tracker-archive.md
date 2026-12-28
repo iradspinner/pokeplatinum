@@ -1215,3 +1215,8 @@ Closed by [team-tidy-2026-12-25.md](team-tidy-2026-12-25.md), on Ian's card. The
 ## Finished on 2026-12-26
 
 - [x] **A difficulty score for every fight** (Ian, 2026-12-26): the Trainers tab scores all 643 fights up to the League from 0 to 100, each simulated the same way, hidden until he beats the split ([fight-ratings.md](fight-ratings.md)). Built on `claude/project-thread-q0a5w3`; left: his word to land it and put it in his OxiDex. Landed that day on his word at def1817ad and live in his OxiDex from `ian-saves` 682e6089b, once its order was found to broadly match the simulated whole runs as far as the sixth badge.
+
+## Finished on 2026-12-28
+
+- Met with the reading of 2026-12-28 (425d181b1), and the same on the one before: the cheap checks put the 25 bosses from Candice's split on in nearly the readings' order (rank agreement 0.80 of 1), and the 21 earlier ones in a rather different one (0.34). They can sort the late bosses before a full reading, not the early ones. The entry read:
+- **DUE since 2026-12-24, once the first whole reading is in the difficulty store**: set the cheap checks' order of the bosses beside the readings' (the spot check due once the Galactic section was worked). Why: Ian, 2026-11-01, "now, and again after Galactic", to see whether the cheap checks still track the scorer at the game's hard end. Unneeded if: Ian drops it.

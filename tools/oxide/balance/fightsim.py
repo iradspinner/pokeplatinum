@@ -742,6 +742,28 @@ class Mon:
     belch = False
     rager = False
     rage_hits = 0
+    # Stomping Tantrum and Temper Flare (SULKS): whether it knows one of
+    # them, and then whether its move this turn missed or failed and whether
+    # the turn before's did (moveFailedThisTurn, moveFailedLastTurn). And
+    # Lash Out: whether it knows it, and then whether one of its stats has
+    # fallen this turn (TurnFlags.statLowered). next_turn rolls them over.
+    sulker = False
+    failed_now = False
+    failed_last = False
+    lasher = False
+    stat_fell = False
+    # The Metronome's count (moveEffectsData.metronomeTurns, metronomeMove):
+    # the uses in a row of the move beat_move names, the first aside, ten at
+    # most, while the item is held (in_time); beat_owed is a use counted that
+    # has not landed yet, taken back at the move's end if it never does. It
+    # goes as its holder leaves; left on the class until one is held.
+    beat = 0
+    beat_move = None
+    beat_owed = False
+    # The stages moves have raised on it since the move now running began,
+    # for a foe's Mirror Herb ({stat: stages}, selfTurnFlags.mirrorHerbRaises);
+    # None outside a move, and in a fight with no Mirror Herb.
+    rises = None
     # Likewise for the trainer's AI, which reads these for every move it
     # scores (fightai.ability_of, check_ability, invalid).
     suppressed = False
@@ -774,6 +796,8 @@ class Mon:
         self.belch = any(m.const == "MOVE_BELCH" for m in self.moves)
         self.rager = any(m.const == "MOVE_RAGE_FIST" for m in self.moves)
         self.rage_hits = 0
+        self.hates = NATURES.get(rec.get("nature") or "Hardy", (None, None))[1]     # for FLAVOR_BERRY
+        note_moves(self)
         if any(m.effect == "COPY_MOVE" for m in self.moves):
             self.mirror_user = True      # its record of the moves aimed at it counts (mirror)
         # A Berry it ate this battle (berryEatenMask, kept by party slot, so
@@ -832,6 +856,12 @@ class Mon:
                 self.pirouette, self.aria = False, None
             self.rare = False
         self.stat_raised = False         # a stage rose this turn (Burning Jealousy)
+        if self.sulker:
+            self.failed_now = self.failed_last = False     # its record goes with it (BattleSystem_InitBattleMon)
+        if self.lasher:
+            self.stat_fell = False
+        if self.beat_move is not None:
+            self.beat, self.beat_move, self.beat_owed = 0, None, False
         self.heal_block = 0              # Heal Block's turns left
         self.rollout = 0
         self.curled = False
@@ -971,6 +1001,11 @@ class Side:
     # cleared as the next double-battle turn starts, and left on the class
     # while None.
     follow_me = None
+    # Whether one of the side's Pokemon fainted the turn before
+    # (sideConditions.faintedLastTurn), which Retaliate reads; kept only in a
+    # fight with a Retaliate user (st["retaliate"]) and left on the class
+    # until then.
+    fell_last = False
     # Set by __init__ on every side; on the class too, so the search's keys
     # and copies read them directly (perfectline.side_key, clone_side).
     wish = 0
@@ -1083,6 +1118,15 @@ class Battle:
     # (land_hits), which attack() sets for every move; False on the class,
     # as a read with no move worked out yet found it (hit_aftermath).
     hits_landed = False
+    # Echoed Voice's run (FIELD_CONDITION_ECHOED_VOICE): the step the turn
+    # before's use hit at, 1 to 5, 0 with none then, and this turn's
+    # (echo_step); next_turn rolls them over. Left on the class while 0.
+    echo = 0
+    echo_now = 0
+    # Whether the status move being worked out got past the checks a move
+    # aimed at a target meets (Protect, a hidden turn, its accuracy), for a
+    # user that counts its failed moves (status_failed).
+    reached = False
     # Whether a Helping Hand has helped a Pokemon this turn (Mon.helped), so
     # the next turn clears the flag only then.
     helping = False
@@ -2516,6 +2560,8 @@ def ability_stages(holder, mon, stat, stages):
     mon.stages[stat] = now
     if stages > 0:
         mon.stat_raised = True
+    elif mon.lasher:
+        mon.stat_fell = True             # for Lash Out
     reveal(holder)
     return True
 
@@ -2736,12 +2782,14 @@ def give_status(b, target, status):
 CHANGE_MULT = {"Simple": 2, "Contrary": -1}
 
 
-def change_stages(mon, changes, simple=True):
+def change_stages(mon, changes, simple=True, own=False):
     # Simple doubles every change to its own stages and Contrary turns it
     # round (CHANGE_MULT), as BtlCmd_ChangeStatStage makes a move's, an
     # item's and Intimidate's changes; a drop Mirror Armor turns back keeps
     # the size it had, and one a Mold Breaker makes meets neither (simple
     # False). Contrary did nothing until 2026-10-20 (Ian approved the fix).
+    # `own`: a rise its own ability, item or Rage makes, which a foe's Mirror
+    # Herb does not copy (mirror_herb).
     mult = CHANGE_MULT.get(getattr(mon, "ability", None), 1) if simple else 1
     for k, v in changes.items():
         before = mon.stages[k]
@@ -2751,6 +2799,10 @@ def change_stages(mon, changes, simple=True):
             # Burning Jealousy reads; cleared at the turn's end and on a
             # switch-in.
             mon.stat_raised = True
+            if mon.rises is not None and not own:
+                mon.rises[k] = min(7, mon.rises.get(k, 0) + mon.stages[k] - before)
+        elif mon.lasher and mon.stages[k] < before:
+            mon.stat_fell = True         # and one that fell, for Lash Out
     # A White Herb puts every lowered stage back to 0, once.
     if getattr(mon, "item", None) == "White Herb" and any(s < 0 for s in mon.stages.values()):
         mon.stages = {k: max(0, s) for k, s in mon.stages.items()}
@@ -2905,7 +2957,7 @@ def land_hits(b, att, dfn, mv, first, hits, hit_damage, crits, chance, pick):
             elif added == "flinch" and first and chance("flinch", p, dfn):
                 dfn.flinch = True
         if dfn.raging and dfn.alive():
-            change_stages(dfn, {"atk": 1})
+            change_stages(dfn, {"atk": 1}, own=True)
         if not sub_hit:
             contact_ability(b, att, dfn, mv, dealt, chance, pick)
             if first and flinch_item(att) and not dfn.flinch and dfn.alive() \
@@ -2914,6 +2966,7 @@ def land_hits(b, att, dfn, mv, first, hits, hit_damage, crits, chance, pick):
         berry_check(dfn, b)
         if not sub_hit:
             rocky_helmet(b, att, dfn, mv, dealt)    # after the target's berry, as the after-move items run
+            struck_items(b, att, dfn, mv, dealt)
         if dfn.status == "frz" and mv.type == "Fire":
             dfn.status = None
     if held and dfn.item == "Focus Sash":
@@ -3239,6 +3292,7 @@ def mimic(att, dfn):
     att.pp = {k: v for k, v in att.pp.items() if k != att.moves[j].name}
     att.pp[last.name] = min(5, last.pp)
     att.moves = moves
+    note_moves(att)
 
 
 # The effects Me First may not take (sCannotMeFirstMoves, compared by
@@ -3394,6 +3448,14 @@ def spit_up_key(att):
 # Normal type, Dragon Rage a Fairy.
 FIXED_DAMAGE = {"40_DAMAGE_FLAT", "20_DAMAGE_FLAT", "LEVEL_DAMAGE_FLAT", "RANDOM_DAMAGE_1_TO_150_LEVEL",
                 "HALVE_HP", "QUARTER_HP", "SET_HP_EQUAL_TO_USER", "FINAL_GAMBIT"}
+# Every effect whose script works out its own damage, not
+# BattleScript_CalcMoveDamage, where the Metronome's tenths are (in_time):
+# these, the moves that give back a hit, Beat Up and Future Sight's kind.
+OWN_DAMAGE = frozenset(FIXED_DAMAGE) | {"COUNTER", "MIRROR_COAT", "METAL_BURST", "BIDE", "BEAT_UP", "HIT_IN_3_TURNS"}
+# And those whose hit never meets the type chart beyond an immunity
+# (SYSCTL_IGNORE_TYPE_CHECKS in their effect scripts), so it is never
+# supereffective: the same and Struggle.
+NO_CHART = OWN_DAMAGE | {"STRUGGLE"}
 
 
 def bide_ends(att):
@@ -3549,7 +3611,7 @@ def future_sight_ends(b, order):
             dmg = m.hp - 1
         hurt(b, m, dmg)
         if getattr(m, "raging", False) and m.alive():
-            change_stages(m, {"atk": 1})
+            change_stages(m, {"atk": 1}, own=True)
         if battle_over(b):
             return False
     return True
@@ -3673,6 +3735,11 @@ def hurt(b, mon, amount):
 # Generation 4 each fires as soon as the HP drops, not at the end of the turn.
 PINCH_BERRIES = {"Apicot Berry": "spd", "Liechi Berry": "atk", "Ganlon Berry": "def",
                  "Salac Berry": "spe", "Petaya Berry": "spa"}
+# The Berries that give back an eighth of their holder's HP at half or less
+# (HOLD_EFFECT_HP_RESTORE_SPICY to _SOUR, effect parameter 8) and confuse a
+# holder whose nature dislikes their flavor, which is the one that lowers
+# this stat (sNatureFlavorAffinities).
+FLAVOR_BERRY = {"Figy Berry": "at", "Wiki Berry": "sa", "Mago Berry": "sp", "Aguav Berry": "sd", "Iapapa Berry": "df"}
 
 
 def unnerved(b, mon):
@@ -3701,7 +3768,7 @@ def berry_check(mon, b=None):
         return
     # Gluttony eats a pinch berry at half its HP, not a quarter.
     if mon.item in PINCH_BERRIES and mon.hp * (2 if mon.ability == "Gluttony" else 4) <= mon.maxhp:
-        change_stages(mon, {PINCH_BERRIES[mon.item]: 1})
+        change_stages(mon, {PINCH_BERRIES[mon.item]: 1}, own=True)
         consume(mon)
     elif mon.item == "Starf Berry" and mon.hp * (2 if mon.ability == "Gluttony" else 4) <= mon.maxhp:
         # HOLD_EFFECT_PINCH_RANDOM_UP: at a quarter of its HP (half with
@@ -3715,7 +3782,7 @@ def berry_check(mon, b=None):
             dice = getattr(b, "dice", None) if b is not None else None
             pick = (dice.choice("starf", len(room)) if dice is not None
                     else b.rng.randrange(len(room)) if b is not None and getattr(b, "rng", None) is not None else 0)
-            change_stages(mon, {room[pick]: 2})
+            change_stages(mon, {room[pick]: 2}, own=True)
             consume(mon)
     elif mon.item == "Sitrus Berry" and mon.hp * 2 <= mon.maxhp:
         heal(mon, mon.maxhp // 4)
@@ -3723,10 +3790,37 @@ def berry_check(mon, b=None):
     elif mon.item in ("Oran Berry", "Berry Juice") and mon.hp * 2 <= mon.maxhp:
         heal(mon, 10 if mon.item == "Oran Berry" else 20)
         consume(mon)
+    elif mon.item in FLAVOR_BERRY and mon.hp * 2 <= mon.maxhp:
+        berry = mon.item
+        consume(mon)
+        flavor_berry(b, mon, berry)
+
+
+def flavor_berry(b, mon, berry, pick=None):
+    """One of the FLAVOR_BERRY eaten, by its holder or by a Pokemon that
+    plucked it or had it flung at it: an eighth of its maximum HP back, and
+    then confusion for a nature that dislikes the flavor
+    (subscript_held_item_dislike_flavor, subscript_confuse) unless it is
+    confused already, has Own Tempo or stands behind its side's Safeguard.
+    `pick(kind, n)` is the dice of a Pluck or a Fling. Until 2026-12-28 these
+    Berries did nothing (Ian approved the fix)."""
+    heal(mon, engine_divide(mon.maxhp, 8))
+    if mon.hates != FLAVOR_BERRY[berry] or mon.confused or mon.ability == "Own Tempo" or b is None:
+        return
+    if (b.p if mon.side == "p" else b.b).safeguard:
+        return
+    dice = getattr(b, "dice", None)
+    if pick is not None:
+        mon.confused = 2 + pick("flavor", 4)
+    elif dice is not None:
+        mon.confused = dice.confusion(mon.side)
+    else:
+        mon.confused = b.rng.randint(2, 5)
 
 
 # The items berry_check eats, each in one of its branches.
-BERRY_CHECK_ITEMS = frozenset(PINCH_BERRIES) | {"Starf Berry", "Sitrus Berry", "Oran Berry", "Berry Juice"}
+BERRY_CHECK_ITEMS = frozenset(PINCH_BERRIES) | frozenset(FLAVOR_BERRY) \
+    | {"Starf Berry", "Sitrus Berry", "Oran Berry", "Berry Juice"}
 
 
 def item_can_raise(mon, stat):
@@ -3958,7 +4052,7 @@ def flinched(att):
     fix)."""
     att.flinch = False
     if att.ability == "Steadfast" and att.stages["spe"] < 6:
-        change_stages(att, {"spe": 1})
+        change_stages(att, {"spe": 1}, own=True)
         reveal(att)
 
 
@@ -4038,12 +4132,57 @@ def use_move(b, att, mv, dfn, first, targets=None):
     switch-in check that ends every action (BattleControllerPlayer_MoveEnd),
     where a Neutralizing Gas whose holder fell during the move wears off.
     `first`: whether the target has not moved yet this turn."""
+    if b.st.get("mirror_herb"):
+        watch_rises(b)
     _use_move(b, att, mv, dfn, first, targets)
+    off_beat(att)
+    if b.st.get("mirror_herb"):
+        mirror_herb(b, att)
     if att.me_first:
         att.me_first = False     # Me First's half again lasts the move it took
     if b.st.get("gas"):
         gas_update(b)
     move_end(b)
+
+
+def watch_rises(b):
+    """A move starts in a fight with a Mirror Herb: note what it raises
+    (Mon.rises, change_stages)."""
+    for m in b.p.on_field() + b.b.on_field():
+        m.rises = {}
+
+
+def mirror_herb(b, att):
+    """The Mirror Herb once att's move is over (BattleSystem_TriggerMirrorHerb):
+    its holder, if standing, copies every stage the move raised on its foes,
+    whoever used it, straight on (Simple does not double them, a Contrary
+    holder falls by as many unless a Mold Breaker's move did it) wherever the
+    stat can still move, and the herb is used up. A rise from an ability, an
+    item or Rage is not copied. Until 2026-12-28 the herb did nothing (Ian
+    approved the fix)."""
+    field = b.p.on_field() + b.b.on_field()
+    for m in field:
+        if m.item != "Mirror Herb" or not m.alive() or m.ability == "Klutz":
+            continue
+        copied = False
+        for foe in (b.b if m.side == "p" else b.p).on_field():
+            took = False
+            for k, n in (foe.rises or {}).items():
+                if not item_can_raise(m, k):
+                    continue
+                if m.ability == "Contrary" and not mold(att, m):
+                    m.stages[k] = max(-6, m.stages[k] - n)
+                else:
+                    m.stages[k] = min(6, m.stages[k] + n)
+                    m.stat_raised = True
+                took = True
+            if took:
+                foe.rises = {}
+                copied = True
+        if copied:
+            consume(m, eaten=False)
+    for m in field:
+        m.rises = None
 
 
 def move_end(b):
@@ -4211,6 +4350,8 @@ def _use_move(b, att, mv, dfn, first, targets=None):
     if mv.effect not in ("PROTECT", "SURVIVE_WITH_1_HP") and mv.const not in KEEPS_PROTECT_RUN:
         att.protect_run = 0
     att.last = mv
+    if att.sulker:
+        att.failed_now = True            # until it lands or does its work (SULKS)
     if att.item and att.item.startswith("Choice") and not att.choice:
         att.choice = mv.name
     protean(b, att, mv)
@@ -4232,11 +4373,15 @@ def _use_move(b, att, mv, dfn, first, targets=None):
     if mv.effect in ("FLY", "BOUNCE") and att.smacked:
         return                   # brought down, it cannot take to the air (effect scripts 155 and 263)
     if mv.effect == "SKY_DROP" and not getattr(b, "doubles", False) and not sky_drop(b, att, mv, dfn):
+        if att.charging is not None:
+            no_failure(att)
         return                   # Sky Drop's lift, or a drop that fails (sky_drop)
     # Charging moves: the first turn only charges (Fly and Dig vanish).
     if mv.effect in TWO_TURN and att.charging is None and not charge_skipped(b, att, mv):
         att.charging = mv
         change_stages(att, CHARGE_STAGES.get(mv.effect, {}))     # Skull Bash, Meteor Beam, Electro Shot
+        no_failure(att)
+        on_beat(att)
         return
     att.charging = None
     if mv.effect == "USE_RANDOM_LEARNED_MOVE_SLEEP":
@@ -4248,8 +4393,15 @@ def _use_move(b, att, mv, dfn, first, targets=None):
         thief = snatched(b, att, mv) if b.snatching and mv.snatch else None
         if thief is not None:
             status_move(b, thief, mv, att, first)     # the move is the Snatch user's (snatched)
+            no_failure(att)
             return
+        if not att.sulker:
+            status_move(b, att, mv, dfn, first)
+            return
+        from . import perfectline as pl
+        was, b.reached = pl.status_state(b), False
         status_move(b, att, mv, dfn, first)
+        att.failed_now = status_failed(b, att, mv, dfn, was == pl.status_state(b))
         return
     chance = lambda kind, p, victim: b.rng.random() < p      # noqa: E731
     pick = lambda kind, n: b.rng.randrange(n)               # noqa: E731
@@ -4348,9 +4500,12 @@ def attack(b, att, mv, dfn, first):
     b.hits_landed = False                # a move of several hits that land_hits landed
     b.sub_hit = False                    # a Substitute it has hit (Battle.sub_hit)
     if mv.effect == "BIDE" and not bide_releases(att, mv):
+        if att.bide:
+            no_failure(att)
         return                   # Bide starts, stores, or has nothing to give back (bide_releases)
     if not dfn.alive():
         rollout_break(att, mv)           # no target (subscript_no_target)
+        no_failure(att)
         return
     if loses_type_fails(att, mv):
         return                           # Burn Up or Double Shock without its type (lose_type)
@@ -4368,18 +4523,21 @@ def attack(b, att, mv, dfn, first):
     # Until 2026-10-14 the partner's spread moves hit it (Ian approved the fix).
     if att is not dfn and att.side == dfn.side and dfn.ability == "Telepathy" and mv.power and not mold(att, dfn):
         reveal(dfn)
+        no_failure(att)
         return
     if mv.effect == "MIND_BLOWN" and not mind_blown(b, att):
+        no_failure(att)
         return                   # a Damp Pokemon stops it, and nothing is paid (mind_blown)
     if mv.effect in SELF_KO and not explode_first(b, att):
+        no_failure(att)
         return
     if mv.effect == FUTURE_SIGHT:
         # Future Sight and Doom Desire strike later (foresee). As used they
         # pass Protect, the air and the ground and every immunity, and roll
         # no accuracy (effect script 148 sets SYSCTL_NONSTANDARD_ACC_CHECK).
         dmg = b.damage(att, dfn, mv, crit=False)
-        if dmg is not None:
-            foresee(b, att, mv, dfn, dmg)
+        if dmg is not None and foresee(b, att, mv, dfn, dmg):
+            no_failure(att)
         return
     if dfn.charging is not None and dfn.charging.effect in INVULNERABLE and not reaches(mv, dfn) \
             and not lands_sure(att, dfn, mv):
@@ -4420,6 +4578,7 @@ def attack(b, att, mv, dfn, first):
         rollout_after(att, mv, False)
         return
     if dfn.ability == "Queenly Majesty" and majesty_blocked(att, dfn, mv):
+        no_failure(att)
         return                           # a raised move into Queenly Majesty (majesty_blocked)
     rollout_after(att, mv, True)
     # The hits this use makes: a two to five hit move's roll, or Fury
@@ -4450,10 +4609,13 @@ def attack(b, att, mv, dfn, first):
         dealt = _attack_hits(b, att, mv, dfn, first, hits)
         if dealt is None:
             return
-        return _after_attack(b, att, mv, dfn, first, dealt)
+        _after_attack(b, att, mv, dfn, first, dealt)
+        cut_short(att, dfn, mv, hits)
+        return
     present = present_roll(b) if mv.effect == "RANDOM_POWER_MAYBE_HEAL" else None
     if present == 0:
         present_heal(dfn)                # Present's gift instead of a hit (present_heal)
+        no_failure(att)
         return
     # Fixed-damage moves.
     dmg = fixed_damage(b, att, dfn, mv, b.rng.randint(5, 15) if mv.effect == "RANDOM_DAMAGE_1_TO_150_LEVEL" else 10)
@@ -4507,6 +4669,12 @@ def attack(b, att, mv, dfn, first):
             # BtlCmd_CalcPaybackPower: twice the power once the target has
             # acted this turn (moved, switched or used an item).
             dmg = int(dmg * doubled_power(att, mv))
+        if att.stat_fell and mv.const == "MOVE_LASH_OUT":
+            # Lash Out, once one of its user's stats has fallen this turn, by
+            # any hand (BattleScript_ComputedMovePower). The trainer's AI
+            # reckons it at its table power. Until 2026-12-27 it never
+            # doubled (Ian approved the fix).
+            dmg = int(dmg * doubled_power(att, mv))
         if mv.effect == "DOUBLE_POWER_IF_FASTER" and beak_doubles(b, dfn, first):
             dmg = int(dmg * doubled_power(att, mv))     # Bolt Beak and Fishious Rend (beak_doubles)
         if mv.effect == "FICKLE_BEAM" and fickle_doubles(b):
@@ -4529,10 +4697,14 @@ def attack(b, att, mv, dfn, first):
             return
         if dfn.ability in ZEROING and effectiveness(b.st["chart"], mv.type, dfn.types) > 0:
             reveal(dfn)              # an absorbing ability, Levitate or Wonder Guard took it
+            if dfn.ability not in FAILS_INTO:
+                no_failure(att)
             if dfn.ability == "Flash Fire" and strikes_as_fire(b, att, mv):
                 dfn.flash_fire = True
             absorb(b, att, dfn, mv)  # and a heal or a stage for the ones that give one
         return
+    if mv.const == "MOVE_ECHOED_VOICE":
+        b.echo_now = echo_step(b)          # the run moves on, once a turn (echo_step)
     # The hit lands: Substitute, Focus Sash and Sturdy, then the damage.
     if sub_blocks(att, dfn, mv):
         dfn.sub = max(0, dfn.sub - dmg)
@@ -4677,19 +4849,30 @@ def drag_out(b, att, dfn, pick):
     stayed in (Ian approved the fix). In a double battle the one drawn
     comes from the target's own trainer's party into the target's slot
     (drag_pick); until 2026-10-21 the target stayed in there (Ian approved
-    the double-battle part of batch 7 on 2026-10-14)."""
-    if not att.alive() or not dfn.alive() or getattr(dfn, "ingrained", False) \
-            or (dfn.ability == "Suction Cups" and not mold(att, dfn)):
-        return
+    the double-battle part of batch 7 on 2026-10-14). Whether it was
+    dragged out."""
+    if not att.alive() or not draggable(b, att, dfn):
+        return False
     side = b.p if dfn.side == "p" else b.b
     if b.doubles:
         idx = drag_pick(b, dfn, pick)
-        if idx is not None:
-            switch_in(b, side, idx, slot=slot_of(side, dfn))
-        return
+        if idx is None:
+            return False
+        switch_in(b, side, idx, slot=slot_of(side, dfn))
+        return True
     bench = side.bench()
-    if bench:
-        switch_in(b, side, side.mons.index(bench[pick("roar", len(bench))]))
+    switch_in(b, side, side.mons.index(bench[pick("roar", len(bench))]))
+    return True
+
+
+def draggable(b, att, dfn):
+    """Whether att's Dragon Tail or Red Card can drag dfn out: it stands, not
+    rooted by Ingrain nor held by Suction Cups (which a Mold Breaker passes),
+    and its party has someone to send in (drag_pick has a double battle's
+    own rule)."""
+    if not dfn.alive() or getattr(dfn, "ingrained", False) or (dfn.ability == "Suction Cups" and not mold(att, dfn)):
+        return False
+    return bool((b.p if dfn.side == "p" else b.b).bench(owner=getattr(dfn, "owner", None) if b.doubles else None))
 
 
 def drag_pick(b, dfn, pick):
@@ -4994,6 +5177,8 @@ def _attack_hits(b, att, mv, dfn, first, hits):
     if rolls[-1] <= 0:
         if dfn.ability in ZEROING and effectiveness(b.st["chart"], mv.type, dfn.types) > 0:
             reveal(dfn)
+            if dfn.ability not in FAILS_INTO:
+                no_failure(att)
             if dfn.ability == "Flash Fire" and strikes_as_fire(b, att, mv):
                 dfn.flash_fire = True
             absorb(b, att, dfn, mv)
@@ -5004,7 +5189,7 @@ def _attack_hits(b, att, mv, dfn, first, hits):
 
     def hit_damage(i, crit):
         d = b.damage(att, dfn, mv, crit=crit, share=(weights[i], whole)) or 0
-        return int(d * reckless_fix(att, mv)) if reckless_fix(att, mv) != 1.0 else d
+        return in_time(att, mv, int(d * reckless_fix(att, mv)) if reckless_fix(att, mv) != 1.0 else d)
 
     b.hits_landed = True
     dealt = land_hits(b, att, dfn, mv, first, hits, hit_damage, crits,
@@ -5077,6 +5262,8 @@ def _after_attack(b, att, mv, dfn, first, dealt):
     effects (a move of several hits rolls its own hit by hit in land_hits,
     and has none here)."""
     e = mv.effect
+    no_failure(att)
+    on_beat(att)
     if e in BREAKS_PROTECT:
         dfn.protecting = False
     if e in RECOIL and att.ability not in RECOIL_PROOF:
@@ -5095,7 +5282,8 @@ def _after_attack(b, att, mv, dfn, first, dealt):
     if e == "CONTINUE_AND_CONFUSE_SELF":
         if att.lock is None:
             att.lock = (mv, b.rng.randint(2, 3))
-    if att.item == "Life Orb" and dealt and att.ability != "Magic Guard" and not sheer_force_active(att, mv):
+    if att.item == "Life Orb" and dealt and att.ability != "Magic Guard" and not sheer_force_active(att, mv) \
+            and not red_carded(b, att, dfn, mv):
         hurt(b, att, att.maxhp // 10)
     if e == "REMOVE_SCREENS":
         side = b.p if dfn.side == "p" else b.b
@@ -5674,7 +5862,7 @@ def teatime(b, pick):
         def eat(m=m):
             berry = m.item
             consume(m)
-            eat_berry(m, berry, pick)
+            eat_berry(b, m, berry, pick)
         if m.item_off is not None:
             raw_item_op((m,), eat)
         else:
@@ -5811,6 +5999,7 @@ def transform(b, att, dfn):
         att.transformed_from = (att.moves, att.pp)
     att.transformed, att.transform_key, att.rare = True, dfn.key, True
     att.moves = list(dfn.moves)
+    note_moves(att)
     att.pp = {m.name: min(5, m.pp) for m in att.moves}
     att.stages = dict(dfn.stages)
     att.disabled, att.disabled_turns, att.last_resort_count = None, 0, 0
@@ -6037,7 +6226,7 @@ def pluck(b, att, dfn, pick):
     consume(dfn, eaten=False)
     att.ate_berry = True
     if att.ability != "Klutz":
-        eat_berry(att, berry, pick)
+        eat_berry(b, att, berry, pick)
 
 
 @functools.lru_cache(maxsize=None)
@@ -6072,7 +6261,7 @@ def fling_effect(b, att, dfn, mv, item, first, pick):
     (Ian approved the fix)."""
     effect = item_fling(item)[1]
     if item.endswith("Berry"):
-        eat_berry(dfn, item, pick)
+        eat_berry(b, dfn, item, pick)
     elif effect in FLING_STATUS:
         give_status_by_move(b, att, dfn, mv, FLING_STATUS[effect])
     elif effect == "FLINCH":
@@ -6094,13 +6283,14 @@ def fling_key(key, item):
     return f"{key}#fl{re.sub(r'[^a-z0-9]', '', (item or '').lower())}"
 
 
-def eat_berry(mon, berry, pick):
+def eat_berry(b, mon, berry, pick):
     """A Berry's effect on the Pokemon that eats another's (PluckBerry's
     pluck effects, from the item data): an Oran Berry 10 HP and a Sitrus
     Berry a quarter; a cure Berry its status, a Persim Berry confusion and a
     Lum Berry both; a pinch Berry its stat a stage and a Starf Berry a
     stat chosen at random two, whatever the HP; a Lansat Berry Focus
-    Energy's critical rate; a Leppa Berry 10 PP to the move missing most.
+    Energy's critical rate; a Leppa Berry 10 PP to the move missing most;
+    a flavored one what it does in its holder's hand (flavor_berry).
     The resist Berries and the rest have no effect when eaten so."""
     if berry == "Oran Berry":
         heal(mon, 10)
@@ -6115,11 +6305,11 @@ def eat_berry(mon, berry, pick):
             mon.status, mon.sleep, mon.toxic = None, 0, 0
     elif berry in PINCH_BERRIES:
         if item_can_raise(mon, PINCH_BERRIES[berry]):
-            change_stages(mon, {PINCH_BERRIES[berry]: 1})
+            change_stages(mon, {PINCH_BERRIES[berry]: 1}, own=True)
     elif berry == "Starf Berry":
         room = [s for s in ("atk", "def", "spa", "spd", "spe") if item_can_raise(mon, s)]
         if room:
-            change_stages(mon, {room[pick("starf", len(room))]: 2})
+            change_stages(mon, {room[pick("starf", len(room))]: 2}, own=True)
     elif berry == "Lansat Berry":
         mon.crit_stage = max(mon.crit_stage, 2)
     elif berry == "Leppa Berry":
@@ -6127,6 +6317,8 @@ def eat_berry(mon, berry, pick):
         gap, name = max(gaps, default=(0, None))
         if gap > 0:
             mon.pp[name] += min(10, gap)
+    elif berry in FLAVOR_BERRY:
+        flavor_berry(b, mon, berry, pick)
 
 
 def recycle(att):
@@ -6295,6 +6487,85 @@ def rocky_helmet(b, att, dfn, mv, dealt):
     if mv.effect == "SWITCH_HIT" and pivot_leaves(b, att):
         return
     hurt(b, att, max(1, att.maxhp // 6))
+
+
+# The items a hit on their holder sets off beside the Rocky Helmet
+# (BattleSystem_TriggerHeldItemOnHit), the Bulb's and the Battery's with the
+# type of move that does it and the stat it raises.
+STRUCK_RAISE = {"Absorb Bulb": ("Water", "spa"), "Cell Battery": ("Electric", "atk")}
+STRUCK_ITEMS = frozenset(STRUCK_RAISE) | {"Weakness Policy", "Jaboca Berry"}
+
+
+def struck_items(b, att, dfn, mv, dealt):
+    """What the target's held item does once a hit has hurt it, where the
+    Rocky Helmet's harm comes (rocky_helmet), hit by hit for a move of
+    several. The Jaboca Berry costs a standing attacker without Magic Guard
+    an eighth of its maximum HP after a physical hit, its holder's knockout
+    included, unless Unnerve holds the Berry or the attacker is out by
+    U-turn. The Absorb Bulb and the Cell Battery raise a standing holder's
+    Sp. Atk or Attack a stage after a Water or an Electric hit, and the
+    Weakness Policy raises both by two after a supereffective one that met
+    the type chart (a set damage move does not, SYSCTL_IGNORE_TYPE_CHECKS);
+    each through the stat-stage subscript, so Simple and Contrary count, and
+    kept while nothing it raises can move. Each is used up. Until 2026-12-28
+    none of the four did anything (Ian approved the fix)."""
+    item = dfn.item
+    if dealt <= 0 or item not in STRUCK_ITEMS or dfn.ability == "Klutz" or att is dfn:
+        return
+    if item == "Jaboca Berry":
+        if mv.cat != "Physical" or not att.alive() or att.ability == "Magic Guard" or unnerved(b, dfn) \
+                or (mv.effect == "SWITCH_HIT" and pivot_leaves(b, att)):
+            return
+        consume(dfn)
+        hurt(b, att, engine_divide(att.maxhp, 8))
+        return
+    if not dfn.alive():
+        return
+    kind = move_type_used(att.ability, mv, att.ivs, att.item or att.recycle, weather_now(b))
+    if item in STRUCK_RAISE:
+        by, stat = STRUCK_RAISE[item]
+        raises = {stat: 1} if kind == by and item_can_raise(dfn, stat) else {}
+    else:
+        weak = mv.effect not in NO_CHART and effectiveness(b.st["chart"], kind, chart_types(dfn, mv)) > 1
+        raises = {"atk": 2, "spa": 2} if weak and (item_can_raise(dfn, "atk") or item_can_raise(dfn, "spa")) else {}
+    if raises:
+        consume(dfn, eaten=False)
+        change_stages(dfn, raises, own=True)
+
+
+def card_sends(b, att, dfn, mv):
+    """Whether the target's Red Card or Eject Button answers att's move
+    (BattleSystem_TriggerSwitchItem, at the move's last hit): the hit hurt
+    the holder itself and left it standing, on the other side from att, and
+    neither Sheer Force boosted the move nor a U-turn took its user out."""
+    return (b.last_dealt > 0 and not b.sub_hit and dfn.alive() and dfn.side != att.side and dfn.ability != "Klutz"
+            and not sheer_force_active(att, mv) and not (mv.effect == "SWITCH_HIT" and pivot_leaves(b, att)))
+
+
+def red_carded(b, att, dfn, mv):
+    """Whether the target's Red Card is about to send att away, which spares
+    it its Life Orb: the engine takes that from whoever stands in its slot
+    after the card."""
+    return dfn.item == "Red Card" and card_sends(b, att, dfn, mv) and draggable(b, dfn, att)
+
+
+def switch_items(b, att, dfn, mv, pick):
+    """The Red Card and the Eject Button, last of what a hit sets off
+    (AFTER_MOVE_EFFECT_SWITCH_ITEMS), once a move if card_sends. The card
+    drags out the Pokemon that hit its holder as Dragon Tail would
+    (subscript_red_card, drag_out: Suction Cups, Ingrain and an empty bench
+    keep it in, and the card stays in hand). The button takes its holder out
+    and its own trainer picks who comes in, as after U-turn, so the turn
+    makes the switch (u_turn); with nobody waiting it stays in hand. Until
+    2026-12-28 neither did anything (Ian approved the fix)."""
+    if (dfn.item != "Red Card" and dfn.item != "Eject Button") or not card_sends(b, att, dfn, mv):
+        return
+    if dfn.item == "Red Card":
+        if drag_out(b, dfn, att, pick):
+            consume(dfn, eaten=False)
+    elif (b.p if dfn.side == "p" else b.b).bench(owner=getattr(dfn, "owner", None)):
+        consume(dfn, eaten=False)
+        dfn.u_turn = True
 
 
 def pivot_leaves(b, att):
@@ -6591,7 +6862,11 @@ RESIST_BERRY = {"Occa Berry": "Fire", "Passho Berry": "Water", "Wacan Berry": "E
                 "Yache Berry": "Ice", "Chople Berry": "Fighting", "Kebia Berry": "Poison", "Shuca Berry": "Ground",
                 "Coba Berry": "Flying", "Payapa Berry": "Psychic", "Tanga Berry": "Bug", "Charti Berry": "Rock",
                 "Kasib Berry": "Ghost", "Haban Berry": "Dragon", "Colbur Berry": "Dark", "Babiri Berry": "Steel",
-                "Chilan Berry": "Normal"}
+                "Chilan Berry": "Normal",
+                # Oxide's own (HOLD_EFFECT_WEAKEN_SE_FAIRY). Until 2026-12-28
+                # it was not here: its rows halved every Fairy hit and it was
+                # never used up (Ian approved the fix).
+                "Roseli Berry": "Fairy"}
 CURE_BERRY = {"Pecha Berry": ("psn", "tox"), "Cheri Berry": ("par",), "Chesto Berry": ("slp",),
               "Rawst Berry": ("brn",), "Aspear Berry": ("frz",),
               "Lum Berry": ("psn", "tox", "par", "slp", "brn", "frz")}
@@ -7111,7 +7386,130 @@ STATE_POWER_EFFECTS = frozenset({"INCREASE_POWER_WITH_LESS_HP", "DECREASE_POWER_
                                  "POWER_BASED_ON_LOW_SPEED", "HIGHER_POWER_WHEN_LOW_PP",
                                  "INCREASE_POWER_WITH_MORE_HP", "INCREASE_POWER_WITH_MORE_STAT_UP"})
 STATE_POWER_MOVES = frozenset({"MOVE_PAYBACK", "MOVE_STORED_POWER", "MOVE_POWER_TRIP", "MOVE_ELECTRO_BALL",
-                               "MOVE_HARD_PRESS", "MOVE_LAST_RESPECTS", "MOVE_RAGE_FIST"})
+                               "MOVE_HARD_PRESS", "MOVE_LAST_RESPECTS", "MOVE_RAGE_FIST", "MOVE_ECHOED_VOICE",
+                               "MOVE_STOMPING_TANTRUM", "MOVE_TEMPER_FLARE", "MOVE_RETALIATE"})
+
+# Stomping Tantrum and Temper Flare hit at twice their power when their
+# user's move the turn before missed or failed (BattleScript_ComputedMovePower's
+# moveFailedLastTurn), and the trainer's AI reckons them so too. The mark is
+# made as a move whose attack message showed ends with one of
+# MOVE_STATUS_DID_NOT_HIT's flags (BattleControllerPlayer_UpdateMoveBuffers):
+# it missed, met Protect, an immune type, Levitate or Wonder Guard, or a target
+# out of reach, or its own effect failed. A turn its user could not act makes
+# none, nor does a move with no target, one an ability absorbed or blocked
+# (Water Absorb, Soundproof), or one that did nothing without failing: the
+# scripts give Rest at full HP, or a status on a target that has one,
+# MOVE_STATUS_NO_MORE_WORK, which is none of those flags. Both battles take the
+# move as failed once its user has used it, and no_failure takes that back
+# where it lands or does its work. Until 2026-12-27 both moves always hit at
+# their table power (Ian approved the fix).
+SULKS = frozenset({"MOVE_STOMPING_TANTRUM", "MOVE_TEMPER_FLARE"})
+# The abilities that stop a move as a type's immunity does
+# (MOVE_STATUS_LEVITATED, MOVE_STATUS_WONDER_GUARD), so the move failed; the
+# rest of ZEROING take it without a failure.
+FAILS_INTO = ("Levitate", "Wonder Guard")
+# The status moves whose own script fails (MOVE_STATUS_FAILED or
+# MOVE_STATUS_INEFFECTIVE) where they would change nothing.
+STATUS_FAILS = frozenset({
+    "ALL_FAINT_3_TURNS", "APPLY_MAGIC_COAT", "ATK_SP_ATK_SPEED_UP_2_LOSE_HALF_MAX_HP",
+    "BOOST_ALLY_POWER_BY_50_PERCENT", "CAMOUFLAGE", "CHANGE_TO_WATER_TYPE", "COACHING", "CONVERSION", "CONVERSION2",
+    "COPY_ABILITY", "COPY_MOVE_FOR_BATTLE", "CRIT_UP_2", "CURSE", "DECREASE_LAST_MOVE_PP", "DISABLE",
+    "DOUBLE_SPEED_3_TURNS", "ENCORE", "ENTRAINMENT", "FLEE_FROM_WILD_BATTLE", "FORCE_SWITCH", "GIVE_GROUND_IMMUNITY",
+    "GRAVITY", "GROUND_TRAP_USER_CONTINUOUS_HEAL", "HALVE_ELECTRIC_DAMAGE", "HALVE_FIRE_DAMAGE", "HEAL_IN_3_TURNS",
+    "HEAL_STATUS", "HEAL_TARGET", "INFATUATE", "LEARN_MOVE_PERMANENT", "LIFE_DEW", "LUNAR_BLESSING",
+    "MAKE_SHARED_MOVES_UNUSEABLE", "MAX_ATK_LOSE_HALF_MAX_HP", "OCTOLOCK", "PREVENT_CRITS", "PREVENT_ESCAPE",
+    "PREVENT_ITEM_USE", "PREVENT_STATUS", "PREVENT_STAT_REDUCTION", "PROTECT_USER_SIDE",
+    "RAISE_ALL_STATS_LOSE_THIRD_MAX_HP", "RANDOM_STAT_UP_2", "RECYCLE", "REMOVE_ALL_PP_ON_DEFEAT",
+    "RESTORE_HP_EVERY_TURN", "SET_ABILITY_TO_INSOMNIA", "SET_AURORA_VEIL", "SET_LIGHT_SCREEN", "SET_REFLECT",
+    "SET_SPIKES", "STATUS_LEECH_SEED", "STATUS_NIGHTMARE", "STEALTH_ROCK", "STEAL_STATUS_MOVE", "STICKY_WEB",
+    "STRENGTH_SAP", "SUPRESS_ABILITY", "SWITCH_ABILITIES", "SWITCH_HELD_ITEMS", "TAUNT", "TORMENT", "TOXIC_SPIKES",
+    "TRANSFER_STATUS", "TRANSFORM", "TRICK_ROOM", "VENOM_DRENCH", "WEATHER_HAIL", "WEATHER_RAIN", "WEATHER_SANDSTORM",
+    "WEATHER_SUN", "WONDER_ROOM"})
+# And those that fail only through the target's Substitute, beside the
+# moves that lower its stats (FOE_STAGES), whose stat that will go no lower
+# is no failure.
+STATUS_FAILS_SUB = frozenset({"AVERAGE_HP", "GUARD_SPLIT", "POWER_SPLIT", "NEXT_ATTACK_ALWAYS_HITS", "PARTING_SHOT",
+                              "ATK_UP_2_STATUS_CONFUSION", "SP_ATK_UP_CAUSE_CONFUSION"})
+
+
+def note_moves(mon):
+    """Mark a Pokemon that knows a move whose rule reads what happened to its
+    user (Mon.sulker, Mon.lasher), as it is made and as Transform or Mimic
+    changes its moves."""
+    if any(m.const in SULKS for m in mon.moves):
+        mon.sulker = True
+    if any(m.const == "MOVE_LASH_OUT" for m in mon.moves):
+        mon.lasher = True
+
+
+def no_failure(att):
+    """The move att is using has not failed (SULKS)."""
+    if att.sulker:
+        att.failed_now = False
+
+
+def cut_short(att, dfn, mv, hits):
+    """A move whose later hits check their accuracy again (RISING, TEN_HITS)
+    that stopped at a miss has failed too, whatever it dealt
+    (MOVE_STATUS_MULTI_HIT_DISRUPTED)."""
+    if att.sulker and dfn.alive() and att.item != "Loaded Dice" and (
+            (mv.effect in RISING and hits < RISING_COUNT) or (mv.effect == TEN_HITS and hits < 10)):
+        att.failed_now = True
+
+
+def status_failed(b, att, mv, dfn, same):
+    """Whether the status move att has just used failed (SULKS): stopped on
+    its way to a target (Battle.reached), or by its own script. `same` is
+    whether the battle stands as it did before the move
+    (perfectline.status_state)."""
+    e = mv.effect
+    if e in ("PROTECT", "SURVIVE_WITH_1_HP"):
+        return not (att.protecting or att.enduring)
+    if mv.range not in ("USER", "USER_SIDE", "ALLY", "FIELD", "USER_OR_ALLY"):
+        if not dfn.alive():
+            return False                 # no target, which is no failure
+        if not b.reached:
+            return True
+    if e in STATUS_FAILS:
+        return same
+    return (e in STATUS_FAILS_SUB or e in FOE_STAGES) and sub_blocks(att, dfn, mv)
+
+
+def echo_step(b):
+    """Echoed Voice's step for a use now, 1 to 5, which is 40 power each
+    (BattleScript_ComputedMovePower): one up on the turn before's, by either
+    side's Pokemon, and shared by every use of a turn. A use that misses or
+    fails never reaches its power, so it does not count. Until 2026-12-27
+    every use hit at 40 (Ian approved the fix)."""
+    return b.echo_now or min(5, b.echo + 1)
+
+
+def fallen(b):
+    """How many of each side's Pokemon are down as a turn starts, for
+    next_turn, in a fight with a Retaliate user; else None."""
+    if not b.st.get("retaliate"):
+        return None
+    return (sum(1 for m in b.p.mons if not m.alive()), sum(1 for m in b.b.mons if not m.alive()))
+
+
+def next_turn(b, down):
+    """The turn's marks handed on to the next one (BattleSystem_SetupNextTurn),
+    once the replacements are in: whether a side lost a Pokemon, for
+    Retaliate (`down` is fallen's count from the turn's start; a faint at the
+    turn's end or to a replacement's hazards counts), Echoed Voice's run, and
+    whether each Pokemon's move failed. The mark Lash Out reads, a stat that
+    fell this turn, goes."""
+    if down is not None:
+        was_p, was_b = down
+        now_p, now_b = fallen(b)
+        b.p.fell_last, b.b.fell_last = now_p > was_p, now_b > was_b
+    if b.echo or b.echo_now:
+        b.echo, b.echo_now = b.echo_now, 0
+    for m in b.p.on_field() + b.b.on_field():
+        if m.sulker:
+            m.failed_last, m.failed_now = m.failed_now, False
+        if m.stat_fell:
+            m.stat_fell = False
 
 
 def state_mult(b, att, dfn, mv):
@@ -7225,6 +7623,17 @@ def state_mult(b, att, dfn, mv):
             m *= power_ratio(att, 50, 50 + 50 * fainted_party(b, att))
         elif c == "MOVE_RAGE_FIST":
             m *= power_ratio(att, 50, 50 + 50 * att.rage_hits)
+        elif c == "MOVE_ECHOED_VOICE":
+            m *= power_ratio(att, 40, 40 * echo_step(b))
+        elif c in SULKS:
+            if att.failed_last:
+                m *= doubled_power(att, mv)
+        elif c == "MOVE_RETALIATE":
+            # Twice its power the turn after one of its user's side fainted,
+            # in the hit and in the trainer's AI's figure. Until 2026-12-27
+            # it never doubled (Ian approved the fix).
+            if (b.p if att.side == "p" else b.b).fell_last:
+                m *= doubled_power(att, mv)
     if (att.rare or dfn.rare) and (att.lightened or dfn.lightened) and mv.effect in WEIGHT_EFFECTS:
         # An Autotomize on either side: the power at the weights now, over
         # the rows' at the species' own (weight_move_power).
@@ -7337,7 +7746,7 @@ def after_hit(b, att, dfn, mv, dealt):
     if berry_works(b, dfn, berry):
         consume(dfn)
     if dfn.raging and dfn.alive():
-        change_stages(dfn, {"atk": 1})
+        change_stages(dfn, {"atk": 1}, own=True)
     shell_bell(att, dealt)
 
 
@@ -7356,19 +7765,24 @@ def hit_aftermath(b, att, dfn, mv, chance, pick):
     air_balloon_burst(b, dfn)
     if b.hits_landed:
         shell_bell(att, b.last_dealt)
+        switch_items(b, att, dfn, mv, pick)
         return
     after_hit(b, att, dfn, mv, b.last_dealt)
     contact_ability(b, att, dfn, mv, b.last_dealt, chance, pick)
     if not b.sub_hit:
         rocky_helmet(b, att, dfn, mv, b.last_dealt)   # the target's items on hit, after its ability
+        struck_items(b, att, dfn, mv, b.last_dealt)
     if mv.effect == "FORCE_SWITCH_HIT" and b.last_dealt > 0 and not b.sub_hit:
         # Dragon Tail and Circle Throw drag their target out once its own
         # ability and held items have answered the hit (the engine's
         # AFTER_MOVE_EFFECT_FORCE_SWITCH_HIT since 6809a5c4e, run after
         # TRIGGER_ITEMS_ON_HIT and before the Red Card and the Eject Button,
-        # which the simulator does not hold). Until 2026-10-15 the drag came
-        # first and the Pokemon dragged in answered (Ian approved the fix).
-        drag_out(b, att, dfn, pick)
+        # which a target dragged out leaves unused). Until 2026-10-15 the
+        # drag came first and the Pokemon dragged in answered (Ian approved
+        # the fix).
+        if drag_out(b, att, dfn, pick):
+            return
+    switch_items(b, att, dfn, mv, pick)
 
 
 def confusion_blocked(b, att, dfn, hit=False):
@@ -7449,6 +7863,55 @@ def ability_trapped(b, mon):
     return False
 
 
+def keep_time(att, mv):
+    """The Metronome's count as its holder uses a move
+    (BattleSystem_UpdateMetronomeCount): one more for the move it used last,
+    ten at most, back to none for another; a charge's strike and a locked
+    turn of Rollout or Outrage leave it be, and so does a turn its holder
+    could not act, which never gets here. A use that then does not land is
+    taken back (beat_owed, off_beat)."""
+    if att.item != "Metronome" or att.ability == "Klutz":
+        att.beat, att.beat_move = 0, None
+        return
+    if paid_already(att, mv):
+        return
+    again = att.beat_move == mv.name
+    att.beat, att.beat_move, att.beat_owed = next_beat(att, mv), mv.name, again
+
+
+def next_beat(att, mv):
+    """The Metronome's count att's next use of mv is dealt with."""
+    if att.item != "Metronome" or att.ability == "Klutz":
+        return 0
+    if paid_already(att, mv):
+        return att.beat
+    return min(10, att.beat + 1) if att.beat_move == mv.name else 0
+
+
+def on_beat(att):
+    """The move att is using has landed, or has only begun to charge, so the
+    Metronome's count for it stands."""
+    if att.beat_owed:
+        att.beat_owed = False
+
+
+def off_beat(att):
+    """The end of a move the Metronome counted that missed, failed or did
+    nothing (BattleSystem_VerifyMetronomeCount): the count goes back by one."""
+    if att.beat_owed:
+        att.beat_owed = False
+        att.beat -= 1
+
+
+def in_time(att, mv, dmg):
+    """A hit's damage with the Metronome's tenth for each use of the move in
+    a row before this one, up to twice the damage (BattleScript_CalcMoveDamage's
+    HOLD_EFFECT_BOOST_REPEATED, which the OWN_DAMAGE moves never meet), and
+    which the trainer's AI does not reckon. Until 2026-12-28 the item did
+    nothing (Ian approved the fix)."""
+    return dmg * (10 + att.beat) // 10 if att.beat and mv.effect not in OWN_DAMAGE else dmg
+
+
 def commit_move(att, mv):
     """A move its user has committed to (its PP spent): Rage marks it to
     rise when hit, until it uses another move; Last Resort's record of the
@@ -7456,6 +7919,8 @@ def commit_move(att, mv):
     Last Resort fails: until every other move it knows has been used since
     it came in."""
     att.raging = mv.effect == "RAISE_ATK_WHEN_HIT"
+    if att.item == "Metronome" or att.beat_move is not None:
+        keep_time(att, mv)
     fails = False
     if mv.effect == "FAIL_IF_NOT_USED_ALL_OTHER_MOVES":
         # The other moves are gathered only for Last Resort, the one move
@@ -7671,11 +8136,12 @@ def reckless_fix(att, mv):
 
 
 def use_damage(att, mv, dmg, hits):
-    """A row's damage as this use deals it: its hits (scale_hits) and the
-    Reckless boost the calculator misses (reckless_fix)."""
+    """A row's damage as this use deals it: its hits (scale_hits), the
+    Reckless boost the calculator misses (reckless_fix) and the Metronome's
+    (in_time)."""
     dmg = scale_hits(att, mv, dmg, hits)
     fix = reckless_fix(att, mv)
-    return dmg if fix == 1.0 else int(dmg * fix)
+    return in_time(att, mv, dmg if fix == 1.0 else int(dmg * fix))
 
 
 def scale_hits(att, mv, dmg, hits):
@@ -7833,7 +8299,7 @@ def knockout_boost(att, dfn, before):
         order = ("atk", "def", "spa", "spd", "spe")
         stat = max(order, key=lambda s: (att.stats.get(s, 0), -order.index(s)))
     if att.stages[stat] < 6:
-        change_stages(att, {stat: 1})
+        change_stages(att, {stat: 1}, own=True)
         reveal(att)
 
 
@@ -8627,6 +9093,7 @@ def status_move(b, att, mv, dfn, first):
             status_move(b, dfn, mv, att, first)
         finally:
             b.reflecting = False
+        b.reached = True
         return
     if e == "RESTORE_HP_EVERY_TURN":
         att.aqua_ring = True             # Aqua Ring
@@ -8655,9 +9122,11 @@ def status_move(b, att, mv, dfn, first):
         if mv.name == "Thunder Wave" and effectiveness(b.st["chart"], mv.type, dfn.types) == 0:
             return
         if powder_immune(dfn, mv, att):
+            b.reached = True             # stopped, but not as a failure (status_failed)
             return
         if not b.accuracy_hits(att, dfn, mv, first):
             return
+        b.reached = True
         if absorb(b, att, dfn, mv):
             return               # Thunder Wave into Volt Absorb, Spore into Sap Sipper: taken whole
         if soundproofed(att, dfn, mv):
@@ -9670,6 +10139,8 @@ def _end_of_turn_mon(b, side, m):
     if m.item == "Sitrus Berry" and 0 < m.hp <= m.maxhp // 2 and not unnerved(b, m):
         heal(m, m.maxhp // 4)
         consume(m)
+    elif m.item in FLAVOR_BERRY:
+        berry_check(m, b)
     if m.item == "Lum Berry" and (m.status or m.confused) and not unnerved(b, m):
         m.status, m.confused = None, 0
         consume(m)
@@ -10168,6 +10639,7 @@ def run_battle(st, player_keys, boss_keys, rng, flags, trick_room=False):
         pa = player_choice(b)
         ba = fightai.choose(b, b.b.cur(), b.p.cur())
         b.mid_turn = True
+        down = fallen(b)
         me, foe = b.p.cur(), b.b.cur()
         # Switches first.
         if pa[0] == "switch":
@@ -10199,12 +10671,14 @@ def run_battle(st, player_keys, boss_keys, rng, flags, trick_room=False):
             if mon.wished:
                 wish_comes_true(b, mon, lambda side: player_replacement(b) if side is b.p
                                 else fightai.replacement(b, side, foe_of(b, mon)))
-            if getattr(mon, "u_turn", False) or getattr(mon, "baton", False):
-                passing = mon.baton
-                mon.u_turn = mon.baton = False   # as perfectline._turn: no switch for a fallen user or a beaten side
-                side = b.p if mon.side == "p" else b.b
-                if mon.alive() and (b.b if mon.side == "p" else b.p).alive() and side.bench():
-                    idx = player_replacement(b) if side is b.p else fightai.replacement(b, side, foe_of(b, mon))
+            for out in (mon, target):    # the user, or a target by its Eject Button (switch_items)
+                if not (out.u_turn or out.baton):
+                    continue
+                passing = out.baton
+                out.u_turn = out.baton = False   # as perfectline._turn: no switch for a fallen user or a beaten side
+                side = b.p if out.side == "p" else b.b
+                if out.alive() and (b.b if out.side == "p" else b.p).alive() and side.bench():
+                    idx = player_replacement(b) if side is b.p else fightai.replacement(b, side, foe_of(b, out))
                     if idx is not None and idx != side.active:
                         (baton_pass if passing else switch_in)(b, side, idx)
         end_of_turn(b)
@@ -10223,6 +10697,7 @@ def run_battle(st, player_keys, boss_keys, rng, flags, trick_room=False):
             idx = player_replacement(b)
             if idx is not None:
                 switch_in(b, b.p, idx)
+        next_turn(b, down)
     lost = sum(1 for m in pm if not m.alive())
     b.hp_lost = 1 - sum(m.hp for m in pm) / sum(m.maxhp for m in pm)
     run_battle.hp_lost = b.hp_lost
@@ -10629,6 +11104,7 @@ def run_doubles(st, player_keys, boss_groups, rng, boss_flags, partner_keys=(), 
         for mon, mv, _t in acts:
             mon.chosen = mv
         b.mid_turn = True
+        down = fallen(b)
         # The turn's order, held on the battle so that After You can move a
         # Pokemon up in it as the turn runs (after_you).
         b.queue = doubles_order(b, acts)
@@ -10663,8 +11139,9 @@ def run_doubles(st, player_keys, boss_groups, rng, boss_flags, partner_keys=(), 
                 side = b.p if mon.side == "p" else b.b
                 wish_comes_true(b, mon, lambda sd, mon=mon: doubles_replacement(b, sd, mon),
                                 slot=slot_of(side, mon), owner=mon.owner)
-            if mon.u_turn or mon.baton:
-                doubles_switch_out(b, mon)
+            for m in [mon, *b.p.on_field(), *b.b.on_field()]:     # the user, or a target by its Eject Button (switch_items)
+                if m.u_turn or m.baton:
+                    doubles_switch_out(b, m)
         b.moving_last = None
         b.queue = None
         end_of_turn(b)
@@ -10689,6 +11166,7 @@ def run_doubles(st, player_keys, boss_groups, rng, boss_flags, partner_keys=(), 
                     nxt = None
                 if nxt is not None:
                     switch_in(b, side, nxt, slot=slot)
+        next_turn(b, down)
     lost = sum(1 for m in pm if not m.alive())
     b.hp_lost = 1 - sum(m.hp for m in pm) / sum(m.maxhp for m in pm)
     run_battle.hp_lost = b.hp_lost
@@ -11877,6 +12355,8 @@ def prepare(split, parties, weather=None, trick_room=False, cap=None, partners=(
             "mud_sport": any(move(m).effect == "HALVE_ELECTRIC_DAMAGE" for mv in moves.values() for m in mv),
             "heat_crash": heat_crash, "metal_raw": metal_raw,
             "soul_heart": any(p.get("ability") == "Soul Heart" for p in pokemon.values()),
+            "mirror_herb": any(rec.get("item") == "Mirror Herb" for rec in pokemon.values()),
+            "retaliate": any(move(m).const == "MOVE_RETALIATE" for mv in moves.values() for m in mv),
             "protean_twin": protean_twin, "form_twin": form_twin, "camouflage": camo, "terrain": terrain,
             "fog": bool(fog)}
 
