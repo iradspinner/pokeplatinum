@@ -36,14 +36,12 @@ or worse than the next. So the best four are joined into one player, which
 judges a position by the average of their answers: it plays better than most of
 the four, and comes out nearly the same each time.
 
-**The six.** An ordinary trainer is read blind: each of its simulated fights
-draws its own six at random from the stronger half of a realistic box,
-never a member held below the cap (Ian, 2026-10-04). The stronger half is
-judged without the trainer in view, by how each member fares on paper
-against the split's other ordinary trainers with its own moves, so the
-player brings the Pokemon it relies on that split, not a six chosen for
-this fight. For a
-boss the scorer picks its own six and moves from the box:
+**The six.** Every fight is to be read with a six picked for it, ordinary
+trainers included, because Ian plans each one (Ian, 2026-12-27). The tool does
+that for bosses only so far. For an ordinary trainer it still draws a random
+six for each simulated fight from the stronger half of the box, the rule from
+2026-10-04 until then, so don't read one until that is changed (tracker,
+Scheduled). For a boss the scorer picks its own six and moves from the box:
 
 - It first scores every possible six on paper: who knocks out whom, in how
   many hits, who moves first, and who still wins after switching into the
@@ -243,7 +241,7 @@ weighed each option by playing the rest of the fight out 64 times with a
 simple stand-in, for one to five minutes of a core a fight, so a boss took one
 to two hours a box. Its numbers are on another scale: a run holds one search's
 readings only, and the difficulty store takes none of the old one's. An
-ordinary trainer's blind reading still uses that player.
+ordinary trainer's reading with random sixes still uses that player.
 
 **What it does not yet model.** Double and tag battles, which no reading
 reads until a doubles planner is built. Every other gap `simulator-gaps.md`

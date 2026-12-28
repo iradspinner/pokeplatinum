@@ -109,7 +109,8 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
 - **Reports are artifact pages, as long as they need to be** (Ian, 2026-12-24),
   easy to take in and graphical where that helps. A report opens with the
   outcome and what Ian decides or does. A choice goes on a card directly under
-  it. Why: he reads them on his phone.
+  it. A simulated number says how its six was picked (`fights.md`). Why: he
+  reads them on his phone.
 - **A doc Ian is pointed at gets a clickable link** that opens it rendered,
   never a bare path (`doc-links`). Why: he reads it beside the chat.
 - **A question carries its own context**: the work it comes from, the numbers,
