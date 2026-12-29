@@ -349,7 +349,8 @@ def twin(st, k):
     r = st["pokemon"][k]
     if not r.get("catch"):
         return None
-    what = lambda x: (x.get("catch"), x.get("caught"), x.get("hold") or {}, x.get("take") or {}, bool(x.get("spare")))
+    what = lambda x: (x.get("catch"), x.get("caught"), x.get("hold") or {}, x.get("take") or {}, bool(x.get("spare")),
+                      x.get("holds"))
     return next((t for t, x in st["pokemon"].items()
                  if what(x) == what(r) and bool(x.get("swapped")) != bool(r.get("swapped"))), None)
 

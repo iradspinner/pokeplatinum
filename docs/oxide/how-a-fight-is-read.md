@@ -11,9 +11,13 @@ routine by routine from the decomp, with a test for each; where the AI's
 scores tie, it picks at random, as the game does. Damage comes from the
 damage calculator with Oxide's move numbers. Every chance (a crit, a
 secondary status, a miss, a full paralysis) is rolled at the game's real
-odds. The player uses no items in battle. Held items come from what the run
-can have by then: a type booster for a member's main attack, then Leftovers
-or a Sitrus Berry while copies last.
+odds. The player uses no items in battle. Its Pokemon hold what the run can have
+by then. A six starts with a type booster for a member's main attack, then
+Leftovers or a Sitrus Berry while copies last, and the tuning tries every other
+held item and Berry on it (Ian, 2026-12-29: "All held items and Berries"). One that
+is used up comes back after the battle, as in the game. The Destiny Knot, Leppa
+Berry, Mental Herb and Ring Target are left out, because the simulator plays none
+of them.
 
 **The player.** Since 2026-12-24 a boss is read by the fast search (Ian:
 "switch over and land it", after ten bosses read both ways: 96.9% won against
@@ -65,6 +69,14 @@ Scheduled). For a boss the scorer picks its own six and moves from the box:
   promising sets play whole fights against the set as it stands. A change stays
   only if it wins more on dice that had no say in choosing it. No rule says to
   heal or to lead with anything.
+- Held items are weighed all at once, since a run has up to 130 kinds. In 24 of
+  the six's own fights, each turn is played once more for every item the Pokemon
+  out could hold, and the position it leaves is compared with the same turn holding
+  nothing. Those worths add up over the fight, and the six take the items that come
+  to the most together, one of each unless the run has more. The new items stay
+  unless 48 whole fights say they cost more than the turns promise. On five of six
+  bosses tried this ordered the items about as well as 48 fights with each one do;
+  in the sixth, an easy fight, no item mattered.
 - Each single-use TM the six spends gets a price: how much worse the fight goes
   without it.
 
@@ -161,7 +173,8 @@ whole and the fallen stay down. PP comes back only from the run's 18 Ethers and
 Elixirs. Held items and the lead may change, and a single-use TM may be written
 over a move, which is then gone. A member may walk in already poisoned or burned,
 which the picker tries for Guts, Poison Heal and the like and for anyone with
-Facade. Berries are left as they are until they are looked at.
+Facade. Held items come back after each fight, Berries too, and the Leppa Berry is
+left as it is until it is looked at.
 
 Winning a door is worth the odds of finishing with whoever is left standing, so
 the player spends a Pokemon on Aaron only where that costs Cynthia little. Those

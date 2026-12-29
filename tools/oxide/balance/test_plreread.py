@@ -78,8 +78,11 @@ def the_six(old, recs, setup, stock):
     # Iron Plate: on Ian's PC, 9 of 132 readings lost it with nothing changed.
     steel = [dict(r, evolved_with=["ITEM_METAL_COAT"] if r["area"] == old["chosen"][1]["area"] else []) for r in recs]
     got, used, now, lost = rr.six_now(steel, old["chosen"], setup._replace(held=("Iron Plate",) + (None,) * 5),
-                                      dict(stock, boosters={"Steel": "Metal Coat"}, copies={"Metal Coat": 1, "Iron Plate": 1}))
+                                      dict(stock, every={"Metal Coat": 1, "Iron Plate": 1}))
     check("the item that stands in for one an evolution used is kept", now.held[0] == "Iron Plate" and not lost, str(lost))
+    # Until 2026-12-29 the rows had no item, so an Eviolite would have done nothing here.
+    got, used, now, lost = rr.six_now(recs, old["chosen"], setup._replace(held=("Eviolite",) + (None,) * 5), dict(stock, every={"Eviolite": 1}))
+    check("an item only damage rows can count goes in with its holder", got[0]["holds"] == now.held[0] == "Eviolite" and not lost)
     # Until 2026-12-28 a six could have a tutor's move twice, and swap more
     # abilities than the run had Capsules left.
     two = [u["area"] for u in old["chosen"][:2]]

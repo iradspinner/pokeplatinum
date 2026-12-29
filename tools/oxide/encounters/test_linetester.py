@@ -706,14 +706,19 @@ def check_capsules(results):
         os.makedirs(at)
         six = ["Steelix (Solid Rock by Capsule)", "Umbreon (spare TMs)"]
         with open(os.path.join(at, "result.json"), "w") as fh:
-            json.dump({"run": "some-run", "winner": six, "moves": {x: [x[:7]] for x in six}, "items": {six[0]: "Leftovers"}}, fh)
-        got = lt.latest_reading("argo_1", 3, others)
-        gone = lt.latest_reading("argo_1", 3, dict(others, Steelix="Sturdy"))
+            json.dump({"run": "some-run", "winner": six, "moves": {x: [x[:7]] for x in six}, "items": {six[0]: "Leftovers"},
+                       "chosen": [{"area": "Iron Island", "caught": "SPECIES_ONIX"},
+                                  {"area": "Eterna City", "caught": "SPECIES_EEVEE"}]}, fh)
+        recs = [{"label": "Steelix", "other": "Solid Rock", "area": "Iron Island", "caught": "SPECIES_ONIX"},
+                {"label": "Umbreon", "other": None, "area": "Eterna City", "caught": "SPECIES_EEVEE"}]
+        got = lt.latest_reading("argo_1", 3, recs)
+        gone = lt.latest_reading("argo_1", 3, [dict(recs[0], other="Sturdy"), recs[1]])
+        moved = lt.latest_reading("argo_1", 3, [dict(recs[0], area="Oreburgh Mine"), recs[1]])
     finally:
         shutil.rmtree(lt.READINGS)
         lt.READINGS = kept
-    results.append(("the scorer's six comes with the Capsules it spent",
-                    {n: lt.boxed(n, others) for n in names} == names and gone is None and got["six"] == ["Steelix", "Umbreon"]
+    results.append(("the scorer's six comes with the Capsules it spent, and only to the box whose catches they are",
+                    {n: lt.boxed(n, others) for n in names} == names and gone is None and moved is None and got["six"] == ["Steelix", "Umbreon"]
                     and got["swapped"] == ["Steelix"] and got["items"] == {"Steelix": "Leftovers"}
                     and got["moves"] == {"Steelix": ["Steelix"], "Umbreon": ["Umbreon"]}, str(got)))
 

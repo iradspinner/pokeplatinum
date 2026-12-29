@@ -600,6 +600,14 @@ class Search:
     def draw(self, nd, i):
         """One new outcome of option i at the game's odds: (a node, whether
         new) or (a finished fight's worth, False)."""
+        c, waiting = self.outcome(nd, i)
+        if not waiting and (not c.p.alive() or not c.b.alive()):
+            return self.result(c), False
+        return self.get(c, waiting, self.position(nd))
+
+    def outcome(self, nd, i):
+        """(the battle after option i, played once at the game's odds, whether
+        it waits for a replacement)."""
         a, parent = nd.acts[i], self.position(nd)
         c = plplan.clone(parent)
         self.turns += 1
@@ -638,11 +646,9 @@ class Search:
             if paused and c.p.alive():
                 c = paused[0]
                 c.dice = c.rng = None
-                return self.get(c, True, parent)
+                return c, True
         c.dice = c.rng = None
-        if not c.p.alive() or not c.b.alive():
-            return self.result(c), False
-        return self.get(c, False, parent)
+        return c, False
 
     def pick(self, nd):
         """The option the next look follows: the best so far, plus a bonus

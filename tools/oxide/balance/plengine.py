@@ -81,7 +81,7 @@ def unit():
         natives={s.forget: "graph_forget", plfast.SharedValue.one: "shared_one", plfast.OwnValue.one: "own_one",
                  _pack_node: "node_pack", _unpack_node: "node_unpack", _unpack_row: "row_unpack",
                  _strict_hash: "strict_hash"},
-        scoped=[s.sim, plfastpick._Prober.once])
+        scoped=[s.sim, plfastpick._Prober.once, plfastpick._Prober.item_turn])
 
 
 # ---- a search ----------------------------------------------------------------------------------------------

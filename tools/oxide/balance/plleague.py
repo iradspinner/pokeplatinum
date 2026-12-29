@@ -15,6 +15,8 @@ six may do here (between):
 - The living are healed whole. A fainted member stays fainted.
 - PP comes back only from the Ethers and Elixirs the run has found. Leppa
   Berries are left out until berries are looked at (Ian, the same day).
+- A held item that was used up or lost is back for the next fight, as in the
+  game (RestoreSpentHeldItems). Until 2026-12-29 an eaten Sitrus Berry was gone.
 - Held items and the lead may change, and a single-use TM may be spent to
   write over a move, which is then gone.
 - A member may walk in already poisoned or burned, for Guts, Poison Heal and
@@ -143,8 +145,26 @@ def box(run, seed):
         recs, keys = more, [f"p{i}" for i in range(len(more))]
         fights = states(recs, five, s["stock"])
     calc.remember(False)
-    return dict(fights=fights, keys=keys, recs=recs, five=five, starter=s["whole"][0].species,
+    return dict(fights=fights, keys=keys, recs=recs, five=five, stock=s["stock"], starter=s["whole"][0].species,
                 refills=refills(five))
+
+
+def furnished(x, asked):
+    """The box again as these members alone, each under a key of its own with
+    each of its items: `asked` is plfastpick.wanted's [(key, item or None)]."""
+    calc.remember()
+    recs = [dict(x["recs"][x["keys"].index(k)], holds=it) for k, it in asked]
+    fights, keys = states(recs, x["five"], x["stock"]), [f"p{i}" for i in range(len(recs))]
+    calc.remember(False)
+    for st, bk, _f in fights:
+        pick.furnish(st, keys, asked, bk)
+    return dict(x, fights=fights, keys=keys, recs=recs)
+
+
+def moved_in(x, asked, six):
+    """A Six of the box `asked` came from, in the box furnished for it."""
+    fights = tuple(pick.moved_in(st, asked, x["keys"], s) for s, (st, _bk, _f) in zip(six.fights, x["fights"]))
+    return six._replace(team=tuple(x["keys"][asked.index((k, None))] for k in six.team), fights=fights)
 
 
 def screen(fights, keys):
@@ -256,8 +276,8 @@ def too_many(six):
 
 def fresh(six):
     """What a six brings to Aaron's door: {"up", "status", "pp" (used so far),
-    "eaten", "refills" left}."""
-    return {"up": [True] * len(six.team), "status": list(six.status), "pp": [{} for _ in six.team], "eaten": 0,
+    "refills" left}."""
+    return {"up": [True] * len(six.team), "status": list(six.status), "pp": [{} for _ in six.team],
             "refills": dict(_JOB["refills"]), "used": 0}
 
 
@@ -266,11 +286,10 @@ def between(carry, left, setup, gaps):
     item, PP) as the fight ended, `setup` what it fought with, `gaps` how many
     times there are still to refill PP, this one among them."""
     out = dict(carry, up=[], status=[], pp=[], refills=dict(carry["refills"]))
-    for was, held, (hp, status, item, pp) in zip(carry["status"], setup.held, left):
+    for was, (hp, status, _item, pp) in zip(carry["status"], left):
         out["up"].append(hp > 0)
         out["status"].append(was if status == was else None)     # one that was cured cannot be had again
         out["pp"].append(dict(pp))
-        out["eaten"] += held == "Sitrus Berry" and not item
     full = lambda m: fs.move(m).pp
     low = lambda i: [m for m in setup.moves[i] if out["pp"][i].get(m, full(m)) < min(SHORT_OF, full(m))]
     mine = out["refills"]
@@ -289,10 +308,9 @@ def between(carry, left, setup, gaps):
     return out
 
 
-def door(bases, setup, carry, st):
+def door(bases, carry):
     """[(lead, the battle as it opens)] for each member able to lead: the
     fight's openings at full health (`bases`) with what the six carries in."""
-    berries = st["item_stock"].get("Sitrus Berry", 0) - carry["eaten"]
     out = []
     for lead, base in enumerate(bases):
         if not carry["up"][lead]:
@@ -303,12 +321,7 @@ def door(bases, setup, carry, st):
                 m.hp = 0
             m.status = status
             m.pp = {name: min(n, pp.get(name, n)) for name, n in m.pp.items()}
-            if m.item == "Sitrus Berry":
-                berries -= 1
-                if berries < 0:
-                    m.item = None
         out.append((lead, b))
-        berries = st["item_stock"].get("Sitrus Berry", 0) - carry["eaten"]
     return out
 
 
@@ -357,7 +370,7 @@ def seated(i, six):
     st, bk, flags = _JOB["fights"][i]
     s = pick.state(st, six.fights[i])
     plplan.reset()
-    return s, [plfast.opening(s, six.team, bk, flags, lead) for lead in range(len(six.team))]
+    return s, [plfast.opening(s, six.fights[i].team, bk, flags, lead) for lead in range(len(six.team))]
 
 
 SHARED = {"weights": [], "hints": {}}
@@ -370,7 +383,7 @@ def table(i, six, player, onward):
     third, it stalls, since every position still looks better to it than the
     end does."""
     s, bases = seated(i, six)
-    search = pick.played_by(player, s, six.team, _JOB["fights"][i][1], bases[0])
+    search = pick.played_by(player, s, six.fights[i].team, _JOB["fights"][i][1], bases[0])
     if player["weights"]:
         plfast.for_reading(search)
         for name, v in worths(i, onward).items():
@@ -380,7 +393,7 @@ def table(i, six, player, onward):
 
 def fight(search, s, bases, six, i, carry, seed, looks, luck="real"):
     """(who led, plfast.play's result)."""
-    doors = door(bases, six.fights[i], carry, s)
+    doors = door(bases, carry)
     at = plfast.best_lead(search, [b for _l, b in doors], LEAD_LOOKS) if len(doors) > 1 else 0
     return doors[at][0], plfast.read_one(search, doors[at][1], seed, looks, luck)
 
@@ -677,19 +690,35 @@ def compared(pool, now, options, dice, fights):
     return out
 
 
+def _probing(i, six, seed):
+    """(this six's state in fight i, a search that can weigh a single turn of
+    it, the battle as it opens with the lead the search likes best)."""
+    s, bases = seated(i, six)
+    features = plfast.RaceFeatures(s, six.fights[i].team, _JOB["fights"][i][1])
+    search = plfast.new_search(bases[0], features, plfast.SharedValue(features), seed=seed, keep=True, kind=pick._Prober)
+
+    def start():
+        doors = [b for _l, b in door(bases, fresh(six))]
+        return doors[plfast.best_lead(search, doors, LEAD_LOOKS) if len(doors) > 1 else 0]
+    return s, search, start
+
+
+def _walk_job(args):
+    """plfastpick.item_walk's worths for fight i on each of these dice."""
+    i, six, hands, dice = args
+    _s, search, start = _probing(i, six, 1)
+    return [pick.item_walk(search, start(), x, hands) for x in dice]
+
+
 def _probe_job(args):
     """What other moves would be worth to each member at the positions it
     reaches in fight i. Without `names`, {member: {move: gain}} of every move
     it could know; with them ({member: moves}), {member: {set of four: gain}}."""
     i, six, seed, names = args
-    s, bases = seated(i, six)
+    s, search, start = _probing(i, six, seed)
     bk, setup = _JOB["fights"][i][1], six.fights[i]
-    features = plfast.RaceFeatures(s, six.team, bk)
-    search = plfast.new_search(bases[0], features, plfast.SharedValue(features), seed=seed, keep=True, kind=pick._Prober)
     for n in range(pick.PROBE_FIGHTS):
-        doors = [b for _l, b in door(bases, setup, fresh(six), s)]
-        lead = plfast.best_lead(search, doors, LEAD_LOOKS) if len(doors) > 1 else 0
-        pick.probe_fight(search, doors[lead], 7000 + 100 * seed + n)
+        pick.probe_fight(search, start(), 7000 + 100 * seed + n)
     counts, rng = pick.reached(search), random.Random(seed)
     idle = plteam.IDLE | plteam.idle_sports(s, bk)
     out = {}
@@ -756,11 +785,12 @@ def move_changes(pool, six, seed):
     return [s for _g, s in sorted(out, key=lambda t: -t[0])[:OPTIONS]]
 
 
-def item_changes(six, i):
-    """Each other way to hand out the items in fight i, which the player may
-    change between fights."""
+def new_items(pool, six, i, dice):
+    """(what the six would gain with its items handed out anew for fight i,
+    the six with them): the player may change them between fights."""
     s = pick.state(_JOB["fights"][i][0], six.fights[i])
-    return [six._replace(fights=six.fights[:i] + (c,) + six.fights[i + 1:]) for c in pick._item_changes(s, six.fights[i])]
+    gain, new = pick.weigh_items(s, six.fights[i], lambda hands: pick.walks(pool, _walk_job, dice, i, six, hands))
+    return gain, six._replace(fights=six.fights[:i] + (new,) + six.fights[i + 1:])
 
 
 def ability_changes(six):
@@ -773,7 +803,10 @@ def ability_changes(six):
         if t:
             team = six.team[:j] + (t,) + six.team[j + 1:]
             keeps = six.status[j] if "Facade" in six.fights[0].moves[j] else None
-            new = six._replace(team=team, fights=tuple(s._replace(team=team) for s in six.fights),
+            fights = [pick.wear(f, s._replace(team=team), s.held) for s, (f, _bk, _f) in zip(six.fights, _JOB["fights"])]
+            if None in fights:
+                continue
+            new = six._replace(team=team, fights=tuple(fights),
                                status=six.status[:j] + (first_status(st, t) or keeps,) + six.status[j + 1:])
             if not too_many(new):
                 out.append(new)
@@ -842,10 +875,12 @@ def tune(pool, six, seed, log, rounds=ROUNDS):
             note(f"{name(j)} walks in {({'psn': 'poisoned', 'brn': 'burned'}).get(new.status[j], 'healthy')}", gain, err)
             six = new
         for i in range(len(SLUGS)):
-            for gain, err, new in best_change(pool, six, item_changes(six, i), dice + 400_000 + 10_000 * i)[:1]:
+            gain, new = new_items(pool, six, i, dice + 400_000 + 10_000 * i)
+            played, err = compared(pool, six, [new], dice + 405_000 + 10_000 * i, LONG)[0] if new != six else (0.0, 0.0)
+            if new != six and gain + played > 0:         # as plfastpick.tune
                 note(f"against {SLUGS[i].title()}: " + ", ".join(
                     f"{name(j)} {b or 'nothing'}" for j, (a, b) in enumerate(zip(six.fights[i].held, new.fights[i].held)) if a != b),
-                     gain, err)
+                     (gain + played) / 2, err)
                 six = new
         if six == before:
             break
@@ -870,11 +905,11 @@ def _practised(i, six, onward, seed, who):
     def starts(rng):
         m = who(rng)
         if m not in kept:                            # the engine keeps each battle it is handed
-            kept[m] = [b for _l, b in door(bases, six.fights[i], arriving(six, m), s)]
+            kept[m] = [b for _l, b in door(bases, arriving(six, m))]
         return kept[m]
 
-    whole = door(bases, six.fights[i], fresh(six), s)[0][1]
-    t = plfastlearn.practise(s, six.team, bk, flags, 0, seed=seed, start=whole, starts=starts, worth=worths(i, onward),
+    whole = door(bases, fresh(six))[0][1]
+    t = plfastlearn.practise(s, six.fights[i].team, bk, flags, 0, seed=seed, start=whole, starts=starts, worth=worths(i, onward),
                              fights=FIGHTS)
     search = t.fresh()
     for name, v in worths(i, onward).items():
@@ -990,9 +1025,22 @@ def read(run, seed, procs=None, log=print, out_dir=None, how=None, runs=()):
         kept = []
         raced = climb(pool, raced, slots, moves, known, seed, log, how.get("climb", CLIMB), kept)
         took["climb"] = time.time() - t
+    # The tuning may hand these sixes items that only damage rows can count.
+    t, raced = time.time(), raced[:how.get("sixes", SIXES)]
+    asked = pick.wanted([(st, bk) for st, bk, _f in fights], [six.team for six in raced + before])
+    x = furnished(x, asked)
+    raced, before = [moved_in(x, asked, six) for six in raced], [moved_in(x, asked, six) for six in before]
+    fights, keys = x["fights"], x["keys"]
+    st = fights[0][0]
+    _JOB.update(fights=fights, keys=keys, pools={k: list(st["moves"][k]) for k in keys})
+    if quick:
+        for f, _bk, _f in fights:
+            plengine.prepare(f)
+    took["fitting"] = time.time() - t
+    with plplan.fork_pool(procs or plplan.pool_size(), room=plplan.ROOM) as pool:
         t = time.time()
         sixes, notes = [], []
-        for n, six in enumerate(raced[:how.get("sixes", SIXES)]):
+        for n, six in enumerate(raced):
             six, changes = tune(pool, six, n + 10 * seed, log)
             sixes.append(six)
             notes.append(changes)
@@ -1088,10 +1136,14 @@ def again(was, run, seed, procs=None, log=print):
         log(f"  the League, box {seed}: {', '.join(lost)} gone from the box, so it wants a new six")
         return None
     five = the_five(s)
-    fights = states([dict(r, moves=sorted({m for f in six.fights for m in f.moves[j]})) for j, r in enumerate(recs)], five, s["stock"])
-    _JOB.update(fights=fights, keys=list(six.team), refills=refills(five))
+    asked = [(k, None) for k in six.team] + sorted({(k, it) for f in six.fights for k, it in zip(six.team, f.held)
+                                                    if it in fs.PLAYER_ROW_ITEMS})
+    x = furnished({"recs": [dict(r, moves=sorted({m for f in six.fights for m in f.moves[j]})) for j, r in enumerate(recs)],
+                   "keys": list(six.team), "five": five, "stock": s["stock"]}, asked)
+    six = moved_in(x, asked, six)
+    _JOB.update(fights=x["fights"], keys=x["keys"], refills=refills(five))
     if plengine.start():
-        for st, _bk, _f in fights:
+        for st, _bk, _f in x["fights"]:
             plengine.prepare(st)
     player = [dict(pick.load_player(os.path.join(there, f"player-{slug}.npz")), setup=f) for slug, f in zip(SLUGS, six.fights)]
     onward, looks = old["onward"], plfast.READING["looks"]

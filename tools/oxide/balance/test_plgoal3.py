@@ -657,6 +657,79 @@ def once_a_run_checks(by):
     return out
 
 
+def held_item_checks(by):
+    """A six may hold anything the run has by then, Berries too (Ian, card,
+    2026-12-29). Until then the readings handed out a type booster of each
+    type, Leftovers, Sitrus Berries and the Macho Brace, and nothing else."""
+    out = []
+    short = {s: collections.Counter({**{it: 1 for it in fs.player_items(s)["boosters"].values()},
+                                     **{it: n for it, n in fs.player_items(s).items() if n and it != "boosters"}}) for s in g.pool.SPLITS}
+    full = {s: g.run_items(s)["every"] for s in g.pool.SPLITS}
+    out.append(("a run can hold all the scorer's rule hands out and more, and nothing the simulator does not play",
+                all(n <= full[s].get(it, 0) for s in short for it, n in short[s].items())
+                and len(full["Gardenia"]) > 15 and len(full["League"]) > 120
+                and "Leppa Berry" not in full["League"] and full["Gardenia"].get("Eviolite", 0) <= full["League"]["Eviolite"] == 1,
+                f"{len(full['Gardenia'])} kinds at Gardenia, {len(full['League'])} at the League"))
+
+    f = by["candice"]
+    key, v, _t = g.met(f, "SPECIES_TURTWIG")
+    recs = g.box(g.cut(g.roll("Candice", 1), f), f, 53, 1)["records"]
+    grows = next(r for r in recs if g.calc.can_evolve().get(r["species"]) and not r["swapped"])
+    weak = next(r for r in recs if r["catch"] != grows["catch"] and not r["swapped"]
+                and fs.effectiveness(g.calc.blob(), "Rock", g.calc.blob()["poks"][r["species"]]["types"]) > 1)
+    some = [r for r in recs if r["catch"] in (grows["catch"], weak["catch"])]
+    stock = dict(g.run_items("Candice"), every={"Eviolite": 1, "Charti Berry": 1, "Occa Berry": 1, "Sitrus Berry": 99, "Leftovers": 1,
+                                                "Magnet": 1, "Zap Plate": 1})
+    make = lambda rs: g.fight_state(key, rs, stock, v, "candice", "Candice")
+    st, keys, bk, _fl = make(some)
+    types = {fs.move(m).type for e in bk for m in st["moves"][e] if fs.move(m).damaging()}
+    if "Rock" not in types:
+        st["moves"][bk[0]] = [*st["moves"][bk[0]], "Rock Slide"]
+    at = lambda r: next(k for k, x in st["pokemon"].items() if "#" not in k and x.get("catch") == r["catch"]
+                        and x["path"] == r["path"] and bool(x["swapped"]) == bool(r["swapped"]))
+    pair = pick.Setup((at(grows), at(weak)), (tuple(grows["moves"][:4]), tuple(weak["moves"][:4])), ("Sitrus Berry", None), 0)
+    asked = []
+
+    def again(wants):
+        asked.extend(wants)
+        return make([dict(some[keys.index(k)], holds=it) for k, it in wants])
+    new, bk2, _fl2, [six] = pick.fitted(st, bk, [pair], again)
+    same = all(st["rows"][w, pair.team[0], d]["moves"] == r["moves"] for (w, a, d), r in new["rows"].items()
+               if a == six.team[0] and d in bk)
+    out.append(("a six's members are rowed again for each item only their rows can count, and as before without one",
+                bk2 == bk and same and {(pair.team[0], "Eviolite"), (pair.team[1], "Charti Berry")} <= set(asked)
+                and ("Fire" in types or not any(it == "Occa Berry" for _k, it in asked)), str(sorted({it for _k, it in asked if it}))))
+    wears = pick.wear(new, six, ("Eviolite", "Leftovers"))
+    e = bk[0]
+    w = next(w for w, a, d in new["rows"] if (a, d) == (e, six.team[0]))
+    hits = lambda k: {m: sum(r["rolls"]) for m, r in new["rows"][w, e, k]["moves"].items() if "rolls" in r}
+    bare, shield = hits(six.team[0]), hits(wears.team[0])
+    out.append(("an Eviolite's holder stands under rows that take a third less, and goes back without it",
+                wears.team[0] != six.team[0] and wears.team[1] == six.team[1] and pick.wear(new, wears, six.held) == six
+                and any(bare.values()) and all(0.6 < shield[m] / bare[m] < 0.75 for m in bare if bare[m] > 200),
+                f"{bare} against {shield}"))
+    hands = pick._hands(new, six, pick.in_stock(new["item_stock"], [new["pokemon"][k] for k in six.team]))
+    out.append(("the tuning weighs each on whom it can help, under the key its rows are at",
+                hands[0]["Eviolite"] == (wears.team[0], "Eviolite") and hands[0]["Leftovers"] == (six.team[0], "Leftovers")
+                and {"Leftovers", "Sitrus Berry", "Charti Berry"} <= set(hands[1])
+                and ("Eviolite" in hands[1]) == g.calc.can_evolve().get(weak["species"], False), str([sorted(h) for h in hands])))
+    other = pick.plteam.twin(new, wears.team[0])
+    if other:
+        out.append(("its other ability comes with the same item on", new["pokemon"][other].get("holds") == "Eviolite", ""))
+
+    # One of each: two Electric attackers take the Magnet and the Zap Plate,
+    # a third goes without, and a booster evolved with is gone.
+    zap = {"split": "Candice", "pokemon": {k: {} for k in "abc"}, "item_stock": {"every": {"Magnet": 1, "Zap Plate": 1}}}
+    three = pick.Setup(tuple("abc"), (("Thunderbolt",),) * 3, ("Magnet", None, None), 0)
+    given = lambda st, *worth: pick.weigh_items(st, three, lambda hands: [[[0.0] + [w] * (len(h) - 1) for w, h in zip(worth, hands)]] * 2)[1].held
+    spent = dict(zap, pokemon={"a": {"evolved_with": ["ITEM_MAGNET"]}, "b": {}, "c": {}})
+    got = [given(zap, 0.3, 0.2, 0.1), given(zap, 0.1, 0.2, 0.3), given(spent, 0.1, 0.2, 0.3)]
+    out.append(("every booster of a type is there to hold, once each, less one spent evolving",
+                got == [("Magnet", "Zap Plate", None), (None, "Magnet", "Zap Plate"), (None, None, "Zap Plate")]
+                and not pick.has_items(spent, three) and pick.has_items(zap, three), str(got)))
+    return out
+
+
 def planned_checks():
     """The planned-box sample (Ian, 2026-10-15): the option adds the planning
     player's box to the four sample fights only, read in play order like a
@@ -1339,6 +1412,7 @@ def main():
         results += planned_checks()
         results += ability_checks(by)
         results += once_a_run_checks(by)
+        results += held_item_checks(by)
         results += playoff_checks()
         results += hold_move_checks()
         results += playoff_fix_checks()

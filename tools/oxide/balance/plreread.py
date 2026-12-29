@@ -68,9 +68,11 @@ def six_now(records, chosen, setup, stock):
         used.append(u)
         moves.append(tuple(kept))
         held.append(item)
-    has = {*fs.boosters_for(stock, recs).values(), *(it for it in ("Leftovers", "Sitrus Berry", "Macho Brace") if stock.get(it))}
-    lost += [f"{u['label'].replace(' (spare TMs)', '')}'s {it}" for u, it in zip(used, held) if it and it not in has]
-    held = [it if it in has else None for it in held]
+    has = pick.in_stock(stock, recs)
+    lost += [f"{u['label'].replace(' (spare TMs)', '')}'s {it}" for u, it in zip(used, held) if it and not has.get(it)]
+    held = [it if has.get(it) else None for it in held]
+    # An item only damage rows can count goes in with its holder (fightsim.player_row_item).
+    recs = [dict(r, holds=it) for r, it in zip(recs, held)]
     return recs, used, pick.Setup(tuple(f"p{i}" for i in range(len(recs))), tuple(moves), tuple(held), lead), lost
 
 

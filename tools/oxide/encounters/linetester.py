@@ -1106,10 +1106,14 @@ def boxed(label, others):
     return (m[1], True) if m and others.get(m[1]) == m[2] else None
 
 
-def latest_reading(slug, seed, others):
+def latest_reading(slug, seed, recs):
     """The newest reading of this fight on this box whose six are all in the
-    box: {"run", "six", "swapped", "moves", "items"}, or None. `others` as
-    boxed takes it."""
+    box: {"run", "six", "swapped", "moves", "items"}, or None. Each of the six
+    has to be the same catch, met in the same place: a box rolled anew holds
+    Pokemon of the old one's names, and a six picked for that one is not this
+    one's (2026-12-29, when the boxes became other runs)."""
+    others = {r["label"]: r["other"] for r in recs}
+    caught = {(r["area"], r["caught"]) for r in recs}
     best = None
     pattern = os.path.join(READINGS, "*", slug, f"box{seed}", "result.json")
     import glob
@@ -1121,7 +1125,8 @@ def latest_reading(slug, seed, others):
             continue
         won = r.get("winner") or []
         here = {x: boxed(x, others) for x in won}
-        if not won or not all(here.values()):
+        if not won or not all(here.values()) or len(won) != len(r.get("chosen") or ()) or not all(
+                (u["area"], u["caught"]) in caught for u in r["chosen"]):
             continue
         t = os.path.getmtime(path)
         if best is None or t > best[0]:
@@ -1157,7 +1162,7 @@ def reading_box(slug, seed):
                         "pool": list(r["moves"]), "area": r.get("area"), "gives": r.get("gives")} for r in recs],
            "records": recs, "items": helditems.stock(f["split"]), "item_list": helditems.listed(f["split"]),
            "capsules": copies(f["split"])[plgoal3.CAPSULE],
-           "reading": latest_reading(slug, seed, {r["label"]: r["other"] for r in recs})}
+           "reading": latest_reading(slug, seed, recs)}
     _BOXES[k] = out
     return out
 
