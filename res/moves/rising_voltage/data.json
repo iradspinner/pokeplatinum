@@ -1,10 +1,10 @@
 {
     "name": "Rising Voltage",
     "description": [
-        "Electricity rises from\n",
-        "the ground. Power is\n",
-        "doubled if the foe is\n",
-        "on Electric Terrain."
+        "The user attacks with\n",
+        "electric voltage\n",
+        "rising from the\n",
+        "ground."
     ],
     "class": "CLASS_SPECIAL",
     "type": "TYPE_ELECTRIC",

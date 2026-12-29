@@ -1671,6 +1671,18 @@ for _i, _why in ((50, "the original's obedience rule left out"),
     TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
                               if _i in TEXT_BANKS_SKIPPED else _why)
 
+# Slips in the teleporting Abra's lines, which came with the base ROM, listed
+# on the page of lines added to the game (Ian, 2026-12-29).
+for _i, _why in ((85, "Eterna's Abra names Eterna, not Sandgem"),
+                 (106, "the teleport menu says Solaceon Town"),
+                 (266, "Distortion World spelled right"),
+                 (268, "a grammar slip"),
+                 (521, "Route 224 with its capital"),
+                 (554, "Pokémon with its accent, and two sentences instead of a comma")):
+    _why += " (Ian, 2026-12-29)"
+    TEXT_BANKS_SKIPPED[_i] = (TEXT_BANKS_SKIPPED[_i] + "; then " + _why
+                              if _i in TEXT_BANKS_SKIPPED else _why)
+
 TEXT_ENTRIES_DIVERGED[TEXT_BANK_ABILITY_DESCRIPTIONS].update({
     entry: "its description says what the ability also does in Oxide (Ian, 2026-12-25)"
     for entry in (12, 20, 31, 35, 39, 114)})  # Oblivious, Own Tempo, Lightning Rod, Illuminate, Inner Focus, Storm Drain

@@ -3,9 +3,8 @@
   "plural": "TM83s",
   "article": "a",
   "description": [
-    "The user attacks with psychic power. On\n",
-    "Psychic Terrain, its power goes up and\n",
-    "it hits all foes."
+    "The user attacks the target with its\n",
+    "psychic power."
   ],
   "icon": {
     "sprite": "tm_NCGR",

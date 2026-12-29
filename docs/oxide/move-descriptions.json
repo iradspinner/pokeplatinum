@@ -527,7 +527,7 @@
   "800": {
     "name": "Expanding Force",
     "was": "The user attacks with  its psychic power. This  move’s power goes up and  damages all opponents on  Psychic Terrain.",
-    "text": "The user attacks with psychic power. On Psychic Terrain, its power goes up and it hits all foes."
+    "text": "The user attacks the target with its psychic power."
   },
   "801": {
     "name": "Steel Roller",
@@ -542,17 +542,22 @@
   "805": {
     "name": "Misty Explosion",
     "was": "The user attacks  everything around it  and faints. This move’s  power is boosted on  Misty Terrain.",
-    "text": "The user attacks everything around it and faints. Its power is boosted on Misty Terrain."
+    "text": "The user attacks everything around it and faints upon using this move."
+  },
+  "806": {
+    "name": "Grassy Glide",
+    "was": "Gliding on the ground, the user attacks the target. This move always goes first on Grassy Terrain.",
+    "text": "Gliding on the ground, the user attacks the target."
   },
   "807": {
     "name": "Rising Voltage",
     "was": "The user attacks with  electricity rising from  the ground. Its power is  doubled if the target is  on Electric Terrain.",
-    "text": "Electricity rises from the ground. Power is doubled if the foe is on Electric Terrain."
+    "text": "The user attacks with electric voltage rising from the ground."
   },
   "808": {
     "name": "Terrain Pulse",
     "was": "The user utilizes the  energy of the terrain.  This move’s type and  power change depending  on the current terrain.",
-    "text": "The user uses the energy of the terrain. Its type and power change with the terrain."
+    "text": "The user utilizes the power of the terrain to attack."
   },
   "810": {
     "name": "BurningJealousy",

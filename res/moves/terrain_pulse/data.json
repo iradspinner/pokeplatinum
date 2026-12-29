@@ -1,11 +1,9 @@
 {
     "name": "Terrain Pulse",
     "description": [
-        "The user uses the\n",
-        "energy of the\n",
-        "terrain. Its type and\n",
-        "power change with the\n",
-        "terrain."
+        "The user utilizes the\n",
+        "power of the terrain\n",
+        "to attack."
     ],
     "class": "CLASS_SPECIAL",
     "type": "TYPE_NORMAL",

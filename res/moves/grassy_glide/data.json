@@ -3,9 +3,7 @@
     "description": [
         "Gliding on the ground,\n",
         "the user attacks the\n",
-        "target. This move\n",
-        "always goes first on\n",
-        "Grassy Terrain."
+        "target."
     ],
     "class": "CLASS_PHYSICAL",
     "type": "TYPE_GRASS",
