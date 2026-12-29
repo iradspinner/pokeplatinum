@@ -55,6 +55,7 @@ from ..balance import plteam
 from ..balance import pool as bpool
 from . import calc_export
 from . import calc_trainers
+from . import helditems
 from . import pokedex
 
 # Where lines are kept, and the notes Ian leaves where the game did
@@ -1148,14 +1149,13 @@ def reading_box(slug, seed):
         name = next(f"{name}, {n}" for _s, n, i in hidden_teams(f) if i == team)
     lvl = plgoal3.level(f, trainer)
     recs = plgoal3.records(caught, f, lvl, int(seed))
-    stock = fs.player_items(f["split"])
     out = {"slug": slug, "seed": int(seed), "fight": key, "variant": v, "name": name, "split": f["split"],
            "level": lvl, "trainer": trainer.get("name"), "starter": whole[0].species,
            "foes": [f"{m['species']} {m['level']}" for m in trainer["party"]],
            "members": [{"label": r["label"], "species": r["species"], "constant": r["constant"],
                         "level": r["level"], "ability": r["ability"], "other": r["other"],
                         "pool": list(r["moves"]), "area": r.get("area"), "gives": r.get("gives")} for r in recs],
-           "records": recs, "stock": stock, "items": stock_items(stock),
+           "records": recs, "items": helditems.stock(f["split"]), "item_list": helditems.listed(f["split"]),
            "capsules": copies(f["split"])[plgoal3.CAPSULE],
            "reading": latest_reading(slug, seed, {r["label"]: r["other"] for r in recs})}
     _BOXES[k] = out
@@ -1433,16 +1433,6 @@ def party_warnings(recs, moves, split, held=None):
             for it, who in used.items() if have[it] < len(who) and (have[it] or it == plgoal3.CAPSULE)]
 
 
-def stock_items(stock):
-    """{item: copies} the player holds by the split, from player_items: a
-    booster each, and the Leftovers, Sitrus Berries and Macho Brace counted."""
-    out = {it: 1 for it in stock["boosters"].values()}
-    for it in ("Leftovers", "Sitrus Berry", "Macho Brace"):
-        if stock.get(it):
-            out[it] = stock[it]
-    return out
-
-
 _NAMES = None
 
 
@@ -1538,7 +1528,26 @@ def gap_warnings(b):
         v = gaps["items"].get(m.item)
         if v:
             out.append(f"{m.item} ({whose} {m.species}): simulator-gaps.md lists it as open: {_short(v)}")
+        elif m.item in helditems.UNPLAYED:
+            out.append(f"{m.item} ({whose} {m.species}): the simulator leaves out what it does")
+        if m.side == "p":
+            out += [f"{mv} with {m.item} (your {m.species}): the simulator has no damage for it, and it hits for nothing"
+                    for mv in unrowed_throws(b, m)]
     return out
+
+
+def unrowed_throws(b, m):
+    """Which of Fling and Natural Gift a player's Pokemon would use its item
+    for and deal nothing: prepare makes their rows for the items the scorer
+    hands out, and a page that offers every other item has to say so."""
+    names, rowed = {mv.name for mv in m.moves}, {(k[1], mv) for k, r in b.st["rows"].items()
+                                              for mv, v in r["moves"].items() if (v.get("rolls") or [0])[-1] > 0}
+    want = []
+    if m.item and "Fling" in names and fs.item_fling(m.item)[0]:
+        want.append(("Fling", fs.fling_key(m.key, m.item)))
+    if m.item and "Natural Gift" in names and m.item.endswith("Berry"):
+        want.append(("Natural Gift", fs.natural_gift_key(m.key, m.item)))
+    return [mv for mv, k in want if (k, mv) not in rowed]
 
 
 def _short(text, n=160):
@@ -1556,7 +1565,7 @@ def rule_warnings(setup, b, split, fight_level):
     line's earliest catch in that split."""
     out = []
     reading = setup.get("source") in ("reading", "records")
-    stock = stock_items(fs.player_items(split))
+    stock = helditems.stock(split)
     used = collections.Counter()
     for i, (rec, m) in enumerate(zip(setup["records"], b.p.mons)):
         name = rec.get("label") or m.species
@@ -1586,9 +1595,9 @@ def rule_warnings(setup, b, split, fight_level):
     for item, n in used.items():
         have = stock.get(item, 0)
         if have == 0:
-            out.append(f"{item}: not in the stock the player holds by {split}'s split")
-        elif n > have:
-            out.append(f"{item}: {n} held, where the stock by {split}'s split has {have}")
+            out.append(f"{item}: the player can't have one by {split}'s split")
+        elif n > have and have < helditems.ANY:
+            out.append(f"{item}: {n} held, and there {'is' if have == 1 else 'are'} {have} by {split}'s split")
     return out
 
 

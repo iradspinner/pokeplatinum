@@ -729,6 +729,56 @@ def check_spent_item(results):
                     f"holds {me.item}; by hand: {by_hand}"))
 
 
+def check_item_list(results):
+    """A party picked by hand is offered every held item the player can have
+    by the split, not only what the scorer hands out: at Gardenia it was
+    three kinds of nineteen (Ian, 2026-12-29). Each is held and the battle
+    opens; what the simulator can't play for it is warned about."""
+    from . import helditems as h
+    gardenia = lt.reading_box("gardenia", 1)
+    offered = {x["name"] for x in gardenia["item_list"]}
+    asked = {"Eviolite", "Absorb Bulb", "Quick Claw", "Bright Powder", "Focus Band", "Oran Berry", "Lum Berry",
+             "Cheri Berry", "Sitrus Berry", "Magnet", "Draco Plate"}
+    idle = {"Soothe Bell", "Everstone", "Exp. Share"} & offered
+    results.append(("Gardenia's list holds the items the player can have by then, and none that does nothing in a battle",
+                    asked <= offered and not idle, f"{len(offered)} kinds; missing {sorted(asked - offered)}, idle {sorted(idle)}"))
+    short = [f"{s}: {sorted(set(h.scorers(s)) - set(h.stock(s)))}" for s in lt.bpool.SPLITS if set(h.scorers(s)) - set(h.stock(s))]
+    fewer = [f"{b}: {i}" for a, b in zip(lt.bpool.SPLITS, lt.bpool.SPLITS[1:]) for i, n in h.stock(a).items() if h.stock(b).get(i, 0) < n]
+    results.append(("every split's list holds all the scorer hands out, and never loses an item", not short and not fewer,
+                    f"{[len(h.stock(s)) for s in lt.bpool.SPLITS]} kinds; {short} {fewer}"))
+    six = [r["label"] for r in {r["catch"]: r for r in gardenia["records"] if not r.get("gives")}.values()][:6]
+    bad, names = [], sorted(offered)
+    for i in range(0, len(names), 6):
+        held = dict(zip(six, names[i:i + 6]))
+        setup = lt.setup_from_reading({"slug": "gardenia", "seed": 1, "six": six, "items": held})
+        b = lt.build(setup)[4]
+        bad += [f"{m.species} holds {m.item}, not {it}" for m, it in zip(b.p.mons, held.values()) if m.item != it]
+        bad += [w for w in lt.rule_warnings(setup, b, gardenia["split"], gardenia["level"]) if any(it in w for it in held.values())]
+        told = " ".join(lt.gap_warnings(b))
+        bad += [f"{it}: warned {it in told}" for it in held.values() if (it in told) != (it in h.UNPLAYED)]
+    results.append(("each of them is held when it is picked, with a warning only where the simulator leaves it out", not bad, str(bad)))
+    over = lt.setup_from_reading({"slug": "gardenia", "seed": 1, "six": six[:2], "items": dict.fromkeys(six[:2], "Eviolite")})
+    late = lt.setup_from_reading({"slug": "gardenia", "seed": 1, "six": six[:1], "items": {six[0]: "Leftovers"}})
+    said = [[w for w in lt.rule_warnings(s, lt.build(s)[4], "Gardenia", gardenia["level"]) if it in w]
+            for s, it in ((over, "Eviolite"), (late, "Leftovers"))]
+    results.append(("two of the one Eviolite, or an item from a later split, is warned about", all(len(w) == 1 for w in said), str(said)))
+    from ..balance import data as bdata
+    zero = {k: 0 for k in ("hp", "at", "df", "sa", "sd", "sp")}
+    fight = next(f for f in bdata.fights()["fights"] if f["key"] == "gardenia")
+    b = lt.build(lt.setup_from_calc({"party": [{"species": "Machoke", "level": 22, "nature": "Hardy", "ability": "Guts", "item": it,
+                                                "moves": ["Fling", "Natural Gift"], "ivs": {k: 15 for k in zero}, "evs": zero}
+                                               for it in ("Quick Claw", "Oran Berry", "Sitrus Berry", "Magnet")],
+                                     "trainer": {"tr_id": fight["tr_ids"][0]}}))[4]
+    told = {m.item: lt.unrowed_throws(b, m) for m in b.p.mons}
+    foe, wrong = b.b.mons[0], []
+    for m in b.p.mons:
+        deals = {r["move"] for r in lt.damage_rows(b, m, foe) if r["rolls"][-1] > 0}
+        wrong += [f"{m.item}: {mv}" for mv in told[m.item] if mv in deals]
+    results.append(("Fling and Natural Gift are warned about with an item their damage has no row for",
+                    told == {"Quick Claw": ["Fling"], "Oran Berry": ["Fling", "Natural Gift"], "Sitrus Berry": [], "Magnet": []}
+                    and not wrong, f"{told} {wrong}"))
+
+
 def check_weights(results):
     """A Macho Brace halves its holder's Speed and no one else's, and a blind
     box offers it without a warning. Saturn 2's Trick Room turns on it."""
@@ -1136,6 +1186,7 @@ def main():
         check_table_states(results)
         check_held_items(results)
         check_spent_item(results)
+        check_item_list(results)
         check_capsules(results)
         check_trade(results)
     finally:
