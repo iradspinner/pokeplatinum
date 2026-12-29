@@ -1,12 +1,14 @@
-"""Every held item the player can have by a split, for the Battle tab.
+"""Every held item the player can have by a split, for the Battle tab and the
+scorer's sixes.
 
     PYTHONPATH=. python3 -m tools.oxide.encounters.helditems [Gardenia]
 
 The tab's own item list used to be the scorer's (fightsim.player_items): a
 type booster of each type, Leftovers, Sitrus Berries and the Macho Brace, so
 at Gardenia it offered three kinds of item where the player can have nineteen
-(Ian, 2026-12-29). The scorer's rule still hands out only those. This list is
-for a player who picks by hand.
+(Ian, 2026-12-29). A six the scorer picks still starts from those, and its
+tuning takes the rest from this list (plgoal3.run_items; Ian, the same day:
+"All held items and Berries").
 
 It is the item census (plgoal3.copies), which reads the balls, hidden items,
 gifts, prizes and shops, with what that count leaves out: the Berry trees,
@@ -85,6 +87,22 @@ def _group(name, effect):
     return "Berries" if name.endswith("Berry") else "Held items"
 
 
+def held(have):
+    """{item, by the simulator's name for it: copies} of what is there to hold
+    among these {ITEM_: copies}."""
+    out = {}
+    for it, n in have.items():
+        rec, name = _item(it), calc_trainers._item_name(it)
+        if rec and name and rec.get("holdEffect") not in IDLE and not rec["holdEffect"].startswith("HOLD_EFFECT_EVOLVE"):
+            out[name] = min(n, ANY)
+    return out
+
+
+def played(have):
+    """The same without the few the simulator does not play."""
+    return {it: n for it, n in have.items() if it not in UNPLAYED}
+
+
 @functools.lru_cache(maxsize=None)
 def stock(split):
     """{item, by the simulator's name for it: copies by the split's end}."""
@@ -97,12 +115,7 @@ def stock(split):
     for s, _map, it in trees():
         if upto(s):
             have[it] = ANY
-    out = {}
-    for it, n in have.items():
-        rec, name = _item(it), calc_trainers._item_name(it)
-        if rec and name and rec.get("holdEffect") not in IDLE and not rec["holdEffect"].startswith("HOLD_EFFECT_EVOLVE"):
-            out[name] = min(n, ANY)
-    return out
+    return held(have)
 
 
 @functools.lru_cache(maxsize=None)

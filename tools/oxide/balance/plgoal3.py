@@ -110,11 +110,11 @@ cap. Never above the split's cap. A boss fights.json marks no_own_cap is
 read at its split's cap, whatever its ace: Mars 3 and Jupiter 2, and the
 four officers on Mt. Coronet after them, all met at 65 (Ian, 2026-12-22).
 
-The items: what the run holds by the end of the fight's split
-(fightsim.player_items): type boosters, Leftovers and Sitrus Berries.
-Element 7's held items are never given to the player's six (Ian,
-2026-10-07: no held-item try for this reading), so late bosses read
-slightly hard.
+The items: what the run can have by the end of the fight's split
+(run_items). A six starts from the type boosters, Leftovers and Sitrus Berries
+of fightsim.player_items, and the tuning tries every other held item and Berry
+on it (Ian, 2026-12-29: "All held items and Berries"; until then none of
+element 7's was given to the player's six, by his word of 2026-10-07).
 
 The readings: a boss's six, its moves, items and lead by the fast search on
 each box (plfastpick.search), then 75 fights at real odds and 25 very
@@ -1092,6 +1092,16 @@ def first_box_model(run, slug, seed):
         return json.load(fh).get("model")
 
 
+@functools.lru_cache(maxsize=None)
+def run_items(split):
+    """What a six can hold by the split's end: fightsim.player_items, which a
+    six starts from, and under "every" {item: copies} of each held item and
+    Berry the player can have (Ian, 2026-12-29: "All held items and Berries"),
+    but for the few the simulator does not play."""
+    from ..encounters import helditems
+    return dict(fs.player_items(split), every=helditems.played(helditems.stock(split)))
+
+
 def with_copies(stock, split):
     """The run's items, the copies it has of each type booster counted in
     (fightsim.boosters_for)."""
@@ -1144,7 +1154,7 @@ def setup(run, slug, seed, spares=True, start=None):
     built = box(caught, f, lvl, seed, hist, holds=f["kind"] != ACE, also=[u for us in also.values() for u in us], later=later)
     if start:
         built["records"] = leaves_open(built["records"], later, f, lvl, seed)
-    stock = fs.player_items(f["split"])
+    stock = run_items(f["split"])
     if f["kind"] != ACE and spares:
         st, keys, boss_keys, _flags = fight_state(key, built["records"], stock, v, slug, f["split"])
         built["records"] = with_spares(st, keys, boss_keys, built["records"])
@@ -1236,7 +1246,7 @@ def read_box(run, slug, seed, procs, old=False, alone=False, in_c=True, start=No
     result = {"fight": f["name"], "slug": slug, "kind": f["kind"], "split": split, "seed": seed, "run": run,
               "starter": whole[0].species, "trainer": trainer["constant"], "key": key, "level": lvl,
               "place": place(slug), "box": [f"{r['label']} ({r['area']})" for r in recs],
-              "left_out": len(whole) - len(s["caught"]), "items": stock,
+              "left_out": len(whole) - len(s["caught"]), "items": {k: v for k, v in stock.items() if k != "every"},
               "foes": [f"{st['pokemon'][k]['species']} {st['pokemon'][k]['level']}" for k in boss_keys],
               "offered": [r["label"] for r in recs if r["held"]], "ruled_out": s["built"]["ruled_out"],
               "history_from": s["hist_from"]}
@@ -1253,8 +1263,16 @@ def read_box(run, slug, seed, procs, old=False, alone=False, in_c=True, start=No
             last = earlier(start, slug, seed, st, keys, recs, len(boss_keys))
             if not last:
                 print(f"  {start} left no player this box can still field", flush=True)
-        got = plfastpick.search(st, keys, boss_keys, flags, procs=procs, out_dir=out_dir, seed=dice, in_c=in_c, last=last)
-        win, rows = got["winner_keys"], got.pop("rows")
+
+        def again(wants):
+            calc.remember(side=procs)                # the race's workers are gone, and the tuning's not started
+            try:
+                return fight_state(key, [dict(recs[keys.index(k)], holds=it) for k, it in wants], stock, v, slug, split)
+            finally:
+                calc.remember(False)
+        got = plfastpick.search(st, keys, boss_keys, flags, procs=procs, out_dir=out_dir, seed=dice, in_c=in_c, last=last,
+                                again=again)
+        win, rows, st = got["winner_keys"], got.pop("rows"), got.pop("state")
         got.pop("minutes")
         result.update(got, how=FAST, faints_to=plteam.losing_enemies(rows), fainted=plstudy.fainted(rows),
                       chosen=uses(st, win, f, lvl, got["setup"]["moves"]),

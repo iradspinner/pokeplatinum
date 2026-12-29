@@ -52,7 +52,7 @@ def the_doors(st, six):
     worn_out = league.between(dry, end, six.fights[0], 4)
     check("with none left, worn moves stay worn", all(worn_out["pp"][0][m] == 1 for m in first) and worn_out["used"] == 0)
     s, bases = league.seated(1, six)
-    doors = league.door(bases, six.fights[1], worn_out, s)
+    doors = league.door(bases, worn_out)
     b = doors[0][1]
     check("the fallen cannot lead", [lead for lead, _b in doors] == [0, 1, 3, 4, 5])
     check("the living walk in whole, the fallen down", [m.hp for m in b.p.mons] == [m.maxhp if i != 2 else 0 for i, m in enumerate(b.p.mons)])
@@ -63,9 +63,8 @@ def the_doors(st, six):
     s, bases = league.seated(0, holds)
     ate = left(st, holds, m1=(9, None, "Sitrus Berry", {}))
     c = league.between(league.fresh(holds), ate, holds.fights[0], 4)
-    items = [m.item for m in league.door(bases, holds.fights[1], c, s)[0][1].p.mons]
-    check("a Sitrus Berry eaten is one fewer for the fights after", c["eaten"] == 1 and items[:2].count("Sitrus Berry") == 1,
-          str(items[:2]))
+    items = [m.item for m in league.door(bases, c)[0][1].p.mons]
+    check("a Berry eaten in one fight is back for the next, as the game gives it back", items[:2] == ["Sitrus Berry"] * 2, str(items[:2]))
 
 
 def the_worth(st, six):
@@ -79,7 +78,7 @@ def the_worth(st, six):
     check("where a member lost costs nine tenths, the player is told KEEP, and the order stays",
           abs((bent[31] - league.LOSS) / (1 - league.LOSS) - league.KEEP) < 1e-9 and bent[63] > bent[31] > bent[15] > bent[7])
     s, bases = league.seated(0, six)
-    b = league.door(bases, six.fights[0], league.arriving(six, 0b000111), s)[0][1]
+    b = league.door(bases, league.arriving(six, 0b000111))[0][1]
     for m in b.b.mons:
         m.hp = 0
     was, plfast.ENGINE = plfast.ENGINE, None                        # only the Python search can be asked these
@@ -327,6 +326,37 @@ def the_abilities(st, six):
     st["copies"] = copies
 
 
+def the_items(st, six):
+    """Every held item in every fight (Ian, card, 2026-12-29): items change
+    from fight to fight, and one that only damage rows can count has its
+    holder stand under a key of its own there."""
+    k, asked = six.team[0], [(q, None) for q in six.team] + [(six.team[0], "Eviolite")]
+    more = dict(st, pokemon=dict(st["pokemon"], p6=dict(st["pokemon"][k], holds="Eviolite")), moves=dict(st["moves"], p6=st["moves"][k]),
+                info=dict(st["info"], p6=st["info"][k]), rows=dict(st["rows"]))
+    more["rows"].update({(w, "p6" if a == k else a, "p6" if d == k else d): r for (w, a, d), r in st["rows"].items() if k in (a, d)})
+    was, old = league._JOB["fights"], league.states
+    bk, flags = was[0][1:]
+    league.states = lambda recs, five, stock: [(dict(more), bk, flags) for _ in range(5)]
+    x = league.furnished({"keys": list(six.team), "recs": [{"level": 1, "n": n} for n in range(6)], "five": None, "stock": {}}, asked)
+    league.states = old
+    second = six._replace(fights=tuple(f._replace(held=("Eviolite", *f.held[1:])) if i == 1 else f for i, f in enumerate(six.fights)))
+    got = league.moved_in(x, asked, second)
+    league._JOB["fights"] = x["fights"]
+    _s, bases = league.seated(1, got)
+    check("an Eviolite worn against one trainer has its rows there and nowhere else",
+          got.team == six.team and [f.team[0] for f in got.fights] == [k, "p6", k, k, k] and [r["holds"] for r in x["recs"]] == [None] * 6 + ["Eviolite"]
+          and bases[0].p.mons[0].key == "p6" and bases[0].p.mons[0].item == "Eviolite", str([f.team[0] for f in got.fights]))
+    walks, pick.walks = pick.walks, lambda pool, job, dice, i, six, hands: [[[0.1 * (it == "Leftovers") for _k, it in mine] for mine in hands]] * 2
+    gain, new = league.new_items(None, got, 1, 0)
+    pick.walks = walks
+    check("and hands it in for the Leftovers in that fight alone", round(gain, 3) == 0.1 and new.fights[1].held[0] == "Leftovers"
+          and new.fights[1].team == six.team and [new.fights[i] for i in (0, 2, 3, 4)] == [got.fights[i] for i in (0, 2, 3, 4)], str(new.fights[1]))
+    six_ = got._replace(fights=tuple(f._replace(held=(None,) * 6) for f in six.fights))
+    walk = league._walk_job((0, six_, [[(q, None), (q, "Leftovers")] for q in six.team], range(2)))
+    check("a walk weighs items at that trainer's door", len(walk) == 2 and sum(m[1] for r in walk for m in r) > 0, str(walk[0]))
+    league._JOB["fights"] = was
+
+
 def the_practice(st, six):
     """Eight practices of 48 fights a round won Cynthia's fight 32 to 68
     percent of the time with members down; of 144, all won 62 to 68, and a six
@@ -360,6 +390,7 @@ def main():
     the_earlier(st, six)
     the_changes(st, six)
     the_abilities(st, six)
+    the_items(st, six)
     the_practice(st, six)
     the_climb(st, six)
     the_climb_with_a_capsule(st, six)

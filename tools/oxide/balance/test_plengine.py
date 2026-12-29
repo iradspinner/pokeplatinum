@@ -241,13 +241,20 @@ def whole(engine, st, team, boss_keys, flags):
         which, names = list(range(min(6, counts[k]))), sorted({m for ms in st["moves"].values() for m in ms})[:10]
         return counts, pick.first_tries(s, k, which, names), pick.tries(s, k, which, names)
 
+    def weighing(s):
+        hands = [[(k, it) for it in (None, "Leftovers", "Sitrus Berry", "Quick Claw", "Lum Berry", "Air Balloon", "Focus Band")]
+                 for k in team]
+        return [pick.item_walk(s, start, i, hands) for i in range(4)]
+
     new = plfast.new_search
     for name, make, work in (("whole fights, at real odds and unlucky", lambda: new(start, row, seed=1), reading),
                              ("the race's fights, each led by the best-looking lead", lambda: new(start, race, seed=2), raced),
                              ("practice: made-up positions, lessons, and the values passed back",
                               lambda: new(start, row, seed=1, keep=True, extra=4), practice),
                              ("the tuning's trials of other moves",
-                              lambda: new(start, race, seed=1, keep=True, kind=pick._Prober), tuning)):
+                              lambda: new(start, race, seed=1, keep=True, kind=pick._Prober), tuning),
+                             ("what other items would have done in a fight",
+                              lambda: new(start, race, seed=1, keep=True, kind=pick._Prober), weighing)):
         ours, theirs = both(engine, make, work)
         check(name + ": the same", ours == theirs)
 

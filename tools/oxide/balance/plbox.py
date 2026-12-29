@@ -143,8 +143,9 @@ def _same_slot(sp, name, ability):
 
 
 def stock(bag):
-    """The held items the scorer hands out, as fightsim.player_items has
-    them, from what is in the bag."""
+    """The held items the scorer hands out, as plgoal3.run_items has them,
+    from what is in the bag."""
+    from ..encounters import helditems
     have = collections.Counter()
     for it, n in bag.items():
         name = calc_trainers._item_name(it)
@@ -152,20 +153,27 @@ def stock(bag):
             have[name] += n
     boosters = {t: next(i for i in its if have[i]) for t, its in fs.TYPE_BOOSTERS.items() if any(have[i] for i in its)}
     return {"boosters": boosters, "copies": {i: have[i] for its in fs.TYPE_BOOSTERS.values() for i in its if have[i]},
-            **{i: have[i] for i in ("Leftovers", "Sitrus Berry", "Macho Brace")}}
+            **{i: have[i] for i in ("Leftovers", "Sitrus Berry", "Macho Brace")}, "every": helditems.played(helditems.held(bag))}
+
+
+def _state(row, bag, recs):
+    """These Pokemon in this fight, with what is in the bag: goal.fight_state's four."""
+    f, key, v, _trainer = fight_of(row)
+    st, keys, boss_keys, flags = goal.fight_state(key, recs, stock(bag), v, f["slug"])
+    st["copies"] = {it: bag.get(it) or 99 for r in recs for it in [*r["evolved_with"], *r["by_machine"].values()]}
+    return st, keys, boss_keys, flags
 
 
 def ready(folder, row, mons=None):
     """The fight against this box, ready for the search: a dict of its state
     and the names of what is in it. `mons` reads only these Pokemon."""
-    f, key, v, trainer = fight_of(row)
+    f, _key, _v, trainer = fight_of(row)
     if not f["single"]:
         raise SystemExit(f"{f['name']} is a double battle: the search plays singles, so its line is judged by hand")
     lvl, had = goal.level(f["row"], trainer) if f["role"] in ("boss", "optional boss") else plwhole.level(
         plwhole.fights().index(f), trainer), pile(folder, row)
     recs = members(mons or had["mons"], had["bag"], f, lvl)
-    st, keys, boss_keys, flags = goal.fight_state(key, recs, stock(had["bag"]), v, f["slug"])
-    st["copies"] = {it: had["bag"].get(it) or 99 for r in recs for it in [*r["evolved_with"], *r["by_machine"].values()]}
+    st, keys, boss_keys, flags = _state(row, had["bag"], recs)
     return dict(f=f, trainer=trainer, level=lvl, had=had, recs=recs, st=st, keys=keys, foes=boss_keys, flags=flags)
 
 
@@ -212,11 +220,10 @@ def best(folder, n, procs=None):
     s = ready(folder, row)
     recs = goal.with_spares(s["st"], s["keys"], s["foes"], s["recs"])
     if len(recs) > len(s["recs"]):
-        f, key, v, _t = fight_of(row)
-        s["st"], s["keys"], s["foes"], s["flags"] = goal.fight_state(key, recs, stock(s["had"]["bag"]), v, f["slug"])
-        s["st"]["copies"] = {it: s["had"]["bag"].get(it) or 99 for r in recs
-                             for it in [*r["evolved_with"], *r["by_machine"].values()]}
-    return _seal(folder, row, "best", dict(_searched(s, procs), level=s["level"], box=len(s["had"]["mons"])))
+        s["st"], s["keys"], s["foes"], s["flags"] = _state(row, s["had"]["bag"], recs)
+    keys = s["keys"]
+    again = lambda wants: _state(row, s["had"]["bag"], [dict(recs[keys.index(k)], holds=it) for k, it in wants])
+    return _seal(folder, row, "best", dict(_searched(s, procs, again=again), level=s["level"], box=len(s["had"]["mons"])))
 
 
 def brief(folder, n):

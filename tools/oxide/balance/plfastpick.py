@@ -11,9 +11,14 @@ each spread over a pool of workers:
    one catch swapped for a better-looking one.
 2. The tuning (tune), for the best few sixes. At positions the six really
    reaches, every other move each member could know is tried for a turn. The
-   most promising sets, then the held items, then the lead, each play whole
-   fights against the six as it stands, and a change is kept only if it wins
-   more on fights that had no say in choosing it.
+   most promising sets, then the lead, each play whole fights against the six
+   as it stands, and a change is kept only if it wins more on fights that had
+   no say in choosing it. The held items are weighed all at once: in a few of
+   the six's own fights, each turn is played once more for every item the
+   member out could hold (item_walk). The worths add up over the turns, and
+   the six take the items that come to the most together (handed_out). A run
+   has up to 130 kinds, and playing each on each member for a dozen fights
+   says less: those fights' luck is larger than what an item is worth.
 3. Practice (plfastlearn), eight times each for the best two. One practice
    comes out up to twenty points better or worse than the next, so the best
    four are joined into one player (joined), which plays better than any of
@@ -55,6 +60,9 @@ SHORT = 14                   # moves tried on more dice at every position
 CHANGES = 12                 # changes of moves a round plays out
 FINALS = 4                   # and how many of them, or of the items, play on
 GAIN, SURE = 0.02, 0.7       # what a change must be worth, and in standard errors
+WALKS = 24                   # fights in which a round weighs every item
+SPREAD = 0.03                # how far apart the items' true worths lie
+SAME = 0.01                  # what an item must be worth over the one held
 PRACTICES = 8                # practice runs for each six
 JOINED = 4                   # and how many of them, the best, become one player
 REAL, UNLUCKY = 75, 25
@@ -353,6 +361,43 @@ class _Prober(plfast.Search):
         self.rng, self.peeking = rng, False
         return worth
 
+    def held_turn(self, nd, i, seed, who, hand):
+        """Search.outcome of a position's option on these dice, this member
+        holding this item: `hand` is (its key with it, the item or None)."""
+        at, rng = plfast.Node(), self.rng
+        at.b, at.waiting, at.acts = _holding(self.position(nd), who, hand), nd.waiting, [nd.acts[i]]
+        at.n, at.odds, self.rng = 0, None, random.Random(seed)
+        got = self.outcome(at, 0)
+        self.rng = rng
+        return got
+
+    def item_turn(self, nd, i, seed, who, hand, bare, waits, spent, n):
+        """What an item is worth to this member in one turn: the turn with
+        it, over the same turn without (`bare`, or `waits` for a replacement)
+        and the item still to come. spent[n] is set once it is used up. Where
+        an Assault Vest keeps it from the option, it plays its next best."""
+        if hand[1] == "Assault Vest" and nd.acts[i][0] == "move" and nd.acts[i][1].cat == "Status":
+            left = [j for j, a in enumerate(nd.acts) if nd.tried[j] and (a[0] != "move" or a[1].cat != "Status")]
+            i = max(left, key=lambda j: nd.q[j]) if left else i
+        c, waiting = self.held_turn(nd, i, seed, who, hand)
+        spent[n] = c.p.mons[who].item is None
+        return self.look(c, waiting) - self.look(_holding(bare, who, hand), waits)
+
+    def look(self, b, waiting):
+        """What a position is worth at sight."""
+        if not waiting and (not b.p.alive() or not b.b.alive()):
+            return self.result(b)
+        return self.judge(np.array(self.features(b, waiting), np.float32), b)
+
+
+def _holding(b, who, hand):
+    """A copy of the battle in which this member came in with this item."""
+    c = plplan.clone(b)
+    me = c.p.mons[who]
+    me.key, me.item = hand
+    me.had_item = me.item is not None
+    return c
+
 
 def _beside(b, name):
     """(a copy of the battle in which the active member also knows this move,
@@ -381,6 +426,25 @@ def probe_fight(search, start, seed):
         me = b.p.cur()
         if fightai.forced_choice(me) is None and me.choice is None and me.encore is None:
             search.reached[b.p.active].append(search.key(b, False))
+
+
+@plfast.in_c
+def item_walk(search, start, seed, hands):
+    """One fight as the six stands, and what each member would have had of
+    other items in it: a worth for each of `hands`, by member [(its key with
+    the item, the item)], the first with none. A member that is out, or comes
+    in, plays that turn once more with each item it has not used up by then."""
+    p = plfast.play(search, start, seed)
+    worth, spent = [[0.0] * len(h) for h in hands], [[False] * len(h) for h in hands]
+    for t, (nd, i) in enumerate(p["visited"]):
+        a, out = nd.acts[i], search.position(nd).p.active
+        for who in ([] if nd.waiting else [out]) + ([] if a[0] == "move" else [a[1]]):
+            dice = 1000 * seed + t
+            bare, waits = search.held_turn(nd, i, dice, who, hands[who][0])
+            for n in range(1, len(hands[who])):
+                if not spent[who][n]:
+                    worth[who][n] += search.item_turn(nd, i, dice, who, hands[who][n], bare, waits, spent[who], n)
+    return worth
 
 
 @plfast.in_c
@@ -427,10 +491,7 @@ def _probe_job(args):
     worth a fight. A member hardly ever out keeps its set."""
     setup, seed = args
     plplan.reset()
-    s = state(_JOB["st"], setup)
-    start = plfast.opening(s, setup.team, _JOB["boss_keys"], _JOB["flags"], setup.lead)
-    features = plfast.RaceFeatures(s, setup.team, _JOB["boss_keys"])
-    search = plfast.new_search(start, features, plfast.SharedValue(features), seed=seed, keep=True, kind=_Prober)
+    s, start, search = _shared_search(_JOB["st"], setup, seed=seed, keep=True, kind=_Prober)
     for i in range(PROBE_FIGHTS):
         probe_fight(search, start, 7000 + 100 * seed + i)
     counts = reached(search)
@@ -444,6 +505,20 @@ def _probe_job(args):
         pool_ = [m for m in _JOB["pools"][k] if m not in idle or m in four]
         out[k] = _best_sets(search, i, which, often, list(four), pool_) if len(which) >= 4 else []
     return out
+
+
+def walks(pool, job, dice, *what):
+    """The worths of WALKS fights, a few to a job."""
+    jobs = [(*what, range(dice + i, dice + i + 3)) for i in range(0, WALKS, 3)]
+    return [r for rows in pool.map(job, jobs, chunksize=1) for r in rows]
+
+
+def _walk_job(args):
+    """item_walk's worths for one fight on each of these dice."""
+    setup, hands, seeds = args
+    plplan.reset()
+    _s, start, search = _shared_search(_JOB["st"], setup, seed=1, keep=True, kind=_Prober)
+    return [item_walk(search, start, seed, hands) for seed in seeds]
 
 
 def _best_sets(search, member, which, often, four, pool_, keep=200):
@@ -545,42 +620,203 @@ def _ability_changes(st, setup):
     return [c for c in out if not too_many(st, c)]
 
 
+def in_stock(stock, members):
+    """{item: copies} the run has for these members to hold. Every held item
+    and Berry where the stock names them (plgoal3.run_items), else what the
+    scorer's own rule hands out. One a member evolved holding is gone; one
+    used up in a battle is not, since the game gives it back after it
+    (RestoreSpentHeldItems)."""
+    if "every" not in stock:
+        return {**{it: 1 for it in fs.boosters_for(stock, members).values()},
+                **{it: stock[it] for it in ("Leftovers", "Sitrus Berry", "Macho Brace") if stock.get(it)}}
+    from ..encounters import calc_trainers
+    count = collections.Counter(stock["every"])
+    count.subtract(calc_trainers._item_name(it) for r in members for it in r.get("evolved_with") or ())
+    return {it: n for it, n in count.items() if n > 0}
+
+
 def _stock(st, team):
-    """({type: booster}, {item: copies}) the run has for this six."""
-    stock = st.get("item_stock") or fs.player_items(st["split"])
-    boosters = fs.boosters_for(stock, [st["pokemon"][k] for k in team])
-    return boosters, dict({it: 1 for it in boosters.values()},
-                          **{it: stock.get(it, 0) for it in ("Leftovers", "Sitrus Berry", "Macho Brace")})
+    return in_stock(st.get("item_stock") or fs.player_items(st["split"]), [st["pokemon"][k] for k in team])
 
 
 def has_items(st, setup):
     """Whether the run has every item this six holds."""
-    _boosters, count = _stock(st, setup.team)
+    count = _stock(st, setup.team)
     return all(n <= count.get(it, 0) for it, n in collections.Counter(filter(None, setup.held)).items())
 
 
-def _item_changes(st, setup):
-    """Every item the run has, on each member it could help: the booster of
-    each type it attacks with, and the Leftovers, Sitrus Berry and Macho Brace.
-    A copy another member holds is swapped with its own, and one a member
-    evolved holding is gone."""
-    boosters, count = _stock(st, setup.team)
-    out = []
-    for i, k in enumerate(setup.team):
-        types = {fs.move(m).type for m in setup.moves[i] if fs.move(m).damaging()}
-        for it in [boosters[t] for t in sorted(types) if t in boosters] + [
-                it for it in ("Leftovers", "Sitrus Berry", "Macho Brace") if count[it]]:
-            if it == setup.held[i]:
-                continue
-            held = list(setup.held)
-            holders = [j for j, h in enumerate(held) if h == it]
-            for j in (holders if len(holders) >= count[it] else [None]):
-                new = list(held)
-                if j is not None:
-                    new[j] = held[i]
-                new[i] = it
-                out.append(setup._replace(held=tuple(new)))
-    return list(dict.fromkeys(out))
+def wear(st, setup, held):
+    """The six holding these items, or None where the fight has no damage rows
+    for one of them. An item that only the rows can count (an Eviolite, a
+    resist Berry) has its holder stand under the key whose rows were made
+    with it (fitted)."""
+    rooms, team = st.get("fits") or {}, []
+    for k, it in zip(setup.team, held):
+        k = rooms.get(k, {"": k}).get(it if it in fs.PLAYER_ROW_ITEMS else "")
+        if k is None:
+            return None
+        team.append(k)
+    return setup._replace(team=tuple(team), held=tuple(held))
+
+
+# Whose damage each of these changes, where it is one Pokemon's alone.
+OWN_ITEM = {"Light Ball": {"Pikachu"}, "Thick Club": {"Cubone", "Marowak"}, "Deep Sea Tooth": {"Clamperl"},
+            "Deep Sea Scale": {"Clamperl"}, "Metal Powder": {"Ditto"}, "Soul Dew": {"Latias", "Latios"}}
+
+
+def _row_items(st, k, boss_keys, count):
+    """The items the run has that only damage rows can count and that would
+    change this member's: a resist Berry where an enemy's move of its type is
+    strong against it, an Eviolite where it can still evolve, and so on."""
+    r = st["pokemon"][k]
+    mine = [m for m in map(fs.move, st["moves"][k]) if m.damaging()]
+    cats = {m.cat for m in mine}
+    foes = [(m, fs.move_type_used(e.get("ability"), m, e.get("ivs"), e.get("item"), None))
+            for e, ms in ((st["pokemon"][b], st["moves"][b]) for b in boss_keys) for m in map(fs.move, ms) if m.damaging()]
+    blob = fs.calc.blob()
+    types = (blob["poks"].get(r["species"]) or {}).get("types") or []
+
+    def matters(it):
+        if it in fs.RESIST_BERRY:
+            t = fs.RESIST_BERRY[it]
+            return any(u == t for _m, u in foes) and fs.effectiveness(blob, t, types) > (t != "Normal")
+        if it in OWN_ITEM:
+            return r["species"] in OWN_ITEM[it]
+        return {"Eviolite": fs.calc.can_evolve().get(r["species"], False),
+                "Assault Vest": any(m.cat == "Special" for m, _u in foes),
+                "Muscle Band": "Physical" in cats, "Choice Band": "Physical" in cats,
+                "Wise Glasses": "Special" in cats, "Choice Specs": "Special" in cats}.get(it, bool(mine))
+    return [it for it in count if it in fs.PLAYER_ROW_ITEMS and matters(it)]
+
+
+def _altered(st, bare, worn, boss_keys):
+    """The moves whose damage its item changes, by the two keys' rows: this
+    member's own, and "" where an enemy's on it does."""
+    out, rows = set(), st["rows"]
+    for w in {w for w, _a, _d in rows}:
+        for e in boss_keys:
+            for a, d, a0, d0 in ((worn, e, bare, e), (e, worn, e, bare)):
+                got, was = rows.get((w, a, d)), rows.get((w, a0, d0))
+                if got and was:
+                    out |= {m if a == worn else "" for m, r in got["moves"].items() if r != was["moves"].get(m)}
+    return sorted(out)
+
+
+def wanted(fights, teams):
+    """[(key, item or None)]: the members of these teams, their other
+    abilities too, each bare and once for every row item that would change its
+    damage in one of `fights` [(state, boss keys)]."""
+    st = fights[0][0]
+    who = list(dict.fromkeys(k for t in teams for k in t))
+    twins = {k: plteam.twin(st, k) for k in who}
+    wants = {k: [it for f, bk in fights for it in _row_items(f, k, bk, _stock(f, [k]))] for k in who}
+    out = [(k, it) for k in who for it in [None, *dict.fromkeys(wants[k])]]
+    return list(dict.fromkeys(out + [(twins[k], it) for k, it in out if twins[k]]))
+
+
+def furnish(st, keys, asked, boss_keys):
+    """Note in a state prepared for `asked` (wanted) which key a member stands
+    under with which item, st["fits"] {key: {item, or "" for the rest: key}}
+    (wear), and what the item changes, st["alters"] (_altered)."""
+    st["fits"], st["alters"], rooms = {}, {}, collections.defaultdict(dict)
+    for (k, it), new in zip(asked, keys):
+        rooms[k][it or ""] = new
+    for room in rooms.values():
+        st["fits"].update({k: room for k in room.values()})
+        st["alters"].update({k: _altered(st, room[""], k, boss_keys) for it, k in room.items() if it})
+    return st
+
+
+def moved_in(st, asked, keys, setup):
+    """A six of the state `asked` came from, in the state furnished for it."""
+    bare = {k: new for (k, it), new in zip(asked, keys) if it is None}
+    setup = setup._replace(team=tuple(bare[k] for k in setup.team))
+    return wear(st, setup, setup.held) or setup
+
+
+def fitted(st, boss_keys, setups, again):
+    """The fight against these sixes' members alone, each with its other
+    ability and once more for every item that only damage rows can count (what
+    fightsim.player_row_item leaves to a record's "holds"): (the state
+    (furnish), its boss keys, the AI's flags, the sixes there). `again`
+    prepares the fight anew for wanted's pairs."""
+    asked = wanted([(st, boss_keys)], [s.team for s in setups])
+    new, keys, boss_keys, flags = again(asked)
+    furnish(new, keys, asked, boss_keys)
+    return new, boss_keys, flags, [moved_in(new, asked, keys, s) for s in setups]
+
+
+def _hands(st, setup, count):
+    """What each member could hold: [{kind: (its key with it, the item)}] by
+    member, a kind being an item or, where one booster is as good as another,
+    the type it boosts. A row item that alters none of the member's damage as
+    it stands (fitted) is left out."""
+    rooms, alters, out = st.get("fits") or {}, st.get("alters") or {}, []
+    for k, four in zip(setup.team, setup.moves):
+        room, mine = rooms.get(k, {"": k}), {}
+        types = {m.type for m in map(fs.move, four) if m.damaging()}
+        for it in count:
+            t = fs.BOOSTER_TYPE.get(it)
+            if it in fs.PLAYER_ROW_ITEMS:
+                if it in room and not {*four, ""}.isdisjoint(alters[room[it]]):
+                    mine[it] = (room[it], it)
+            elif not t or t in types:
+                mine[t or it] = (room[""], it)
+        out.append(mine)
+    return out
+
+
+def handed_out(worths, copies, now=()):
+    """The best way to hand out items worth this much, [{kind: worth}] by
+    member, with this many copies of each: [the kind each gets, or None].
+    One that is no better than what the member holds `now` changes nothing."""
+    left, best = collections.Counter(copies), [-1.0, None]
+    # Of a member's own best few, the others can take all but one.
+    lists = [sorted(((w + SAME * (x == held), x) for x, w in mine.items() if left[x] > 0), key=lambda t: (-t[0], t[1]))
+             [:len(worths)] + [(0.0, None)] for mine, held in zip(worths, now or [None] * len(worths))]
+    rest = [sum(max(0.0, opts[0][0]) for opts in lists[i:]) for i in range(len(lists) + 1)]
+
+    def give(i, total, got):
+        if total + rest[i] <= best[0]:
+            return
+        if i == len(lists):
+            best[:] = [total, got]
+            return
+        for w, x in lists[i]:
+            if x is None or left[x] > 0:
+                left[x] -= 1
+                give(i + 1, total + w, got + [x])
+                left[x] += 1
+    give(0, 0.0, [])
+    return best[1]
+
+
+def weigh_items(st, setup, walks):
+    """(what the six would gain with its items handed out anew, the six with
+    them), by what every item the run has would have done turn by turn in the
+    six's own fights. `walks` plays them: item_walk's worths for each."""
+    count = _stock(st, setup.team)
+    hands, kind = _hands(st, setup, count), lambda it: fs.BOOSTER_TYPE.get(it, it)
+    rooms, asked = st.get("fits") or {}, []
+    for k, mine in zip(setup.team, hands):
+        asked.append([(rooms.get(k, {"": k})[""], None)] + list(mine.values()))
+    rows = walks(asked)
+    worths = []
+    for i, mine in enumerate(hands):                 # the less sure a worth, the nearer to nothing it counts
+        got = np.array([r[i][1:] for r in rows])
+        sure = SPREAD ** 2 / (SPREAD ** 2 + got.var(axis=0) / len(got))
+        worths.append(dict(zip(mine, (got.mean(axis=0) * sure).tolist())))
+    copies, was = collections.Counter(), [kind(it) for it in setup.held]
+    for it, n in count.items():
+        copies[kind(it)] += n
+    new = handed_out(worths, copies, was)
+    held, left = [None] * len(new), collections.Counter(count)
+    for i in sorted((i for i, x in enumerate(new) if x), key=lambda i: new[i] != was[i]):      # who keeps its own first
+        its = ([setup.held[i]] if new[i] == was[i] else []) + sorted(count)
+        held[i] = next(it for it in its if kind(it) == new[i] and left[it] > 0)
+        left[held[i]] -= 1
+    worth = lambda kinds: sum(w.get(x, 0.0) for w, x in zip(worths, kinds))
+    return worth(new) - worth(was), wear(st, setup, held)
 
 
 def tune(st, setup, pool, seed=0, rounds=TUNE_ROUNDS, log=print):
@@ -617,10 +853,15 @@ def tune(st, setup, pool, seed=0, rounds=TUNE_ROUNDS, log=print):
         sets = pool.apply(_probe_job, ((setup, seed * 10 + r),))
         take_in(_move_changes(st, setup, sets), dice, lambda i: f"{name(i)} takes {', '.join(setup.moves[i])}")
         take_in(_ability_changes(st, setup), dice + 6000, lambda i: f"{name(i)} has {ability(i)}")
-        for gain, err, change in _best_change(pool, setup, _item_changes(st, setup), dice + 2000)[:1]:
-            note("items: " + ", ".join(f"{name(i)} {it}" for i, (it, was) in enumerate(zip(change.held, setup.held))
-                                       if it != was), gain, err)
-            setup = change
+        gain, new = weigh_items(st, setup, lambda hands: walks(pool, _walk_job, dice + 2000, setup, hands))
+        if new != setup:
+            # What the walks promise and what whole fights say are about as sure.
+            alone, both = play_all(pool, [setup, new], dice + 2500, 4 * BATCH)
+            played, err = _gain(both, alone)
+            if gain + played > 0:
+                note("items: " + ", ".join(f"{name(i)} {b or 'nothing'}" for i, (a, b) in enumerate(zip(setup.held, new.held))
+                                           if a != b), (gain + played) / 2, err)
+                setup = new
         leads = [setup._replace(lead=i) for i in range(len(setup.team)) if i != setup.lead]
         for gain, err, change in _best_change(pool, setup, leads, dice + 4000)[:1]:
             note(f"{name(change.lead)} leads", gain, err)
@@ -733,7 +974,7 @@ def _start(st, keys, boss_keys, flags, pools):
 
 
 def search(st, keys, boss_keys, flags, procs=None, out_dir=None, seed=0, sixes=None, log=print, race_how=None,
-           rounds=TUNE_ROUNDS, practice=None, keep=SIXES, in_c=True, last=None):
+           rounds=TUNE_ROUNDS, practice=None, keep=SIXES, in_c=True, last=None, again=None):
     """One fight on one box, start to finish: {"winner", "winner_keys",
     "moves", "items", "lead", "real", "unlucky", "rows", "tuned", "minutes"
     ...}. `sixes` replaces the screen's top sixes. `last` is an earlier
@@ -742,7 +983,9 @@ def search(st, keys, boss_keys, flags, procs=None, out_dir=None, seed=0, sixes=N
     lost and a fight that has not changed only reads better. Where it now
     plays otherwise, the fight has changed, and its six is practised again
     too. The fights are played in C (plengine) unless `in_c` is off or this
-    machine has no compiler."""
+    machine has no compiler. With `again` (fitted) the tuning also tries the
+    items that only damage rows can count; the result's "state" is the one
+    its keys belong to."""
     from . import plengine                           # it reads this module
     t0 = time.time()
     quick = plengine.start() if in_c else plengine.stop()
@@ -763,6 +1006,15 @@ def search(st, keys, boss_keys, flags, procs=None, out_dir=None, seed=0, sixes=N
                      begin=[last["setup"]] if last else [])
         raced = [s for s in raced if not last or set(s.team) != set(last["setup"].team)][:keep]
         took["race"] = time.time() - t
+    if again:
+        t = time.time()
+        st, boss_keys, flags, fit = fitted(st, boss_keys, raced + ([last["setup"]] if last else []), again)
+        raced, last = fit[:len(raced)], last and dict(last, setup=fit[-1])
+        _start(st, st["fits"], boss_keys, flags, {k: list(st["moves"][k]) for k in st["fits"]})
+        if quick:
+            plengine.prepare(st)
+        took["fitting"] = time.time() - t
+    with plplan.fork_pool(procs or plplan.pool_size()) as pool:
         t = time.time()
         with ThreadPoolExecutor(keep) as each:
             tuned = list(each.map(lambda i: tune(st, raced[i], pool, i + 10 * seed, rounds, log),
@@ -815,7 +1067,7 @@ def search(st, keys, boss_keys, flags, procs=None, out_dir=None, seed=0, sixes=N
             "real": real, "unlucky": unlucky, "tuned": changes, "setup": win._asdict(),
             "worth": round(player["worth"], 4), "kept": player is last,
             "each": {"real": by_fight(rows), "unlucky": by_fight(hard)},
-            "rows": [(r["won"], r["deaths"], r["won"] and not r["deaths"], r["faints"]) for r in rows],
+            "rows": [(r["won"], r["deaths"], r["won"] and not r["deaths"], r["faints"]) for r in rows], "state": st,
             "practice": [{"six": [name(k) for k in r["setup"].team], "practised": bool(r["weights"]),
                           "worth": round(r["worth"], 3),
                           "rounds": r["rounds"], "seconds": r["seconds"]} for r in runs],
