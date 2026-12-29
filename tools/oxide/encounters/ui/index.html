@@ -1135,6 +1135,7 @@ table.was td.old { color: var(--dim); text-decoration: line-through; }
 .btstats i { font: 12px/1.3 var(--sans); color: var(--dim); }
 .btstats i, .btstats b { display: block; }
 .btstats b { font-weight: 600; }
+.btabil { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 6px 0; }
 /* A narrow card sets the six stats in two columns, so three-figure numbers never touch. */
 .btfoe { container-type: inline-size; }
 @container (max-width: 190px) {
@@ -2221,7 +2222,7 @@ $("#calcbar").addEventListener("click", ev => {
   else if (t.id === "calctake") {
     if (!BT.box || BORROW.key !== btKey()) return toast("The Battle tab has moved on to another box", true);
     const w = $("#calcborrow").contentWindow;
-    const party = w.eval(`(currentParty || []).map(sp => ({ sp: sp, moves: (((customSets || {})[sp] || {})["My Box"] || {}).moves || [] }))`);
+    const party = w.eval(`(currentParty || []).map(sp => Object.assign({ sp: sp, moves: [] }, ((customSets || {})[sp] || {})["My Box"]))`);
     const six = [], lost = [];
     party.slice(0, 6).forEach(p => {
       const m = BT.box.members.find(x => x.species === p.sp && BT.six.includes(x.label)) || BT.box.members.find(x => x.species === p.sp);
@@ -2231,6 +2232,7 @@ $("#calcbar").addEventListener("click", ev => {
       const moves = [...p.moves].filter(x => x && x !== "(No Move)");
       moves.filter(x => !m.pool.includes(x)).forEach(x => lost.push(`${m.label}'s ${x}`));
       BT.moves[m.label] = moves.filter(x => m.pool.includes(x)).slice(0, 4);
+      if (p.ability && [m.ability, m.other].includes(p.ability)) BT.swapped[m.label] = p.ability === m.other;
     });
     if (!six.length) return toast("The party in the calculator is empty", true);
     BT.six = six; BT.look = six[0]; BT.choosing = true;
@@ -3848,7 +3850,7 @@ function drawTrainerRight() {
 // A position is a node of the line's tree; a turn is played from one with
 // Ian's action and any checks he pins, and lands on a new node.
 let BT = { line: null, node: 0, view: null, action: null, pins: {}, preview: null, outcomes: null,
-           follow: null, needs: null, fights: null, box: null, slug: null, seed: "1", six: [], moves: {},
+           follow: null, needs: null, fights: null, box: null, slug: null, seed: "1", six: [], moves: {}, swapped: {},
            items: {}, itemRule: true, branch: "", blind: false, lines: null, busy: false,
            team: null, look: null, find: "", sort: "caught", held: false, check: null, choosing: false, boxError: null };
 
@@ -3865,7 +3867,7 @@ try { BTDRAFTS = Object.assign(BTDRAFTS, JSON.parse(localStorage.getItem(BTKEY) 
 const btKey = () => [BT.slug, BT.seed, BT.blind ? "blind" : "open"].join("|");
 function btKeep() {
   if (BT.box) BTDRAFTS.sixes[btKey()] = { six: BT.six, moves: Object.fromEntries(BT.six.map(l => [l, BT.moves[l]])),
-    items: BT.items, itemRule: BT.itemRule };
+    swapped: btSwapped(), items: BT.items, itemRule: BT.itemRule };
   Object.assign(BTDRAFTS, { slug: BT.slug, seed: BT.seed, blind: BT.blind, branch: BT.branch });
   try { localStorage.setItem(BTKEY, JSON.stringify(BTDRAFTS)); } catch (e) { /* a private window keeps nothing */ }
 }
@@ -3895,7 +3897,7 @@ async function battleShown() {
 let BTASK = 0;
 async function btLoadBox() {
   const ask = ++BTASK;
-  Object.assign(BT, { box: null, team: null, six: [], moves: {}, items: {}, itemRule: true, look: null, check: null,
+  Object.assign(BT, { box: null, team: null, six: [], moves: {}, swapped: {}, items: {}, itemRule: true, look: null, check: null,
                       boxError: null });
   drawBattle();
   btLoadTeam();
@@ -3909,6 +3911,7 @@ async function btLoadBox() {
       const pools = Object.fromEntries(box.members.map(m => [m.label, m.pool]));
       BT.six = kept.six.filter(l => pools[l]);
       BT.six.forEach(l => { BT.moves[l] = (kept.moves[l] || []).filter(m => pools[l].includes(m)); });
+      (kept.swapped || []).forEach(l => { BT.swapped[l] = !!(btMember(l) || {}).other; });
       BT.items = kept.items || {};
       BT.itemRule = kept.itemRule !== false;
     }
@@ -3938,7 +3941,7 @@ async function btCheckParty() {
   const ask = ++BTPARTY;
   if (!BT.six.length || !BT.box) { BT.check = null; return; }
   let out = null;
-  try { out = await bt("party", { slug: BT.slug, seed: Number(BT.seed), blind: BT.blind, six: BT.six,
+  try { out = await bt("party", { slug: BT.slug, seed: Number(BT.seed), blind: BT.blind, six: BT.six, swapped: btSwapped(),
     moves: Object.fromEntries(BT.six.map(l => [l, (BT.moves[l] || []).filter(Boolean)])) }); }
   catch (e) { return; }
   if (ask !== BTPARTY) return;
@@ -4011,6 +4014,11 @@ const btMember = label => BT.box && BT.box.members.find(m => m.label === label);
 const btOneCatch = (a, b) => a.catch === b.catch || (a.gives || {}).area === b.catch || (b.gives || {}).area === a.catch;
 const btSameCatches = m => BT.six.filter(l => l !== m.label && btMember(l) && btOneCatch(btMember(l), m));
 const btSameCatch = m => btSameCatches(m)[0];
+// The ability each has here: the one its catch rolled, or its other regular
+// one where Ian has put an Ability Capsule on it.
+const btAbility = m => BT.swapped[m.label] && m.other || m.ability;
+const btSwapped = () => BT.six.filter(l => BT.swapped[l]);
+const btAbilityTip = (a, how) => [how, (BT.box.abilities || {})[a]].filter(Boolean).join("\n");
 const btFrom = m => m.gives ? `Trade at ${m.area} for the ${m.gives.species} from ${m.gives.area}` : m.area || "";
 
 function btLinesList() {
@@ -4071,7 +4079,9 @@ function drawSetupMid() {
 function btFound(m, q) {
   if (!q) return { hit: true };
   if (BTTYPES.includes(q)) return { hit: m.types.some(t => t.toLowerCase() === q) };
-  if ([m.label, m.ability, m.area].some(x => (x || "").toLowerCase().includes(q))) return { hit: true };
+  if ([m.label, btAbility(m), m.area].some(x => (x || "").toLowerCase().includes(q))) return { hit: true };
+  const swap = btAbility(m) === m.ability ? m.other : m.ability;
+  if (BT.box.capsules && (swap || "").toLowerCase().includes(q)) return { hit: true, why: `${swap} with a Capsule` };
   const mv = m.pool.find(n => n.toLowerCase().includes(q));
   return { hit: !!mv, why: mv && `${mv}${m.how && m.how[mv] ? `, ${m.how[mv]}` : ""}` };
 }
@@ -4099,7 +4109,7 @@ function drawBtTiles() {
     const inn = BT.six.includes(m.label), same = !inn && btSameCatch(m);
     const line = why.why || (stat && m.stats ? `${stat[1]} ${m.stats[stat[0]]}` : m.gives ? `Trade for ${m.gives.species}` : `${m.held ? "Held back, " : ""}${m.area || ""}`);
     return `<div class="bttile${inn ? " in" : ""}${m.label === BT.look ? " look" : ""}${same ? " taken" : ""}" role="button" tabindex="0"
-      data-look="${esc(m.label)}" title="${esc(`${m.ability || ""}, ${btFrom(m)}`)}${same ? esc(`\nNot to be had together with ${btSameCatches(m).join(" or ")}: adding it swaps them`) : ""}">
+      data-look="${esc(m.label)}" title="${esc(`${btAbility(m) || ""}, ${btFrom(m)}`)}${same ? esc(`\nNot to be had together with ${btSameCatches(m).join(" or ")}: adding it swaps them`) : ""}">
       ${icon(m.constant)}<span class="txt"><span class="nm" style="display:block">${esc(m.label)}</span>${btTypes(m.types)}
         <span class="where">${esc(line)}</span></span>
       <button class="add" data-toggle="${esc(m.label)}" aria-label="${inn ? "Take out" : "Add"} ${esc(m.label)}"
@@ -4113,13 +4123,26 @@ function btSlot(label, i) {
   const others = it => BT.six.filter(l => l !== label && BT.items[l] === it).length;
   return `<div class="btslot${label === BT.look ? " look" : ""}" data-look="${esc(label)}">${icon(m.constant)}
     <div><b>${i + 1}. ${esc(label)}</b>${i === 0 ? ` <span class="tag">leads</span>` : ""}<br>
-      <span class="sub">${esc(m.ability || "")}${m.stats ? `, Speed ${m.stats.sp}` : ""}</span></div>
+      <span class="sub">${esc(btAbility(m) || "")}${BT.swapped[label] ? " (Capsule)" : ""}${m.stats ? `, Speed ${m.stats.sp}` : ""}</span></div>
     <span class="ord"><button data-up="${i}"${i ? "" : " disabled"} title="Earlier in the party; the first one leads">▲</button>
       <button data-down="${i}"${i < BT.six.length - 1 ? "" : " disabled"} title="Later in the party">▼</button>
       <button data-toggle="${esc(label)}" title="Take it out of the six" aria-label="Take out ${esc(label)}">×</button></span>
     <div class="btmvs two">${mv.map(n => btMove(BT.box.moves[n])).join("") || `<span class="btwarn">No moves chosen</span>`}</div>
     ${BT.itemRule ? "" : `<select data-item="${esc(label)}"><option value="">no item</option>${stock.map(([it, n]) =>
       `<option value="${esc(it)}"${BT.items[label] === it ? " selected" : ""}>${esc(it)} (${Math.max(0, n - others(it))} of ${n} free)</option>`).join("")}</select>`}</div>`;
+}
+
+// Its ability, and where its species has two regular ones, a pick between
+// the one it was caught with and the one an Ability Capsule gives. Over the
+// run's Capsules the pick stands and the party is warned about, as with TMs.
+function btAbilities(m) {
+  if (!m.other) return `<div class="btabil"><span class="sub" title="${esc(btAbilityTip(m.ability))}">Ability: ${esc(m.ability || "")}</span></div>`;
+  const on = !!BT.swapped[m.label], used = btSwapped().length, cap = BT.box.capsules;
+  const pick = (a, swap) => `<button data-swap="${swap ? 1 : ""}" aria-pressed="${swap === on}"${swap === on ? ' class="on"' : ""}
+    title="${esc(btAbilityTip(a, swap ? "With an Ability Capsule" : "The ability it was caught with"))}">${esc(a)}</button>`;
+  return `<div class="btabil"><span class="btseg" role="group" aria-label="Ability">${pick(m.ability, false)}${pick(m.other, true)}</span>
+    <span class="${used > cap ? "btwarn" : "sub"}">${cap || used ? `${used} of ${cap} Capsule${cap === 1 ? "" : "s"} used`
+      : `No Capsule by ${esc(BT.box.split)}'s split`}</span></div>`;
 }
 
 function btLookCard(m) {
@@ -4137,9 +4160,10 @@ function btLookCard(m) {
     <td class="sub">${x.cat === "Status" ? "Status" : x.cat.slice(0, 4)}</td><td class="num">${btPower(x)}</td>
     <td class="num">${x.acc || ""}</td><td class="how">${how(n) === "tutor" ? "" : esc(how(n))}</td></tr>`; };
   return `<div class="card btlook"><div class="top">${icon(m.constant)}<div style="flex:1;min-width:0"><div class="nm">${esc(m.label)}</div>
-      ${btTypes(m.types)} <span class="sub">${esc(m.ability || "")}${m.gender === "M" ? ", male" : m.gender === "F" ? ", female" : ""}</span><br>
+      ${btTypes(m.types)} <span class="sub">${m.gender === "M" ? "Male" : m.gender === "F" ? "Female" : ""}</span><br>
       <span class="sub">${esc(btFrom(m))}${m.evolved_with && m.evolved_with.length ? `, evolved with ${esc(m.evolved_with.join(", "))}` : ""}</span></div>
       <button class="${inn ? "" : "btgo"}" data-toggle="${esc(m.label)}">${inn ? "Take out" : same ? `Swap for ${esc(btSameCatches(m).join(" and "))}` : "Add"}</button></div>
+    ${btAbilities(m)}
     ${btStats(m.stats)}
     ${foes.length && m.stats ? `<p class="sub">${slower.length ? `Faster than ${esc(slower.map(f => f.species).join(", "))}` : "Slower than all of them, or level"},
       before items and abilities.</p>` : ""}
@@ -4187,7 +4211,7 @@ function btLearn(name) {
 
 // ---- the calculator, on a box from here
 
-const btSet = (m, moves, item) => ({ "My Box": { level: m.level, nature: m.nature || "Hardy", ability: m.ability, item: item || "",
+const btSet = (m, moves, item) => ({ "My Box": { level: m.level, nature: m.nature || "Hardy", ability: btAbility(m), item: item || "",
   ivs: m.ivs || {}, evs: m.evs || {}, moves: moves, met: m.area || "" } });
 
 // The whole box with the moves chosen for each, the six as the party, and
@@ -4588,6 +4612,7 @@ $("#btmain").addEventListener("click", async ev => {
     [BT.six[i], BT.six[j]] = [BT.six[j], BT.six[i]];
     btChanged();
   } else if (t.dataset.learn != null) btLearn(t.dataset.learn);
+  else if (t.dataset.swap != null) { BT.swapped[BT.look] = !!t.dataset.swap; btChanged(); }
   else if (t.dataset.look != null) { BT.look = t.dataset.look; drawBattle(); }
   else if (t.dataset.seed != null) { if (t.dataset.seed !== BT.seed) { btKeep(); BT.seed = t.dataset.seed; btLoadBox(); } }
   else if (t.dataset.branch != null) { BT.branch = t.dataset.branch; btKeep(); drawBattle(); btLoadTeam(); }
@@ -4596,7 +4621,7 @@ $("#btmain").addEventListener("click", async ev => {
   else if (t.id === "btscorer") {
     const r = BT.box.reading;
     BT.six = r.six.slice(0, 6);
-    BT.six.forEach(l => { if (r.moves[l]) BT.moves[l] = r.moves[l].slice(0, 4); });
+    BT.six.forEach(l => { if (r.moves[l]) BT.moves[l] = r.moves[l].slice(0, 4); BT.swapped[l] = r.swapped.includes(l); });
     BT.look = BT.six[0];
     btChanged();
   } else if (t.id === "btcalc") btBoxToCalc();
@@ -4607,7 +4632,7 @@ $("#btmain").addEventListener("click", async ev => {
     BT.busy = true; drawBattle();
     try {
       const items = BT.itemRule ? null : Object.fromEntries(BT.six.map(l => [l, BT.items[l] || null]));
-      const out = await bt("new", { source: "reading", slug: BT.slug, seed: Number(BT.seed), six: BT.six,
+      const out = await bt("new", { source: "reading", slug: BT.slug, seed: Number(BT.seed), six: BT.six, swapped: btSwapped(),
         moves: Object.fromEntries(BT.six.map(l => [l, (BT.moves[l] || []).filter(Boolean)])), items,
         branch: BT.branch || null, blind: BT.blind });
       BT.line = out.line; BT.choosing = false;
