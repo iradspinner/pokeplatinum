@@ -87,10 +87,16 @@ rolls the runs (Ian, 2026-12-25; [the study](https://claude.ai/artifact/FSzCneGs
   the other half it plans: it takes the table, hour or repel that adds most to
   its answers for this split's bosses and the next two. Each run also has
   tastes of its own.
-- Pokemon die. Each split takes its share of the box, 47 by the League, near
-  Ian's target of 50 by the credits, drawn from the stronger half of the
-  living. One that falls in a split still fights there and is gone from the
-  next.
+- Pokemon die, 47 by the League, near Ian's target of 50 by the credits, a
+  set number a split. Since 2026-12-29 (Ian;
+  [the study](https://claude.ai/artifact/6teiXmykgp9yhvkm7vSND7)) half of a
+  split's deaths take a Pokemon the player would bring to its bosses, by how
+  often each is in a good six on paper, and half take anyone alive. Each death
+  happens in one of the split's required fights, a boss taking ten times what
+  another trainer does, and the Pokemon is gone from the next fight on.
+- The third, the eighth and the fifteenth death each buy a comeback spin
+  (`comeback-spin.md`), whose Pokemon comes from the place of one that fell and
+  goes by that place's name, "Route 205, comeback spin 2".
 - The three runs read are picked out of 5,000 to sit together as close to the
   average run as three can, at every boss.
 
@@ -99,9 +105,10 @@ so both stay put when a team or a table changes and a before and after are on
 the same boxes. After a big change to the encounters or the teams,
 `python3 -m tools.oxide.balance.plrun --check` says how far the three have
 drifted, and `--survey --pick` starts again (ten minutes), which puts every
-reading on a new scale. `--count 5` picks five. No reading from before this
-landed can be set beside a later one. `OXIDE_NO_DEATHS=1` in front of a command
-reads with every catch alive.
+reading on a new scale. `--count 5` picks five. The scale moved on 2026-12-25,
+with these runs, and on 2026-12-29, with who falls and when: no reading from
+before either can be set beside a later one. `OXIDE_NO_DEATHS=1` in front of a
+command reads with every catch alive and no spins.
 
 A boss's box also offers
 each pre-evolution held back wherever holding it reaches a move sooner than

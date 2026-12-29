@@ -108,7 +108,7 @@ def stands(f):
         return met()[f["ids"][0]]
     ox, order = data.oxide_trainers(), whole.fights()
     mine = [n for n, g in enumerate(order) if g["split"] == f["split"]]
-    place = whole.where(f["split"], [ox[i]["constant"] for i in f["ids"]])
+    place = goal.stands(f["split"], [ox[i]["constant"] for i in f["ids"]])
     far = math.inf if place is None else place
     strong = min(max(m["level"] for i in f["ids"] for m in ox[i]["party"]) + 2, pool.caps()[f["split"]])
     return next((n for n in mine if goal.closes(order[n]["row"]) or (order[n]["place"] is not None and order[n]["place"] >= far

@@ -113,6 +113,27 @@ def the_spins():
           f"{spun} spins {wrong[:2] or ''}")
 
 
+def the_scorers_dead():
+    """A run set back to what the scorer's boxes hold has the very box plgoal3
+    reads at that fight, but for the trades, which it settles itself. Not so at
+    a boss met back at an early place, such as Saturn 2: there the scorer
+    leaves out what this split has caught."""
+    wrong, at = [], {f["slug"]: n for n, f in enumerate(w.fights())}
+    for number in range(1, 13):
+        for slug in ("mars_1", "gardenia", "cyrus_1", "candice", "cynthia"):
+            run, f = w.Run(number, False), w.fights()[at[slug]]["row"]
+            traded = {a for a, c in run.catches.items() if c.cost}
+            w.as_the_scorer(run, at[slug])
+            home = lambda c: c.area.split(", comeback")[0]
+            mine = {c.species for a, c in run.living(at[slug]) if a not in traded}
+            want = {c.species for c in goal.cut(goal.run_from(number), f) if not c.gives
+                    and home(c) not in traded and home(c) not in w.prizes_of()}
+            late = {c.species for a, c in run.living(at[slug]) if a in w.prizes_of()}
+            if mine - late != want:
+                wrong.append((number, slug, sorted((mine - late) ^ want)))
+    check("with the scorer's dead a run holds the scorer's box", not wrong, str(wrong[:3]))
+
+
 def what_is_spent():
     run = w.Run(1, False)
     area, other = list(run.catches)[:2]
@@ -302,6 +323,7 @@ if __name__ == "__main__":
     the_catches()
     a_trainers_gift()
     the_spins()
+    the_scorers_dead()
     what_is_spent()
     a_used_up_tm()
     a_better_player()
