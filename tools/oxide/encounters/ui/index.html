@@ -1175,7 +1175,7 @@ table.was td.old { color: var(--dim); text-decoration: line-through; }
   justify-content: center; }
 .btslot .ico { width: 44px; height: 44px; }
 .btslot .ico img { width: 44px; height: 88px; }
-.btslot .btmvs, .btslot select { grid-column: 1 / -1; }
+.btslot .btmvs, .btslot select, .btslot .says { grid-column: 1 / -1; }
 .btslot .ord { display: flex; gap: 3px; }
 .btslot .ord button { padding: 0 7px; }
 #btmain .btfoot { position: sticky; bottom: 0; background: var(--ground); padding: 6px 0 2px;
@@ -4119,8 +4119,10 @@ function drawBtTiles() {
 
 function btSlot(label, i) {
   const m = btMember(label);
-  const mv = (BT.moves[label] || []).filter(Boolean), stock = Object.entries(BT.box.items || {});
+  const mv = (BT.moves[label] || []).filter(Boolean), stock = BT.box.item_list || [], held = stock.find(x => x.name === BT.items[label]);
   const others = it => BT.six.filter(l => l !== label && BT.items[l] === it).length;
+  // 99 is a shop's or a Berry tree's: no end of them.
+  const left = x => x.n >= 99 ? "any number" : `${Math.max(0, x.n - others(x.name))} of ${x.n} free`;
   return `<div class="btslot${label === BT.look ? " look" : ""}" data-look="${esc(label)}">${icon(m.constant)}
     <div><b>${i + 1}. ${esc(label)}</b>${i === 0 ? ` <span class="tag">leads</span>` : ""}<br>
       <span class="sub">${esc(btAbility(m) || "")}${BT.swapped[label] ? " (Capsule)" : ""}${m.stats ? `, Speed ${m.stats.sp}` : ""}</span></div>
@@ -4128,8 +4130,10 @@ function btSlot(label, i) {
       <button data-down="${i}"${i < BT.six.length - 1 ? "" : " disabled"} title="Later in the party">▼</button>
       <button data-toggle="${esc(label)}" title="Take it out of the six" aria-label="Take out ${esc(label)}">×</button></span>
     <div class="btmvs two">${mv.map(n => btMove(BT.box.moves[n])).join("") || `<span class="btwarn">No moves chosen</span>`}</div>
-    ${BT.itemRule ? "" : `<select data-item="${esc(label)}"><option value="">no item</option>${stock.map(([it, n]) =>
-      `<option value="${esc(it)}"${BT.items[label] === it ? " selected" : ""}>${esc(it)} (${Math.max(0, n - others(it))} of ${n} free)</option>`).join("")}</select>`}</div>`;
+    ${BT.itemRule ? "" : `<select data-item="${esc(label)}"><option value="">no item</option>${[...new Set(stock.map(x => x.group))].map(g =>
+      `<optgroup label="${esc(g)}">${stock.filter(x => x.group === g).map(x => `<option value="${esc(x.name)}" title="${esc(x.says)}"${
+        x === held ? " selected" : ""}>${esc(x.name)} (${left(x)})</option>`).join("")}</optgroup>`).join("")}</select>${
+      held ? `<span class="sub says">${esc(held.says)}${held.unplayed ? ` <span class="btwarn">The simulator leaves this out.</span>` : ""}</span>` : ""}`}</div>`;
 }
 
 // Its ability, and where its species has two regular ones, a pick between
@@ -4178,7 +4182,7 @@ function drawSetupRight() {
   const m = btMember(BT.look);
   $("#btright").innerHTML = `<div class="card"><h2>Your six</h2>
     ${BT.six.map(btSlot).join("")}${BT.six.length < 6 ? `<div class="btslot empty">${6 - BT.six.length} more: press + in the box</div>` : ""}
-    <label class="inline"><input type="checkbox" id="btitemrule"${BT.itemRule ? " checked" : ""}> Give out held items by the scorer's rule</label>
+    <label class="inline" title="A type booster for each main attack that has one, then Leftovers or a Sitrus Berry. Untick it to pick from everything the player can have by this split."><input type="checkbox" id="btitemrule"${BT.itemRule ? " checked" : ""}> Give out held items by the scorer's rule</label>
     ${box.reading ? `<button id="btscorer" title="The reading of ${esc(box.reading.when)}, run ${esc(box.reading.run)}">Take the scorer's six instead</button>` : ""}
     <div class="btfoot"><div id="btcheckout">${btCheckText()}</div>
       <div class="row"><button class="btgo" id="btstart"${BT.busy || !BT.six.length ? " disabled" : ""}>${BT.busy ? "Starting" : "Fight"}</button>
