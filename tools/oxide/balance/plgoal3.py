@@ -137,6 +137,7 @@ import argparse
 import collections
 import datetime
 import functools
+import itertools
 import json
 import multiprocessing
 import os
@@ -671,6 +672,21 @@ def purse(f, hist, also=(), later=None):
     return {"left": left, "swap": swap, "tutor": tutor}
 
 
+def once(r, four):
+    """What this member with these moves takes of the things counted once a
+    run: Capsules, and the tutors' moves it has not been taught yet."""
+    left, cost = r.get("left") or {}, r.get("by_machine") or {}
+    return collections.Counter([it for it in r.get("spends") or () if it in left]
+                               + [cost[m] for m in four if cost.get(m) == TUTOR + m])
+
+
+def gone(r, four, spent):
+    """Which of those the run no longer has, once the rest of a six has taken
+    `spent`."""
+    left = r.get("left") or {}
+    return [it for it, n in once(r, four).items() if n + spent[it] > left.get(it, 1)]
+
+
 def with_capsules(recs, has):
     """The box with a second version of each member that has another regular
     ability, where the run has an Ability Capsule left for it (purse): the
@@ -1077,10 +1093,11 @@ def earlier(run, slug, seed, st, keys, recs, foes):
     """The player an earlier run left for this fight on this box, for the
     fast search to start from (plfastpick.search's `last`), where the box
     still has every member with every move; else None. A Capsule or a tutor's
-    move that now went to another catch is not its to lose the six by: the
-    member comes with its own ability, or without the move. Where the run no
-    longer has its items, it holds what the scorer's own rule hands out. One search
-    does not always find a box's best six, nor one practice play it best."""
+    move that went to another catch, or that this six had twice (until
+    2026-12-28 it could), does not lose it the six: the member comes with its
+    own ability, or without the move. Where the run no longer has its items,
+    it holds what the scorer's own rule hands out. One search does not always
+    find a box's best six, nor one practice play it best."""
     from . import plfastpick
     at = box_dir(run, slug, seed)
     if not os.path.exists(os.path.join(at, "result.json")):
@@ -1093,17 +1110,22 @@ def earlier(run, slug, seed, st, keys, recs, foes):
     setup = player["setup"]
     # The very use first, then any that is the same Pokemon here. A member and
     # its version with spare TMs are one use, told apart by label.
-    once = set(_tutored_moves())
-    team = tuple(next((k for same, loose in ((lambda r, u: is_use(r, u) and r["label"] == u["label"], ()), (is_use, ()),
-                                             (same_mon, ()), (same_mon, once), (same_line, once))
-                       for k, r in zip(keys, recs) if same(r, u) and set(four) - set(loose) <= set(st["moves"][k])), None)
-                 for u, four in zip(was["chosen"], setup.moves))
+    tutors, spent, team, moves = set(_tutored_moves()), collections.Counter(), [], []
+    ways = ((lambda r, u: is_use(r, u) and r["label"] == u["label"], ()), (is_use, ()), (same_mon, ()), (same_mon, tutors),
+            (same_line, tutors))
+    for u, four in zip(was["chosen"], setup.moves):
+        for (same, loose), (k, r) in itertools.product(ways, zip(keys, recs)):
+            can = tuple(m for m in four if m in st["moves"][k] and TUTOR + m not in gone(r, [m], spent))
+            if k not in team and same(r, u) and set(four) - set(loose) <= set(can) and not gone(r, can, spent):
+                break
+        else:
+            return None
+        team.append(k)
+        moves.append(can)
+        spent += once(r, can)
     # The six keeps the order it was practised in, by which its network knows
     # it. A member whose ability was swapped in tuning stands out of the box's.
-    if None in team or len(set(team)) < len(team):
-        return None
-    setup = setup._replace(team=team, moves=tuple(tuple(m for m in four if m in st["moves"][k])
-                                                  for k, four in zip(team, setup.moves)))
+    setup = setup._replace(team=tuple(team), moves=tuple(moves))
     if not plfastpick.has_items(st, setup):
         setup = plfastpick.with_items(st, team, dict(zip(team, setup.moves)), setup.lead)
     if plfastpick.too_many(st, setup):

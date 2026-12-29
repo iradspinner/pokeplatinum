@@ -816,7 +816,7 @@ def earlier_player():
     """A search starts from the player the last run left for the box, its six
     found again in the box as it is now, where the box and the run's items
     still allow it. A Capsule or a tutor's move that has gone to another catch
-    since does not lose it the six."""
+    since, or that the six had twice, does not lose it the six."""
     from . import plfastpick as pick
     rec = lambda area, label, **more: dict({"area": area, "label": label, "caught": "SPECIES_X", "hold": {}, "take": {},
                                             "swapped": False, "evolved_with": [], "by_machine": {"Toxic": "ITEM_TM06"}}, **more)
@@ -828,13 +828,15 @@ def earlier_player():
     six = pick.Setup(("p7", "p9"), (("Tackle",), ("Toxic", "Roost")), (None, "Leftovers"), 1)
     was = {"how": g.FAST, "chosen": [dict(g.use(r), label=r["label"]) for r in recs[2:]], "foes": ["a", "b"], "tuned": [], "worth": 0.9, "practice": []}
     more = dict(was, chosen=[dict(was["chosen"][0], path=1), dict(was["chosen"][1], path=2, swapped=True)])
+    two = dict(more, chosen=[dict(u, swapped=True) for u in more["chosen"]])
     taught = six._replace(moves=(("Tackle",), ("Toxic", "Roost", "Superpower")))
     paths = [dict(r, path=n, other="Other") for r, n in zip(recs, (3, 4, 1, 2))]
     no_tm, no_roost = dict(st, copies={"ITEM_TM06": 0}), dict(st, moves=dict(st["moves"], p0=["Toxic"], p3=["Toxic"]))
     with tempfile.TemporaryDirectory() as tmp:
         keep, g.OUT = g.OUT, tmp
         try:
-            for run, r, left in (("last", was, six), ("old", dict(was, how=g.OLD), six), ("spent", more, taught)):
+            for run, r, left in (("last", was, six), ("old", dict(was, how=g.OLD), six), ("spent", more, taught),
+                                 ("twice", two, six._replace(moves=(("Tackle", "Superpower"), ("Roost", "Superpower"))))):
                 at = g.box_dir(run, "wake", 1)
                 os.makedirs(at)
                 pick.save_player(os.path.join(at, "player.npz"), {"setup": left, "weights": [], "hints": {}})
@@ -845,6 +847,13 @@ def earlier_player():
             # lists it otherwise (a member whose ability was swapped in tuning).
             turned = g.earlier("last", "wake", 1, st, keys[2:] + keys[:2], recs[2:] + recs[:2], 2)
             spent = g.earlier("spent", "wake", 1, st, keys, paths, 2)
+            # Both had the tutor's Superpower and a Capsule, with one of each.
+            both = [dict(r, by_machine={"Toxic": "ITEM_TM06", "Superpower": g.TUTOR + "Superpower"},
+                         left={g.CAPSULE: 1, g.TUTOR + "Superpower": 1}) for r in paths]
+            both += [dict(r, swapped=True, spends=[g.CAPSULE]) for r in both[2:]]
+            know = {f"p{i}": ["Tackle", "Toxic", "Roost", "Superpower"] for i in range(6)}
+            twice = g.earlier("twice", "wake", 1, dict(st, moves=know, pokemon=dict(zip(know, both)), copies=dict(
+                st["copies"], **both[0]["left"])), list(know), both, 2)
             none = [g.earlier(run, "wake", seed, s, keys, recs, foes) for run, seed, s, foes in
                     (("last", 2, st, 2), ("last", 1, no_tm, 2), ("last", 1, no_roost, 2), ("last", 1, st, 3), ("old", 1, st, 2))]
         finally:
@@ -852,7 +861,9 @@ def earlier_player():
     return ("a search starts from the last run's player, and from none the box can't field any more",
             got["setup"] == six._replace(team=("p2", "p3")) and got["worth"] == 0.9 and none == [None] * 5
             and turned and turned["setup"].team == ("p2", "p3") and spent
-            and spent["setup"] == six._replace(team=("p2", "p3")), f"{spent and spent['setup']}, {got['setup'].team}, {turned and turned['setup'].team}, {none}")
+            and spent["setup"] == six._replace(team=("p2", "p3"))
+            and twice and twice["setup"] == six._replace(team=("p4", "p3"), moves=(("Tackle", "Superpower"), ("Roost",))),
+            f"{spent and spent['setup']}, {twice and twice['setup']}, {got['setup'].team}, {turned and turned['setup'].team}, {none}")
 
 
 def a_story_changed(seed=3, dice=3, last="cyrus_1"):
