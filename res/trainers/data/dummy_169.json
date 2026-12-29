@@ -83,7 +83,7 @@
         {
             "type": "TRMSG_PRE_BATTLE",
             "en_US": [
-                "I dig, they bite. It works out.\r"
+                "Watch your fingers! My helpers bite!\r"
             ]
         },
         {
@@ -95,8 +95,8 @@
         {
             "type": "TRMSG_POST_BATTLE",
             "en_US": [
-                "I was after a fossil. The cave had\n",
-                "other ideas."
+                "I’ve been after a fossil for years.\r",
+                "So far I’ve only dug up these guys!"
             ]
         }
     ]

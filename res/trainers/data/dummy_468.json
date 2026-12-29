@@ -65,15 +65,14 @@
         {
             "type": "TRMSG_PRE_BATTLE",
             "en_US": [
-                "I lost Slakoth. It is asleep\n",
-                "somewhere, I expect.\r"
+                "I lost Slakoth! It’s got to be asleep\n",
+                "around here somewhere.\r"
             ]
         },
         {
             "type": "TRMSG_DEFEAT",
             "en_US": [
-                "Protect, then run faster. It works\n",
-                "at school!"
+                "Hey! That always works at recess!"
             ]
         },
         {

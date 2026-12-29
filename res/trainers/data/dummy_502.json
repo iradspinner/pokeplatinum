@@ -62,8 +62,8 @@
         {
             "type": "TRMSG_PRE_BATTLE",
             "en_US": [
-                "You hear scratching in the walls?\n",
-                "That is my crew.\r"
+                "Hear that scratching in the walls?\n",
+                "That’s my crew!\r"
             ]
         },
         {

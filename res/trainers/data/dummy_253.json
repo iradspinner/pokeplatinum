@@ -112,8 +112,9 @@
         {
             "type": "TRMSG_POST_BATTLE",
             "en_US": [
-                "Slakoth takes a day off after every\n",
-                "day of work. I respect that."
+                "And it’s asleep again.\r",
+                "Come on, Slakoth, we’ve got\n",
+                "to get going!"
             ]
         }
     ]

@@ -346,19 +346,17 @@
       "en_US": [
         "Percy: Good day! Percy, door-to-door\n",
         "insurance, at your service.\r",
-        "Everybody has a weakness, but nobody\n",
-        "thinks of cover until the lights go out.\r",
-        "Each of my six has a terrible one. Beat\n",
-        "them, and a Weakness Policy is yours.\r",
-        "My offer ends when the Gym has a new\n",
-        "winner. Shall we talk terms?"
+        "Each of my six has a terrible weakness.\r",
+        "Beat them, and a Weakness Policy\n",
+        "is yours.\r",
+        "My offer ends when somebody beats\n",
+        "Volkner. Shall we?"
       ]
     },
     {
       "id": "SunyshoreCity_Text_PercyDeclined",
       "en_US": [
-        "Percy: Do sleep on it. But my offer\n",
-        "ends when the Gym has a new winner!"
+        "Percy: Do sleep on it."
       ]
     },
     {
@@ -378,22 +376,21 @@
     {
       "id": "SunyshoreCity_Text_PercyGift",
       "en_US": [
-        "One Weakness Policy, as promised. No\n",
-        "forms and no fees.\r"
+        "One Weakness Policy, as promised.\r"
       ]
     },
     {
       "id": "SunyshoreCity_Text_PercyKeptPrize",
       "en_US": [
-        "Percy: Ah! Your Weakness Policy is still\n",
-        "here, signed and sealed.\r"
+        "Percy: Ah! I’ve kept your Weakness\n",
+        "Policy for you.\r"
       ]
     },
     {
       "id": "SunyshoreCity_Text_PercyGoodbye",
       "en_US": [
-        "Percy: A pleasure doing business. Do\n",
-        "tell your friends!"
+        "Percy: Lovely town, this.\n",
+        "Shame about the lights."
       ]
     }
   ]

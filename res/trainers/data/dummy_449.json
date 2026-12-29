@@ -66,8 +66,8 @@
         {
             "type": "TRMSG_PRE_BATTLE",
             "en_US": [
-                "You again! We have been practicing\n",
-                "since the mine.\r"
+                "You again! We’ve been practicing since\n",
+                "the mine!\r"
             ]
         },
         {

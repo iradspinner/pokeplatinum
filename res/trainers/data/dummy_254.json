@@ -82,22 +82,21 @@
         {
             "type": "TRMSG_PRE_BATTLE",
             "en_US": [
-                "Small now. Come and see me when\n",
-                "they are not.\r"
+                "They’re small, I know. Come see me\n",
+                "again when they’re bigger!\r"
             ]
         },
         {
             "type": "TRMSG_DEFEAT",
             "en_US": [
-                "Small, as I said."
+                "Well, I did say they were small..."
             ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
             "en_US": [
-                "Every Dragon starts out as\n",
-                "something you could carry. I am\r",
-                "walking south to the sea."
+                "We’re walking south to the sea next.\n",
+                "Horsea can’t wait!"
             ]
         }
     ]

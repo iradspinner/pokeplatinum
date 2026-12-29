@@ -162,7 +162,7 @@ scene("the Rock Tomb man at Oreburgh Gate", ("gardenia@jubilife_city", "oreburgh
 # -- the optional bosses -----------------------------------------------------
 scene("Argenta asks, battles and pays once", ("byron@canalave_city", "pal_park_lobby", 3, 5, "left"),
       "&HALL_MATRON_ARGENTA &HALL_MATRON_ARGENTA", beats=["TRAINER_DUMMY_086"], gets={"ITEM_BOTTLE_CAP": 3},
-      says=["I came to see the", "over so quickly", "Raise each one with care"], undo=["TRAINER_DUMMY_086", "FLAG_UNUSED_0x054D"])
+      says=["I came to see the", "over so quickly", "Do look after them for me"], undo=["TRAINER_DUMMY_086", "FLAG_UNUSED_0x054D"])
 scene("Argenta says not today", ("byron@canalave_city", "pal_park_lobby", 3, 5, "left"), "left no",
       beats=[], says=["Not today?"], undo=["TRAINER_DUMMY_086", "FLAG_UNUSED_0x054D"])
 scene("Thorton asks, battles and gives a starter", ("byron@iron_island", "fuego_ironworks_building", 31, 20, "up"),
@@ -219,13 +219,13 @@ _PASSING = (
     ("Dolly", "IDOL_DOLLY", "route_205_north", (264, 531), "gardenia@eterna_city", "gardenia", ("155",), ("ITEM_EVIOLITE",), "0x0163",
      ("Forever Young", "gets a new winner", "Cut! Cut!", "goes to the star"), "Stage fright?", "I kept your"),
     ("Jo and Hank", "COWGIRL_JO", "route_229", (803, 437), "stark", "cyrus 3", ("156", "157"), ("ITEM_ASSAULT_VEST",), "0x02D9",
-     ("Step right up!", "sky’s split open", "MILTANK", "DUBWOOL", "many a time"), "No shame in that", "right here"),
+     ("Step right up!", "sky’s split open", "MILTANK", "DUBWOOL", "many a time"), "Suit yourself!", "right here"),
     ("Janus", "SCIENTIST_JANUS", "route_228", (782, 330), "stark", "cyrus 3", ("150",), ("ITEM_ABILITY_PATCH",), "0x0976",
-     ("You didn’t see me", "Once Cyrus is finished", "DRIFBLIM", "never"), "Then walk on", "I still have the"),
+     ("You didn’t see me", "Once Cyrus is finished", "DRIFBLIM", "your voice down"), "Then walk on", "I still have the"),
     ("Nima and Blaise", "BATTLE_GIRL_NIMA", "route_225", (637, 337), "stark", "cyrus 3", ("151", "152"), ("ITEM_TM21", "ITEM_TM70"), "0x0095",
      ("Breathe in. Breathe out.", "IF it calms!", "CHIMECHO", "MEGANIUM", "TAKE", "number 1 of 6"), "Another day, then", "kept your two TMs"),
     ("Percy", "GENTLEMAN_PERCY", "sunyshore_city", (857, 787), "volkner@sunyshore_city_gym_room_1", "volkner", ("149",), ("ITEM_WEAKNESS_POLICY",), "0x02CE",
-     ("door-to-door insurance", "until the lights", "TORTERRA", "No forms and no fees"), "Do sleep on it", "signed and sealed"),
+     ("door-to-door insurance", "somebody beats", "TORTERRA", "as promised"), "Do sleep on it", "kept your Weakness"),
 )
 for _name, _who, _map, _at, _before, _after, _slots, _prizes, _flag, _says, _no, _kept in _PASSING:
     _team, _gifts = [f"TRAINER_DUMMY_{t}" for t in _slots], {i: 1 for i in _prizes}
@@ -241,7 +241,7 @@ scene("the circus: both acts back to back", ("volkner@sunyshore_city_gym_room_1"
       says=["Last nights by the sea!", "with no rest in between!", "Eject Button is yours", "The second act begins at once", "It is", "A Red", "The curtain is down", "What a show!"],
       after={"The second act begins at once": "Eject Button is yours"}, gets={"ITEM_EJECT_BUTTON": 1, "ITEM_RED_CARD": 1},
       undo=_FRESH)
-scene("the circus: Orsino waits his turn", ("volkner@sunyshore_city_gym_room_1", *CIRCUS), "&ORSINO &BINGO?", beats=[], says=["The first act is Bingo’s", "The tent stays up until"], undo=_FRESH)
+scene("the circus: Orsino waits his turn", ("volkner@sunyshore_city_gym_room_1", *CIRCUS), "&ORSINO &BINGO?", beats=[], says=["The first act is Bingo’s", "And I had the cannon all"], undo=_FRESH)
 scene("the circus: Orsino asks again after a loss", ("volkner@sunyshore_city_gym_room_1", *CIRCUS), "&BINGO &ORSINO", beats=[_ORSINO], party="strong",
       says=["still waiting", "You never saw the second act", "A Red"], gets={"ITEM_EJECT_BUTTON": 0, "ITEM_RED_CARD": 1}, undo=[(_BINGO, 1), _ORSINO, ("FLAG_UNUSED_0x02D7", 1), "FLAG_UNUSED_0x02D6"])
 scene("the circus: gone after Volkner", ("volkner", *CIRCUS), "!spot", absent=["BINGO", "ORSINO"], beats=[])
@@ -249,7 +249,7 @@ scene("the circus: gone after Volkner once paid", ("volkner", *CIRCUS), "", abse
       undo=[(_BINGO, 1), (_ORSINO, 1), ("FLAG_UNUSED_0x02D7", 1), ("FLAG_UNUSED_0x02D6", 1)])
 scene("the circus: waits with prizes the Bag refused", ("volkner", *CIRCUS), "&BINGO &ORSINO", beats=[], gets={"ITEM_EJECT_BUTTON": 1, "ITEM_RED_CARD": 1},
       undo=[(_BINGO, 1), (_ORSINO, 1), "FLAG_UNUSED_0x02D7", "FLAG_UNUSED_0x02D6"])
-scene("Dolly's cameraman", ("gardenia@eterna_city", "route_205_north", 264, 531, "up"), "&CAMERAMAN", beats=[], says=["We’re filming Dolly here until"], undo=["TRAINER_DUMMY_155"])
+scene("Dolly's cameraman", ("gardenia@eterna_city", "route_205_north", 264, 531, "up"), "&CAMERAMAN", beats=[], says=["We’re filming Dolly’s new video"], undo=["TRAINER_DUMMY_155"])
 
 # -- the Seven Stars ---------------------------------------------------------
 scene("the restaurant is closed before Rowan's report", ("spear pillar", "restaurant", 9, 11, "up"), "play",

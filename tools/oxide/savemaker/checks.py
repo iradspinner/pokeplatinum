@@ -470,7 +470,7 @@ for _name, (_save, _do, _want, _more) in SCENES.items():
         lambda game, header=_save[1], do=_do, want=_want: judge(game, header, do, want))
 
 
-KEEPER_LAST = "you. Go the rest of the way for them."
+KEEPER_LAST = "Go on, now. I’ll look after them."
 # The Lost Tower's graves: docs/oxide/lost-tower-keeper.md. Each of the lost is
 # a species, its nickname, its level, the trainer it fell against, and that
 # trainer's Pokemon by slot, where 7 is poison and the like. No trainer: the
@@ -545,7 +545,7 @@ def hear(game, lines, last, limit=12):
 
 @check("the Lost Tower's keeper, nobody lost", tower(1, 7, 6))
 def keeper_none(game):
-    return hear(game, [], "May I never have to carve one.")
+    return hear(game, [], "None of yours are among them.")
 
 
 @check("the Lost Tower's keeper, one lost", tower(1, 7, 6, FALLEN[:1]))

@@ -38,8 +38,8 @@
     {
       "id": "Route205North_Text_DollyDeclined",
       "en_US": [
-        "Dolly: Stage fright? Come back before\n",
-        "Eterna’s Gym has a new winner!"
+        "Dolly: Stage fright?\n",
+        "Take five, then!"
       ]
     },
     {
@@ -77,8 +77,7 @@
     {
       "id": "Route205North_Text_CameramanBefore",
       "en_US": [
-        "We’re filming Dolly here until Eterna’s\n",
-        "Gym has a new winner.\r",
+        "We’re filming Dolly’s new video.\r",
         "Anyone who beats her on camera takes\n",
         "her Eviolite home."
       ]

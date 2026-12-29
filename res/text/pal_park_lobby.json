@@ -739,8 +739,8 @@
     {
       "id": "PalParkLobby_Text_ArgentaDeclined",
       "en_US": [
-        "Argenta: Not today? I’ll be here until\n",
-        "Canalave’s Leader is beaten, dear."
+        "Argenta: Not today? Come and see me\n",
+        "when you’re ready, dear."
       ]
     },
     {
@@ -769,10 +769,8 @@
     {
       "id": "PalParkLobby_Text_ArgentaBeaten",
       "en_US": [
-        "Argenta: Every Pokémon has its own\n",
-        "strength, dear.\r",
-        "Raise each one with care, and it\n",
-        "will carry you through any battle."
+        "Argenta: Oh, I did enjoy that, dear.\n",
+        "Do look after them for me."
       ]
     }
   ]

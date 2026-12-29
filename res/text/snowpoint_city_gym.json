@@ -46,10 +46,8 @@
     {
       "id": "SnowpointGym_Text_CandiceExplainTM72",
       "en_US": [
-        "A {STRVAR_1 8, 0, 0} cures any status\n",
-        "problem, and confusion too.\r",
-        "Even a frozen Pokémon holding one\n",
-        "thaws right out!\r",
+        "Even a frozen Pokémon thaws right out\n",
+        "if it’s holding one!\r",
         "Can you imagine anything cooler\n",
         "than that?"
       ]

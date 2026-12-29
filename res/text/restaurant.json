@@ -335,10 +335,9 @@
       "en_US": [
         "I’m Basil, the chef. On busy nights I\n",
         "wait the tables, too.\r",
-        "My special isn’t on the menu.\n",
-        "It’s slow food.\r",
-        "At this table, the slowest is served\n",
-        "first and the quick go hungry.\r",
+        "My special isn’t on the menu.\r",
+        "It’s slow food, and here the slowest\n",
+        "gets served first.\r",
         "Rosemary and I battle side by side,\n",
         "and our Pokémon go up to Lv. 69.\r",
         "Nobody has cleaned the plate yet.\n",
@@ -362,8 +361,7 @@
     {
       "id": "Restaurant_Text_BasilDecline",
       "en_US": [
-        "No shame in that. It keeps.\n",
-        "Slow food always does."
+        "No? More for me, then."
       ]
     },
     {
@@ -400,10 +398,8 @@
     {
       "id": "Restaurant_Text_RosemaryHint",
       "en_US": [
-        "Dinner with the chef! He never\n",
-        "hurries, and neither do I.\r",
-        "When everything slows down, people\n",
-        "forget to watch what I’m serving."
+        "Dinner with the chef! He never hurries,\n",
+        "and neither do I."
       ]
     },
     {

@@ -82,22 +82,20 @@
         {
             "type": "TRMSG_PRE_BATTLE",
             "en_US": [
-                "I said come and see me when they\n",
-                "are not small.\r"
+                "See? I told you they’d get bigger!\r"
             ]
         },
         {
             "type": "TRMSG_DEFEAT",
             "en_US": [
-                "Bigger, but not big enough."
+                "Aww, I really thought we had you!"
             ]
         },
         {
             "type": "TRMSG_POST_BATTLE",
             "en_US": [
-                "One stage more and they will be\n",
-                "Dragons. Then I’ll stop asking for\r",
-                "rematches."
+                "One more stage and they’ll be real\n",
+                "Dragons! You’ll see!"
             ]
         }
     ]
