@@ -648,6 +648,76 @@ def check_trade(results):
                     "; ".join(sorted(set(said.values())))))
 
 
+def check_capsules(results):
+    """An Ability Capsule in the setup (Ian's Battle tab, 2026-12-29): each
+    Pokemon can take its other regular ability, the battle and its reload
+    field it, and a party with more swapped than the run has Capsules by then
+    is warned about, never refused."""
+    w, off = lt.Worker(), []
+    for blind in (False, True):
+        box = w.handle({"op": "box", "slug": "wake", "seed": 1, "blind": blind})
+        for m in box["members"]:
+            has = fs.calc.blob()["poks"][m["species"]]["abilities"]
+            two = {has["0"], has.get("1") or has["0"]}
+            barred = m["other"] is None and two - {m["ability"]} <= set(fs.NO_WEATHER_ABILITY)
+            if not (barred or {m["ability"], m["other"]} == two) or not all(
+                    box["abilities"].get(a) for a in (m["ability"], m["other"]) if a):
+                off.append(m["label"])
+    two, one, catches = [], next(m for m in box["members"] if not m["other"]), set()
+    for m in box["members"]:
+        if m["other"] and m["catch"] not in catches | {one["catch"]} and not m["gives"]:
+            catches.add(m["catch"])
+            two.append(m)
+    results.append(("the setup screen gives each Pokemon's other regular ability, what both do, and the Capsules there are",
+                    not off and len(two) > 10 and box["capsules"] == 1
+                    and w.handle({"op": "box", "slug": "gardenia", "seed": 1})["capsules"] == 0,
+                    f"{len(two)} catches of {len(box['members'])} Pokemon have two; wrong: {off[:3]}"))
+    a, b = two[:2]
+    req = {"op": "new", "source": "reading", "slug": "wake", "seed": 1, "six": [a["label"], b["label"], one["label"]],
+           "blind": True}
+    said, fields = {}, {}
+    for swapped in ((), (a["label"],), (a["label"], b["label"])):
+        out = w.handle(dict(req, swapped=swapped))
+        line, diffs = lt.load(out["line"])
+        fields[len(swapped)] = [m.ability for m in w.lines[out["line"]].node(0).b.p.mons]
+        if diffs or [m.ability for m in line.node(0).b.p.mons] != fields[len(swapped)]:
+            fields[len(swapped)] = f"reloads differently: {diffs}"
+        said[len(swapped)] = [x for x in out["view"]["warnings"]["rules"] if "bility" in x]
+    results.append(("a swapped Pokemon fights with its other ability, and the line reloads with it",
+                    fields == {0: [a["ability"], b["ability"], one["ability"]], 1: [a["other"], b["ability"], one["ability"]],
+                               2: [a["other"], b["other"], one["ability"]]}, str(fields)))
+    early = w.handle({"op": "box", "slug": "gardenia", "seed": 1})
+    first = next(m for m in early["members"] if m["other"])
+    none = w.handle({"op": "party", "slug": "gardenia", "seed": 1, "six": [first["label"]], "swapped": [first["label"]]})
+    results.append(("one more swapped than the Capsules there are is warned about, and a Pokemon with one ability is refused",
+                    said[0] == said[1] == [] and said[2] == [f"Ability Capsule: {a['label']}, {b['label']} need 2, and there is 1 "
+                                                             "by Wake's split"]
+                    and none == {"refused": None, "warnings": [f"Ability Capsule: {first['label']} needs 1, and there are none "
+                                                               "by Gardenia's split"]}
+                    and refused(w, dict(req, swapped=[one["label"]])), f"{said[2]}; {none['warnings']}"))
+    # The scorer's own six, which name a swap and a member without its TMs.
+    others = {"Steelix": "Solid Rock", "Seaking": "Lightning Rod", "Umbreon": None}
+    names = {"Steelix (Solid Rock by Capsule)": ("Steelix", True), "Steelix (Sturdy by Capsule)": None,
+             "Seaking (Lightning Rod by Capsule) (spare TMs)": ("Seaking", True), "Umbreon (spare TMs)": ("Umbreon", False),
+             "Umbreon": ("Umbreon", False), "Umbreon (Eevee held to 40)": None}
+    kept, lt.READINGS = lt.READINGS, tempfile.mkdtemp(prefix="oxide-readings-test-")
+    try:
+        at = os.path.join(lt.READINGS, "some-run", "argo_1", "box3")
+        os.makedirs(at)
+        six = ["Steelix (Solid Rock by Capsule)", "Umbreon (spare TMs)"]
+        with open(os.path.join(at, "result.json"), "w") as fh:
+            json.dump({"run": "some-run", "winner": six, "moves": {x: [x[:7]] for x in six}, "items": {six[0]: "Leftovers"}}, fh)
+        got = lt.latest_reading("argo_1", 3, others)
+        gone = lt.latest_reading("argo_1", 3, dict(others, Steelix="Sturdy"))
+    finally:
+        shutil.rmtree(lt.READINGS)
+        lt.READINGS = kept
+    results.append(("the scorer's six comes with the Capsules it spent",
+                    {n: lt.boxed(n, others) for n in names} == names and gone is None and got["six"] == ["Steelix", "Umbreon"]
+                    and got["swapped"] == ["Steelix"] and got["items"] == {"Steelix": "Leftovers"}
+                    and got["moves"] == {"Steelix": ["Steelix"], "Umbreon": ["Umbreon"]}, str(got)))
+
+
 def check_spent_item(results):
     """The item a Pokemon evolved holding is gone (src/evolution.c), so a
     Lopunny-Mega that took the only Fist Plate is not handed it to hold, and
@@ -657,6 +727,56 @@ def check_spent_item(results):
     by_hand = lt.setup_from_reading(dict(req, items={"Lopunny-Mega": "Fist Plate"}))["party_warnings"]
     results.append(("an item an evolution used up is not held as well", me.item != "Fist Plate" and len(by_hand) == 1,
                     f"holds {me.item}; by hand: {by_hand}"))
+
+
+def check_item_list(results):
+    """A party picked by hand is offered every held item the player can have
+    by the split, not only what the scorer hands out: at Gardenia it was
+    three kinds of nineteen (Ian, 2026-12-29). Each is held and the battle
+    opens; what the simulator can't play for it is warned about."""
+    from . import helditems as h
+    gardenia = lt.reading_box("gardenia", 1)
+    offered = {x["name"] for x in gardenia["item_list"]}
+    asked = {"Eviolite", "Absorb Bulb", "Quick Claw", "Bright Powder", "Focus Band", "Oran Berry", "Lum Berry",
+             "Cheri Berry", "Sitrus Berry", "Magnet", "Draco Plate"}
+    idle = {"Soothe Bell", "Everstone", "Exp. Share"} & offered
+    results.append(("Gardenia's list holds the items the player can have by then, and none that does nothing in a battle",
+                    asked <= offered and not idle, f"{len(offered)} kinds; missing {sorted(asked - offered)}, idle {sorted(idle)}"))
+    short = [f"{s}: {sorted(set(h.scorers(s)) - set(h.stock(s)))}" for s in lt.bpool.SPLITS if set(h.scorers(s)) - set(h.stock(s))]
+    fewer = [f"{b}: {i}" for a, b in zip(lt.bpool.SPLITS, lt.bpool.SPLITS[1:]) for i, n in h.stock(a).items() if h.stock(b).get(i, 0) < n]
+    results.append(("every split's list holds all the scorer hands out, and never loses an item", not short and not fewer,
+                    f"{[len(h.stock(s)) for s in lt.bpool.SPLITS]} kinds; {short} {fewer}"))
+    six = [r["label"] for r in {r["catch"]: r for r in gardenia["records"] if not r.get("gives")}.values()][:6]
+    bad, names = [], sorted(offered)
+    for i in range(0, len(names), 6):
+        held = dict(zip(six, names[i:i + 6]))
+        setup = lt.setup_from_reading({"slug": "gardenia", "seed": 1, "six": six, "items": held})
+        b = lt.build(setup)[4]
+        bad += [f"{m.species} holds {m.item}, not {it}" for m, it in zip(b.p.mons, held.values()) if m.item != it]
+        bad += [w for w in lt.rule_warnings(setup, b, gardenia["split"], gardenia["level"]) if any(it in w for it in held.values())]
+        told = " ".join(lt.gap_warnings(b))
+        bad += [f"{it}: warned {it in told}" for it in held.values() if (it in told) != (it in h.UNPLAYED)]
+    results.append(("each of them is held when it is picked, with a warning only where the simulator leaves it out", not bad, str(bad)))
+    over = lt.setup_from_reading({"slug": "gardenia", "seed": 1, "six": six[:2], "items": dict.fromkeys(six[:2], "Eviolite")})
+    late = lt.setup_from_reading({"slug": "gardenia", "seed": 1, "six": six[:1], "items": {six[0]: "Leftovers"}})
+    said = [[w for w in lt.rule_warnings(s, lt.build(s)[4], "Gardenia", gardenia["level"]) if it in w]
+            for s, it in ((over, "Eviolite"), (late, "Leftovers"))]
+    results.append(("two of the one Eviolite, or an item from a later split, is warned about", all(len(w) == 1 for w in said), str(said)))
+    from ..balance import data as bdata
+    zero = {k: 0 for k in ("hp", "at", "df", "sa", "sd", "sp")}
+    fight = next(f for f in bdata.fights()["fights"] if f["key"] == "gardenia")
+    b = lt.build(lt.setup_from_calc({"party": [{"species": "Machoke", "level": 22, "nature": "Hardy", "ability": "Guts", "item": it,
+                                                "moves": ["Fling", "Natural Gift"], "ivs": {k: 15 for k in zero}, "evs": zero}
+                                               for it in ("Quick Claw", "Oran Berry", "Sitrus Berry", "Magnet")],
+                                     "trainer": {"tr_id": fight["tr_ids"][0]}}))[4]
+    told = {m.item: lt.unrowed_throws(b, m) for m in b.p.mons}
+    foe, wrong = b.b.mons[0], []
+    for m in b.p.mons:
+        deals = {r["move"] for r in lt.damage_rows(b, m, foe) if r["rolls"][-1] > 0}
+        wrong += [f"{m.item}: {mv}" for mv in told[m.item] if mv in deals]
+    results.append(("Fling and Natural Gift are warned about with an item their damage has no row for",
+                    told == {"Quick Claw": ["Fling"], "Oran Berry": ["Fling", "Natural Gift"], "Sitrus Berry": [], "Magnet": []}
+                    and not wrong, f"{told} {wrong}"))
 
 
 def check_weights(results):
@@ -1066,6 +1186,8 @@ def main():
         check_table_states(results)
         check_held_items(results)
         check_spent_item(results)
+        check_item_list(results)
+        check_capsules(results)
         check_trade(results)
     finally:
         shutil.rmtree(folder, ignore_errors=True)

@@ -5,6 +5,7 @@ picked for the scorer stand for the average one. About 25 seconds.
     PYTHONPATH=. python3 -m tools.oxide.balance.test_plrun
 """
 import collections
+import itertools
 import random
 import sys
 
@@ -112,25 +113,122 @@ def the_plan():
     check("a Pokemon the survey has not met goes by its rating", p.points("NEW", ["GOOD"], 0) == 0)
 
 
+def with_dice(runs, **settings):
+    """[Fate] of these runs with some of plrun's settings changed."""
+    kept = {name: getattr(pr, name) for name in settings}
+    try:
+        for name, value in settings.items():
+            setattr(pr, name, value)
+        return [pr.fallen.__wrapped__(r) for r in runs]
+    finally:
+        for name, value in kept.items():
+            setattr(pr, name, value)
+
+
+def the_sixes():
+    import numpy as np
+    tables = np.random.default_rng(4).normal(size=(60, 10, 5))
+
+    def score(rows):
+        second, best = np.sort(np.vstack([np.full((2, 5), -3.0), rows]), 0)[-2:]
+        return (best + 0.3 * np.clip(second, 0, 3) - 2 * (best <= 0)).sum()
+    got, said = pr.sixes(tables)
+    true = [max(score(t[list(six)]) for six in itertools.combinations(range(10), 6)) for t in tables]
+    check("the paper search finds the best six, and says its score", all(len(set(six)) == 6 for six in got)
+          and all(abs(score(t[six]) - n) < 1e-9 for t, six, n in zip(tables, got, said))
+          and np.mean(np.array(true) - said < 1e-9) > 0.9 and max(np.array(true) - said) < 0.5,
+          f"the very best in {np.mean(np.array(true) - said < 1e-9):.0%} of 60 boxes")
+    check("a small box brings everyone", sorted(pr.sixes(tables[:1, :4])[0][0]) == [0, 1, 2, 3])
+
+
 def the_fallen():
-    by = {f["slug"]: f for f in goal.fights()}
-    counts = [collections.Counter(pr.fallen(r).values()) for r in range(1, 21)]
+    runs, must = range(1, 31), goal.must_fight()
+    split = {n: x.split for n, x in enumerate(must)}
+    fates = [pr.fallen(r) for r in runs]
+    counts = [collections.Counter(split[n] for n in f.falls.values()) for f in fates]
     check("each split takes its share, and the League none", all(c == counts[0] for c in counts)
           and [counts[0][i] for i in range(12)] == list(pr.FALLS.values()), f"{sum(pr.FALLS.values())} in all")
+
+    # When: over many runs, what a boss costs beside another trainer.
+    now = pool.split_index("Byron")
+    todo, got = pr.fights_of(now), collections.Counter(n for r in range(1, 501) for n in pr.moments(r, now))
+    bosses = [n for n, _w, x in todo if x.boss]
+    each = lambda some: sum(got[n] for n in some) / len(some)
+    ratio = each(bosses) / each([n for n, _w, x in todo if not x.boss])
+    check("a boss takes ten times what another required trainer does", abs(ratio - pr.BOSS) < 1.5 and set(got) <= {n for n, _w, _x in todo},
+          f"{ratio:.1f} times over 500 runs of Byron's split")
+
+    # Who: with all of the deaths picked for the bosses, and with none.
+    now = pool.split_index("Wake")
+    few, all_ = with_dice(runs, PICKED=0), with_dice(runs, PICKED=1)
+    share = {}
+    for name, some in (("none", few), ("half", fates), ("all", all_)):
+        wanted = [pr.favoured(r, now, [(sp, n) for sp, n in pr.since(r, now) if f.falls.get(sp, 999) >= pr.fights_of(now)[0][0]])
+                  for r, f in zip(runs, some)]
+        share[name] = [w[sp] for w, f in zip(wanted, some) for sp, n in f.falls.items()
+                       if split[n] == now and sp not in {s.species for s in f.spins}]
+    mean = {name: sum(x) / len(x) for name, x in share.items()}
+    check("half of the deaths take a Pokemon picked for the split's bosses, half anyone alive",
+          min(share["all"]) > 0 and mean["none"] < mean["half"] < mean["all"],
+          ", ".join(f"{name} picked: in {x:.0%} of the sixes" for name, x in mean.items()))
+    check("a split whose boss the survey has not met takes anyone", not pr.favoured(1, pool.split_index("Volkner"), pr.since(1, 9)))
+    check("the deaths of one split leave those before it alone", all(
+        {sp: n for sp, n in a.falls.items() if split[n] < 6} == {sp: n for sp, n in b.falls.items() if split[n] < 6}
+        for a, b in zip(fates, with_dice(runs, FALLS=dict(pr.FALLS, Candice=0)))))
+
+    # Where it shows: the boxes at the scorer's fights.
+    wrong, small = [], []
+    for r in range(1, 11):
+        run = goal.run_from(r)
+        for f in goal.fights():
+            n, box = goal.moment(f), goal.cut(run, f)
+            wrong += [(r, f["slug"], c.species) for c in box if (c.falls is not None and c.falls < n) or (c.came is not None and c.came >= n)]
+            wrong += [(r, f["slug"], c.species) for c in run if c not in box and c.came is not None and c.came < n
+                      and (c.falls is None or c.falls >= n)]
+            small += [(r, f["slug"], len(box))] * (len(box) < pr.PARTY)
+            places = [c.area.split(", comeback")[0] for c in box if not c.gives]
+            wrong += [(r, f["slug"], "two from one place")] * (len(places) - len(set(places)) > (
+                pr.HOME in places and any(c.area.startswith(pr.HOME + ",") for c in box)))
+    check("a box has nobody who fell before the fight, everyone a spin had brought, and one from a place", not wrong, str(wrong[:3]))
+    check("and never fewer than a party", not small, str(small[:3]))
+    by = {f["slug"]: f for f in goal.fights()}
     run = goal.run_of(1)
-    split = {c.species: c.falls for c in run if not c.gives}
-    last = next(c for c in run if c.falls == "Gardenia" and not c.gives)
     names = lambda slug: {c.species for c in goal.cut(goal.roll(by[slug]["split"], 1), by[slug])}
-    check("one that falls in a split still fights its boss, and is gone from the next", last.species in names("gardenia")
-          and last.species not in names("fantina"), last.species)
-    check("the box at the League is those who never fell", names("cynthia") - {c.species for c in run if c.gives}
-          == {sp for sp, falls in split.items() if falls is None}, f"{len(names('cynthia'))} Pokemon")
+    here = next(n for n, x in enumerate(must) if x.boss == "gardenia")
+    last = next((c.species for r in runs for c in goal.run_from(r) if c.falls == here), None)
+    r = next(r for r in runs if pr.fallen(r).falls.get(last) == here)
+    at = lambda slug: {c.species for c in goal.cut(goal.run_from(r), by[slug])}
+    check("one that falls to Gardenia is there to fight her, and gone from the fights after", last in at("gardenia")
+          and last not in at("jupiter_1"), last)
+    check("the box at the League is those who never fell", names("cynthia") == {c.species for c in run if c.falls is None},
+          f"{len(names('cynthia'))} Pokemon")
     goal.DEATHS = False
     try:
         whole = names("cynthia")
     finally:
         goal.DEATHS = True
-    check("switched off, everyone caught is there", whole == {c.species for c in run}, f"{len(whole)} Pokemon")
+    check("switched off, everyone caught is there and no spin is", whole == {c.species for c in run if c.came is None},
+          f"{len(whole)} Pokemon")
+
+
+def the_spins():
+    wrong, none = [], 0
+    for r in range(1, 61):
+        fate, caught = pr.fallen(r), {sp: place for sp, _now, place in pr.visits(r)}
+        order, first, held = list(fate.falls.items()), pr.visits(r)[0][2], dict(caught)
+        none += len(pr.PRICES) - len(fate.spins)
+        lines = [pr.line(sp) for sp in [*caught, *(s.species for s in fate.spins)]]
+        wrong += [(r, "a family twice")] * (len(lines) != len(set(lines)))
+        for price, s in zip(pr.PRICES, fate.spins):
+            sp, n = order[price - 1]
+            wrong += [(r, s.species, "bought by another death")] * (s.came != n)
+            wrong += [(r, s.species, "set by one alive or of another place")] * (fate.falls.get(s.fell, 999) > n or held[s.fell] != s.place)
+            odds = pr.reel(pr.HOME if s.place == first else s.place, goal.must_fight()[n].split, set())
+            wrong += [(r, s.species, "not on the reel")] * (s.species not in odds or pr.ghost(s.species))
+            wrong += [(r, s.species, "fell before it came")] * (fate.falls.get(s.species, 999) <= n)
+            held[s.species] = s.place
+    check("the third, eighth and fifteenth death each buy a Pokemon of a fallen one's place: a new family, no Ghost",
+          not wrong and not none, f"180 spins {wrong[:3] or ''}")
 
 
 def the_picked():
@@ -155,7 +253,7 @@ def the_picked():
 
 
 def main():
-    for part in (the_dice, the_rules, a_change_stays_put, the_plan, the_fallen, the_picked):
+    for part in (the_dice, the_rules, a_change_stays_put, the_plan, the_sixes, the_fallen, the_spins, the_picked):
         part()
     print(f"\n{sum(RESULTS)}/{len(RESULTS)} passed")
     return 0 if all(RESULTS) else 1

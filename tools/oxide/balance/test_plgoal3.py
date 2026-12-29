@@ -459,7 +459,8 @@ def trade_checks(by):
                 continue
             seen.add((name(c), name(c.gives)))
             before = [x for x in run[:i] if not x.gives]
-            if c.gives not in before or index[c.gives.falls or "League"] < index[c.split] \
+            here = g.by_then(index[c.split], c.place)
+            if c.gives not in before or (c.gives.falls is not None and c.gives.falls < here) \
                     or g.plrun.line(c.species) in {g.plrun.line(x.species) for x in before}:
                 bad.append(f"run {s} {name(c)}")
     out.append(("a run is offered a trade where it holds, alive, what the trader asks for: Chatot, Suicune, Meloetta",
@@ -1250,7 +1251,12 @@ def main():
                     p["mars_2"] == g.START and p["saturn_2"] == g.START and p["mars_1"] not in (None, g.START)
                     and p["galactic_grunt_mt_coronet_6f"] >= min(o for o, _n in g.own_areas("Galactic")), str(p)))
 
-    size = {k: len(g.cut(g.roll(by[k]["split"], 1), by[k])) for k in ("dahlia", "maylene", "argenta", "byron")}
+    # Counted with everyone alive, since some fall on the way from the one to the other.
+    g.DEATHS = False
+    try:
+        size = {k: len(g.cut(g.roll(by[k]["split"], 1), by[k])) for k in ("dahlia", "maylene", "argenta", "byron")}
+    finally:
+        g.DEATHS = True
     results.append(("a fight just past its split's last catches has them all (Dahlia, Argenta)",
                     size["dahlia"] == size["maylene"] and size["argenta"] == size["byron"], str(size)))
 
@@ -1264,10 +1270,13 @@ def main():
     rank = g.pboxes.context("Gardenia")["rank"]
     obeys = all(c.split is None or rank[c.split] < rank["Gardenia"] or (c.place is not None and c.place <= 20)
                 for c in mars)
-    fell = {c for c in whole if c.falls == "Roark"}
-    results.append(("Mars 1's box is Gardenia's cut at Valley Windworks, less those who fell in Roark's split",
-                    set(gardenia) == set(whole) - fell and len(fell) == 3 and obeys
-                    and set(mars) < set(gardenia) and (whole[0] in mars or whole[0] in fell),
+    n = {k: g.moment(by[k]) for k in ("mars_1", "gardenia")}
+    fell = {k: {c for c in whole if c.falls is not None and c.falls < at} for k, at in n.items()}
+    spun = {k: {c for c in whole if c.came is not None and c.came >= at} for k, at in n.items()}
+    results.append(("Mars 1's box is Gardenia's cut at Valley Windworks, each less those who had fallen",
+                    set(gardenia) == set(whole) - fell["gardenia"] - spun["gardenia"] and obeys
+                    and 3 <= len(fell["mars_1"]) <= len(fell["gardenia"]) <= 6 and not fell["mars_1"] & set(mars)
+                    and (whole[0] in mars or whole[0] in fell["mars_1"]),
                     f"{len(mars)} of {len(whole)}: {', '.join(c.species[8:].title() for c in mars)}"))
     recs = g.records(mars, by["mars_1"], 19, 1)
     results.append(("a box's members stand at the fight's level, each with a gender and a move pool",
@@ -1287,7 +1296,8 @@ def main():
                     clash.append(f"seed {s} {c.area}: {seen[at]} and {c.species} ({f['slug']})")
     results.append(("a seed's catches agree across all its fights", not clash, "; ".join(clash[:3]) or
                     f"{len(rows)} fights on seeds {', '.join(map(str, g.SEEDS))}"))
-    fell = {c.area for c in g.run_of(1) if c.falls in ("Gardenia", "Fantina")}
+    at = {k: g.moment(by[k]) for k in ("gardenia", "maylene")}
+    fell = {c.area for c in g.run_of(1) if c.falls is not None and at["gardenia"] <= c.falls < at["maylene"]}
     gard = {c.area: c.species for c in g.cut(g.roll("Gardenia", 1), by["gardenia"])}
     may = {c.area: c.species for c in g.cut(g.roll("Maylene", 1), by["maylene"])}
     agree = sum(may.get(a) == sp for a, sp in gard.items())
@@ -1295,7 +1305,7 @@ def main():
                     agree == len(set(gard) - fell) and set(gard) - fell <= set(may), f"{agree} of {len(gard)}"))
     # One catch a place, as soon as anything there can be caught, so with
     # nobody fallen the box sizes over 20 runs hold the measure of 2026-10-15.
-    # The fallen then come off a split later (Ian, 2026-12-25).
+    # The fallen come off as they fall, and the spins' Pokemon come in (Ian, 2026-12-29).
     want = {"roark": 17.0, "mars_1": 21.0, "gardenia": 25.0, "jupiter_1": 27.0, "fantina": 34.0,
             "maylene": 41.0, "wake": 51.0}
     sizes = lambda: {k: round(sum(len(g.cut(g.roll(by[k]["split"], s), by[k])) for s in range(1, 21)) / 20, 1)
@@ -1306,8 +1316,15 @@ def main():
     finally:
         g.DEATHS = True
     results.append(("one run per seed keeps the box sizes over 20 seeds, everyone alive", got == want, str(got)))
-    want = {k: n - sum(g.plrun.FALLS[s] for s in pool.SPLITS[:pool.split_index(by[k]["split"])]) for k, n in want.items()}
-    results.append(("and is short of those who fell in the splits before", living == want, str(living)))
+    def moved(k):
+        n, fates = g.moment(by[k]), [(g.run_of(s), by[k]) for s in range(1, 21)]
+        made = lambda c: c.came is None and g.made(c.split, c.place, pool.split_index(by[k]["split"]), g.place(k), g.closes(by[k]))
+        gone = sum(made(c) and c.falls is not None and c.falls < n for run, _f in fates for c in run)
+        spun = sum(c.came is not None and c.came < n and (c.falls is None or c.falls >= n) for run, _f in fates for c in run)
+        return (spun - gone) / 20
+    off = {k: round(living[k] - n - moved(k), 1) for k, n in want.items()}
+    results.append(("and is short of those who had fallen, but for those the spins brought",
+                    all(abs(x) <= 0.1 for x in off.values()) and living["wake"] < got["wake"] - 12, str(living)))
 
     results += trade_checks(by)
     results += held_back_checks(by)
