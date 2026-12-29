@@ -112,13 +112,21 @@ the fight's split, and its moves include the TMs, HMs and tutors in reach
 (Ian). An item that only a wild Pokemon might hold does not count, since it is
 luck (Ian, 2026-12-24): a Metal Coat or a Dragon Scale is Byron's, and the
 Moon Stone Fantina's. Most TMs exist once, so a six never uses more copies than there are: a
-member that would need a TM another has taken plays a version without it. Each
-fight is read as though the run had saved its stones and TMs for it.
+member that would need a TM another has taken plays a version without it. A
+tutor teaches each of its moves once a run, so since 2026-12-28 (Ian, on a
+card) a tutor's move belongs to the first catch a boss's six taught it to, and
+no other catch has it in that run. Stones and TMs are still counted within one
+fight, as though the run had saved them for it, and any older level-up move may
+be learned again at no cost.
 
 Since 2026-12-25 each catch has one of its two regular abilities at random,
-rolled once a run and kept as it evolves, as in the game (Ian). A six may swap
-the ability of one Pokemon from Wake's split, two from Galactic HQ and three from
-Barry 6 on, which is as many Ability Capsules as the run has by then. The tuning
+rolled once a run and kept as it evolves, as in the game (Ian). A run has one
+Ability Capsule from Wake's split, two from Galactic HQ and three from Barry 6
+on, and each swaps one Pokemon's ability for good. They are counted over the
+whole run since 2026-12-28: a Pokemon swapped for one boss keeps the new ability
+for the later ones, and its Capsule is gone. Before that every fight had the
+whole number again. When a reading starts from an earlier one, it keeps the
+Capsules and the tutors' moves that the later bosses' sixes need. The tuning
 tries each member with its other ability in play, since what most abilities are
 worth does not show in a damage table. The one Ability Patch is not counted, so
 a hidden ability is never in a box. Numbers from before that day are on boxes

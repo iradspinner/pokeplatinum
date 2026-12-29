@@ -80,6 +80,20 @@ def the_six(old, recs, setup, stock):
     got, used, now, lost = rr.six_now(steel, old["chosen"], setup._replace(held=("Iron Plate",) + (None,) * 5),
                                       dict(stock, boosters={"Steel": "Metal Coat"}, copies={"Metal Coat": 1, "Iron Plate": 1}))
     check("the item that stands in for one an evolution used is kept", now.held[0] == "Iron Plate" and not lost, str(lost))
+    # Until 2026-12-28 a six could have a tutor's move twice, and swap more
+    # abilities than the run had Capsules left.
+    two = [u["area"] for u in old["chosen"][:2]]
+    tutor, m, n = goal.TUTOR, setup.moves[0][0], setup.moves[1][0]
+    has = {goal.CAPSULE: 1, tutor + "Superpower": 1}
+    mine = [dict(r, left=has, by_machine={"Superpower": tutor + "Superpower"}, moves=r["moves"] + ["Superpower"])
+            if r["area"] in two else r for r in recs]
+    mine += [dict(r, swapped=True, spends=[goal.CAPSULE]) for r in mine if r["area"] in two]
+    got, used, now, lost = rr.six_now(mine, [dict(u, swapped=u["area"] in two) for u in old["chosen"]],
+                                      setup._replace(moves=((m, "Superpower"), (n, "Superpower"), *setup.moves[2:])), stock)
+    who = old["chosen"][1]["label"]
+    check("a tutor's move or a Capsule the six spent twice goes to the first of the two",
+          [r["swapped"] for r in got[:2]] == [True, False] and now.moves[:2] == ((m, "Superpower"), (n,))
+          and lost == [who + "'s Capsule", who + "'s Superpower"], str(lost))
 
 
 def the_reading(old):
