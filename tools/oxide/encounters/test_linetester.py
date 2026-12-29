@@ -714,11 +714,20 @@ def check_capsules(results):
         got = lt.latest_reading("argo_1", 3, recs)
         gone = lt.latest_reading("argo_1", 3, [dict(recs[0], other="Sturdy"), recs[1]])
         moved = lt.latest_reading("argo_1", 3, [dict(recs[0], area="Oreburgh Mine"), recs[1]])
+        # what a quick re-read leaves: a six with a Pokemon gone, and one with a move gone
+        fewer = lt.latest_reading("argo_1", 3, recs + [{"label": "Carbink", "other": None, "area": "Oreburgh Mine",
+                                                        "caught": "SPECIES_CARBINK"}])
+        with open(os.path.join(at, "result.json")) as fh:
+            whole = json.load(fh)
+        with open(os.path.join(at, "result.json"), "w") as fh:
+            json.dump(dict(whole, lost=["Steelix's Curse"]), fh)
+        less = lt.latest_reading("argo_1", 3, recs)
     finally:
         shutil.rmtree(lt.READINGS)
         lt.READINGS = kept
     results.append(("the scorer's six comes with the Capsules it spent, and only to the box whose catches they are",
                     {n: lt.boxed(n, others) for n in names} == names and gone is None and moved is None and got["six"] == ["Steelix", "Umbreon"]
+                    and fewer is None and less is None
                     and got["swapped"] == ["Steelix"] and got["items"] == {"Steelix": "Leftovers"}
                     and got["moves"] == {"Steelix": ["Steelix"], "Umbreon": ["Umbreon"]}, str(got)))
 
