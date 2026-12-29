@@ -4,6 +4,7 @@ and their cut at a fight's place, and the pooling into the store's shape.
 
     PYTHONPATH=. python3 -m tools.oxide.balance.test_plgoal3
 """
+import collections
 import contextlib
 import io
 import itertools
@@ -52,9 +53,9 @@ def real_box_checks(by):
 
     # A held item and a stone, each only once the run can have it.
     lop = {f["slug"]: plain(one("SPECIES_BUNEARY", f, lvl)) for f, lvl in ((fan, 33), (hq, 60))}
-    out.append(("a Buneary evolves twice by HQ, the Fist Plate used up, and its moves name their TMs",
+    out.append(("a Buneary evolves twice by HQ, the Fist Plate used up, and its moves name their TMs and tutors",
                 ends(lop["cyrus_2"]) == ["Lopunny-Mega"] and lop["cyrus_2"][0]["evolved_with"] == ["ITEM_FIST_PLATE"]
-                and all(it.startswith(("ITEM_TM", "ITEM_HM")) for it in lop["cyrus_2"][0]["by_machine"].values())
+                and all(it.startswith(("ITEM_TM", "ITEM_HM")) or it == g.TUTOR + m for m, it in lop["cyrus_2"][0]["by_machine"].items())
                 and lop["cyrus_2"][0]["by_machine"] and ends(lop["fantina"]) != ["Lopunny-Mega"],
                 f"{ends(lop['fantina'])} at Fantina, {ends(lop['cyrus_2'])} at Cyrus 2"))
     leaf = [ends(plain(one("SPECIES_SEEDOT", f, lvl))) for f, lvl in ((wake, 44), (byron, 50))]
@@ -546,7 +547,7 @@ def ability_checks(by):
     finally:
         g.ROLLED = True
     whole = box("aaron", 1, 72)
-    bare = lambda recs: [{k: v for k, v in r.items() if k not in ("ability", "other", "slot")} for r in recs]
+    bare = lambda recs: [{k: v for k, v in r.items() if k not in ("ability", "other", "slot", "left")} for r in recs]
     out.append(("switched off, the box is the one from before: the first abilities, no Capsule, the rest the same",
                 all(r["ability"] == blob[r["species"]]["abilities"]["0"] for r in plain)
                 and bare(plain) == bare([r for r in whole if not r["swapped"]]), f"{len(plain)} and {len(whole)} members"))
@@ -558,9 +559,9 @@ def ability_checks(by):
                 and all(r["ability"] != r["other"] for r in swaps(wake)), f"{len(swaps(before))} and {len(swaps(wake))}"))
     over = {}
     for slug, recs in (("wake", wake), ("aaron", whole)):
-        first = {r["catch"]: r for r in reversed(swaps(recs)) if not r["evolved_with"] and len(r["spends"]) == 1}
+        first = {r["catch"]: r for r in reversed(swaps(recs)) if not r["evolved_with"] and set(r["spends"]) <= set(r["left"])}
         st = {"pokemon": dict(enumerate(first.values())), "moves": {n: [] for n in range(len(first))}}
-        st["copies"] = {it: g.copies(by[slug]["split"]).get(it, 1) for r in first.values() for it in r["spends"]}
+        st["copies"] = dict(recs[0]["left"])
         over[slug] = [pt.overspent(st, [pt.spends(st, n) for n in range(k)]) for k in (1, 2, 3, 4)]
     out.append(("a six swaps no more than the run has: one at Wake, three at the League",
                 over == {"wake": [0, 1, 2, 3], "aaron": [0, 0, 0, 1]}, str(over)))
@@ -575,8 +576,8 @@ def ability_checks(by):
         hist = {r["area"]: [use_of(r, by["wake"], 42)]}
         then[r["ability"]] = [(x["ability"], x["swapped"], g.CAPSULE in x["spends"]) for x in box("candice", 1, 53, hist)
                               if x["catch"] == s["catch"] and not x["held"] and x["take"] == s["take"]]
-    out.append(("a swap lasts for the seed's later fights and still counts, and a member used as it was may be swapped yet",
-                then == {s["ability"]: [(s["ability"], True, True)], own["ability"]: [(own["ability"], False, False), (s["ability"], True, True)]},
+    out.append(("a swap lasts for the seed's later fights and is paid for, and a member used as it was may be swapped yet",
+                then == {s["ability"]: [(s["ability"], True, False)], own["ability"]: [(own["ability"], False, False), (s["ability"], True, True)]},
                 str(then)))
 
     # Turning an ability round is weighed by play, like the items.
@@ -588,6 +589,70 @@ def ability_checks(by):
     out.append(("the tuning tries a member with its other ability while a Capsule is left, and without it",
                 pick._ability_changes(st, six) == [back] and pick._ability_changes(st, back) == [six]
                 and pick._ability_changes(none, six) == [], ""))
+    return out
+
+
+def once_a_run_checks(by):
+    """Ability Capsules and tutors' moves count over the whole run (Ian's
+    card, 2026-12-28). Until then every fight had the run's whole stock again:
+    over one run's sixes 12, 13 and 7 Pokemon were swapped with three
+    Capsules, and a tutor's move, taught once a run, cost nothing at all."""
+    out = []
+    lvl = {"wake": 42, "candice": 53, "cyrus_2": 60, "barry_6": 70}
+    make = lambda slug, hist=None, also=(), later=None: g.box(
+        g.cut(g.roll(by[slug]["split"], 1), by[slug]), by[slug], lvl[slug], 1, hist, also=also, later=later)["records"]
+    group = lambda us: {a: [u for u in us if u["area"] == a] for a in {u["area"] for u in us}}
+    new = lambda recs: {r["catch"] for r in recs if r["swapped"] and g.CAPSULE in r["spends"]}
+    paid = lambda recs: {r["catch"] for r in recs if r["swapped"] and not r["spends"]}
+    wake = make("wake")
+    alive = sorted(new(wake) & new(make("barry_6")))
+    a, b, c, d = [next(r for r in wake if r["catch"] == x and r["swapped"] and not r["held"]) for x in alive[:4]]
+    at = [r["catch"] for r in (a, b, c, d)]
+    use = lambda r, slug: use_of(r, by[slug], lvl[slug])
+
+    def left(slug, us, **how):
+        recs = make(slug, group(us), **how)
+        return len(new(recs)), paid(recs), recs[0]["left"][g.CAPSULE]
+    one, two = [use(a, "wake")], [use(a, "wake"), use(b, "wake")]
+    got = [left("candice", one), left("cyrus_2", one)[1:], left("cyrus_2", two), left("barry_6", two)[1:]]
+    out.append(("the run's Capsules are not handed out again: one owned and spent at Wake leaves none at Candice, two at Cyrus 2 "
+                "leave none, and Barry 6 brings one more",
+                got == [(0, {at[0]}, 0), ({at[0]}, 1), (0, set(at[:2]), 0), (set(at[:2]), 1)], str(got)))
+    recs = make("barry_6", group(two))
+    six = [collections.Counter(next(r for r in recs if r["catch"] == x and r["swapped"])["spends"]) for x in at[:2] + sorted(new(recs))[:2]]
+    out.append(("so a six there takes the two it has, and one new",
+                [pt.overspent({"copies": recs[0]["left"]}, six[:n]) > 0 for n in (2, 3, 4)] == [False, False, True], str(six)))
+
+    # Starting from an earlier run: what its later sixes swapped is kept for them.
+    offers = lambda later, **how: new(make("wake", later=group(later), **how))
+    mine = [offers([use(b, "candice")]), offers([use(b, "cyrus_2")]), offers([use(b, "cyrus_2"), use(c, "cyrus_2")]),
+            offers([use(x, "cyrus_2") for x in (b, c, d)]), offers([use(b, "candice")], also=[use(a, "wake")])]
+    out.append(("a Capsule a later six of the last run needs goes to no one else, one this fight's six had can",
+                mine[0] == {at[1]} and mine[1] == mine[4] == new(wake) and mine[2] == set(at[1:3])
+                and len(mine[3]) == 2 and mine[3] < set(at[1:]),
+                str([len(x) for x in mine])))
+
+    tutor = lambda r, m: (r.get("by_machine") or {}).get(m) == g.TUTOR + m
+    m = "Icy Wind"
+    can = [r for r in wake if tutor(r, m)]
+    st, *_ = g.fight_state(g.met(by["wake"], "SPECIES_TURTWIG")[0], can[:2], fs.player_items("Wake"),
+                           g.met(by["wake"], "SPECIES_TURTWIG")[1], "wake", "Wake")
+    st["moves"] = {k: [m] for k in st["moves"]}
+    over = [pt.overspent(st, [pt.spends(st, k) for k in ks]) for ks in (["p0"], ["p0", "p1"])]
+    out.append(("one six has a tutor's move once", over == [0, 1] and len({r["catch"] for r in can}) > 1, str(over)))
+    who = can[0]
+    then = g.used_at(who, by["wake"], lvl["wake"], [m, "Tackle"])
+    after = make("candice", {who["area"]: [then]})
+    later = make("wake", later={who["area"]: [dict(then, fight="candice", split="Candice")]})
+    knows = lambda recs: {r["catch"] for r in recs if m in r["moves"]}
+    levels = {r["catch"] for r in wake + after if m in r["moves"] and not tutor(r, m) and m not in r["tutored"]
+              and m not in r["by_machine"]}
+    out.append(("once taught it stays that catch's, free from then on, and nobody else learns it",
+                then["tutored"] == [m] and knows(after) - levels == {who["catch"]} and not any(tutor(r, m) for r in after)
+                and g.used_at(next(r for r in after if r["catch"] == who["catch"]), by["candice"], 53, ["Tackle"])["tutored"] == [m],
+                f"{sorted(knows(after) - levels)}, by level {sorted(levels)}"))
+    out.append(("and one a later six of the last run needs is kept for it",
+                {r["catch"] for r in later if tutor(r, m)} == {who["catch"]}, str({r["catch"] for r in later if tutor(r, m)})))
     return out
 
 
@@ -750,7 +815,8 @@ def quick_versions():
 def earlier_player():
     """A search starts from the player the last run left for the box, its six
     found again in the box as it is now, where the box and the run's items
-    still allow it."""
+    still allow it. A Capsule or a tutor's move that has gone to another catch
+    since does not lose it the six."""
     from . import plfastpick as pick
     rec = lambda area, label, **more: dict({"area": area, "label": label, "caught": "SPECIES_X", "hold": {}, "take": {},
                                             "swapped": False, "evolved_with": [], "by_machine": {"Toxic": "ITEM_TM06"}}, **more)
@@ -761,35 +827,42 @@ def earlier_player():
           "copies": {"ITEM_TM06": 1}, "item_stock": {"boosters": {}, "Leftovers": 1, "Sitrus Berry": 0, "Macho Brace": 0}}
     six = pick.Setup(("p7", "p9"), (("Tackle",), ("Toxic", "Roost")), (None, "Leftovers"), 1)
     was = {"how": g.FAST, "chosen": [dict(g.use(r), label=r["label"]) for r in recs[2:]], "foes": ["a", "b"], "tuned": [], "worth": 0.9, "practice": []}
+    more = dict(was, chosen=[dict(was["chosen"][0], path=1), dict(was["chosen"][1], path=2, swapped=True)])
+    taught = six._replace(moves=(("Tackle",), ("Toxic", "Roost", "Superpower")))
+    paths = [dict(r, path=n, other="Other") for r, n in zip(recs, (3, 4, 1, 2))]
     no_tm, no_roost = dict(st, copies={"ITEM_TM06": 0}), dict(st, moves=dict(st["moves"], p0=["Toxic"], p3=["Toxic"]))
     with tempfile.TemporaryDirectory() as tmp:
         keep, g.OUT = g.OUT, tmp
         try:
-            for run, r in (("last", was), ("old", dict(was, how=g.OLD))):
+            for run, r, left in (("last", was, six), ("old", dict(was, how=g.OLD), six), ("spent", more, taught)):
                 at = g.box_dir(run, "wake", 1)
                 os.makedirs(at)
-                pick.save_player(os.path.join(at, "player.npz"), {"setup": six, "weights": [], "hints": {}})
+                pick.save_player(os.path.join(at, "player.npz"), {"setup": left, "weights": [], "hints": {}})
                 with open(os.path.join(at, "result.json"), "w") as fh:
                     json.dump(r, fh)
             got = g.earlier("last", "wake", 1, st, keys, recs, 2)
             # Its six stands in the order it was practised in, though the box
             # lists it otherwise (a member whose ability was swapped in tuning).
             turned = g.earlier("last", "wake", 1, st, keys[2:] + keys[:2], recs[2:] + recs[:2], 2)
+            spent = g.earlier("spent", "wake", 1, st, keys, paths, 2)
             none = [g.earlier(run, "wake", seed, s, keys, recs, foes) for run, seed, s, foes in
                     (("last", 2, st, 2), ("last", 1, no_tm, 2), ("last", 1, no_roost, 2), ("last", 1, st, 3), ("old", 1, st, 2))]
         finally:
             g.OUT = keep
     return ("a search starts from the last run's player, and from none the box can't field any more",
             got["setup"] == six._replace(team=("p2", "p3")) and got["worth"] == 0.9 and none == [None] * 5
-            and turned and turned["setup"].team == ("p2", "p3"), f"{got['setup'].team}, {turned and turned['setup'].team}, {none}")
+            and turned and turned["setup"].team == ("p2", "p3") and spent
+            and spent["setup"] == six._replace(team=("p2", "p3")), f"{spent and spent['setup']}, {got['setup'].team}, {turned and turned['setup'].team}, {none}")
 
 
-def a_story_changed(seed=1, dice=1, last="cyrus_1"):
+def a_story_changed(seed=3, dice=3, last="cyrus_1"):
     """One run picks sixes at random in play order, held-back and swapped
-    members among them. A second starts from it and picks others for half its
-    fights. The first run's six for every fight still to come has to stay in
-    the second's box, or that fight would read worse with nothing changed in
-    the game (2026-12-27: 47 of 138 boxes lost it)."""
+    members and tutors' moves among them, never more than the run has. A
+    second starts from it and picks others for half its fights. The first
+    run's six for every fight still to come has to stay in the second's box,
+    or that fight would read worse with nothing changed in the game
+    (2026-12-27: 47 of 138 boxes lost it). On these dice Cyrus 1 loses its
+    six unless the Capsules it needs are kept for it (plgoal3.purse)."""
     rng = random.Random(dice)
     boss = {f["slug"] for f in g.fights() if f["kind"] != g.ACE}
     order = [s for s in g.play_order() if s in boss]
@@ -797,10 +870,15 @@ def a_story_changed(seed=1, dice=1, last="cyrus_1"):
 
     def six_of(recs):
         odd = [r for r in recs if r["held"] or r["swapped"] or r["take"]]
-        out = []
+        out, spent = [], collections.Counter()
         for r in rng.sample(odd, min(3, len(odd))) + rng.sample(recs, len(recs)):
-            if len(out) < 6 and r["catch"] not in {x["catch"] for x in out}:
-                out.append(r)
+            can = [m for m, it in r["by_machine"].items() if it == g.TUTOR + m and not spent[it]]
+            four = can[:1] if rng.random() < 0.3 else []
+            cost = collections.Counter([it for it in r["spends"] if it in r["left"]] + [g.TUTOR + m for m in four])
+            if len(out) < 6 and r["catch"] not in {x["catch"] for x, _f in out} and all(
+                    n + spent[it] <= r["left"][it] for it, n in cost.items()):
+                out.append((r, four))
+                spent += cost
         return out
 
     def story(run, start=None):
@@ -810,7 +888,12 @@ def a_story_changed(seed=1, dice=1, last="cyrus_1"):
             recs, was = s["built"]["records"], []
             if start:
                 with open(os.path.join(g.box_dir(start, slug, seed), "result.json")) as fh:
-                    was = [next((r for r in recs if g.same_mon(r, u)), None) for u in json.load(fh)["chosen"]]
+                    was = [next(((r, u["tutored"]) for r in recs if g.same_mon(r, u) and set(u["tutored"]) <= set(r["moves"])), None)
+                           for u in json.load(fh)["chosen"]]
+                    if None not in was:
+                        cost = collections.Counter(it for r, four in was for it in
+                                                   [x for x in r["spends"] if x in r["left"]] + [r["by_machine"][m] for m in four if m in r["by_machine"]])
+                        was = was if all(n <= recs[0]["left"][it] for it, n in cost.items()) else [None]
                 if None in was:
                     lost.append(slug)
             keep = was and None not in was and rng.random() < 0.5
@@ -818,7 +901,7 @@ def a_story_changed(seed=1, dice=1, last="cyrus_1"):
             at = g.box_dir(run, slug, seed)
             os.makedirs(at)
             with open(os.path.join(at, "result.json"), "w") as fh:
-                json.dump({"chosen": [g.used_at(r, s["f"], s["lvl"]) for r in (was if keep else six_of(recs))]}, fh)
+                json.dump({"chosen": [g.used_at(r, s["f"], s["lvl"], four) for r, four in (was if keep else six_of(recs))]}, fh)
         return kept, lost
     with tempfile.TemporaryDirectory() as tmp:
         keep_out, g.OUT = g.OUT, tmp
@@ -1227,6 +1310,7 @@ def main():
         results += web_checks()
         results += planned_checks()
         results += ability_checks(by)
+        results += once_a_run_checks(by)
         results += playoff_checks()
         results += hold_move_checks()
         results += playoff_fix_checks()
