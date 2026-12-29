@@ -129,7 +129,10 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
   the sealed forecast of the alpha run, and what is worked out from his own box
   before a fight, each until he has beaten that split. The OxiDex's scores stay
   folded the same way, with their button. Teams, AI flags and readings on
-  made-up boxes are open to him at any time. Why: the forecast is a test, and
+  made-up boxes are open to him at any time, but how a single boss reads (the
+  Pokemon lost, the odds of winning) is told only when he asks about that boss,
+  until he has beaten its split; reports leave it out (Ian, on a card,
+  2026-12-29: "Only when I ask"). Why: the forecast is a test, and
   seeing it could change how he plays. He knows every trainer already, and a
   made-up box is never the one he will have. Ends with the run.
 - **Judge each case; make no hard rules.** Each Pokemon, team and fight is
