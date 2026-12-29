@@ -1111,9 +1111,13 @@ def latest_reading(slug, seed, recs):
     box: {"run", "six", "swapped", "moves", "items"}, or None. Each of the six
     has to be the same catch, met in the same place: a box rolled anew holds
     Pokemon of the old one's names, and a six picked for that one is not this
-    one's (2026-12-29, when the boxes became other runs)."""
+    one's (2026-12-29, when the boxes became other runs). A quick re-read
+    keeps only what is left of an earlier six, so a reading that lost a
+    Pokemon, a move or an item, or that names fewer than the box can send, is
+    passed over (22 boxes offered one or two Pokemon, the same day)."""
     others = {r["label"]: r["other"] for r in recs}
     caught = {(r["area"], r["caught"]) for r in recs}
+    whole = min(6, len(caught))
     best = None
     pattern = os.path.join(READINGS, "*", slug, f"box{seed}", "result.json")
     import glob
@@ -1125,7 +1129,7 @@ def latest_reading(slug, seed, recs):
             continue
         won = r.get("winner") or []
         here = {x: boxed(x, others) for x in won}
-        if not won or not all(here.values()) or len(won) != len(r.get("chosen") or ()) or not all(
+        if len(won) < whole or r.get("lost") or not all(here.values()) or len(won) != len(r.get("chosen") or ()) or not all(
                 (u["area"], u["caught"]) in caught for u in r["chosen"]):
             continue
         t = os.path.getmtime(path)
