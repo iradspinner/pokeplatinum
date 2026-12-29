@@ -63,6 +63,9 @@ wording, with dates and reasons, is in `docs/oxide/archive/`.
   tidying of code and any judgement of whether something matters runs at xhigh,
   as does work where high has failed. Why: medium threads drifted into design
   work. Ends with the next model, when he picks again.
+- **A limit passed from one thread to another carries Ian's own words and his
+  reason** (Ian, 2026-12-29). Why: the rule about hiding forecasts grew because
+  its reason was dropped on the way.
 - **Helpers run as one of the types in `.claude/agents`**, never the
   general-purpose one: `big-review` (xhigh) for a docs pass, a QA pass or a
   risky merge, `worker` for the engine, the AI, the simulator and game data,
