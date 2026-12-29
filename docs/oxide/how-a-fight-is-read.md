@@ -116,8 +116,13 @@ member that would need a TM another has taken plays a version without it. A
 tutor teaches each of its moves once a run, so since 2026-12-28 (Ian, on a
 card) a tutor's move belongs to the first catch a boss's six taught it to, and
 no other catch has it in that run. Stones and TMs are still counted within one
-fight, as though the run had saved them for it, and any older level-up move may
-be learned again at no cost.
+fight, as though the run had saved them for it, and so are moves: any level-up
+move learned since the catch is free, as though the player had kept the right
+ones. Ian left it so on 2026-12-29 ("Leave moves free"), after it was measured:
+with each Pokemon keeping the moves of its last fight and paying a Heart Scale
+for an older one, a player who plans the run loses about 0.06 more Pokemon a
+fight, so a reading is that much too easy on average, and one boss can be
+further off (findings log, 2026-12-28).
 
 Since 2026-12-25 each catch has one of its two regular abilities at random,
 rolled once a run and kept as it evolves, as in the game (Ian). A run has one
