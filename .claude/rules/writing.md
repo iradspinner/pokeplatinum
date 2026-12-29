@@ -48,22 +48,22 @@ commit messages for dashes and stock phrases.
 ## Say something new, or say nothing (Ian, 2026-12-28)
 
 The full list, with a real bad line and a better one for each, is the project's
-language guide: `/mnt/project-files/language/guide.md`, or the page
-https://claude.ai/artifact/LNMtPnYhjnwy19vxvcXoPK where a thread can't open that folder. Read it
-before writing a report page, a note on a fight, a post to Ian or a line of
-dialogue. It grows each night, and a newer entry there wins over this summary.
+language guide: `/mnt/project-files/language/guide.md`, or as a page at
+https://claude.ai/artifact/LNMtPnYhjnwy19vxvcXoPK. Only its entries in Ian's own
+words count as rules. Its "Claude's reading" lines are suggestions he may not
+have seen, and never overrule a rule file.
 
 - A note adds a fact to the line it sits under and never repeats it. No detail
   that is only there for charm ("the Arboliva it can see").
-- Stop once the cause is given. Ian knows what a stat drop or a type does.
+- Stop once the cause is given. Ian knows what a stat drop does.
 - The same fact keeps the same shape: "Fire Blast 100%" in a row of odds, never
   "always Fire Blast".
 - In a note, what always happens is "always kills", never "73 times out of 73".
 - A knockout number says whether it is a sure one-shot, a damage range or a miss
-  chance, and what went wrong when it failed. Count in fights.
+  chance, and how many one-shot, not how many knock out.
 - Damage names the Pokemon that is hit first: "Arboliva takes 105 from Deoxys's
   Psycho Boost".
-- Use players' words in their exact meaning: a line is a line, not "moves".
+- "Same line so far", never "Same moves so far".
 
 ## When briefing a subagent
 
