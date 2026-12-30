@@ -204,11 +204,13 @@ Done and archived: boot, the save-format break, new game to first battle (re-che
   on `claude/project-thread-x50x9a`, not landed. Done there: a double battle
   played a turn at a time by the engine's rules, a search that picks the
   player's moves, targets and switches beside a partner or with both slots its
-  own (`pldoubles.py`, in C), a race for the six, and practice, without which
-  it plays no better than the simple player. Ian approved its four new rule
-  fixes on 2026-12-30 ("Keep all four"). Left: choosing moves and items for a double
-  battle, since the six still carries the single battles' screen's; then the
-  three boxes, and the true doubles. The trainers' and Barry's move scores were
+  own (`pldoubles.py`, in C), a race for the six, moves, items and the lead
+  chosen for the double battle, and the best four of several practices joined
+  into one player. `pldoubles.search` runs all of it, about half an hour a box
+  on 4 cores. Ian approved its four new rule fixes on 2026-12-30 ("Keep all
+  four"). Six rules left on 2026-10-21 for the first reading are written at
+  b66ea989 (`simulator-gaps.md`) and wait for his yes. Left: the readings on
+  the three boxes, then the true doubles. The trainers' and Barry's move scores were
   held against the game's own AI on 2026-12-30 (`selftest/doubles_ai.py`): seven
   faults of the simulator's AI are fixed on the branch ("Keep all seven", Ian, the
   same day), and 3,453 of 3,456 scores now match. Its switch rules are not compared yet. The
