@@ -207,10 +207,13 @@ Done and archived: boot, the save-format break, new game to first battle (re-che
   own (`pldoubles.py`, in C), a race for the six, and practice, without which
   it plays no better than the simple player. Ian approved its four new rule
   fixes on 2026-12-30 ("Keep all four"). Left: choosing moves and items for a double
-  battle, since the six still carries the single battles' screen's; checking
-  the trainers' and the partner's choices against the game with the
-  self-playing test kit, whose `teams.py` already plays this fight; then the
-  three boxes, and the true doubles.
+  battle, since the six still carries the single battles' screen's; then the
+  three boxes, and the true doubles. The trainers' and Barry's move scores were
+  held against the game's own AI on 2026-12-30 (`selftest/doubles_ai.py`): seven
+  faults of the simulator's AI are fixed on the branch and wait on Ian's yes, and
+  3,453 of 3,456 scores now match. Its switch rules are not compared yet. The
+  same check found a fault of the game's (findings log, "Under Neutralizing Gas
+  Barry can aim a Grass move"), put to Ian the same day.
 - **Money as a scarce resource, low priority and experimental** (Ian, 2026-09-29, an idea, not a ruling): the Pocket PC gives unlimited Rare Candies, which serves the nuzlocke and testing, but selling them makes money meaningless from the first minute. A possible balance lever for later, with Ian unsure it will play well. The smallest first step, if tried: Rare Candy sells for nothing, which cuts the loop without touching the Pocket PC; then prize money, prices and what shops stock would need tuning together, a balance-track job
 - **Live inspection of the running game (Ian, 2026-09-20).** The stub connection is done (`live.py`, `live_watch.py`, `docs/oxide/setup-fork-and-wsl2.md` part 5b). The state itself is read by `tools/oxide/encounters/livegame.py` (2026-12-22) from the melonDS fork's `/ram` and `/screen` (its `live-view` branch, b17a6f6): the party, boxes, flags, vars, map, tile and battle, checked in Ian's running game the same day; a long session and a double battle are still to see. Left: the running script's name; and, for the offline save reader, the Pokedex's seen and caught bits (the OxiDex's `savefile.py` already reads the party, boxes, flags, vars and battle log)
 - **Re-humanise the 83 generated scripts**, a map at a time, as each map gets attention: named labels, `NPCMessage`, text-bank constants, real names for `LOCALID_OBJECT_<n>` and `<Bank>_Text_<n>`. `checkmap.py` is the check. Never during a faithful carry-over; the point of the bulk pass was to be done
