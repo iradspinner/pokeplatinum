@@ -4449,10 +4449,10 @@ def _use_move(b, att, mv, dfn, first, targets=None):
         if mv.const == "MOVE_RELIC_SONG":
             relic_song(b, att, mv, b.last_dealt > 0)     # Meloetta's form (relic_song)
         return
-    # A double battle: a spread move hits each target at three quarters.
-    b.spread = len(targets) > 1
+    # A double battle: a spread move hits each target at three quarters (spreads).
     before = {id(t): t.hp for t in targets}
     for t in targets:
+        b.spread = spreads(b, mv, t)
         attack(b, att, mv, t, t not in b.moved)
         hit_aftermath(b, att, t, mv, chance, pick)
     b.spread = False
@@ -7859,6 +7859,20 @@ def synchronize(b, target, status):
             give_status(b, src, status)
         finally:
             b.status_src = src
+
+
+def spreads(b, mv, dfn):
+    """Whether a double battle's move deals three quarters to this target,
+    judged as it is hit (BattleSystem_CalcMoveDamage): a move at both foes
+    while both stand, so the second takes it whole once the first has
+    fallen; a move at everyone else while two besides the target stand,
+    its user counted."""
+    if mv.range == "ADJACENT_OPPONENTS":
+        side = b.p if dfn.side == "p" else b.b
+        return sum(1 for m in side.on_field() if m.hp > 0) == 2
+    if mv.range == "ALL_ADJACENT":
+        return sum(1 for m in b.p.on_field() + b.b.on_field() if m is not dfn and m.hp > 0) >= 2
+    return False
 
 
 def screen_share(b, side):

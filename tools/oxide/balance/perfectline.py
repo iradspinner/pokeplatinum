@@ -512,7 +512,7 @@ def _use_move(b, att, mv, dfn, first, targets=None):
 def _spread_attack(b, att, mv, targets, paid):
     """A damaging move in a double battle (fightsim.run_doubles), on each
     Pokemon it hits in turn, as fightsim._use_move's own loop ran it until
-    2026-10-21: a move that hits more than one is at three quarters on each
+    2026-10-21: at three quarters on each where fightsim.spreads says so
     (Battle.spread, read by damage_of); each target's hit and its contact
     ability's answer, then Mind Blown's cost once, then each target's
     Destiny Bond, Grudge and Moxie, and Relic Song's form once a use.
@@ -520,10 +520,10 @@ def _spread_attack(b, att, mv, targets, paid):
     Magnitude's power is rolled once for the whole use (BtlCmd_CalcMagnitudePower
     keeps battleCtx->magnitude until the move ends), held in
     Battle.spread_magnitude meanwhile."""
-    b.spread = len(targets) > 1
     before = {id(t): t.hp for t in targets}
     try:
         for t in targets:
+            b.spread = fs.spreads(b, mv, t)
             # Analytic: 13/10 power once every other Pokemon standing has acted
             # this turn (Battler_MovedThisTurn for each), which run_doubles
             # marks as moving_last (fightsim.moves_last, ability_power). Until

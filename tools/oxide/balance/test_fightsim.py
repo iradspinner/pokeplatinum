@@ -10389,6 +10389,26 @@ def check_doubles_screen_by_who_stands(results):
 
 
 @b17
+def check_doubles_spread_target_by_target(results):
+    """A spread move's quarter off is judged as each target is hit
+    (BattleSystem_CalcMoveDamage): Rock Slide that fells b0.0 deals b0.1 its
+    whole damage, and three quarters where b0.0 still stands. Earthquake,
+    at everyone else, keeps the quarter while its user and a third stand."""
+    out = {}
+    for name, hp in (("Rock Slide", 10), ("Rock Slide", 200), ("Earthquake", 10)):
+        mons = splashers("p1", "b0.1", p0={"moves": [name]}, **{"b0.0": {"moves": ["Splash"], "hp": hp}})
+        st = doubles_st(mons, {("p0", k): {name: 40} for k in ("p1", "b0.0", "b0.1")})
+        st["first_battle"] = True
+        for seed in range(1, 9):
+            b = doubles_turns(st, ["p0", "p1"], ["b0.0", "b0.1"], {}, turns=1, seed=seed)
+            if mon_of(b, "b0.0").hp < hp and mon_of(b, "b0.1").hp < 100:
+                break                    # both hit
+        out[name, hp] = 100 - mon_of(b, "b0.1").hp
+    results.append(("doubles: a spread move's quarter off is judged as each target is hit",
+                    out == {("Rock Slide", 10): 40, ("Rock Slide", 200): 30, ("Earthquake", 10): 30}, str(out)))
+
+
+@b17
 def check_doubles_ai_switches(results):
     """The trainer's AI switches by choice in a double battle too
     (TrainerAI_PickCommand asks TrainerAI_ShouldSwitch first): a Pokemon a
