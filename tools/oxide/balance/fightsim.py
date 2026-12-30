@@ -11098,7 +11098,7 @@ def doubles_battle(st, player_keys, boss_groups, rng, boss_flags, partner_keys=(
     (Barry), driven by its own flags beside the player. b.flags_of has each
     trainer's AI flags by its Pokemon's owner."""
     pm = [Mon(k, st["pokemon"][k], st["info"][k], st["moves"][k], "p") for k in player_keys]
-    held = assign_items(st, player_keys) if "split" in st else {}
+    held = team_items(st, player_keys)
     for m in pm:
         hold(st, m, held.get(m.key))
     for m in pm:
