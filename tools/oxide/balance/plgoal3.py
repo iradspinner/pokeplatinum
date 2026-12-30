@@ -693,6 +693,49 @@ def ability_slot(tag):
     return random.Random(f"ability / {tag}").randrange(2) if ROLLED else 0
 
 
+# A trial (Ian, 2026-12-30: "Yes, test it now"). OXIDE_ROLLS=n gives every
+# catch a nature and IVs rolled as the game rolls them, the n-th set of rolls.
+# Unset or 0, the scorer's own setting, is a neutral nature and IVs of 15.
+ROLLS = int(os.environ.get("OXIDE_ROLLS") or 0)
+# OXIDE_DICE=n moves the dice of the search and the practice, not the box or
+# the dice the final 100 fights are read on: to measure the search's own luck.
+DICE = int(os.environ.get("OXIDE_DICE") or 0)
+NEUTRAL = ("Hardy", 15)
+STATS = ("hp", "at", "df", "sp", "sa", "sd")
+# The Pokemon the game hands over with a nature and IVs of its own, whoever
+# plays: {(place, species): (nature, IVs)}. Every other gift, the starter, the
+# eggs and the fossils among them, rolls as a wild catch does.
+DAY_CARE = {("Pok\u00e9mon Day Care", "SPECIES_FLOETTE"): ("Hardy", dict.fromkeys(STATS, 31))}
+TRADERS = {"SPECIES_POPPLIO": "Eterna City", "SPECIES_VULLABY": "Oreburgh City", "SPECIES_CHATOT": "Canalave City",
+           "SPECIES_SUICUNE": "Snowpoint City", "SPECIES_MELOETTA": "Route 226"}
+
+
+@functools.lru_cache(maxsize=None)
+def set_ones():
+    """DAY_CARE and the five trades: a trade's IVs are its file's
+    (res/npc_trades), and its nature its personality's (npc_trade.c)."""
+    out, folder = dict(DAY_CARE), os.path.join(data.ROOT, "res", "npc_trades")
+    natures = list(fs.NATURES)
+    for name in sorted(os.listdir(folder)):
+        with open(os.path.join(folder, name)) as fh:
+            t = json.load(fh)
+        ivs = dict(zip(STATS, (t[k] for k in ("hpIV", "atkIV", "defIV", "speedIV", "spAtkIV", "spDefIV"))))
+        out[TRADERS[t["species"]], t["species"]] = natures[t["personality"] % 25], ivs
+    return out
+
+
+def born(area, species, tag):
+    """(nature, IVs) of a catch, for the whole run: `tag` is the catch's, as
+    its gender's and its ability's are, so they stay as it evolves and move
+    no other roll."""
+    if not ROLLS:
+        return NEUTRAL
+    if (area, species) in set_ones():
+        return set_ones()[area, species]
+    rng = random.Random(f"nature and IVs / {ROLLS} / {tag}")
+    return rng.choice(list(fs.NATURES)), {k: rng.randrange(32) for k in STATS}
+
+
 def regular(name, slot):
     """(the ability a Pokemon of this species has by its slot, the other one
     an Ability Capsule would give it, or None). A species with one regular
@@ -853,6 +896,7 @@ def box(caught, f, lvl, seed, hist=None, holds=True, also=(), later=None):
         gender = fs.rolled_gender(c.species, tag)
         coin = random.Random(f"evolution / {tag}").randrange(1 << 16)
         slot = ability_slot(tag)
+        nature, ivs = born(c.area, c.species, tag)
 
         def path(hold, at=lvl, where=reached, take=None, its=items):
             return [list(p) for p in plteam.chain(c.species, min(caught_level, at), at, hold, places=where,
@@ -869,7 +913,7 @@ def box(caught, f, lvl, seed, hist=None, holds=True, also=(), later=None):
             ability, other = regular(name, slot)
             if swapped_now and other:
                 ability, other = other, ability
-            return plteam.record(final, lvl, "Hardy", ability, 15, pool_, label=plteam.hold_label(name, hold),
+            return plteam.record(final, lvl, nature, ability, ivs, pool_, label=plteam.hold_label(name, hold),
                                  gender=gender, line=plniche.line_of(c.species), caught=c.species,
                                  caught_level=caught_level, area=c.area, catch=c.area, hold=dict(hold),
                                  held=held, gained=list(gained), hold_for=plteam.hold_moves(base, hold, gained),
@@ -1257,7 +1301,7 @@ def read_box(run, slug, seed, procs, old=False, alone=False, in_c=True, start=No
         result.update(how="blind", real=real, unlucky=unlucky, faints_to=faints_to, fainted=fainted, chosen=[])
     elif not old:
         from . import plfastpick
-        dice, last = seed if seed != PLANNED else 0, None
+        dice, last = (seed if seed != PLANNED else 0) + 10 * DICE, None
         if start:                                    # a search of its own each night, not the last one's over again
             dice += 10 * (zlib.crc32(run.encode()) % 20)
             last = earlier(start, slug, seed, st, keys, recs, len(boss_keys))

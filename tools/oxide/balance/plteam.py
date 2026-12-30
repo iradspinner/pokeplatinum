@@ -224,8 +224,8 @@ def move_pool(sp, caught, cap, holds=None, magnetic=False, known=None, places=()
 def record(sp, level, nature, ability, ivs, moves, label=None, **extra):
     """A box member as the simulator reads it; `extra` carries its gender
     where the box records one (else the simulator rolls it from the
-    record)."""
-    iv = {k: ivs for k in ("hp", "at", "df", "sp", "sa", "sd")}
+    record). `ivs` is one number for all six stats, or {stat: IV}."""
+    iv = dict(ivs) if isinstance(ivs, dict) else dict.fromkeys(("hp", "at", "df", "sp", "sa", "sd"), ivs)
     return dict({"constant": sp, "species": species_name(sp), "how": "plan", "level": level, "nature": nature,
                  "ivs": iv, "evs": {k: 0 for k in iv}, "ability": ability, "moves": list(moves), "fill": False,
                  "label": label or species_name(sp)}, **extra)

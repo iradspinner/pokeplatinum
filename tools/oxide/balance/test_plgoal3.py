@@ -1462,6 +1462,28 @@ def main():
     results.append(("a small box's race draws only the sixes it has, and the labels as many",
                     got == ((6, 7), (5, 1), (6, 16), 5, 2, 0), str(got)))
 
+    # The trial of random natures and IVs (OXIDE_ROLLS): off, a box is what it was.
+    was, tag = g.ROLLS, "goal 3 / box 1 / Route 202"
+    try:
+        g.ROLLS = 0
+        off = g.born("Route 202", "SPECIES_SHINX", tag), g.born("Pok\u00e9mon Day Care", "SPECIES_FLOETTE", tag)
+        g.ROLLS = 1
+        one = g.born("Route 202", "SPECIES_SHINX", tag)
+        same, own = g.born("Route 202", "SPECIES_LUXIO", tag), [g.born(a, sp, tag) for a, sp in (
+            ("Pok\u00e9mon Day Care", "SPECIES_FLOETTE"), ("Eterna City", "SPECIES_POPPLIO"),
+            ("Route 226", "SPECIES_MELOETTA"))]
+        g.ROLLS = 2
+        two = g.born("Route 202", "SPECIES_SHINX", tag)
+    finally:
+        g.ROLLS = was
+    results.append(("natures and IVs are neutral and 15 unless a set of rolls is asked for",
+                    off == (("Hardy", 15), ("Hardy", 15)), str(off)))
+    results.append(("a catch's rolls are its place's for the run, and another set's are others",
+                    one == same != two and one[0] in fs.NATURES and all(0 <= v <= 31 for v in one[1].values()), str(one)))
+    results.append(("Floette and the trades keep the nature and IVs the game gives them",
+                    [(n, tuple(v.values())) for n, v in own] == [("Hardy", (31,) * 6), ("Bold", (20,) * 6),
+                                                                 ("Mild", (15, 25, 15, 20, 25, 15))], str(own)))
+
     # Pooling and the store's key.
     side = g.pool_side([{"won": 1.0, "clean": 1.0, "faints": 0.0, "fights": 15},
                         {"won": 0.5, "clean": 0.0, "faints": 2.0, "fights": 5}])
