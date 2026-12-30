@@ -6,6 +6,9 @@ A block that mixed finished and open items is kept whole, so each finished item 
 
 ## From the top of the tracker
 
+- 2026-12-30, a Scheduled entry closed by Ian, who went through the list himself: "I took a look at all of them. We are all good to sign off on them for now." No line was marked. It read:
+- **At Ian's word, with no date set**: go through the list called "Every added line" on [the added language audit](https://claude.ai/artifact/N9g5wFwApPnBxosjLWyX2q) with him, for his yes on each line; its button for a line he dislikes is "Sounds off", and none was tapped when he wrote. It holds 587 lines spoken or shown in the game that the audit had passed as fine, and reads by place, person or split. Reword none of them before his word on it. Why: Ian, 2026-12-29: "I've responded to everything in the report except for the "sounds off" section; have me approve those individually at some point in the future as an action item please." Unneeded if: he has ruled on them all, or drops it.
+
 - 2026-12-26, closed when it landed (`oxide` at 530a8da31) and went live in Ian's OxiDex the same day. It read:
 - [ ] **Only trainers the player can fight, and a Test Trainer** (Ian, 2026-12-26): the OxiDex's searches and its calculator offer the 565 trainers the player can battle before the Hall of Fame, not all 928 files, and the Trainers tab opens with a trainer outside the game whose team he edits to try ideas (`line-tester.md`). Built and checked in the cloud on `claude/project-thread-lla9rw`; approved by Ian on 2026-12-26, and lands with the weather labels (`fightweather.py`).
 
