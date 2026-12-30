@@ -868,6 +868,7 @@ class Mon:
         self.confused = 0
         self.flinch = False
         self.seeded = False
+        self.seeded_from = None          # in a double battle, the slot Leech Seed gives its sap to (spot_of)
         self.salted = False           # Salt Cure: loses HP at each turn's end until it leaves
         self.yawn = 0
         self.protect_run = 0
@@ -929,6 +930,7 @@ class Mon:
         self.last = None
         self.turns_in = 0
         self.hit_this_turn = None        # (category, damage) of the last hit taken this turn
+        self.strikes = None              # in a double battle, who dealt the hits taken this turn (struck)
         self.hurt_this_turn = False      # HP lost to anything but a hit this turn (Assurance)
         self.last_hit_by = None          # the move last aimed at it since it last acted
         self.last_hit_type = None        # that move's type as the battle recorded it (Weather Ball)
@@ -1023,6 +1025,7 @@ class Side:
         self.safeguard = 0
         self.mist = 0                    # Mist's turns left (sideConditions.mistTurns)
         self.wish = 0                    # Wish's turn ends left: it heals at the second
+        self.wish2 = 0                   # and the second slot's own, in a double battle
         # Future Sight and Doom Desire waiting on each of the side's two slots
         # (fieldConditions.futureSight*): (turn ends left, damage, move, the
         # user's side, the user's slot), or None; and the side's
@@ -2946,7 +2949,7 @@ def land_hits(b, att, dfn, mv, first, hits, hit_damage, crits, chance, pick):
         total += dealt
         if crits[i]:
             anger_point(dfn)             # the hit's first answer (MULTI_HIT_CRITICAL)
-        dfn.hit_this_turn = (mv.cat, dealt)
+        struck(b, att, dfn, mv, dealt)
         if dfn.rager and dealt > 0 and dfn.rage_hits < 6:
             dfn.rage_hits += 1
         if dfn.bide:
@@ -4649,11 +4652,10 @@ def attack(b, att, mv, dfn, first):
             return
         dmg = dfn.hp
     elif mv.effect in ("COUNTER", "MIRROR_COAT", "METAL_BURST"):
-        hit = att.hit_this_turn
-        want = {"COUNTER": "Physical", "MIRROR_COAT": "Special"}.get(mv.effect)
-        if not hit or (want and hit[0] != want) or effectiveness(b.st["chart"], mv.type, chart_types(dfn, mv)) == 0:
+        hit = strike_back(b, att, mv)
+        if hit is None or effectiveness(b.st["chart"], mv.type, chart_types(dfn, mv)) == 0:
             return
-        dmg = int(hit[1] * (1.5 if mv.effect == "METAL_BURST" else 2))
+        dmg = int(hit[0] * (1.5 if mv.effect == "METAL_BURST" else 2))
     crit = False
     if dmg is None:
         stage = att.crit_stage + (att.ability == "Super Luck") + (1 if mv.effect.startswith("HIGH_CRITICAL") or
@@ -4766,7 +4768,7 @@ def attack(b, att, mv, dfn, first):
         b.last_dealt, b.hit_left = dealt, dfn.hp
         if mv.effect in TAKES_FIRST and dealt > 0:
             take_first(b, att, dfn, mv, lambda kind, n: b.rng.randrange(n))     # Knock Off's and Bug Bite's (take_first)
-        dfn.hit_this_turn = (mv.cat, dealt)
+        struck(b, att, dfn, mv, dealt)
         if dfn.rager and dealt > 0 and dfn.rage_hits < 6:
             dfn.rage_hits += 1
         if dfn.bide:
@@ -5348,7 +5350,7 @@ def _after_attack(b, att, mv, dfn, first, dealt):
     if e == "PREVENT_ESCAPE_BOTH_HIT":
         jaw_lock(att, dfn)           # both held, each by the other (jaw_lock)
     if e == "LEECH_SEED_HIT":
-        sappy_seed(dfn)              # a target left standing, no Substitute in the way (sappy_seed)
+        sappy_seed(b, att, dfn)      # a target left standing, no Substitute in the way (sappy_seed)
     if e == "CLEAR_SMOG":
         clear_smog(dfn)              # every stage of a target the hit itself reached back to 0
     if e == "INCINERATE":
@@ -6370,12 +6372,25 @@ def spite(dfn, amount=4):
         dfn.pp[last.name] -= min(amount, dfn.pp[last.name])
 
 
-def wish(side):
+def wish(side, slot=0):
     """Wish: its side's slot is healed at the second turn's end by half the
     maximum HP of whoever then stands there (FIELD_COND_CHECK_STATE_WISH);
-    it fails while one is pending."""
-    if not side.wish:
+    it fails while one is pending. `slot`: the one it was used from, each of
+    a double battle's having its own (fieldConditions.wishTurns)."""
+    if slot and not side.wish2:
+        side.wish2 = 2
+    if not slot and not side.wish:
         side.wish = 2
+
+
+def flame_burst(b, dfn):
+    """Flame Burst's splash, once it has hit in a double battle: a sixteenth
+    of the maximum HP of its target's partner, unless that one has Magic
+    Guard or is on a move's hidden turn (AFTER_MOVE_HIT_STATE_FLAME_BURST)."""
+    mate = ally_of(b, dfn)
+    if mate is not None and mate.ability != "Magic Guard" \
+            and not (mate.charging is not None and mate.charging.effect in INVULNERABLE):
+        hurt(b, mate, max(1, mate.maxhp // 16))
 
 
 def pain_split(b, att, dfn):
@@ -7301,7 +7316,15 @@ def beak_doubles(b, dfn, first):
     return first or dfn.switched_turn == b.turn
 
 
-def sappy_seed(dfn):
+def seed(b, att, dfn):
+    """Leech Seed takes hold: in a double battle its sap goes to whoever
+    stands in its user's slot (MOVE_EFFECT_LEECH_SEED_RECIPIENT)."""
+    dfn.seeded = True
+    if b.doubles:
+        dfn.seeded_from = spot_of(b, att)
+
+
+def sappy_seed(b, att, dfn):
     """Sappy Seed (effect script 310): its hit's indirect effect
     (MOVE_SIDE_EFFECT_CHECK_HP) runs subscript_leech_seed_start on a target
     left standing: nothing behind a Substitute, one hit this move included
@@ -7309,8 +7332,8 @@ def sappy_seed(dfn):
     seeded already; else the target is seeded, as by Leech Seed. Neither
     Sheer Force nor Shield Dust stops it. Until 2026-10-20 it was a plain
     hit (Ian approved the fix)."""
-    if "Grass" not in dfn.types:
-        dfn.seeded = True
+    if "Grass" not in dfn.types and not dfn.seeded:
+        seed(b, att, dfn)
 
 
 def fainted_party(b, mon):
@@ -9204,8 +9227,8 @@ def status_move(b, att, mv, dfn, first):
         if not dfn.status and not dfn.yawn and not sub_blocks(att, dfn, mv):
             dfn.yawn = 2
     elif e == "STATUS_LEECH_SEED":
-        if "Grass" not in dfn.types and not sub_blocks(att, dfn, mv):
-            dfn.seeded = True
+        if "Grass" not in dfn.types and not dfn.seeded and not sub_blocks(att, dfn, mv):
+            seed(b, att, dfn)
     elif e == "PREVENT_HEALING":                             # Heal Block
         start_heal_block(att, dfn, mv)
     elif e == "STOCKPILE":
@@ -9418,7 +9441,7 @@ def status_move(b, att, mv, dfn, first):
     elif e == "INFATUATE":
         infatuate(att, dfn, att.ability == "Mold Breaker")
     elif e == "HEAL_IN_3_TURNS":
-        wish(own_side)
+        wish(own_side, slot_of(own_side, att))
     elif e == "DECREASE_LAST_MOVE_PP":
         spite(dfn)
     elif e == "RECYCLE":
@@ -9733,6 +9756,7 @@ def baton_state(mon):
     return {"stages": dict(mon.stages), "crit_stage": mon.crit_stage, "trapped_by": mon.trapped_by,
             "octolocked": mon.octolocked,
             "confused": mon.confused, "cursed": mon.cursed, "sub": mon.sub, "seeded": mon.seeded,
+            "seeded_from": mon.seeded_from,
             "perish": mon.perish, "ingrained": mon.ingrained, "aqua_ring": mon.aqua_ring,
             "heal_block": mon.heal_block, "magnet_rise": mon.magnet_rise,
             "locked_on": mon.locked_on, "lock_on_by": mon.lock_on_by, "water_sport": mon.water_sport,
@@ -10041,6 +10065,10 @@ def _end_of_turn(b):
             side.wish -= 1
             if side.wish == 0 and m.alive() and not heal_blocked(m):
                 heal(m, m.maxhp // 2)
+        elif side.wish2 and slot_of(side, m) == 1:
+            side.wish2 -= 1
+            if side.wish2 == 0 and m.alive() and not heal_blocked(m):
+                heal(m, m.maxhp // 2)
     if b.gravity:
         b.gravity -= 1               # FIELD_COND_CHECK_STATE_GRAVITY
     if b.weather_turns:
@@ -10142,6 +10170,7 @@ def _end_of_turn(b):
             m.enduring = False
             m.flinch = False        # a flinch lasts only the turn it is dealt
             m.hit_this_turn = None
+            m.strikes = None
             m.hurt_this_turn = False
             m.stat_raised = False
             m.turns_in += 1
@@ -10214,8 +10243,8 @@ def _end_of_turn_mon(b, side, m):
         # never more than the HP the seeded Pokemon had left. Until 2026-10-14
         # the sap ran with the seeder down and always gave a full eighth (Ian
         # approved the fix).
-        foe = foe_of(b, m)
-        if foe.alive():
+        foe = in_spot(b, m.seeded_from) if b.doubles else foe_of(b, m)
+        if foe is not None and foe.alive():
             amount = m.maxhp // 8
             sapped = min(amount, m.hp)
             hurt(b, m, amount)
@@ -10836,6 +10865,69 @@ def center(b, att):
     return mon if mon is not None and mon.alive() else None
 
 
+DRAWS = {"Electric": "Lightning Rod", "Water": "Storm Drain"}
+
+
+def drawn_in(b, att, mv, t):
+    """The Pokemon a double battle's move goes to once Lightning Rod or Storm
+    Drain has had its say (BattleSystem_CheckRedirectionAbilities): a
+    single-target Electric or Water move, a status move too, goes to the
+    fastest other Pokemon standing with the ability, the user's own ally
+    among them. Mold Breaker gets past one with no Ability Shield; a
+    Normalize user's moves and a side with a center of attention are left
+    alone."""
+    if t is None or mv.range not in ("SINGLE_TARGET", "RANDOM_OPPONENT") or att.ability == "Normalize" \
+            or center(b, att) is not None:
+        return t
+    want = DRAWS.get(move_type_used(att.ability, mv, att.ivs, att.item or att.recycle, weather_now(b)))
+    if want is None or not any(m.ability == want for m in b.p.on_field() + b.b.on_field()):
+        return t
+    return next((m for m in end_order(b) if m is not att and m.alive() and m.ability == want and not mold(att, m)), t)
+
+
+def called_targets(b, att, mv, draw):
+    """Who a move called by another hits in a double battle: its own range's
+    targets, a single one drawn at random (BtlCmd_GoToMoveScript,
+    BtlCmd_SetMirrorMove). `draw`: whether Lightning Rod and Storm Drain draw
+    it in, which they do for all but Mirror Move's."""
+    tl = targets_of(b, att, mv, None, randomize=True)
+    if draw and len(tl) == 1:
+        tl = [drawn_in(b, att, mv, tl[0])]
+    return tl
+
+
+STRIKES_BACK = {"COUNTER": "Physical", "MIRROR_COAT": "Special", "METAL_BURST": None}
+
+
+def struck(b, att, dfn, mv, dealt):
+    """Note a hit dfn has taken this turn: hit_this_turn, and in a double
+    battle, by category and last of all, what it took and the slot it came
+    from (TurnFlags.physicalDamageLastAttacker and its like)."""
+    dfn.hit_this_turn = (mv.cat, dealt)
+    if b.doubles and dealt > 0:
+        now, (phys, spec, _last) = (dealt, spot_of(b, att)), dfn.strikes or (None, None, None)
+        dfn.strikes = (now if mv.cat == "Physical" else phys, now if mv.cat == "Special" else spec, now)
+
+
+def strike_back(b, att, mv):
+    """(damage taken, slot it came from) for Counter, Mirror Coat or Metal
+    Burst to answer, the slot None in a single battle; None where there is
+    nothing to answer. In a double battle it is the last hit of its category,
+    and it fails where the user's own ally dealt that or the slot is empty by
+    now (BtlCmd_Counter, BtlCmd_TryMetalBurst)."""
+    want = STRIKES_BACK[mv.effect]
+    if not b.doubles:
+        hit = att.hit_this_turn
+        return (hit[1], None) if hit and (not want or hit[0] == want) else None
+    if att.strikes is None:
+        return None
+    hit = att.strikes[{"Physical": 0, "Special": 1}.get(want, 2)]
+    if hit is None or hit[1] is None or hit[1][0] == att.side:
+        return None
+    foe = in_spot(b, hit[1])
+    return hit if foe is not None and foe.alive() else None
+
+
 def targets_of(b, att, mv, chosen, randomize=False):
     """Who a move hits in a double battle: both foes, everyone beside the
     user, a random foe, or the one chosen (the other foe when it is down).
@@ -10845,22 +10937,26 @@ def targets_of(b, att, mv, chosen, randomize=False):
     random-target move, as BattleSystem_Defender sends them to
     sideConditions.followMeUser."""
     foes = foes_of(b, att)
+    if mv.effect in STRIKES_BACK:
+        # At the last to hit it, or the center of attention on that side.
+        hit = strike_back(b, att, mv)
+        return [center(b, att) or in_spot(b, hit[1])] if hit is not None else foes[:1]
     if mv.range == "ADJACENT_OPPONENTS":
         return foes
     if mv.range == "ALL_ADJACENT":
         ally = ally_of(b, att)
         return foes + ([ally] if ally else [])
+    if mv.range == "ALLY":
+        # Helping Hand's and Coaching's target is the user's partner whatever
+        # was chosen (BattleSystem_Defender), the user itself with none.
+        ally = ally_of(b, att)
+        return [ally] if ally is not None else [att]
     if b.following and (mv.range in ("RANDOM_OPPONENT", "SINGLE_TARGET", "SINGLE_TARGET_ME_FIRST") or randomize):
         mon = center(b, att)
         if mon is not None:
             return [mon]
     if mv.range == "RANDOM_OPPONENT" or randomize:
         return [foes[pick_one(b, "target", len(foes))]] if foes else []
-    if mv.range == "ALLY":
-        # Helping Hand's and Coaching's target is the user's partner whatever
-        # was chosen (BattleSystem_Defender), the user itself with none.
-        ally = ally_of(b, att)
-        return [ally] if ally is not None else [att]
     if chosen is not None and chosen in foes:
         return [chosen]
     if chosen is not None and (chosen is att or chosen is ally_of(b, att)):
@@ -11213,7 +11309,12 @@ def doubles_turn(b, acts):
             # Sky Drop's drop, aimed at the Pokemon its user holds (the
             # target it lifted, which BattleSystem_Defender keeps).
             t = next((m for m in foes_of(b, mon) if m.sky_holder == mon.key), t)
-        tl = targets_of(b, mon, mv, t, randomize=mv.effect == "STRUGGLE")
+        mv = encored_move(mon, mv)
+        # A Struggle's target and an Encored move's are drawn at random
+        # (FightCommand's randomizeTarget).
+        tl = targets_of(b, mon, mv, t, randomize=mv.effect == "STRUGGLE" or mon.encore is not None)
+        if len(tl) == 1:
+            tl = [drawn_in(b, mon, mv, tl[0])]
         first = bool(tl) and tl[0] not in b.moved
         # No standing battler acts after this one (moves_last, for Protect).
         b.moving_last = not any(later[0].alive() for later in ordered[i + 1:])

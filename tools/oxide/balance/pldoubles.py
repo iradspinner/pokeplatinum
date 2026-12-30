@@ -178,9 +178,10 @@ class PairFeatures:
 
 def merge_key(b):
     """plplan.merge_key with what only a double battle has: who stands in the
-    second slots, the slot a move that goes on is aimed at, and the one the
+    second slots, their Wishes, where Leech Seed's sap goes, the slot a move that goes on is aimed at, and the one the
     last hit came from, which the switch rules read."""
-    key = (plplan.merge_key(b), b.p.active2, b.b.active2)
+    key = (plplan.merge_key(b), b.p.active2, b.b.active2, b.p.wish2, b.b.wish2)
+    key += tuple([m.seeded_from for m in b.p.mons + b.b.mons if m.seeded])
     for m in b.p.on_field() + b.b.on_field():
         key += (m.aim if m.charging is not None or m.lock else None, m.last_hit_from if m.last_hit_by is not None else None)
     return key

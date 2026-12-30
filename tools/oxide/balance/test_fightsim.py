@@ -10513,6 +10513,142 @@ def check_doubles_ai_as_the_game(results):
     results.append(("doubles AI: a partner's hidden Sap Sipper doesn't draw a Grass move", got == [[0, 3], [-30]], str(got)))
 
 
+# ---- the rules left for the first reading of a double battle (Ian, 2026-10-21) ----
+
+@b17
+def check_doubles_draw(results):
+    """Lightning Rod and Storm Drain draw a single-target Electric or Water
+    move, a status one too, wherever it was aimed, their holder's own ally's
+    among them; not from a Mold Breaker or a Normalize user, nor another type
+    (BattleSystem_CheckRedirectionAbilities)."""
+    def hps(move, holder="b0.1", ability="Lightning Rod", mine=None):
+        mons = splashers("p1", "b0.0", "b0.1", p0={"moves": [move], "ability": mine})
+        mons[holder]["ability"] = ability
+        rows = {("p0", k): {move: 30} for k in ("p1", "b0.0", "b0.1")}
+        st = doubles_st(mons, rows)
+        st["first_battle"] = True
+        b = doubles_turns(st, ["p0", "p1"], ["b0.0", "b0.1"], {"p0": (move, "b0.0")}, turns=1)
+        return ["par" if m.status == "par" else m.hp for m in (mon_of(b, k) for k in ("p1", "b0.0", "b0.1"))]
+    out = {"Thunderbolt": hps("Thunderbolt")[1], "at its ally": hps("Thunderbolt", "p1")[1],
+           "Thunder Wave": hps("Thunder Wave")[1], "Surf's own range": hps("Surf", ability="Storm Drain")[1],
+           "Scald": hps("Scald", ability="Storm Drain")[1], "Ember": hps("Ember")[1],
+           "Mold Breaker": hps("Thunderbolt", mine="Mold Breaker")[1]}
+    want = {"Thunderbolt": 100, "at its ally": 100, "Thunder Wave": 100, "Surf's own range": 78, "Scald": 100, "Ember": 70,
+            "Mold Breaker": 70}
+    results.append(("doubles: Lightning Rod and Storm Drain draw moves in", out == want, f"(the HP of the one aimed at) {out}"))
+
+
+@b17
+def check_doubles_encored_target(results):
+    """An Encored Pokemon's move goes at a foe drawn at random
+    (FightCommand's randomizeTarget)."""
+    mons = splashers("p1", "b0.0", "b0.1", p0={"moves": ["Tackle"]})
+    rows = {("p0", k): {"Tackle": 30} for k in ("b0.0", "b0.1")}
+    st = doubles_st(mons, rows)
+    st["first_battle"] = True
+
+    def start(b):
+        mon_of(b, "p0").encore, mon_of(b, "p0").encore_turns = "Tackle", 5
+    hit = set()
+    for seed in range(12):
+        b = doubles_turns(st, ["p0", "p1"], ["b0.0", "b0.1"], {"p0": ("Tackle", "b0.0")}, seed=seed, start=start)
+        hit |= {k for k in ("b0.0", "b0.1") if mon_of(b, k).hp < 100}
+    results.append(("doubles: an Encored move's target is drawn at random", hit == {"b0.0", "b0.1"}, str(hit)))
+
+
+@b17
+def check_doubles_strikes_back(results):
+    """Counter and Mirror Coat answer the last hit of their category and
+    Metal Burst the last of all, at the slot it came from, whoever its user
+    chose; nothing where the user's own ally dealt it."""
+    def hps(move, by):
+        mons = splashers("p1", p0={"moves": [move]}, **{"b0.0": {"moves": ["Tackle"]}, "b0.1": {"moves": ["Ember", "Tackle"]}})
+        mons["p1"]["moves"] = ["Tackle"]
+        rows = {(k, "p0"): {"Tackle": n, "Ember": 10} for k, n in (("b0.0", 20), ("p1", 5))}
+        rows[("b0.1", "p0")] = {"Ember": 10}
+        st = doubles_st(mons, rows, speeds={"p0": 10, "b0.0": 90, "b0.1": 80, "p1": 70})
+        st["first_battle"] = True
+        acts = {"p0": (move, by.get("at")), "b0.0": ("Tackle", "p0"), "b0.1": ("Ember", "p0"),
+                "p1": ("Tackle", "p0" if by.get("ally") else "b0.1")}
+        b = doubles_turns(st, ["p0", "p1"], ["b0.0", "b0.1"], acts)
+        return [mon_of(b, k).hp for k in ("b0.0", "b0.1")]
+    out = {"Counter": hps("Counter", {}), "aimed at the other": hps("Counter", {"at": "b0.1"}),
+           "Mirror Coat": hps("Mirror Coat", {}), "Metal Burst": hps("Metal Burst", {}),
+           "an ally's hit last": hps("Counter", {"ally": True})}
+    want = {"Counter": [60, 100], "aimed at the other": [60, 100], "Mirror Coat": [100, 80], "Metal Burst": [100, 85],
+            "an ally's hit last": [100, 100]}
+    results.append(("doubles: Counter, Mirror Coat and Metal Burst strike back at who hit last", out == want, str(out)))
+
+
+@b17
+def check_doubles_wish_and_seed_slots(results):
+    """Wish heals the slot it was used from, and Leech Seed's sap goes to its
+    user's slot, whoever stands there."""
+    mons = splashers("p0", "b0.0", "b0.1", p1={"moves": ["Wish", "Splash"], "hp": 200})
+    st = doubles_st(mons)
+    st["first_battle"] = True
+
+    def hurt_all(b):
+        for m in b.p.mons:
+            m.hp = m.maxhp // 4
+    b = doubles_turns(st, ["p0", "p1"], ["b0.0", "b0.1"], {"p1": ("Wish", None)}, turns=2, start=hurt_all)
+    out = {"Wish": [mon_of(b, k).hp for k in ("p0", "p1")]}
+    mons = splashers("p0", "b0.0", "b0.1", p1={"moves": ["Leech Seed"]})
+    st = doubles_st(mons)
+    st["first_battle"] = True
+    b = doubles_turns(st, ["p0", "p1"], ["b0.0", "b0.1"], {"p1": ("Leech Seed", "b0.0")}, start=hurt_all)
+    out["Leech Seed"] = [mon_of(b, k).hp for k in ("p0", "p1", "b0.0")]
+    results.append(("doubles: Wish and Leech Seed heal their user's slot",
+                    out == {"Wish": [25, 150], "Leech Seed": [25, 37, 88]}, str(out)))
+
+
+@b17
+def check_doubles_charge_keeps_its_target(results):
+    """A charging move strikes the slot it was aimed at as the charge began."""
+    mons = splashers("p1", "b0.0", "b0.1", p0={"moves": ["Solar Beam"]})
+    rows = {("p0", k): {"Solar Beam": 30} for k in ("b0.0", "b0.1")}
+    st = doubles_st(mons, rows)
+    st["first_battle"] = True
+    b = doubles_turns(st, ["p0", "p1"], ["b0.0", "b0.1"], {"p0": ("Solar Beam", "b0.1")}, turns=2)
+    out = [mon_of(b, k).hp for k in ("b0.0", "b0.1")]
+    results.append(("doubles: a charging move strikes the slot it was aimed at", out == [100, 70], str(out)))
+
+
+@b17
+def check_doubles_flame_burst(results):
+    """Flame Burst's splash takes a sixteenth of the maximum HP of its
+    target's partner, Magic Guard aside."""
+    def hps(ability=None):
+        mons = splashers("p1", "b0.0", p0={"moves": ["Flame Burst"]}, **{"b0.1": {"moves": ["Splash"], "ability": ability}})
+        st = doubles_st(mons, {("p0", "b0.0"): {"Flame Burst": 30}})
+        st["first_battle"] = True
+        b = doubles_turns(st, ["p0", "p1"], ["b0.0", "b0.1"], {"p0": ("Flame Burst", "b0.0")})
+        return [mon_of(b, k).hp for k in ("p1", "b0.0", "b0.1")]
+    out = [hps(), hps("Magic Guard")]
+    results.append(("doubles: Flame Burst splashes its target's partner", out == [[100, 70, 94], [100, 70, 100]], str(out)))
+
+
+@b17
+def check_doubles_called_range(results):
+    """A move called by another hits by its own range: Sleep Talk's
+    Earthquake reaches the user's ally and both foes, and its Tackle one foe
+    drawn at random (BtlCmd_GoToMoveScript)."""
+    def hps(move, seed=1):
+        mons = splashers("p1", "b0.0", "b0.1", p0={"moves": ["Sleep Talk", move]})
+        rows = {("p0", k): {move: 20} for k in ("p1", "b0.0", "b0.1")}
+        st = doubles_st(mons, rows)
+        st["first_battle"] = True
+
+        def start(b):
+            mon_of(b, "p0").status, mon_of(b, "p0").sleep = "slp", 4
+        b = doubles_turns(st, ["p0", "p1"], ["b0.0", "b0.1"], {"p0": ("Sleep Talk", None)}, seed=seed, start=start)
+        return [mon_of(b, k).hp for k in ("p1", "b0.0", "b0.1")]
+    out = {"Earthquake": hps("Earthquake"), "Tackle": sorted({tuple(hps("Tackle", s)) for s in range(12)})}
+    results.append(("doubles: a called move hits by its own range",
+                    out == {"Earthquake": [85, 85, 85], "Tackle": [(100, 80, 100), (100, 100, 80)]}, str(out)))
+
+
+
 def main():
     results = []
     for check in (check_steel_later_chart, check_ice_resists_water, check_snow_no_chip, check_evasion_items_abilities, check_damage, check_crit_odds, check_status_immunity, check_item_moves,
