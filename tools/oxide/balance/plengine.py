@@ -23,7 +23,7 @@ import sys
 from . import plthreads  # noqa: F401  (one numpy thread per process, before numpy loads)
 import numpy as np
 
-from . import fightsim as fs, perfectline as pl, plfast, plfastpick, plplan, plteam
+from . import fightsim as fs, perfectline as pl, pldoubles, plfast, plfastpick, plplan, plteam
 from .simc import engine, translate
 
 
@@ -50,6 +50,11 @@ def _key(self, b, waiting):
     return _strict_hash(k) if self.keep else hash(k)
 
 
+def _key_doubles(self, b, waiting):
+    k = (pldoubles.merge_key(b), waiting)
+    return _strict_hash(k) if self.keep else hash(k)
+
+
 def _store(self, nd, b, x, parent):
     if self.keep:
         _pack_node(self, nd, b, x)
@@ -73,11 +78,11 @@ def unit():
     """Everything the engine is made of (translate.Unit)."""
     s = plfast.Search
     return translate.Unit(
-        [*plfast.IN_C, plfast.play, plplan.real_turn, plplan.options, s.get, s.sim, s.__init__, s.forget,
-         plfast.Features.__call__, plfast.RaceFeatures.__call__, plfast.SharedValue.one, plfast.OwnValue.one],
+        [*plfast.IN_C, plfast.play, pldoubles.play, plplan.real_turn, plplan.options, s.get, s.sim, s.__init__, s.forget,
+         plfast.Features.__call__, pldoubles.PairFeatures.__call__, plfast.RaceFeatures.__call__, plfast.SharedValue.one, plfast.OwnValue.one],
         [fs.Mon, fs.Side, fs.Battle, fs.Move, pl.RunDice, plfast.Search, plfast.Features, plfast.RaceFeatures,
-         plfast.SharedValue, plfast.OwnValue, plfastpick._Prober],
-        swaps={s.key: _key, s.store: _store, s.position: _position, s.row: _row, s.pack: _pack},
+         plfast.SharedValue, plfast.OwnValue, plfastpick._Prober, pldoubles.PairSearch, pldoubles.PairFeatures],
+        swaps={s.key: _key, pldoubles.PairSearch.key: _key_doubles, s.store: _store, s.position: _position, s.row: _row, s.pack: _pack},
         natives={s.forget: "graph_forget", plfast.SharedValue.one: "shared_one", plfast.OwnValue.one: "own_one",
                  _pack_node: "node_pack", _unpack_node: "node_unpack", _unpack_row: "row_unpack",
                  _strict_hash: "strict_hash"},

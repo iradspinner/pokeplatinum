@@ -11145,7 +11145,7 @@ def doubles_foes(b):
             continue
         a = doubles_ai(b, mon, taken.get(mon.owner, ()))
         if a[0] == "switch":
-            taken[mon.owner] = (*taken.get(mon.owner, ()), a[1])
+            taken[mon.owner] = taken.get(mon.owner, ()) + (a[1],)
         acts.append((mon, a))
     return acts
 
@@ -11158,7 +11158,6 @@ def doubles_turn(b, acts):
     there by then. The battle can end after any of them (doubles_over).
     Whether the turn ran to its end; the fainted slots are refilled by
     doubles_refill, after it."""
-    from . import perfectline as pl      # imported here: perfectline imports this module
     fights = []
     for mon, a in acts:
         if a[0] == "move":
@@ -11215,7 +11214,7 @@ def doubles_turn(b, acts):
             side = b.p if mon.side == "p" else b.b
             wish_comes_true(b, mon, lambda sd, mon=mon: doubles_replacement(b, sd, mon),
                             slot=slot_of(side, mon), owner=mon.owner)
-        for m in [mon, *b.p.on_field(), *b.b.on_field()]:     # the user, or a target by its Eject Button (switch_items)
+        for m in [mon] + b.p.on_field() + b.b.on_field():     # the user, or a target by its Eject Button (switch_items)
             if m.u_turn or m.baton:
                 doubles_switch_out(b, m)
         if doubles_over(b):
@@ -11223,7 +11222,7 @@ def doubles_turn(b, acts):
         if bool(b.trick_room) != bool(room):
             # Trick Room changes the order of whoever has yet to act
             # (BattleControllerPlayer_MoveEnd sorts it again).
-            b.queue[i + 1:] = doubles_order(b, b.queue[i + 1:])
+            b.queue = b.queue[:i + 1] + doubles_order(b, b.queue[i + 1:])
     b.moving_last = None
     b.queue = None
     b.acting = None
@@ -11246,7 +11245,6 @@ def doubles_switch(b, mon, idx):
     power, and is done for the turn (BtlCmd_TryPursuit); a sleeping, frozen
     or loafing one does not. One that Pursuit fells is replaced at the
     turn's end. Whether the battle ended there."""
-    from . import perfectline as pl      # imported here: perfectline imports this module
     side = b.p if mon.side == "p" else b.b
     if not mon.alive() or not any(m is mon for m in side.on_field()):
         return False
@@ -11332,7 +11330,7 @@ def run_doubles(st, player_keys, boss_groups, rng, boss_flags, partner_keys=(), 
     rest. Until 2026-10-21 the double battles ran fightsim's own attack and
     status_move, which lacked them (Ian approved the double battles' path on
     2026-10-14 with the gaps list, simulator-gaps.md's "Double battles")."""
-    from . import perfectline as pl      # imported here: perfectline imports this module
+    from . import perfectline  # noqa: F401  (doubles_turn's `pl`)
     b = doubles_battle(st, player_keys, boss_groups, rng, boss_flags, partner_keys, partner_flags, trick_room)
     b.dice = pl.RunDice(rng, luck="real")    # the game's odds on both sides, as pdoubles reports ("dice")
     open_battle(b)
@@ -12843,6 +12841,8 @@ def main(argv=None):
 
 # fightai reads this module's effect tables when it is imported, so it comes last.
 from . import fightai  # noqa: E402
+
+pl = None            # perfectline, which reads both and so puts itself here once it has loaded
 
 if __name__ == "__main__":
     sys.exit(main())

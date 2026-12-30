@@ -17,6 +17,7 @@ adversary's rather than a die.
 """
 import collections
 import random
+import sys
 import time
 import zlib
 
@@ -2457,6 +2458,8 @@ def _selfcheck():
         if r["trace"]:
             print("\n".join("   " + row for row in r["trace"]))
 
+
+fs.pl = sys.modules[__name__]       # fightsim's double battles play their moves through use_move
 
 if __name__ == "__main__":
     _selfcheck()

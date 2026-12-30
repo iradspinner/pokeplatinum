@@ -1109,6 +1109,19 @@ def with_copies(stock, split):
     return dict(stock, copies={i: named[i] for i in {i for v in fs.TYPE_BOOSTERS.values() for i in v} & set(named)})
 
 
+def box_copies(recs, split):
+    """{item: copies} the run has by this split of each stone and TM this box
+    could spend (plteam.overspent)."""
+    # None counted means only wild Pokemon hold it: one for each catch.
+    out = {it: copies(split).get(it) or 99 for r in recs for it in [*r["evolved_with"], *r["by_machine"].values()]}
+    # A catch a trade hands over goes once, and what the run's earlier
+    # sixes used up is gone (purse).
+    out.update({it: copies(split).get(it, 1) for r in recs for it in r.get("spends") or ()})
+    for r in recs:
+        out.update(r.get("left") or {})
+    return out
+
+
 def fight_state(key, recs, stock, v, slug, split=None):
     """(st, keys, boss_keys, flags): the fight against this box, every member
     with its whole move pool, and the run's items by then. With `split`, the
@@ -1120,14 +1133,7 @@ def fight_state(key, recs, stock, v, slug, split=None):
     st["item_stock"] = dict(stock)
     if split:
         st["item_stock"] = with_copies(stock, split)
-        # None counted means only wild Pokemon hold it: one for each catch.
-        st["copies"] = {it: copies(split).get(it) or 99 for r in recs
-                        for it in [*r["evolved_with"], *r["by_machine"].values()]}
-        # A catch a trade hands over goes once, and what the run's earlier
-        # sixes used up is gone (purse).
-        st["copies"].update({it: copies(split).get(it, 1) for r in recs for it in r.get("spends") or ()})
-        for r in recs:
-            st["copies"].update(r.get("left") or {})
+        st["copies"] = box_copies(recs, split)
     boss_keys, flags, _s = prep["variants"][v]
     return st, [f"p{i}" for i in range(len(recs))], boss_keys, flags
 
