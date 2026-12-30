@@ -10443,6 +10443,70 @@ def check_doubles_ai_switches(results):
                     ok, str(acts)))
 
 
+@b17
+def check_doubles_ai_as_the_game(results):
+    """What the self-playing test ROM showed of the double battle AI on
+    2026-12-30 (selftest/doubles_ai.py), rule by rule."""
+    # A spread move is estimated at three quarters while two stand to be hit
+    # (BattleSystem_CalcMoveDamage, which the estimate runs too).
+    mons = splashers("p0", "p1", "b0.1", **{"b0.0": {"moves": ["Rock Slide", "Tackle"]}})
+    rows = {("b0.0", p): {"Rock Slide": 80, "Tackle": 80} for p in ("p0", "p1")}
+    b = doubles_turns(doubles_st(mons, rows), ["p0", "p1"], ["b0.0", "b0.1"], {}, turns=0)
+    me, t = mon_of(b, "b0.0"), mon_of(b, "p0")
+    got = [fightai.figure(b, me, t, m) for m in me.moves]
+    mon_of(b, "p1").hp = 0
+    got += [fightai.figure(b, me, t, m) for m in me.moves]
+    results.append(("doubles AI: a spread move is estimated at three quarters while both foes stand",
+                    got == [60, 80, 80, 80], str(got)))
+    # The player's partner is played by the same AI, so it guesses at the
+    # foes' abilities and knows nothing of a resist Berry.
+    mons = splashers("p0", "b1.0", **{"q0": {"moves": ["Water Gun"]}, "b0.0": {
+        "moves": ["Splash"], "species": "Muk", "ability": "Poison Touch", "types": ("Fire",), "item": "Passho Berry"}})
+    st = doubles_st(mons, {("q0", "b0.0"): {"Water Gun": 40}})
+    st["pokemon"]["b0.0"]["item"] = "Passho Berry"
+    b = doubles_turns(st, ["p0"], [["b0.0"], ["b1.0"]], {}, turns=0, partner=["q0"])
+    b.rng = random.Random(1)
+    me, t = mon_of(b, "q0"), mon_of(b, "b0.0")
+    got = (sorted({fightai.ability_of(b, me, t) for _ in range(40)}), fightai.check_ability(b, me, t, "Sticky Hold"),
+           fightai.figure(b, me, t, me.moves[0]))
+    results.append(("doubles AI: the player's partner guesses at the foes as any trainer does",
+                    got == (["Stench", "Sticky Hold"], "unknown", 80), str(got)))
+    # IfHasSuperEffectiveMove asks about both foes, whichever is the target.
+    mons = splashers("b0.1", **{"p0": {"moves": ["Splash"], "types": ("Water",)}, "p1": {"moves": ["Splash"], "types": ("Fire",)},
+                                "b0.0": {"moves": ["Surf"]}})
+    b = doubles_turns(doubles_st(mons), ["p0", "p1"], ["b0.0", "b0.1"], {}, turns=0)
+    me = mon_of(b, "b0.0")
+    got = [fightai._se_on_any(b, me, mon_of(b, "p0"))]
+    mon_of(b, "p1").hp = 0
+    got.append(fightai._se_on_any(b, me, mon_of(b, "p0")))
+    results.append(("doubles AI: a super-effective move on either foe counts", got == [True, False], str(got)))
+    # In a tag battle a trainer's bench is its own party, not the other
+    # trainer's, but the count also skips the place its partner's Pokemon has.
+    mons = splashers("p0", "q0", "b0.1", "b1.1", **{"b0.0": {"moves": ["U-turn"]}, "b1.0": {"moves": ["Splash"]},
+                                                  "b1.2": {"moves": ["Tackle"]}, "b0.2": {"moves": ["Tackle"]}})
+    got = []
+    for strong in ("b1.2", "b0.2"):
+        rows = {("b0.0", "p0"): {"U-turn": 20}}
+        st = doubles_st(mons, rows)
+        st["rows"][None, "b0.0", "p0"]["moves"]["Tackle"] = {"rolls": [90] * 16}
+        parties = [["b0.0", "b0.1"] + ["b0.2"] * (strong == "b0.2"), ["b1.0", "b1.1", "b1.2"]]
+        b = doubles_turns(st, ["p0"], parties, {}, turns=0, partner=["q0"])
+        me = mon_of(b, "b0.0")
+        b.b.active2 = next(i for i, m in enumerate(b.b.mons) if m.key == "b1.1")
+        got.append((fightai._bench_outdamages(b, me, mon_of(b, "p0")), [m.key for m in fightai.ai_bench(b, me)]))
+    results.append(("doubles AI: a tag trainer's bench is its own party", got == [(False, []), (True, ["b0.2"])], str(got)))
+    # TagStrategy_CheckPartnerGrassAbsorption turns back only on "it does not
+    # have Sap Sipper", so an ability that is hidden passes for it.
+    mons = splashers("p1", "b0.0", "b0.1", **{"p0": {"moves": ["Splash"], "ability": "Damp"}})
+    b = doubles_turns(doubles_st(mons), ["p0", "p1"], ["b0.0", "b0.1"], {}, turns=0)
+    b.rng = random.Random(1)
+    x = mon_of(b, "p0")
+    got = [sorted({fightai._p_grass(b, x) for _ in range(40)})]
+    x.suppressed = True
+    got.append(sorted({fightai._p_grass(b, x) for _ in range(40)}))
+    results.append(("doubles AI: a partner's hidden ability passes for Sap Sipper", got == [[-30], [0, 3]], str(got)))
+
+
 def main():
     results = []
     for check in (check_steel_later_chart, check_ice_resists_water, check_snow_no_chip, check_evasion_items_abilities, check_damage, check_crit_odds, check_status_immunity, check_item_moves,

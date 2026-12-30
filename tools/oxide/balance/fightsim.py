@@ -1365,7 +1365,7 @@ class Battle:
         if crit:
             a, d = max(a, 0), min(d, 0)
         mult = stage_mult(a) / stage_mult(d) * state_mult(self, att, dfn, mv)
-        if ai_view and dfn.side == "p" and berry_works(self, dfn, resist_berry(self, dfn, mv)):
+        if ai_view and (dfn.side == "p" or partners(att)) and berry_works(self, dfn, resist_berry(self, dfn, mv)):
             mult *= 2            # the estimate knows no resist Berry (BattleSystem_CalcMoveDamage), the row does
         if mv.cat == "Physical" and att.status == "brn" and att.ability != "Guts":
             mult *= 0.5
@@ -1386,8 +1386,8 @@ class Battle:
         if (side.screens[screen] or side.aurora_veil) and not crit and mv.effect != "REMOVE_SCREENS" \
                 and att.ability != "Infiltrator":     # Aurora Veil halves both, once with a screen
             mult *= screen_share(self, side)
-        if self.spread:
-            mult *= 0.75
+        if self.spread or (ai_view and self.doubles and spreads(self, mv, dfn)):
+            mult *= 0.75         # the AI's estimate takes it off too (BattleSystem_CalcMoveDamage)
         if sure:
             mult *= row_crit_mult(att, dfn, crit)     # the row's own critical hit (row_crit_mult)
         elif crit:
@@ -11454,6 +11454,12 @@ SPEED_HALVING = frozenset({"Iron Ball", "Macho Brace", "Power Weight", "Power Br
 # move's own; any other move keeps its own type, which is read at no cost.
 RETYPING_ABILITIES = frozenset({"Normalize", "Pixilate", "Liquid Voice"})
 RETYPED_MOVES = frozenset({"Weather Ball", "Hidden Power", "Natural Gift"})
+
+
+def partners(mon):
+    """Whether mon is the Pokemon of the trainer beside the player in a tag
+    battle, which the game's AI plays."""
+    return mon.key[0] == "q"
 
 
 def booster_fifth(b, att, mv):

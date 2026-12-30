@@ -175,8 +175,9 @@ def ability_of(b, u, mon):
     if mon.suppressed or mon.gas_stash is not None or (mon.item == "Ability Shield" and gas_hidden(b, mon)):
         return None
     # Its own side reads the real ability; so does the player, whose plan
-    # knows the trainer's Pokemon (the guess is the trainer AI's alone).
-    if mon.side == u.side or u.side == "p":
+    # knows the trainer's Pokemon (the guess is the trainer AI's alone, and
+    # the AI's beside the player in a tag battle).
+    if mon.side == u.side or (u.side == "p" and not fs.partners(u)):
         return mon.ability
     if mon.revealed:
         return mon.revealed
@@ -194,7 +195,7 @@ def check_ability(b, u, mon, name):
     the ability asked about, and read as its first slot otherwise. No flip."""
     if mon.suppressed or mon.gas_stash is not None or (mon.item == "Ability Shield" and gas_hidden(b, mon)):
         ab = None                    # as ability_of reads it
-    elif mon.side == u.side or u.side == "p":
+    elif mon.side == u.side or (u.side == "p" and not fs.partners(u)):
         ab = mon.ability
     elif mon.revealed:
         ab = mon.revealed
@@ -279,7 +280,7 @@ def figure(b, u, t, mv):
         r = b.rng.random() if getattr(b, "rng", None) is not None else 0.5
         return u.level * (5 + int(r * 11)) // 10    # drawn again each time
     d = b.damage(u, t, mv, ai_view=True)
-    if d == 0 and t.side == "p":
+    if d == 0 and (t.side == "p" or fs.partners(u)):
         d = _unabsorbed(b, u, t, mv)
     if d is None:
         return None          # no row: no comparison, rather than an immunity
@@ -606,8 +607,8 @@ def _basic_effect(b, u, t, mv):
             return -10
         if not mold(u, t) and ability_of(b, u, t) == "Damp":
             return -10
-        if not own.bench():                                         # Basic_CheckLastMon
-            return -10 if foe.bench() else -1
+        if not ai_bench(b, u):                                         # Basic_CheckLastMon
+            return -10 if ai_bench(b, t) else -1
         return 0
     if e == "MIND_BLOWN":
         return -10 if not mold(u, t) and ability_of(b, u, t) == "Damp" else 0
@@ -660,7 +661,7 @@ def _basic_effect(b, u, t, mv):
         worse = any(v < 0 for v in u.stages.values()) or any(v > 0 for v in t.stages.values())
         return 0 if worse else -10                                  # Basic_CheckStatStageImbalance
     if e == "FORCE_SWITCH":                                         # Basic_CheckCanForceSwitch
-        if not foe.bench():
+        if not ai_bench(b, t):
             return -10
         return -10 if not mold(u, t) and ability_of(b, u, t) == "Suction Cups" else 0
     if e in ("RESTORE_HALF_HP", "HEAL_HALF_MORE_IN_SUN", "HEAL_HALF_REMOVE_FLYING_TYPE",
@@ -756,7 +757,7 @@ def _basic_effect(b, u, t, mv):
             return -10 if t.cursed or ability_of(b, u, t) == "Magic Guard" else 0
         return -10 if u.stages["atk"] >= 6 else (-8 if u.stages["def"] >= 6 else 0)
     if e == "SET_SPIKES":                                           # Basic_CheckSpikes
-        return -10 if foe.hazards["spikes"] >= 3 or not foe.bench() else 0
+        return -10 if foe.hazards["spikes"] >= 3 or not ai_bench(b, t) else 0
     if e == "FORESIGHT":
         return -10 if getattr(t, "foresight", False) else 0
     if e == "ALL_FAINT_3_TURNS":                                    # Basic_CheckPerishSong
@@ -777,9 +778,9 @@ def _basic_effect(b, u, t, mv):
             return -10
         if t.stages["spa"] <= -6:
             return -8
-        return -10 if not own.bench() else 0
+        return -10 if not ai_bench(b, u) else 0
     if e == "PASS_STATS_AND_STATUS":                                # Basic_CheckBatonPass
-        return -10 if not own.bench() else 0
+        return -10 if not ai_bench(b, u) else 0
     if e == "WEATHER_RAIN":                                         # Basic_CheckRainDance
         if u.ability not in ("Swift Swim", "Hydration") and ability_of(b, u, t) == "Hydration" and t.status:
             return -8
@@ -850,10 +851,10 @@ def _basic_effect(b, u, t, mv):
         # Basic_CheckHealingWish and Basic_CheckLunarDance: -20, a further -10
         # on the last Pokemon or with nothing to mend (a fainted or on-field
         # party member counts as wounded, vanilla B7).
-        if not own.bench():
+        if not ai_bench(b, u):
             return -30
-        others = [m for m in own.mons if m is not u]
-        useful = any(m.status for m in own.bench()) or any(m.hp < m.maxhp for m in others)
+        others = party_rest(b, u)
+        useful = any(m.status for m in ai_bench(b, u)) or any(m.hp < m.maxhp for m in others)
         if e == "FAINT_FULL_RESTORE_NEXT_MON":
             useful = useful or any(m.pp.get(x.name, x.pp) < x.pp for m in others for x in m.moves)
         return -20 if useful else -30
@@ -905,7 +906,7 @@ def _basic_effect(b, u, t, mv):
         seen = {m.name for m in shown(t)}
         return -10 if t.status == "slp" and not seen & {"Sleep Talk", "Snore"} else 0
     if e == "TOXIC_SPIKES":                                         # Basic_CheckToxicSpikes
-        return -10 if foe.hazards["tspikes"] >= 2 or not foe.bench() else 0
+        return -10 if foe.hazards["tspikes"] >= 2 or not ai_bench(b, t) else 0
     if e == "RESTORE_HP_EVERY_TURN":                                # Basic_CheckAquaRing
         return -10 if getattr(u, "aqua_ring", False) else 0
     if e == "GIVE_GROUND_IMMUNITY":                                 # Basic_CheckMagnetRise
@@ -928,11 +929,11 @@ def _basic_effect(b, u, t, mv):
             return -10
         return -10 if t.stages["spa"] <= -6 else 0
     if e == "STEALTH_ROCK":                                         # Basic_CheckStealthRock
-        return -10 if foe.hazards["rocks"] or not foe.bench() else 0
+        return -10 if foe.hazards["rocks"] or not ai_bench(b, t) else 0
     if e == "POLTERGEIST":
         return -10 if not t.item else 0
     if e == "STICKY_WEB":
-        return -10 if getattr(foe, "web", 0) or not foe.bench() else 0
+        return -10 if getattr(foe, "web", 0) or not ai_bench(b, t) else 0
     if e == "SET_AURORA_VEIL":
         if getattr(own, "aurora_veil", 0):
             return -8
@@ -1024,7 +1025,7 @@ def _basic_defog(b, u, t, own, foe):
             or getattr(foe, "aurora_veil", 0) or any(own.hazards.values()) \
             or getattr(own, "web", 0) or getattr(b, "fog", False):
         return 0
-    if not foe.bench():
+    if not ai_bench(b, t):
         return -10
     return 0 if any(foe.hazards.values()) or getattr(foe, "web", 0) else -10
 
@@ -1217,13 +1218,14 @@ def _best_figure(b, u, t):
     return max((figure(b, u, t, m) or 0 for m in u.moves), default=0)
 
 
-def _bench_outdamages(b, side, u, t):
+def _bench_outdamages(b, u, t):
     """IfPartyMemberDealsMoreDamage USE_MAX_DAMAGE: a benched Pokemon's
     attack, costed as if u used it (u's stats, level, types and stages:
     expert-2.md bug 10, which Ian kept), beats u's own best on t. A trainer's
-    rows carry its whole party's attacks (fightsim.prepare, party_hits)."""
+    rows carry its whole party's attacks (fightsim.prepare, party_hits).
+    With both slots one trainer's, its other Pokemon out counts too."""
     mine = _best_figure(b, u, t)
-    return any((figure(b, u, t, m) or 0) > mine for mon in side.bench() for m in mon.moves)
+    return any((figure(b, u, t, m) or 0) > mine for mon in party_rest(b, u) if mon.alive() for m in mon.moves)
 
 
 def _self_hit_beats(b, u, t):
@@ -1918,7 +1920,7 @@ def x_reversal(c):
 
 def x_heal_bell(c):
     """Expert_HealBell: -5 unless the user or a benched party member has a status."""
-    if c.u.status or any(m.status for m in c.own.bench()):
+    if c.u.status or any(m.status for m in ai_bench(c.b, c.u)):
         return 0
     return -5
 
@@ -2009,7 +2011,7 @@ def x_stone_axe(c):
     the hit that lays rocks, which asks itself what Basic asks of the
     status move: nothing once rocks are up on the foe's side or against
     its last Pokemon, else as x_hazards."""
-    if c.foe.hazards["rocks"] or not c.foe.bench():
+    if c.foe.hazards["rocks"] or not ai_bench(c.b, c.t):
         return 0
     return x_hazards(c)
 
@@ -2019,7 +2021,7 @@ def x_ceaseless_edge(c):
     the hit that lays a layer, which asks itself what Basic asks of the
     status move: nothing at three layers on the foe's side or against its
     last Pokemon, else as x_hazards."""
-    if c.foe.hazards["spikes"] >= 3 or not c.foe.bench():
+    if c.foe.hazards["spikes"] >= 3 or not ai_bench(c.b, c.t):
         return 0
     return x_hazards(c)
 
@@ -2562,15 +2564,15 @@ def _u_turn(c, check_resist):
     before this is reached)."""
     if check_resist and c.res:
         return -1
-    if not c.own.bench():
+    if not ai_bench(c.b, c.u):
         return 0
     s = 0
     # A super-effective attack of its own makes switching out worse (by type
     # and power, as AI_HasSuperEffectiveMove reads it: attacks only).
-    if _se_moves(c.b, c.u, c.t) and c.roll(75):
+    if _se_on_any(c.b, c.u, c.t) and c.roll(75):
         s -= 2
     # Nobody on the bench hits harder: -2 at 75% and stop.
-    if not _bench_outdamages(c.b, c.own, c.u, c.t) and c.roll(75):
+    if not _bench_outdamages(c.b, c.u, c.t) and c.roll(75):
         return s - 2
     if c.ht > 70:
         if c.roll(75):
@@ -2592,7 +2594,7 @@ def x_u_turn(c):
 
 
 def x_parting_shot(c):
-    if not c.own.bench():
+    if not ai_bench(c.b, c.u):
         return x_status_attack_down(c)
     return _u_turn(c, False)
 
@@ -2865,16 +2867,16 @@ def x_defog(c):
     """Expert_Defog (with the exit expert-2.md's table misses)."""
     own, foe = c.own, c.foe
     s = 0
-    if own.bench() and (any(own.hazards.values()) or getattr(own, "web", 0)):
+    if ai_bench(c.b, c.u) and (any(own.hazards.values()) or getattr(own, "web", 0)):
         s += 2
     foe_haz = any(foe.hazards.values()) or getattr(foe, "web", 0)
     last_roll = False
     if foe.screens["Light Screen"] or foe.screens["Reflect"] or getattr(foe, "aurora_veil", 0):
-        if c.hu <= 30 and not own.bench():
+        if c.hu <= 30 and not ai_bench(c.b, c.u):
             last_roll = True
         else:
             s += 1
-            if not foe.bench():
+            if not ai_bench(c.b, c.t):
                 return s
             if foe_haz and c.roll(50):
                 s -= 1
@@ -2890,7 +2892,7 @@ def x_defog(c):
 def x_trick_room(c):
     """Expert_TrickRoom: nothing in a double battle or for a last Pokemon at
     30% HP or less; slower, +3 at 75%; not slower, -1."""
-    if getattr(c.b, "doubles", False) or (c.hu <= 30 and not c.own.bench()):
+    if getattr(c.b, "doubles", False) or (c.hu <= 30 and not ai_bench(c.b, c.u)):
         return 0
     if not c.slow:
         return -1
@@ -2931,9 +2933,9 @@ def x_healing_wish(c):
     s = 0
     if c.roll(25):
         s += 1
-        if not _se_moves(c.b, c.u, c.t) and c.roll(25):
+        if not _se_on_any(c.b, c.u, c.t) and c.roll(25):
             s += 1
-        if _bench_outdamages(c.b, c.own, c.u, c.t) and c.roll(50):
+        if _bench_outdamages(c.b, c.u, c.t) and c.roll(50):
             s += 1
     if c.hu <= 30 and c.roll(50):
         s += 1
@@ -2970,7 +2972,7 @@ def _spin_clears(c):
     """Rapid Spin's and Mortal Spin's clearing: +2 when the user is bound or
     seeded, or its side has a hazard with a party member left to come in."""
     own = c.own
-    if c.u.bound or c.u.seeded or (own.bench() and (any(own.hazards.values()) or getattr(own, "web", 0))):
+    if c.u.bound or c.u.seeded or (ai_bench(c.b, c.u) and (any(own.hazards.values()) or getattr(own, "web", 0))):
         return 2
     return 0
 
@@ -3173,7 +3175,7 @@ def baton_pass(b, u, t, mv, f):
     below 60% HP, else +1; Protect, -2 after the user's own Protect or
     Detect, else +2; Baton Pass, -2 on the first turn, else up to +3 by
     the first of Attack and Sp. Atk raised."""
-    if not _side(b, u).bench() or f is not None:
+    if not ai_bench(b, u) or f is not None:
         return 0
     if not any(m.effect == "PASS_STATS_AND_STATUS" for m in u.moves) and not chance(b, 68.75):
         return 0
@@ -3268,6 +3270,30 @@ def ally_slot(b, u):
         return None
     idx = side.active2 if side.mons[side.active] is u else side.active
     return side.mons[idx]
+
+
+def party_rest(b, mon):
+    """The rest of mon's own trainer's party, fainted members and one in the
+    other slot included. In a tag battle the two trainers on a side each
+    have a party of their own, which fightsim keeps in one list."""
+    side = _side(b, mon)
+    if side.active2 is None:
+        return [m for m in side.mons if m is not mon]
+    return [m for m in side.mons if m is not mon and m.owner == mon.owner]
+
+
+def ai_bench(b, mon):
+    """AICmd_CountAlivePartyBattlers: who is left behind mon in its own
+    trainer's party. In a double battle the count also skips the place in the
+    party that the Pokemon beside mon has in its own, even beside another
+    trainer, whose party that place is not (vanilla)."""
+    side = _side(b, mon)
+    if side.active2 is None:
+        return side.bench()
+    mate = side.mons[side.active2 if side.mons[side.active] is mon else side.active]
+    party = [m for m in side.mons if m.owner == mon.owner]
+    skipped = [m for m in side.mons if m.owner == mate.owner].index(mate)
+    return [m for i, m in enumerate(party) if m is not mon and i != skipped and m.alive()]
 
 
 def other_foe(b, u, t):
@@ -3548,7 +3574,10 @@ def _p_water(b, x):
 
 
 def _p_grass(b, x):
-    return _raise_rule(b, x, "atk") if x.ability == "Sap Sipper" else -30
+    """Any answer but "it does not have Sap Sipper" goes on to the raise, so
+    an ability Neutralizing Gas or Gastro Acid hides counts as Sap Sipper."""
+    hidden = x.suppressed or x.gas_stash is not None or gas_hidden(b, x)
+    return _raise_rule(b, x, "atk") if hidden or x.ability == "Sap Sipper" else -30
 
 
 def _p_fire(x):
@@ -3761,6 +3790,12 @@ def _se_moves(b, mon, t):
     """The active Pokemon's moves AI_HasSuperEffectiveMove counts (attacks
     only, by ApplyTypeChart's flag)."""
     return [m for m in mon.moves if active_flags(b, mon, m, t)[1]]
+
+
+def _se_on_any(b, mon, t):
+    """AICmd_IfHasSuperEffectiveMove: a super-effective attack on any foe
+    that stands, whichever of them the move is being judged for."""
+    return any(_se_moves(b, mon, x) for x in (fs.foes_of(b, mon) if b.doubles else (t,)))
 
 
 def _any_se_moves(b, mon, t):
