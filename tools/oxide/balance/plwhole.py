@@ -72,19 +72,17 @@ from concurrent.futures import ThreadPoolExecutor
 from . import plthreads  # noqa: F401  (one numpy thread per process, before numpy loads)
 import numpy as np
 
-from ..encounters import alpha
 from . import (calc, data, fightsim as fs, perfectline as pl, plengine, plfast, plfastlearn, plfastpick as pick,
                plgoal3 as goal, plniche, plplan, plrun, plteam, pool)
 
 OUT = os.path.expanduser("~/oxide-trials/whole")
-ORDER = os.path.join(data.ROOT, "docs", "oxide", "encounters", "run-order.json")
+ORDER, FREE = goal.ORDER, goal.FREE
 ROLES = os.path.join(data.ROOT, "docs", "oxide", "trainer-roles.tsv")
 # Prize trainers the roles table does not know: the ones who leave with their
 # split (docs/oxide/expiring-fights.md). Jo and Hank, and Nima and Blaise, are
 # doubles.
 TRAVELLERS = {"TRAINER_DUMMY_155": "Gardenia", "TRAINER_DUMMY_150": "Galactic", "TRAINER_DUMMY_149": "Volkner",
               "TRAINER_DUMMY_158": "Volkner", "TRAINER_DUMMY_165": "Volkner"}
-FREE = "barry_1"            # a loss there costs nothing
 # Gym trainers stand in no list of story fights (Ian left them out of the count
 # of mandatory ones, 2026-10-29). The roles table has all but Eterna's three,
 # whom the flower clock makes the player beat.
@@ -120,7 +118,7 @@ SAFE, WORTH = 0.9, 1.0      # an optional fight less likely won than this, or th
 # hurt and Somnu at the windworks from 1.67 to 1.58, and it gives nothing once
 # a box is nearly empty (2026-12-26).
 HARD = 0.25
-PRICES = 3, 8, 15           # the deaths that buy the first, the second and the third comeback spin
+PRICES = plrun.PRICES
 TRIAL = 10                  # goes that say whether the last six will do
 CLEAN = 0.1                 # and the faints a go it may cost
 MEASURE = {"boss": 24, "ordinary": 12}
@@ -151,26 +149,6 @@ SIMPLE = {"quick": (0.6, 0.2), "careful": (0.5, 0.15), "rehearsed": (0.3, 0.02),
 @functools.lru_cache(maxsize=None)
 def ids():
     return {t["constant"]: i for i, t in data.oxide_trainers().items()}
-
-
-def where(split, constants):
-    """How far along the walk this fight stands: plgoal3.place's rule, for
-    trainers its list does not hold."""
-    own = goal.own_areas(split)
-    lo, hi = (min(o for o, _n in own), max(o for o, _n in own)) if own else (None, None)
-    zo, at, known = goal.zone_order(), [], False
-    for c in constants:
-        h = alpha.trainer_map(data.ROOT, c)
-        z = alpha.zone_of(h) if h else None
-        if z not in zo:
-            continue
-        known = True
-        if own and lo <= int(zo[z]) <= hi:
-            at.append(zo[z])
-            continue
-        same = [o for o, n in own if n.startswith(z)]
-        at.append(min(same) if same else goal.START)
-    return min(at) if at else (goal.START if known else None)
 
 
 @functools.lru_cache(maxsize=None)
@@ -221,7 +199,7 @@ def fights():
         row = dict(row, single=not double, split=split)
         return {"slug": row["slug"], "name": row["name"], "split": split, "role": role, "row": row,
                 "single": not double, "way": way, "section": known.get(constants[0]) or None,
-                "place": where(split, constants)}
+                "place": goal.stands(split, constants)}
     with open(ORDER) as fh:
         order = json.load(fh)["splits"]
     out = []
@@ -309,8 +287,7 @@ def legs():
 
 # ---- the runs' catches ---------------------------------------------------------------------------------------
 
-HOME = "Route 201"           # the place that stands behind a starter
-WILD = ("land", "surf", "old_rod", "good_rod", "super_rod", "honey")
+HOME, ghost = plrun.HOME, plrun.ghost
 Got = collections.namedtuple("Got", "species level split place area slot gender coin cost own")
 Got.__doc__ = """A catch as it goes through the game: the species and level it came at, where, which of its two abilities
 it has, its gender, the coin that settles Wurmple's evolution, and for a trade the area of the Pokemon it cost."""
@@ -321,11 +298,6 @@ COINS = (0, 1, 2, 3)
 def gendered(sp):
     """Whether a line's evolutions ask a gender."""
     return any("MALE" in str(e[0]) for s in family(sp) for e in plteam.mon_data(s).get("evolutions") or [])
-
-
-@functools.lru_cache(maxsize=None)
-def ghost(sp):
-    return "Ghost" in calc.blob()["poks"][plteam.species_name(sp)]["types"]
 
 
 @functools.lru_cache(maxsize=None)
@@ -613,17 +585,17 @@ class Run:
 
     def prize(self, area, sp):
         """A spin's Pokemon, which takes the place of the one that fell."""
-        c, tag, place = self.catches[area], f"whole / {self.number} / {area} / spin", self.reel(area)
+        c, tag, place = self.catches[area], f"whole / {self.number} / {area} / spin", self.reel_place(area)
+        place = next(a for a in plrun.world()[0]["areas"] if a["name"] == place)
         split = c.split or pool.SPLITS[0]
         return Got(sp, plniche.catch_level(sp, split), split, goal.area_place(place), area, goal.ability_slot(tag),
                    fs.rolled_gender(sp, tag) if gendered(sp) else usual(sp),
                    COINS[int(plrun.luck(tag, "coin") * len(COINS))] if flips(sp) else 0, None, None)
 
-    def reel(self, area):
+    def reel_place(self, area):
         """The place whose wild Pokemon a fallen one's reel holds, which for
         a starter is Route 201."""
-        name = HOME if area == next(iter(self.catches)) else area
-        return next(a for a in plrun.world()[0]["areas"] if a["name"] == name)
+        return HOME if area == next(iter(self.catches)) else area
 
     def spin(self, n):
         """The comeback spin (docs/oxide/comeback-spin.md), used the moment
@@ -632,17 +604,11 @@ class Run:
         run has ever caught. A place left empty is passed over."""
         while len(self.spins) < len(PRICES) and self.fallen >= PRICES[len(self.spins)]:
             k, now = len(self.spins), pool.split_index(fights()[n]["split"])
-            ctx = plrun.world()[0]
             known = {plrun.line(c.species) for c in self.catches.values() if self.has(c, n)} | {plrun.line(s[3]) for s in self.spins}
             if self.plain:
                 known |= favourites()
             for area in sorted(self.dead, key=lambda a: plrun.luck(self.number, a, k, "reel")):
-                odds = collections.Counter()
-                for o in self.reel(area)["options"]:
-                    if o.kind in WILD and o.repel is None and not o.requires and ctx["rank"].get(o.split, 99) <= now:
-                        for sp, share in o.shares.items():
-                            if plrun.line(sp) not in known and not ghost(sp):
-                                odds[sp] += share
+                odds = plrun.reel(self.reel_place(area), now, known)
                 if odds:
                     break
             else:
@@ -1383,12 +1349,18 @@ def bury(run, lines, given):
 
 
 def as_the_scorer(run, n):
-    """The run's dead by fight n as plrun rolls them, in place of its own: what
-    the scorer's boxes hold, to set this tool's readings beside the
-    scorer's."""
-    now = pool.split_index(fights()[n]["split"])
-    falls = plrun.fallen(run.number)
-    run.dead = {place: "rolled" for sp, _now, place in plrun.visits(run.number) if falls.get(sp, 99) < now}
+    """The run's dead and its comeback spins by fight n as plrun rolls them, in
+    place of its own: what the scorer's boxes hold, to set this tool's readings
+    beside the scorer's."""
+    now, fate = goal.moment(fights()[n]["row"]), plrun.fallen(run.number)
+    gone = lambda sp: fate.falls.get(sp, now) < now
+    run.dead = {place: "rolled" for sp, _now, place in plrun.visits(run.number) if gone(sp)}
+    for s in fate.spins:
+        if s.came < now:
+            run.catches[s.place] = run.prize(s.place, s.species)
+            run.dead.pop(s.place, None)
+            if gone(s.species):
+                run.dead[s.place] = "rolled"
     run.last = []
 
 

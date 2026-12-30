@@ -190,19 +190,38 @@ def the_choice(st, team, boss_keys, flags):
         with plplan.fork_pool(procs) as pool:
             got.append(pick.play_all(pool, [setup, other], 500, 14))
     check("a comparison does not depend on the number of workers", got[0] == got[1] and len(got[0][1]) == 14)
-    # Items: one Miracle Seed between two, and a count of the rest.
+    # What a walk says each item would have done.
+    ways = lambda *its: [[(k, None)] + [(k, it) for it in its] for k in team]
+    walk = pick._walk_job((setup, ways("Leftovers", "Old Gateau"), range(6)))
+    left, none = (sum(r[i][n] for r in walk for i in range(6)) for n in (1, 2))
+    check("Leftovers are worth something in a fight, and an item that does nothing is not", left > 10 * abs(none),
+          f"{left / 6:.3f} and {none / 6:.3f} a fight")
+    # One Miracle Seed between two, and a count of the rest.
     s = {"split": "Roark", "pokemon": {"a": {}, "b": {}}, "item_stock": {"boosters": {"Grass": "Miracle Seed"}, "Leftovers": 0, "Sitrus Berry": 2,
                                           "Macho Brace": 1}}
     two = pick.Setup(("a", "b"), (("Giga Drain",), ("Giga Drain", "Tackle")), ("Miracle Seed", "Sitrus Berry"), 0)
-    items = {c.held for c in pick._item_changes(s, two)}
-    check("an item another member holds is swapped, and a spare copy is not",
-          items == {("Sitrus Berry", "Sitrus Berry"), ("Macho Brace", "Sitrus Berry"), ("Sitrus Berry", "Miracle Seed"),
-                    ("Miracle Seed", "Macho Brace")}, str(sorted(items)))
+    offered = []
+
+    def given(st, setup, *worths):
+        """The items handed out where a walk says they are worth this much."""
+        def walks(hands):
+            offered[:] = [[it for _k, it in mine] for mine in hands]
+            return [[[w.get(it, 0.0) for _k, it in mine] for w, mine in zip(worths, hands)]] * 3
+        gain, new = pick.weigh_items(st, setup, walks)
+        return round(gain, 3), new.held
+    check("the one booster goes to whom it is worth more, though another holds it",
+          given(s, two, {"Miracle Seed": 0.1, "Sitrus Berry": 0.05}, {"Miracle Seed": 0.3, "Sitrus Berry": 0.05})
+          == (0.2, ("Sitrus Berry", "Miracle Seed")) and offered == [[None, "Miracle Seed", "Sitrus Berry", "Macho Brace"]] * 2, str(offered))
+    check("both hold the item there are two of, and one worth no more than another is left alone",
+          given(s, two, {"Sitrus Berry": 0.2}, {"Sitrus Berry": 0.2}) == (0.2, ("Sitrus Berry", "Sitrus Berry"))
+          and given(s, two, {"Miracle Seed": 0.1, "Macho Brace": 0.101}, {"Sitrus Berry": 0.1}) == (0.0, two.held))
+    check("what only does harm is not held", given(s, two, {"Miracle Seed": -0.1, "Sitrus Berry": -0.1, "Macho Brace": -0.1}, {"Sitrus Berry": 0.1})
+          == (0.1, (None, "Sitrus Berry")))
     s["pokemon"] = {"a": {"evolved_with": ["ITEM_MIRACLE_SEED"]}, "b": {}}
     s["item_stock"]["copies"] = {"Miracle Seed": 1, "Meadow Plate": 1}
-    items = {it for c in pick._item_changes(s, two._replace(held=("Meadow Plate", None))) for it in c.held}
+    given(s, two._replace(held=("Meadow Plate", None)), {}, {})
     check("an item a member evolved holding is not offered again, the type's next one is",
-          items == {"Meadow Plate", "Sitrus Berry", "Macho Brace", None}, str(items))
+          offered == [[None, "Meadow Plate", "Sitrus Berry", "Macho Brace"]] * 2, str(offered))
     s = {"moves": {}, "copies": {"ITEM_TM06": 1}, "pokemon": {k: {"by_machine": {"Toxic": "ITEM_TM06"}} for k in "ab"}}
     one = pick.Setup(("a", "b"), (("Toxic",), ("Tackle",)), (None, None), 0)
     check("one copy of a TM goes to one member", not pick.too_many(s, one)
@@ -270,7 +289,7 @@ def a_whole_reading(st, team, boss_keys, flags):
     same = "winner_keys moves items lead real unlucky each tm_prices".split()
     check("a whole reading does not depend on the number of workers", [got[0][k] for k in same] == [got[1][k] for k in same]
           and len(got[0]["each"]["real"]) == 6, f"{got[0]['real']['won']:.0%} won")
-    check("its workers are replaced once a practice has left them large", rooms == [None, plplan.ROOM] * 4, str(rooms))
+    check("its workers are replaced once a practice has left them large", rooms == [None, None, plplan.ROOM] * 4, str(rooms))
     kept = [k for k in same if k != "tm_prices"]
     (a, said), (b, warned) = again
     check("the last reading's player stands as it is, on a fight that has not changed, and reads the same",

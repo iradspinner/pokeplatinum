@@ -11,9 +11,13 @@ routine by routine from the decomp, with a test for each; where the AI's
 scores tie, it picks at random, as the game does. Damage comes from the
 damage calculator with Oxide's move numbers. Every chance (a crit, a
 secondary status, a miss, a full paralysis) is rolled at the game's real
-odds. The player uses no items in battle. Held items come from what the run
-can have by then: a type booster for a member's main attack, then Leftovers
-or a Sitrus Berry while copies last.
+odds. The player uses no items in battle. Its Pokemon hold what the run can have
+by then. A six starts with a type booster for a member's main attack, then
+Leftovers or a Sitrus Berry while copies last, and the tuning tries every other
+held item and Berry on it (Ian, 2026-12-29: "All held items and Berries"). One that
+is used up comes back after the battle, as in the game. The Destiny Knot, Leppa
+Berry, Mental Herb and Ring Target are left out, because the simulator plays none
+of them.
 
 **The player.** Since 2026-12-24 a boss is read by the fast search (Ian:
 "switch over and land it", after ten bosses read both ways: 96.9% won against
@@ -65,6 +69,14 @@ Scheduled). For a boss the scorer picks its own six and moves from the box:
   promising sets play whole fights against the set as it stands. A change stays
   only if it wins more on dice that had no say in choosing it. No rule says to
   heal or to lead with anything.
+- Held items are weighed all at once, since a run has up to 130 kinds. In 24 of
+  the six's own fights, each turn is played once more for every item the Pokemon
+  out could hold, and the position it leaves is compared with the same turn holding
+  nothing. Those worths add up over the fight, and the six take the items that come
+  to the most together, one of each unless the run has more. The new items stay
+  unless 48 whole fights say they cost more than the turns promise. On five of six
+  bosses tried this ordered the items about as well as 48 fights with each one do;
+  in the sixth, an easy fight, no item mattered.
 - Each single-use TM the six spends gets a price: how much worse the fight goes
   without it.
 
@@ -87,10 +99,16 @@ rolls the runs (Ian, 2026-12-25; [the study](https://claude.ai/artifact/FSzCneGs
   the other half it plans: it takes the table, hour or repel that adds most to
   its answers for this split's bosses and the next two. Each run also has
   tastes of its own.
-- Pokemon die. Each split takes its share of the box, 47 by the League, near
-  Ian's target of 50 by the credits, drawn from the stronger half of the
-  living. One that falls in a split still fights there and is gone from the
-  next.
+- Pokemon die, 47 by the League, near Ian's target of 50 by the credits, a
+  set number a split. Since 2026-12-29 (Ian;
+  [the study](https://claude.ai/artifact/6teiXmykgp9yhvkm7vSND7)) half of a
+  split's deaths take a Pokemon the player would bring to its bosses, by how
+  often each is in a good six on paper, and half take anyone alive. Each death
+  happens in one of the split's required fights, a boss taking ten times what
+  another trainer does, and the Pokemon is gone from the next fight on.
+- The third, the eighth and the fifteenth death each buy a comeback spin
+  (`comeback-spin.md`), whose Pokemon comes from the place of one that fell and
+  goes by that place's name, "Route 205, comeback spin 2".
 - The three runs read are picked out of 5,000 to sit together as close to the
   average run as three can, at every boss.
 
@@ -99,9 +117,10 @@ so both stay put when a team or a table changes and a before and after are on
 the same boxes. After a big change to the encounters or the teams,
 `python3 -m tools.oxide.balance.plrun --check` says how far the three have
 drifted, and `--survey --pick` starts again (ten minutes), which puts every
-reading on a new scale. `--count 5` picks five. No reading from before this
-landed can be set beside a later one. `OXIDE_NO_DEATHS=1` in front of a command
-reads with every catch alive.
+reading on a new scale. `--count 5` picks five. The scale moved on 2026-12-25,
+with these runs, and on 2026-12-29, with who falls and when: no reading from
+before either can be set beside a later one. `OXIDE_NO_DEATHS=1` in front of a
+command reads with every catch alive and no spins.
 
 A boss's box also offers
 each pre-evolution held back wherever holding it reaches a move sooner than
@@ -116,8 +135,13 @@ member that would need a TM another has taken plays a version without it. A
 tutor teaches each of its moves once a run, so since 2026-12-28 (Ian, on a
 card) a tutor's move belongs to the first catch a boss's six taught it to, and
 no other catch has it in that run. Stones and TMs are still counted within one
-fight, as though the run had saved them for it, and any older level-up move may
-be learned again at no cost.
+fight, as though the run had saved them for it, and so are moves: any level-up
+move learned since the catch is free, as though the player had kept the right
+ones. Ian left it so on 2026-12-29 ("Leave moves free"), after it was measured:
+with each Pokemon keeping the moves of its last fight and paying a Heart Scale
+for an older one, a player who plans the run loses about 0.06 more Pokemon a
+fight, so a reading is that much too easy on average, and one boss can be
+further off (findings log, 2026-12-28).
 
 Since 2026-12-25 each catch has one of its two regular abilities at random,
 rolled once a run and kept as it evolves, as in the game (Ian). A run has one
@@ -149,7 +173,8 @@ whole and the fallen stay down. PP comes back only from the run's 18 Ethers and
 Elixirs. Held items and the lead may change, and a single-use TM may be written
 over a move, which is then gone. A member may walk in already poisoned or burned,
 which the picker tries for Guts, Poison Heal and the like and for anyone with
-Facade. Berries are left as they are until they are looked at.
+Facade. Held items come back after each fight, Berries too, and the Leppa Berry is
+left as it is until it is looked at.
 
 Winning a door is worth the odds of finishing with whoever is left standing, so
 the player spends a Pokemon on Aaron only where that costs Cynthia little. Those

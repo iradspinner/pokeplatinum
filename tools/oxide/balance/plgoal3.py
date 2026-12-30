@@ -25,13 +25,16 @@ The boxes (Ian's answer 3 of 2026-09-30, a spread of rolled boxes): three
 runs through the whole game (Ian, 2026-10-15), so a catch is the same
 Pokemon at every fight. plrun rolls them (Ian, 2026-12-25): each place is
 caught at once, as soon as anything there can be, by a player who plans for
-the bosses ahead at half the places, and each split takes its share of the
-box, 47 by the League. Ian cut five boxes to three on 2026-10-07 and kept
-three on 2026-12-25, now that they are picked to stand for the average run;
+the bosses ahead at half the places, and 47 of its Pokemon fall by the
+League, each in one of the fights it has to win, with three comeback spins on
+the way (plrun, "The fallen", Ian, 2026-12-29). Ian cut five boxes to three on
+2026-10-07 and kept three on 2026-12-25, now that they are picked to stand for
+the average run;
 the count is how many runs plrun --pick picks. Until 2026-12-25 the boxes
 were seeds 1 to 3 of a simpler roll, every catch alive, so no reading from
-before can be set beside a later one. OXIDE_NO_DEATHS=1 keeps every catch
-alive. Box k's starter is the starter list's k-th (Turtwig, Scorbunny,
+before can be set beside a later one, and neither can one from before
+2026-12-29, when who falls, and when, changed. OXIDE_NO_DEATHS=1 keeps every
+catch alive, with no spins. Box k's starter is the starter list's k-th (Turtwig, Scorbunny,
 Piplup), so every rival team is met by one box. A fight that closes its split (and each Elite Four
 fight) takes the run's catches by the split's end; any other takes only
 the catches made before it in walking order (the encounter sidecar's
@@ -107,11 +110,11 @@ cap. Never above the split's cap. A boss fights.json marks no_own_cap is
 read at its split's cap, whatever its ace: Mars 3 and Jupiter 2, and the
 four officers on Mt. Coronet after them, all met at 65 (Ian, 2026-12-22).
 
-The items: what the run holds by the end of the fight's split
-(fightsim.player_items): type boosters, Leftovers and Sitrus Berries.
-Element 7's held items are never given to the player's six (Ian,
-2026-10-07: no held-item try for this reading), so late bosses read
-slightly hard.
+The items: what the run can have by the end of the fight's split
+(run_items). A six starts from the type boosters, Leftovers and Sitrus Berries
+of fightsim.player_items, and the tuning tries every other held item and Berry
+on it (Ian, 2026-12-29: "All held items and Berries"; until then none of
+element 7's was given to the player's six, by his word of 2026-10-07).
 
 The readings: a boss's six, its moves, items and lead by the fast search on
 each box (plfastpick.search), then 75 fights at real odds and 25 very
@@ -160,7 +163,7 @@ encounter_model.repo_root = lambda: data.ROOT
 OUT = os.path.expanduser("~/oxide-trials/goal3")
 SEEDS = tuple(range(1, len(plrun.saved()["picked"]) + 1))
 # Whether the boxes lose Pokemon as the run goes on (Ian, 2026-12-25).
-# OXIDE_NO_DEATHS=1 reads on boxes where every catch lives.
+# OXIDE_NO_DEATHS=1 reads on boxes where every catch lives, with no spins.
 DEATHS = not os.environ.get("OXIDE_NO_DEATHS")
 # The planned-box sample (Ian, 2026-10-15): a fourth box, the Box sim's
 # planning player's, read once on these fights beside the random boxes.
@@ -175,8 +178,10 @@ ACE = "Ace Trainers"
 CLOSES = set(pool.CLOSING.values()) | set(fs.ELITE_FOUR_CAPS)
 
 # gives: for a trade, the Catch it costs; its place's own catch goes too.
-# falls: the split it falls in, None for one that lives to the end.
-Catch = collections.namedtuple("Catch", "species split place area gives falls", defaults=(None, None))
+# falls: the fight it falls in, as its number in must_fight, None for one that
+# lives to the end.
+# came: for a Pokemon from a comeback spin, the fight after which it came.
+Catch = collections.namedtuple("Catch", "species split place area gives falls came", defaults=(None, None, None))
 
 
 # ---- the fights -------------------------------------------------------------------------------------------
@@ -276,11 +281,16 @@ def place(slug):
     Coronet Peak), else the split's start (START). None where no map is
     known."""
     f = next(x for x in all_rows() if x["slug"] == slug)
-    own = own_areas(f["split"])
+    return stands(f["split"], [t["constant"] for t in trainers_of(f)])
+
+
+def stands(split, constants):
+    """The same, for any trainers of this split."""
+    own = own_areas(split)
     lo, hi = (min(o for o, _n in own), max(o for o, _n in own)) if own else (None, None)
     zo, at, known = zone_order(), [], False
-    for t in trainers_of(f):
-        h = alpha.trainer_map(data.ROOT, t["constant"])
+    for c in constants:
+        h = alpha.trainer_map(data.ROOT, c)
         z = alpha.zone_of(h) if h else None
         if z not in zo:
             continue
@@ -361,6 +371,59 @@ def play_order():
     return tuple(f["slug"] for f in seq)
 
 
+# ---- the fights nobody walks past ---------------------------------------------------------------------------
+
+# The fights a run has to win, in the order it meets them, so that the box a
+# fight is read on has lost those who fell in the fights before it.
+ORDER = os.path.join(data.ROOT, "docs", "oxide", "encounters", "run-order.json")
+FREE = "barry_1"            # the one battle a run can lose, with nothing at stake
+# split: its number. boss: its slug, None for an ordinary trainer. ids: its
+# trainers. place and closes: what cut goes by.
+Fight = collections.namedtuple("Fight", "split boss ids place closes")
+
+
+@functools.lru_cache(maxsize=None)
+def must_fight():
+    """[Fight]: the required fights of docs/oxide/encounters/run-order.json.
+    Both ways up Mt. Coronet are listed, though a run climbs only one."""
+    ids = {t["constant"]: i for i, t in data.oxide_trainers().items()}
+    rows, out = {r["slug"]: r for r in all_rows()}, []
+    with open(ORDER) as fh:
+        order = json.load(fh)["splits"]
+    for s in order:
+        for f in s["fights"]:
+            if f.get("optional") or f.get("boss") == FREE:
+                continue
+            if "boss" in f:
+                r = rows[f["boss"]]
+                out.append(Fight(pool.split_index(s["split"]), r["slug"], tuple(r["ids"]), place(r["slug"]), closes(r)))
+            else:
+                out.append(Fight(pool.split_index(s["split"]), None, tuple(ids[c] for c in f["trainers"]),
+                                 stands(s["split"], f["trainers"]), False))
+    return tuple(out)
+
+
+@functools.lru_cache(maxsize=None)
+def by_then(split, at):
+    """The number of the first required fight of this split that stands at
+    this place or past it, or of the next split's first where none does or
+    the place is not known."""
+    at = float("inf") if at is None else at
+    mine = [(n, x) for n, x in enumerate(must_fight()) if x.split == split]
+    return next((n for n, x in mine if x.place is None or x.place >= at), mine[-1][0] + 1)
+
+
+@functools.lru_cache(maxsize=None)
+def _moment(split, ids, at):
+    n = next((n for n, x in enumerate(must_fight()) if set(x.ids) & set(ids)), None)
+    return n if n is not None else by_then(split, at)
+
+
+def moment(f):
+    """How many required fights a run has behind it as it meets this one."""
+    return _moment(pool.split_index(f["split"]), tuple(f["ids"]), place(f["slug"]))
+
+
 # ---- the boxes ----------------------------------------------------------------------------------------------
 
 # A run is rolled over every capture area of the game, the last split's.
@@ -379,19 +442,26 @@ def run_of(seed):
 
 def run_from(run):
     """[Catch] of one of plrun's runs, with what the traders offer beside
-    each place's own catch and the split each Pokemon falls in."""
-    ctx = pboxes.context(LAST)
-    rank, areas, falls = ctx["rank"], {a["name"]: a for a in ctx["areas"]}, plrun.fallen(run)
-    split_of = lambda i: None if i is None else pool.SPLITS[i]
+    each place's own catch, the fight each Pokemon falls in, and last the
+    Pokemon the comeback spins brought. A spun one is kept apart from the one
+    that fell, whose place it came from: a Capsule spent on the dead one is
+    not spent on it."""
+    ctx, fate = pboxes.context(LAST), plrun.fallen(run)
+    rank, areas = ctx["rank"], {a["name"]: a for a in ctx["areas"]}
     caught = []
     for sp, now, name in plrun.visits(run):
+        falls = fate.falls.get(sp)
         if now is None:
-            caught.append(Catch(sp, None, None, name, falls=split_of(falls.get(sp))))
+            caught.append(Catch(sp, None, None, name, falls=falls))
             continue
-        place_, own = area_place(areas[name]), split_of(falls.get(sp))
-        offers = trade_offers(areas[name], now, rank, caught, own)
-        caught.append(Catch(sp, pool.SPLITS[now], place_, name, falls=own))
+        offers = trade_offers(areas[name], now, rank, caught, falls)
+        caught.append(Catch(sp, pool.SPLITS[now], area_place(areas[name]), name, falls=falls))
         caught += offers
+    split, first = {name: now or 0 for _sp, now, name in plrun.visits(run)}, caught[0].area
+    for k, s in enumerate(fate.spins, 1):
+        caught.append(Catch(s.species, pool.SPLITS[split[s.place]], None,
+                            f"{plrun.HOME if s.place == first else s.place}, comeback spin {k}",
+                            falls=fate.falls.get(s.species), came=s.came))
     return tuple(caught)
 
 
@@ -402,12 +472,12 @@ def trade_offers(area, now, rank, caught, falls):
     back. Nothing is added to the box the later areas are rolled against, so
     an offer changes no roll. The place gives the run one Pokemon either way,
     so what the trader gives falls when the place's own catch does."""
-    out = []
+    out, here = [], by_then(now, area_place(area))
     for o in area["options"]:
         if not o.requires or o.repel is not None or rank.get(o.split, 99) > now:
             continue
         cost = next((c for c in caught if c.species == o.requires and not c.gives
-                     and (c.falls is None or rank[c.falls] >= now)), None)
+                     and (c.falls is None or c.falls >= here)), None)
         if cost:
             have = {plrun.line(c.species) for c in caught if not c.gives}
             out += [Catch(sp, pool.SPLITS[now], area_place(area), area["name"], cost, falls)
@@ -445,15 +515,21 @@ def planned(split):
 
 
 def cut(caught, f):
-    """The catches a run has made by this fight, less those that fell in an
-    earlier split (the module's rules)."""
-    at, rank = place(f["slug"]), pboxes.context(f["split"])["rank"]
-    if DEATHS:
-        caught = [c for c in caught if c.falls is None or rank[c.falls] >= rank[f["split"]]]
-    if closes(f) or at is None:
-        return list(caught)
-    return [c for c in caught
-            if c.split is None or rank[c.split] < rank[f["split"]] or (c.place is not None and c.place <= at)]
+    """The catches a run has made by this fight, less those that fell in the
+    fights before it, with those its comeback spins had brought (the module's
+    rules)."""
+    at, split, n = place(f["slug"]), pool.split_index(f["split"]), moment(f)
+    if not DEATHS:
+        return [c for c in caught if c.came is None and made(c.split, c.place, split, at, closes(f))]
+    return [c for c in caught if (c.falls is None or c.falls >= n)
+            and (made(c.split, c.place, split, at, closes(f)) if c.came is None else c.came < n)]
+
+
+def made(split, place_, now, at, closing):
+    """Whether a catch of this split and place is made by a fight of split
+    number `now` that stands at `at`, or closes its split."""
+    n = -1 if split is None else pool.split_index(split)
+    return n < now or (n == now and (closing or at is None or (place_ is not None and place_ <= at)))
 
 
 @functools.lru_cache(maxsize=None)
@@ -1016,6 +1092,16 @@ def first_box_model(run, slug, seed):
         return json.load(fh).get("model")
 
 
+@functools.lru_cache(maxsize=None)
+def run_items(split):
+    """What a six can hold by the split's end: fightsim.player_items, which a
+    six starts from, and under "every" {item: copies} of each held item and
+    Berry the player can have (Ian, 2026-12-29: "All held items and Berries"),
+    but for the few the simulator does not play."""
+    from ..encounters import helditems
+    return dict(fs.player_items(split), every=helditems.played(helditems.stock(split)))
+
+
 def with_copies(stock, split):
     """The run's items, the copies it has of each type booster counted in
     (fightsim.boosters_for)."""
@@ -1068,7 +1154,7 @@ def setup(run, slug, seed, spares=True, start=None):
     built = box(caught, f, lvl, seed, hist, holds=f["kind"] != ACE, also=[u for us in also.values() for u in us], later=later)
     if start:
         built["records"] = leaves_open(built["records"], later, f, lvl, seed)
-    stock = fs.player_items(f["split"])
+    stock = run_items(f["split"])
     if f["kind"] != ACE and spares:
         st, keys, boss_keys, _flags = fight_state(key, built["records"], stock, v, slug, f["split"])
         built["records"] = with_spares(st, keys, boss_keys, built["records"])
@@ -1160,7 +1246,7 @@ def read_box(run, slug, seed, procs, old=False, alone=False, in_c=True, start=No
     result = {"fight": f["name"], "slug": slug, "kind": f["kind"], "split": split, "seed": seed, "run": run,
               "starter": whole[0].species, "trainer": trainer["constant"], "key": key, "level": lvl,
               "place": place(slug), "box": [f"{r['label']} ({r['area']})" for r in recs],
-              "left_out": len(whole) - len(s["caught"]), "items": stock,
+              "left_out": len(whole) - len(s["caught"]), "items": {k: v for k, v in stock.items() if k != "every"},
               "foes": [f"{st['pokemon'][k]['species']} {st['pokemon'][k]['level']}" for k in boss_keys],
               "offered": [r["label"] for r in recs if r["held"]], "ruled_out": s["built"]["ruled_out"],
               "history_from": s["hist_from"]}
@@ -1177,8 +1263,16 @@ def read_box(run, slug, seed, procs, old=False, alone=False, in_c=True, start=No
             last = earlier(start, slug, seed, st, keys, recs, len(boss_keys))
             if not last:
                 print(f"  {start} left no player this box can still field", flush=True)
-        got = plfastpick.search(st, keys, boss_keys, flags, procs=procs, out_dir=out_dir, seed=dice, in_c=in_c, last=last)
-        win, rows = got["winner_keys"], got.pop("rows")
+
+        def again(wants):
+            calc.remember(side=procs)                # the race's workers are gone, and the tuning's not started
+            try:
+                return fight_state(key, [dict(recs[keys.index(k)], holds=it) for k, it in wants], stock, v, slug, split)
+            finally:
+                calc.remember(False)
+        got = plfastpick.search(st, keys, boss_keys, flags, procs=procs, out_dir=out_dir, seed=dice, in_c=in_c, last=last,
+                                again=again)
+        win, rows, st = got["winner_keys"], got.pop("rows"), got.pop("state")
         got.pop("minutes")
         result.update(got, how=FAST, faints_to=plteam.losing_enemies(rows), fainted=plstudy.fainted(rows),
                       chosen=uses(st, win, f, lvl, got["setup"]["moves"]),

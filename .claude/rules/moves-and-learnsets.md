@@ -26,6 +26,15 @@ overlooked, fine or a dud.
   `docs/oxide/kaizo-comparison.md` lists.
 - Setup stays expensive, for moves added later too: every stat-raising setup
   move at 1 to 3 PP, the stat-lowering status moves at 3 to 6.
+- **Ask Ian by name before giving a Pokemon the player can have a move that
+  raises offense and Speed together, or gives +3 or more** (Ian, 2026-12-29), or
+  before giving it one earlier: Shift Gear, Shell Smash, Dragon Dance, Quiver
+  Dance, Victory Dance, Fillet Away, Clangorous Soul, Tidy Up, Belly Drum,
+  Geomancy, and any like them. Name the Pokemon, the level and the split, never
+  as one line in a longer list. Why: they "kind of break the game" on the wrong
+  Pokemon, even at 1 PP, and Shift Gear reached Metagross as one of 117 moves
+  approved at once. He chose this over a landing check, so nothing else stops
+  one. Who has them now: [the report](https://claude.ai/artifact/7LRYCN5DB9B3QH2wsfgbhy).
 - Sleep moves, powders, Thunder Wave, Dark Void and Swagger keep their
   Generation 4 accuracy.
 - The reworks of 2026-10-06 stand: the rampage moves last one turn with recoil,

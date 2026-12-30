@@ -210,8 +210,27 @@ class Walk:
                                          (space, x, z - 1)) if t in self.region}
 
 
+def _soil(ev):
+    """[(patch number, x, z)] of a map's Berry soil: the object's one datum is
+    its place in berry_init.h's list, which says what grows there. With no
+    datum it is the first."""
+    return [((o.get("data") or [0])[0], o["x"], o["z"]) for o in ev.get("object_events", [])
+            if o.get("graphics_id") == "OBJ_EVENT_GFX_BERRY_SOIL"]
+
+
+@functools.lru_cache(maxsize=None)
+def soil_spots():
+    """{("soil", patch number): [map]} for every Berry tree on a map."""
+    out = collections.defaultdict(list)
+    for header in bsplits.headers():
+        for patch, _x, _z in _soil(_events(header) or {}):
+            out[("soil", patch)].append(header)
+    return out
+
+
 def _spots(walk):
-    """{pickup flag number, or trainer constant: [(map, node)]}."""
+    """{pickup flag number, trainer constant, or ("soil", patch number):
+    [(map, node)]}."""
     flags, out = bsplits.flag_values(), collections.defaultdict(list)
     for header, space in walk.space.items():
         ev = _events(header)
@@ -226,12 +245,15 @@ def _spots(walk):
             if b.get("type") == bsplits.BG_HIDDEN_ITEM and isinstance(b.get("script"), int):
                 key = flags["HIDDEN_ITEM_FLAGS_START"] + b["script"] - bsplits.HIDDEN_ITEM_SCRIPT
                 out[key].append((header, (space, b["x"], b["z"])))
+        for patch, x, z in _soil(ev):
+            out[("soil", patch)].append((header, (space, x, z)))
     return out
 
 
 @functools.lru_cache(maxsize=None)
 def needs_of():
-    """{pickup flag number, or trainer constant: the moves to show for it}.
+    """{pickup flag number, trainer constant, or ("soil", patch number): the
+    moves to show for it}.
 
     A player on a map has the moves its split gives (field_move_splits), and
     whatever the walk needs to get there at all. The item then needs the

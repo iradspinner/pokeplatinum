@@ -459,7 +459,8 @@ def trade_checks(by):
                 continue
             seen.add((name(c), name(c.gives)))
             before = [x for x in run[:i] if not x.gives]
-            if c.gives not in before or index[c.gives.falls or "League"] < index[c.split] \
+            here = g.by_then(index[c.split], c.place)
+            if c.gives not in before or (c.gives.falls is not None and c.gives.falls < here) \
                     or g.plrun.line(c.species) in {g.plrun.line(x.species) for x in before}:
                 bad.append(f"run {s} {name(c)}")
     out.append(("a run is offered a trade where it holds, alive, what the trader asks for: Chatot, Suicune, Meloetta",
@@ -653,6 +654,79 @@ def once_a_run_checks(by):
                 f"{sorted(knows(after) - levels)}, by level {sorted(levels)}"))
     out.append(("and one a later six of the last run needs is kept for it",
                 {r["catch"] for r in later if tutor(r, m)} == {who["catch"]}, str({r["catch"] for r in later if tutor(r, m)})))
+    return out
+
+
+def held_item_checks(by):
+    """A six may hold anything the run has by then, Berries too (Ian, card,
+    2026-12-29). Until then the readings handed out a type booster of each
+    type, Leftovers, Sitrus Berries and the Macho Brace, and nothing else."""
+    out = []
+    short = {s: collections.Counter({**{it: 1 for it in fs.player_items(s)["boosters"].values()},
+                                     **{it: n for it, n in fs.player_items(s).items() if n and it != "boosters"}}) for s in g.pool.SPLITS}
+    full = {s: g.run_items(s)["every"] for s in g.pool.SPLITS}
+    out.append(("a run can hold all the scorer's rule hands out and more, and nothing the simulator does not play",
+                all(n <= full[s].get(it, 0) for s in short for it, n in short[s].items())
+                and len(full["Gardenia"]) > 15 and len(full["League"]) > 120
+                and "Leppa Berry" not in full["League"] and full["Gardenia"].get("Eviolite", 0) <= full["League"]["Eviolite"] == 1,
+                f"{len(full['Gardenia'])} kinds at Gardenia, {len(full['League'])} at the League"))
+
+    f = by["candice"]
+    key, v, _t = g.met(f, "SPECIES_TURTWIG")
+    recs = g.box(g.cut(g.roll("Candice", 1), f), f, 53, 1)["records"]
+    grows = next(r for r in recs if g.calc.can_evolve().get(r["species"]) and not r["swapped"])
+    weak = next(r for r in recs if r["catch"] != grows["catch"] and not r["swapped"]
+                and fs.effectiveness(g.calc.blob(), "Rock", g.calc.blob()["poks"][r["species"]]["types"]) > 1)
+    some = [r for r in recs if r["catch"] in (grows["catch"], weak["catch"])]
+    stock = dict(g.run_items("Candice"), every={"Eviolite": 1, "Charti Berry": 1, "Occa Berry": 1, "Sitrus Berry": 99, "Leftovers": 1,
+                                                "Magnet": 1, "Zap Plate": 1})
+    make = lambda rs: g.fight_state(key, rs, stock, v, "candice", "Candice")
+    st, keys, bk, _fl = make(some)
+    types = {fs.move(m).type for e in bk for m in st["moves"][e] if fs.move(m).damaging()}
+    if "Rock" not in types:
+        st["moves"][bk[0]] = [*st["moves"][bk[0]], "Rock Slide"]
+    at = lambda r: next(k for k, x in st["pokemon"].items() if "#" not in k and x.get("catch") == r["catch"]
+                        and x["path"] == r["path"] and bool(x["swapped"]) == bool(r["swapped"]))
+    pair = pick.Setup((at(grows), at(weak)), (tuple(grows["moves"][:4]), tuple(weak["moves"][:4])), ("Sitrus Berry", None), 0)
+    asked = []
+
+    def again(wants):
+        asked.extend(wants)
+        return make([dict(some[keys.index(k)], holds=it) for k, it in wants])
+    new, bk2, _fl2, [six] = pick.fitted(st, bk, [pair], again)
+    same = all(st["rows"][w, pair.team[0], d]["moves"] == r["moves"] for (w, a, d), r in new["rows"].items()
+               if a == six.team[0] and d in bk)
+    out.append(("a six's members are rowed again for each item only their rows can count, and as before without one",
+                bk2 == bk and same and {(pair.team[0], "Eviolite"), (pair.team[1], "Charti Berry")} <= set(asked)
+                and ("Fire" in types or not any(it == "Occa Berry" for _k, it in asked)), str(sorted({it for _k, it in asked if it}))))
+    wears = pick.wear(new, six, ("Eviolite", "Leftovers"))
+    e = bk[0]
+    w = next(w for w, a, d in new["rows"] if (a, d) == (e, six.team[0]))
+    hits = lambda k: {m: sum(r["rolls"]) for m, r in new["rows"][w, e, k]["moves"].items() if "rolls" in r}
+    bare, shield = hits(six.team[0]), hits(wears.team[0])
+    out.append(("an Eviolite's holder stands under rows that take a third less, and goes back without it",
+                wears.team[0] != six.team[0] and wears.team[1] == six.team[1] and pick.wear(new, wears, six.held) == six
+                and any(bare.values()) and all(0.6 < shield[m] / bare[m] < 0.75 for m in bare if bare[m] > 200),
+                f"{bare} against {shield}"))
+    hands = pick._hands(new, six, pick.in_stock(new["item_stock"], [new["pokemon"][k] for k in six.team]))
+    out.append(("the tuning weighs each on whom it can help, under the key its rows are at",
+                hands[0]["Eviolite"] == (wears.team[0], "Eviolite") and hands[0]["Leftovers"] == (six.team[0], "Leftovers")
+                and {"Leftovers", "Sitrus Berry", "Charti Berry"} <= set(hands[1])
+                and ("Eviolite" in hands[1]) == g.calc.can_evolve().get(weak["species"], False), str([sorted(h) for h in hands])))
+    other = pick.plteam.twin(new, wears.team[0])
+    if other:
+        out.append(("its other ability comes with the same item on", new["pokemon"][other].get("holds") == "Eviolite", ""))
+
+    # One of each: two Electric attackers take the Magnet and the Zap Plate,
+    # a third goes without, and a booster evolved with is gone.
+    zap = {"split": "Candice", "pokemon": {k: {} for k in "abc"}, "item_stock": {"every": {"Magnet": 1, "Zap Plate": 1}}}
+    three = pick.Setup(tuple("abc"), (("Thunderbolt",),) * 3, ("Magnet", None, None), 0)
+    given = lambda st, *worth: pick.weigh_items(st, three, lambda hands: [[[0.0] + [w] * (len(h) - 1) for w, h in zip(worth, hands)]] * 2)[1].held
+    spent = dict(zap, pokemon={"a": {"evolved_with": ["ITEM_MAGNET"]}, "b": {}, "c": {}})
+    got = [given(zap, 0.3, 0.2, 0.1), given(zap, 0.1, 0.2, 0.3), given(spent, 0.1, 0.2, 0.3)]
+    out.append(("every booster of a type is there to hold, once each, less one spent evolving",
+                got == [("Magnet", "Zap Plate", None), (None, "Magnet", "Zap Plate"), (None, None, "Zap Plate")]
+                and not pick.has_items(spent, three) and pick.has_items(zap, three), str(got)))
     return out
 
 
@@ -1250,7 +1324,12 @@ def main():
                     p["mars_2"] == g.START and p["saturn_2"] == g.START and p["mars_1"] not in (None, g.START)
                     and p["galactic_grunt_mt_coronet_6f"] >= min(o for o, _n in g.own_areas("Galactic")), str(p)))
 
-    size = {k: len(g.cut(g.roll(by[k]["split"], 1), by[k])) for k in ("dahlia", "maylene", "argenta", "byron")}
+    # Counted with everyone alive, since some fall on the way from the one to the other.
+    g.DEATHS = False
+    try:
+        size = {k: len(g.cut(g.roll(by[k]["split"], 1), by[k])) for k in ("dahlia", "maylene", "argenta", "byron")}
+    finally:
+        g.DEATHS = True
     results.append(("a fight just past its split's last catches has them all (Dahlia, Argenta)",
                     size["dahlia"] == size["maylene"] and size["argenta"] == size["byron"], str(size)))
 
@@ -1264,10 +1343,13 @@ def main():
     rank = g.pboxes.context("Gardenia")["rank"]
     obeys = all(c.split is None or rank[c.split] < rank["Gardenia"] or (c.place is not None and c.place <= 20)
                 for c in mars)
-    fell = {c for c in whole if c.falls == "Roark"}
-    results.append(("Mars 1's box is Gardenia's cut at Valley Windworks, less those who fell in Roark's split",
-                    set(gardenia) == set(whole) - fell and len(fell) == 3 and obeys
-                    and set(mars) < set(gardenia) and (whole[0] in mars or whole[0] in fell),
+    n = {k: g.moment(by[k]) for k in ("mars_1", "gardenia")}
+    fell = {k: {c for c in whole if c.falls is not None and c.falls < at} for k, at in n.items()}
+    spun = {k: {c for c in whole if c.came is not None and c.came >= at} for k, at in n.items()}
+    results.append(("Mars 1's box is Gardenia's cut at Valley Windworks, each less those who had fallen",
+                    set(gardenia) == set(whole) - fell["gardenia"] - spun["gardenia"] and obeys
+                    and 3 <= len(fell["mars_1"]) <= len(fell["gardenia"]) <= 6 and not fell["mars_1"] & set(mars)
+                    and (whole[0] in mars or whole[0] in fell["mars_1"]),
                     f"{len(mars)} of {len(whole)}: {', '.join(c.species[8:].title() for c in mars)}"))
     recs = g.records(mars, by["mars_1"], 19, 1)
     results.append(("a box's members stand at the fight's level, each with a gender and a move pool",
@@ -1287,7 +1369,8 @@ def main():
                     clash.append(f"seed {s} {c.area}: {seen[at]} and {c.species} ({f['slug']})")
     results.append(("a seed's catches agree across all its fights", not clash, "; ".join(clash[:3]) or
                     f"{len(rows)} fights on seeds {', '.join(map(str, g.SEEDS))}"))
-    fell = {c.area for c in g.run_of(1) if c.falls in ("Gardenia", "Fantina")}
+    at = {k: g.moment(by[k]) for k in ("gardenia", "maylene")}
+    fell = {c.area for c in g.run_of(1) if c.falls is not None and at["gardenia"] <= c.falls < at["maylene"]}
     gard = {c.area: c.species for c in g.cut(g.roll("Gardenia", 1), by["gardenia"])}
     may = {c.area: c.species for c in g.cut(g.roll("Maylene", 1), by["maylene"])}
     agree = sum(may.get(a) == sp for a, sp in gard.items())
@@ -1295,7 +1378,7 @@ def main():
                     agree == len(set(gard) - fell) and set(gard) - fell <= set(may), f"{agree} of {len(gard)}"))
     # One catch a place, as soon as anything there can be caught, so with
     # nobody fallen the box sizes over 20 runs hold the measure of 2026-10-15.
-    # The fallen then come off a split later (Ian, 2026-12-25).
+    # The fallen come off as they fall, and the spins' Pokemon come in (Ian, 2026-12-29).
     want = {"roark": 17.0, "mars_1": 21.0, "gardenia": 25.0, "jupiter_1": 27.0, "fantina": 34.0,
             "maylene": 41.0, "wake": 51.0}
     sizes = lambda: {k: round(sum(len(g.cut(g.roll(by[k]["split"], s), by[k])) for s in range(1, 21)) / 20, 1)
@@ -1306,8 +1389,15 @@ def main():
     finally:
         g.DEATHS = True
     results.append(("one run per seed keeps the box sizes over 20 seeds, everyone alive", got == want, str(got)))
-    want = {k: n - sum(g.plrun.FALLS[s] for s in pool.SPLITS[:pool.split_index(by[k]["split"])]) for k, n in want.items()}
-    results.append(("and is short of those who fell in the splits before", living == want, str(living)))
+    def moved(k):
+        n, fates = g.moment(by[k]), [(g.run_of(s), by[k]) for s in range(1, 21)]
+        made = lambda c: c.came is None and g.made(c.split, c.place, pool.split_index(by[k]["split"]), g.place(k), g.closes(by[k]))
+        gone = sum(made(c) and c.falls is not None and c.falls < n for run, _f in fates for c in run)
+        spun = sum(c.came is not None and c.came < n and (c.falls is None or c.falls >= n) for run, _f in fates for c in run)
+        return (spun - gone) / 20
+    off = {k: round(living[k] - n - moved(k), 1) for k, n in want.items()}
+    results.append(("and is short of those who had fallen, but for those the spins brought",
+                    all(abs(x) <= 0.1 for x in off.values()) and living["wake"] < got["wake"] - 12, str(living)))
 
     results += trade_checks(by)
     results += held_back_checks(by)
@@ -1322,6 +1412,7 @@ def main():
         results += planned_checks()
         results += ability_checks(by)
         results += once_a_run_checks(by)
+        results += held_item_checks(by)
         results += playoff_checks()
         results += hold_move_checks()
         results += playoff_fix_checks()

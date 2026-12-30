@@ -77,10 +77,19 @@ def main():
 
     check("a guess outside the box is refused", refused(X.guess, folder, 2, ["Garchomp"], None))
     check("nothing opens before both predictions are sealed", refused(X.opened, folder, 2))
-    X._searched = lambda s, _procs, **_how: {
-        "winner": ["Staravia", "Kadabra", "Geodude", "Machop", "Budew", "Psyduck"], "lead": "Geodude", "moves": {}, "items": {},
-        "real": {"won": 1, "faints": 1}, "unlucky": {"won": 1, "faints": 2}, "minutes": 0, "read": len(s["keys"])}
+    asked = []
+
+    def searched(s, _procs, again=None, **_how):
+        if again:
+            st, keys, _foes, _flags = again([(s["keys"][0], None), (s["keys"][0], "Eviolite")])
+            asked.extend(st["pokemon"][k].get("holds") for k in keys)
+        return {"winner": ["Staravia", "Kadabra", "Geodude", "Machop", "Budew", "Psyduck"], "lead": "Geodude", "moves": {}, "items": {},
+                "real": {"won": 1, "faints": 1}, "unlucky": {"won": 1, "faints": 2}, "minutes": 0, "read": len(s["keys"])}
+    X._searched = searched
     X.best(folder, 2)
+    check("the scorer's line may hold anything in the bag the simulator plays (Ian, 2026-12-29)",
+          X.stock({"ITEM_EVIOLITE": 1, "ITEM_LEPPA_BERRY": 3, "ITEM_POTION": 2, "ITEM_ORAN_BERRY": 4})["every"]
+          == {"Eviolite": 1, "Oran Berry": 4} and asked == [None, "Eviolite"])
     X.guess(folder, 2, ["Staravia", "Luxio", "Geodude", "Kadabra", "Zubat", "Turtwig"], "Geodude", "a test")
     out = X.opened(folder, 2)
     check("what he brought is set beside both, a line counting once at any stage",
