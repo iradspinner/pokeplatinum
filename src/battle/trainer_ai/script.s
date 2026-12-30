@@ -8745,8 +8745,10 @@ TagStrategy_CheckPartnerGrassAbsorption:
     // Oxide, change (Ian, 2026-09-27): if our partner has Sap Sipper, which takes Grass moves
     // and raises Attack (element 5), score as for Motor Drive, reading Attack for Speed.
     // Otherwise, score -30. Grass status moves come here too, from the status move checks.
+    // An ability hidden by Neutralizing Gas or Gastro Acid is neither had nor not had, so this
+    // asks for AI_HAVE: until 2026-12-30 the move was aimed at a partner with a hidden ability.
     CheckBattlerAbility AI_BATTLER_ATTACKER_PARTNER, ABILITY_SAP_SIPPER
-    IfLoadedEqualTo AI_NOT_HAVE, TagStrategy_ScoreMinus30
+    IfLoadedNotEqualTo AI_HAVE, TagStrategy_ScoreMinus30
     IfRandomLessThan 160, TagStrategy_CheckElectricAbsorption_End
     IfStatStageEqualTo AI_BATTLER_ATTACKER_PARTNER, BATTLE_STAT_ATTACK, 12, TagStrategy_ScoreMinus30
     GoTo ScorePlus3
