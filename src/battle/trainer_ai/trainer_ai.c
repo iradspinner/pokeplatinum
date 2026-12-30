@@ -438,6 +438,11 @@ static u8 TrainerAI_MainDoubles(BattleSystem *battleSys, BattleContext *battleCt
             AI_CONTEXT.moveSlot = 0;
         }
 
+#ifdef OXIDE_SELFTEST
+        // One line for each battler it could aim at, which the high half names.
+        SelfTest_LogAIScores(AI_CONTEXT.attacker | (battler + 1) << 4, AI_CONTEXT.moveScore);
+#endif
+
         if (AI_CONTEXT.stateFlags & AI_STATUS_FLAG_ESCAPE) {
             actionForBattler[battler] = AI_ENEMY_ESCAPE;
         } else if (AI_CONTEXT.stateFlags & AI_STATUS_FLAG_SAFARI) {

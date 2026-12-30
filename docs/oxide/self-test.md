@@ -47,6 +47,15 @@ holds the weather or room on the field against the list
 minutes, `-v` shows each). Run it after a change to weather in the engine, to a
 map's weather, or to that list.
 
+A fifth, `tools/oxide/selftest/doubles_ai.py`, holds the simulator's double
+battle AI against the game's own (2026-12-30). It opens Mars and Jupiter at
+Spear Pillar beside Barry with each of their Pokemon in front in turn, reads the
+score the game's AI gave every move against every battler, and lists each one the
+simulator can't give. `--worn` starts the four with lowered HP and statuses.
+48 openings on six seeds each take about seven minutes on 4 cores. Run it after a
+change to the double battle AI in the game or in `fightai.py`. It covers the
+first turn only, so it says nothing of the switch rules.
+
 The first three fail on a battle that never ends, a failed assertion, damaged memory
 or a broken message. `teams.py` also holds each Pokemon that comes out against
 its file, and `species.py` holds the colours on the screen against the picture in

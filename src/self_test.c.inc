@@ -288,6 +288,16 @@ static void SelfTest_StartBattle(SaveData *saveData)
         hasTrainer |= dto->trainerIDs[i] != 0;
     }
 
+    // The save is empty, so the player has no name. The copy below runs until it
+    // finds the end of the name, and overwrites the battle's setup without one.
+    static const charcode_t sPlayerName[TRAINER_NAME_LEN + 1] = { CHAR_A, CHAR_A, CHAR_EOS };
+    TrainerInfo_SetName(dto->trainerInfo[BATTLER_PLAYER_1], sPlayerName);
+
+    // It writes over the partner's trainer data too, so it comes before the
+    // trainers are loaded, as in a real battle. After them, a partner fought
+    // without its AI flags.
+    FieldBattleDTO_CopyPlayerInfoToTrainerData(dto);
+
     if (hasTrainer) {
         Trainer_Encounter(dto, saveData, HEAP_ID_FIELD2);
     }
@@ -308,12 +318,6 @@ static void SelfTest_StartBattle(SaveData *saveData)
         }
     }
 
-    // The save is empty, so the player has no name. The copy below runs until it
-    // finds the end of the name, and overwrites the battle's setup without one.
-    static const charcode_t sPlayerName[TRAINER_NAME_LEN + 1] = { CHAR_A, CHAR_A, CHAR_EOS };
-    TrainerInfo_SetName(dto->trainerInfo[BATTLER_PLAYER_1], sPlayerName);
-
-    FieldBattleDTO_CopyPlayerInfoToTrainerData(dto);
     dto->seed = gSelfTest.seed;
 
     sSelfTestDTO = dto;
