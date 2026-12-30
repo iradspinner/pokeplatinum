@@ -11029,22 +11029,13 @@ def doubles_order(b, acts):
     return order
 
 
-def run_doubles(st, player_keys, boss_groups, rng, boss_flags, partner_keys=(), partner_flags=0,
-                trick_room=False):
-    """One double battle: (the player's Pokemon lost, whether the player won).
-    boss_groups is one party (a doubles trainer fills both slots) or two
-    (a tag battle, each opponent filling its own slot); partner_keys is a
-    partner's party (Barry), driven by its own flags beside the player.
-
-    Every move is played through perfectline's use_move, attack and
-    status_move, on perfectline's dice at the game's odds (RunDice, "real"),
-    as the singles readings play them, so each branch they hold runs here
-    too: the Berries on a hit, Mean Look and Ingrain, Scope Lens, King's
-    Rock, Focus Band, Big Root, Struggle, Magnitude's rolled power and the
-    rest. Until 2026-10-21 the double battles ran fightsim's own attack and
-    status_move, which lacked them (Ian approved the double battles' path on
-    2026-10-14 with the gaps list, simulator-gaps.md's "Double battles")."""
-    from . import perfectline as pl      # imported here: perfectline imports this module
+def doubles_battle(st, player_keys, boss_groups, rng, boss_flags, partner_keys=(), partner_flags=0,
+                   trick_room=False):
+    """A double battle with its leads in, before its first turn. boss_groups
+    is one party (a doubles trainer fills both slots) or two (a tag battle,
+    each opponent filling its own slot); partner_keys is a partner's party
+    (Barry), driven by its own flags beside the player. b.flags_of has each
+    trainer's AI flags by its Pokemon's owner."""
     pm = [Mon(k, st["pokemon"][k], st["info"][k], st["moves"][k], "p") for k in player_keys]
     held = assign_items(st, player_keys) if "split" in st else {}
     for m in pm:
@@ -11063,110 +11054,148 @@ def run_doubles(st, player_keys, boss_groups, rng, boss_flags, partner_keys=(), 
     b = Battle(st, Side(pm + part, "p"), Side(bm, "b"), rng, weather=st.get("base_weather"),
                trick_room=trick_room, ai_flags=boss_flags[0])
     b.doubles, b.moved = True, set()
-    b.dice = pl.RunDice(rng, luck="real")    # the game's odds on both sides, as pdoubles reports ("dice")
-    flags_of = {g: boss_flags[min(g, len(boss_flags) - 1)] for g in range(len(boss_groups))}
-    flags_of["partner"] = partner_flags
+    b.flags_of = {g: boss_flags[min(g, len(boss_flags) - 1)] for g in range(len(boss_groups))}
+    b.flags_of["partner"] = partner_flags
     # The leads.
     b.b.active = 0
     b.b.active2 = len(boss_groups[0]) if len(boss_groups) == 2 else (1 if len(bm) > 1 else None)
     b.p.active = 0
     b.p.active2 = len(pm) if part else (1 if len(pm) > 1 else None)
+    return b
+
+
+def doubles_ready(b):
+    """A double battle's turn starts, before anyone chooses: last turn's
+    marks go, and the Quick Claws roll (doubles_quick)."""
+    b.moved = set()
+    if b.helping:
+        for m in b.p.mons + b.b.mons:
+            m.helped = False         # last turn's Helping Hand (a turn flag)
+        b.helping = False
+    if b.following:
+        b.p.follow_me = b.b.follow_me = None     # last turn's center of attention
+        b.following = False
+    doubles_quick(b)
+
+
+def doubles_ai(b, mon):
+    """What a trainer's AI, the player's partner's too, has this Pokemon do
+    this turn: (move, target)."""
+    if struggles(b, mon):
+        return move("Struggle"), None
+    old = b.ai_flags
+    b.ai_flags = b.flags_of[mon.owner]
+    a = fightai.choose_doubles(b, mon)
+    b.ai_flags = old
+    return a[1], a[2]
+
+
+def doubles_turn(b, acts):
+    """One turn of a double battle once everyone has chosen: acts is
+    [(Pokemon, move, target)] for the Pokemon standing, the player's side
+    first."""
+    from . import perfectline as pl      # imported here: perfectline imports this module
+    for mon, mv, _t in acts:
+        mon.chosen = mv
+    b.mid_turn = True
+    down = fallen(b)
+    # The turn's order, held on the battle so that After You can move a
+    # Pokemon up in it as the turn runs (after_you).
+    b.queue = doubles_order(b, acts)
+    b.queue_pos = -1
+    while b.queue_pos + 1 < len(b.queue):
+        b.queue_pos += 1
+        i = b.queue_pos
+        ordered = b.queue
+        mon, mv, t = ordered[i]
+        if not mon.alive() or mon not in (b.p if mon.side == "p" else b.b).on_field():
+            continue                 # fainted, or dragged out before its turn (forced_out)
+        if mon.key in b.custap:
+            consume(mon)             # its Custap Berry, eaten as it acts (subscript_check_quick_claw)
+        if t is not None and not t.alive():
+            t = None
+        if mv.effect == "SKY_DROP" and mon.charging is not None:
+            # Sky Drop's drop, aimed at the Pokemon its user holds (the
+            # target it lifted, which BattleSystem_Defender keeps).
+            t = next((m for m in foes_of(b, mon) if m.sky_holder == mon.key), t)
+        tl = targets_of(b, mon, mv, t, randomize=mv.effect == "STRUGGLE")
+        first = bool(tl) and tl[0] not in b.moved
+        # No standing battler acts after this one (moves_last, for Protect).
+        b.moving_last = not any(later[0].alive() for later in ordered[i + 1:])
+        # A damaging move goes to each Pokemon it hits, and so does a status
+        # move aimed at both foes or every other Pokemon (SPREAD).
+        pl.use_move(b, mon, mv, tl[0] if tl else foe_of(b, mon), first,
+                    targets=tl if mv.damaging() or (mv.range in SPREAD and tl) else None)
+        b.moved.add(mon)
+        if mon.wished:
+            # Healing Wish and Lunar Dance: the user's replacement now,
+            # into its slot (wish_comes_true).
+            side = b.p if mon.side == "p" else b.b
+            wish_comes_true(b, mon, lambda sd, mon=mon: doubles_replacement(b, sd, mon),
+                            slot=slot_of(side, mon), owner=mon.owner)
+        for m in [mon, *b.p.on_field(), *b.b.on_field()]:     # the user, or a target by its Eject Button (switch_items)
+            if m.u_turn or m.baton:
+                doubles_switch_out(b, m)
+    b.moving_last = None
+    b.queue = None
+    end_of_turn(b)
+    for mon in b.p.on_field() + b.b.on_field():
+        if rollout_lock_ticks(mon):
+            mv, left = mon.lock
+            mon.lock = (mv, left - 1) if left > 1 else None
+            if left <= 1 and not mon.confused and mv.effect == "CONTINUE_AND_CONFUSE_SELF":
+                mon.confused = b.rng.randint(2, 5)
+    doubles_refill(b)
+    next_turn(b, down)
+
+
+def doubles_refill(b):
+    """Refill fainted slots from each slot's own party."""
+    for side in (b.p, b.b):
+        for slot, idx in ((0, side.active), (1, side.active2)):
+            if idx is None or side.mons[idx].alive():
+                continue
+            owner = side.mons[idx].owner
+            if side is b.p and owner == "player":
+                nxt = player_replacement_doubles(b, side, owner)
+            else:
+                foes = foes_of(b, side.mons[idx])
+                nxt = fightai.replacement(b, side, foes[0] if foes else side.mons[idx], owner=owner)
+            if nxt is not None and not side.mons[nxt].alive():
+                nxt = None
+            if nxt is not None:
+                switch_in(b, side, nxt, slot=slot)
+
+
+def run_doubles(st, player_keys, boss_groups, rng, boss_flags, partner_keys=(), partner_flags=0,
+                trick_room=False):
+    """One double battle played by the simple player: (the player's Pokemon
+    lost, whether the player won). Its arguments are doubles_battle's.
+
+    Every move is played through perfectline's use_move, attack and
+    status_move, on perfectline's dice at the game's odds (RunDice, "real"),
+    as the singles readings play them, so each branch they hold runs here
+    too: the Berries on a hit, Mean Look and Ingrain, Scope Lens, King's
+    Rock, Focus Band, Big Root, Struggle, Magnitude's rolled power and the
+    rest. Until 2026-10-21 the double battles ran fightsim's own attack and
+    status_move, which lacked them (Ian approved the double battles' path on
+    2026-10-14 with the gaps list, simulator-gaps.md's "Double battles")."""
+    from . import perfectline as pl      # imported here: perfectline imports this module
+    b = doubles_battle(st, player_keys, boss_groups, rng, boss_flags, partner_keys, partner_flags, trick_room)
+    b.dice = pl.RunDice(rng, luck="real")    # the game's odds on both sides, as pdoubles reports ("dice")
     open_battle(b)
-
-    def flags_for(mon):
-        return flags_of.get(mon.owner, boss_flags[0])
-
     while b.turn < MAX_TURNS and b.p.alive() and b.b.alive():
-        b.moved = set()
-        if b.helping:
-            for m in b.p.mons + b.b.mons:
-                m.helped = False         # last turn's Helping Hand (a turn flag)
-            b.helping = False
-        if b.following:
-            b.p.follow_me = b.b.follow_me = None     # last turn's center of attention
-            b.following = False
-        doubles_quick(b)
+        doubles_ready(b)
         acts = []
         for mon in b.p.on_field() + b.b.on_field():
             if not mon.alive():
                 continue
-            if struggles(b, mon):
-                acts.append((mon, move("Struggle"), None))
-                continue
-            if mon.side == "p" and mon.owner == "player":
+            if mon.owner == "player" and not struggles(b, mon):
                 acts.append((mon,) + player_choice_doubles(b, mon)[1:])
             else:
-                old = b.ai_flags
-                b.ai_flags = flags_for(mon)
-                a = fightai.choose_doubles(b, mon)
-                b.ai_flags = old
-                acts.append((mon, a[1], a[2]))
-        for mon, mv, _t in acts:
-            mon.chosen = mv
-        b.mid_turn = True
-        down = fallen(b)
-        # The turn's order, held on the battle so that After You can move a
-        # Pokemon up in it as the turn runs (after_you).
-        b.queue = doubles_order(b, acts)
-        b.queue_pos = -1
-        while b.queue_pos + 1 < len(b.queue):
-            b.queue_pos += 1
-            i = b.queue_pos
-            ordered = b.queue
-            mon, mv, t = ordered[i]
-            if not mon.alive() or mon not in (b.p if mon.side == "p" else b.b).on_field():
-                continue                 # fainted, or dragged out before its turn (forced_out)
-            if mon.key in b.custap:
-                consume(mon)             # its Custap Berry, eaten as it acts (subscript_check_quick_claw)
-            if t is not None and not t.alive():
-                t = None
-            if mv.effect == "SKY_DROP" and mon.charging is not None:
-                # Sky Drop's drop, aimed at the Pokemon its user holds (the
-                # target it lifted, which BattleSystem_Defender keeps).
-                t = next((m for m in foes_of(b, mon) if m.sky_holder == mon.key), t)
-            tl = targets_of(b, mon, mv, t, randomize=mv.effect == "STRUGGLE")
-            first = bool(tl) and tl[0] not in b.moved
-            # No standing battler acts after this one (moves_last, for Protect).
-            b.moving_last = not any(later[0].alive() for later in ordered[i + 1:])
-            # A damaging move goes to each Pokemon it hits, and so does a status
-            # move aimed at both foes or every other Pokemon (SPREAD).
-            pl.use_move(b, mon, mv, tl[0] if tl else foe_of(b, mon), first,
-                        targets=tl if mv.damaging() or (mv.range in SPREAD and tl) else None)
-            b.moved.add(mon)
-            if mon.wished:
-                # Healing Wish and Lunar Dance: the user's replacement now,
-                # into its slot (wish_comes_true).
-                side = b.p if mon.side == "p" else b.b
-                wish_comes_true(b, mon, lambda sd, mon=mon: doubles_replacement(b, sd, mon),
-                                slot=slot_of(side, mon), owner=mon.owner)
-            for m in [mon, *b.p.on_field(), *b.b.on_field()]:     # the user, or a target by its Eject Button (switch_items)
-                if m.u_turn or m.baton:
-                    doubles_switch_out(b, m)
-        b.moving_last = None
-        b.queue = None
-        end_of_turn(b)
-        for mon in b.p.on_field() + b.b.on_field():
-            if rollout_lock_ticks(mon):
-                mv, left = mon.lock
-                mon.lock = (mv, left - 1) if left > 1 else None
-                if left <= 1 and not mon.confused and mv.effect == "CONTINUE_AND_CONFUSE_SELF":
-                    mon.confused = rng.randint(2, 5)
-        # Refill fainted slots from each slot's own party.
-        for side in (b.p, b.b):
-            for slot, idx in ((0, side.active), (1, side.active2)):
-                if idx is None or side.mons[idx].alive():
-                    continue
-                owner = side.mons[idx].owner
-                if side is b.p and owner == "player":
-                    nxt = player_replacement_doubles(b, side, owner)
-                else:
-                    foes = foes_of(b, side.mons[idx])
-                    nxt = fightai.replacement(b, side, foes[0] if foes else side.mons[idx], owner=owner)
-                if nxt is not None and not side.mons[nxt].alive():
-                    nxt = None
-                if nxt is not None:
-                    switch_in(b, side, nxt, slot=slot)
-        next_turn(b, down)
+                acts.append((mon,) + doubles_ai(b, mon))
+        doubles_turn(b, acts)
+    pm = [m for m in b.p.mons if m.owner == "player"]
     lost = sum(1 for m in pm if not m.alive())
     b.hp_lost = 1 - sum(m.hp for m in pm) / sum(m.maxhp for m in pm)
     run_battle.hp_lost = b.hp_lost
