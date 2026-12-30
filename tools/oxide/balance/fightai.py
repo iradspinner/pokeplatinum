@@ -3574,10 +3574,9 @@ def _p_water(b, x):
 
 
 def _p_grass(b, x):
-    """Any answer but "it does not have Sap Sipper" goes on to the raise, so
-    an ability Neutralizing Gas or Gastro Acid hides counts as Sap Sipper."""
+    # A suppressed ability is still named on the Pokemon, and the game reads none.
     hidden = x.suppressed or x.gas_stash is not None or gas_hidden(b, x)
-    return _raise_rule(b, x, "atk") if hidden or x.ability == "Sap Sipper" else -30
+    return _raise_rule(b, x, "atk") if x.ability == "Sap Sipper" and not hidden else -30
 
 
 def _p_fire(x):

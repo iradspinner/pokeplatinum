@@ -10502,16 +10502,15 @@ def check_doubles_ai_as_the_game(results):
         b.b.active2 = next(i for i, m in enumerate(b.b.mons) if m.key == "b1.1")
         got.append((fightai._bench_outdamages(b, me, mon_of(b, "p0")), [m.key for m in fightai.ai_bench(b, me)]))
     results.append(("doubles AI: a tag trainer's bench is its own party", got == [(False, []), (True, ["b0.2"])], str(got)))
-    # TagStrategy_CheckPartnerGrassAbsorption turns back only on "it does not
-    # have Sap Sipper", so an ability that is hidden passes for it.
-    mons = splashers("p1", "b0.0", "b0.1", **{"p0": {"moves": ["Splash"], "ability": "Damp"}})
+    # A partner's Sap Sipper takes a Grass move, unless it is hidden.
+    mons = splashers("p1", "b0.0", "b0.1", **{"p0": {"moves": ["Splash"], "ability": "Sap Sipper"}})
     b = doubles_turns(doubles_st(mons), ["p0", "p1"], ["b0.0", "b0.1"], {}, turns=0)
     b.rng = random.Random(1)
     x = mon_of(b, "p0")
     got = [sorted({fightai._p_grass(b, x) for _ in range(40)})]
     x.suppressed = True
     got.append(sorted({fightai._p_grass(b, x) for _ in range(40)}))
-    results.append(("doubles AI: a partner's hidden ability passes for Sap Sipper", got == [[-30], [0, 3]], str(got)))
+    results.append(("doubles AI: a partner's hidden Sap Sipper doesn't draw a Grass move", got == [[0, 3], [-30]], str(got)))
 
 
 def main():
