@@ -29,10 +29,10 @@ RACE_LOOKS = 60      # looks a decision in the race, which has no network yet
 TUNE_LOOKS = 24      # in the tuning, whose player has practised
 READ_LOOKS = 160     # and in the reading, where a joined player gains from thinking longer
 RACE = dict(top=20, first=((4, 12), (10, 8)), new=((4, 8), (10, 5)), breed=16, generations=8, learned=0.5,
-            last=((40, 3),), keep=6, step=3)
+            last=((40, 6),), keep=6, step=3)
 TIMES = 3            # a double battle's fights spread wider, so a change is judged on more of them
-SIXES = 2            # the race's best, practised and tuned
-ROUNDS = 2           # practice and tuning, in turns
+SIXES = (4, 2)       # the race's best that practise and are tuned, round by round
+CHECKED = 96         # new fights a tuned six has to win on, against the six it was
 
 
 # ---- the player's options --------------------------------------------------------------------------
@@ -763,15 +763,18 @@ def ready(st, setup, pools=None):
         _play_job((setup, [0]))
 
 
-def search(st, keys, again, procs=None, seed=0, race_how=None, rounds=ROUNDS, log=print):
+def search(st, keys, again, procs=None, seed=0, race_how=None, field=SIXES, log=print):
     """One double fight on one box, start to finish: the player of the best six
     found (plfastpick.joined's record), with its "state", "tuned" (what the
     tuning changed) and "rows", read_one's answers over plfastpick.REAL fights.
 
     The shared player knows single battles only, so each six in the running
-    learns this fight first and that player tunes it: the best SIXES of the
-    race practise, are tuned, and practise again as they then stand, `rounds`
-    times over. The best practises eight times for the reading."""
+    learns this fight first and that player tunes it. The race's order says
+    little, since nobody in it knows the fight, so `field` says how many
+    practise and are tuned in each round, the best of the round before. A
+    tuned six takes the old one's place only if it does better on new fights:
+    the tuning picks the best of many tries, and luck picks some of them. The
+    last ones left practise eight times for the reading."""
     from . import plengine
     t0 = time.time()
     say = lambda what: log(f"  {(time.time() - t0) / 60:.1f} min: {what}")
@@ -784,25 +787,33 @@ def search(st, keys, again, procs=None, seed=0, race_how=None, rounds=ROUNDS, lo
     ready(st, plfastpick.with_items(st, top[0], {k: moves[k] for k in top[0]}), pools)
     with plplan.fork_pool(procs or plplan.pool_size()) as pool:
         raced = plfastpick.race(st, [list(s) for s in top], slots, moves, pool, seed, log, race_how or RACE,
-                                job=_race_job)[:SIXES]
+                                job=_race_job)[:field[0]]
     say("raced")
     st, _bosses, _flags, sixes = plfastpick.fitted(st, enemies(st), raced, again)
     ready(st, sixes[0], {k: list(st["moves"][k]) for k in st["fits"]})
     say("fitted")
     changes = [[] for _ in sixes]
-    for r in range(rounds):
+    for r, _many in enumerate(field):
         with plplan.fork_pool(procs or plplan.pool_size(), room=plplan.ROOM) as pool:
             players = practised(pool, sixes, 10 * seed + r, plfastpick.JOINED)
         for p in players:
             say(f"practised, worth {p['worth']:.3f}: {name(st, p['setup'])}")
+        worth = []
         with plplan.fork_pool(procs or plplan.pool_size()) as pool:
             for i, p in enumerate(players):
                 new, what = plfastpick.tune(st, p["setup"], pool, 100 * seed + 10 * r + i, 1, log, tuning(p))
-                changes[i] += what
-                sixes[i] = new
-        say("tuned")
+                was, now = plfastpick.play_all(pool, [p["setup"], new], 8_000_000 + 1000 * r, CHECKED, tuning(p).play)
+                gain, err = plfastpick._gain(now, was)
+                say(f"tuned, {gain:+.3f} (error {err:.3f}) on new fights: {name(st, new)}")
+                if gain > 0:
+                    changes[i] += what
+                    sixes[i], was = new, now
+                worth.append(sum(x[0] for x in was) / len(was))
+        best = sorted(range(len(sixes)), key=lambda i: -worth[i])[:field[min(r + 1, len(field) - 1)]]
+        sixes, changes = [sixes[i] for i in best], [changes[i] for i in best]
+        say("round " + str(r + 1) + " over, worth " + ", ".join(f"{worth[i]:.3f}" for i in best))
     with plplan.fork_pool(procs or plplan.pool_size(), room=plplan.ROOM) as pool:
-        players = practised(pool, sixes, 10 * seed + rounds, plfastpick.PRACTICES)
+        players = practised(pool, sixes, 10 * seed + len(field), plfastpick.PRACTICES)
         dice, proof = plfastpick.proof_dice(), []
         for p in players:
             rows = [r for x in pool.map(functools.partial(_play_job, player=p, looks=READ_LOOKS),
