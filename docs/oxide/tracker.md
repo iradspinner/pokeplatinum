@@ -205,8 +205,8 @@ Done and archived: boot, the save-format break, new game to first battle (re-che
   played a turn at a time by the engine's rules, a search that picks the
   player's moves, targets and switches beside a partner or with both slots its
   own (`pldoubles.py`, in C), a race for the six, and practice, without which
-  it plays no better than the simple player. Left: Ian's yes to the four rule
-  fixes the gaps doc marks for him; choosing moves and items for a double
+  it plays no better than the simple player. Ian approved its four new rule
+  fixes on 2026-12-30 ("Keep all four"). Left: choosing moves and items for a double
   battle, since the six still carries the single battles' screen's; checking
   the trainers' and the partner's choices against the game with the
   self-playing test kit, whose `teams.py` already plays this fight; then the
