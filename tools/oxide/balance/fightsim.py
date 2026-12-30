@@ -1771,10 +1771,12 @@ STATUS_ABILITIES = {"slp": {"Insomnia", "Vital Spirit", "Sweet Veil"}, "par": {"
 # double battle (can_status).
 PARTNER_STATUS_VEIL = {"slp": "Sweet Veil", "psn": "Pastel Veil", "tox": "Pastel Veil"}
 # The abilities announced as their holder comes in (each message tags the
-# ability, so BattleAI_SetAbility records it).
+# ability, so BattleAI_SetAbility records it). Frisk's message names the item,
+# and Unnerve's and Neutralizing Gas's name nothing, so the AI is not told;
+# until 2026-12-30 the simulator told it (found against the game's own Barry,
+# selftest/doubles_ai.py).
 ENTRY_ANNOUNCED = {"Intimidate", "Pressure", "Mold Breaker", "Drizzle", "Drought", "Sand Stream",
-                   "Snow Warning", "Download", "Trace", "Anticipation", "Forewarn", "Frisk", "Slow Start",
-                   "Unnerve", "Neutralizing Gas"}
+                   "Snow Warning", "Download", "Trace", "Anticipation", "Forewarn", "Slow Start"}
 
 
 # The abilities that turn a hit to nothing, and so are named when they do.

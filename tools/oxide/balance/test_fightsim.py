@@ -572,6 +572,23 @@ def check_intimidate_proof(results):
                     f"(Attack stage, ability named) on the trainer's side and on the player's: {got}"))
 
 
+def check_entry_names(results):
+    """What an entry message tells the trainer's AI. A message that carries the
+    ability records it (BattleAI_SetAbility, from the message's own tag):
+    Pressure's does. Neutralizing Gas's and Unnerve's carry nothing, and
+    Frisk's names the item, so the AI goes on guessing. The game's Barry took
+    Jupiter's Galarian Weezing for a Levitate one half of the time
+    (selftest/doubles_ai.py, 2026-12-30)."""
+    got = {}
+    for ab in ("Pressure", "Unnerve", "Frisk", "Neutralizing Gas"):
+        b, p, _foe = battle(["Tackle"], ["Tackle"], {})
+        p.ability = ab
+        fs.switch_in(b, b.p, 0)
+        got[ab] = p.revealed
+    want = {"Pressure": "Pressure", "Unnerve": None, "Frisk": None, "Neutralizing Gas": None}
+    results.append(("an entry message tells the trainer's AI the ability only where it names it", got == want, str(got)))
+
+
 def check_two_hit_holds(results):
     """A two-hit move meets Sturdy and a Focus Sash hit by hit, in
     fightsim's own attack (approved 2026-10-13). Rows of 120 are two hits of
@@ -10656,7 +10673,7 @@ def main():
                   check_move_reworks, check_infiltrator, check_ability_weather, check_end_of_turn_order,
                   check_salt_cure, check_harvest, check_berry_first_hit,
                   check_neutralizing_gas, check_gas_wears_off, check_gas_exceptions, check_gas_doubles,
-                  check_intimidate_start, check_intimidate_proof, check_two_hit_holds,
+                  check_intimidate_start, check_intimidate_proof, check_entry_names, check_two_hit_holds,
                   check_hits_one_by_one, check_hits_hold_and_heal, check_triple_axel,
                   check_protect_flag, check_protect_odds, check_pp_engine, check_confusion_blockers,
                   check_curse_and_rest, check_mist_and_intimidate, check_ai_fields, check_future_sight,
