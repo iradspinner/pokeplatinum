@@ -275,9 +275,8 @@ def damage_of(b, att, dfn, mv, crit, top, roll=None, share=None):
     # as fightsim's Battle.damage has it.
     if (side.screens[screen] or side.aurora_veil) and not crit and mv.effect != "REMOVE_SCREENS" \
             and att.ability != "Infiltrator":
-        # Aurora Veil halves both kinds, once with a screen (fightsim.aurora_veil);
-        # a double battle's screen takes a third, as Battle.damage has it.
-        mult *= 2 / 3 if b.doubles else 0.5
+        # Aurora Veil halves both kinds, once with a screen (fightsim.aurora_veil).
+        mult *= fs.screen_share(b, side)
     if b.spread:
         mult *= 0.75             # a double battle's move that hits more than one (fightsim.Battle.spread)
     if mv.sure:

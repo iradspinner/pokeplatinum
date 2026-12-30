@@ -3622,8 +3622,10 @@ def partner_scores(b, u, ally, flags):
     return out
 
 
-def choose_doubles(b, u):
-    """('move', Move, target): TrainerAI_MainDoubles. Each other standing
+def choose_doubles(b, u, taken=()):
+    """('move', Move, target) or ('switch', index, None): the switch rules
+    (should_switch_doubles; `taken` as there), Struggle when every move is
+    ruled out, then TrainerAI_MainDoubles. Each other standing
     battler is scored as the target in turn, the AI's partner included, with
     Tag Strategy forced on; each target keeps its best move (ties at
     random); a partner whose best is below 100 is dropped; the target with
@@ -3635,6 +3637,11 @@ def choose_doubles(b, u):
         return "move", u.charging, None
     if u.recharge:
         return "move", u.moves[0], None
+    sw = should_switch_doubles(b, _side(b, u), u, taken)
+    if sw is not None:
+        return "switch", sw, None
+    if fs.struggles(b, u):
+        return "move", fs.move("Struggle"), None
     flags = b.ai_flags | 1 << TAG
     ally = fs.ally_of(b, u)
     per_target = []
@@ -3888,6 +3895,99 @@ def should_switch(b, side, u, t):
     return None
 
 
+def random_foe(b, u):
+    """BattleSystem_RandomOpponent: one of the two foes at random, the other
+    where the one drawn is down."""
+    foes = fs.foes_of(b, u)
+    if len(foes) == 2:
+        return foes[0] if chance(b, 50) else foes[1]
+    return foes[0] if foes else fs.foe_of(b, u)
+
+
+def should_switch_doubles(b, side, u, taken=()):
+    """TrainerAI_ShouldSwitch in a double battle: the party index to bring in
+    or None. It goes as in a single battle (should_switch) but for these:
+    each rule reads both foes; the Wonder Guard rule never runs; the bench is
+    the Pokemon's own trainer's, less what is `taken`, the ones its partner's
+    choice of this turn already brings in (aiSwitchedPartySlot, where one
+    trainer has both slots); the "every attack has no effect" rule reads the
+    two Pokemon on the player's side whoever asks (BATTLER_PLAYER_1 and 2),
+    so a partner of the player's judges its own side by it, and it never
+    fires with one of those two slots empty; the counter to the last hit is
+    judged against the Pokemon standing where the hit came from, and a hit
+    from the Pokemon's own partner brings in no counter (Oxide's fix of
+    2026-12-24). A pick left open goes by the pick after a knockout, against
+    a foe drawn at random (random_foe)."""
+    foes = fs.foes_of(b, u)
+    if not foes or ai_trapped(b, u, foes[0]):
+        return None
+    bench = [i for i, m in enumerate(side.mons) if i not in (side.active, side.active2) and i not in taken
+             and m.alive() and m.owner == u.owner]
+    if not bench:
+        return None
+
+    def open_pick():
+        return replacement(b, side, random_foe(b, u), owner=u.owner, fainted=u, taken=taken)
+    if u.perish == 1:
+        return open_pick()
+    # AI_OnlyIneffectiveMoves
+    dmg = [m for m in u.moves if m.power]
+    pair = [m for m in b.p.on_field() if m.alive()]
+    if len(dmg) >= 2 and len(pair) == 2 and all(active_flags(b, u, m, t)[0] for m in dmg for t in pair):
+        for i in bench:
+            mon = side.mons[i]
+            for m in mon.moves:
+                for t in pair:
+                    if m.power and bench_flags(b, mon.ability, move_type(b, mon, m), t)[1] and chance(b, 66.7):
+                        return i
+        for i in bench:
+            mon = side.mons[i]
+            for m in mon.moves:
+                for t in pair:
+                    if m.power and bench_flags(b, mon.ability, move_type(b, mon, m), t) == (False, False, False) \
+                            and chance(b, 50):
+                        return i
+    hit = u.last_hit_by
+    strong = [m for t in foes for m in _se_moves(b, u, t)]
+    # AI_HasAbsorbAbilityInParty
+    if not (strong and chance(b, 66.7)) and hit is not None and hit.power:
+        htype = _hit_type(u, hit)
+        if u.ability not in ABSORBS.get(htype, ()):
+            for i in bench:
+                if side.mons[i].ability in ABSORBS.get(htype, ()) and chance(b, 50):
+                    return i
+    # The Pokemon standing in the slot the last hit came from.
+    hitter = fs.in_spot(b, u.last_hit_from) if hit is not None else None
+    if hitter is not None and hitter.side == u.side:
+        hitter = None
+
+    def counter(want, p):
+        return _party_counter(b, side, bench, hitter, hit, want, p) if hitter is not None else None
+    # AI_IsAsleepWithNaturalCure
+    if u.status == "slp" and u.ability == "Natural Cure" and u.hp >= u.maxhp // 2:
+        if hit is None and chance(b, 50):
+            return open_pick()
+        if (hit is None or not hit.power) and chance(b, 50):
+            return open_pick()
+        for want in ("ine", "nve"):
+            i = counter(want, 100)
+            if i is not None:
+                return i
+        if chance(b, 50):
+            return open_pick()
+    # AI_HasSuperEffectiveMove, once for each attack on each foe
+    for _m in strong:
+        if chance(b, 90):
+            return None
+    if sum(v for v in u.stages.values() if v > 0) >= 4:
+        return None
+    for want, p in (("ine", 50), ("nve", 100 / 3)):
+        i = counter(want, p)
+        if i is not None:
+            return i
+    return None
+
+
 PINCH = {"Overgrow": "Grass", "Blaze": "Fire", "Torrent": "Water", "Swarm": "Bug"}
 
 
@@ -3958,7 +4058,7 @@ def _ko_score(b, fainted, cand, target, m):
     return d % 256
 
 
-def replacement(b, side, target, owner=None):
+def replacement(b, side, target, owner=None, fainted=None, taken=()):
     """BattleAI_PostKOSwitchIn, as the engine runs it. Stage 1: the candidate
     whose two types (one type counted twice) score highest against the
     target (40 times the chart each, summed into a byte; a score of 0 is
@@ -3969,11 +4069,13 @@ def replacement(b, side, target, owner=None):
     empty slot compares the last figure again, before stage 2's first
     figure the last one stage 1 computed. With nothing above 0, the first
     living candidate. In a tag battle only the fainted Pokemon's own
-    trainer's party can refill its slot."""
+    trainer's party can refill its slot. A double battle says which Pokemon
+    is leaving (`fainted`; the one out, where not given) and whom its
+    partner's choice has already taken (`taken`)."""
     def mine(m):
         return owner is None or getattr(m, "owner", None) == owner
     cands = [i for i, m in enumerate(side.mons)
-             if i not in (side.active, side.active2) and m.alive() and mine(m)]
+             if i not in (side.active, side.active2) and i not in taken and m.alive() and mine(m)]
     if not cands and owner is None:
         cands = [i for i, m in enumerate(side.mons) if m.alive()]
     if not cands:
@@ -3997,7 +4099,8 @@ def replacement(b, side, target, owner=None):
         if _any_se_moves(b, side.mons[picked], target):
             return picked
         set_aside.add(picked)
-    fainted = side.mons[side.active]
+    if fainted is None:
+        fainted = side.mons[side.active]
     best, picked = 0, None
     for i in cands:
         moves = side.mons[i].moves

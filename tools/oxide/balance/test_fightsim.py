@@ -9024,13 +9024,18 @@ def doubles_turns(st, player, foes, choices, turns=1, seed=1, partner=(), flags=
         if start is not None:
             start(b)
 
-    def pick(b, me):
+    def pick(b, me, _taken=()):
         seen["b"] = b
         if me.lock:
             return "move", me.lock[0], None
         if me.charging is not None:
             return "move", me.charging, None
+        if fs.struggles(b, me):
+            return "move", fs.move("Struggle"), None
         name, target = choices.get(me.key, (me.moves[0].name, None))
+        if name == "switch":
+            side = b.p if me.side == "p" else b.b
+            return "switch", next(i for i, m in enumerate(side.mons) if m.key == target), None
         tmon = next((m for m in b.p.mons + b.b.mons if m.key == target), None) if target else None
         return "move", fs.move(name), tmon
     real_hold = fs.hold
@@ -10214,6 +10219,210 @@ def check_evasion_items_abilities(results):
                     out == want, f"(landed of 5 rolls, the readings' chance) {out}"))
 
 
+# ---- batch 17: a double battle a turn at a time (2026-12-30) ----
+
+B17 = []
+
+
+def b17(fn):
+    B17.append(fn)
+    return fn
+
+
+def splashers(*keys, **more):
+    """A sketch of Pokemon that do nothing, but for those given in full."""
+    return {**{k: {"moves": ["Splash"]} for k in keys}, **more}
+
+
+@b17
+def check_tag_lost_with_partner_standing(results):
+    """Beside a partner the battle is lost, and stops, as the player's own
+    last Pokemon falls (BattleControllerPlayer_CheckBattleOver): the second
+    trainer's Pokemon, slower, never gets to hit the partner. With two of
+    the player's own out it goes on while one stands."""
+    mons = splashers("p0", "q0", "q1", **{"b0.0": {"moves": ["Tackle"]}, "b1.0": {"moves": ["Tackle"]}})
+    rows = {("b0.0", "p0"): {"Tackle": 200}, ("b1.0", "q0"): {"Tackle": 30}}
+    st = doubles_st(mons, rows, speeds={"b0.0": 200, "b1.0": 10})
+    st["first_battle"] = True
+    choices = {"b0.0": ("Tackle", "p0"), "b1.0": ("Tackle", "q0")}
+    b = doubles_turns(st, ["p0"], [["b0.0"], ["b1.0"]], choices, turns=3, partner=["q0", "q1"])
+    out = {"beside a partner": (mon_of(b, "p0").hp, mon_of(b, "q0").hp, b.turn)}
+    mons = splashers("p0", "p1", **{"b0.0": {"moves": ["Tackle"]}, "b1.0": {"moves": ["Tackle"]}})
+    rows = {("b0.0", "p0"): {"Tackle": 200}, ("b1.0", "p1"): {"Tackle": 30}}
+    st = doubles_st(mons, rows, speeds={"b0.0": 200, "b1.0": 10})
+    st["first_battle"] = True
+    b = doubles_turns(st, ["p0", "p1"], [["b0.0"], ["b1.0"]], {**choices, "b1.0": ("Tackle", "p1")}, turns=1)
+    out["alone"] = (mon_of(b, "p0").hp, mon_of(b, "p1").hp)
+    results.append(("doubles: beside a partner the battle is lost as the player's own last Pokemon falls",
+                    out == {"beside a partner": (0, 100, 0), "alone": (0, 70)}, str(out)))
+
+
+@b17
+def check_doubles_moves_aimed_at_slots(results):
+    """A switch comes before the moves, and a move hits whoever stands in the
+    slot it was aimed at by then: b0.0 is switched for b0.2, which takes the
+    Tackle meant for b0.0."""
+    mons = splashers("p1", "b0.0", "b0.1", "b0.2", p0={"moves": ["Tackle"]})
+    rows = {("p0", b): {"Tackle": 30} for b in ("b0.0", "b0.1", "b0.2")}
+    st = doubles_st(mons, rows)
+    st["first_battle"] = True
+    b = doubles_turns(st, ["p0", "p1"], ["b0.0", "b0.1", "b0.2"],
+                      {"p0": ("Tackle", "b0.0"), "b0.0": ("switch", "b0.2")}, turns=1)
+    out = [mon_of(b, k).hp for k in ("b0.0", "b0.1", "b0.2")]
+    results.append(("doubles: a move hits the Pokemon switched into the slot it was aimed at",
+                    out == [100, 100, 70], str(out)))
+
+
+@b17
+def check_doubles_pursuit_on_a_switch(results):
+    """Pursuit strikes a foe switching out, whichever slot it was aimed at,
+    at double power and before it leaves, and its user is then done for the
+    turn (BtlCmd_TryPursuit). A sleeping user's does not."""
+    out = {}
+    for status in (None, "slp"):
+        mons = splashers("p0", "p1", "p2", "b0.1", **{"b0.0": {"moves": ["Pursuit"]}})
+        rows = {("b0.0", k): {"Pursuit": 20} for k in ("p0", "p1", "p2")}
+        st = doubles_st(mons, rows)
+        st["first_battle"] = True
+
+        def start(b, status=status):
+            if status:
+                mon_of(b, "b0.0").status, mon_of(b, "b0.0").sleep = status, 3
+        b = doubles_turns(st, ["p0", "p1", "p2"], ["b0.0", "b0.1"],
+                          {"p0": ("switch", "p2"), "b0.0": ("Pursuit", "p1")}, turns=1, start=start)
+        out[status] = [mon_of(b, k).hp for k in ("p0", "p1", "p2")]
+    results.append(("doubles: Pursuit strikes a Pokemon switching out, at double power, and is spent",
+                    out == {None: [60, 100, 100], "slp": [100, 100, 100]}, str(out)))
+
+
+@b17
+def check_doubles_trick_room_turns_the_order(results):
+    """Trick Room sorts whoever has yet to act again as it goes off
+    (BattleControllerPlayer_MoveEnd): p0's comes first among three, and of
+    the two foes behind it the slower now goes before the faster, so the
+    second use takes the room down and the third puts it back up."""
+    mons = splashers("p1", p0={"moves": ["Trick Room"]}, **{"b0.0": {"moves": ["Trick Room"]},
+                                                            "b0.1": {"moves": ["Trick Room"]}})
+    st = doubles_st(mons, speeds={"p0": 100, "b0.0": 90, "b0.1": 80})
+    order = []
+    from . import perfectline as pl
+    use = pl.use_move
+
+    def watched(b, att, mv, *a, **k):
+        order.append(att.key)
+        return use(b, att, mv, *a, **k)
+    pl.use_move = watched
+    try:
+        doubles_turns(st, ["p0", "p1"], ["b0.0", "b0.1"], {}, turns=1)
+    finally:
+        pl.use_move = use
+    results.append(("doubles: Trick Room turns round the order of whoever has yet to act",
+                    order == ["p1", "p0", "b0.1", "b0.0"], str(order)))
+
+
+@b17
+def check_doubles_trapped_by_either_foe(results):
+    """A Pokemon is held in by either foe's ability (CountAbilityTheirSide),
+    the second slot's as much as the first's."""
+    out = {}
+    for holder in ("b0.0", "b0.1", None):
+        mons = splashers("p0", "p1", "p2", "b0.0", "b0.1")
+        if holder:
+            mons[holder]["ability"] = "Shadow Tag"
+        got = {}
+
+        def start(b, got=got):
+            got["held"] = fs.trapped(b, mon_of(b, "p0"))
+        doubles_turns(doubles_st(mons), ["p0", "p1", "p2"], ["b0.0", "b0.1"], {}, turns=1, start=start)
+        out[holder] = bool(got["held"])
+    results.append(("doubles: either foe's trapping ability holds a Pokemon in",
+                    out == {"b0.0": True, "b0.1": True, None: False}, str(out)))
+
+
+@b17
+def check_doubles_replacements_picked_together(results):
+    """Every pick after a double faint is made before anyone comes in, and
+    the trainer's is judged for the Pokemon that fell in its slot: with p0
+    and b0.1 down, each side's pick sees the other's slot still empty."""
+    mons = splashers("p1", "p2", "b0.0", "b0.2", p0={"moves": ["Explosion"]}, **{"b0.1": {"moves": ["Splash"], "hp": 10}})
+    mons["p1"]["hp"] = mons["b0.0"]["hp"] = 500
+    rows = {("p0", k): {"Explosion": 50} for k in ("p1", "b0.0", "b0.1", "b0.2")}
+    st = doubles_st(mons, rows)
+    st["first_battle"] = True
+    seen, ai, mine = [], fightai.replacement, fs.player_replacement_doubles
+
+    def foe_pick(b, side, target, *a, **k):
+        seen.append(("foe", [m.key for m in b.p.on_field() if m.alive()], getattr(k.get("fainted"), "key", None)))
+        return ai(b, side, target, *a, **k)
+
+    def my_pick(b, side, owner=None):
+        seen.append(("player", [m.key for m in b.b.on_field() if m.alive()]))
+        return mine(b, side, owner)
+    fightai.replacement, fs.player_replacement_doubles = foe_pick, my_pick
+    try:
+        b = doubles_turns(st, ["p0", "p1", "p2"], ["b0.0", "b0.1", "b0.2"], {}, turns=1)
+    finally:
+        fightai.replacement, fs.player_replacement_doubles = ai, mine
+    out = (seen, [m.key for m in b.p.on_field()], [m.key for m in b.b.on_field()])
+    results.append(("doubles: the picks after a double faint are made together, before anyone comes in",
+                    out == ([("player", ["b0.0"]), ("foe", ["p1"], "b0.1")], ["p2", "p1"], ["b0.0", "b0.2"]), str(out)))
+
+
+@b17
+def check_doubles_screen_by_who_stands(results):
+    """A screen takes a third off while two Pokemon stand on its side, and
+    half once one stands alone (BattleSystem_CalcMoveDamage)."""
+    out = {}
+    for alone in (False, True):
+        mons = splashers("p0", "p1", "b0.1", **{"b0.0": {"moves": ["Tackle"]}})
+        st = doubles_st(mons, {("b0.0", "p0"): {"Tackle": 60}})
+        st["first_battle"] = True
+
+        def start(b, alone=alone):
+            b.p.screens["Reflect"] = 5
+            if alone:
+                mon_of(b, "p1").hp = 0
+        b = doubles_turns(st, ["p0", "p1"], ["b0.0", "b0.1"], {"b0.0": ("Tackle", "p0")}, turns=1, start=start)
+        out[alone] = 100 - mon_of(b, "p0").hp
+    results.append(("doubles: a screen takes a third off with two on its side and half with one",
+                    out == {False: 40, True: 30}, str(out)))
+
+
+@b17
+def check_doubles_ai_switches(results):
+    """The trainer's AI switches by choice in a double battle too
+    (TrainerAI_PickCommand asks TrainerAI_ShouldSwitch first): a Pokemon a
+    Perish Song takes this turn leaves. Where one trainer has both slots the
+    second does not choose the Pokemon the first is bringing in; and a hit
+    from the Pokemon's own partner brings in no counter to it."""
+    mons = splashers("p0", "p1", "b0.0", "b0.1", "b0.2", "b0.3")
+    got = {}
+
+    def start(b):
+        for k in ("b0.0", "b0.1"):
+            mon_of(b, k).perish = 1
+        got["acts"] = [(m.key, a[0], b.b.mons[a[1]].key if a[0] == "switch" else a[1].name)
+                       for m, a in fs.doubles_foes(b)]
+    choose = fightai.choose_doubles
+    real = fs.doubles_ai
+
+    def ai(b, mon, taken=()):
+        held, fightai.choose_doubles = fightai.choose_doubles, choose
+        try:
+            return real(b, mon, taken)
+        finally:
+            fightai.choose_doubles = held
+    fs.doubles_ai = ai
+    try:
+        doubles_turns(doubles_st(mons), ["p0", "p1"], ["b0.0", "b0.1", "b0.2", "b0.3"], {}, turns=1, start=start)
+    finally:
+        fs.doubles_ai = real
+    acts = got["acts"]
+    ok = [a[:2] for a in acts] == [("b0.0", "switch"), ("b0.1", "switch")] and {a[2] for a in acts} == {"b0.2", "b0.3"}
+    results.append(("doubles: the trainer's AI switches by choice, its two slots never to the same Pokemon",
+                    ok, str(acts)))
+
+
 def main():
     results = []
     for check in (check_steel_later_chart, check_ice_resists_water, check_snow_no_chip, check_evasion_items_abilities, check_damage, check_crit_odds, check_status_immunity, check_item_moves,
@@ -10281,7 +10490,7 @@ def main():
                   check_sleep_turns, check_ai_kill, check_ai_status,
                   check_battle, check_doubles, check_pivot, check_stall, check_pp_stall, check_setup,
                   check_self_risk, check_sure, check_reward_items) + tuple(B11) + tuple(B12) + tuple(B13) \
-            + tuple(B14) + tuple(B14B) + tuple(B15) + tuple(B16):
+            + tuple(B14) + tuple(B14B) + tuple(B15) + tuple(B16) + tuple(B17):
         check(results)
     width = max(len(label) for label, _, _ in results)
     failed = 0
