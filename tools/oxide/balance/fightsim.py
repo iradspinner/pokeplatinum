@@ -1388,6 +1388,8 @@ class Battle:
             mult *= screen_share(self, side)
         if self.spread or (ai_view and self.doubles and spreads(self, mv, dfn)):
             mult *= 0.75         # the AI's estimate takes it off too (BattleSystem_CalcMoveDamage)
+        if ai_view and att.ability == "Reckless" and mv.effect in reckless_effects() and mv.name in calc_reckless():
+            mult *= 5 / 6        # the move's own script adds Reckless, so the estimate has none of it
         if sure:
             mult *= row_crit_mult(att, dfn, crit)     # the row's own critical hit (row_crit_mult)
         elif crit:

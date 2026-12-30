@@ -10458,6 +10458,13 @@ def check_doubles_ai_as_the_game(results):
     got += [fightai.figure(b, me, t, m) for m in me.moves]
     results.append(("doubles AI: a spread move is estimated at three quarters while both foes stand",
                     got == [60, 80, 80, 80], str(got)))
+    # The move's own script adds Reckless's fifth, so the estimate has none.
+    mons = splashers("p0", "p1", "b0.1", **{"b0.0": {"moves": ["Wild Charge", "Tackle"], "ability": "Reckless"}})
+    b = doubles_turns(doubles_st(mons, {("b0.0", "p0"): {"Wild Charge": 120, "Tackle": 120}}),
+                      ["p0", "p1"], ["b0.0", "b0.1"], {}, turns=0)
+    me, t = mon_of(b, "b0.0"), mon_of(b, "p0")
+    got = [fightai.figure(b, me, t, m) for m in me.moves], [b.damage(me, t, m, crit=False, roll=0) for m in me.moves]
+    results.append(("the AI's estimate leaves out Reckless, the hit has it", got == ([100, 120], [120, 120]), str(got)))
     # The player's partner is played by the same AI, so it guesses at the
     # foes' abilities and knows nothing of a resist Berry.
     mons = splashers("p0", "b1.0", **{"q0": {"moves": ["Water Gun"]}, "b0.0": {
