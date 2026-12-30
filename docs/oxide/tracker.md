@@ -209,11 +209,13 @@ Done and archived: boot, the save-format break, new game to first battle (re-che
   into one player. `pldoubles.search` runs all of it, about half an hour a box
   on 4 cores. Ian approved its four new rule fixes on 2026-12-30 ("Keep all
   four"). Six rules left on 2026-10-21 for the first reading are written at
-  b66ea989 (`simulator-gaps.md`) and wait for his yes. Left: the readings on
-  the three boxes, then the true doubles. The trainers' and Barry's move scores were
+  b66ea989 (`simulator-gaps.md`) and wait for his yes, with 5dfced7d, which stops
+  telling the trainer's AI the ability behind Neutralizing Gas, Frisk or Unnerve
+  (single battles too). Box 1 is read twice: the two results won equally often
+  and lost a third of a Pokemon apart. Left: boxes 2 and 3, then the true doubles. The trainers' and Barry's move scores were
   held against the game's own AI on 2026-12-30 (`selftest/doubles_ai.py`): seven
   faults of the simulator's AI are fixed on the branch ("Keep all seven", Ian, the
-  same day), and 3,453 of 3,456 scores now match. Their switching was held against it the
+  same day), and 6,043 of 6,048 scores now match beside the three starters' Barry. Their switching was held against it the
   same day (`selftest/doubles_switches.py`) and agrees. The
   same check found a fault of the game's (findings log, "Under Neutralizing Gas
   Barry can aim a Grass move"), fixed at ebb74a81 for his alpha run ("Fix it now").
