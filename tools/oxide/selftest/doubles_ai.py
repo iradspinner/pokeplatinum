@@ -173,7 +173,7 @@ def main():
     ap.add_argument("--state", help="a pickled (state, keys) to use in place of preparing one")
     ap.add_argument("--out", default="/tmp/doubles_ai.pkl")
     args = ap.parse_args()
-    st, keys = pickle.load(open(args.state, "rb")) if args.state else pldoubles.prepared(FIGHT, args.run)
+    st, keys = pickle.load(open(args.state, "rb"))[:2] if args.state else pldoubles.prepared(FIGHT, args.run)[:2]
     names = ["commander_mars_spear_pillar", "commander_jupiter_spear_pillar", barry(st)]
     consts = files(st, names)
     ids = [engine.TRAINERS["TRAINER_" + n.upper()] for n in (names[0], names[2], names[1])]
