@@ -209,9 +209,9 @@ Done and archived: boot, the save-format break, new game to first battle (re-che
   into one player. `pldoubles.search` runs all of it, about half an hour a box
   on 4 cores. Ian approved its four new rule fixes on 2026-12-30 ("Keep all
   four"). Six rules left on 2026-10-21 for the first reading are written at
-  b66ea989 (`simulator-gaps.md`) and wait for his yes, with 5dfced7d, which stops
-  telling the trainer's AI the ability behind Neutralizing Gas, Frisk or Unnerve
-  (single battles too). Box 1 is read twice: the two results won equally often
+  b66ea989 (`simulator-gaps.md`), and 5dfced7d stops telling the trainer's AI the
+  ability behind Neutralizing Gas, Frisk or Unnerve (single battles too); he
+  approved those the same day ("Keep all seven", 11:52 pm UTC), not a landing. Box 1 is read twice: the two results won equally often
   and lost a third of a Pokemon apart. Left: boxes 2 and 3, then the true doubles. The trainers' and Barry's move scores were
   held against the game's own AI on 2026-12-30 (`selftest/doubles_ai.py`): seven
   faults of the simulator's AI are fixed on the branch ("Keep all seven", Ian, the
