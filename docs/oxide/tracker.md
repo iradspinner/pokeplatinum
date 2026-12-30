@@ -213,7 +213,8 @@ Done and archived: boot, the save-format break, new game to first battle (re-che
   the three boxes, then the true doubles. The trainers' and Barry's move scores were
   held against the game's own AI on 2026-12-30 (`selftest/doubles_ai.py`): seven
   faults of the simulator's AI are fixed on the branch ("Keep all seven", Ian, the
-  same day), and 3,453 of 3,456 scores now match. Its switch rules are not compared yet. The
+  same day), and 3,453 of 3,456 scores now match. Their switching was held against it the
+  same day (`selftest/doubles_switches.py`) and agrees. The
   same check found a fault of the game's (findings log, "Under Neutralizing Gas
   Barry can aim a Grass move"), fixed at ebb74a81 for his alpha run ("Fix it now").
 - **Money as a scarce resource, low priority and experimental** (Ian, 2026-09-29, an idea, not a ruling): the Pocket PC gives unlimited Rare Candies, which serves the nuzlocke and testing, but selling them makes money meaningless from the first minute. A possible balance lever for later, with Ian unsure it will play well. The smallest first step, if tried: Rare Candy sells for nothing, which cuts the loop without touching the Pocket PC; then prize money, prices and what shops stock would need tuning together, a balance-track job

@@ -56,6 +56,17 @@ simulator can't give. `--worn` starts the four with lowered HP and statuses.
 change to the double battle AI in the game or in `fightai.py`. It covers the
 first turn only, so it says nothing of the switch rules.
 
+A sixth, `tools/oxide/selftest/doubles_switches.py`, does that for switching
+(2026-12-30). It plays the first turn of the same fight, the player making the
+same choices in the game and in the simulator, and counts who switches on the
+second turn and who comes in. On 40 openings drawn at random the three trainers
+switched 22 times in 320 battles, where the simulator expected 24. On 41 more,
+kept because the simulator has a trainer switch there at least 15 percent of the
+time (`--often 0.15`), it was 116 times in 328 battles against 112 expected, and
+every Pokemon that came in is one the simulator sends in there too. Barry was the
+furthest off, 46 against 38, which luck explains (1.5 standard errors). 40
+openings take about ten minutes on 2 cores.
+
 The first three fail on a battle that never ends, a failed assertion, damaged memory
 or a broken message. `teams.py` also holds each Pokemon that comes out against
 its file, and `species.py` holds the colours on the screen against the picture in
