@@ -53,7 +53,9 @@ Spear Pillar beside Barry with each of their Pokemon in front in turn, reads the
 score the game's AI gave every move against every battler, and lists each one the
 simulator can't give. `--worn` starts the four with lowered HP and statuses.
 48 openings on six seeds each take about seven minutes on 4 cores. Run it after a
-change to the double battle AI in the game or in `fightai.py`. It covers the
+change to the double battle AI in the game or in `fightai.py`. `--run 2` and
+`--run 3` have the other two starters' Barry. Over the three, 6,043 of 6,048
+scores match, and the rest are one point off from rounding. It covers the
 first turn only, so it says nothing of the switch rules.
 
 A sixth, `tools/oxide/selftest/doubles_switches.py`, does that for switching
@@ -64,8 +66,9 @@ switched 22 times in 320 battles, where the simulator expected 24. On 41 more,
 kept because the simulator has a trainer switch there at least 15 percent of the
 time (`--often 0.15`), it was 116 times in 328 battles against 112 expected, and
 every Pokemon that came in is one the simulator sends in there too. Barry was the
-furthest off, 46 against 38, which luck explains (1.5 standard errors). 40
-openings take about ten minutes on 2 cores.
+furthest off, 46 against 38, which luck explains (1.5 standard errors). Beside
+the other two starters' Barry (`--run 2` and `--run 3`) it was 74 times in 258
+battles against 84 expected. 40 openings take about ten minutes on 2 cores.
 
 The first three fail on a battle that never ends, a failed assertion, damaged memory
 or a broken message. `teams.py` also holds each Pokemon that comes out against
