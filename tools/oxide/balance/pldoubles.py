@@ -15,15 +15,24 @@ What a fight is worth (Search.result): plfast's rule, counting the player's own
 Pokemon. The partner's faints cost nothing by themselves, but the player loses
 once its own are down, whatever the partner has left (fightsim.doubles_over).
 """
+import functools
 import random
 import time
 
 from . import plthreads  # noqa: F401  (one numpy thread per process, before numpy loads)
 import numpy as np
 
-from . import fightai, fightsim as fs, perfectline as pl, plfast, plfastlearn, plfastpick, plplan
+from . import fightai, fightsim as fs, perfectline as pl, plfast, plfastlearn, plfastpick, plplan, plteam
 
 PARTNER = 0.5        # what a partner's HP counts beside the player's, where no network judges
+RACE_LOOKS = 60      # looks a decision in the race, which has no network yet
+TUNE_LOOKS = 24      # in the tuning, whose player has practised
+READ_LOOKS = 160     # and in the reading, where a joined player gains from thinking longer
+RACE = dict(top=20, first=((4, 12), (10, 8)), new=((4, 8), (10, 5)), breed=16, generations=8, learned=0.5,
+            last=((40, 3),), keep=6, step=3)
+TIMES = 3            # a double battle's fights spread wider, so a change is judged on more of them
+SIXES = 2            # the race's best, practised and tuned
+ROUNDS = 2           # practice and tuning, in turns
 
 
 # ---- the player's options --------------------------------------------------------------------------
@@ -249,9 +258,11 @@ def turn(b, a):
 # ---- the fight and the box -------------------------------------------------------------------------
 
 def prepared(slug, run):
-    """(the prepared state, the box's keys) of a double fight on the scorer's
-    made-up box of this run (plgoal3.roll). Beside a partner whose team goes
-    by the player's starter, it is the one that box's starter meets."""
+    """(the prepared state, the box's keys, `again`) of a double fight on the
+    scorer's made-up box of this run (plgoal3.roll). Beside a partner whose
+    team goes by the player's starter, it is the one that box's starter meets.
+    `again` prepares the fight anew for pairs of a member and an item, as
+    plfastpick.fitted asks."""
     from . import calc, data, plgoal3, plscore       # the readings' own modules, which read this package's others
     f = next(x for x in plgoal3.all_rows() if x["slug"] == slug)
     whole, ts = plgoal3.roll(f["split"], run), plgoal3.trainers_of(f)
@@ -278,7 +289,13 @@ def prepared(slug, run):
     # Each member that wants a TM too few to go round comes a second time
     # without it, as in a single fight's box.
     st, keys = state(box)
-    return state(plgoal3.with_spares(st, keys, enemies(st), box))
+    recs = plgoal3.with_spares(st, keys, enemies(st), box)
+    st, keys = state(recs)
+
+    def again(wants):
+        new, there = state([dict(recs[keys.index(k)], holds=it) for k, it in wants])
+        return new, there, enemies(new), None
+    return st, keys, again
 
 
 def enemies(st):
@@ -348,6 +365,13 @@ def play(search, start, seed, looks=plfast.LOOKS, luck="real", wander=0.0):
             "worth": search.result(b) if won or not alive else search.lost + search.hurt * plfast.STALLED / plfast.PROGRESS,
             "visited": visited, "at": at, "luck": luck_, "line": line,
             "foes": sum(1 for m in b.b.mons if m.hp > 0)}
+
+
+@plfast.in_c
+def worth_one(search, start, seed, looks):
+    """(worth, won, the player's own faints) of a fight."""
+    p = play(search, start, seed, looks)
+    return p["worth"], p["won"], p["deaths"]
 
 
 @plfast.in_c
@@ -431,9 +455,9 @@ def lesson(search, start, seed):
             [plfastlearn.ENDING_SHARE * z + (1 - plfastlearn.ENDING_SHARE) * nd.v for (nd, _i), z in zip(p["visited"], ends)])
 
 
-def new_search(st, team, start, **how):
+def new_search(st, team, start, kind=PairSearch, **how):
     """A search for this six over the prepared double fight."""
-    return plfast.new_search(start, PairFeatures(st, team, st["bosses"]), kind=PairSearch, **how)
+    return plfast.new_search(start, PairFeatures(st, team, st["bosses"]), kind=kind, **how)
 
 
 def practise(st, team, lead, seed=0, rounds=plfastlearn.ROUNDS, fights=plfastlearn.FIGHTS,
@@ -497,26 +521,297 @@ def _race_job(args):
 
 
 def _practice_job(args):
-    """One practice of a six: its network's weights and hints."""
-    setup, seed, how = args
+    """One practice of a six, as plfastpick.joined takes it: `fights` on dice
+    kept for telling practices apart (plfastpick.PROOF) say what it is worth."""
+    setup, seed, fights, how = args
     plplan.reset()
     s = plfastpick.state(_JOB["st"], setup)
-    t = practise(s, setup.team, leads(s, setup.team)[setup.lead], seed, **how)
-    return {"w": t.value.w, "hints": t.search.hints, "rounds": t.rounds, "seconds": t.seconds}
+    lead = leads(s, setup.team)[setup.lead]
+    t = practise(s, setup.team, lead, seed, **how)
+    out = {"setup": setup, "weights": t.value.w, "hints": t.search.hints, "rounds": t.rounds, "seconds": t.seconds}
+    rows = _play_job((setup, range(plfastpick.PROOF, plfastpick.PROOF + fights)), out, plfast.LOOKS)
+    return dict(out, worth=sum(r[0] for r in rows) / max(1, len(rows)))
+
+
+def _searcher(setup, player, **how):
+    """(the six's opening, a search with what a practised `player` learned; with
+    none, it goes by the HP left)."""
+    s = plfastpick.state(_JOB["st"], setup)
+    start, value = opening(s, setup.team, leads(s, setup.team)[setup.lead]), None
+    if player:
+        value = plfast.OwnValue(len(player["weights"][0]))
+        value.w = [np.asarray(w, np.float32) for w in player["weights"]]
+    hints = {k: list(v) for k, v in player["hints"].items()} if player else None
+    return start, new_search(s, setup.team, start, value=value, hints=hints, **how)
+
+
+def _play_job(args, player=None, looks=TUNE_LOOKS):
+    """[(worth, won, deaths)] of this six on these dice, in the hands of a
+    practised player."""
+    setup, seeds = args
+    plplan.reset()
+    start, search = _searcher(setup, player, seed=1)
+    return [worth_one(search, start, seed, looks) for seed in seeds]
 
 
 def _read_job(args):
-    """[read_one's answer] of a six on these dice, by its practised network
-    or, with none, by the HP left; "simple" is fightsim's simple player."""
+    """[read_one's answer] of a six on these dice, by its practised player or,
+    with none, by the HP left; "simple" is fightsim's simple player."""
     setup, player, seeds, looks = args
     plplan.reset()
-    s = plfastpick.state(_JOB["st"], setup)
-    start = opening(s, setup.team, leads(s, setup.team)[setup.lead])
     if player == "simple":
+        s = plfastpick.state(_JOB["st"], setup)
+        start = opening(s, setup.team, leads(s, setup.team)[setup.lead])
         return [simple(start, seed) for seed in seeds]
-    value = None
-    if player:
-        value = plfast.OwnValue(len(player["w"][0]))
-        value.w = player["w"]
-    search = new_search(s, setup.team, start, value=value, hints=dict(player["hints"]) if player else None, seed=1)
+    start, search = _searcher(setup, player, seed=1)
     return [read_one(search, start, seed, looks) for seed in seeds]
+
+
+# ---- choosing moves, items and the lead ------------------------------------------------------------
+
+# What is no use whoever is out. plteam.IDLE also bars what only a double
+# battle has a use for: Helping Hand, Follow Me and Ally Switch.
+IDLE = plteam.IDLE - {"Helping Hand", "Follow Me", "Ally Switch"}
+
+
+class PairProber(plfastpick._Prober, PairSearch):
+    """plfastpick._Prober over a double battle's positions."""
+
+    def status_move(self, nd, i, who):
+        b = self.position(nd)
+        for me, a in zip(mine(b), nd.acts[i]):
+            if me is b.p.mons[who]:
+                return a[0] == "move" and a[1].cat == "Status"
+        return False
+
+    def look(self, b, waiting):
+        if not waiting and fs.doubles_over(b):
+            return self.result(b)
+        return self.judge(np.array(self.features(b, waiting), np.float32), b)
+
+
+def _place(b, who):
+    """Which of the player's own Pokemon out this member of the six is."""
+    for n, me in enumerate(mine(b)):
+        if me is b.p.mons[who]:
+            return n
+    return None
+
+
+def _beside(b, who, name, base):
+    """(a copy of the battle in which this member, out now, also knows this
+    move, the choices that use it: one for each Pokemon it can be aimed at,
+    with whoever stands beside it doing what it does in the choice `base`).
+    No choices where it cannot be used or would do nothing."""
+    c = plplan.clone(b)
+    me, mv, at = c.p.mons[who], fs.move(name), _place(b, who)
+    if all(m.name != name for m in me.moves):
+        me.moves, me.pp = list(me.moves) + [mv], dict(me.pp, **{name: mv.pp})
+    c.rng, acts = random.Random(0), []
+    if any(m.name == name for m in _usable(c, me)):
+        for t in _aims(c, me, mv):
+            act = list(base)
+            act[at] = ("move", mv, None if t is None else fs.spot_of(c, t))
+            acts.append(tuple(act))
+    c.rng = None
+    return c, acts
+
+
+def _best_act(nd):
+    """The choice this position's looks went for."""
+    best, at = -9.0, 0
+    for i, (q, n) in enumerate(zip(nd.q, nd.tried)):
+        if n and q > best:
+            best, at = q, i
+    return at
+
+
+@plfast.in_c
+def probe_fight(search, start, seed, looks):
+    """plfastpick.probe_fight: one fight, noting the positions each of the
+    player's Pokemon had a free choice at."""
+    p = play(search, start, seed, looks)
+    plfastlearn.feed(p, plfastlearn.luck_free(p))
+    for nd, _i in p["visited"]:
+        if nd.waiting:
+            continue
+        b = search.position(nd)
+        for who, me in enumerate(b.p.mons):
+            if _place(b, who) is not None and fightai.forced_choice(me) is None and me.choice is None and me.encore is None:
+                search.reached[who].append(search.key(b, False))
+
+
+@plfast.in_c
+def item_walk(search, start, seed, hands, looks):
+    """plfastpick.item_walk: each of the player's Pokemon that is out, or
+    comes in, plays that turn once more with each item it has not used up."""
+    p = play(search, start, seed, looks)
+    worth, spent = [[0.0] * len(h) for h in hands], [[False] * len(h) for h in hands]
+    for t, (nd, i) in enumerate(p["visited"]):
+        a, b = nd.acts[i], search.position(nd)
+        if nd.waiting:
+            whose = [a[1]]
+        else:
+            whose = [w for w in range(len(hands)) if _place(b, w) is not None] + [x[1] for x in a if x[0] == "switch"]
+        for who in whose:
+            dice = 1000 * seed + t
+            bare, waits = search.held_turn(nd, i, dice, who, hands[who][0])
+            for n in range(1, len(hands[who])):
+                if not spent[who][n]:
+                    worth[who][n] += search.item_turn(nd, i, dice, who, hands[who][n], bare, waits, spent[who], n)
+    return worth
+
+
+def _aimed(search, c, acts, dice):
+    """Which of a move's targets looks best on these dice."""
+    if len(acts) == 1:
+        return acts[0]
+    best, at = -9.0, 0
+    for i, act in enumerate(acts):
+        got = sum(search.after(c, act, dice))
+        if got > best:
+            best, at = got, i
+    return acts[at]
+
+
+@plfast.in_c
+def first_tries(search, member, which, names):
+    """plfastpick.first_tries, each move at its best target."""
+    out = [0.0] * len(names)
+    for j, k in enumerate(which):
+        nd = search.nodes[search.reached[member][k]]
+        b, at = search.position(nd), _best_act(nd)
+        now = nd.q[at] if nd.tried[at] else nd.v
+        for i, m in enumerate(names):
+            c, acts = _beside(b, member, m, nd.acts[at])
+            if acts:
+                worth = -9.0
+                for act in acts:
+                    worth = max(worth, search.after(c, act, [j * 31 + 7])[0])
+                out[i] += max(-0.05, worth - now)
+    return out
+
+
+@plfast.in_c
+def tries(search, member, which, names):
+    """plfastpick.tries: a move's target is picked on two dice, and its worth
+    read on four others."""
+    out = []
+    for j, k in enumerate(which):
+        nd, dice, row = search.nodes[search.reached[member][k]], [j * 97 + i for i in range(4)], []
+        b, at = search.position(nd), _best_act(nd)
+        for m in names:
+            c, acts = _beside(b, member, m, nd.acts[at])
+            row.append(search.after(c, _aimed(search, c, acts, [j * 97 + 50, j * 97 + 51]), dice) if acts else None)
+        n = _place(b, member)
+        switches = sorted([(-nd.q[i], i) for i in range(len(nd.acts)) if nd.tried[i] and nd.acts[i][n][0] == "switch"])
+        out.append((row, [search.after(b, nd.acts[i], dice) for _q, i in switches[:2]]))
+    return out
+
+
+def _probe_job(args, player=None):
+    """plfastpick._probe_job, played by a practised player."""
+    setup, seed = args
+    plplan.reset()
+    start, search = _searcher(setup, player, seed=seed, keep=True, kind=PairProber)
+    for i in range(plfastpick.PROBE_FIGHTS):
+        probe_fight(search, start, 7000 + 100 * seed + i, TUNE_LOOKS)
+    counts = plfastpick.reached(search)
+    rng, out = random.Random(seed), {}
+    idle = IDLE | plteam.idle_sports(_JOB["st"], enemies(_JOB["st"]))
+    for i, (k, four) in enumerate(zip(setup.team, setup.moves)):
+        which = list(range(counts[i]))
+        often = len(which) / plfastpick.PROBE_FIGHTS
+        which = rng.sample(which, plfastpick.POSITIONS) if len(which) > plfastpick.POSITIONS else which
+        pool = [m for m in _JOB["pools"][k] if m not in idle or m in four]
+        out[k] = plfastpick._best_sets(search, i, which, often, list(four), pool, turns=(first_tries, tries)) \
+            if len(which) >= 4 else []
+    return out
+
+
+def _walk_job(args, player=None):
+    """plfastpick._walk_job, played by a practised player."""
+    setup, hands, seeds = args
+    plplan.reset()
+    start, search = _searcher(setup, player, seed=1, keep=True, kind=PairProber)
+    return [item_walk(search, start, seed, hands, TUNE_LOOKS) for seed in seeds]
+
+
+def tuning(player):
+    """The tuning's fights (plfastpick.Jobs) in the hands of this player."""
+    return plfastpick.Jobs(*(functools.partial(job, player=player) for job in (_play_job, _probe_job, _walk_job)),
+                           lambda st, setup: dict(enumerate(leads(st, setup.team))), TIMES)
+
+
+# ---- a whole reading -------------------------------------------------------------------------------
+
+def practised(pool, setups, seed, runs, how=None):
+    """[the joined player of each six], from `runs` practices of each
+    (plfastpick.joined)."""
+    got = pool.map(_practice_job, [(s, 100 * seed + i, 4 * plfastpick.BATCH, how or {}) for s in setups for i in range(runs)],
+                   chunksize=1)
+    return [plfastpick.joined(got[i:i + runs]) for i in range(0, len(got), runs)]
+
+
+def ready(st, setup, pools=None):
+    """What the workers read, set before they are forked."""
+    from . import plengine                           # it reads this module
+    _JOB.update(st=st, looks=RACE_LOOKS, pools=pools or {k: list(st["moves"][k]) for k in setup.team})
+    if plfast.ENGINE:
+        plengine.prepare(st)
+        _play_job((setup, [0]))
+
+
+def search(st, keys, again, procs=None, seed=0, race_how=None, rounds=ROUNDS, log=print):
+    """One double fight on one box, start to finish: the player of the best six
+    found (plfastpick.joined's record), with its "state", "tuned" (what the
+    tuning changed) and "rows", read_one's answers over plfastpick.REAL fights.
+
+    The shared player knows single battles only, so each six in the running
+    learns this fight first and that player tunes it: the best SIXES of the
+    race practise, are tuned, and practise again as they then stand, `rounds`
+    times over. The best practises eight times for the reading."""
+    from . import plengine
+    t0 = time.time()
+    say = lambda what: log(f"  {(time.time() - t0) / 60:.1f} min: {what}")
+    name = lambda st, setup: ", ".join(plteam.member_name(st["pokemon"][k]) for k in setup.team)
+    plengine.start()
+    st = dict(st, moves=dict(st["moves"]), pokemon=dict(st["pokemon"]))
+    pools = {k: list(st["moves"][k]) for k in keys}
+    top, _scores, M, moves = plteam.screen(st, keys, enemies(st))
+    slots = plteam.Slots(st, keys, M)
+    ready(st, plfastpick.with_items(st, top[0], {k: moves[k] for k in top[0]}), pools)
+    with plplan.fork_pool(procs or plplan.pool_size()) as pool:
+        raced = plfastpick.race(st, [list(s) for s in top], slots, moves, pool, seed, log, race_how or RACE,
+                                job=_race_job)[:SIXES]
+    say("raced")
+    st, _bosses, _flags, sixes = plfastpick.fitted(st, enemies(st), raced, again)
+    ready(st, sixes[0], {k: list(st["moves"][k]) for k in st["fits"]})
+    say("fitted")
+    changes = [[] for _ in sixes]
+    for r in range(rounds):
+        with plplan.fork_pool(procs or plplan.pool_size(), room=plplan.ROOM) as pool:
+            players = practised(pool, sixes, 10 * seed + r, plfastpick.JOINED)
+        for p in players:
+            say(f"practised, worth {p['worth']:.3f}: {name(st, p['setup'])}")
+        with plplan.fork_pool(procs or plplan.pool_size()) as pool:
+            for i, p in enumerate(players):
+                new, what = plfastpick.tune(st, p["setup"], pool, 100 * seed + 10 * r + i, 1, log, tuning(p))
+                changes[i] += what
+                sixes[i] = new
+        say("tuned")
+    with plplan.fork_pool(procs or plplan.pool_size(), room=plplan.ROOM) as pool:
+        players = practised(pool, sixes, 10 * seed + rounds, plfastpick.PRACTICES)
+        dice, proof = plfastpick.proof_dice(), []
+        for p in players:
+            rows = [r for x in pool.map(functools.partial(_play_job, player=p, looks=READ_LOOKS),
+                                        [(p["setup"], d) for d in dice], chunksize=1) for r in x]
+            proof.append(sum(r[0] for r in rows) / len(rows))
+            say(f"proved, worth {proof[-1]:.3f}: {name(st, p['setup'])}")
+        best = max(range(len(players)), key=lambda i: proof[i])
+        jobs = [(players[best]["setup"], players[best], d, READ_LOOKS)
+                for d in plfastpick.batches(plfastpick.REAL, plfastpick.REAL_DICE)]
+        rows = [r for x in pool.map(_read_job, jobs, chunksize=1) for r in x]
+    say("read")
+    return dict(players[best], state=st, tuned=changes[best], rows=rows, proof=proof, sixes=sixes,
+                minutes=round((time.time() - t0) / 60, 1))

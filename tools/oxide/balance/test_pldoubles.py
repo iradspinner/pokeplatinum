@@ -55,6 +55,59 @@ def choices(st, six):
     check("the fight is lost with the player's own down, whoever else stands", fs.doubles_over(c) and search.result(c) < 0.1)
 
 
+def moves(st, six):
+    """What the tuning tries for a member out: a move at each Pokemon it can
+    be aimed at, whoever stands beside it doing what it did."""
+    lead = pd.leads(st, six)[0]
+    b = pd.opening(st, six, lead)
+    base, who, at = pd.options(b)[0], lead[0], pd._place(b, lead[0])
+    tried = lambda c, name: pd._beside(c, who, name, base)[1]
+    check("a move aimed at one Pokemon is tried at both foes",
+          sorted(a[at][2] for a in tried(b, "Hidden Power")) == sorted(fs.spot_of(b, f) for f in b.b.on_field()),
+          str(tried(b, "Hidden Power")))
+    check("Protect and Helping Hand are tried once, with no target",
+          [[a[at][2] for a in tried(b, m)] for m in ("Protect", "Helping Hand")] == [[None], [None]])
+    check("the one beside it keeps its choice", all(a[1 - at] == base[1 - at] for a in tried(b, "Protect") if len(a) > 1))
+    c = plplan.clone(b)
+    for m in c.p.on_field():
+        if m is not c.p.mons[who]:
+            m.hp = 0
+    base = pd.options(c)[0]
+    check("Helping Hand is not tried with nobody beside it", tried(c, "Helping Hand") == [], str(tried(c, "Helping Hand")))
+    want = {k: it for k, it in zip(six, ("Lum Berry", "Leftovers", None, "Bright Powder", "Rocky Helmet", None))}
+    got = pd.opening(dict(st, held=want), six, lead).p.mons
+    check("the six holds the items it was given", {m.key: m.item for m in got if m.owner == "player"} == want,
+          str([m.item for m in got if m.owner == "player"]))
+    check("the battle is left as it was", [m.name for m in b.p.mons[who].moves] == list(st["moves"][six[who]]))
+    want = len(six) if st.get("partners") else len(six) * (len(six) - 1) // 2
+    check("everyone, or every pair, may lead", len(pd.tuning(None).leads(st, plfastpick.Setup(tuple(six), (), (), 0))) == want)
+
+
+def near(a, b):
+    """Whether two answers are the same to six digits (plengine: a network
+    adds up in another order in C)."""
+    if isinstance(a, (list, tuple)):
+        return isinstance(b, (list, tuple)) and len(a) == len(b) and all(map(near, a, b))
+    return a == b or (isinstance(a, float) and abs(a - b) < 1e-6)
+
+
+def same_tuning(st, six):
+    """What the tuning reads off one fight, in Python and in C."""
+    start = pd.opening(st, six, pd.leads(st, six)[0])
+    names = sorted(st["moves"][six[0]])[:3] + ["Protect", "Helping Hand"]
+    hands = [[(k, None), (k, "Leftovers"), (k, "Assault Vest")] for k in six]
+
+    def probe(s):
+        pd.probe_fight(s, start, 5, 8)
+        out = [plfastpick.reached(s)]
+        for i, n in enumerate(out[0]):
+            if n:
+                out += [pd.first_tries(s, i, [0], names), pd.tries(s, i, [n - 1], names)]
+        return [out, pd.item_walk(s, start, 6, hands, 8), pd.worth_one(s, start, 7, 8)]
+    ours, theirs = both(plengine, lambda: pd.new_search(st, six, start, seed=1, keep=True, kind=pd.PairProber), probe)
+    check("trying moves and items: the same in C", near(ours, theirs))
+
+
 def same(st, six):
     """Whole fights, practice and its network, in Python and in C."""
     lead = pd.leads(st, six)[0]
@@ -79,9 +132,10 @@ def same(st, six):
 
 
 def main(fight="mars_jupiter", run=1):
-    st, keys = pd.prepared(fight, run)
+    st, keys, _again = pd.prepared(fight, run)
     s, six = a_six(st, keys, 5)
     choices(s, six)
+    moves(s, six)
     if not shutil.which("gcc"):
         print("  no gcc here, so there is no C to check")
     else:
@@ -89,6 +143,7 @@ def main(fight="mars_jupiter", run=1):
             check("the engine starts", plengine.start())
             plengine.prepare(s)
             same(s, six)
+            same_tuning(s, six)
         finally:
             plengine.stop()
     print(f"\n{sum(RESULTS)}/{len(RESULTS)} passed")
