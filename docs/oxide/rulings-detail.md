@@ -51,7 +51,10 @@ it, to set a reading beside one from before that day. Each catch has one of
 its two regular abilities, rolled once a run as the game rolls it, and a six
 may swap as many as the run has Ability Capsules by then (Ian, 2026-12-25,
 on a card: "Roll it, and allow Ability Capsules"); until that day each had its
-first, and `OXIDE_FIRST_ABILITIES=1` reads on those boxes. Ties between equal AI picks break at random. Every fight is
+first, and `OXIDE_FIRST_ABILITIES=1` reads on those boxes. Each catch also
+has a nature and IVs rolled once a run, as the game rolls them (Ian,
+2026-12-30, on a card: "Yes, roll them"); until that day each was neutral
+with IVs of 15, and `OXIDE_NO_ROLLS=1` reads on those boxes. Ties between equal AI picks break at random. Every fight is
 simulated at the game's real odds, with no luck budget (Ian, 2026-10-02):
 the three numbers are then
 true frequencies with bad luck inside them, and the planner's caution

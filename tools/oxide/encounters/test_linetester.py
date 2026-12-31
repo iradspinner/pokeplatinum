@@ -25,6 +25,7 @@ import random
 import shutil
 import sys
 import tempfile
+from unittest import mock
 
 from ..balance import fightsim as fs
 from ..balance import kept_boxes
@@ -600,6 +601,18 @@ def check_full_box(results):
     second = [r["label"] for r in new["records"] if r["ability"] != fs.calc.blob()["poks"][r["species"]]["abilities"]["0"]]
     results.append(("both boxes give a catch the ability it rolled", not other and len(second) > 10,
                     f"{len(second)} of {len(new['records'])} with their second; {other[:3]}"))
+    # And the nature and IVs it rolled (Ian, 2026-12-30), which the kept boxes
+    # leave out.
+    lt._BOXES.clear(), lt._FULL.clear()
+    with mock.patch.object(lt.plgoal3, "ROLLS", True):
+        mine, full = lt.reading_box("cyrus_2", 2), lt.full_box("cyrus_2", 2)
+        view = lt.box_view(mine)["members"]
+    lt._BOXES.clear(), lt._FULL.clear()
+    born = {(r["catch"], r["caught"]): (r["nature"], r["ivs"]) for r in mine["records"]}      # a trade shares its place's
+    off = [r["label"] for r in full["records"] if born[r["catch"], r["caught"]] != (r["nature"], r["ivs"])]
+    results.append(("both boxes, and the page, give a catch the nature and IVs it rolled",
+                    not off and len({n for n, _ivs in born.values()}) > 10 and [(m["nature"], m["ivs"]) for m in view] == list(born.values()),
+                    f"{len(born)} catches; {off[:3]}"))
     # One Shiny Stone too many warns; two forms of one catch are refused.
     shiny = [r["label"] for r in new["records"] if "ITEM_SHINY_STONE" in r["evolved_with"]]
     n = lt.copies(split)["ITEM_SHINY_STONE"]

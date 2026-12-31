@@ -40,8 +40,9 @@ fight) takes the run's catches by the split's end; any other takes only
 the catches made before it in walking order (the encounter sidecar's
 order, which the OxiDex's Alpha tab follows) and every catch made from an
 earlier split's options. Each member is the stage it reaches by the
-fight's level, with its whole move pool from its catch, a Hardy nature,
-IVs of 15, its first ability, and a gender rolled once from a fixed seed.
+fight's level, with its whole move pool from its catch, and the nature, IVs,
+ability and gender it rolled once for the run. Until 2026-12-30 every one had a
+Hardy nature and IVs of 15; OXIDE_NO_ROLLS=1 reads on those boxes.
 
 Held-back versions (Ian, 2026-10-15 and 2026-10-21): a boss's box also
 offers each pre-evolution held back wherever that reaches, by the fight, a
@@ -138,6 +139,7 @@ reads a box whose six uses a held-back version again without any.
 """
 import argparse
 import collections
+import contextlib
 import datetime
 import functools
 import itertools
@@ -697,6 +699,35 @@ def ability_slot(tag):
     return random.Random(f"ability / {tag}").randrange(2) if ROLLED else 0
 
 
+# Whether a catch has a nature and IVs of its own (Ian, 2026-12-30, on a card:
+# "Yes, roll them"). OXIDE_NO_ROLLS=1 reads on boxes where every Pokemon is
+# neutral with IVs of 15, as all of them were until then.
+ROLLS = not os.environ.get("OXIDE_NO_ROLLS")
+NEUTRAL = ("Hardy", 15)
+
+
+def born(seed, place_, species):
+    """(nature, IVs) of box seed's catch from this place, for the whole run: a
+    picked run's by the set of rolls picked with it (plrun.pick_rolls), any
+    other run's by the first."""
+    if not ROLLS:
+        return NEUTRAL
+    plan = plrun.saved()
+    run, rolls = (plan["picked"][seed - 1], plan["rolls"][seed - 1]) if seed in SEEDS else (seed, 1)
+    return plrun.born(run, rolls, place_, species)
+
+
+@contextlib.contextmanager
+def neutral():
+    """Boxes of neutral Pokemon with IVs of 15 while inside."""
+    global ROLLS
+    was, ROLLS = ROLLS, False
+    try:
+        yield
+    finally:
+        ROLLS = was
+
+
 def regular(name, slot):
     """(the ability a Pokemon of this species has by its slot, the other one
     an Ability Capsule would give it, or None). A species with one regular
@@ -828,7 +859,8 @@ def box(caught, f, lvl, seed, hist=None, holds=True, also=(), later=None):
     its cost was caught at, the lowest the player can trade it at, and so
     with every move it learns from there.
 
-    Each member has the regular ability its catch rolled (ability_slot),
+    Each member has the nature and IVs its catch rolled (born, Ian,
+    2026-12-30), and the regular ability it rolled (ability_slot),
     which is in "ability", the other one in "other", and with `holds` comes
     beside itself with the other where the run has a Capsule left
     (with_capsules). A catch an earlier fight used so has it from then on, and
@@ -857,6 +889,7 @@ def box(caught, f, lvl, seed, hist=None, holds=True, also=(), later=None):
         gender = fs.rolled_gender(c.species, tag)
         coin = random.Random(f"evolution / {tag}").randrange(1 << 16)
         slot = ability_slot(tag)
+        nature, ivs = born(seed, c.area, c.species)
 
         def path(hold, at=lvl, where=reached, take=None, its=items):
             return [list(p) for p in plteam.chain(c.species, min(caught_level, at), at, hold, places=where,
@@ -874,7 +907,7 @@ def box(caught, f, lvl, seed, hist=None, holds=True, also=(), later=None):
             ability, other = regular(name, slot)
             if swapped_now and other:
                 ability, other = other, ability
-            return plteam.record(final, lvl, "Hardy", ability, 15, pool_, label=plteam.hold_label(name, hold),
+            return plteam.record(final, lvl, nature, ability, ivs, pool_, label=plteam.hold_label(name, hold),
                                  gender=gender, line=plniche.line_of(c.species), caught=c.species,
                                  caught_level=caught_level, area=c.area, catch=c.area, hold=dict(hold),
                                  held=held, gained=list(gained), hold_for=plteam.hold_moves(base, hold, gained),
