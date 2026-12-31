@@ -1113,9 +1113,10 @@ def _in_fight(battle, who):
     constants = [c for c in (_constant(i) for i in battle.get("trainer_ids") or []) if c]
     f = next((f for f in order() if set(constants) & set(f["constants"])), None)
     shown = _hidden_from(constants, f, battle)
+    teams = [_named(c) for c in shown]
     out = {"turn": battle.get("turn"), "wild": not constants,
            "label": f["label"] if f else " and ".join(_who(c) for c in constants) or "A wild Pokémon",
-           "teams": [_named(c) for c in shown], "double": len(constants) > 1, "hidden": len(shown) > len(constants),
+           "teams": teams, "double": len(constants) > 1 or any(t["double"] for t in teams), "hidden": len(shown) > len(constants),
            "mixed": bool(f and (_story().get(f["key"]) or {}).get("mixed")),
            "foes": [{"name": _species_name(x["species"]), "level": x.get("level"),
                      "hp": [x.get("currentHp"), x.get("maxHp")]}

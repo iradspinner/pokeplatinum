@@ -20,7 +20,7 @@ SAVE, FIELD, BATTLE = 0x02280000, 0x022C0000, 0x022D0000
 BEACON_AT, CONTEXT = 0x02100C40, 0x022E0000
 
 
-def memory(save, battle_party=None, on_field=True, torn=False):
+def memory(save, battle_party=None, on_field=True, torn=False, trainers=(0, 246, 0, 0)):
     ram = bytearray(0x400000)
 
     def put(addr, fmt, *values):
@@ -59,7 +59,7 @@ def memory(save, battle_party=None, on_field=True, torn=False):
             put(BATTLE + L.BS_PARTIES + 4 * i, "I", party)
             put(party, "ii", 6, 1)
             ram[party + 8 - L.RAM_BASE:party + 8 + len(battle_party) - L.RAM_BASE] = battle_party
-        put(BATTLE + L.BS_TRAINERS, "4H", 0, 246, 0, 0)
+        put(BATTLE + L.BS_TRAINERS, "4H", *trainers)
     return bytes(ram)
 
 
@@ -99,6 +99,10 @@ def main():
     check("in battle, the party is the battle's",
           [m["level"] for m in live["battle"]["player_party"]] == [9])
     check("in battle, the trainer's id", live["battle"]["trainer_ids"] == [246])
+
+    met = lambda *four: reading(memory(save, battle_party=mon(9), trainers=four))["battle"]["trainer_ids"]
+    check("a true double names its one trainer in both seats, and it reads as one", met(0, 320, 0, 320) == [320])
+    check("the two of a tag battle are both read, and the partner is not", met(0, 528, 619, 407) == [528, 407])
 
     check("a record caught mid-update is reported", reading(memory(save, torn=True))["torn"])
     check("memory with no game in it reads as None", reading(bytes(0x400000)) is None)
