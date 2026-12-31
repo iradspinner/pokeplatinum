@@ -1,5 +1,6 @@
 """Three whole runs kept for the tests: the scorer's boxes as they stood on
-2026-12-25, before plrun rolled them, with everyone alive. A test that names a
+2026-12-25, before plrun rolled them, with everyone alive, a neutral nature
+and IVs of 15. A test that names a
 Pokemon in a box reads these, so that it keeps testing the same thing when
 the runs are picked again or an encounter table changes.
 
@@ -29,6 +30,7 @@ def run_of(seed):
 def used():
     kept, goal.run_of = goal.run_of, run_of
     try:
-        yield
+        with goal.neutral():
+            yield
     finally:
         goal.run_of = kept

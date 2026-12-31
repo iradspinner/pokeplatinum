@@ -109,18 +109,26 @@ rolls the runs (Ian, 2026-12-25; [the study](https://claude.ai/artifact/FSzCneGs
 - The third, the eighth and the fifteenth death each buy a comeback spin
   (`comeback-spin.md`), whose Pokemon comes from the place of one that fell and
   goes by that place's name, "Route 205, comeback spin 2".
+- Every catch has a nature and six IVs of its own, rolled as the game rolls them
+  and kept for the run (Ian, 2026-12-30: "Yes, roll them";
+  [the study](https://claude.ai/artifact/2tJSe1LccRW7gjjEdvqtaB)). The starter,
+  the eggs, the fossils and the plain gifts roll too, because the game rolls them.
+  The five trades and the day care's Floette have what the game sets. Mints and
+  Bottle Caps are not counted. Until then every one was neutral with IVs of 15.
 - The three runs read are picked out of 5,000 to sit together as close to the
-  average run as three can, at every boss.
+  average run as three can, at every boss. Each run's natures and IVs are picked
+  the same way, out of 300 sets.
 
-`run_plan.json` keeps the picked runs and what the player knows of the bosses,
+`run_plan.json` keeps the picked runs, their rolls and what the player knows of the bosses,
 so both stay put when a team or a table changes and a before and after are on
 the same boxes. After a big change to the encounters or the teams,
 `python3 -m tools.oxide.balance.plrun --check` says how far the three have
-drifted, and `--survey --pick` starts again (ten minutes), which puts every
-reading on a new scale. `--count 5` picks five. The scale moved on 2026-12-25,
-with these runs, and on 2026-12-29, with who falls and when: no reading from
-before either can be set beside a later one. `OXIDE_NO_DEATHS=1` in front of a
-command reads with every catch alive and no spins.
+drifted, and `--survey --pick` starts again (half an hour, most of it the
+natures and IVs), which puts every reading on a new scale. `--count 5` picks five. The scale moved on 2026-12-25,
+with these runs, on 2026-12-29, with who falls and when, and on 2026-12-30, with the
+natures and IVs: no reading from before any of them can be set beside a later one.
+`OXIDE_NO_DEATHS=1` in front of a command reads with every catch alive and no
+spins, `OXIDE_NO_ROLLS=1` with every Pokemon neutral and its IVs 15.
 
 A boss's box also offers
 each pre-evolution held back wherever holding it reaches a move sooner than

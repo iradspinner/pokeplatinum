@@ -1,5 +1,6 @@
 {
   "picked": [3439, 3248, 336],
+  "rolls": [276, 163, 32],
   "bosses": [
     {"slug": "lucas_dawn_1", "split": "Roark", "columns": 2},
     {"slug": "barry_2", "split": "Roark", "columns": 8},

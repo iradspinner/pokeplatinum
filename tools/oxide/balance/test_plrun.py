@@ -231,10 +231,48 @@ def the_spins():
           not wrong and not none, f"180 spins {wrong[:3] or ''}")
 
 
+def the_rolls():
+    many = [pr.born(r, 1, "Route 202", "SPECIES_SHINX") for r in range(1, 5001)]
+    natures = collections.Counter(n for n, _ivs in many)
+    ivs = {k: collections.Counter(i[k] for _n, i in many) for k in pr.STATS}
+    check("the 25 natures and the 32 IVs of a stat all come equally often",
+          len(natures) == 25 and all(140 <= c <= 260 for c in natures.values())
+          and all(set(c) == set(range(32)) and all(100 <= x <= 220 for x in c.values()) for c in ivs.values()),
+          f"natures {min(natures.values())} to {max(natures.values())} of 5,000")
+    here = lambda *key: pr.born(*key)
+    one = here(7, 1, "Route 202", "SPECIES_SHINX")
+    check("a roll is its place's: the same for whatever is caught there, another at another place, run or set",
+          one == here(7, 1, "Route 202", "SPECIES_BIDOOF") and one not in (
+              here(7, 1, "Route 203", "SPECIES_SHINX"), here(8, 1, "Route 202", "SPECIES_SHINX"), here(7, 2, "Route 202", "SPECIES_SHINX")))
+    # What the game sets itself, and that a run's box really meets it: a place
+    # name that changes would send a trade back to the dice unseen.
+    options = {(a["name"], sp) for a in pr.world()[0]["areas"] for o in a["options"] for sp in o.shares}
+    own = [here(7, 1, *key) for key in (("Pok\u00e9mon Day Care", "SPECIES_FLOETTE"), ("Eterna City", "SPECIES_POPPLIO"),
+                                        ("Route 226", "SPECIES_MELOETTA"))]
+    check("Floette and the five trades keep the nature and IVs the game gives them",
+          len(pr.set_ones()) == 6 and set(pr.set_ones()) <= options
+          and [(n, *i.values()) for n, i in own] == [("Hardy",) + (31,) * 6, ("Bold",) + (20,) * 6, ("Mild", 15, 25, 15, 20, 25, 15)],
+          str(sorted(set(pr.set_ones()) - options)))
+    from . import plteam
+    from ..encounters import linetester
+    ivs, wrong = dict(zip(pr.STATS, (31, 30, 0, 15, 7, 22))), []
+    for sp in ("SPECIES_GARCHOMP", "SPECIES_SHINX"):
+        for lvl, nature in ((5, "Adamant"), (37, "Timid"), (78, "Quirky"), (50, "Lax")):
+            wrong += [(sp, lvl, nature)] * (pr.stats_of(sp, lvl, nature, ivs) != linetester.stats_at(plteam.species_name(sp), lvl, nature, ivs))
+    check("the paper's stats are the game's", not wrong, str(wrong))
+    mv = lambda power: collections.namedtuple("Mv", "power")(power)
+    check("and its damage follows the game's formula: at a low level a higher Attack adds less than its share, and a move with no set power takes all of it",
+          pr.times(mv(40), 10, (20, 20), (22, 20)) == 7 / 6 and pr.times(mv(0), 10, (20, 20), (22, 20)) == 1.1)
+
+
 def the_picked():
     picked, starters = pr.saved()["picked"], pr.world()[0]["starter_src"]["pool"]
     check("the scorer reads the picked runs, box k with starter k", len(goal.SEEDS) == len(picked) == len(set(picked))
           and [goal.run_of(s)[0].species for s in goal.SEEDS] == [starters[k % 3] for k in range(len(picked))], str(picked))
+    rolls = pr.saved()["rolls"]
+    check("each picked run has its set of rolls", len(rolls) == len(picked) and all(1 <= k <= pr.SETS for k in rolls)
+          and all(goal.born(s, "Route 202", "SPECIES_SHINX") == pr.born(picked[s - 1], rolls[s - 1], "Route 202", "SPECIES_SHINX")
+                  for s in goal.SEEDS), str(rolls))
     bosses = [f["slug"] for f in goal.fights() if f["kind"] != goal.ACE]
     slugs = [b["slug"] for b in pr.saved()["bosses"]]
     check("the survey knows every boss the scorer reads", set(slugs) == set(bosses),
@@ -253,7 +291,7 @@ def the_picked():
 
 
 def main():
-    for part in (the_dice, the_rules, a_change_stays_put, the_plan, the_sixes, the_fallen, the_spins, the_picked):
+    for part in (the_dice, the_rules, a_change_stays_put, the_plan, the_sixes, the_fallen, the_spins, the_rolls, the_picked):
         part()
     print(f"\n{sum(RESULTS)}/{len(RESULTS)} passed")
     return 0 if all(RESULTS) else 1
