@@ -43,18 +43,31 @@ the encounter tool rates highest, every one as likely as the next, and were
 gone only from the next split on, with no spins. The study is
 https://claude.ai/artifact/6teiXmykgp9yhvkm7vSND7.
 
+The natures and IVs (Ian, 2026-12-30, on a card: "Yes, roll them"). Every
+catch has a nature and six IVs rolled as the game rolls them, on dice of its
+own (born), for the whole run and through its evolutions. The starter, the
+eggs, the fossils and the other plain gifts roll as a wild catch does, because
+the game rolls them too. The five trades and the day care's Floette come as the
+game sets them (set_ones). The player does not weigh them when it catches, and
+the draw of the dead does not see them: the survey is of every Pokemon with a
+neutral nature and IVs of 15, which until then was what the boxes had. The study
+is https://claude.ai/artifact/2tJSe1LccRW7gjjEdvqtaB.
+
 The three runs. A random three can sit far from the average run: seeds 1 to 3
 were half a standard deviation or more off at 14 of 44 bosses. So the runs
 are picked: --pick rolls 5,000 and takes the few that together sit closest to
-the average at every boss, one starter each in turn. run_plan.json keeps the
-picked runs, and what the player knows about the bosses (the survey). Both
+the average at every boss, one starter each in turn. Their natures and IVs are
+picked too: --rolls tries 300 sets on each run and keeps those that bring the
+three closest to the average run with rolls of its own. run_plan.json keeps the
+picked runs, their sets of rolls, and what the player knows about the bosses (the survey). Both
 stay as they are when a team or a table changes, so that a reading before and
 after a change is on the same boxes. Refresh them only on purpose, after a big
 change to the encounters or the teams, since it puts every reading on a new
 scale:
 
     PYTHONPATH=. python3 -m tools.oxide.balance.plrun --survey    # what every Pokemon does to every boss
-    PYTHONPATH=. python3 -m tools.oxide.balance.plrun --pick      # and the runs to read on
+    PYTHONPATH=. python3 -m tools.oxide.balance.plrun --pick      # the runs to read on, and their rolls
+    PYTHONPATH=. python3 -m tools.oxide.balance.plrun --rolls     # only the rolls of the runs as picked (20 minutes on four cores)
     PYTHONPATH=. python3 -m tools.oxide.balance.plrun --check     # how far the picked runs sit from the average
 """
 import argparse
@@ -68,7 +81,7 @@ import os
 import sys
 
 from ..encounters import dex, likelihood
-from . import pboxes, pool
+from . import data, pboxes, pool
 
 PLAN = os.path.join(os.path.dirname(os.path.abspath(__file__)), "run_plan.json")
 LAST = "League"             # a run is rolled over every capture place of the game
@@ -85,6 +98,13 @@ TRIES, UNSURE = 10, 0.6     # good sixes a boss is given, and how unsure the pla
 PARTY = 6                   # a run down to a party of six or fewer waits with a death
 PRICES = 3, 8, 15           # the deaths that buy the first, the second and the third comeback spin
 HOME = "Route 201"          # the place that stands behind a starter
+STATS = ("hp", "at", "df", "sp", "sa", "sd")
+SETS, AVERAGE = 300, 1000   # sets of natures and IVs tried on each picked run, and the runs their average is taken over
+# The Pokemon the game hands over with a nature and IVs of its own: the day
+# care's Floette, and the five trades, each by the place of its trader.
+DAY_CARE = {("Pok\u00e9mon Day Care", "SPECIES_FLOETTE"): ("Hardy", dict.fromkeys(STATS, 31))}
+TRADERS = {"SPECIES_POPPLIO": "Eterna City", "SPECIES_VULLABY": "Oreburgh City", "SPECIES_CHATOT": "Canalave City",
+           "SPECIES_SUICUNE": "Snowpoint City", "SPECIES_MELOETTA": "Route 226"}
 WILD = ("land", "surf", "old_rod", "good_rod", "super_rod", "honey")
 
 
@@ -451,11 +471,41 @@ def fallen(run):
     return Fate(falls, tuple(spins))
 
 
+# ---- the natures and IVs --------------------------------------------------------------------------------------
+
+@functools.lru_cache(maxsize=None)
+def set_ones():
+    """{(place, species): (nature, IVs)} of DAY_CARE and the five trades: a
+    trade's IVs are its file's (res/npc_trades), and its nature its
+    personality's (npc_trade.c)."""
+    from . import fightsim as fs
+    out, folder = dict(DAY_CARE), os.path.join(data.ROOT, "res", "npc_trades")
+    natures = list(fs.NATURES)
+    for name in sorted(os.listdir(folder)):
+        with open(os.path.join(folder, name)) as fh:
+            t = json.load(fh)
+        ivs = dict(zip(STATS, (t[k] for k in ("hpIV", "atkIV", "defIV", "speedIV", "spAtkIV", "spDefIV"))))
+        out[TRADERS[t["species"]], t["species"]] = natures[t["personality"] % 25], ivs
+    return out
+
+
+def born(run, rolls, place, sp):
+    """(nature, {stat: IV}) of what this run catches here, by the `rolls`-th
+    set of dice. It hangs on the place alone, so another species there, or a
+    change to another place, moves nothing."""
+    from . import fightsim as fs
+    if (place, sp) in set_ones():
+        return set_ones()[place, sp]
+    roll = lambda what, sides: int(luck(run, place, what, rolls) * sides)
+    return list(fs.NATURES)[roll("nature", 25)], {k: roll(f"{k} IV", 32) for k in STATS}
+
+
 # ---- the survey, and picking the runs ------------------------------------------------------------------------
 
-def survey_one(slug):
-    """How every Pokemon a run could own by this boss fares against each of
-    its enemies, by the scorer's own screen (plteam.table)."""
+def met(slug):
+    """This boss before every Pokemon a run could own by it, each with a
+    neutral nature and IVs of 15: (its row of plgoal3.fights, their records,
+    the fight's state, their keys, its enemies' keys, plteam.matchups)."""
     from . import fightsim as fs, plgoal3 as goal, plteam
     ctx = world()[0]
     f = next(x for x in goal.fights() if x["slug"] == slug)
@@ -472,9 +522,17 @@ def survey_one(slug):
         first[sp] = goal.Catch(sp, None, None, sp)
     caught = [first[sp] for sp in sorted(first)]
     key, v, trainer = goal.met(f, starters[0])
-    recs = goal.records(caught, f, goal.level(f, trainer), 1)
+    with goal.neutral():
+        recs = goal.records(caught, f, goal.level(f, trainer), 1)
     st, keys, boss_keys, _flags = goal.fight_state(key, recs, fs.player_items(f["split"]), v, slug, f["split"])
-    mine, theirs, speed = plteam.matchups(st, keys, boss_keys)
+    return f, recs, st, keys, boss_keys, plteam.matchups(st, keys, boss_keys)
+
+
+def survey_one(slug):
+    """How every Pokemon a run could own by this boss fares against each of
+    its enemies, by the scorer's own screen (plteam.table)."""
+    from . import plteam
+    f, recs, st, keys, boss_keys, (mine, theirs, speed) = met(slug)
     moves = {k: plteam.pick_moves(st, k, boss_keys, mine) for k in keys}
     table = plteam.table(st, keys, boss_keys, moves, mine, theirs, speed)
     print(f"  {f['name']}: {len(recs)} Pokemon", flush=True)
@@ -482,9 +540,9 @@ def survey_one(slug):
         {r["caught"]: "".join(map(letter, row)) for r, row in zip(recs, table)}
 
 
-def many(work, todo, procs):
+def many(work, todo, procs, chunk=1):
     with multiprocessing.get_context("spawn").Pool(procs) as workers:
-        return workers.map(work, todo, chunksize=1)
+        return workers.map(work, todo, chunksize=chunk)
 
 
 def survey(procs):
@@ -562,9 +620,15 @@ def pick(scores, count):
     """The `count` runs whose average sits closest to the average run's over
     every boss, run k with starter k in turn, none of them a freak, more than
     two standard deviations off at any one boss."""
-    import numpy as np
     sane = [i for i, s in enumerate(scores) if abs(s).max() <= 2]
-    groups = [np.array([i for i in sane if i % 3 == k % 3]) for k in range(count)]
+    return [i + 1 for i in nearest(scores, [[i for i in sane if i % 3 == k % 3] for k in range(count)])]
+
+
+def nearest(scores, groups):
+    """One row of `scores` out of each group, no row twice, whose average sits
+    closest to nought over every boss."""
+    import numpy as np
+    count, groups = len(groups), [np.array(g) for g in groups]
     off = lambda total: ((total / count) ** 2).mean(-1)
     best = None
     for start in range(200):        # from many starts, swap one run at a time while it helps
@@ -580,7 +644,107 @@ def pick(scores, count):
                     got[k], now, moved = int(free[each.argmin()]), each.min(), True
         if best is None or now < best[0]:
             best = (now, got)
-    return [i + 1 for i in best[1]]
+    return best[1]
+
+
+# How a nature and IVs move a Pokemon's row on paper. Running the calculator
+# for every set of rolls would take days, so the neutral row's damage is moved
+# by what the stats do to the game's own damage formula. Where the survey's
+# Pokemon and the box's are otherwise the same, 93 to 96 of 100 match-ups came
+# out as the calculator has them, at Gardenia, Byron and Saturn 2 (2026-12-30).
+
+def stats_of(sp, level, nature, ivs):
+    """{stat: its value}, by the game's formula."""
+    from . import fightsim as fs, plteam
+    base, (up, down) = plteam.mon_data(sp)["base_stats"], fs.NATURES[nature]
+    names = dict(hp="hp", at="attack", df="defense", sp="speed", sa="special_attack", sd="special_defense")
+    core = {k: (2 * base[names[k]] + ivs[k]) * level // 100 + (level + 10 if k == "hp" else 5) for k in STATS}
+    return {k: v * (110 if k == up else 90 if k == down else 100) // 100 for k, v in core.items()}
+
+
+def times(mv, level, was, now):
+    """How many times the damage a move does once (attack, defence) goes from
+    `was` to `now`. A move whose power is not fixed goes by the stats alone."""
+    if not mv.power or mv.power <= 1:
+        return now[0] / now[1] / (was[0] / was[1])
+    before, after = ((2 * level // 5 + 2) * mv.power * a // d // 50 + 2 for a, d in (was, now))
+    return after / before
+
+
+def boxes_of(job):
+    """[[(species, nature, IVs)] at each boss] for one run by one set of rolls."""
+    from . import plgoal3 as goal
+    run, rolls = job
+    fights, whole = {f["slug"]: f for f in goal.fights()}, goal.run_from(run)
+    has = {c: (c.species, *born(run, rolls, c.area, c.species)) for c in whole if not c.gives}
+    return [[has[c] for c in goal.cut(whole, fights[b["slug"]]) if c in has] for b in saved()["bosses"]]
+
+
+def rolled_one(job):
+    """[the best six's paper score at this boss] for each of these boxes."""
+    import numpy as np
+    from . import fightsim as fs, plfeat, plteam
+    slug, boxes = job
+    _f, recs, st, keys, foes, (mine, _theirs, speed) = met(slug)
+    who, w = {r["caught"]: (k, r) for r, k in zip(recs, keys)}, sorted({x for x, _a, _d in st["rows"]}, key=str)[0]
+    info, plain = st["info"], dict.fromkeys(STATS, 15)
+    uses = lambda n: (("at", "atk"), ("df", "def")) if fs.move(n).cat == "Physical" else (("sa", "spa"), ("sd", "spd"))
+    hits = {}       # {(enemy, member): [(share of its HP, the move)]}
+    for e in foes:
+        for k in keys:
+            row = st["rows"].get((w, e, k)) or st["rows"].get((None, e, k))
+            hits[e, k] = [(plfeat._expected(row["moves"].get(n), fs.move(n), info.get(e)) / info[k]["hp"], n)
+                          for n in st["moves"][e] if row and fs.move(n).damaging()]
+
+    @functools.lru_cache(maxsize=None)
+    def row(sp, nature, ivs):
+        k, r = who[sp]
+        lvl = r["level"]
+        was, now = stats_of(r["constant"], lvl, "Hardy", plain), stats_of(r["constant"], lvl, nature, dict(zip(STATS, ivs)))
+
+        def deals(n):
+            (at, _), (_, guard) = uses(n)
+            against = (info[e]["stats"][guard] for e in foes)
+            return [d * times(fs.move(n), lvl, (was[at], g), (now[at], g)) for d, g in zip(mine[k, n], against)]
+
+        def takes(e):
+            out = [0.0]
+            for d, n in hits[e, k]:
+                (_, strong), (df, _) = uses(n)
+                a = info[e]["stats"][strong]
+                out.append(d * times(fs.move(n), st["pokemon"][e]["level"], (a, was[df]), (a, now[df])) * was["hp"] / now["hp"])
+            return max(out)
+        # Hidden Power's type and power are the IVs', so its neutral row says nothing.
+        pool_ = [n for n in st["moves"][k] if n != "Hidden Power"]
+        its, took = {(k, n): deals(n) for n in pool_ if (k, n) in mine}, {(e, k): takes(e) for e in foes}
+        here = dict(st, moves=dict(st["moves"], **{k: pool_}))
+        return plteam.table(here, [k], foes, {k: plteam.pick_moves(here, k, foes, its)}, its, took,
+                            dict(speed, **{k: speed[k] * now["sp"] / was["sp"]}))[0]
+    out = []
+    for box in boxes:
+        rows = np.array([row(sp, nature, tuple(ivs[k] for k in STATS)) for sp, nature, ivs in box if sp in who])
+        out.append(best_six(np.clip(rows, -3, 3).round(1)) / rows.shape[1])
+    print(f"  {slug}", flush=True)
+    return out
+
+
+def pick_rolls(runs, procs):
+    """The set of rolls each of these runs is read with: those that bring the
+    runs' average closest to the average run's, over every boss. The average is
+    of AVERAGE runs, each with rolls of its own."""
+    import numpy as np
+    jobs = [(r, 1) for r in range(1, AVERAGE + 1)] + [(r, k) for r in runs for k in range(1, SETS + 1)]
+    boxes = many(boxes_of, jobs, procs, 20)
+    paper = np.array(many(rolled_one, [(b["slug"], [x[i] for x in boxes]) for i, b in enumerate(saved()["bosses"])], procs)).T
+    each, tried = paper[:AVERAGE], paper[AVERAGE:]
+    scores = (tried - each.mean(0)) / np.maximum(each.std(0), 1e-9)
+    got = nearest(scores, [range(SETS * k, SETS * (k + 1)) for k in range(len(runs))])
+    far = lambda rows: np.sqrt((scores[rows].mean(0) ** 2).mean())
+    rolls = [i % SETS + 1 for i in got]
+    chance = np.median([far([SETS * n + k for n in range(len(runs))]) for k in range(SETS)])
+    print(f"rolls {', '.join(map(str, rolls))}: {far(got):.2f} standard deviations off on average, {chance:.2f} with rolls "
+          "left to chance")
+    return rolls
 
 
 def report(scores, runs):
@@ -601,7 +765,8 @@ def save(**new):
     fares = ",\n".join(f"    {json.dumps(sp)}: {json.dumps(row)}" for sp, row in out["fares"].items())
     bosses = ",\n".join(f"    {json.dumps(b)}" for b in out["bosses"])
     with open(PLAN, "w") as fh:
-        fh.write(f'{{\n  "picked": {json.dumps(out.get("picked", [1, 2, 3]))},\n  "bosses": [\n{bosses}\n  ],\n'
+        fh.write(f'{{\n  "picked": {json.dumps(out.get("picked", [1, 2, 3]))},\n'
+                 f'  "rolls": {json.dumps(out.get("rolls", [1, 1, 1]))},\n  "bosses": [\n{bosses}\n  ],\n'
                  f'  "fares": {{\n{fares}\n  }}\n}}\n')
     saved.cache_clear()
     plan.cache_clear()
@@ -611,6 +776,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     p.add_argument("--survey", action="store_true", help="weigh every Pokemon against every boss again")
     p.add_argument("--pick", action="store_true", help="pick the runs the scorer reads")
+    p.add_argument("--rolls", action="store_true", help="pick the natures and IVs of the picked runs (--pick does too)")
     p.add_argument("--check", action="store_true", help="how far the picked runs sit from the average run")
     p.add_argument("--count", type=int, help="with --pick, how many runs (as many as now)")
     p.add_argument("--rolled", type=int, default=5000, help="how many runs to pick from")
@@ -625,6 +791,8 @@ def main(argv=None):
         if args.pick:
             save(picked=pick(scores, args.count or len(saved()["picked"])))
             report(scores, saved()["picked"])
+    if args.pick or args.rolls:
+        save(rolls=pick_rolls(saved()["picked"], args.procs))
     return 0
 
 

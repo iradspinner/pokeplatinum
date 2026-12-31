@@ -169,7 +169,7 @@ def main():
     ap.add_argument("--sim-only", action="store_true")
     ap.add_argument("--out", default="/tmp/doubles_switches.pkl")
     args = ap.parse_args()
-    st, keys = pickle.load(open(args.state, "rb"))[:2] if args.state else pldoubles.prepared(args.fight, args.run)[:2]
+    st, keys = pickle.load(open(args.state, "rb"))[:2] if args.state else da.prepared(args.fight, args.run)
     names, ids = da.seated(args.fight, st)
     jobs = openings(st, keys, args.n, 7)
     with multiprocessing.get_context("fork").Pool(args.j) as pool:

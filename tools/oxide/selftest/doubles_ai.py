@@ -29,7 +29,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT))
 import engine  # noqa: E402
 from engine import mon  # noqa: E402
-from tools.oxide.balance import fightai, fightsim as fs, perfectline as pl, pldoubles, plfastpick, plplan  # noqa: E402
+from tools.oxide.balance import fightai, fightsim as fs, perfectline as pl, pldoubles, plgoal3, plfastpick, plplan  # noqa: E402
 
 FIGHT = "mars_jupiter"
 BENCH = [mon("BLISSEY", ["Splash"], level=60), mon("CHANSEY", ["Splash"], level=60)]
@@ -37,6 +37,13 @@ WITH_PARTNER = 1 << 3 | 1 << 6 | engine.DOUBLES | engine.TRAINER
 STATUS = {None: 0, "psn": 1 << 3, "brn": 1 << 4, "par": 1 << 6}
 SEATS = {0: "player", 1: "Mars", 2: "Barry", 3: "Jupiter"}
 TRUE_DOUBLES = {"volkner": "leader_volkner"}        # one trainer against the player alone: the fight's name and the trainer's file
+
+
+def prepared(fight, run):
+    """(state, keys) of the fight on this box, every Pokemon neutral with IVs
+    of 15: the kit is handed one IV for all six stats."""
+    with plgoal3.neutral():
+        return pldoubles.prepared(fight, run)[:2]
 
 
 def flat(r):
@@ -204,7 +211,7 @@ def main():
     ap.add_argument("--state", help="a pickled (state, keys) to use in place of preparing one")
     ap.add_argument("--out", default="/tmp/doubles_ai.pkl")
     args = ap.parse_args()
-    st, keys = pickle.load(open(args.state, "rb"))[:2] if args.state else pldoubles.prepared(args.fight, args.run)[:2]
+    st, keys = pickle.load(open(args.state, "rb"))[:2] if args.state else prepared(args.fight, args.run)
     names, ids = seated(args.fight, st)
     consts = files(st, names)
     jobs = openings(st, keys, args.n, 3 + args.worn, args.worn)

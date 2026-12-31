@@ -60,6 +60,8 @@ first turn only, so it says nothing of the switch rules. `--fight volkner` opens
 a true double instead, the player's two against two of his (2026-12-31): 1,917 of
 1,920 scores match. One of the other three is a point off, and two are the Life
 Orb's rounding (`simulator-gaps.md`).
+Both checks keep the made-up box neutral with IVs of 15, since the kit takes one IV
+for all six stats.
 
 A sixth, `tools/oxide/selftest/doubles_switches.py`, does that for switching
 (2026-12-30). It plays the first turn of the same fight, the player making the
