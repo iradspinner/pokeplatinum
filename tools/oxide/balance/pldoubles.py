@@ -337,7 +337,7 @@ def play(search, start, seed, looks=plfast.LOOKS, luck="real", wander=0.0):
     rng = random.Random(seed)
     b = plplan.clone(start)
     b.dice, b.rng = pl.RunDice(rng, luck=luck), rng
-    visited, at, line, waiting = [], [], [], False
+    visited, at, line, said, waiting = [], [], [], [], False
     luck_ = 0.0
     while b.turn < plfast.TURN_CAP and (waiting or not fs.doubles_over(b)):
         if len(search.nodes) > plfast.CROWDED and not search.keep:
@@ -350,6 +350,7 @@ def play(search, start, seed, looks=plfast.LOOKS, luck="real", wander=0.0):
         at.append((b.turn, luck_))
         a = nd.acts[i]
         line.append((b.turn, a if waiting else named(b, a)))
+        said.append([b.turn, told(a)])
         # What the option is worth before the dice; what they gave over that
         # is luck, which practice takes out (plfast.play).
         got = [search.draw(nd, i)[0] for _ in range(search.extra)] if search.extra else nd.out[i]
@@ -364,7 +365,7 @@ def play(search, start, seed, looks=plfast.LOOKS, luck="real", wander=0.0):
     won = alive and not b.b.alive()
     return {"won": bool(won), "deaths": lost, "turns": b.turn,
             "worth": search.result(b) if won or not alive else search.lost + search.hurt * plfast.STALLED / plfast.PROGRESS,
-            "visited": visited, "at": at, "luck": luck_, "line": line,
+            "visited": visited, "at": at, "luck": luck_, "line": line, "told": said,
             "foes": sum(1 for m in b.b.mons if m.hp > 0)}
 
 
@@ -381,6 +382,37 @@ def read_one(search, start, seed, looks=plfast.LOOKS, luck="real"):
     trainers' Pokemon left)."""
     p = play(search, start, seed, looks, luck)
     return p["won"], p["deaths"], p["turns"], p["foes"]
+
+
+@plfast.in_c
+def read_line(search, start, seed, looks=plfast.LOOKS):
+    """read_one's answer with the player's choices, from which the fight can
+    be played again on its own dice without the search (retold): for each, its
+    turn and the choice (told)."""
+    p = play(search, start, seed, looks)
+    return p["won"], p["deaths"], p["turns"], p["foes"], p["told"]
+
+
+def told(a):
+    """A choice in plain values of its own. The option itself belongs to the
+    search, which forgets it when it grows crowded."""
+    if a[0] == "rep":
+        return [["rep", a[1]]]
+    return [[x[0], x[1].name if x[0] == "move" else x[1], x[2] and x[2][0], x[2] and x[2][1]] for x in a]
+
+
+def retold(start, seed, line, look=None):
+    """A read fight again, from its dice and the player's choices: the battle
+    at its end. `look(b)` is called with the battle once its dice are in."""
+    rng = random.Random(seed)
+    b = plplan.clone(start)
+    b.dice, b.rng = pl.RunDice(rng, luck="real"), rng
+    if look:
+        look(b)
+    for _turn, a in line:
+        turn(b, tuple(a[0]) if a[0][0] == "rep" else
+             [(kind, fs.move(what) if kind == "move" else what, side and (side, slot)) for kind, what, side, slot in a])
+    return b
 
 
 def simple(start, seed, luck="real"):

@@ -129,6 +129,14 @@ def same(st, six):
                             ("practice", dict(keep=True, extra=4), practice)):
         ours, theirs = both(plengine, lambda: pd.new_search(st, six, start, seed=1, **how), work)
         check(name + ": the same in C", ours == theirs)
+    # The search forgets as it plays on, and what it told must not go with it.
+    search = pd.new_search(st, six, start, seed=1)
+    same_end = True
+    for seed in range(3):
+        won, lost, turns, foes, line = pd.read_line(search, start, seed, 24)
+        b = pd.retold(start, seed, line)
+        same_end &= (lost, turns, foes) == (sum(m.hp <= 0 for m in b.p.mons if m.owner == "player"), b.turn, sum(m.hp > 0 for m in b.b.mons))
+    check("a read fight plays out the same from its dice and choices alone", same_end)
 
 
 def main(fight="mars_jupiter", run=1):
