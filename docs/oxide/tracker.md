@@ -213,7 +213,8 @@ Done and archived: boot, the save-format break, new game to first battle (re-che
   b66ea989 (`simulator-gaps.md`), and 5dfced7d stops telling the trainer's AI the
   ability behind Neutralizing Gas, Frisk or Unnerve (single battles too); he
   approved those the same day ("Keep all seven", 11:52 pm UTC), not a landing. fcfc7b40 makes Truant go by the turns since its holder came in, approved
-  on 2026-12-31 ("Keep it", 2:55 am UTC), not a landing. All three boxes are read with it, as they stood
+  on 2026-12-31 ("Keep it", 2:55 am UTC), and f0387d07 stops a charging move
+  counting as a hit ("Keep it", 4:44 am UTC the same day), neither a landing. All three boxes are read with it, as they stood
   before the rolled natures and IVs (so no later reading is set beside them), box 2 without Shift
   Gear on Metagross, which he skips this run. Volkner, the first
   true double, is searched whole on box 1, and his AI held against the game the
