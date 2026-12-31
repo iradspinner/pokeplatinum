@@ -9,7 +9,9 @@ each spread over a pool of workers:
    so far won says what each catch adds to a six (Learned): half of the new
    ones are the catches that look best together, half are a strong six with
    one catch swapped for a better-looking one.
-2. The tuning (tune), for the best few sixes. At positions the six really
+2. The tuning (tune), for all eight the race ends with: what tuning adds is
+   larger than what set them apart. A tuned six stays only if it beats the one
+   it came from on new fights (tune_all). At positions the six really
    reaches, every other move each member could know is tried for a turn. The
    most promising sets, then the lead, each play whole fights against the six
    as it stands, and a change is kept only if it wins more on fights that had
@@ -19,12 +21,23 @@ each spread over a pool of workers:
    the six take the items that come to the most together (handed_out). A run
    has up to 130 kinds, and playing each on each member for a dozen fights
    says less: those fights' luck is larger than what an item is worth.
-3. Practice (plfastlearn), eight times each for the best two. One practice
-   comes out up to twenty points better or worse than the next, so the best
-   four are joined into one player (joined), which plays better than any of
-   them and comes out nearly the same each time. The better six's joined
-   player reads the fight; the shared player does where no practice beats it.
-4. The reading: 75 fights at real odds and 25 very unlucky ones.
+3. A first practice (plfastlearn) of each. The shared player rates closely
+   matched sixes about level, and what one practice's quick fights cost a six
+   says far more (promise). Where the best six still loses much, the swaps
+   follow (swaps): every catch of the box takes every seat of the best two,
+   the other five keeping the moves and items that worked, and each of the six
+   tries the moves other tuned sixes gave it. These race in turn, and the
+   best eight practise once as well.
+4. The practice (heated). The best six sixes practise twice, and the best
+   three of those eight times. One practice comes out better or worse than the
+   next, so the best four are joined into one player (joined), which plays
+   better than any of them and comes out nearly the same each time. The best
+   six's joined player reads the fight; the shared player does where no
+   practice beats it.
+5. Back to the tuning, where that player still loses much: it plays its own
+   six's fights, and they choose the moves, items and lead once more. The new
+   six is practised too, and stays only if it reads better.
+6. The reading: 75 fights at real odds and 25 very unlucky ones.
 
 The result does not depend on how many workers there are: a job is a fixed
 batch of fights on fixed dice. Practice is the one exception between machines,
@@ -35,6 +48,7 @@ trained player is saved with its six, so the same six can be read again in
 seconds after a change to the game (save_player, read_again).
 """
 import collections
+import contextlib
 import itertools
 import json
 import os
@@ -52,7 +66,17 @@ BATCH = 12                   # fights a job plays, whatever the number of worker
 RACE = dict(top=20, first=((4, 16), (10, 8)), new=((4, 10), (10, 6)), breed=20, generations=10, learned=0.5,
             last=((48, 3), (80, 3)), keep=8, step=4)
 LEAD_LOOKS = 24              # looks spread over the openings to pick a race fight's lead
-SIXES = 2                    # the race's best, tuned and practised
+TUNED = 8                    # the race's best, tuned
+CHECKED = 96                 # new fights a tuned six plays against the one it came from
+SWAPS = 2                    # rounds of trying every catch in every seat of the best tuned sixes
+SWAP_RACE = ((6, 60), (18, 20), (48, 8))
+SWAPPED = 2                  # the swaps of a round that are tuned; the other six go on as they are
+HEATS = ((2, 6), (8, 3))     # after one practice each: practices so far, and how many sixes get that many
+TRIED = 192                  # quick fights that say how a practice came out
+LEARNING = 0.75              # what a lost fight is worth while its player still learns (promise)
+SIXES = 2                    # practised where nothing is tuned
+VERSIONS = 2                 # ways a catch is tried in a seat, at most
+UNTRIED, SETTLED = 0.4, 0.25 # Pokemon lost a fight below which no swaps are tried, and no second tuning
 TUNE_ROUNDS = 3
 PROBE_FIGHTS = 16            # fights the tuning's positions come from
 POSITIONS = 40               # positions a member is weighed at, at most
@@ -70,10 +94,17 @@ PROVED = 96                  # fights that tell the joined players and the share
 STAY = 0.01                  # what a new player must beat an earlier reading's by to take its place
 PROOF = 900_000              # the dice that tell practice runs apart start here, and the reading's own
 REAL_DICE, UNLUCKY_DICE = 3_000_000, 4_000_000
+CHECK_DICE, SWAP_DICE, TUNE_DICE = 5_000_000, 6_000_000, 10_000_000
 
 Setup = collections.namedtuple("Setup", "team moves held lead")
 Setup.__doc__ = """A six as it is played: its keys, each one's four moves and
 item (tuples in the team's order), and which of them leads."""
+
+Found = collections.namedtuple("Found", "setup changes worth lost origin before runs")
+Found.__doc__ = """A six the search has tuned, by the race's keys: what the
+tuning changed, what the shared player makes of it on CHECK_DICE (worth, and
+Pokemon lost with a lost fight as six), where it came from, and its worth
+there untuned, and its practices so far."""
 
 _JOB = {}
 
@@ -102,9 +133,13 @@ def too_many(st, setup):
 # ---- the jobs ------------------------------------------------------------------------------------------
 
 def _shared_search(st, setup, **how):
-    """(the six's opening, a search with the shared player on it)."""
+    """(the state with this six in it, its opening, a search with the shared
+    player on it). While a practised player judges a tuning (search), that
+    player is on it instead."""
     s, j = state(st, setup), _JOB
     start = plfast.opening(s, setup.team, j["boss_keys"], j["flags"], setup.lead or 0)
+    if j.get("judge"):
+        return s, start, played_by(j["judge"], s, setup.team, j["boss_keys"], start, **how)
     features = plfast.RaceFeatures(s, setup.team, j["boss_keys"])
     return s, start, plfast.new_search(start, features, plfast.SharedValue(features), **how)
 
@@ -144,7 +179,9 @@ def practised(st, boss_keys, flags, setup, seed, fights, how):
     t = plfastlearn.practise(s, setup.team, boss_keys, flags, setup.lead, seed=seed, **how)
     rows = plfastlearn.read(t, fights, seed0=PROOF)
     return {"setup": setup, "weights": t.value.w, "hints": t.search.hints, "rounds": t.rounds,
-            "seconds": round(t.seconds, 1), "worth": float(np.mean([r["worth"] for r in rows]))}
+            "head_start": t.head_start, "seconds": round(t.seconds, 1), "worth": float(np.mean([r["worth"] for r in rows])),
+            "promise": promise([(r["worth"], r["won"], r["deaths"]) for r in rows]),
+            "lost": _lost([(r["worth"], r["won"], r["deaths"]) for r in rows])}
 
 
 def joined(runs):
@@ -169,6 +206,33 @@ def joined(runs):
                 hints={k: [sum(g * n for g, n in v) / sum(n for _g, n in v), max(n for _g, n in v)]
                        for k, v in hints.items()},
                 joined=[r["worth"] for r in best], seconds=round(sum(r["seconds"] for r in runs), 1))
+
+
+def promise(rows):
+    """What the fights of a player that still learns say of its six. Most of
+    the fights it loses are its own mistakes, which the finished player does
+    not make: at worth 0 each they drown out what the six costs in the fights
+    it wins. So a lost fight is worth LEARNING here, as if ten had fainted.
+    Of 16 sixes on one box of Gardenia's, one practice foretold the finished
+    players 0.1 of 1 at worth 0, and 0.4 to 0.7 this way; on a hard box of
+    Saturn 2's 0.9 either way. The finished players are told apart by wins
+    first, as ever."""
+    return float(np.mean([r[0] if r[1] else LEARNING for r in rows]))
+
+
+def heated(tried, schedule, practices):
+    """[the index of each six that got to the end, best first]: every six has
+    practised once (`tried`, the practices of each), and only those that did
+    best practise on (`schedule`: practices so far, how many sixes get that
+    many). `practices(indices, which)` gives [the runs of each]."""
+    looks = lambda i: -np.mean([r["promise"] for r in tried[i]])
+    field = sorted(range(len(tried)), key=looks)
+    for much, go_on in schedule if field else ():
+        field = field[:go_on]
+        for i, got in zip(field, practices(field, range(len(tried[field[0]]), much))):
+            tried[i] += got
+        field.sort(key=looks)
+    return field
 
 
 def _read_job(args):
@@ -717,8 +781,10 @@ def wanted(fights, teams):
 def furnish(st, keys, asked, boss_keys):
     """Note in a state prepared for `asked` (wanted) which key a member stands
     under with which item, st["fits"] {key: {item, or "" for the rest: key}}
-    (wear), and what the item changes, st["alters"] (_altered)."""
+    (wear), what the item changes, st["alters"] (_altered), and the key each
+    had before, st["was"]."""
     st["fits"], st["alters"], rooms = {}, {}, collections.defaultdict(dict)
+    st["was"] = {new: k for (k, _it), new in zip(asked, keys)}
     for (k, it), new in zip(asked, keys):
         rooms[k][it or ""] = new
     for room in rooms.values():
@@ -734,13 +800,13 @@ def moved_in(st, asked, keys, setup):
     return wear(st, setup, setup.held) or setup
 
 
-def fitted(st, boss_keys, setups, again):
+def fitted(st, boss_keys, setups, again, asked=None):
     """The fight against these sixes' members alone, each with its other
     ability and once more for every item that only damage rows can count (what
     fightsim.player_row_item leaves to a record's "holds"): (the state
     (furnish), its boss keys, the AI's flags, the sixes there). `again`
-    prepares the fight anew for wanted's pairs."""
-    asked = wanted([(st, boss_keys)], [s.team for s in setups])
+    prepares the fight anew for wanted's pairs, or for `asked`."""
+    asked = asked or wanted([(st, boss_keys)], [s.team for s in setups])
     new, keys, boss_keys, flags = again(asked)
     furnish(new, keys, asked, boss_keys)
     return new, boss_keys, flags, [moved_in(new, asked, keys, s) for s in setups]
@@ -849,7 +915,7 @@ def tune(st, setup, pool, seed=0, rounds=TUNE_ROUNDS, log=print):
             note(told(i), gain, err)
 
     for r in range(rounds):
-        before, dice = setup, 1_000_000 * (seed + 1) + 10_000 * r
+        before, dice = setup, TUNE_DICE + 100_000 * seed + 10_000 * r
         sets = pool.apply(_probe_job, ((setup, seed * 10 + r),))
         take_in(_move_changes(st, setup, sets), dice, lambda i: f"{name(i)} takes {', '.join(setup.moves[i])}")
         take_in(_ability_changes(st, setup), dice + 6000, lambda i: f"{name(i)} has {ability(i)}")
@@ -869,6 +935,86 @@ def tune(st, setup, pool, seed=0, rounds=TUNE_ROUNDS, log=print):
         if setup == before:
             break
     return setup, changes
+
+
+def _worth(rows):
+    return float(np.mean([r[0] for r in rows]))
+
+
+def _lost(rows):
+    """Pokemon lost a fight, a lost fight as all six."""
+    return float(np.mean([r[2] if r[1] else 6 for r in rows]))
+
+
+def tune_all(st, setups, pool, seeds, rounds, log, origin):
+    """[Found] for these sixes, tuned side by side. A tuning decides each
+    change on 24 fights, so on a six that is good already it does harm about
+    as often as good: the tuned six stays only if it wins more than the one
+    it came from on CHECKED new fights."""
+    if not setups:
+        return []
+    with ThreadPoolExecutor(len(setups)) as each:
+        tuned = list(each.map(lambda i: tune(st, setups[i], pool, seeds[i], rounds, log), range(len(setups))))
+    rows = play_all(pool, setups + [s for s, _c in tuned], CHECK_DICE, CHECKED)
+    out = []
+    for was, (new, changes), a, b in zip(setups, tuned, rows, rows[len(setups):]):
+        better = _worth(b) > _worth(a)
+        out.append(Found(new if better else was, changes if better else [], max(_worth(a), _worth(b)),
+                         _lost(b if better else a), origin, _worth(a), []))
+    return out
+
+
+def swaps(st, parents, known, slots, moves, seen):
+    """[Setup]: each of these sixes with each other catch of the box in each
+    seat, the other five as they are. The newcomer brings the moves a tuned
+    six gave it (`known`, {slot: [(key, its four)]}) before the screen's, and
+    holds what is free. The six's own members try what other tuned sixes gave
+    them: one tuning finds a good set that the next one passes over. What is
+    in `seen` has been tried, and is added to."""
+    out = []
+
+    def put(p, i, k, four, held):
+        new = _swapped(p, i, four)
+        new = new._replace(team=p.team[:i] + (k,) + p.team[i + 1:])
+        what = frozenset(zip(new.team, new.moves))
+        if what in seen or too_many(st, new):
+            return False
+        seen.add(what)
+        out.append(new._replace(held=p.held[:i] + (held(new),) + p.held[i + 1:]))
+        return True
+
+    for p in parents:
+        seen.add(frozenset(zip(p.team, p.moves)))
+        mine = [slots.slot_of[k] for k in p.team]
+        for i, slot in enumerate(mine):
+            for k, four in known.get(slot, []):
+                put(p, i, k, four, lambda _new: p.held[i])
+        for i, slot in itertools.product(range(len(mine)), slots.slots):
+            ways = known.get(slot, []) + [(v, tuple(moves[v])) for v in slots.cands[slot]] if slot not in mine else ()
+            into = (put(p, i, k, four, lambda new: _free_item(st, new, i)) for k, four in ways)
+            next(itertools.islice(filter(None, into), VERSIONS - 1, None), None)      # no more ways than that
+    return out
+
+
+def _free_item(st, setup, i):
+    """Something for a newcomer to hold while it is tried: Leftovers, a
+    Sitrus Berry, or what boosts one of its moves, if the others leave it."""
+    left = collections.Counter(_stock(st, setup.team))
+    left.subtract(it for j, it in enumerate(setup.held) if j != i and it)
+    types = {m.type for m in map(fs.move, setup.moves[i]) if m.damaging()}
+    return next((it for it in ["Leftovers", "Sitrus Berry", *(x for x in left if fs.BOOSTER_TYPE.get(x) in types)]
+                 if left[it] > 0), None)
+
+
+def halved(pool, setups, schedule, seed0):
+    """[index] of the best of these sixes, best first: all play a few fights,
+    then fewer and fewer play on (`schedule`: fights so far, how many stay)."""
+    rows, field, played = [[] for _ in setups], list(range(len(setups))), 0
+    for fights, keep in schedule:
+        for i, got in zip(field, play_all(pool, [setups[i] for i in field], seed0 + played, fights - played)):
+            rows[i] += got
+        field, played = sorted(field, key=lambda i: -_worth(rows[i]))[:keep], fights
+    return field
 
 
 def tm_prices(st, setup, pool, fights=48, seed0=2_000_000):
@@ -897,16 +1043,21 @@ def tm_prices(st, setup, pool, fights=48, seed0=2_000_000):
 
 # ---- 3 and 4. practice and the reading ---------------------------------------------------------------------
 
-def played_by(player, s, team, boss_keys, start):
-    """A search with what this player learned and an empty graph."""
+def played_by(player, s, team, boss_keys, start, **how):
+    """A search with what this player learned and an empty graph. A player
+    practised without a head start, as all were until 2026-12-30, knows a
+    position by the shorter row."""
+    features = plfast.RaceFeatures(s, team, boss_keys)
     if player["weights"]:
-        features = plfast.Features(s, team, boss_keys)
-        value = plfast.OwnValue(len(features(start)))
+        wide = len(player["weights"][0])
+        if wide != len(features(start)):
+            features = plfast.Features(s, team, boss_keys)
+        value = plfast.OwnValue(wide)
         value.w = [np.asarray(w, np.float32) for w in player["weights"]]
     else:
-        features = plfast.RaceFeatures(s, team, boss_keys)
         value = plfast.SharedValue(features)
-    return plfast.new_search(start, features, value, {k: list(v) for k, v in player["hints"].items()}, seed=1)
+    how = {"hints": {k: list(v) for k, v in player["hints"].items()}, "seed": 1, **how}
+    return plfast.new_search(start, features, value, **how)
 
 
 def read_again(st, boss_keys, flags, player, seeds, luck="real"):
@@ -947,7 +1098,7 @@ def batches(fights, seed0):
 def proof_dice():
     """The dice that tell the joined players and the shared one apart: not
     those that picked which practices to join."""
-    return batches(PROVED, PROOF + 4 * BATCH)
+    return batches(PROVED, PROOF + TRIED)
 
 
 def read_all(pool, player, fights, seed0, luck):
@@ -968,16 +1119,53 @@ def by_fight(rows):
     return [(r["won"], r["deaths"], round(r["worth"], 4)) for r in rows]
 
 
-def _start(st, keys, boss_keys, flags, pools):
+def _start(st, keys, boss_keys, flags, pools, judge=None):
     """What the workers read, set before they are forked."""
-    _JOB.update(st=st, keys=list(keys), boss_keys=list(boss_keys), flags=flags, pools=pools)
+    _JOB.update(st=st, keys=list(keys), boss_keys=list(boss_keys), flags=flags, pools=pools, judge=judge)
+
+
+class Ground:
+    """One fight on one box as the race knows it, and as it is prepared anew
+    for the few sixes each later step works on (fitted). Between the steps a
+    six goes by the race's keys (home)."""
+
+    def __init__(self, st, keys, boss_keys, flags, pools, again, quick):
+        self.race = st, list(keys), list(boss_keys), flags, pools
+        self.again, self.quick, self.took = again, quick, 0.0
+        self._set(*self.race)
+
+    def _set(self, st, keys, boss_keys, flags, pools):
+        self.st, self.boss_keys, self.flags = st, boss_keys, flags
+        _start(st, keys, boss_keys, flags, pools)
+        if self.quick:                               # what the workers would each work out again
+            from . import plengine
+            plengine.prepare(st)
+
+    def stand(self, setups, asked=None):
+        """These sixes in the fight prepared for them, which the workers of
+        the next pool then play. `asked` names the members and items they
+        need, where that is less than all a tuning may try."""
+        if not self.again:
+            return list(setups)
+        t = time.time()
+        st, _keys, boss_keys, _flags, _pools = self.race
+        st, boss_keys, flags, there = fitted(st, boss_keys, setups, self.again, asked)
+        self._set(st, st["fits"], boss_keys, flags, {k: list(st["moves"][k]) for k in st["fits"]})
+        self.took += time.time() - t
+        return there
+
+    def home(self, setup):
+        was = self.st.get("was") or {}
+        return setup._replace(team=tuple(was.get(k, k) for k in setup.team))
 
 
 def search(st, keys, boss_keys, flags, procs=None, out_dir=None, seed=0, sixes=None, log=print, race_how=None,
-           rounds=TUNE_ROUNDS, practice=None, keep=SIXES, in_c=True, last=None, again=None):
+           rounds=TUNE_ROUNDS, practice=None, keep=SIXES, in_c=True, last=None, again=None, tuned=TUNED, swap_rounds=SWAPS,
+           heats=HEATS):
     """One fight on one box, start to finish: {"winner", "winner_keys",
     "moves", "items", "lead", "real", "unlucky", "rows", "tuned", "minutes"
-    ...}. `sixes` replaces the screen's top sixes. `last` is an earlier
+    ...}. `sixes` replaces the screen's top sixes; with no `rounds` of tuning
+    the race's best `keep` are practised as they are. `last` is an earlier
     reading's player, with its "worth" then: its six races beside them, and it
     stands against the new ones as it is, so a good six once found is never
     lost and a fight that has not changed only reads better. Where it now
@@ -990,86 +1178,179 @@ def search(st, keys, boss_keys, flags, procs=None, out_dir=None, seed=0, sixes=N
     t0 = time.time()
     quick = plengine.start() if in_c else plengine.stop()
     st = dict(st, moves=dict(st["moves"]), pokemon=dict(st["pokemon"]))
-    pools = {k: list(st["moves"][k]) for k in keys}
     top, _scores, M, moves = plteam.screen(st, keys, boss_keys)
-    slots = plteam.Slots(st, keys, M)
-    _start(st, keys, boss_keys, flags, pools)
+    slots, procs = plteam.Slots(st, keys, M), procs or plplan.pool_size()
+    ground = Ground(st, keys, boss_keys, flags, {k: list(st["moves"][k]) for k in keys}, again, quick)
     if quick:                                        # what the workers would each work out again
-        plengine.prepare(st)
         _play_job((with_items(st, top[0], {k: moves[k] for k in top[0]}), [0]))
+    raced_as = st["pokemon"]
     name = lambda k: plteam.member_name(st["pokemon"][k])
+    names = lambda setup: ", ".join(name(k) for k in setup.team)
     log(f"  screened {len(keys)} in {time.time() - t0:.0f} s; fights are played in {'C' if quick else 'Python'}")
-    took = {"screen": time.time() - t0}
-    with plplan.fork_pool(procs or plplan.pool_size()) as pool:
-        t = time.time()
-        raced = race(st, [list(s) for s in sixes or top], slots, moves, pool, seed, log, race_how or RACE,
-                     begin=[last["setup"]] if last else [])
-        raced = [s for s in raced if not last or set(s.team) != set(last["setup"].team)][:keep]
-        took["race"] = time.time() - t
-    if again:
-        t = time.time()
-        st, boss_keys, flags, fit = fitted(st, boss_keys, raced + ([last["setup"]] if last else []), again)
-        raced, last = fit[:len(raced)], last and dict(last, setup=fit[-1])
-        _start(st, st["fits"], boss_keys, flags, {k: list(st["moves"][k]) for k in st["fits"]})
-        if quick:
-            plengine.prepare(st)
-        took["fitting"] = time.time() - t
-    with plplan.fork_pool(procs or plplan.pool_size()) as pool:
-        t = time.time()
-        with ThreadPoolExecutor(keep) as each:
-            tuned = list(each.map(lambda i: tune(st, raced[i], pool, i + 10 * seed, rounds, log),
-                                  range(len(raced))))
-        took["tuning"] = time.time() - t
-    # The six are tuned side by side from threads, which only a Pool takes. A
-    # practice leaves its worker large, so from here on the workers are ones
-    # that are replaced, forked with no thread left beside them.
-    with plplan.fork_pool(procs or plplan.pool_size(), room=plplan.ROOM) as pool:
-        t, dice = time.time(), proof_dice()
+    took = collections.Counter(screen=time.time() - t0)
 
-        def prove(runs):
-            proof = pool.map(_read_job, [(r, d, "real") for r in runs for d in dice])
-            for i, r in enumerate(runs):
-                r["worth"] = float(np.mean([x["worth"] for rows in proof[i * len(dice):(i + 1) * len(dice)] for x in rows]))
+    @contextlib.contextmanager
+    def step(what, room=None):
+        """A pool forked with the fight as it stands, its time counted."""
+        t = time.time()
+        with plplan.fork_pool(procs, room=room) as pool:
+            yield pool
+        took[what] += time.time() - t
+
+    # 1. The race.
+    with step("race") as pool:
+        raced = race(st, [list(s) for s in sixes or top], slots, moves, pool, seed, log, race_how or dict(RACE, last=()),
+                     begin=[last["setup"]] if last else [])
+    raced = [s for s in raced if not last or set(s.team) != set(last["setup"].team)][:tuned if rounds else keep]
+    dice = itertools.count(20 * seed)                # no two tunings of a search decide on the same fights
+
+    def tuning(setups, origin, pool):
+        """tune_all, by the race's keys."""
+        got = tune_all(ground.st, setups, pool, [next(dice) for _ in setups], rounds, log, origin)
+        got = [f._replace(setup=ground.home(f.setup)) for f in got]
+        for f in got:
+            log(f"  {origin}: {names(f.setup)}: worth {f.before:.3f}, " + (f"{f.worth:.3f} tuned" if f.changes else "as good untuned"))
+        return got
+
+    def practices(pool, setups, which):
+        """[these practice runs] of each of these sixes."""
+        got = iter(pool.map(_practice_job, [(s, i, TRIED, practice or {}) for s in setups for i in which], chunksize=1))
+        return [list(itertools.islice(got, len(which))) for _ in setups]
+
+    def practised_once(new):
+        """These finds, each with its first practice. A practice leaves its
+        worker large, so its workers are ones that are replaced."""
+        there = ground.stand([f.setup for f in new])
+        with step("practice", plplan.ROOM) as pool:
+            for f, runs_ in zip(new, practices(pool, there, [100 * seed])):
+                f.runs.extend(runs_)
+                log(f"  {names(f.setup)}: {f.lost:.2f} lost tuned, {runs_[0]['lost']:.2f} after a practice")
+        return new
+
+    # 2. The tuning, and a first practice.
+    best = lambda finds: sorted(finds, key=lambda f: -f.runs[0]["promise"])
+    if rounds:
+        there = ground.stand(raced + ([last["setup"]] if last else []))
+        with step("tuning") as pool:
+            found = tuning(there[:len(raced)], "race", pool)
+            if last:                                 # tuned and practised once already
+                rows, = play_all(pool, there[-1:], CHECK_DICE, CHECKED)
+                found.append(Found(last["setup"], last["tuned"], _worth(rows), _lost(rows), "last reading", _worth(rows), []))
+        practised_once(found)
+    else:
+        found = [Found(s, [], 0.0, 0.0, "race", 0.0, []) for s in raced]
+    # 3. The swaps.
+    known, seen = collections.defaultdict(list), set()
+    for r in range(swap_rounds if rounds else 0):
+        for f in found:
+            for k, four in zip(f.setup.team, f.setup.moves):
+                if (k, four) not in known[slots.slot_of[k]]:
+                    known[slots.slot_of[k]].insert(0, (k, four))
+        if best(found)[0].runs[0]["lost"] <= UNTRIED:
+            break
+        parents = [f.setup for f in best(found)[:2]]
+        new = swaps(st, parents, known, slots, moves, seen)
+        if not new:
+            break
+        worn = [(k, it) for s in new for k, it in zip(s.team, s.held) if it in fs.PLAYER_ROW_ITEMS]
+        there = ground.stand(new, list(dict.fromkeys([(k, None) for s in new for k in s.team] + worn)))
+        with step("swaps") as pool:
+            new = [new[i] for i in halved(pool, there, SWAP_RACE, SWAP_DICE + 10_000 * r)]
+        there = ground.stand(new)
+        with step("swaps") as pool:
+            new = tuning(there[:SWAPPED], "swap", pool)
+            for s, rows in zip(there[SWAPPED:], play_all(pool, there[SWAPPED:], CHECK_DICE, CHECKED)):
+                new.append(Found(ground.home(s), [], _worth(rows), _lost(rows), "swap", _worth(rows), []))
+        found += practised_once(new)
+    # 4. The practice.
+    on = [f for f in best(found) if f.origin != "last reading"][:heats[0][1]] if rounds else found
+    there = ground.stand([f.setup for f in on] + ([last["setup"]] if last else []))
+    st = ground.st                                   # the state the result's keys belong to
+    runs = []
+
+    def prove(pool, players):
+        """How each of these players does on the dice kept for telling them apart."""
+        lots = proof_dice()
+        proof = pool.map(_read_job, [(p, d, "real") for p in players for d in lots])
+        for i, p in enumerate(players):
+            rows = [(x["worth"], x["won"], x["deaths"]) for lot in proof[i * len(lots):(i + 1) * len(lots)] for x in lot]
+            p.update(worth=_worth(rows), lost=_lost(rows))
+
+    def practise(pool, six, seed_):
+        """The joined player of PRACTICES runs for each of these sixes [(Setup, its changes)]."""
+        got = practices(pool, [s for s, _c in six], range(seed_, seed_ + PRACTICES))
+        return [dict(joined(runs_), changes=c) for (_s, c), runs_ in zip(six, got)]
+
+    def told(players):
+        for p in players:
+            log(f"  {'practised' if p['weights'] else 'shared player on'} {names(p['setup'])}: worth {p['worth']:.3f}, "
+                f"{p['lost']:.2f} lost, {p['seconds']:.0f} s of a core")
+
+    def chosen():
+        """The best player so far. The last reading's gives way only to one that is clearly better."""
+        new = max(runs, key=lambda r: r["worth"], default=last)      # a small box may hold no other six
+        return last if last and last["worth"] + STAY >= new["worth"] else new
+
+    with step("practice", plplan.ROOM) as pool:
+        six = [(s, f.changes) for s, f in zip(there, on)]
+        if rounds:
+            field = heated([f.runs for f in on], heats, lambda some, which: practices(pool, [there[i] for i in some], [100 * seed + n for n in which]))
+            for f, setup in zip(on, there):
+                log(f"  {names(setup)}: lost " + ", ".join(f"{r['lost']:.2f}" for r in f.runs) + " after its practices")
+            six = [six[i] for i in field]
+            runs = [dict(joined(on[i].runs), setup=s, changes=c) for i, (s, c) in zip(field, six)]
         if last:
-            then, last = last.get("worth"), dict(last, rounds=[], seconds=0.0)
-            prove([last])
+            then, last = last.get("worth"), dict(last, setup=there[-1], rounds=[], seconds=0.0, changes=last["tuned"])
+            prove(pool, [last])
             changed = then is None or abs(last["worth"] - then) > 0.001
             log(f"  the last reading's player: worth {last['worth']:.3f}" + (f", {then} then" if changed else ", as then"))
             if changed:
-                tuned.append((last["setup"], last["tuned"]))
-        jobs = [(s, 100 * seed + i, 4 * BATCH, practice or {}) for s, _c in tuned for i in range(PRACTICES)]
-        got = pool.map(_practice_job, jobs)
-        runs = [joined(got[i:i + PRACTICES]) for i in range(0, len(got), PRACTICES)]
-        runs += [{"setup": s, "weights": [], "hints": {}, "rounds": [], "seconds": 0.0} for s, _c in tuned]
-        prove(runs)
-        for r in runs:
-            log(f"  {'practised' if r['weights'] else 'shared player on'} {', '.join(name(k) for k in r['setup'].team)}: "
-                f"worth {r['worth']:.3f}, {r['seconds']:.0f} s of a core")
-        took["practice"] = time.time() - t
-        player = max(runs, key=lambda r: r["worth"], default=last)      # a small box may hold no other six
-        if last and last["worth"] + STAY >= player["worth"]:
-            player = last
-        win, changes = player["setup"], last["tuned"] if player is last else next(c for s, c in tuned if s == player["setup"])
-        t = time.time()
+                six.append((last["setup"], last["tuned"]))
+        runs += practise(pool, six[len(runs):], 100 * seed)
+        runs += [{"setup": s, "weights": [], "hints": {}, "rounds": [], "seconds": 0.0, "changes": c} for s, c in six]
+        prove(pool, runs)
+        told(runs)
+    # 5. Back to the tuning, with what practice taught as the judge.
+    player = chosen()
+    if rounds and player["weights"] and player["lost"] > SETTLED:
+        _JOB["judge"] = player
+        with step("second tuning") as pool:
+            new, = tune_all(st, [player["setup"]], pool, [next(dice)], rounds, log, "practice")
+        _JOB["judge"] = None
+        log(f"  the practised player's own tuning: worth {new.before:.3f}, "
+            + (f"{new.worth:.3f} tuned" if new.changes else "as good untuned"))
+        if new.changes:
+            with step("second tuning", plplan.ROOM) as pool:
+                more = practise(pool, [(new.setup, player["changes"] + new.changes)], 100 * seed + 50)
+                prove(pool, more)
+            told(more)
+            runs += more
+            player = chosen()
+    # 6. The reading.
+    win = player["setup"]
+    with step("reading", plplan.ROOM) as pool:
         rows = read_all(pool, player, REAL, REAL_DICE, "real")
         hard = read_all(pool, player, UNLUCKY, UNLUCKY_DICE, "unlucky")
         prices = tm_prices(st, win, pool)
-        took["reading"] = time.time() - t
+    took["fitting"] = ground.took
     if out_dir:
         os.makedirs(out_dir, exist_ok=True)
         save_player(os.path.join(out_dir, "player.npz"), player)
     real, unlucky = numbers(rows), numbers(hard)
-    log(f"  {', '.join(name(k) for k in win.team)}: {real['won']:.0%} won, {real['faints']:.2f} faints; very unlucky "
+    log(f"  {names(win)}: {real['won']:.0%} won, {real['faints']:.2f} faints; very unlucky "
         f"{unlucky['won']:.0%}, {unlucky['faints']:.2f}; {(time.time() - t0) / 60:.1f} minutes")
     return {"winner": [name(k) for k in win.team], "winner_keys": list(win.team), "lead": name(win.team[win.lead]),
             "moves": {name(k): list(m) for k, m in zip(win.team, win.moves)},
             "items": {name(k): it for k, it in zip(win.team, win.held) if it},
-            "real": real, "unlucky": unlucky, "tuned": changes, "setup": win._asdict(),
+            "real": real, "unlucky": unlucky, "tuned": player["changes"], "setup": win._asdict(),
             "worth": round(player["worth"], 4), "kept": player is last,
             "each": {"real": by_fight(rows), "unlucky": by_fight(hard)},
             "rows": [(r["won"], r["deaths"], r["won"] and not r["deaths"], r["faints"]) for r in rows], "state": st,
+            "found": [{"six": [plteam.member_name(raced_as[k]) for k in f.setup.team], "from": f.origin, "untuned": round(f.before, 3),
+                       "worth": round(f.worth, 3), "lost": round(f.lost, 2),
+                       "practised": [[round(r["worth"], 3), round(r["lost"], 2)] for r in f.runs]} for f in (best(found) if rounds else found)],
             "practice": [{"six": [name(k) for k in r["setup"].team], "practised": bool(r["weights"]),
-                          "worth": round(r["worth"], 3),
+                          "worth": round(r["worth"], 3), "lost": round(r["lost"], 2),
                           "rounds": r["rounds"], "seconds": r["seconds"]} for r in runs],
             "tm_prices": [{"member": a, "move": m, "tm": tm, "worth": v, "error": e}
                           for (a, m, tm), (v, e) in prices.items()],

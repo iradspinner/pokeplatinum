@@ -33,12 +33,25 @@ Nothing tells it to stall, bait or pivot; those plays come out of the look-
 ahead on their own.
 
 One network, taught on fifteen other bosses, can play any six at once, and it
-sorts the candidates. Before a number is written, the player practises the
-best two sixes, about 500 fights at a time, eight times each, and each practice
-learns that fight's own network. One practice can come out twenty points better
-or worse than the next. So the best four are joined into one player, which
-judges a position by the average of their answers: it plays better than most of
-the four, and comes out nearly the same each time.
+sorts the candidates. It rates closely matched sixes about level, so the last
+word on a six comes from practice: up to 24 sixes practise once, the best six of
+them twice and the best three eight times, about 580 fights at a time. Each
+practice learns that fight's own network. Since the change of 2026-12-30 (Ian;
+[the study](https://claude.ai/artifact/B7kSD1sX487YpsW43b9knZ)) the ready-made
+player plays the first 96 of those fights and the new network learns from them.
+Until then a practice began from nothing: on a hard Saturn 2 box one practice
+won 34 to 96 percent of its fights by luck, and with the head start 83 to 97.
+The best four of the eight are joined into one player, which judges a position
+by the average of their answers: it plays better than most of the four, and
+comes out nearly the same each time.
+
+Which sixes practise on is decided by 192 quick fights after each practice, and
+there a lost fight counts as ten Pokemon lost, where the finished player's
+counts as forty. Most of the fights a player loses after one practice are its
+own mistakes, and they hide what the six costs in the fights it wins. On a box
+of Gardenia's the win-first count after one practice foretold the finished
+player 0.1 of 1, and this one 0.4 to 0.7. The finished players are told apart by
+wins first.
 
 **The six.** Every fight is to be read with a six picked for it, ordinary
 trainers included, because Ian plans each one (Ian, 2026-12-27). The tool does
@@ -64,7 +77,11 @@ Scheduled). For a boss the scorer picks its own six and moves from the box:
   reading has for it, and offers that six even where no rule above brings one of
   its members. The price is that a better six is passed over where it would take
   from a later one.
-- Moves, held items and the lead are chosen by play. At positions the six
+- Moves, held items and the lead are chosen by play, for all eight sixes the
+  race ends with. Until 2026-12-30 only the best two were tuned, but tuning adds
+  more than what set the eight apart, so better sixes were left behind. A tuned
+  six goes on only if it beats the one it came from on 96 new fights, since a
+  tuning harms a good six about as often as it helps. At positions the six
   really reaches, each move a member could know is tried for a turn, and the
   promising sets play whole fights against the set as it stands. A change stays
   only if it wins more on dice that had no say in choosing it. No rule says to
@@ -77,6 +94,16 @@ Scheduled). For a boss the scorer picks its own six and moves from the box:
   unless 48 whole fights say they cost more than the turns promise. On five of six
   bosses tried this ordered the items about as well as 48 fights with each one do;
   in the sixth, an easy fight, no item mattered.
+- The eight tuned sixes practise once each. Where the best of them still loses
+  more than 0.4 Pokemon a fight, every other catch in the box is tried in every
+  seat of the best two, the other five keeping the moves and items that worked.
+  Each member also tries the moves that another tuned six gave it, because one
+  tuning finds a good set that the next one misses. The best eight of all these
+  practise once as well, two of them tuned first, and this runs twice.
+- Where the practised player still loses more than a quarter of a Pokemon, its
+  six goes back to the tuning (Ian's idea, 2026-12-30). This time the practised
+  player plays the fights that choose the moves, items and lead, and the new six
+  is practised and stays only if it does better.
 - Each single-use TM the six spends gets a price: how much worse the fight goes
   without it.
 

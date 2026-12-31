@@ -2,13 +2,20 @@
 
 The shared player reads any fight without practice, but it knows only the
 damage race, not what this fight turns on. Practice teaches a small network of
-the fight's own (plfast.OwnValue), in 2 to 3.5 minutes of a core:
+the fight's own (plfast.OwnValue), in 2 to 4.5 minutes of a core:
 
-1. Endgames first: made-up positions with one enemy left, then two, up to the
-   whole team, so each stage's looks end at positions the last one taught.
+1. The shared player goes first (HEAD_START): it looks at made-up positions
+   with one enemy left, then two, up to the whole team, and plays whole
+   fights. The fight's own network learns from all of it. On a hard boss a
+   practice that began from nothing won 34 to 96 percent of fights by luck,
+   and one that begins here 83 to 97 (2026-12-30).
 2. Then rounds of whole fights from the opening. After each round the network
    learns from every position used often enough, and from how the fights ended
    with the dice's luck taken out (luck_free).
+
+Without a head start the network begins on the made-up positions alone, taught
+after each number of enemies, so each stage's looks end at positions the last
+one taught.
 
 The graph is kept from start to finish. After each round every position in it
 is valued again by the new network, and the values are passed back through the
@@ -26,7 +33,8 @@ import numpy as np
 
 from . import plfast, plplan
 
-ENDGAMES = 120       # made-up positions for each number of enemies left
+ENDGAMES = 120       # made-up positions for each number of enemies left, half of them with a head start
+HEAD_START = 96      # whole fights the shared player plays before the fight's own network takes over
 ROUNDS = 10
 FIGHTS = 48          # practice fights a round
 WANDER = 0.12        # how often practice plays an option other than its best
@@ -184,7 +192,7 @@ class Trained:
     own graph or on a fresh one."""
 
     def __init__(self, search, value):
-        self.search, self.value, self.seconds, self.rounds = search, value, 0.0, []
+        self.search, self.value, self.seconds, self.rounds, self.head_start = search, value, 0.0, [], None
 
     def fresh(self, start=None, features=None):
         """A search with what was learned and an empty graph, for this fight
@@ -194,28 +202,28 @@ class Trained:
 
 
 def practise(st, team, boss_keys, flags, lead, seed=0, rounds=ROUNDS, fights=FIGHTS, endgames=ENDGAMES, log=None,
-             start=None, starts=None, worth=None):
-    """A Trained player for this six, moves, items and lead. A fight with
-    others behind it (plleague) hands in its opening, `starts`, which gives
-    each practice fight the openings it may start from, one for each lead,
-    and `worth`, the search's own idea of what an ending is worth."""
+             start=None, starts=None, worth=None, head_start=HEAD_START):
+    """A Trained player for this six, moves, items and lead. `head_start` is
+    how many fights the shared player plays first. A fight with others behind
+    it (plleague) hands in its opening, `starts`, which gives each practice
+    fight the openings it may start from, one for each lead, and `worth`, the
+    search's own idea of what an ending is worth."""
     t0 = time.process_time()
     plplan.reset()
     start = start or plfast.opening(st, team, boss_keys, flags, lead)
     rng = random.Random(seed)
-    s = plfast.new_search(start, plfast.Features(st, team, boss_keys), seed=seed + 1, keep=True, extra=EXTRA)
+    features = (plfast.RaceFeatures if head_start else plfast.Features)(st, team, boss_keys)
+    s = plfast.new_search(start, features, plfast.SharedValue(features) if head_start else None, seed=seed + 1, keep=True,
+                          extra=EXTRA)
     for name, v in (worth or {}).items():
         setattr(s, name, v)
-    lessons = Lessons(s, seed)
-    for foes in range(1, len(start.b.mons) + 1):
-        for _ in range(endgames):
-            endgame(s, start, rng, foes)
-            s.pack()
-        lessons.teach(12 if foes < 3 else 6, RATE[0])
-    out, played = Trained(s, None), 0
-    for r in range(rounds):
+    lessons, out, played = Lessons(s, seed), Trained(s, None), 0
+
+    def play(count):
+        """How many of so many practice fights were won."""
+        nonlocal played
         won = 0
-        for _ in range(fights):
+        for _ in range(count):
             here = start
             if starts:
                 here = starts(rng)
@@ -226,6 +234,19 @@ def practise(st, team, boss_keys, flags, lead, seed=0, rounds=ROUNDS, fights=FIG
             lessons.rows += rows
             lessons.worth += ends
             s.pack()
+        return won
+
+    for foes in range(1, len(start.b.mons) + 1):
+        for _ in range(endgames // 2 if head_start else endgames):
+            endgame(s, start, rng, foes)
+            s.pack()
+        if not head_start:
+            lessons.teach(12 if foes < 3 else 6, RATE[0])
+    if head_start:
+        out.head_start = play(head_start) / head_start
+        lessons.teach(20, RATE[0])
+    for r in range(rounds):
+        won = play(fights)
         err = lessons.teach(6, RATE[0] * (RATE[1] / RATE[0]) ** (r / max(1, rounds - 1)))
         out.rounds.append(won / fights)
         if log:

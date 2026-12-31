@@ -909,8 +909,9 @@ def _practised(i, six, onward, seed, who):
         return kept[m]
 
     whole = door(bases, fresh(six))[0][1]
+    # The shared player has not been tried as a League fight's first teacher.
     t = plfastlearn.practise(s, six.fights[i].team, bk, flags, 0, seed=seed, start=whole, starts=starts, worth=worths(i, onward),
-                             fights=FIGHTS)
+                             fights=FIGHTS, head_start=0)
     search = t.fresh()
     for name, v in worths(i, onward).items():
         setattr(search, name, v)

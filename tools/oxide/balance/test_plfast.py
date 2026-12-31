@@ -137,8 +137,12 @@ def the_lessons():
 
 def practice(st, team, boss_keys, flags):
     small = dict(rounds=2, fights=4, endgames=4)
-    t = plfastlearn.practise(st, team, boss_keys, flags, 0, **small)
+    t = plfastlearn.practise(st, team, boss_keys, flags, 0, head_start=4, **small)
     rows = plfastlearn.read(t, 6)
+    cold = plfastlearn.practise(st, team, boss_keys, flags, 0, head_start=0, **small)
+    check("a practice starts from the shared player's fights, on the row that player reads",
+          t.head_start is not None and cold.head_start is None and isinstance(t.search.features, plfast.RaceFeatures)
+          and not isinstance(cold.search.features, plfast.RaceFeatures), f"{t.head_start:.0%} of its first fights won")
     setup = pick.Setup(team, tuple(tuple(st["moves"][k]) for k in team), tuple(st["held"][k] for k in team), 0)
     player = {"setup": setup, "weights": t.value.w, "hints": t.search.hints}
     with tempfile.TemporaryDirectory() as d:
@@ -148,6 +152,10 @@ def practice(st, team, boss_keys, flags):
     check("a saved player comes back with its six, and plays the same fights",
           kept["setup"] == setup and plain(pick.read_again(st, boss_keys, flags, kept, range(3000, 3006))) == plain(
               pick.read_again(st, boss_keys, flags, player, range(3000, 3006))))
+    old, alone = dict(player, weights=cold.value.w, hints=cold.search.hints), plfast.for_reading(cold.fresh())
+    check("a player saved before there was a head start still plays as it did",
+          plain(pick.read_again(st, boss_keys, flags, old, range(3000, 3004))) == plain(
+              [plfast.read_one(alone, alone.start, n, plfast.READING["looks"]) for n in range(3000, 3004)]))
     # Two practices joined: one network that answers with the average.
     size = len(t.search.features(t.search.start))
     nets = [plfast.OwnValue(size, seed=i) for i in (5, 6)]
@@ -265,17 +273,80 @@ def the_race():
           str(run(1, old)))
 
 
+def the_tuned():
+    """What goes on from the tuning, and the swaps, on fights that are one
+    throw of the dice each. Until 2026-12-30 only the race's best two were
+    tuned, and a tuned six always went on."""
+    c = Catches()
+    st = {"pokemon": {k: {"species": k} for k in c.keys}, "moves": {}, "split": "Roark",
+          "item_stock": {"boosters": {}, "Leftovers": 1, "Sitrus Berry": 1, "Macho Brace": 0}}
+    worth = lambda s: 0.1 + sum(c.adds[k] for k in s.team) + (0.2 if ("Good",) in s.moves else 0) - (0.2 if ("Bad",) in s.moves else 0)
+    made = lambda team, *four: pick.Setup(tuple(team), (four or ("Tackle",),) * 1 + (("Tackle",),) * 5, (None,) * 6, 0)
+    kept = {n: getattr(pick, n) for n in ("tune", "play_all")}
+    pick.play_all = lambda _pool, setups, seed0, fights: [
+        [(1.0, True, 0) if random.Random(f"{s.team} {seed0 + n}").random() < worth(s) else (0.0, False, 6) for n in range(fights)]
+        for s in setups]
+    pick.tune = lambda _st, s, _pool, seed, _rounds, _log: (
+        s._replace(moves=((("Bad",) if seed == 7 else ("Good",)),) + s.moves[1:]), [f"seed {seed}"])
+    try:
+        two = [made(c.keys[:6]), made(c.keys[6:12])]
+        a, b = pick.tune_all(st, two, None, [7, 8], 3, None, "race")
+        check("a tuned six goes on only where it beats the one it came from",
+              a.setup == two[0] and not a.changes and b.setup.moves[0] == ("Good",) and b.changes == ["seed 8"] and b.worth > b.before,
+              f"{a.before:.2f} and {b.before:.2f} to {a.worth:.2f} and {b.worth:.2f}")
+        check("and says what it lost, a lost fight as six", abs(b.lost - 6 * (1 - b.worth)) < 1e-9, f"{b.lost:.2f}")
+        c.cands, moves, seen = {k: [k] for k in c.keys}, {k: ("Tackle",) for k in c.keys}, set()
+        parent = b.setup._replace(held=("Leftovers",) + (None,) * 5)
+        known = {"c20": [("c20", ("Good",))]}
+        new = pick.swaps(st, [parent], known, c, moves, seen)
+        into = lambda s: next(i for i, k in enumerate(s.team) if k not in parent.team)
+        check("every other catch takes every seat, the rest as they were", len(new) == 24 * 6 + 6
+              and all(sum(x != y for x, y in zip(s.team, parent.team)) == 1 for s in new)
+              and all(s.moves[j] == parent.moves[j] and s.held[j] == parent.held[j] for s in new for j in range(6) if j != into(s)), str(len(new)))
+        check("a newcomer tries the moves a tuned six gave it first, and holds what is left",
+              [s.moves[1] for s in new if s.team[1] == "c20"] == [("Good",), ("Tackle",)]
+              and {s.held[into(s)] for s in new if into(s)} == {"Sitrus Berry"}
+              and {s.held[0] for s in new if not into(s)} == {"Leftovers"})
+        check("what has been tried is not tried again", not pick.swaps(st, [parent], known, c, moves, seen))
+        own = pick.swaps(st, [parent], {"c7": [("c7", ("Better",)), ("c7", ("Tackle",))]}, c, moves, seen)
+        check("a member tries the moves another tuned six gave it, holding what it holds",
+              [(s.team, s.moves[1], s.held) for s in own] == [(parent.team, ("Better",), parent.held)], str(len(own)))
+        first = pick.halved(None, new, ((40, 60), (120, 20), (400, 2)), 100)
+        every, best = [worth(s) for s in new], [worth(new[i]) for i in first]
+        check("the best swaps are found by playing", len(best) == 2 and np.mean(best) > max(every) - 0.05,
+              f"{np.mean(best):.2f} on average, the best there is {max(every):.2f}, all of them {np.mean(every):.2f}")
+        asked, sixes = [], [0.9 + 0.004 * i for i in range(24)]
+        run = lambda i, n: {"promise": sixes[i] + random.Random(f"{i} {n}").gauss(0, 0.02)}
+        tried = [[run(i, 0)] for i in range(24)]
+        last = pick.heated(tried, pick.HEATS, lambda some, which: asked.append((len(some), list(which))) or [
+            [run(i, n) for n in which] for i in some])
+        check("the sixes that do best after one practice practise on", asked == [(6, [1]), (3, list(range(2, 8)))]
+              and sorted(map(len, tried)) == [1] * 18 + [2] * 3 + [8] * 3 and [len(tried[i]) for i in last] == [8] * 3
+              and min(sixes[i] for i in last) > 0.95, " and ".join(f"{sixes[i]:.3f}" for i in last) + f" of {max(sixes):.3f}")
+        # A six that costs two Pokemon a fight, played without a mistake, and
+        # one that costs half a Pokemon, by a player that throws away one
+        # fight in twenty. The second is the better six.
+        steady, careless = [(0.95, True, 2)] * 40, [(1.0, True, 0), (0.975, True, 1)] * 19 + [(0.0, False, 6)] * 2
+        check("a learner's lost fights do not hide what its six costs", pick.promise(careless) > pick.promise(steady)
+              and pick._worth(careless) < pick._worth(steady), f"{pick.promise(careless):.3f} and {pick.promise(steady):.3f}")
+        often = [(1.0, True, 0)] * 7 + [(0.0, False, 6)] * 3
+        check("a six that loses often is still passed over", pick.promise(often) < pick.promise(steady), f"{pick.promise(often):.3f}")
+    finally:
+        for n, v in kept.items():
+            setattr(pick, n, v)
+
+
 def a_whole_reading(st, team, boss_keys, flags):
     """The search from its screen to its numbers, in a small way."""
-    names = "PRACTICES REAL UNLUCKY PROVED PROBE_FIGHTS POSITIONS CHANGES FINALS".split()
+    names = "PRACTICES REAL UNLUCKY PROVED PROBE_FIGHTS POSITIONS CHANGES FINALS CHECKED SETTLED".split()
     kept, pool, rooms = {n: getattr(pick, n) for n in names}, plplan.fork_pool, []
-    for n, small in zip(names, (2, 6, 2, 6, 2, 4, 2, 1)):
+    for n, small in zip(names, (2, 6, 2, 6, 2, 4, 2, 1, 2, 6)):
         setattr(pick, n, small)
     plplan.fork_pool = lambda procs, room=None: rooms.append(room) or pool(procs, room)
     how = dict(pick.RACE, top=1, first=((2, 1),), new=((2, 1),), breed=1, generations=1, last=((2, 1),), keep=1)
     told = []
     small = lambda n=3, **more: pick.search(st, list(team), boss_keys, flags, procs=n, log=told.append, race_how=how, rounds=1,
-                                            keep=1, practice=dict(rounds=1, fights=2, endgames=2), **more)
+                                            keep=1, practice=dict(rounds=1, fights=2, endgames=2, head_start=2), **more)
     try:
         with tempfile.TemporaryDirectory() as tmp:
             got = [small(1), small(out_dir=tmp)]
@@ -289,7 +360,7 @@ def a_whole_reading(st, team, boss_keys, flags):
     same = "winner_keys moves items lead real unlucky each tm_prices".split()
     check("a whole reading does not depend on the number of workers", [got[0][k] for k in same] == [got[1][k] for k in same]
           and len(got[0]["each"]["real"]) == 6, f"{got[0]['real']['won']:.0%} won")
-    check("its workers are replaced once a practice has left them large", rooms == [None, None, plplan.ROOM] * 4, str(rooms))
+    check("its workers are replaced once a practice has left them large", rooms == [None, None, plplan.ROOM, plplan.ROOM, plplan.ROOM] * 4, str(rooms))
     kept = [k for k in same if k != "tm_prices"]
     (a, said), (b, warned) = again
     check("the last reading's player stands as it is, on a fight that has not changed, and reads the same",
@@ -333,6 +404,7 @@ def main():
     practice(*f)
     the_choice(*f)
     the_race()
+    the_tuned()
     a_whole_reading(*f)
     switched_over()
     print(f"\n{sum(RESULTS)}/{len(RESULTS)} passed")
