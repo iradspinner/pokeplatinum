@@ -4023,8 +4023,9 @@ OWN_RANGES = {"USER", "USER_SIDE", "SINGLE_TARGET_SPECIAL", "FIELD", "ALL", "ALL
 def mark_hit(b, mv, dfn, shown, targets=None):
     """BattleControllerPlayer_UpdateFlagsWhenHit: once the attack message
     shows, the move is the last to hit its defender, a status move or a
-    miss included; a user that could not move clears its defender's record
-    instead. The switch rules read this record."""
+    miss included; a user that could not move, or whose move only charges
+    this turn, clears its defender's record instead. The switch rules read
+    this record."""
     if mv.range in OWN_RANGES or dfn is None:
         return
     for d in targets or [dfn]:
@@ -4373,8 +4374,9 @@ def _use_move(b, att, mv, dfn, first, targets=None):
         return could_not_act(b, att, mv, dfn, targets)     # immobilized by love (CHECK_STATUS_STATE_ATTRACT)
     if tormented_out(att, mv):
         return could_not_act(b, att, mv, dfn, targets)
-    mark_hit(b, mv, dfn, True, targets)
-    prev = note_move(b, mv)      # the move before this one, for Copycat
+    charges = charge_turn(b, att, mv)
+    mark_hit(b, mv, dfn, not charges, targets)
+    prev = note_move(b, None if charges else mv)      # the move before this one, for Copycat
     spend_pp(b, att, mv, dfn, targets)
     paid = mv                    # the move in the slot that paid, whatever it calls (Grudge's ATTACKER_MOVE_SLOT)
     if mv.effect not in ("PROTECT", "SURVIVE_WITH_1_HP") and mv.const not in KEEPS_PROTECT_RUN:
@@ -8078,14 +8080,29 @@ def fog_cut(b):
     return 1.0 if weather_ignored(b) else 0.6
 
 
+def charge_turn(b, att, mv):
+    """Whether this use of mv only charges it. Its script then ends without
+    the attack message, so the battle records no last hit on the target and
+    no last move used (mark_hit, note_move)."""
+    return (mv.effect in TWO_TURN and att.charging is None and att.item != "Power Herb" and not weather_charged(b, mv)
+            and not (att.smacked and mv.effect in ("FLY", "BOUNCE")))      # brought down, it fails with its message
+
+
+def weather_charged(b, mv):
+    """Whether the weather lets a two-turn move strike at once: SolarBeam in
+    sun, Electro Shot in rain, unless Cloud Nine or Air Lock is out."""
+    return (mv.effect in ("SOLAR_BEAM", "SKIP_CHARGE_TURN_IN_SUN") and b.weather == "Sun"
+            or mv.effect == "CHARGE_TURN_SP_ATK_UP_RAIN_SKIPS" and b.weather == "Rain") and not weather_ignored(b)
+
+
 def charge_skipped(b, att, mv):
-    """Whether a two-turn move strikes at once: SolarBeam in sun; Electro
-    Shot in rain unless Cloud Nine or Air Lock is out, raising Sp. Atk
+    """Whether a two-turn move strikes at once: by the weather
+    (weather_charged), Electro Shot raising Sp. Atk
     (subscript_sp_atk_up_rain_skip); else a Power Herb, spent, raising the
     move's charge stage (subscript_power_herb_skull_bash and _meteor_beam)."""
-    if mv.effect in ("SOLAR_BEAM", "SKIP_CHARGE_TURN_IN_SUN") and b.weather == "Sun" and not weather_ignored(b):
+    if mv.effect in ("SOLAR_BEAM", "SKIP_CHARGE_TURN_IN_SUN") and weather_charged(b, mv):
         return True
-    if mv.effect == "CHARGE_TURN_SP_ATK_UP_RAIN_SKIPS" and b.weather == "Rain" and not weather_ignored(b):
+    if mv.effect == "CHARGE_TURN_SP_ATK_UP_RAIN_SKIPS" and weather_charged(b, mv):
         change_stages(att, CHARGE_STAGES[mv.effect])
         return True
     if att.item == "Power Herb":

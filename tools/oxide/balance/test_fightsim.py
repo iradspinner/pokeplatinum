@@ -2555,6 +2555,32 @@ def check_charge(results):
     results.append(("Charge doubles its user's Electric moves through the next turn", out == want, str(out)))
 
 
+def check_charge_turn_is_no_hit(results):
+    """The turn a two-turn move charges, its script ends before the attack
+    message, so BattleControllerPlayer_UpdateFlagsWhenHit clears the target's
+    last hit and the battle's last move: no trainer switches in answer to a
+    move that is only charging. The strike counts, as does SolarBeam in sun or
+    with a Power Herb. The game's Raichu never switched in 10 battles after a
+    charging Fly and Meteor Beam, where the simulator's did in half (the
+    self-playing test ROM, 2026-12-31)."""
+    from . import perfectline
+    out = {}
+    for how, use in (("fightsim", lambda b, *a: fs.use_move(b, *a)), ("perfectline", lambda b, *a: perfectline.use_move(b, *a))):
+        for name, sun, item in (("Fly", False, None), ("Solar Beam", False, None), ("Solar Beam", True, None), ("Solar Beam", False, "Power Herb")):
+            b, p, foe = battle([name], ["Tackle"], {("p", name): [10] * 16}, hp=1000)
+            b.dice = perfectline.RunDice(random.Random(1), luck="real")
+            b.weather, p.item = "Sun" if sun else b.weather, item
+            b.st["copycat"], b.last_move, foe.last_hit_by = True, fs.move("Tackle"), fs.move("Tackle")
+            seen = []
+            for _turn in range(2):
+                use(b, p, fs.move(name), foe, True)
+                seen.append((foe.last_hit_by and foe.last_hit_by.name, b.last_move and b.last_move.name))
+            out[how, name, sun, item] = seen
+    want = {k: [(None, None) if k[1] == "Fly" or not (k[2] or k[3]) else (k[1], k[1]), (k[1], k[1])] for k in out}
+    want.update({k: [(k[1], k[1]), (None, None)] for k in out if k[3]})     # the herb is spent: the second use charges
+    results.append(("A move that only charges is no hit on its target, nor the last move used", out == want, str(out)))
+
+
 def check_lucky_chant(results):
     """Lucky Chant (approved 2026-10-14; effect script 240): no critical hit
     lands on its user's side for five turns, ended at the fifth turn's end;
@@ -10719,7 +10745,8 @@ def main():
                   check_sleep_talk_rest, check_disable, check_nightmare,
                   check_encore, check_ice_body, check_absorbing_abilities,
                   check_roost, check_protean, check_form_twins, check_trace, check_mummy,
-                  check_wandering_spirit, check_truant_turns, check_color_change, check_forecast, check_soak,
+                  check_wandering_spirit, check_truant_turns, check_charge_turn_is_no_hit,
+                  check_color_change, check_forecast, check_soak,
                   check_conversion, check_conversion2, check_camouflage, check_burn_up,
                   check_double_shock, check_skill_swap, check_role_play, check_entrainment,
                   check_worry_seed, check_gastro_acid, check_core_enforcer, check_captivate,

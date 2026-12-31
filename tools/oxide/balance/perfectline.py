@@ -424,8 +424,9 @@ def _use_move(b, att, mv, dfn, first, targets=None):
         return fs.could_not_act(b, att, mv, dfn, targets)     # immobilized by love (CHECK_STATUS_STATE_ATTRACT)
     if fs.tormented_out(att, mv):
         return fs.could_not_act(b, att, mv, dfn, targets)
-    fs.mark_hit(b, mv, dfn, True, targets)
-    prev = fs.note_move(b, mv)           # the move before this one, for Copycat (fightsim.note_move)
+    charges = fs.charge_turn(b, att, mv)
+    fs.mark_hit(b, mv, dfn, not charges, targets)
+    prev = fs.note_move(b, None if charges else mv)           # the move before this one, for Copycat (fightsim.note_move)
     fs.spend_pp(b, att, mv, dfn, targets)     # once a choice, and Pressure's (fightsim.spend_pp)
     paid = mv                        # the slot that paid, whatever it calls (fightsim.grudge)
     if mv.effect not in ("PROTECT", "SURVIVE_WITH_1_HP") and mv.const not in fs.KEEPS_PROTECT_RUN:
