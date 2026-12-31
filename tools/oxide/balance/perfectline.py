@@ -17,6 +17,7 @@ adversary's rather than a die.
 """
 import collections
 import random
+import sys
 import time
 import zlib
 
@@ -275,9 +276,8 @@ def damage_of(b, att, dfn, mv, crit, top, roll=None, share=None):
     # as fightsim's Battle.damage has it.
     if (side.screens[screen] or side.aurora_veil) and not crit and mv.effect != "REMOVE_SCREENS" \
             and att.ability != "Infiltrator":
-        # Aurora Veil halves both kinds, once with a screen (fightsim.aurora_veil);
-        # a double battle's screen takes a third, as Battle.damage has it.
-        mult *= 2 / 3 if b.doubles else 0.5
+        # Aurora Veil halves both kinds, once with a screen (fightsim.aurora_veil).
+        mult *= fs.screen_share(b, side)
     if b.spread:
         mult *= 0.75             # a double battle's move that hits more than one (fightsim.Battle.spread)
     if mv.sure:
@@ -360,6 +360,14 @@ def use_move(b, att, mv, dfn, first, targets=None):
     fs.move_end(b)          # a waiting Trace (fightsim.move_end)
 
 
+def _called(b, att, mv, dfn, draw=True):
+    """_use_move's (dfn, first, targets) for a move another one called in a
+    double battle, by its own range (fightsim.called_targets)."""
+    tl = fs.called_targets(b, att, mv, draw)
+    dfn = tl[0] if tl else dfn
+    return dfn, bool(tl) and dfn not in b.moved, tl if mv.damaging() or (mv.range in fs.SPREAD and tl) else None
+
+
 def _use_move(b, att, mv, dfn, first, targets=None):
     if not att.alive():
         return
@@ -416,8 +424,9 @@ def _use_move(b, att, mv, dfn, first, targets=None):
         return fs.could_not_act(b, att, mv, dfn, targets)     # immobilized by love (CHECK_STATUS_STATE_ATTRACT)
     if fs.tormented_out(att, mv):
         return fs.could_not_act(b, att, mv, dfn, targets)
-    fs.mark_hit(b, mv, dfn, True, targets)
-    prev = fs.note_move(b, mv)           # the move before this one, for Copycat (fightsim.note_move)
+    charges = fs.charge_turn(b, att, mv)
+    fs.mark_hit(b, mv, dfn, not charges, targets)
+    prev = fs.note_move(b, None if charges else mv)           # the move before this one, for Copycat (fightsim.note_move)
     fs.spend_pp(b, att, mv, dfn, targets)     # once a choice, and Pressure's (fightsim.spend_pp)
     paid = mv                        # the slot that paid, whatever it calls (fightsim.grudge)
     if mv.effect not in ("PROTECT", "SURVIVE_WITH_1_HP") and mv.const not in fs.KEEPS_PROTECT_RUN:
@@ -433,17 +442,24 @@ def _use_move(b, att, mv, dfn, first, targets=None):
     if mv.effect in fs.CALLERS:
         # Mirror Move's and Copycat's copy, or Assist's pick on the battle's
         # dice, run as its own (fightsim.called_move).
+        called = mv.effect
         mv = fs.called_move(b, att, mv, prev, lambda kind, n: b.dice.choice(kind, n))
         if mv is None:
             return
+        if b.doubles:
+            dfn, first, targets = _called(b, att, mv, dfn, called != "COPY_MOVE")
         fs.mark_hit(b, mv, dfn, True, targets)
     if mv.effect == "USE_MOVE_FIRST":
         mv = fs.me_first_move(att, dfn, first)    # the target's chosen hit, at half again (fightsim.me_first_move)
         if mv is None:
             return
+        if b.doubles:
+            dfn, first, targets = _called(b, att, mv, dfn)
         fs.mark_hit(b, mv, dfn, True, targets)
     if mv.effect == "NATURE_POWER":
         mv = fs.move(fs.nature_power_move(b.st.get("terrain")))     # its terrain's move (fightsim.nature_power_move)
+        if b.doubles:
+            dfn, first, targets = _called(b, att, mv, dfn)
         fs.mark_hit(b, mv, dfn, True, targets)
     if mv.effect in ("FLY", "BOUNCE") and att.smacked:
         return                       # brought down by Smack Down, it cannot fly (fightsim.smack_down)
@@ -462,6 +478,8 @@ def _use_move(b, att, mv, dfn, first, targets=None):
         mv = fs.sleep_talk_pick(b, att) if att.status == "slp" else None
         if mv is None:
             return
+        if b.doubles:
+            dfn, first, targets = _called(b, att, mv, dfn)
     if mv.cat == "Status":
         thief = fs.snatched(b, att, mv) if b.snatching and mv.snatch else None
         if thief is not None:
@@ -512,7 +530,7 @@ def _use_move(b, att, mv, dfn, first, targets=None):
 def _spread_attack(b, att, mv, targets, paid):
     """A damaging move in a double battle (fightsim.run_doubles), on each
     Pokemon it hits in turn, as fightsim._use_move's own loop ran it until
-    2026-10-21: a move that hits more than one is at three quarters on each
+    2026-10-21: at three quarters on each where fightsim.spreads says so
     (Battle.spread, read by damage_of); each target's hit and its contact
     ability's answer, then Mind Blown's cost once, then each target's
     Destiny Bond, Grudge and Moxie, and Relic Song's form once a use.
@@ -520,18 +538,21 @@ def _spread_attack(b, att, mv, targets, paid):
     Magnitude's power is rolled once for the whole use (BtlCmd_CalcMagnitudePower
     keeps battleCtx->magnitude until the move ends), held in
     Battle.spread_magnitude meanwhile."""
-    b.spread = len(targets) > 1
     before = {id(t): t.hp for t in targets}
     try:
         for t in targets:
+            b.spread = fs.spreads(b, mv, t)
             # Analytic: 13/10 power once every other Pokemon standing has acted
             # this turn (Battler_MovedThisTurn for each), which run_doubles
             # marks as moving_last (fightsim.moves_last, ability_power). Until
             # 2026-10-21 a double battle's Analytic never counted (Ian approved
             # the double-battle part batch 11 left on 2026-10-14).
             b.analytic = att if att.ability == "Analytic" and fs.moves_last(b, t not in b.moved) else None
+            b.sub_hit = False
             attack(b, att, mv, t, t not in b.moved)
             b.analytic = None
+            if mv.const == "MOVE_FLAME_BURST" and (b.last_dealt > 0 or b.sub_hit):
+                fs.flame_burst(b, t)     # its splash on the target's partner (fightsim.flame_burst)
             fs.hit_aftermath(b, att, t, mv,
                              lambda kind, p, victim: b.dice.bad(kind, p) if player(victim) else b.dice.good(p, kind),
                              lambda kind, n: b.dice.choice(kind, n))
@@ -870,11 +891,10 @@ def attack(b, att, mv, dfn, first):
             return
         dmg = dfn.hp
     elif mv.effect in ("COUNTER", "MIRROR_COAT", "METAL_BURST"):
-        hit = att.hit_this_turn
-        want = {"COUNTER": "Physical", "MIRROR_COAT": "Special"}.get(mv.effect)
-        if not hit or (want and hit[0] != want) or fs.effectiveness(b.st["chart"], mv.type, fs.chart_types(dfn, mv)) == 0:
+        hit = fs.strike_back(b, att, mv)
+        if hit is None or fs.effectiveness(b.st["chart"], mv.type, fs.chart_types(dfn, mv)) == 0:
             return
-        dmg = int(hit[1] * (1.5 if mv.effect == "METAL_BURST" else 2))
+        dmg = int(hit[0] * (1.5 if mv.effect == "METAL_BURST" else 2))
     elif mv.effect == "STRUGGLE":
         # Struggle skips the type chart and every modifier (battle_lib.c
         # returns early for MOVE_STRUGGLE): a 50-power physical hit on stats
@@ -1014,7 +1034,7 @@ def attack(b, att, mv, dfn, first):
             # can act (fightsim.take_first).
             fs.take_first(b, att, dfn, mv, lambda kind, n: b.dice.choice(kind, n))
         fs.berry_check(dfn, b)
-        dfn.hit_this_turn = (mv.cat, dealt)
+        fs.struck(b, att, dfn, mv, dealt)
         if dfn.rager and dealt > 0 and dfn.rage_hits < 6:
             dfn.rage_hits += 1
         if dfn.bide:
@@ -1098,7 +1118,7 @@ def _after_attack(b, att, mv, dfn, first, dealt, trainer, hit_by_hit=False):
     if e == "PREVENT_ESCAPE_BOTH_HIT":
         fs.jaw_lock(att, dfn)    # Jaw Lock holds both, each by the other (fightsim.jaw_lock)
     if e == "LEECH_SEED_HIT":
-        fs.sappy_seed(dfn)       # Sappy Seed seeds a target left standing (fightsim.sappy_seed)
+        fs.sappy_seed(b, att, dfn)       # Sappy Seed seeds a target left standing (fightsim.sappy_seed)
     if e == "CLEAR_SMOG":
         fs.clear_smog(dfn)       # every stage of the target back to 0 (fightsim.clear_smog)
     if e == "DOUBLE_POWER_HEAL_SLEEP":
@@ -1287,8 +1307,8 @@ def status_move(b, att, mv, dfn, first):
         # (fightsim.grounded, Battle.row).
         att.ingrained = att.rare = True
     elif e == "STATUS_LEECH_SEED":
-        if "Grass" not in dfn.types and not fs.sub_blocks(att, dfn, mv):
-            dfn.seeded = True
+        if "Grass" not in dfn.types and not dfn.seeded and not fs.sub_blocks(att, dfn, mv):
+            fs.seed(b, att, dfn)
     elif e == "PREVENT_HEALING":                             # Heal Block
         fs.start_heal_block(att, dfn, mv)
     elif e == "STOCKPILE":
@@ -1515,7 +1535,7 @@ def status_move(b, att, mv, dfn, first):
     elif e == "INFATUATE":
         fs.infatuate(att, dfn, att.ability == "Mold Breaker")
     elif e == "HEAL_IN_3_TURNS":
-        fs.wish(own_side)
+        fs.wish(own_side, fs.slot_of(own_side, att))
     elif e == "DECREASE_LAST_MOVE_PP":
         fs.spite(dfn)
     elif e == "RECYCLE":
@@ -1573,7 +1593,7 @@ def clone_side(s):
     c.mons = [clone_mon(m) for m in s.mons]
     c.name, c.active, c.active2 = s.name, s.active, s.active2
     c.screens = dict(s.screens)
-    c.tailwind, c.safeguard, c.wish = s.tailwind, s.safeguard, s.wish
+    c.tailwind, c.safeguard, c.wish, c.wish2 = s.tailwind, s.safeguard, s.wish, s.wish2
     c.mist = s.mist
     if s.lucky_chant:
         c.lucky_chant = s.lucky_chant    # left on the class while 0 (fightsim.Side)
@@ -2458,6 +2478,8 @@ def _selfcheck():
         if r["trace"]:
             print("\n".join("   " + row for row in r["trace"]))
 
+
+fs.pl = sys.modules[__name__]       # fightsim's double battles play their moves through use_move
 
 if __name__ == "__main__":
     _selfcheck()

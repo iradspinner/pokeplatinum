@@ -585,13 +585,15 @@ fi
 # test_plplan, the planner's exact odds and turns (about 30 seconds), came
 # back on 2026-10-13 once it found Roark's Lileep by species. test_pltune is
 # the switch-in screen, the planning count and the tuning (Ian, 2026-12-23),
-# about 20 seconds. test_plfixes,
+# about 20 seconds. test_pldoubles is the double battles' search on Mars and
+# Jupiter beside Barry, about a minute and a half, and a minute more after a
+# change to the simulator, which is compiled anew. test_plfixes,
 # the mechanics the Roark fight showed missing (on four processes), reads its
 # Roark from a saved copy of the team before his redesign and one box from
 # ~/oxide-trials/three-gym-run, so it runs only where that folder is;
 # test_plgoal3 reads ~/oxide-trials too and stays out.
 if "$PY" -c "import numpy" 2>/dev/null; then
-    for t in test_difficulty test_weather_moves test_fightsim test_fightai test_plfeat test_plplan test_pltune test_plfast test_plrun test_plleague test_plreread test_plwatch test_plengine test_plwhole test_plbox test_plrate; do
+    for t in test_difficulty test_weather_moves test_fightsim test_fightai test_plfeat test_plplan test_pltune test_plfast test_plrun test_plleague test_plreread test_plwatch test_plengine test_pldoubles test_plwhole test_plbox test_plrate; do
         CHECK_EXPECT="passed" check "scorer $t" "$PY" -m "tools.oxide.balance.$t"
     done
     if [ -d "$HOME/oxide-trials/three-gym-run" ]; then
@@ -601,7 +603,7 @@ if "$PY" -c "import numpy" 2>/dev/null; then
     fi
 else
     CHECK_EXPECT="passed" check "scorer test_difficulty" "$PY" -m tools.oxide.balance.test_difficulty
-    numpy_suites=(test_weather_moves test_fightsim test_fightai test_plfeat test_plplan test_pltune test_plfast test_plrun test_plleague test_plreread test_plengine test_plfixes test_plwhole test_plbox test_plrate)
+    numpy_suites=(test_weather_moves test_fightsim test_fightai test_plfeat test_plplan test_pltune test_plfast test_plrun test_plleague test_plreread test_plengine test_pldoubles test_plfixes test_plwhole test_plbox test_plrate)
     if needed_any $(printf 'tools/oxide/balance/%s.py ' "${numpy_suites[@]}"); then
         warn "scorer tests skipped, numpy missing: ${numpy_suites[*]}"
     fi

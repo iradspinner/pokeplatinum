@@ -304,14 +304,17 @@ class Learned:
         return sorted(likely, key=lambda six: adds(six) + guess[-2] * (self.paper(six) - self.mean) / self.spread, reverse=True)
 
 
-def race(st, sixes, slots, moves, pool, seed=0, log=print, how=RACE, job=_race_job, make=None, begin=()):
+def race(st, sixes, slots, moves, pool, seed=0, log=print, how=RACE, job=_race_job, make=None, begin=(),
+         who_leads=None):
     """[the race's best sixes as Setups, best first]. `slots` (plteam.Slots)
     keeps a catch's versions from sharing a six, `moves` are the screen's four
     for each member. Where `how` has "learned", that share of a generation's
     sixes are what the race has learned to expect most of (Learned), and the
     swaps go by it too. `begin` holds Setups that run from the start as they
     are: an earlier reading's six. A run of fights (plleague) hands in its own
-    `job`, and `make`, which readies a six for it."""
+    `job`, and `make`, which readies a six for it. `who_leads` gives the places
+    in a six that each lead stands for, where that is not one place each: a
+    double battle's is a pair."""
     rng, field = random.Random(seed), {}
     learned = Learned(field, slots, seed) if how.get("learned") else None
     keys = slots.keys
@@ -388,7 +391,8 @@ def race(st, sixes, slots, moves, pool, seed=0, log=print, how=RACE, job=_race_j
     for r in best:
         n = len(r.rows)
         log(f"  race: {sum(x[1] for x in r.rows)} of {n} won, {sum(x[2] for x in r.rows) / n:.2f} faints, led by "
-            f"{name(r.setup.team[r.lead()])}: " + ", ".join(name(k) for k in r.setup.team))
+            + " and ".join(name(r.setup.team[i]) for i in (who_leads(r.setup.team)[r.lead()] if who_leads else [r.lead()]))
+            + ": " + ", ".join(name(k) for k in r.setup.team))
     return [r.setup._replace(lead=r.lead()) for r in best]
 
 
@@ -440,12 +444,17 @@ class _Prober(plfast.Search):
         it, over the same turn without (`bare`, or `waits` for a replacement)
         and the item still to come. spent[n] is set once it is used up. Where
         an Assault Vest keeps it from the option, it plays its next best."""
-        if hand[1] == "Assault Vest" and nd.acts[i][0] == "move" and nd.acts[i][1].cat == "Status":
-            left = [j for j, a in enumerate(nd.acts) if nd.tried[j] and (a[0] != "move" or a[1].cat != "Status")]
+        if hand[1] == "Assault Vest" and self.status_move(nd, i, who):
+            left = [j for j in range(len(nd.acts)) if nd.tried[j] and not self.status_move(nd, j, who)]
             i = max(left, key=lambda j: nd.q[j]) if left else i
         c, waiting = self.held_turn(nd, i, seed, who, hand)
         spent[n] = c.p.mons[who].item is None
         return self.look(c, waiting) - self.look(_holding(bare, who, hand), waits)
+
+    def status_move(self, nd, i, who):
+        """Whether this option is a status move of this member's."""
+        a = nd.acts[i]
+        return a[0] == "move" and a[1].cat == "Status"
 
     def look(self, b, waiting):
         """What a position is worth at sight."""
@@ -585,17 +594,17 @@ def _walk_job(args):
     return [item_walk(search, start, seed, hands) for seed in seeds]
 
 
-def _best_sets(search, member, which, often, four, pool_, keep=200):
+def _best_sets(search, member, which, often, four, pool_, keep=200, turns=(first_tries, tries)):
     """The sets of four from this pool, by what they are worth at these
     positions. Two dice pick each position's best option and two others say
     what it is worth, both ways round, since the best of many rough numbers
-    is mostly the luckiest."""
+    is mostly the luckiest. `turns` play the moves out (pldoubles has its own)."""
     others = [m for m in dict.fromkeys(pool_) if m not in four]
-    first = dict(zip(others, first_tries(search, member, which[:36], others)))
+    first = dict(zip(others, turns[0](search, member, which[:36], others)))
     names = sorted(first, key=lambda m: -first[m])[:SHORT] + four
     n, z = len(which), len(names)
     worth = np.full((n, z + 1, 4), np.nan)          # the last column is its best switch
-    for j, (row, switches) in enumerate(tries(search, member, which, names)):
+    for j, (row, switches) in enumerate(turns[1](search, member, which, names)):
         for i, w in enumerate(row):
             if w is not None:
                 worth[j, i] = w
@@ -618,10 +627,10 @@ def _best_sets(search, member, which, often, four, pool_, keep=200):
     return sorted(((v - own, c) for v, c in sets), key=lambda t: -t[0])[:keep]
 
 
-def play_all(pool, setups, seed0, fights):
+def play_all(pool, setups, seed0, fights, job=_play_job):
     """[each Setup's (worth, won, deaths) rows], all on the same dice."""
     chunks = [range(seed0 + i, seed0 + min(i + BATCH, fights)) for i in range(0, fights, BATCH)]
-    got = pool.map(_play_job, [(s, c) for s in setups for c in chunks], chunksize=1)
+    got = pool.map(job, [(s, c) for s in setups for c in chunks], chunksize=1)
     n = len(chunks)
     return [[r for rows in got[i * n:(i + 1) * n] for r in rows] for i in range(len(setups))]
 
@@ -632,15 +641,15 @@ def _gain(new, base):
     return float(d.mean()), float(d.std() / len(d) ** .5)
 
 
-def _best_change(pool, now, options, seed0, short=BATCH, long=2 * BATCH):
+def _best_change(pool, now, options, seed0, short=BATCH, long=2 * BATCH, job=_play_job):
     """[(gain, its error, option)] of the options that beat the six as it
     stands, best first. Each plays a few fights, and the best few play new
     ones, which alone decide."""
     if not options:
         return []
-    base, *rows = play_all(pool, [now] + options, seed0, short)
+    base, *rows = play_all(pool, [now] + options, seed0, short, job)
     order = sorted(range(len(options)), key=lambda i: -_gain(rows[i], base)[0])[:FINALS]
-    base, *rows = play_all(pool, [now] + [options[i] for i in order], seed0 + short, long)
+    base, *rows = play_all(pool, [now] + [options[i] for i in order], seed0 + short, long, job)
     got = [(*_gain(r, base), options[i]) for r, i in zip(rows, order)]
     return sorted((g for g in got if g[0] > GAIN and g[0] > SURE * g[1]), key=lambda g: -g[0])
 
@@ -885,12 +894,21 @@ def weigh_items(st, setup, walks):
     return worth(new) - worth(was), wear(st, setup, held)
 
 
-def tune(st, setup, pool, seed=0, rounds=TUNE_ROUNDS, log=print):
+Jobs = collections.namedtuple("Jobs", "play probe walk leads times")
+Jobs.__doc__ = """How a kind of battle plays the tuning's fights: its
+_play_job, _probe_job and _walk_job, and leads(st, setup), who can lead as
+{the Setup's `lead`: the members, by their places in the six}. A change is
+judged on `times` as many fights as a single battle's."""
+
+SINGLE = Jobs(_play_job, _probe_job, _walk_job, lambda st, setup: {i: (i,) for i in range(len(setup.team))}, 1)
+
+
+def tune(st, setup, pool, seed=0, rounds=TUNE_ROUNDS, log=print, jobs=SINGLE):
     """(this six with its moves, abilities, items and lead chosen by play, a
-    record of what changed)."""
+    record of what changed). `jobs` play it (Jobs)."""
     name = lambda i: plteam.member_name(st["pokemon"][setup.team[i]])
     ability = lambda i: st["pokemon"][setup.team[i]]["ability"]
-    changes = []
+    changes, short = [], jobs.times * BATCH
 
     def note(what, gain, err):
         changes.append({"change": what, "gain": round(gain, 3), "error": round(err, 3)})
@@ -902,13 +920,13 @@ def tune(st, setup, pool, seed=0, rounds=TUNE_ROUNDS, log=print):
         worse than the first."""
         nonlocal setup
         start, member = setup, lambda s: list(zip(s.team, s.moves))
-        for gain, err, change in _best_change(pool, start, options, dice):
+        for gain, err, change in _best_change(pool, start, options, dice, short, 2 * short, jobs.play):
             i = next(i for i, (a, b) in enumerate(zip(member(change), member(start))) if a != b)
             new = _put(setup, i, change)
             if member(setup)[i] != member(start)[i] or too_many(st, new):
                 continue
             if setup != start:
-                alone, both = play_all(pool, [setup, new], dice + 1000, 2 * BATCH)
+                alone, both = play_all(pool, [setup, new], dice + 1000, 2 * short, jobs.play)
                 if _gain(both, alone)[0] < 0:
                     continue
             setup = new
@@ -916,21 +934,22 @@ def tune(st, setup, pool, seed=0, rounds=TUNE_ROUNDS, log=print):
 
     for r in range(rounds):
         before, dice = setup, TUNE_DICE + 100_000 * seed + 10_000 * r
-        sets = pool.apply(_probe_job, ((setup, seed * 10 + r),))
+        sets = pool.apply(jobs.probe, ((setup, seed * 10 + r),))
         take_in(_move_changes(st, setup, sets), dice, lambda i: f"{name(i)} takes {', '.join(setup.moves[i])}")
         take_in(_ability_changes(st, setup), dice + 6000, lambda i: f"{name(i)} has {ability(i)}")
-        gain, new = weigh_items(st, setup, lambda hands: walks(pool, _walk_job, dice + 2000, setup, hands))
+        gain, new = weigh_items(st, setup, lambda hands: walks(pool, jobs.walk, dice + 2000, setup, hands))
         if new != setup:
             # What the walks promise and what whole fights say are about as sure.
-            alone, both = play_all(pool, [setup, new], dice + 2500, 4 * BATCH)
+            alone, both = play_all(pool, [setup, new], dice + 2500, 4 * short, jobs.play)
             played, err = _gain(both, alone)
             if gain + played > 0:
                 note("items: " + ", ".join(f"{name(i)} {b or 'nothing'}" for i, (a, b) in enumerate(zip(setup.held, new.held))
                                            if a != b), (gain + played) / 2, err)
                 setup = new
-        leads = [setup._replace(lead=i) for i in range(len(setup.team)) if i != setup.lead]
-        for gain, err, change in _best_change(pool, setup, leads, dice + 4000)[:1]:
-            note(f"{name(change.lead)} leads", gain, err)
+        who = jobs.leads(st, setup)
+        leads = [setup._replace(lead=i) for i in who if i != setup.lead]
+        for gain, err, change in _best_change(pool, setup, leads, dice + 4000, short, 2 * short, jobs.play)[:1]:
+            note(" and ".join(map(name, who[change.lead])) + (" lead" if len(who[change.lead]) > 1 else " leads"), gain, err)
             setup = change
         if setup == before:
             break
