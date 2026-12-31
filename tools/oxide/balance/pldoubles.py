@@ -819,7 +819,7 @@ def search(st, keys, again, procs=None, seed=0, race_how=None, field=SIXES, log=
     ready(st, plfastpick.with_items(st, top[0], {k: moves[k] for k in top[0]}), pools)
     with plplan.fork_pool(procs or plplan.pool_size()) as pool:
         raced = plfastpick.race(st, [list(s) for s in top], slots, moves, pool, seed, log, race_how or RACE,
-                                job=_race_job)[:field[0]]
+                                job=_race_job, who_leads=lambda team: leads(st, team))[:field[0]]
     say("raced")
     st, _bosses, _flags, sixes = plfastpick.fitted(st, enemies(st), raced, again)
     ready(st, sixes[0], {k: list(st["moves"][k]) for k in st["fits"]})

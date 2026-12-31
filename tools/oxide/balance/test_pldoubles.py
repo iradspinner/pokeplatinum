@@ -1,5 +1,5 @@
 """The double battles' search (pldoubles): its options and its worth of an ending
-on real fights, and that the C engine plays them as the Python does.
+on real fights, that a race can lead with a pair, and that the C engine plays them as the Python does.
 
     PYTHONPATH=. python3 -m tools.oxide.balance.test_pldoubles [FIGHT] [RUN]
 
@@ -14,7 +14,7 @@ import sys
 from . import plthreads  # noqa: F401  (one numpy thread per process, before numpy loads)
 import numpy as np
 
-from . import fightsim as fs, pldoubles as pd, plengine, plfastlearn, plfastpick, plplan
+from . import fightsim as fs, pldoubles as pd, plengine, plfastlearn, plfastpick, plplan, plteam
 from .test_plengine import RESULTS, both, check
 
 
@@ -139,11 +139,25 @@ def same(st, six):
     check("a read fight plays out the same from its dice and choices alone", same_end)
 
 
+def a_race(st, keys):
+    """A race of a few fights ends on sixes whose lead is one of the double's own: a pair where the player fills both slots."""
+    st = dict(st, moves=dict(st["moves"]), pokemon=dict(st["pokemon"]))
+    top, _scores, M, four = plteam.screen(st, keys, pd.enemies(st))
+    pd.ready(st, plfastpick.with_items(st, top[0], {k: four[k] for k in top[0]}), {k: list(st["moves"][k]) for k in keys})
+    said, how = [], dict(top=2, first=((2, 2),), new=((2, 1),), breed=1, generations=1, learned=0, last=((1, 1),), keep=2, step=1)
+    with plplan.fork_pool(2) as pool:
+        best = plfastpick.race(st, [list(x) for x in top], plteam.Slots(st, keys, M), four, pool, 0, said.append, how,
+                               job=pd._race_job, who_leads=lambda team: pd.leads(st, team))[0]
+    lead = [plteam.member_name(st["pokemon"][best.team[i]]) for i in pd.leads(st, best.team)[best.lead]]
+    check("a race names who leads", f"led by {' and '.join(lead)}: " in said[-1], said[-1].strip())
+
+
 def main(fight="mars_jupiter", run=1):
     st, keys, _again = pd.prepared(fight, run)
     s, six = a_six(st, keys, 5)
     choices(s, six)
     moves(s, six)
+    a_race(st, keys)
     if not shutil.which("gcc"):
         print("  no gcc here, so there is no C to check")
     else:

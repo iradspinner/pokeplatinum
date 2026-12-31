@@ -240,14 +240,17 @@ class Learned:
         return sorted(likely, key=lambda six: adds(six) + guess[-2] * (self.paper(six) - self.mean) / self.spread, reverse=True)
 
 
-def race(st, sixes, slots, moves, pool, seed=0, log=print, how=RACE, job=_race_job, make=None, begin=()):
+def race(st, sixes, slots, moves, pool, seed=0, log=print, how=RACE, job=_race_job, make=None, begin=(),
+         who_leads=None):
     """[the race's best sixes as Setups, best first]. `slots` (plteam.Slots)
     keeps a catch's versions from sharing a six, `moves` are the screen's four
     for each member. Where `how` has "learned", that share of a generation's
     sixes are what the race has learned to expect most of (Learned), and the
     swaps go by it too. `begin` holds Setups that run from the start as they
     are: an earlier reading's six. A run of fights (plleague) hands in its own
-    `job`, and `make`, which readies a six for it."""
+    `job`, and `make`, which readies a six for it. `who_leads` gives the places
+    in a six that each lead stands for, where that is not one place each: a
+    double battle's is a pair."""
     rng, field = random.Random(seed), {}
     learned = Learned(field, slots, seed) if how.get("learned") else None
     keys = slots.keys
@@ -324,7 +327,8 @@ def race(st, sixes, slots, moves, pool, seed=0, log=print, how=RACE, job=_race_j
     for r in best:
         n = len(r.rows)
         log(f"  race: {sum(x[1] for x in r.rows)} of {n} won, {sum(x[2] for x in r.rows) / n:.2f} faints, led by "
-            f"{name(r.setup.team[r.lead()])}: " + ", ".join(name(k) for k in r.setup.team))
+            + " and ".join(name(r.setup.team[i]) for i in (who_leads(r.setup.team)[r.lead()] if who_leads else [r.lead()]))
+            + ": " + ", ".join(name(k) for k in r.setup.team))
     return [r.setup._replace(lead=r.lead()) for r in best]
 
 

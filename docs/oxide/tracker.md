@@ -210,8 +210,11 @@ Done and archived: boot, the save-format break, new game to first battle (re-che
   four"). Six rules left on 2026-10-21 for the first reading are written at
   b66ea989 (`simulator-gaps.md`), and 5dfced7d stops telling the trainer's AI the
   ability behind Neutralizing Gas, Frisk or Unnerve (single battles too); he
-  approved those the same day ("Keep all seven", 11:52 pm UTC), not a landing. Box 1 is read twice: the two results won equally often
-  and lost a third of a Pokemon apart. Left: boxes 2 and 3, then the true doubles. The trainers' and Barry's move scores were
+  approved those the same day ("Keep all seven", 11:52 pm UTC), not a landing. fcfc7b40 makes Truant go by the turns since its holder came in, put to him on
+  2026-12-31. All three boxes are read with it, box 2 without Shift
+  Gear on Metagross, which he skips this run. Left: the true doubles, Volkner first. His gut check of the
+  fight (2026-12-31): "still quite high", and that human examples, or his alpha
+  run's double battles, may be needed to refine it. The trainers' and Barry's move scores were
   held against the game's own AI on 2026-12-30 (`selftest/doubles_ai.py`): seven
   faults of the simulator's AI are fixed on the branch ("Keep all seven", Ian, the
   same day), and 6,043 of 6,048 scores now match beside the three starters' Barry. Their switching was held against it the
