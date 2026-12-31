@@ -202,7 +202,8 @@ Done and archived: boot, the save-format break, new game to first battle (re-che
 - **The comb's teams lean Generation 4, noted** (Ian, 2026-10-07, not scheduled): Roark's, Gardenia's and Fantina's combed teams use 15 Generation 5+ moves in 1,604 move slots. Ian wants Kaizo-derived work both modernised and scaled to Oxide (the standing rulings); a pass that modernises the comb's teams waits until he asks.
 - **Double and tag battles in the scorer** (Ian, 2026-10-06, to be done, not scheduled; scoring track): the simulator and scorer read singles only, so about 60 fights after Roark get comb teams but no reading. They include major fights: Mars and Jupiter at Spear Pillar and Flint and Volkner at the Fight Area (tag battles beside a partner), the ten Ace Trainers paired at Iron Island and Stark Mountain, and the Jubilife grunts. Until it is built, the boss ranking has those gaps and Ian judges them by hand.
   Started on Ian's word of 2026-12-30, Mars and Jupiter at Spear Pillar first,
-  on `claude/project-thread-x50x9a`, not landed. Done there: a double battle
+  on `claude/project-thread-x50x9a`, landed on 2026-12-30 ("Land it", 10:44 pm
+  Central). Done there: a double battle
   played a turn at a time by the engine's rules, a search that picks the
   player's moves, targets and switches beside a partner or with both slots its
   own (`pldoubles.py`, in C), a race for the six, moves, items and the lead
@@ -212,16 +213,16 @@ Done and archived: boot, the save-format break, new game to first battle (re-che
   four"). Six rules left on 2026-10-21 for the first reading are written at
   b66ea989 (`simulator-gaps.md`), and 5dfced7d stops telling the trainer's AI the
   ability behind Neutralizing Gas, Frisk or Unnerve (single battles too); he
-  approved those the same day ("Keep all seven", 11:52 pm UTC), not a landing. fcfc7b40 makes Truant go by the turns since its holder came in, approved
-  on 2026-12-31 ("Keep it", 2:55 am UTC), and f0387d07 stops a charging move
-  counting as a hit ("Keep it", 4:44 am UTC the same day), neither a landing. All three boxes are read with it, as they stood
+  approved those the same day ("Keep all seven", 11:52 pm UTC). fcfc7b40 makes Truant go by the turns since its holder came in, approved
+  on 2026-12-30 ("Keep it", 8:55 pm Central), and f0387d07 stops a charging move
+  counting as a hit ("Keep it", 10:44 pm the same day). All three boxes are read with it, as they stood
   before the rolled natures and IVs (so no later reading is set beside them), box 2 without Shift
   Gear on Metagross, which he skips this run. Volkner, the first
   true double, is searched whole on box 1, and his AI held against the game the
   same way (1,917 of 1,920 scores, 92 switches against 94). Left: the other
   doubles (Flint and Volkner, the paired Ace Trainers), and the Life Orb rounding
   in the gaps list. His gut check of the
-  fight (2026-12-31): "still quite high", and that human examples, or his alpha
+  fight (2026-12-30): "still quite high", and that human examples, or his alpha
   run's double battles, may be needed to refine it. The trainers' and Barry's move scores were
   held against the game's own AI on 2026-12-30 (`selftest/doubles_ai.py`): seven
   faults of the simulator's AI are fixed on the branch ("Keep all seven", Ian, the
@@ -230,7 +231,7 @@ Done and archived: boot, the save-format break, new game to first battle (re-che
   same check found a fault of the game's (findings log, "Under Neutralizing Gas
   Barry can aim a Grass move"), fixed at ebb74a81 for his alpha run ("Fix it now").
 - **Money as a scarce resource, low priority and experimental** (Ian, 2026-09-29, an idea, not a ruling): the Pocket PC gives unlimited Rare Candies, which serves the nuzlocke and testing, but selling them makes money meaningless from the first minute. A possible balance lever for later, with Ian unsure it will play well. The smallest first step, if tried: Rare Candy sells for nothing, which cuts the loop without touching the Pocket PC; then prize money, prices and what shops stock would need tuning together, a balance-track job
-- **Live inspection of the running game (Ian, 2026-09-20).** The stub connection is done (`live.py`, `live_watch.py`, `docs/oxide/setup-fork-and-wsl2.md` part 5b). The state itself is read by `tools/oxide/encounters/livegame.py` (2026-12-22) from the melonDS fork's `/ram` and `/screen` (its `live-view` branch, b17a6f6): the party, boxes, flags, vars, map, tile and battle, checked in Ian's running game the same day; a long session is still to see. Double battles were read whole in the test ROM on 2026-12-31 (findings log). Left: the running script's name; and, for the offline save reader, the Pokedex's seen and caught bits (the OxiDex's `savefile.py` already reads the party, boxes, flags, vars and battle log)
+- **Live inspection of the running game (Ian, 2026-09-20).** The stub connection is done (`live.py`, `live_watch.py`, `docs/oxide/setup-fork-and-wsl2.md` part 5b). The state itself is read by `tools/oxide/encounters/livegame.py` (2026-12-22) from the melonDS fork's `/ram` and `/screen` (its `live-view` branch, b17a6f6): the party, boxes, flags, vars, map, tile and battle, checked in Ian's running game the same day; a long session is still to see. Double battles were read whole in the test ROM on 2026-12-30 (findings log). Left: the running script's name; and, for the offline save reader, the Pokedex's seen and caught bits (the OxiDex's `savefile.py` already reads the party, boxes, flags, vars and battle log)
 - **Re-humanise the 83 generated scripts**, a map at a time, as each map gets attention: named labels, `NPCMessage`, text-bank constants, real names for `LOCALID_OBJECT_<n>` and `<Bank>_Text_<n>`. `checkmap.py` is the check. Never during a faithful carry-over; the point of the bulk pass was to be done
 - Two raw regions the disassembler emits as `.byte` rather than decoding (`scripts_spear_pillar` 0x04b5 and `scripts_common` 0x1268 are the two to start from; they are vanilla's, and the base ROM's versions decode fully). They round-trip exactly; they are just not understood
 - The four trade json files named for vanilla's trades, not for what each gives now: `kazza_abra` gives a Vullaby, `gaspar_haunter` a Suicune, `charap_chatot` a Popplio and `foppa_magikarp` a Meloetta (checked 2026-10-21)
