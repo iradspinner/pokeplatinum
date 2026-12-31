@@ -200,7 +200,10 @@ def battle_parties(ram, b):
         mons = [savefile.read_mon(r, f"party {i + 1}") if _whole(r) else None
                 for i, r in enumerate(parties[0])]
         # Battler 0 is the player; 1 and 3 are the opponents, 2 a partner.
-        return {"trainer_ids": [ids[i] for i in (1, 3) if ids[i]], "player_party": mons}
+        # A true double against one trainer has it in both seats, as Volkner's
+        # does. It is one trainer, as in the battle log.
+        foes = [ids[1]] if ids[1] == ids[3] else [ids[1], ids[3]]
+        return {"trainer_ids": [i for i in foes if i], "player_party": mons}
     return None
 
 
