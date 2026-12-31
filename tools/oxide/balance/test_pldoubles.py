@@ -157,12 +157,13 @@ def main(fight="mars_jupiter", run=1):
     s, six = a_six(st, keys, 5)
     choices(s, six)
     moves(s, six)
-    a_race(st, keys)
     if not shutil.which("gcc"):
+        a_race(st, keys)
         print("  no gcc here, so there is no C to check")
     else:
         try:
             check("the engine starts", plengine.start())
+            a_race(st, keys)                 # in C, as a reading races: in Python it is over two minutes
             plengine.prepare(s)
             same(s, six)
             same_tuning(s, six)
