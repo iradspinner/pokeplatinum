@@ -8019,7 +8019,7 @@ def loafs(att):
     """Truant: it loafs on every second turn since it came in, whatever it did
     on the others (Battler_CheckTruant's parity of the turn count). The turns
     pass under Neutralizing Gas too, when it can move on all of them. Until
-    2026-12-31 only a turn on which it had used a move, with the ability
+    2026-12-30 only a turn on which it had used a move, with the ability
     working, made it loaf on its next."""
     return att.ability == "Truant" and att.loafing
 

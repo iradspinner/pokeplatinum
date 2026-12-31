@@ -1501,7 +1501,7 @@ def check_truant_turns(results):
     Neutralizing Gas, so when the gas goes on the second turn before Slaking
     has moved, it loafs. The game's Slaking at Spear Pillar did in 15 of 15
     battles where Jupiter's Weezing fell on turn 2 (the self-playing test ROM,
-    2026-12-31); the simulator's went on hitting. One switched in during a
+    2026-12-30); the simulator's went on hitting. One switched in during a
     turn has its first turn on the next."""
     def turns(gas=False, flinch=(), falls=None, late=False):
         rows = {(a, b): {"Tackle": 5} for a, b in (("p0", "b0.0"), ("p0", "b0.0#ng"), ("p0#ng", "b0.0"), ("p0#ng", "b0.0#ng"),
@@ -2562,7 +2562,7 @@ def check_charge_turn_is_no_hit(results):
     move that is only charging. The strike counts, as does SolarBeam in sun or
     with a Power Herb. The game's Raichu never switched in 10 battles after a
     charging Fly and Meteor Beam, where the simulator's did in half (the
-    self-playing test ROM, 2026-12-31)."""
+    self-playing test ROM, 2026-12-30)."""
     from . import perfectline
     out = {}
     for how, use in (("fightsim", lambda b, *a: fs.use_move(b, *a)), ("perfectline", lambda b, *a: perfectline.use_move(b, *a))):
