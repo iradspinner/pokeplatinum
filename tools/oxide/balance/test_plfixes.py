@@ -417,6 +417,7 @@ def held_state_checks():
         before = foe2.hp = foe2.maxhp
         pl.use_move(b, grubbin, mv(grubbin, "Bite"), foe2, True)
         acted.append(foe2.hp < before)
+        grubbin.loafing = not grubbin.loafing    # as the turn's end turns it over
     fs.switch_in(b, b.p, 0)
     barboach.ability, barboach.status = "Natural Cure", "par"
     nacli = b.p.mons[1]

@@ -1494,6 +1494,45 @@ def check_wandering_spirit(results):
                     f"moves three turns {loafs}"))
 
 
+def check_truant_turns(results):
+    """Truant goes by the count of turns since its holder came in, whatever it
+    did on them (Battler_CheckTruant): it can move on the first, loafs on the
+    second, and so on. A turn lost to a flinch counts, and so does one under
+    Neutralizing Gas, so when the gas goes on the second turn before Slaking
+    has moved, it loafs. The game's Slaking at Spear Pillar did in 15 of 15
+    battles where Jupiter's Weezing fell on turn 2 (the self-playing test ROM,
+    2026-12-31); the simulator's went on hitting. One switched in during a
+    turn has its first turn on the next."""
+    def turns(gas=False, flinch=(), falls=None, late=False):
+        rows = {(a, b): {"Tackle": 5} for a, b in (("p0", "b0.0"), ("p0", "b0.0#ng"), ("p0#ng", "b0.0"), ("p0#ng", "b0.0#ng"),
+                                                          ("p0", "b0.1"), ("p0#ng", "b0.1"))}
+        b = gas_field({"p0": "Truant", "p1": "Run Away", "b0.0": "Neutralizing Gas" if gas else "Run Away", "b0.1": "Run Away"}, rows)
+        slaking = b.p.mons[0]
+        if late:
+            fs.switch_in(b, b.p, 1)
+            b.mid_turn = True
+            fs.switch_in(b, b.p, 0)
+            fs.end_of_turn(b)
+        out = []
+        for turn in range(1, 5):
+            if turn == falls:
+                b.b.cur().hp = 0
+                fs.gas_update(b)
+                fs.switch_in(b, b.b, 1)
+            foe = b.b.cur()
+            foe.hp = foe.maxhp
+            slaking.flinch = turn in flinch
+            fs.use_move(b, slaking, fs.move("Tackle"), foe, True)
+            out.append(foe.hp < foe.maxhp)
+            fs.end_of_turn(b)
+        return "".join("hits " if x else "- " for x in out).strip()
+    got = {"plain": turns(), "a flinch on turn 1": turns(flinch=(1,)), "the gas goes on turn 2": turns(gas=True, falls=2),
+           "the gas goes on turn 3": turns(gas=True, falls=3), "switched in during a turn": turns(late=True)}
+    want = {"plain": "hits - hits -", "a flinch on turn 1": "- - hits -", "the gas goes on turn 2": "hits - hits -",
+            "the gas goes on turn 3": "hits hits hits -", "switched in during a turn": "hits - hits -"}
+    results.append(("Truant goes by the turns since its holder came in", got == want, str(got)))
+
+
 def check_color_change(results):
     """Color Change (approved 2026-10-14; BattleSystem_TriggerAbilityOnHit,
     subscript_color_change): a damaging hit makes its holder the move's type
@@ -10680,7 +10719,7 @@ def main():
                   check_sleep_talk_rest, check_disable, check_nightmare,
                   check_encore, check_ice_body, check_absorbing_abilities,
                   check_roost, check_protean, check_form_twins, check_trace, check_mummy,
-                  check_wandering_spirit, check_color_change, check_forecast, check_soak,
+                  check_wandering_spirit, check_truant_turns, check_color_change, check_forecast, check_soak,
                   check_conversion, check_conversion2, check_camouflage, check_burn_up,
                   check_double_shock, check_skill_swap, check_role_play, check_entrainment,
                   check_worry_seed, check_gastro_acid, check_core_enforcer, check_captivate,

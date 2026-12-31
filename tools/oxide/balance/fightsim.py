@@ -962,7 +962,7 @@ class Mon:
         self.destiny_bond = False        # Destiny Bond: a foe whose move faints it faints too
         self.infatuated = None           # the key of the Pokemon it is in love with (Attract, Cute Charm)
         self.raging = False              # its last move was Rage: a hit raises its Attack
-        self.loafing = False             # Truant: it loafs on its next turn
+        self.loafing = False             # Truant: this turn, or the next if none is being played, is one it loafs on
         self.had_item = bool(getattr(self, "item", None))   # Unburden: it came in holding an item
         self.used_moves = frozenset()    # Last Resort: the moves used since it came in
         self.last_resort_count = 0       # how many of them, Last Resort aside (moveEffectsData.lastResortCount)
@@ -2054,14 +2054,13 @@ def ability_cures(mon):
         reveal(mon)
 
 
-def set_ability(b, mon, new, acted=True):
+def set_ability(b, mon, new):
     """A script writes mon's ability (UpdateMonData on BATTLEMON_ABILITY,
     which also tells the trainer's AI, BattleAI_SetAbility), for as long as
     mon stays in: under Neutralizing Gas or Gastro Acid the new ability waits
-    where the old one did. A Pokemon given Truant loafs on its next turn
-    (the scripts set its parity from the turn count), so on this turn only
-    if it has acted already (`acted`). Then its new ability may cure a status
-    (ability_cures)."""
+    where the old one did. A Pokemon given Truant can still move this turn and
+    loafs on the next (the scripts set its parity from the turn count). Then
+    its new ability may cure a status (ability_cures)."""
     if getattr(mon, "ability_was", None) is None:
         mon.ability_was = (raw_ability(mon),)
     if mon.gas_stash is not None:
@@ -2072,8 +2071,7 @@ def set_ability(b, mon, new, acted=True):
         mon.ability = new
     mon.formed = True
     mon.revealed = new
-    if new == "Truant":
-        mon.loafing = acted
+    mon.loafing = False
     ability_cures(mon)
 
 
@@ -2400,7 +2398,9 @@ def trace(b):
             continue
         target = foes[1] if len(foes) > 1 and coin(b, "trace") else foes[0]
         m.traced = True
-        set_ability(b, m, raw_ability(target), acted=getattr(m, "acted_turn", None) == b.turn)
+        set_ability(b, m, raw_ability(target))
+        if raw_ability(m) == "Truant":
+            m.loafing = m.turns_in % 2 == 1      # subscript_trace leaves the count from its coming in (loafs)
         target.revealed = raw_ability(target)
         out.append(m)
     return out
@@ -4309,7 +4309,7 @@ def forecast(b, field=None):
 def _use_move(b, att, mv, dfn, first, targets=None):
     if not att.alive():
         return
-    att.acted_turn = b.turn      # its action this turn has begun (a Truant given later this turn: set_ability)
+    att.acted_turn = b.turn      # its action this turn has begun (Core Enforcer)
     mv = encored_move(att, mv)
     # Its own record clears with its action, whatever happens
     # (BattleControllerPlayer_ClearFlags), and so does its Destiny Bond. The
@@ -6787,7 +6787,7 @@ def wandering_spirit(b, att, dfn):
             or "Ability Shield" in (att.item, dfn.item)):
         return False
     set_ability(b, att, own)
-    set_ability(b, dfn, raw, acted=getattr(dfn, "acted_turn", None) == b.turn)
+    set_ability(b, dfn, raw)
     return True
 
 
@@ -7991,7 +7991,7 @@ def in_time(att, mv, dmg):
 def commit_move(att, mv):
     """A move its user has committed to (its PP spent): Rage marks it to
     rise when hit, until it uses another move; Last Resort's record of the
-    moves used since it came in; Truant loafs on its next turn. Whether
+    moves used since it came in. Whether
     Last Resort fails: until every other move it knows has been used since
     it came in."""
     att.raging = mv.effect == "RAISE_ATK_WHEN_HIT"
@@ -8010,18 +8010,16 @@ def commit_move(att, mv):
         att.last_resort_count += 1
     if mv.name not in att.used_moves:
         att.used_moves = att.used_moves | {mv.name}    # a move already in the record leaves it as it is
-    if att.ability == "Truant":
-        att.loafing = True
     return fails
 
 
 def loafs(att):
-    """Truant: a turn after one it acted on, it loafs (BattleSystem_
-    IsTruant's turn parity, reset as it comes in)."""
-    if att.ability == "Truant" and att.loafing:
-        att.loafing = False
-        return True
-    return False
+    """Truant: it loafs on every second turn since it came in, whatever it did
+    on the others (Battler_CheckTruant's parity of the turn count). The turns
+    pass under Neutralizing Gas too, when it can move on all of them. Until
+    2026-12-31 only a turn on which it had used a move, with the ability
+    working, made it loaf on its next."""
+    return att.ability == "Truant" and att.loafing
 
 
 def move_priority(mon, mv):
@@ -8819,7 +8817,7 @@ def skill_swap(b, att, mv, dfn, pick):
             or {"Ability Shield", "Griseous Orb"} & {att.item, dfn.item} or (a is None and d is None)):
         return False
     set_ability(b, att, d)
-    set_ability(b, dfn, a, acted=getattr(dfn, "acted_turn", None) == b.turn)
+    set_ability(b, dfn, a)
     return True
 
 
@@ -8890,7 +8888,7 @@ def entrainment(b, att, mv, dfn, pick):
     if (not dfn.alive() or out_of_reach(att, dfn, mv) or sub_blocks(att, dfn, mv) or refuses(a, "entrain")
             or refuses(d, "suppress") or d in ("Truant", a) or dfn.item == "Ability Shield"):
         return False
-    set_ability(b, dfn, a, acted=getattr(dfn, "acted_turn", None) == b.turn)
+    set_ability(b, dfn, a)
     return True
 
 
@@ -9840,6 +9838,8 @@ def switch_in(b, side, index, slot=0, lead=False, passed=None):
     # one switched in during a turn reads 0 at the next turn, as does a
     # faint replacement sent in after the end of the turn.
     new.turns_in = -1 if getattr(b, "mid_turn", False) else 0
+    if raw_ability(new) == "Truant":
+        new.loafing = new.turns_in < 0       # this turn's end turns it over: it can move on its first (loafs)
     new.toxic = 0                # Toxic's count starts again on a switch
     seal_newcomer(b, side, new)
     if b.st.get("soul_heart"):
@@ -10176,6 +10176,8 @@ def _end_of_turn(b):
             m.hurt_this_turn = False
             m.stat_raised = False
             m.turns_in += 1
+            if raw_ability(m) == "Truant":
+                m.loafing = not m.loafing    # by the turn count, whatever it did (loafs)
     b.turn += 1
 
 
