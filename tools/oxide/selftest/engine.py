@@ -146,7 +146,11 @@ class Result:
                     mons.append(m)
                 self.events.append(("turn", Turn(number, field, (side0, side1), mons)))
             elif kind == 4:
-                self.events.append(("ai", take("B4b")))
+                who, *scores = take("B4b")
+                if who >> 4:        # in a double battle, its scores against one battler
+                    self.events.append(("aimed", (who & 15, (who >> 4) - 1, *scores)))
+                else:
+                    self.events.append(("ai", (who, *scores)))
             elif kind == 5:
                 v = take("BBBBHHHH4H")
                 self.final_party.append(dict(zip("battler slot level form species ability item hp".split(), v), moves=v[8:]))
@@ -239,6 +243,8 @@ class Result:
                 lines.append(f"    battler {d[0]}: {d[2]:+d}, now {d[1]} HP")
             elif k == "ai":
                 lines.append(f"    AI scores of battler {d[0]}: {d[1:]}")
+            elif k == "aimed":
+                lines.append(f"    AI scores of battler {d[0]} against battler {d[1]}: {d[2:]}")
             elif k == "assert":
                 lines.append("    AN ASSERTION FAILED")
             elif k == "turn":

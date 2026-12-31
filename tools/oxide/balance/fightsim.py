@@ -868,6 +868,7 @@ class Mon:
         self.confused = 0
         self.flinch = False
         self.seeded = False
+        self.seeded_from = None          # in a double battle, the slot Leech Seed gives its sap to (spot_of)
         self.salted = False           # Salt Cure: loses HP at each turn's end until it leaves
         self.yawn = 0
         self.protect_run = 0
@@ -929,9 +930,12 @@ class Mon:
         self.last = None
         self.turns_in = 0
         self.hit_this_turn = None        # (category, damage) of the last hit taken this turn
+        self.strikes = None              # in a double battle, who dealt the hits taken this turn (struck)
         self.hurt_this_turn = False      # HP lost to anything but a hit this turn (Assurance)
         self.last_hit_by = None          # the move last aimed at it since it last acted
         self.last_hit_type = None        # that move's type as the battle recorded it (Weather Ball)
+        self.last_hit_from = None        # in a double battle, the slot it came from (spot_of)
+        self.aim = None                  # and the slot this Pokemon's last choice was aimed at
         self.crit_stage = 0
         # A binding move's count (VOLATILE_CONDITION_BIND): set to 3 to 6, 6
         # with a Grip Claw (subscript_bind_start's Random 3, 3), it falls by
@@ -958,7 +962,7 @@ class Mon:
         self.destiny_bond = False        # Destiny Bond: a foe whose move faints it faints too
         self.infatuated = None           # the key of the Pokemon it is in love with (Attract, Cute Charm)
         self.raging = False              # its last move was Rage: a hit raises its Attack
-        self.loafing = False             # Truant: it loafs on its next turn
+        self.loafing = False             # Truant: this turn, or the next if none is being played, is one it loafs on
         self.had_item = bool(getattr(self, "item", None))   # Unburden: it came in holding an item
         self.used_moves = frozenset()    # Last Resort: the moves used since it came in
         self.last_resort_count = 0       # how many of them, Last Resort aside (moveEffectsData.lastResortCount)
@@ -1021,6 +1025,7 @@ class Side:
         self.safeguard = 0
         self.mist = 0                    # Mist's turns left (sideConditions.mistTurns)
         self.wish = 0                    # Wish's turn ends left: it heals at the second
+        self.wish2 = 0                   # and the second slot's own, in a double battle
         # Future Sight and Doom Desire waiting on each of the side's two slots
         # (fieldConditions.futureSight*): (turn ends left, damage, move, the
         # user's side, the user's slot), or None; and the side's
@@ -1127,6 +1132,8 @@ class Battle:
     # aimed at a target meets (Protect, a hidden turn, its accuracy), for a
     # user that counts its failed moves (status_failed).
     reached = False
+    # In a double battle, the slot of the Pokemon using a move (spot_of).
+    acting = None
     # Whether a Helping Hand has helped a Pokemon this turn (Mon.helped), so
     # the next turn clears the flag only then.
     helping = False
@@ -1361,7 +1368,7 @@ class Battle:
         if crit:
             a, d = max(a, 0), min(d, 0)
         mult = stage_mult(a) / stage_mult(d) * state_mult(self, att, dfn, mv)
-        if ai_view and dfn.side == "p" and berry_works(self, dfn, resist_berry(self, dfn, mv)):
+        if ai_view and (dfn.side == "p" or partners(att)) and berry_works(self, dfn, resist_berry(self, dfn, mv)):
             mult *= 2            # the estimate knows no resist Berry (BattleSystem_CalcMoveDamage), the row does
         if mv.cat == "Physical" and att.status == "brn" and att.ability != "Guts":
             mult *= 0.5
@@ -1381,9 +1388,11 @@ class Battle:
         screen = "Reflect" if mv.cat == "Physical" else "Light Screen"
         if (side.screens[screen] or side.aurora_veil) and not crit and mv.effect != "REMOVE_SCREENS" \
                 and att.ability != "Infiltrator":     # Aurora Veil halves both, once with a screen
-            mult *= 2 / 3 if self.doubles else 0.5
-        if self.spread:
-            mult *= 0.75
+            mult *= screen_share(self, side)
+        if self.spread or (ai_view and self.doubles and spreads(self, mv, dfn)):
+            mult *= 0.75         # the AI's estimate takes it off too (BattleSystem_CalcMoveDamage)
+        if ai_view and att.ability == "Reckless" and mv.effect in reckless_effects() and mv.name in calc_reckless():
+            mult *= 5 / 6        # the move's own script adds Reckless, so the estimate has none of it
         if sure:
             mult *= row_crit_mult(att, dfn, crit)     # the row's own critical hit (row_crit_mult)
         elif crit:
@@ -1762,10 +1771,12 @@ STATUS_ABILITIES = {"slp": {"Insomnia", "Vital Spirit", "Sweet Veil"}, "par": {"
 # double battle (can_status).
 PARTNER_STATUS_VEIL = {"slp": "Sweet Veil", "psn": "Pastel Veil", "tox": "Pastel Veil"}
 # The abilities announced as their holder comes in (each message tags the
-# ability, so BattleAI_SetAbility records it).
+# ability, so BattleAI_SetAbility records it). Frisk's message names the item,
+# and Unnerve's and Neutralizing Gas's name nothing, so the AI is not told;
+# until 2026-12-30 the simulator told it (found against the game's own Barry,
+# selftest/doubles_ai.py).
 ENTRY_ANNOUNCED = {"Intimidate", "Pressure", "Mold Breaker", "Drizzle", "Drought", "Sand Stream",
-                   "Snow Warning", "Download", "Trace", "Anticipation", "Forewarn", "Frisk", "Slow Start",
-                   "Unnerve", "Neutralizing Gas"}
+                   "Snow Warning", "Download", "Trace", "Anticipation", "Forewarn", "Slow Start"}
 
 
 # The abilities that turn a hit to nothing, and so are named when they do.
@@ -2043,14 +2054,13 @@ def ability_cures(mon):
         reveal(mon)
 
 
-def set_ability(b, mon, new, acted=True):
+def set_ability(b, mon, new):
     """A script writes mon's ability (UpdateMonData on BATTLEMON_ABILITY,
     which also tells the trainer's AI, BattleAI_SetAbility), for as long as
     mon stays in: under Neutralizing Gas or Gastro Acid the new ability waits
-    where the old one did. A Pokemon given Truant loafs on its next turn
-    (the scripts set its parity from the turn count), so on this turn only
-    if it has acted already (`acted`). Then its new ability may cure a status
-    (ability_cures)."""
+    where the old one did. A Pokemon given Truant can still move this turn and
+    loafs on the next (the scripts set its parity from the turn count). Then
+    its new ability may cure a status (ability_cures)."""
     if getattr(mon, "ability_was", None) is None:
         mon.ability_was = (raw_ability(mon),)
     if mon.gas_stash is not None:
@@ -2061,8 +2071,7 @@ def set_ability(b, mon, new, acted=True):
         mon.ability = new
     mon.formed = True
     mon.revealed = new
-    if new == "Truant":
-        mon.loafing = acted
+    mon.loafing = False
     ability_cures(mon)
 
 
@@ -2389,7 +2398,9 @@ def trace(b):
             continue
         target = foes[1] if len(foes) > 1 and coin(b, "trace") else foes[0]
         m.traced = True
-        set_ability(b, m, raw_ability(target), acted=getattr(m, "acted_turn", None) == b.turn)
+        set_ability(b, m, raw_ability(target))
+        if raw_ability(m) == "Truant":
+            m.loafing = m.turns_in % 2 == 1      # subscript_trace leaves the count from its coming in (loafs)
         target.revealed = raw_ability(target)
         out.append(m)
     return out
@@ -2940,7 +2951,7 @@ def land_hits(b, att, dfn, mv, first, hits, hit_damage, crits, chance, pick):
         total += dealt
         if crits[i]:
             anger_point(dfn)             # the hit's first answer (MULTI_HIT_CRITICAL)
-        dfn.hit_this_turn = (mv.cat, dealt)
+        struck(b, att, dfn, mv, dealt)
         if dfn.rager and dealt > 0 and dfn.rage_hits < 6:
             dfn.rage_hits += 1
         if dfn.bide:
@@ -3528,6 +3539,23 @@ def fixed_damage(b, att, dfn, mv, tenths=10):
     return att.hp                                 # Final Gambit; attack() faints the user
 
 
+def spot_of(b, mon):
+    """Where a Pokemon stands in a double battle, (side, slot), or None on the
+    bench. The game aims a move at a slot, so whoever stands there when the
+    move comes is hit."""
+    side = b.p if mon.side == "p" else b.b
+    return (mon.side, slot_of(side, mon)) if any(m is mon for m in side.on_field()) else None
+
+
+def in_spot(b, spot):
+    """The Pokemon standing in this slot, down or not, or None."""
+    if spot is None:
+        return None
+    side = b.p if spot[0] == "p" else b.b
+    idx = side.active2 if spot[1] else side.active
+    return side.mons[idx] if idx is not None else None
+
+
 def slot_of(side, mon):
     """The slot mon stands in on its side: 0, or 1 in a double battle."""
     return 1 if side.active2 is not None and side.mons[side.active2] is mon else 0
@@ -3995,14 +4023,17 @@ OWN_RANGES = {"USER", "USER_SIDE", "SINGLE_TARGET_SPECIAL", "FIELD", "ALL", "ALL
 def mark_hit(b, mv, dfn, shown, targets=None):
     """BattleControllerPlayer_UpdateFlagsWhenHit: once the attack message
     shows, the move is the last to hit its defender, a status move or a
-    miss included; a user that could not move clears its defender's record
-    instead. The switch rules read this record."""
+    miss included; a user that could not move, or whose move only charges
+    this turn, clears its defender's record instead. The switch rules read
+    this record."""
     if mv.range in OWN_RANGES or dfn is None:
         return
     for d in targets or [dfn]:
         if d.mirror_user and shown and mv.mirror:
             d.mirror, d.rare = mv, True     # BattleControllerPlayer_UpdateFlagsWhenHit's moveCopied
         d.last_hit_by = mv if shown else None
+        if b.doubles:
+            d.last_hit_from = b.acting       # moveHitBattler, a slot
         d.last_hit_type = ({"Sun": "Fire", "Rain": "Water", "Hail": "Ice", "Sand": "Rock"}.get(b.weather, mv.type)
                            if shown and mv.name == "Weather Ball" else mv.type if shown else None)
 
@@ -4279,7 +4310,7 @@ def forecast(b, field=None):
 def _use_move(b, att, mv, dfn, first, targets=None):
     if not att.alive():
         return
-    att.acted_turn = b.turn      # its action this turn has begun (a Truant given later this turn: set_ability)
+    att.acted_turn = b.turn      # its action this turn has begun (Core Enforcer)
     mv = encored_move(att, mv)
     # Its own record clears with its action, whatever happens
     # (BattleControllerPlayer_ClearFlags), and so does its Destiny Bond. The
@@ -4343,8 +4374,9 @@ def _use_move(b, att, mv, dfn, first, targets=None):
         return could_not_act(b, att, mv, dfn, targets)     # immobilized by love (CHECK_STATUS_STATE_ATTRACT)
     if tormented_out(att, mv):
         return could_not_act(b, att, mv, dfn, targets)
-    mark_hit(b, mv, dfn, True, targets)
-    prev = note_move(b, mv)      # the move before this one, for Copycat
+    charges = charge_turn(b, att, mv)
+    mark_hit(b, mv, dfn, not charges, targets)
+    prev = note_move(b, None if charges else mv)      # the move before this one, for Copycat
     spend_pp(b, att, mv, dfn, targets)
     paid = mv                    # the move in the slot that paid, whatever it calls (Grudge's ATTACKER_MOVE_SLOT)
     if mv.effect not in ("PROTECT", "SURVIVE_WITH_1_HP") and mv.const not in KEEPS_PROTECT_RUN:
@@ -4426,10 +4458,10 @@ def _use_move(b, att, mv, dfn, first, targets=None):
         if mv.const == "MOVE_RELIC_SONG":
             relic_song(b, att, mv, b.last_dealt > 0)     # Meloetta's form (relic_song)
         return
-    # A double battle: a spread move hits each target at three quarters.
-    b.spread = len(targets) > 1
+    # A double battle: a spread move hits each target at three quarters (spreads).
     before = {id(t): t.hp for t in targets}
     for t in targets:
+        b.spread = spreads(b, mv, t)
         attack(b, att, mv, t, t not in b.moved)
         hit_aftermath(b, att, t, mv, chance, pick)
     b.spread = False
@@ -4624,11 +4656,10 @@ def attack(b, att, mv, dfn, first):
             return
         dmg = dfn.hp
     elif mv.effect in ("COUNTER", "MIRROR_COAT", "METAL_BURST"):
-        hit = att.hit_this_turn
-        want = {"COUNTER": "Physical", "MIRROR_COAT": "Special"}.get(mv.effect)
-        if not hit or (want and hit[0] != want) or effectiveness(b.st["chart"], mv.type, chart_types(dfn, mv)) == 0:
+        hit = strike_back(b, att, mv)
+        if hit is None or effectiveness(b.st["chart"], mv.type, chart_types(dfn, mv)) == 0:
             return
-        dmg = int(hit[1] * (1.5 if mv.effect == "METAL_BURST" else 2))
+        dmg = int(hit[0] * (1.5 if mv.effect == "METAL_BURST" else 2))
     crit = False
     if dmg is None:
         stage = att.crit_stage + (att.ability == "Super Luck") + (1 if mv.effect.startswith("HIGH_CRITICAL") or
@@ -4741,7 +4772,7 @@ def attack(b, att, mv, dfn, first):
         b.last_dealt, b.hit_left = dealt, dfn.hp
         if mv.effect in TAKES_FIRST and dealt > 0:
             take_first(b, att, dfn, mv, lambda kind, n: b.rng.randrange(n))     # Knock Off's and Bug Bite's (take_first)
-        dfn.hit_this_turn = (mv.cat, dealt)
+        struck(b, att, dfn, mv, dealt)
         if dfn.rager and dealt > 0 and dfn.rage_hits < 6:
             dfn.rage_hits += 1
         if dfn.bide:
@@ -5323,7 +5354,7 @@ def _after_attack(b, att, mv, dfn, first, dealt):
     if e == "PREVENT_ESCAPE_BOTH_HIT":
         jaw_lock(att, dfn)           # both held, each by the other (jaw_lock)
     if e == "LEECH_SEED_HIT":
-        sappy_seed(dfn)              # a target left standing, no Substitute in the way (sappy_seed)
+        sappy_seed(b, att, dfn)      # a target left standing, no Substitute in the way (sappy_seed)
     if e == "CLEAR_SMOG":
         clear_smog(dfn)              # every stage of a target the hit itself reached back to 0
     if e == "INCINERATE":
@@ -6345,12 +6376,25 @@ def spite(dfn, amount=4):
         dfn.pp[last.name] -= min(amount, dfn.pp[last.name])
 
 
-def wish(side):
+def wish(side, slot=0):
     """Wish: its side's slot is healed at the second turn's end by half the
     maximum HP of whoever then stands there (FIELD_COND_CHECK_STATE_WISH);
-    it fails while one is pending."""
-    if not side.wish:
+    it fails while one is pending. `slot`: the one it was used from, each of
+    a double battle's having its own (fieldConditions.wishTurns)."""
+    if slot and not side.wish2:
+        side.wish2 = 2
+    if not slot and not side.wish:
         side.wish = 2
+
+
+def flame_burst(b, dfn):
+    """Flame Burst's splash, once it has hit in a double battle: a sixteenth
+    of the maximum HP of its target's partner, unless that one has Magic
+    Guard or is on a move's hidden turn (AFTER_MOVE_HIT_STATE_FLAME_BURST)."""
+    mate = ally_of(b, dfn)
+    if mate is not None and mate.ability != "Magic Guard" \
+            and not (mate.charging is not None and mate.charging.effect in INVULNERABLE):
+        hurt(b, mate, max(1, mate.maxhp // 16))
 
 
 def pain_split(b, att, dfn):
@@ -6745,7 +6789,7 @@ def wandering_spirit(b, att, dfn):
             or "Ability Shield" in (att.item, dfn.item)):
         return False
     set_ability(b, att, own)
-    set_ability(b, dfn, raw, acted=getattr(dfn, "acted_turn", None) == b.turn)
+    set_ability(b, dfn, raw)
     return True
 
 
@@ -7276,7 +7320,15 @@ def beak_doubles(b, dfn, first):
     return first or dfn.switched_turn == b.turn
 
 
-def sappy_seed(dfn):
+def seed(b, att, dfn):
+    """Leech Seed takes hold: in a double battle its sap goes to whoever
+    stands in its user's slot (MOVE_EFFECT_LEECH_SEED_RECIPIENT)."""
+    dfn.seeded = True
+    if b.doubles:
+        dfn.seeded_from = spot_of(b, att)
+
+
+def sappy_seed(b, att, dfn):
     """Sappy Seed (effect script 310): its hit's indirect effect
     (MOVE_SIDE_EFFECT_CHECK_HP) runs subscript_leech_seed_start on a target
     left standing: nothing behind a Substitute, one hit this move included
@@ -7284,8 +7336,8 @@ def sappy_seed(dfn):
     seeded already; else the target is seeded, as by Leech Seed. Neither
     Sheer Force nor Shield Dust stops it. Until 2026-10-20 it was a plain
     hit (Ian approved the fix)."""
-    if "Grass" not in dfn.types:
-        dfn.seeded = True
+    if "Grass" not in dfn.types and not dfn.seeded:
+        seed(b, att, dfn)
 
 
 def fainted_party(b, mon):
@@ -7838,6 +7890,26 @@ def synchronize(b, target, status):
             b.status_src = src
 
 
+def spreads(b, mv, dfn):
+    """Whether a double battle's move deals three quarters to this target,
+    judged as it is hit (BattleSystem_CalcMoveDamage): a move at both foes
+    while both stand, so the second takes it whole once the first has
+    fallen; a move at everyone else while two besides the target stand,
+    its user counted."""
+    if mv.range == "ADJACENT_OPPONENTS":
+        side = b.p if dfn.side == "p" else b.b
+        return sum(1 for m in side.on_field() if m.hp > 0) == 2
+    if mv.range == "ALL_ADJACENT":
+        return sum(1 for m in b.p.on_field() + b.b.on_field() if m is not dfn and m.hp > 0) >= 2
+    return False
+
+
+def screen_share(b, side):
+    """What a screen lets through: a half, or two thirds in a double battle
+    while two Pokemon stand on its side (BattleSystem_CalcMoveDamage)."""
+    return 2 / 3 if b.doubles and sum(1 for m in side.on_field() if m.hp > 0) > 1 else 0.5
+
+
 def ability_trapped(b, mon):
     """Held in by the foe's ability (Battler_IsTrapped): Magnet Pull holds a
     Steel type, Shadow Tag anything without it, Arena Trap anything grounded:
@@ -7848,7 +7920,13 @@ def ability_trapped(b, mon):
     exempt (Ian approved the fix)."""
     if "Ghost" in mon.types or mon.item == "Shed Shell":
         return False
-    foe = foe_of(b, mon)
+    if b.doubles:                        # either foe's ability holds it (CountAbilityTheirSide)
+        return any(held_by(b, mon, foe) for foe in foes_of(b, mon))
+    return held_by(b, mon, foe_of(b, mon))
+
+
+def held_by(b, mon, foe):
+    """Whether this foe's ability holds mon in (ability_trapped)."""
     if not foe.alive():
         return False
     if foe.ability == "Magnet Pull":
@@ -7915,7 +7993,7 @@ def in_time(att, mv, dmg):
 def commit_move(att, mv):
     """A move its user has committed to (its PP spent): Rage marks it to
     rise when hit, until it uses another move; Last Resort's record of the
-    moves used since it came in; Truant loafs on its next turn. Whether
+    moves used since it came in. Whether
     Last Resort fails: until every other move it knows has been used since
     it came in."""
     att.raging = mv.effect == "RAISE_ATK_WHEN_HIT"
@@ -7934,18 +8012,16 @@ def commit_move(att, mv):
         att.last_resort_count += 1
     if mv.name not in att.used_moves:
         att.used_moves = att.used_moves | {mv.name}    # a move already in the record leaves it as it is
-    if att.ability == "Truant":
-        att.loafing = True
     return fails
 
 
 def loafs(att):
-    """Truant: a turn after one it acted on, it loafs (BattleSystem_
-    IsTruant's turn parity, reset as it comes in)."""
-    if att.ability == "Truant" and att.loafing:
-        att.loafing = False
-        return True
-    return False
+    """Truant: it loafs on every second turn since it came in, whatever it did
+    on the others (Battler_CheckTruant's parity of the turn count). The turns
+    pass under Neutralizing Gas too, when it can move on all of them. Until
+    2026-12-31 only a turn on which it had used a move, with the ability
+    working, made it loaf on its next."""
+    return att.ability == "Truant" and att.loafing
 
 
 def move_priority(mon, mv):
@@ -8004,14 +8080,29 @@ def fog_cut(b):
     return 1.0 if weather_ignored(b) else 0.6
 
 
+def charge_turn(b, att, mv):
+    """Whether this use of mv only charges it. Its script then ends without
+    the attack message, so the battle records no last hit on the target and
+    no last move used (mark_hit, note_move)."""
+    return (mv.effect in TWO_TURN and att.charging is None and att.item != "Power Herb" and not weather_charged(b, mv)
+            and not (att.smacked and mv.effect in ("FLY", "BOUNCE")))      # brought down, it fails with its message
+
+
+def weather_charged(b, mv):
+    """Whether the weather lets a two-turn move strike at once: SolarBeam in
+    sun, Electro Shot in rain, unless Cloud Nine or Air Lock is out."""
+    return (mv.effect in ("SOLAR_BEAM", "SKIP_CHARGE_TURN_IN_SUN") and b.weather == "Sun"
+            or mv.effect == "CHARGE_TURN_SP_ATK_UP_RAIN_SKIPS" and b.weather == "Rain") and not weather_ignored(b)
+
+
 def charge_skipped(b, att, mv):
-    """Whether a two-turn move strikes at once: SolarBeam in sun; Electro
-    Shot in rain unless Cloud Nine or Air Lock is out, raising Sp. Atk
+    """Whether a two-turn move strikes at once: by the weather
+    (weather_charged), Electro Shot raising Sp. Atk
     (subscript_sp_atk_up_rain_skip); else a Power Herb, spent, raising the
     move's charge stage (subscript_power_herb_skull_bash and _meteor_beam)."""
-    if mv.effect in ("SOLAR_BEAM", "SKIP_CHARGE_TURN_IN_SUN") and b.weather == "Sun" and not weather_ignored(b):
+    if mv.effect in ("SOLAR_BEAM", "SKIP_CHARGE_TURN_IN_SUN") and weather_charged(b, mv):
         return True
-    if mv.effect == "CHARGE_TURN_SP_ATK_UP_RAIN_SKIPS" and b.weather == "Rain" and not weather_ignored(b):
+    if mv.effect == "CHARGE_TURN_SP_ATK_UP_RAIN_SKIPS" and weather_charged(b, mv):
         change_stages(att, CHARGE_STAGES[mv.effect])
         return True
     if att.item == "Power Herb":
@@ -8743,7 +8834,7 @@ def skill_swap(b, att, mv, dfn, pick):
             or {"Ability Shield", "Griseous Orb"} & {att.item, dfn.item} or (a is None and d is None)):
         return False
     set_ability(b, att, d)
-    set_ability(b, dfn, a, acted=getattr(dfn, "acted_turn", None) == b.turn)
+    set_ability(b, dfn, a)
     return True
 
 
@@ -8814,7 +8905,7 @@ def entrainment(b, att, mv, dfn, pick):
     if (not dfn.alive() or out_of_reach(att, dfn, mv) or sub_blocks(att, dfn, mv) or refuses(a, "entrain")
             or refuses(d, "suppress") or d in ("Truant", a) or dfn.item == "Ability Shield"):
         return False
-    set_ability(b, dfn, a, acted=getattr(dfn, "acted_turn", None) == b.turn)
+    set_ability(b, dfn, a)
     return True
 
 
@@ -9153,8 +9244,8 @@ def status_move(b, att, mv, dfn, first):
         if not dfn.status and not dfn.yawn and not sub_blocks(att, dfn, mv):
             dfn.yawn = 2
     elif e == "STATUS_LEECH_SEED":
-        if "Grass" not in dfn.types and not sub_blocks(att, dfn, mv):
-            dfn.seeded = True
+        if "Grass" not in dfn.types and not dfn.seeded and not sub_blocks(att, dfn, mv):
+            seed(b, att, dfn)
     elif e == "PREVENT_HEALING":                             # Heal Block
         start_heal_block(att, dfn, mv)
     elif e == "STOCKPILE":
@@ -9367,7 +9458,7 @@ def status_move(b, att, mv, dfn, first):
     elif e == "INFATUATE":
         infatuate(att, dfn, att.ability == "Mold Breaker")
     elif e == "HEAL_IN_3_TURNS":
-        wish(own_side)
+        wish(own_side, slot_of(own_side, att))
     elif e == "DECREASE_LAST_MOVE_PP":
         spite(dfn)
     elif e == "RECYCLE":
@@ -9682,6 +9773,7 @@ def baton_state(mon):
     return {"stages": dict(mon.stages), "crit_stage": mon.crit_stage, "trapped_by": mon.trapped_by,
             "octolocked": mon.octolocked,
             "confused": mon.confused, "cursed": mon.cursed, "sub": mon.sub, "seeded": mon.seeded,
+            "seeded_from": mon.seeded_from,
             "perish": mon.perish, "ingrained": mon.ingrained, "aqua_ring": mon.aqua_ring,
             "heal_block": mon.heal_block, "magnet_rise": mon.magnet_rise,
             "locked_on": mon.locked_on, "lock_on_by": mon.lock_on_by, "water_sport": mon.water_sport,
@@ -9763,6 +9855,8 @@ def switch_in(b, side, index, slot=0, lead=False, passed=None):
     # one switched in during a turn reads 0 at the next turn, as does a
     # faint replacement sent in after the end of the turn.
     new.turns_in = -1 if getattr(b, "mid_turn", False) else 0
+    if raw_ability(new) == "Truant":
+        new.loafing = new.turns_in < 0       # this turn's end turns it over: it can move on its first (loafs)
     new.toxic = 0                # Toxic's count starts again on a switch
     seal_newcomer(b, side, new)
     if b.st.get("soul_heart"):
@@ -9990,6 +10084,10 @@ def _end_of_turn(b):
             side.wish -= 1
             if side.wish == 0 and m.alive() and not heal_blocked(m):
                 heal(m, m.maxhp // 2)
+        elif side.wish2 and slot_of(side, m) == 1:
+            side.wish2 -= 1
+            if side.wish2 == 0 and m.alive() and not heal_blocked(m):
+                heal(m, m.maxhp // 2)
     if b.gravity:
         b.gravity -= 1               # FIELD_COND_CHECK_STATE_GRAVITY
     if b.weather_turns:
@@ -10091,9 +10189,12 @@ def _end_of_turn(b):
             m.enduring = False
             m.flinch = False        # a flinch lasts only the turn it is dealt
             m.hit_this_turn = None
+            m.strikes = None
             m.hurt_this_turn = False
             m.stat_raised = False
             m.turns_in += 1
+            if raw_ability(m) == "Truant":
+                m.loafing = not m.loafing    # by the turn count, whatever it did (loafs)
     b.turn += 1
 
 
@@ -10163,8 +10264,8 @@ def _end_of_turn_mon(b, side, m):
         # never more than the HP the seeded Pokemon had left. Until 2026-10-14
         # the sap ran with the seeder down and always gave a full eighth (Ian
         # approved the fix).
-        foe = foe_of(b, m)
-        if foe.alive():
+        foe = in_spot(b, m.seeded_from) if b.doubles else foe_of(b, m)
+        if foe is not None and foe.alive():
             amount = m.maxhp // 8
             sapped = min(amount, m.hp)
             hurt(b, m, amount)
@@ -10785,6 +10886,69 @@ def center(b, att):
     return mon if mon is not None and mon.alive() else None
 
 
+DRAWS = {"Electric": "Lightning Rod", "Water": "Storm Drain"}
+
+
+def drawn_in(b, att, mv, t):
+    """The Pokemon a double battle's move goes to once Lightning Rod or Storm
+    Drain has had its say (BattleSystem_CheckRedirectionAbilities): a
+    single-target Electric or Water move, a status move too, goes to the
+    fastest other Pokemon standing with the ability, the user's own ally
+    among them. Mold Breaker gets past one with no Ability Shield; a
+    Normalize user's moves and a side with a center of attention are left
+    alone."""
+    if t is None or mv.range not in ("SINGLE_TARGET", "RANDOM_OPPONENT") or att.ability == "Normalize" \
+            or center(b, att) is not None:
+        return t
+    want = DRAWS.get(move_type_used(att.ability, mv, att.ivs, att.item or att.recycle, weather_now(b)))
+    if want is None or not any(m.ability == want for m in b.p.on_field() + b.b.on_field()):
+        return t
+    return next((m for m in end_order(b) if m is not att and m.alive() and m.ability == want and not mold(att, m)), t)
+
+
+def called_targets(b, att, mv, draw):
+    """Who a move called by another hits in a double battle: its own range's
+    targets, a single one drawn at random (BtlCmd_GoToMoveScript,
+    BtlCmd_SetMirrorMove). `draw`: whether Lightning Rod and Storm Drain draw
+    it in, which they do for all but Mirror Move's."""
+    tl = targets_of(b, att, mv, None, randomize=True)
+    if draw and len(tl) == 1:
+        tl = [drawn_in(b, att, mv, tl[0])]
+    return tl
+
+
+STRIKES_BACK = {"COUNTER": "Physical", "MIRROR_COAT": "Special", "METAL_BURST": None}
+
+
+def struck(b, att, dfn, mv, dealt):
+    """Note a hit dfn has taken this turn: hit_this_turn, and in a double
+    battle, by category and last of all, what it took and the slot it came
+    from (TurnFlags.physicalDamageLastAttacker and its like)."""
+    dfn.hit_this_turn = (mv.cat, dealt)
+    if b.doubles and dealt > 0:
+        now, (phys, spec, _last) = (dealt, spot_of(b, att)), dfn.strikes or (None, None, None)
+        dfn.strikes = (now if mv.cat == "Physical" else phys, now if mv.cat == "Special" else spec, now)
+
+
+def strike_back(b, att, mv):
+    """(damage taken, slot it came from) for Counter, Mirror Coat or Metal
+    Burst to answer, the slot None in a single battle; None where there is
+    nothing to answer. In a double battle it is the last hit of its category,
+    and it fails where the user's own ally dealt that or the slot is empty by
+    now (BtlCmd_Counter, BtlCmd_TryMetalBurst)."""
+    want = STRIKES_BACK[mv.effect]
+    if not b.doubles:
+        hit = att.hit_this_turn
+        return (hit[1], None) if hit and (not want or hit[0] == want) else None
+    if att.strikes is None:
+        return None
+    hit = att.strikes[{"Physical": 0, "Special": 1}.get(want, 2)]
+    if hit is None or hit[1] is None or hit[1][0] == att.side:
+        return None
+    foe = in_spot(b, hit[1])
+    return hit if foe is not None and foe.alive() else None
+
+
 def targets_of(b, att, mv, chosen, randomize=False):
     """Who a move hits in a double battle: both foes, everyone beside the
     user, a random foe, or the one chosen (the other foe when it is down).
@@ -10794,26 +10958,32 @@ def targets_of(b, att, mv, chosen, randomize=False):
     random-target move, as BattleSystem_Defender sends them to
     sideConditions.followMeUser."""
     foes = foes_of(b, att)
+    if mv.effect in STRIKES_BACK:
+        # At the last to hit it, or the center of attention on that side.
+        hit = strike_back(b, att, mv)
+        return [center(b, att) or in_spot(b, hit[1])] if hit is not None else foes[:1]
     if mv.range == "ADJACENT_OPPONENTS":
         return foes
     if mv.range == "ALL_ADJACENT":
         ally = ally_of(b, att)
         return foes + ([ally] if ally else [])
+    if mv.range == "ALLY":
+        # Helping Hand's and Coaching's target is the user's partner whatever
+        # was chosen (BattleSystem_Defender), the user itself with none.
+        ally = ally_of(b, att)
+        return [ally] if ally is not None else [att]
     if b.following and (mv.range in ("RANDOM_OPPONENT", "SINGLE_TARGET", "SINGLE_TARGET_ME_FIRST") or randomize):
         mon = center(b, att)
         if mon is not None:
             return [mon]
     if mv.range == "RANDOM_OPPONENT" or randomize:
         return [foes[pick_one(b, "target", len(foes))]] if foes else []
-    if mv.range == "ALLY":
-        # Helping Hand's and Coaching's target is the user's partner whatever
-        # was chosen (BattleSystem_Defender), the user itself with none.
-        ally = ally_of(b, att)
-        return [ally] if ally is not None else [att]
     if chosen is not None and chosen in foes:
         return [chosen]
     if chosen is not None and (chosen is att or chosen is ally_of(b, att)):
         return [chosen]                  # the AI aimed it at its partner or at itself
+    if len(foes) > 1 and mv.range in ("SINGLE_TARGET", "SINGLE_TARGET_ME_FIRST", "OPPONENT_SIDE"):
+        return [foes[pick_one(b, "target", len(foes))]]     # aimed at no one standing (BattleSystem_RandomOpponent)
     return foes[:1]
 
 
@@ -10910,14 +11080,21 @@ def doubles_replacement(b, side, mon):
     no one waits on the bench."""
     if not side.bench(owner=mon.owner):
         return None
-    if side is b.p and mon.owner == "player":
+    if mon.owner == "player":
         idx = player_replacement_doubles(b, side, mon.owner)
     else:
-        foes = foes_of(b, mon)
-        idx = fightai.replacement(b, side, foes[0] if foes else mon, owner=mon.owner)
+        idx = fightai.replacement(b, side, fightai.random_foe(b, mon), owner=mon.owner, fainted=mon)
     if idx is None or not side.mons[idx].alive() or side.mons[idx] in side.on_field():
         return None
     return idx
+
+
+def doubles_over(b):
+    """Whether a double battle has ended (BattleControllerPlayer_CheckBattleOver,
+    asked after every move): a side is beaten with none of its Pokemon left,
+    but the player loses beside a partner as soon as the player's own are
+    all down, whatever the partner has left."""
+    return not b.b.alive() or not any(m.alive() for m in b.p.mons if m.owner == "player")
 
 
 def doubles_switch_out(b, mon):
@@ -11004,9 +11181,10 @@ def doubles_order(b, acts):
 
     def after(x, y):
         """Whether x goes after y: CompareBattlerSpeed's nonzero result."""
-        px, py = move_priority(x[0], x[1]), move_priority(y[0], y[1])
-        if px != py:
-            return px < py
+        if x[1] is not None:             # two switches go by Speed alone
+            px, py = move_priority(x[0], x[1]), move_priority(y[0], y[1])
+            if px != py:
+                return px < py
         sx, sy = b.speed(x[0]), b.speed(y[0])
         qx, qy = quick[x[0].key], quick[y[0].key]
         if qx != qy:
@@ -11029,24 +11207,15 @@ def doubles_order(b, acts):
     return order
 
 
-def run_doubles(st, player_keys, boss_groups, rng, boss_flags, partner_keys=(), partner_flags=0,
-                trick_room=False):
-    """One double battle: (the player's Pokemon lost, whether the player won).
-    boss_groups is one party (a doubles trainer fills both slots) or two
-    (a tag battle, each opponent filling its own slot); partner_keys is a
-    partner's party (Barry), driven by its own flags beside the player.
-
-    Every move is played through perfectline's use_move, attack and
-    status_move, on perfectline's dice at the game's odds (RunDice, "real"),
-    as the singles readings play them, so each branch they hold runs here
-    too: the Berries on a hit, Mean Look and Ingrain, Scope Lens, King's
-    Rock, Focus Band, Big Root, Struggle, Magnitude's rolled power and the
-    rest. Until 2026-10-21 the double battles ran fightsim's own attack and
-    status_move, which lacked them (Ian approved the double battles' path on
-    2026-10-14 with the gaps list, simulator-gaps.md's "Double battles")."""
-    from . import perfectline as pl      # imported here: perfectline imports this module
+def doubles_battle(st, player_keys, boss_groups, rng, boss_flags, partner_keys=(), partner_flags=0,
+                   trick_room=False):
+    """A double battle with its leads in, before its first turn. boss_groups
+    is one party (a doubles trainer fills both slots) or two (a tag battle,
+    each opponent filling its own slot); partner_keys is a partner's party
+    (Barry), driven by its own flags beside the player. b.flags_of has each
+    trainer's AI flags by its Pokemon's owner."""
     pm = [Mon(k, st["pokemon"][k], st["info"][k], st["moves"][k], "p") for k in player_keys]
-    held = assign_items(st, player_keys) if "split" in st else {}
+    held = team_items(st, player_keys)
     for m in pm:
         hold(st, m, held.get(m.key))
     for m in pm:
@@ -11063,114 +11232,259 @@ def run_doubles(st, player_keys, boss_groups, rng, boss_flags, partner_keys=(), 
     b = Battle(st, Side(pm + part, "p"), Side(bm, "b"), rng, weather=st.get("base_weather"),
                trick_room=trick_room, ai_flags=boss_flags[0])
     b.doubles, b.moved = True, set()
-    b.dice = pl.RunDice(rng, luck="real")    # the game's odds on both sides, as pdoubles reports ("dice")
-    flags_of = {g: boss_flags[min(g, len(boss_flags) - 1)] for g in range(len(boss_groups))}
-    flags_of["partner"] = partner_flags
+    b.flags_of = {g: boss_flags[min(g, len(boss_flags) - 1)] for g in range(len(boss_groups))}
+    b.flags_of["partner"] = partner_flags
     # The leads.
     b.b.active = 0
     b.b.active2 = len(boss_groups[0]) if len(boss_groups) == 2 else (1 if len(bm) > 1 else None)
     b.p.active = 0
     b.p.active2 = len(pm) if part else (1 if len(pm) > 1 else None)
-    open_battle(b)
+    return b
 
-    def flags_for(mon):
-        return flags_of.get(mon.owner, boss_flags[0])
 
-    while b.turn < MAX_TURNS and b.p.alive() and b.b.alive():
-        b.moved = set()
-        if b.helping:
-            for m in b.p.mons + b.b.mons:
-                m.helped = False         # last turn's Helping Hand (a turn flag)
-            b.helping = False
-        if b.following:
-            b.p.follow_me = b.b.follow_me = None     # last turn's center of attention
-            b.following = False
-        doubles_quick(b)
-        acts = []
-        for mon in b.p.on_field() + b.b.on_field():
-            if not mon.alive():
-                continue
-            if struggles(b, mon):
-                acts.append((mon, move("Struggle"), None))
-                continue
-            if mon.side == "p" and mon.owner == "player":
-                acts.append((mon,) + player_choice_doubles(b, mon)[1:])
-            else:
-                old = b.ai_flags
-                b.ai_flags = flags_for(mon)
-                a = fightai.choose_doubles(b, mon)
-                b.ai_flags = old
-                acts.append((mon, a[1], a[2]))
-        for mon, mv, _t in acts:
-            mon.chosen = mv
-        b.mid_turn = True
-        down = fallen(b)
-        # The turn's order, held on the battle so that After You can move a
-        # Pokemon up in it as the turn runs (after_you).
-        b.queue = doubles_order(b, acts)
-        b.queue_pos = -1
-        while b.queue_pos + 1 < len(b.queue):
-            b.queue_pos += 1
-            i = b.queue_pos
-            ordered = b.queue
-            mon, mv, t = ordered[i]
-            if not mon.alive() or mon not in (b.p if mon.side == "p" else b.b).on_field():
-                continue                 # fainted, or dragged out before its turn (forced_out)
-            if mon.key in b.custap:
-                consume(mon)             # its Custap Berry, eaten as it acts (subscript_check_quick_claw)
-            if t is not None and not t.alive():
-                t = None
-            if mv.effect == "SKY_DROP" and mon.charging is not None:
-                # Sky Drop's drop, aimed at the Pokemon its user holds (the
-                # target it lifted, which BattleSystem_Defender keeps).
-                t = next((m for m in foes_of(b, mon) if m.sky_holder == mon.key), t)
-            tl = targets_of(b, mon, mv, t, randomize=mv.effect == "STRUGGLE")
-            first = bool(tl) and tl[0] not in b.moved
-            # No standing battler acts after this one (moves_last, for Protect).
-            b.moving_last = not any(later[0].alive() for later in ordered[i + 1:])
-            # A damaging move goes to each Pokemon it hits, and so does a status
-            # move aimed at both foes or every other Pokemon (SPREAD).
-            pl.use_move(b, mon, mv, tl[0] if tl else foe_of(b, mon), first,
-                        targets=tl if mv.damaging() or (mv.range in SPREAD and tl) else None)
-            b.moved.add(mon)
-            if mon.wished:
-                # Healing Wish and Lunar Dance: the user's replacement now,
-                # into its slot (wish_comes_true).
-                side = b.p if mon.side == "p" else b.b
-                wish_comes_true(b, mon, lambda sd, mon=mon: doubles_replacement(b, sd, mon),
-                                slot=slot_of(side, mon), owner=mon.owner)
-            for m in [mon, *b.p.on_field(), *b.b.on_field()]:     # the user, or a target by its Eject Button (switch_items)
-                if m.u_turn or m.baton:
-                    doubles_switch_out(b, m)
-        b.moving_last = None
-        b.queue = None
-        end_of_turn(b)
-        for mon in b.p.on_field() + b.b.on_field():
-            if rollout_lock_ticks(mon):
-                mv, left = mon.lock
-                mon.lock = (mv, left - 1) if left > 1 else None
-                if left <= 1 and not mon.confused and mv.effect == "CONTINUE_AND_CONFUSE_SELF":
-                    mon.confused = rng.randint(2, 5)
-        # Refill fainted slots from each slot's own party.
+def doubles_ready(b):
+    """A double battle's turn starts, before anyone chooses: last turn's
+    marks go, and the Quick Claws roll (doubles_quick)."""
+    b.moved = set()
+    if b.helping:
+        for m in b.p.mons + b.b.mons:
+            m.helped = False         # last turn's Helping Hand (a turn flag)
+        b.helping = False
+    if b.following:
+        b.p.follow_me = b.b.follow_me = None     # last turn's center of attention
+        b.following = False
+    doubles_quick(b)
+
+
+def doubles_ai(b, mon, taken=()):
+    """What a trainer's AI, the player's partner's too, has this Pokemon do
+    this turn: fightai.choose_doubles' choice, by its own trainer's flags."""
+    old = b.ai_flags
+    b.ai_flags = b.flags_of[mon.owner]
+    a = fightai.choose_doubles(b, mon, taken)
+    b.ai_flags = old
+    return a
+
+
+def doubles_foes(b):
+    """[(Pokemon, choice)] for every standing Pokemon a trainer's AI plays,
+    the player's partner's included. They choose one after the other from
+    the battle as the turn starts, so none sees another's choice, but where
+    one trainer has both slots the second does not bring in the Pokemon the
+    first has taken."""
+    acts, taken = [], {}
+    for mon in b.p.on_field() + b.b.on_field():
+        if mon.owner == "player" or not mon.alive():
+            continue
+        a = doubles_ai(b, mon, taken.get(mon.owner, ()))
+        if a[0] == "switch":
+            taken[mon.owner] = taken.get(mon.owner, ()) + (a[1],)
+        acts.append((mon, a))
+    return acts
+
+
+def doubles_turn(b, acts):
+    """One turn of a double battle once everyone has chosen: acts is
+    [(Pokemon, ("move", move, target) or ("switch", party index, None))] for
+    the Pokemon standing. Switches go first, the faster first; then the
+    moves in their order, each at the slot it was aimed at, whoever stands
+    there by then. The battle can end after any of them (doubles_over).
+    Whether the turn ran to its end; the fainted slots are refilled by
+    doubles_refill, after it."""
+    fights = []
+    for mon, a in acts:
+        if a[0] == "move":
+            mon.chosen = a[1]
+            if a[2] is not None:
+                mon.aim = spot_of(b, a[2])
+            fights.append((mon, a[1], a[2]))
+        else:
+            mon.chosen = None
+    b.mid_turn = True
+    # The turn's order, held on the battle so that After You can move a
+    # Pokemon up in it as the turn runs (after_you).
+    b.queue = doubles_order(b, fights)
+    b.queue_pos = -1
+    out = [(mon, a[1]) for mon, a in acts if a[0] == "switch"]
+    if len(out) > 1:
+        rank = [mon for mon, _mv, _t in doubles_order(b, [(mon, None, None) for mon, _i in out])]
+        out.sort(key=lambda x: rank.index(x[0]))
+    for mon, idx in out:
+        if doubles_switch(b, mon, idx):
+            return False
+    while b.queue_pos + 1 < len(b.queue):
+        b.queue_pos += 1
+        i = b.queue_pos
+        ordered = b.queue
+        mon, mv, t = ordered[i]
+        if not mon.alive() or mon in b.moved or mon not in (b.p if mon.side == "p" else b.b).on_field():
+            continue                 # fainted, spent its Pursuit, or dragged out before its turn (forced_out)
+        if mon.key in b.custap:
+            consume(mon)             # its Custap Berry, eaten as it acts (subscript_check_quick_claw)
+        # The slot it was aimed at, this turn or, for a move that goes on
+        # from an earlier one, when it was chosen.
+        t = in_spot(b, mon.aim)
+        if t is not None and not t.alive():
+            t = None
+        if mv.effect == "SKY_DROP" and mon.charging is not None:
+            # Sky Drop's drop, aimed at the Pokemon its user holds (the
+            # target it lifted, which BattleSystem_Defender keeps).
+            t = next((m for m in foes_of(b, mon) if m.sky_holder == mon.key), t)
+        mv = encored_move(mon, mv)
+        # A Struggle's target and an Encored move's are drawn at random
+        # (FightCommand's randomizeTarget).
+        tl = targets_of(b, mon, mv, t, randomize=mv.effect == "STRUGGLE" or mon.encore is not None)
+        if len(tl) == 1:
+            tl = [drawn_in(b, mon, mv, tl[0])]
+        first = bool(tl) and tl[0] not in b.moved
+        # No standing battler acts after this one (moves_last, for Protect).
+        b.moving_last = not any(later[0].alive() for later in ordered[i + 1:])
+        room = b.trick_room
+        b.acting = spot_of(b, mon)
+        # A damaging move goes to each Pokemon it hits, and so does a status
+        # move aimed at both foes or every other Pokemon (SPREAD).
+        pl.use_move(b, mon, mv, tl[0] if tl else foe_of(b, mon), first,
+                    targets=tl if mv.damaging() or (mv.range in SPREAD and tl) else None)
+        b.moved.add(mon)
+        if mon.wished:
+            # Healing Wish and Lunar Dance: the user's replacement now,
+            # into its slot (wish_comes_true).
+            side = b.p if mon.side == "p" else b.b
+            wish_comes_true(b, mon, lambda sd, mon=mon: doubles_replacement(b, sd, mon),
+                            slot=slot_of(side, mon), owner=mon.owner)
+        for m in [mon] + b.p.on_field() + b.b.on_field():     # the user, or a target by its Eject Button (switch_items)
+            if m.u_turn or m.baton:
+                doubles_switch_out(b, m)
+        if doubles_over(b):
+            break
+        if bool(b.trick_room) != bool(room):
+            # Trick Room changes the order of whoever has yet to act
+            # (BattleControllerPlayer_MoveEnd sorts it again).
+            b.queue = b.queue[:i + 1] + doubles_order(b, b.queue[i + 1:])
+    b.moving_last = None
+    b.queue = None
+    b.acting = None
+    if doubles_over(b):
+        return False
+    end_of_turn(b)
+    b.moved = set()                  # so a copy of the battle keeps no Pokemon of this one
+    for mon in b.p.on_field() + b.b.on_field():
+        if rollout_lock_ticks(mon):
+            mv, left = mon.lock
+            mon.lock = (mv, left - 1) if left > 1 else None
+            if left <= 1 and not mon.confused and mv.effect == "CONTINUE_AND_CONFUSE_SELF":
+                mon.confused = b.rng.randint(2, 5)
+    return True
+
+
+def doubles_switch(b, mon, idx):
+    """A Pokemon switched out by choice (subscript_switch_pokemon). A foe
+    that chose Pursuit and has yet to act hits it on the way out at double
+    power, and is done for the turn (BtlCmd_TryPursuit); a sleeping, frozen
+    or loafing one does not. One that Pursuit fells is replaced at the
+    turn's end. Whether the battle ended there."""
+    side = b.p if mon.side == "p" else b.b
+    if not mon.alive() or not any(m is mon for m in side.on_field()):
+        return False
+    for foe in foes_of(b, mon):
+        mv = foe.chosen
+        if mv is None or mv.effect != "HIT_BEFORE_SWITCH" or foe in b.moved or foe.status in ("slp", "frz") \
+                or foe.loafing or not mon.alive():
+            continue
+        foe.pursuing = True
+        b.acting = spot_of(b, foe)
+        pl.use_move(b, foe, mv, mon, True, targets=[mon])
+        foe.pursuing = False
+        b.moved.add(foe)
+        if doubles_over(b):
+            return True
+    if mon.alive():
+        slot = slot_of(side, mon)
+        switch_in(b, side, idx, slot=slot)
+        new = side.mons[idx]
+        new.switched_turn = b.turn       # it came in by its side's choice (beak_doubles)
+        b.moved.add(new)                 # its slot has acted
+    return False
+
+
+def doubles_waiting(b):
+    """The fainted slots that can be refilled now, in the order they are
+    (BattleControllerPlayer_ReplaceFainted): the player's, the trainer's
+    first, the partner's or the player's second, the trainer's second. Where
+    one party fills both slots of a side and both are down, the first is
+    refilled before anyone picks for the second."""
+    out = []
+    for slot in (0, 1):
         for side in (b.p, b.b):
-            for slot, idx in ((0, side.active), (1, side.active2)):
-                if idx is None or side.mons[idx].alive():
-                    continue
-                owner = side.mons[idx].owner
-                if side is b.p and owner == "player":
-                    nxt = player_replacement_doubles(b, side, owner)
-                else:
-                    foes = foes_of(b, side.mons[idx])
-                    nxt = fightai.replacement(b, side, foes[0] if foes else side.mons[idx], owner=owner)
-                if nxt is not None and not side.mons[nxt].alive():
-                    nxt = None
-                if nxt is not None:
-                    switch_in(b, side, nxt, slot=slot)
-        next_turn(b, down)
+            field = side.on_field()
+            if slot >= len(field) or field[slot].alive():
+                continue
+            mon = field[slot]
+            if slot == 1 and field[0].owner == mon.owner and not field[0].alive() and side.bench(mon.owner):
+                continue
+            if side.bench(mon.owner):
+                out.append((side, slot, mon))
+    return out
+
+
+def doubles_refill(b, pick=None, ask=False):
+    """Refill the fainted slots, each from its own trainer's party. Every
+    pick is made before anyone comes in, so none answers another; then they
+    come in one after the other, and one the hazards fell is replaced in
+    turn. The player's first pick is `pick`, a party index, where one is
+    given. With `ask` it stops, True, wherever the player has a pick to make
+    and none is given; it goes on once called again with one."""
+    while not doubles_over(b):
+        waiting = doubles_waiting(b)
+        if not waiting:
+            break
+        if ask and pick is None and any(mon.owner == "player" for _side, _slot, mon in waiting) \
+                and len(b.p.bench("player")) > 1:
+            return True
+        picks = []
+        for side, _slot, mon in waiting:
+            if mon.owner == "player" and pick is not None:
+                picks.append(pick)
+                pick = None
+            else:
+                picks.append(doubles_replacement(b, side, mon))
+        for (side, slot, _mon), idx in zip(waiting, picks):
+            if idx is None:
+                return False
+            switch_in(b, side, idx, slot=slot)
+    return False
+
+
+def run_doubles(st, player_keys, boss_groups, rng, boss_flags, partner_keys=(), partner_flags=0,
+                trick_room=False):
+    """One double battle played by the simple player: (the player's Pokemon
+    lost, whether the player won). Its arguments are doubles_battle's.
+
+    Every move is played through perfectline's use_move, attack and
+    status_move, on perfectline's dice at the game's odds (RunDice, "real"),
+    as the singles readings play them, so each branch they hold runs here
+    too: the Berries on a hit, Mean Look and Ingrain, Scope Lens, King's
+    Rock, Focus Band, Big Root, Struggle, Magnitude's rolled power and the
+    rest. Until 2026-10-21 the double battles ran fightsim's own attack and
+    status_move, which lacked them (Ian approved the double battles' path on
+    2026-10-14 with the gaps list, simulator-gaps.md's "Double battles")."""
+    from . import perfectline  # noqa: F401  (doubles_turn's `pl`)
+    b = doubles_battle(st, player_keys, boss_groups, rng, boss_flags, partner_keys, partner_flags, trick_room)
+    b.dice = pl.RunDice(rng, luck="real")    # the game's odds on both sides, as pdoubles reports ("dice")
+    open_battle(b)
+    while b.turn < MAX_TURNS and not doubles_over(b):
+        doubles_ready(b)
+        acts = [(mon, ("move", move("Struggle"), None) if struggles(b, mon) else player_choice_doubles(b, mon))
+                for mon in b.p.on_field() if mon.alive() and mon.owner == "player"]
+        down = fallen(b)
+        if doubles_turn(b, acts + doubles_foes(b)):
+            doubles_refill(b)
+            next_turn(b, down)
+    pm = [m for m in b.p.mons if m.owner == "player"]
     lost = sum(1 for m in pm if not m.alive())
     b.hp_lost = 1 - sum(m.hp for m in pm) / sum(m.maxhp for m in pm)
     run_battle.hp_lost = b.hp_lost
-    return lost, bool(b.p.alive()) and not b.b.alive()
+    return lost, lost < len(pm) and not b.b.alive()
 
 
 # ---- preparing a fight ------------------------------------------------------------------------
@@ -11264,6 +11578,12 @@ SPEED_HALVING = frozenset({"Iron Ball", "Macho Brace", "Power Weight", "Power Br
 # move's own; any other move keeps its own type, which is read at no cost.
 RETYPING_ABILITIES = frozenset({"Normalize", "Pixilate", "Liquid Voice"})
 RETYPED_MOVES = frozenset({"Weather Ball", "Hidden Power", "Natural Gift"})
+
+
+def partners(mon):
+    """Whether mon is the Pokemon of the trainer beside the player in a tag
+    battle, which the game's AI plays."""
+    return mon.key[0] == "q"
 
 
 def booster_fifth(b, att, mv):
@@ -12665,6 +12985,8 @@ def main(argv=None):
 
 # fightai reads this module's effect tables when it is imported, so it comes last.
 from . import fightai  # noqa: E402
+
+pl = None            # perfectline, which reads both and so puts itself here once it has loaded
 
 if __name__ == "__main__":
     sys.exit(main())
