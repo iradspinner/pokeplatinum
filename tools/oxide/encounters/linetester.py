@@ -1377,7 +1377,7 @@ def full_box(slug, seed):
             seen[name] += 1
             how = {names[mv]: why for mv, why in how.items() if mv in names}
             recs.append(plteam.record(
-                final, cap, "Hardy", ability, 15, list(how), other=other,
+                final, cap, old["nature"], ability, old["ivs"], list(how), other=other,
                 label=name if seen[name] == 1 else f"{name} ({old['area']})", gender=old["gender"], line=old["line"],
                 caught=old["caught"], caught_level=old["caught_level"], area=old["area"], catch=old["catch"],
                 gives=old["gives"], how_moves=how, own=own, evolved_with=[it for _s, _l, it in path if it],
@@ -1566,10 +1566,9 @@ def _short(text, n=160):
 
 def rule_warnings(setup, b, split, fight_level):
     """The scorer's rules the party departs from, flagged and never
-    blocking: a nature other than Hardy, IVs other than 15, an ability other
-    than the reading's slot, a move outside the member's pool, an item the
-    split's stock lacks or more copies than it holds, a level above the
-    reading's. A calculator party is held to the level and item rules
+    blocking: an ability other than the reading's slot, a move outside the
+    member's pool, an item the split's stock lacks or more copies than it
+    holds, a level above the reading's. A calculator party is held to the level and item rules
     against the fight's split, and its moves to its line's pool from the
     line's earliest catch in that split."""
     out = []
@@ -1579,11 +1578,6 @@ def rule_warnings(setup, b, split, fight_level):
     for i, (rec, m) in enumerate(zip(setup["records"], b.p.mons)):
         name = rec.get("label") or m.species
         if reading:
-            if rec.get("nature") != "Hardy":
-                out.append(f"{name}: nature {rec.get('nature')}, where the reading's are Hardy")
-            ivs = set((rec.get("ivs") or {}).values())
-            if ivs != {15}:
-                out.append(f"{name}: IVs other than 15")
             want = (setup.get("abilities") or {}).get(str(i))
             if want and m.ability != want:
                 out.append(f"{name}: ability {m.ability}, where the reading's slot is {want}")

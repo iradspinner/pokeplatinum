@@ -1462,27 +1462,21 @@ def main():
     results.append(("a small box's race draws only the sixes it has, and the labels as many",
                     got == ((6, 7), (5, 1), (6, 16), 5, 2, 0), str(got)))
 
-    # The trial of random natures and IVs (OXIDE_ROLLS): off, a box is what it was.
-    was, tag = g.ROLLS, "goal 3 / box 1 / Route 202"
-    try:
-        g.ROLLS = 0
-        off = g.born("Route 202", "SPECIES_SHINX", tag), g.born("Pok\u00e9mon Day Care", "SPECIES_FLOETTE", tag)
-        g.ROLLS = 1
-        one = g.born("Route 202", "SPECIES_SHINX", tag)
-        same, own = g.born("Route 202", "SPECIES_LUXIO", tag), [g.born(a, sp, tag) for a, sp in (
-            ("Pok\u00e9mon Day Care", "SPECIES_FLOETTE"), ("Eterna City", "SPECIES_POPPLIO"),
-            ("Route 226", "SPECIES_MELOETTA"))]
-        g.ROLLS = 2
-        two = g.born("Route 202", "SPECIES_SHINX", tag)
-    finally:
-        g.ROLLS = was
-    results.append(("natures and IVs are neutral and 15 unless a set of rolls is asked for",
-                    off == (("Hardy", 15), ("Hardy", 15)), str(off)))
-    results.append(("a catch's rolls are its place's for the run, and another set's are others",
-                    one == same != two and one[0] in fs.NATURES and all(0 <= v <= 31 for v in one[1].values()), str(one)))
-    results.append(("Floette and the trades keep the nature and IVs the game gives them",
-                    [(n, tuple(v.values())) for n, v in own] == [("Hardy", (31,) * 6), ("Bold", (20,) * 6),
-                                                                 ("Mild", (15, 25, 15, 20, 25, 15))], str(own)))
+    # Each catch's own nature and IVs (Ian, 2026-12-30), at every fight and in
+    # every version; plrun's test has the dice.
+    seen, wrong = collections.defaultdict(set), []
+    for slug in ("gardenia", "saturn_2", "cynthia"):
+        f = by[slug]
+        for x in g.box(g.cut(g.roll(f["split"], 1), f), f, 50, 1)["records"]:
+            seen[x["area"], x["caught"]].add((x["nature"], tuple(x["ivs"].values())))
+            wrong += [x["label"]] * ((x["nature"], x["ivs"]) != g.born(1, x["area"], x["caught"]))
+    results.append(("a catch keeps the nature and IVs it rolled, at every fight and however it evolves",
+                    not wrong and all(len(v) == 1 for v in seen.values()) and len({n for v in seen.values() for n, _i in v}) > 10,
+                    f"{len(seen)} catches {wrong[:3]}"))
+    with g.neutral():
+        plain = {(x["nature"], *x["ivs"].values()) for x in g.records(g.cut(g.roll("Roark", 1), f), f, 50, 1)}
+    results.append(("switched off, every Pokemon is neutral with IVs of 15", plain == {("Hardy",) + (15,) * 6} and g.ROLLS,
+                    str(plain)))
 
     # Pooling and the store's key.
     side = g.pool_side([{"won": 1.0, "clean": 1.0, "faints": 0.0, "fights": 15},

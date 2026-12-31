@@ -40,8 +40,9 @@ fight) takes the run's catches by the split's end; any other takes only
 the catches made before it in walking order (the encounter sidecar's
 order, which the OxiDex's Alpha tab follows) and every catch made from an
 earlier split's options. Each member is the stage it reaches by the
-fight's level, with its whole move pool from its catch, a Hardy nature,
-IVs of 15, its first ability, and a gender rolled once from a fixed seed.
+fight's level, with its whole move pool from its catch, and the nature, IVs,
+ability and gender it rolled once for the run. Until 2026-12-30 every one had a
+Hardy nature and IVs of 15; OXIDE_NO_ROLLS=1 reads on those boxes.
 
 Held-back versions (Ian, 2026-10-15 and 2026-10-21): a boss's box also
 offers each pre-evolution held back wherever that reaches, by the fight, a
@@ -138,6 +139,7 @@ reads a box whose six uses a held-back version again without any.
 """
 import argparse
 import collections
+import contextlib
 import datetime
 import functools
 import itertools
@@ -693,47 +695,33 @@ def ability_slot(tag):
     return random.Random(f"ability / {tag}").randrange(2) if ROLLED else 0
 
 
-# A trial (Ian, 2026-12-30: "Yes, test it now"). OXIDE_ROLLS=n gives every
-# catch a nature and IVs rolled as the game rolls them, the n-th set of rolls.
-# Unset or 0, the scorer's own setting, is a neutral nature and IVs of 15.
-ROLLS = int(os.environ.get("OXIDE_ROLLS") or 0)
-# OXIDE_DICE=n moves the dice of the search and the practice, not the box or
-# the dice the final 100 fights are read on: to measure the search's own luck.
-DICE = int(os.environ.get("OXIDE_DICE") or 0)
+# Whether a catch has a nature and IVs of its own (Ian, 2026-12-30, on a card:
+# "Yes, roll them"). OXIDE_NO_ROLLS=1 reads on boxes where every Pokemon is
+# neutral with IVs of 15, as all of them were until then.
+ROLLS = not os.environ.get("OXIDE_NO_ROLLS")
 NEUTRAL = ("Hardy", 15)
-STATS = ("hp", "at", "df", "sp", "sa", "sd")
-# The Pokemon the game hands over with a nature and IVs of its own, whoever
-# plays: {(place, species): (nature, IVs)}. Every other gift, the starter, the
-# eggs and the fossils among them, rolls as a wild catch does.
-DAY_CARE = {("Pok\u00e9mon Day Care", "SPECIES_FLOETTE"): ("Hardy", dict.fromkeys(STATS, 31))}
-TRADERS = {"SPECIES_POPPLIO": "Eterna City", "SPECIES_VULLABY": "Oreburgh City", "SPECIES_CHATOT": "Canalave City",
-           "SPECIES_SUICUNE": "Snowpoint City", "SPECIES_MELOETTA": "Route 226"}
 
 
-@functools.lru_cache(maxsize=None)
-def set_ones():
-    """DAY_CARE and the five trades: a trade's IVs are its file's
-    (res/npc_trades), and its nature its personality's (npc_trade.c)."""
-    out, folder = dict(DAY_CARE), os.path.join(data.ROOT, "res", "npc_trades")
-    natures = list(fs.NATURES)
-    for name in sorted(os.listdir(folder)):
-        with open(os.path.join(folder, name)) as fh:
-            t = json.load(fh)
-        ivs = dict(zip(STATS, (t[k] for k in ("hpIV", "atkIV", "defIV", "speedIV", "spAtkIV", "spDefIV"))))
-        out[TRADERS[t["species"]], t["species"]] = natures[t["personality"] % 25], ivs
-    return out
-
-
-def born(area, species, tag):
-    """(nature, IVs) of a catch, for the whole run: `tag` is the catch's, as
-    its gender's and its ability's are, so they stay as it evolves and move
-    no other roll."""
+def born(seed, place_, species):
+    """(nature, IVs) of box seed's catch from this place, for the whole run: a
+    picked run's by the set of rolls picked with it (plrun.pick_rolls), any
+    other run's by the first."""
     if not ROLLS:
         return NEUTRAL
-    if (area, species) in set_ones():
-        return set_ones()[area, species]
-    rng = random.Random(f"nature and IVs / {ROLLS} / {tag}")
-    return rng.choice(list(fs.NATURES)), {k: rng.randrange(32) for k in STATS}
+    plan = plrun.saved()
+    run, rolls = (plan["picked"][seed - 1], plan["rolls"][seed - 1]) if seed in SEEDS else (seed, 1)
+    return plrun.born(run, rolls, place_, species)
+
+
+@contextlib.contextmanager
+def neutral():
+    """Boxes of neutral Pokemon with IVs of 15 while inside."""
+    global ROLLS
+    was, ROLLS = ROLLS, False
+    try:
+        yield
+    finally:
+        ROLLS = was
 
 
 def regular(name, slot):
@@ -867,7 +855,8 @@ def box(caught, f, lvl, seed, hist=None, holds=True, also=(), later=None):
     its cost was caught at, the lowest the player can trade it at, and so
     with every move it learns from there.
 
-    Each member has the regular ability its catch rolled (ability_slot),
+    Each member has the nature and IVs its catch rolled (born, Ian,
+    2026-12-30), and the regular ability it rolled (ability_slot),
     which is in "ability", the other one in "other", and with `holds` comes
     beside itself with the other where the run has a Capsule left
     (with_capsules). A catch an earlier fight used so has it from then on, and
@@ -896,7 +885,7 @@ def box(caught, f, lvl, seed, hist=None, holds=True, also=(), later=None):
         gender = fs.rolled_gender(c.species, tag)
         coin = random.Random(f"evolution / {tag}").randrange(1 << 16)
         slot = ability_slot(tag)
-        nature, ivs = born(c.area, c.species, tag)
+        nature, ivs = born(seed, c.area, c.species)
 
         def path(hold, at=lvl, where=reached, take=None, its=items):
             return [list(p) for p in plteam.chain(c.species, min(caught_level, at), at, hold, places=where,
@@ -1301,7 +1290,7 @@ def read_box(run, slug, seed, procs, old=False, alone=False, in_c=True, start=No
         result.update(how="blind", real=real, unlucky=unlucky, faints_to=faints_to, fainted=fainted, chosen=[])
     elif not old:
         from . import plfastpick
-        dice, last = (seed if seed != PLANNED else 0) + 10 * DICE, None
+        dice, last = seed if seed != PLANNED else 0, None
         if start:                                    # a search of its own each night, not the last one's over again
             dice += 10 * (zlib.crc32(run.encode()) % 20)
             last = earlier(start, slug, seed, st, keys, recs, len(boss_keys))
