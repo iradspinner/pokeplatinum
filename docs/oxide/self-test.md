@@ -56,7 +56,10 @@ simulator can't give. `--worn` starts the four with lowered HP and statuses.
 change to the double battle AI in the game or in `fightai.py`. `--run 2` and
 `--run 3` have the other two starters' Barry. Over the three, 6,043 of 6,048
 scores match, and the rest are one point off from rounding. It covers the
-first turn only, so it says nothing of the switch rules.
+first turn only, so it says nothing of the switch rules. `--fight volkner` opens
+a true double instead, the player's two against two of his (2026-12-31): 1,917 of
+1,920 scores match. One of the other three is a point off, and two are the Life
+Orb's rounding (`simulator-gaps.md`).
 
 A sixth, `tools/oxide/selftest/doubles_switches.py`, does that for switching
 (2026-12-30). It plays the first turn of the same fight, the player making the
@@ -69,6 +72,9 @@ every Pokemon that came in is one the simulator sends in there too. Barry was th
 furthest off, 46 against 38, which luck explains (1.5 standard errors). Beside
 the other two starters' Barry (`--run 2` and `--run 3`) it was 74 times in 258
 battles against 84 expected. 40 openings take about ten minutes on 2 cores.
+With `--fight volkner` his two switched 92 times in 814 choices against 94
+expected (2026-12-31, 41 openings kept with `--often 0.03`). A first run of it
+found that the simulator let him answer a move that was only charging.
 
 The first three fail on a battle that never ends, a failed assertion, damaged memory
 or a broken message. `teams.py` also holds each Pokemon that comes out against

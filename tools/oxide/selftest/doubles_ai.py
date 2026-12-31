@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Holds the simulator's double battle AI against the game's own.
 
-    PYTHONPATH=. python3 tools/oxide/selftest/doubles_ai.py [-n 40] [-j 4] [--state file]
+    PYTHONPATH=. python3 tools/oxide/selftest/doubles_ai.py [-n 40] [-j 4] [--fight volkner] [--state file]
 
 It opens Mars and Jupiter at Spear Pillar beside Barry in the self-playing test
 ROM (make selftest) again and again, each time with another of each trainer's
 own Pokemon in front and another of a made-up box's beside Barry, and reads the
 scores the game's AI gave each of its moves against each battler on the first
-turn. The simulator scores the same opening many times over. Every score the
+turn. With --fight it opens a true double instead, the player's two against two
+of the one trainer's. The simulator scores the same opening many times over. Every score the
 game gives has to be one the simulator can give, as many of the AI's rules roll
 dice; the shares are then set side by side.
 
@@ -35,6 +36,7 @@ BENCH = [mon("BLISSEY", ["Splash"], level=60), mon("CHANSEY", ["Splash"], level=
 WITH_PARTNER = 1 << 3 | 1 << 6 | engine.DOUBLES | engine.TRAINER
 STATUS = {None: 0, "psn": 1 << 3, "brn": 1 << 4, "par": 1 << 6}
 SEATS = {0: "player", 1: "Mars", 2: "Barry", 3: "Jupiter"}
+TRUE_DOUBLES = {"volkner": "leader_volkner"}        # one trainer against the player alone: the fight's name and the trainer's file
 
 
 def flat(r):
@@ -71,15 +73,34 @@ def barry(st):
     raise SystemExit(f"no Barry at Spear Pillar has {want}")
 
 
+def seated(fight, st):
+    """(the trainers' files in the state's order, their ids in the battle's
+    seats), and the seats named for this fight."""
+    if fight in TRUE_DOUBLES:
+        names = seats = [TRUE_DOUBLES[fight]]
+        SEATS.update({0: "the player's first", 1: "the trainer's first", 2: "the player's second", 3: "the trainer's second"})
+    else:
+        names = ["commander_mars_spear_pillar", "commander_jupiter_spear_pillar", barry(st)]
+        seats = names[0], names[2], names[1]
+    return names, [engine.TRAINERS["TRAINER_" + n.upper()] for n in seats]
+
+
 def openings(st, keys, n, seed, worn=False):
     """n openings: (the player's lead, its four moves, the three trainers'
     parties with one of their own in front, the HP and status each of the
-    four starts with, by battler)."""
+    four starts with, by battler). In a true double the lead is a pair, with the
+    moves of each, and the one party has two others in front each time."""
     r = random.Random(seed)
     plain = [k for k in keys if "-" not in st["pokemon"][k]["species"] and st["pokemon"][k]["species"] != "Wormadam" and len(st["moves"][k]) >= 4]
     first = lambda party, k: [k] + [x for x in party if x != k]    # noqa: E731
     out = []
     for i in range(n):
+        if not st["partners"]:
+            pair, party = r.sample(plain, 2), st["bosses"][0]
+            front = r.sample(party, 2)
+            out.append((pair, [r.sample(list(st["moves"][k]), 4) for k in pair], [front + [x for x in party if x not in front]],
+                        [wear(r) if worn else (1.0, None) for _ in range(4)]))
+            continue
         lead = r.choice(plain)
         out.append((lead, r.sample(list(st["moves"][lead]), 4),
                     [first(p, p[(i + j * (i // 6)) % len(p)]) for j, p in enumerate([*st["bosses"], *st["partners"]])],
@@ -102,10 +123,11 @@ def can_have(status, mon):
 def simulated(st, opening, rolls=1500):
     """({(battler, target): Counter of score rows}, {battler: Counter of
     (move, target)}, the four out) by the simulator, from this opening."""
-    lead, moves, (one, two, partner), worn = opening
-    s = dict(st, moves=dict(st["moves"], **{lead: moves}), held={}, bosses=[one, two], partners=[partner], base_weather=None)
+    lead, moves, parties, worn = opening
+    team, sets = ([lead], [moves]) if st["partners"] else (lead, moves)
+    s = dict(st, moves=dict(st["moves"], **dict(zip(team, sets))), held={}, bosses=parties[:2], partners=parties[2:], base_weather=None)
     rng = random.Random(1)
-    b = pldoubles.opening(s, [lead])
+    b = pldoubles.opening(s, team, tuple(range(len(team))))
     scores, picks = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
     out = {0: b.p.mons[b.p.active], 2: b.p.mons[b.p.active2], 1: b.b.mons[b.b.active], 3: b.b.mons[b.b.active2]}
     for i, (share, status) in enumerate(worn):
@@ -119,7 +141,7 @@ def simulated(st, opening, rolls=1500):
         fs.doubles_ready(c)
         four = {0: c.p.mons[c.p.active], 2: c.p.mons[c.p.active2], 1: c.b.mons[c.b.active], 3: c.b.mons[c.b.active2]}
         at = {id(m): i for i, m in four.items()}
-        for who in (1, 2, 3):
+        for who in ((1, 2, 3) if st["partners"] else (1, 3)):
             u = four[who]
             c.ai_flags = c.flags_of[u.owner]
             flags = c.ai_flags | 1 << fightai.TAG
@@ -142,16 +164,24 @@ def _start(st, consts, trainers):
 def _run(job):
     """One opening in the game, on several seeds: ({(battler, target): Counter
     of score rows}, the stats of the four out, the log of the first)."""
-    (lead, moves, parties, _worn), item, state, seeds = job
+    (lead, moves, parties, _worn), items, state, seeds = job
     rows, stats, log, turned = collections.defaultdict(collections.Counter), None, "", collections.Counter()
     parties = [[in_game(ST["pokemon"][k], ST["moves"][k], *CONSTS[k]) for k in p] for p in parties]
-    me = in_game(dict(ST["pokemon"][lead], item=item), moves)
-    for m, (hp, status) in zip((me, parties[0][0], parties[2][0], parties[1][0]), state):
+    if len(parties) == 1:
+        two = [in_game(dict(ST["pokemon"][k], item=items[i]), moves[i]) for i, k in enumerate(lead)]
+        four = two[0], parties[0][0], two[1], parties[0][1]
+        play = lambda seed: RUNNER.play([*two, *BENCH], parties[0], [1], None, seed=seed, ally_script=[1],  # noqa: E731
+                                        battle_type=engine.DOUBLES | engine.TRAINER, trainers=(0, *TRAINERS, 0, *TRAINERS), max_frames=12000)
+    else:
+        me = in_game(dict(ST["pokemon"][lead], item=items[0]), moves)
+        four = me, parties[0][0], parties[2][0], parties[1][0]
+        # Two more wait behind it, so that its fall does not end the battle.
+        play = lambda seed: RUNNER.play([me, *BENCH], parties[0], [1], None, seed=seed, battle_type=WITH_PARTNER,  # noqa: E731
+                                        ally=parties[2], foe2=parties[1], trainers=(0, *TRAINERS), max_frames=12000)
+    for m, (hp, status) in zip(four, state):
         m.update(hp=hp, status=STATUS[status])
     for seed in seeds:
-        # Two more wait behind it, so that its fall does not end the battle.
-        r = RUNNER.play([me, *BENCH], parties[0], [1], None, seed=seed, battle_type=WITH_PARTNER,
-                        ally=parties[2], foe2=parties[1], trainers=(0, *TRAINERS), max_frames=12000)
+        r = play(seed)
         for kind, d in r.turn_events(1):
             if kind == "aimed":
                 rows[d[0], d[1]][tuple(d[2:])] += 1
@@ -169,19 +199,19 @@ def main():
     ap.add_argument("-s", type=int, default=8, help="seeds each is played on in the game")
     ap.add_argument("-j", type=int, default=os.cpu_count())
     ap.add_argument("--run", type=int, default=1, help="the made-up box")
+    ap.add_argument("--fight", default=FIGHT, choices=[FIGHT, *TRUE_DOUBLES])
     ap.add_argument("--worn", action="store_true", help="start the four worn down: lowered HP, some with a status")
     ap.add_argument("--state", help="a pickled (state, keys) to use in place of preparing one")
     ap.add_argument("--out", default="/tmp/doubles_ai.pkl")
     args = ap.parse_args()
-    st, keys = pickle.load(open(args.state, "rb"))[:2] if args.state else pldoubles.prepared(FIGHT, args.run)[:2]
-    names = ["commander_mars_spear_pillar", "commander_jupiter_spear_pillar", barry(st)]
+    st, keys = pickle.load(open(args.state, "rb"))[:2] if args.state else pldoubles.prepared(args.fight, args.run)[:2]
+    names, ids = seated(args.fight, st)
     consts = files(st, names)
-    ids = [engine.TRAINERS["TRAINER_" + n.upper()] for n in (names[0], names[2], names[1])]
     jobs = openings(st, keys, args.n, 3 + args.worn, args.worn)
     with multiprocessing.get_context("fork").Pool(args.j) as pool:
         sim = pool.starmap(simulated, [(st, o) for o in jobs], 1)
     with multiprocessing.get_context("spawn").Pool(args.j, _start, (st, consts, ids)) as pool:
-        game = pool.map(_run, [(o, x[2][0].item, [(x[2][k].hp, x[2][k].status) for k in range(4)], range(1 + i * args.s, 1 + (i + 1) * args.s)) for i, (o, x) in enumerate(zip(jobs, sim))], 1)
+        game = pool.map(_run, [(o, (x[2][0].item, x[2][2].item), [(x[2][k].hp, x[2][k].status) for k in range(4)], range(1 + i * args.s, 1 + (i + 1) * args.s)) for i, (o, x) in enumerate(zip(jobs, sim))], 1)
     pickle.dump((jobs, game, sim), open(args.out, "wb"))
     return report(jobs, game, sim, args.s)
 
@@ -197,9 +227,10 @@ def report(jobs, game, sim, seeds):
         for i, m in out.items():
             got = [stats[i][k] for k in ("max_hp", "attack", "defense", "sp_attack", "sp_defense", "speed")]
             want = [m.maxhp, *(m.stats[k] for k in ("atk", "def", "spa", "spd", "spe"))]
-            if stats[i]["slot"] == 0 and got != want:
+            place = i // 2 if out[2].owner == out[0].owner else 0      # in the party of whoever sent it out
+            if stats[i]["slot"] == place and got != want:
                 wrong.append((SEATS[i], out[i].species, "stats", got, want))
-        for who in (1, 2, 3):
+        for who in sorted(picks):
             stayed, switches = turned[who], picks[who]["switch", None] / sum(picks[who].values())
             if stayed < seeds and not switches or stayed == seeds and switches > .5:
                 wrong.append((four, SEATS[who], f"switched {seeds - stayed} of {seeds} times, the simulator {switches:.0%}"))

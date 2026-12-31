@@ -212,7 +212,11 @@ Done and archived: boot, the save-format break, new game to first battle (re-che
   ability behind Neutralizing Gas, Frisk or Unnerve (single battles too); he
   approved those the same day ("Keep all seven", 11:52 pm UTC), not a landing. fcfc7b40 makes Truant go by the turns since its holder came in, approved
   on 2026-12-31 ("Keep it", 2:55 am UTC), not a landing. All three boxes are read with it, box 2 without Shift
-  Gear on Metagross, which he skips this run. Left: the true doubles, Volkner first. His gut check of the
+  Gear on Metagross, which he skips this run. Volkner, the first
+  true double, is searched whole on box 1, and his AI held against the game the
+  same way (1,917 of 1,920 scores, 92 switches against 94). Left: the other
+  doubles (Flint and Volkner, the paired Ace Trainers), and the Life Orb rounding
+  in the gaps list. His gut check of the
   fight (2026-12-31): "still quite high", and that human examples, or his alpha
   run's double battles, may be needed to refine it. The trainers' and Barry's move scores were
   held against the game's own AI on 2026-12-30 (`selftest/doubles_ai.py`): seven
