@@ -87,6 +87,13 @@ def main():
     g.show(save(up, log=[record(roark)]), battle=fight([joey], up))
     check("with another box it is a copy of its own", len(copies()) == 3)
 
+    # Two trainers at once, as at Spear Pillar.
+    g = fresh()
+    g.show(save(up), battle=fight([joey, roark], up))
+    g.show(save(down, log=[dict(record(roark), trainer_b=joey)]), battle=fight([joey, roark], down))
+    check("two trainers are one fight with both", [(r["n"], r["trainers"]) for r in copies()]
+          == [(1, ["TRAINER_DUMMY_238", "TRAINER_LEADER_ROARK"])] and [r["n"] for r in over()] == [1])
+
     # What the live reading missed.
     g = fresh()
     g.show(save(up, boxed=dict(box)))

@@ -186,7 +186,10 @@ def main():
           next(r for r in v["frags"] if r["personality"] == 2)["dead"] and not v["team"][0]["dead"])
     check("the battle being fought is shown with its team",
           v["battle"]["label"] == "Roark" and v["battle"]["foes"][0]["name"] == "Cranidos"
-          and len(v["battle"]["teams"][0]["members"]) == 5)
+          and len(v["battle"]["teams"][0]["members"]) == 5 and not v["battle"]["double"])
+    one = C._in_fight(fight([ids["TRAINER_LEADER_VOLKNER"]], up), None)
+    check("a double against one trainer reads as a double, with its team once",
+          one["double"] and [t["label"] for t in one["teams"]] == ["Leader Volkner"])
     record = {"trainer_a": roark, "turns": 9, "player": [T.species_id("SPECIES_STARLY")] * 2,
               "player_pid8": [1, 2], "player_levels": [10, 10], "opponents": [T.species_id("SPECIES_LILEEP")],
               "opponent_levels": [15], "ko_of_opponent": [0], "ko_of_player": [B.NONE, 0]}
