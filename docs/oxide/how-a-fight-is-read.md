@@ -141,7 +141,10 @@ ones. Ian left it so on 2026-12-29 ("Leave moves free"), after it was measured:
 with each Pokemon keeping the moves of its last fight and paying a Heart Scale
 for an older one, a player who plans the run loses about 0.06 more Pokemon a
 fight, so a reading is that much too easy on average, and one boss can be
-further off (findings log, 2026-12-28).
+further off (findings log, 2026-12-28). One move is left out:
+Shift Gear on Metagross, which Ian doesn't teach in his alpha run (his card of
+2026-12-29) and which the first patch after it takes away (`NOT_TAUGHT` in
+`plgoal3.py`).
 
 Since 2026-12-25 each catch has one of its two regular abilities at random,
 rolled once a run and kept as it evolves, as in the game (Ian). A run has one

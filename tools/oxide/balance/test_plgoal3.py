@@ -593,6 +593,26 @@ def ability_checks(by):
     return out
 
 
+def left_alone_checks(by):
+    """A move the player doesn't teach though the game still has it (Ian,
+    2026-12-29, on Metagross's Shift Gear)."""
+    out, f = [], by["flint"]
+    moves = lambda seed: {(r["catch"], r["label"]): r["moves"] for r in g.records(g.cut(g.roll(f["split"], seed), f), f, 78, seed)}
+    for seed in range(1, 40):
+        now = moves(seed)
+        if any(label == "Metagross" for _c, label in now):
+            break
+    was, g.NOT_TAUGHT = g.NOT_TAUGHT, {}
+    try:
+        then = moves(seed)
+    finally:
+        g.NOT_TAUGHT = was
+    differ = [(k, [m for m in then[k] if m not in now[k]]) for k in then if then[k] != now[k]]
+    out.append(("Metagross is offered without Shift Gear, and nothing else changes", now.keys() == then.keys() and bool(differ)
+                and all(k[1] == "Metagross" and gone == ["Shift Gear"] for k, gone in differ), str(differ)))
+    return out
+
+
 def once_a_run_checks(by):
     """Ability Capsules and tutors' moves count over the whole run (Ian's
     card, 2026-12-28). Until then every fight had the run's whole stock again:
@@ -1411,6 +1431,7 @@ def main():
         results += web_checks()
         results += planned_checks()
         results += ability_checks(by)
+        results += left_alone_checks(by)
         results += once_a_run_checks(by)
         results += held_item_checks(by)
         results += playoff_checks()

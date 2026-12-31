@@ -427,7 +427,7 @@ def members(sp, came, slot, sex, coin, f, lvl, arrives=None):
                                         items=items, take=take, known=arrives)
         learned = goal.taught(way, split)
         tm = {m: it for m, it in learned.items() if it and m not in moves}
-        moves = moves + [m for m in learned if m not in moves]
+        moves = [m for m in moves if m not in goal.NOT_TAUGHT.get(final, ())] + [m for m in learned if m not in moves]
         name = plteam.species_name(final)
         out.append(plteam.record(final, lvl, "Hardy", goal.regular(name, slot)[0], 15,
                                  [m for m in moves if usable(m)], label=name, gender=sex, caught=sp,

@@ -685,6 +685,10 @@ def with_spares(st, keys, boss_keys, recs, mine=None):
 CAPSULE = "ITEM_ABILITY_CAPSULE"
 TUTOR = "the tutor's "                                  # with a move's name: what that move costs, once a run
 ROLLED = not os.environ.get("OXIDE_FIRST_ABILITIES")    # off, every Pokemon has its first ability, as before 2026-12-25
+# A move the player leaves alone though the game still teaches it. Ian doesn't
+# teach Shift Gear during the alpha run (2026-12-29), and the first patch after
+# it gives Metagross Hone Claws instead: this line goes with that change.
+NOT_TAUGHT = {"SPECIES_METAGROSS": ("Shift Gear",)}
 
 
 def ability_slot(tag):
@@ -861,6 +865,7 @@ def box(caught, f, lvl, seed, hist=None, holds=True, also=(), later=None):
         def member(hold, held, gained=(), take=None):
             final, pool_ = plteam.move_pool(c.species, min(caught_level, lvl), lvl, hold, places=reached,
                                             gender=gender, coin=coin, items=items, take=take, known=arrives)
+            pool_ = [m for m in pool_ if m not in NOT_TAUGHT.get(final, ())]
             name, way = plteam.species_name(final), path(hold, take=take)
             learned = {m: it for m, it in taught(way, f["split"]).items()
                        if it or m in pool_ or has["tutor"].get(m, c.area) == c.area}
